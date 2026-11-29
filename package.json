@@ -12,7 +12,6 @@
   "scripts": {
     "watch": "concurrently --kill-others \"npm run sass\" \"npm run ts\" \"npm run ext\" \"npm run blocks\"",
     "sass": "sass --watch src/sass:assets/css --style=compressed --source-map --poll",
-    "sass-debug": "sass --watch src/sass:assets/css --style=compressed --source-map --verbose",
     "ts": "webpack --config typescript.webpack.js --watch",
     "ext": "webpack --config typescript.webpack.ext.js --watch",
     "blocks": "wp-scripts start",
@@ -23,11 +22,10 @@
     "@wordpress/scripts": "^30.0.0",
     "concurrently": "^9.0.0",
     "glob": "^11.0.0",
-    "sass": "^1.80.0",
+    "sass": "^1.32.12",
     "ts-loader": "^9.5.1",
     "typescript": "^5.6.0",
     "webpack": "^5.95.0",
     "webpack-cli": "^5.1.4"
-  },
-  "dependencies": {}
+  }
 }

@@ -77,11 +77,8 @@ export default function Edit(props) {
     const blockProps = useBlockProps();
     const uniqueKey = blockProps.id;
 
-    //===> List View Naming <===//
-    if (attributes.metadata?.name) {
-        let ListViewItem = document.querySelector(`.block-editor-list-view-tree a[href="#block-${blockProps['data-block']}"] .components-truncate`);
-        if(ListViewItem) ListViewItem.textContent = attributes.metadata.name;
-    }
+    //====> Clean Props <===//
+    const { key, ...cleanProps } = blockProps;
 
     //===> Render <===//
     return (<>
@@ -101,7 +98,7 @@ export default function Edit(props) {
                     ]} />
                 </div>
                 {/*===> Dropdown Button <===*/}
-                <PxDropDown title={__("Style Options", "pds-blocks")} button={`bg-transparent fs-16 square far fa-adjust divider-e border-alpha-25 h-100`} dropList="fs-14 w-min-280">
+                <PxDropDown title={__("Style Options", "pds-blocks")} button={`bg-transparent fs-16 square fas fa-adjust divider-e border-alpha-25 h-100`} dropList="fs-14 w-min-280">
                     <li key="pds-styles" className='pdt-15 pdb-5 pdx-15 lineheight-150'>
                         <PhenixSelect name="direction" key="direction" label={__("Direction", "pds-blocks")} value={attributes.direction} onChange={set_value} options={[
                             { label: 'Vertical',  value: 'px-vertical' },
@@ -138,7 +135,7 @@ export default function Edit(props) {
                     </li>
                 </PxDropDown>
                 {/*===> Dropdown Button <===*/}
-                <PxDropDown title={__("Typography Options", "pds-blocks")} button={`bg-transparent fs-16 square far fa-font divider-e border-alpha-25 h-100`} dropList="fs-14 w-min-280">
+                <PxDropDown title={__("Typography Options", "pds-blocks")} button={`bg-transparent fs-16 square fas fa-font divider-e border-alpha-25 h-100`} dropList="fs-14 w-min-280">
                     <li key="pds-typography" className='pdt-15 pdx-15 lineheight-150'>
                         <TypographySet key={`typography-${uniqueKey}`} attributes={attributes} mainSetter={set_typography}>
                             {/*===> Column <===*/}
@@ -232,7 +229,7 @@ export default function Edit(props) {
         </InspectorControls>
 
         {/* //====> Edit Layout <====// */}
-        {attributes.preview ? <img src={PreviewImage} alt="" className="fluid" /> : <div {...blockProps}  key={`${uniqueKey}`}>
+        {attributes.preview ? <img src={PreviewImage} alt="" className="fluid" /> : <div {...cleanProps} key={`${uniqueKey}`}>
             <ServerSideRender block="phenix/navigation" attributes={attributes} />
         </div>}
     </>);

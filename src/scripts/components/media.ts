@@ -80,7 +80,7 @@ PhenixElements.prototype.multimedia = function (options?:{
         //====> Get Options Data <====//
         let type = element.getAttribute('data-type') || options?.type || 'background',
             src  = element.getAttribute('data-src') || options?.src,
-            alt  = element.getAttribute('data-alt') || options?.alt || '',
+            alt  = element.getAttribute('data-alt') || options?.alt || document.title,
             ratio  = element.getAttribute('data-size') || options?.size,
             splide = Phenix(element).ancestor('.splide.is-initialized'),
             marquee = Phenix(element).ancestor('.px-marquee') || Phenix(element).ancestor('.px-marquee-reverse'),
@@ -144,11 +144,18 @@ PhenixElements.prototype.multimedia = function (options?:{
     
                 //====> Image Type <====//
                 else if (type == 'image') {
-                    //===> Set Background <===//
-                    // background(element, src);
+                    //===> Get Wrapper Width <===//
+                    let image_width = element.clientWidth || element.parentNode.clientWidth;
                     //===> Create Image <===//
-                    if(!element.querySelector(':scope > img')) Phenix(element).insert('prepend',`<img src="${src}" alt="${alt}" class="px-media-img" loading="lazy" />`);
-                    else element.querySelector(':scope > img').setAttribute('loading', 'lazy');
+                    if(!element.querySelector(':scope > img')) Phenix(element).insert('prepend',`<img src="${src}" alt="${alt}" width="${image_width}" class="px-media-img" loading="lazy" />`);
+                    //===> Perpare the Exisiting image <===//
+                    else {
+                        element.querySelector(':scope > img').setAttribute('loading', 'lazy');
+                        element.querySelector(':scope > img').setAttribute('width', image_width);
+                    }
+                    //===> Set Height for SEO <===//
+                    // let image_height = element.querySelector(':scope > img').clientHeight;
+                    // element.querySelector(':scope > img').setAttribute("height", image_height);
                     //===> Mark as Done <===//
                     mediaDone = true;
                 }

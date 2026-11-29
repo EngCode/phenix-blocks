@@ -1,13 +1,171 @@
 /**======> Reference By Comment <======
  * ===> 01 - Phenix Object
 */
-
-/*====> Phenix JS <====*/
-import Phenix from "..";
+/*====> Import Phenix <====*/
+import Phenix, { PhenixElements } from "..";
 declare var wp:any, PDS_WP_KEY:any, window:any;
+declare var noUiSlider: any;
+
+/*====> Phenix Blocks Script <====*/
+if (PhenixElements) PhenixElements.prototype.init = function (scripts?:[]) {
+    //===> Activate Lazyloading <===//
+    Phenix(document).lazyLoading();
+
+    //===> Smooth Scroll <====//
+    Phenix('a.smooth-scroll, .smooth-scroll a[href*="#"]').forEach((link:HTMLElement) => {
+        // let hasFunction = Phenix(link).ancestor('.px-tabs') || Phenix(link).ancestor('.scrollspy-menu');
+        // if (!hasFunction) 
+        Phenix(link).smothScroll();
+    });
+
+    Phenix(".go-up-btn").on("click", isClicked => window.scrollTo({top: 0,left: 0,behavior: "smooth",}));
+
+    /*====> Add Data Options to un-reachable Elements <====*/
+    Phenix(`[data-add-options]`).forEach((element:HTMLElement) => {
+        //===> Get Data Options <====//
+        let dataOptions = JSON.parse(element.getAttribute('data-add-options'));
+        //===> Add Data Options the Elements <====//
+        Object.entries(dataOptions).forEach(([selector, options]) => {
+            //===> Get Selector <====//
+            element.querySelectorAll(`.${selector}`).forEach((item:HTMLElement) => {
+                //===> Add Data Options to Elements <====//
+                Object.entries(options).forEach(([attribute, value]) => item.setAttribute(`${attribute}`, value));
+            });
+        });
+    });
+
+    //===> Move Elements to Sibling Grid <===//
+    Phenix('.move-to-grid').forEach(element => {
+        let grid_element = Phenix(element).siblings('.row')[0];
+        Phenix(grid_element).insert("append", element);
+    });
+
+    //===> Move Elements to Sibling Grid <===//
+    Phenix('.move-to-grid-before').forEach(element => {
+        let grid_element = Phenix(element).siblings('.row')[0];
+        Phenix(grid_element).insert("prepend", element);
+    });
+
+    //===> Move Header <===//
+    const main_header = document.querySelector('.main-header'),
+          header_holder:HTMLElement = document.querySelector('#header-holder');
+
+    //====> Header Holders <====//
+    if (main_header) {
+        //===> Define Sticky Wrapper <===//
+        let sticky_wrapper:HTMLElement;
+        //===> Check for Header Holder <===//
+        if (header_holder) {
+            //===> Wrap Header <===//
+            Phenix(header_holder).insert('prepend', '<div class="header-sticky-wrapper"></div>');
+            //===> Get Sticky Wrapper <===//
+            sticky_wrapper = header_holder.querySelector('.header-sticky-wrapper');
+        }
+        //===> Wrap the Header <===//
+        else {
+            Phenix(main_header).insert('before', '<div class="header-sticky-wrapper"></div>');
+            //===> Get Sticky Wrapper <===//
+            sticky_wrapper = main_header.parentElement.querySelector('.header-sticky-wrapper');
+        }
+
+        //===> Prepend Header <===//
+        sticky_wrapper.prepend(main_header);
+        //===> add Dynamic Holder Height <===//
+        sticky_wrapper.style.height = `${sticky_wrapper.clientHeight}px`;
+    }
+
+    //===> Audio Player [Testimonials] <===//
+    if (document.querySelector('[data-audio]') || document.querySelector('.audio-trigger')) {
+        //====> Audio Buttons <====//
+        Phenix(document).audioTrigger('button[data-audio], .audio-trigger');
+    }
+
+    //===> Sticky Elements <====//
+    Phenix("[data-sticky], .main-header.position-st").sticky({into: 0});
+
+    //====> Sliders <====//
+    Phenix('.px-slider:not([data-is-navigation])').slider();
+
+    //====> Tabs <====//
+    Phenix('.px-tabs').tabs();
+    
+    //====> Popups <====//
+    Phenix('.px-modal').popup();
+
+    //====> Activate Select <====//
+    Phenix('select.px-select').forEach((select:HTMLElement) => {
+        if (!select.querySelector('option')) Phenix(select).insert('prepend', `<option value="" selected>${select.getAttribute('data-placeholder') || 'Default'}</option>`);
+        Phenix(select).select();
+    });
+
+    //===> Unlocated Menu fallback style. <===//
+    Phenix('.px-navigation > div.reset-list').forEach((element:HTMLElement) => {
+        //===> Define Elements <===//
+        let parent:any = Phenix(element).ancestor(".px-navigation"),
+            classNames = element.classList,
+            children  = element.childNodes;
+
+        //===> Move Children <===//
+        children.forEach((child:any) => {
+            parent.appendChild(child);
+            //===> Move Classnames <===//
+            classNames.forEach((className:string) => child.classList.add(className));
+        });
+
+        //===> Remove Element <===//
+        element.remove();
+    });
+
+    //===> Megamenu Hooks <===//
+    Phenix(".pds-megamenu").forEach((menu:HTMLElement) => {
+        //===> Get Elements <====//
+        const id = menu.getAttribute('id');
+        const menu_item = document.querySelector(`.mgh-${id}`);
+        //===> Get the Menu Item <===//
+        Phenix(menu_item).insert('append', menu);
+    });
+
+    //===> Phenix Menu <===//
+    Phenix('.px-navigation').menu();
+
+    //====> Multimedia <====//
+    Phenix('.px-media').multimedia({lazyloading: true});
+
+    //====> Phenix Uploader <====//
+    Phenix('.px-uploader').uploader();
+
+    //====> Dropdown Buttons <====//
+    Phenix('.px-dropdown').dropdown();
+
+    //====> Progress <====//
+    Phenix('.px-progress').progress({lazyloading: true});
+
+    //====> Global Accordion <====//
+    Phenix('.px-accordion:not(.custom-accordion) .accordion-btn').collapse({
+        related : true,
+        parent  : '.px-accordion',
+        target  : '.accordion-content',
+    });
+
+    //===> Animations <===//
+    Phenix('[data-animation], .px-animate, [data-lazy-group]').animations({animateCSS: ["all"]});
+
+    //====> Build Timer's <====//
+    Phenix('.px-timer').timer({type: "countdown"});
+
+    //===> .Scrollspy. <===//
+    Phenix(".scrollspy-menu").scrollSpy();
+
+    //===> .Others. <===//
+    Phenix(document).utilities();
+}
 
 /*====> D.O.M is Ready ? <====*/
-Phenix(document).on("DOMContentLoaded", (loaded) => {
+if (Phenix) Phenix(document).on("DOMContentLoaded", (loaded) => {
+    //====> Edit/Admin Define <====//
+    const isAdmin  = document.body?.classList?.contains('wp-admin');
+    const isEditor = document.querySelector("#site-editor") || document.querySelector('body[class*="editor"]');
+
     //===> Contact Form 7 Fixes <===//
     const fixCF7 = () => {
         //====> Forms Validation <====//
@@ -93,7 +251,7 @@ Phenix(document).on("DOMContentLoaded", (loaded) => {
                         //===> Redirect to Success <===//
                         const sourceParameter = window.location.href.replace(PDS_WP_KEY.site, '');
                         const successSlug = form.querySelector('[name="success_slug"]')?.value || 'success';
-                        window.location.href = `${PDS_WP_KEY.site ? PDS_WP_KEY.site + `/${successSlug}/?source=${sourceParameter}` : `/${successSlug}/?source=${sourceParameter}`}`;
+                        window.location.href = `${PDS_WP_KEY.site ? PDS_WP_KEY.site + `/${successSlug}}` : `/${successSlug}`}`;
                     }).catch(error => {
                         //===> Show Error Message <===//
                         Phenix(document).notifications({
@@ -133,9 +291,6 @@ Phenix(document).on("DOMContentLoaded", (loaded) => {
         //====> Create Placeholder Keywords <=====//
         let pds_meta_description = document.querySelector('.entry-content p:first-of-type')?.textContent.substring(0, 160);
 
-        //====> Check for Headline Level 1 <====//
-        if(!document.querySelector('h1')) Phenix('.main-header').insert('append', `<h1 class="hidden">${document.title}</h1>`);
-
         //====> S.E.O : Missing Meta <====//
         if (!document.head.querySelector('meta[name="description"]')) Phenix(document.head).insert('append', `<meta name="description" content="${pds_meta_description}">`);
 
@@ -174,9 +329,6 @@ Phenix(document).on("DOMContentLoaded", (loaded) => {
         });
     };
 
-    const isEditor = document.querySelector("#site-editor") || document.querySelector('body[class*="editor"]');
-    const isAdmin  = document.body?.classList?.contains('wp-admin');
-
     /*====> Unblock Fonts <====*/
     Phenix('#fontawesome-css, #pds-icons-css, #pds-cfont-css, #theme-style-css, #phenix-css, #pds-primary-font-css, #pds-secondary-font-css, #pds-style-font-css').forEach((style:HTMLElement) => style.setAttribute('media', 'all'));
 
@@ -204,17 +356,12 @@ Phenix(document).on("DOMContentLoaded", (loaded) => {
 
     /*====> for Admin Panel <====*/
     else if (isAdmin && !isEditor) {
-        //===> Fix Tables Style <===//
-        Phenix('.wp-list-table .column-date, .wp-list-table .column-author').forEach((dateColumn:HTMLElement) => {
-            dateColumn.classList.add('tx-nowrap');
-            dateColumn.innerHTML = dateColumn.innerHTML.replace('<br>', ' ');
-        });
-
-        //===> Fix Tables Style <===//
-        Phenix('.wp-list-table .row-actions span').forEach((spanLink:HTMLElement) => spanLink.innerHTML = spanLink.innerHTML.replace('|', ''));
-        
-        //===> Run Scripts <===//
-        Phenix(document).init();
+        //====> Tabs <====//
+        Phenix('.px-tabs').tabs();
+        //====> Dropdown Buttons <====//
+        Phenix('.px-dropdown').dropdown();
+        //===> .Others. <===//
+        Phenix(document).utilities('form, other');
     }
 
     /*====> for Block Editor <====*/
@@ -222,9 +369,6 @@ Phenix(document).on("DOMContentLoaded", (loaded) => {
         //====> Disable Links <====//
         Phenix('.editor-styles-wrapper a[href]').on('click', clicked => clicked.preventDefault(), true);
     }
-
-    /*====> for Block Editor and Admin <====*/
-    else if (isEditor || isAdmin) {}
 });
 
 //===> Create WP Uploader <===//
@@ -262,3 +406,7 @@ window.PxWpUploader = isClicked => {
     //===> Open the Popup <===//
     isClicked.target.mediaPopup.open();
 };
+
+
+//====> Fixing [Document does not have a main landmark.] <====//
+document.querySelector(".entry-content")?.setAttribute("role", "main");

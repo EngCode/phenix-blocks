@@ -11,6 +11,7 @@
 import Phenix, { PhenixElements } from "..";
 /*====> Splide JS for The Slider Core <====*/
 declare var Splide: any;
+declare var window: any;
 
 /*====> Phenix Slider <====*/
 PhenixElements.prototype.slider = function (options?:{
@@ -88,11 +89,8 @@ PhenixElements.prototype.slider = function (options?:{
             if (modalTriggers.length > 0) Phenix('.px-modal').popup();
             
             //====> Audio Buttons <====//
-            const audioTriggers = slider.querySelectorAll("button[data-audio]");
-            if (audioTriggers.length > 0) Phenix(document).audioTrigger(audioTriggers);
-
-            //===> Quick View Popup <===//
-            // Phenix(".px-product-quick-view[data-modal='quick-view-modal']").pds_quick_view();
+            // const audioTriggers = slider.querySelectorAll("button[data-audio]");
+            // if (audioTriggers.length > 0) audioTriggers.forEach(button => Phenix(document).audioTrigger(button));
         };
 
         //====> Slider Creator <=====//
@@ -197,7 +195,6 @@ PhenixElements.prototype.slider = function (options?:{
             } : ''; 
             //===> Large Screens <===//
             inline('data-lg') ? breakpoints[1170] = {
-                // drag: drag && drag === 'true' || drag && drag === '1' ? true : false,
                 perPage: inline('data-lg') || items,
                 height: height || verticalFix(inline('data-lg') || items, direction, slider_list),
             } : '';
@@ -220,7 +217,7 @@ PhenixElements.prototype.slider = function (options?:{
             if (typeof(pagination) === "string") {
                 pagination !== "1" ? pagination_class = pagination : null;
             }
-
+            console.log("Checking new opsx");
             //====> Slider to Splide <====//
             let slider_options:any = {
                 type : type,
@@ -243,10 +240,17 @@ PhenixElements.prototype.slider = function (options?:{
                 waitForTransition: waitForTransition && waitForTransition === 'false' || waitForTransition && waitForTransition === '0' ? false : true,
                 
                 //====> Static Options <====//
-                snap: true,
-                rewindSpeed: 1000,
-                rewindByDrag: true,
+                // snap: true,
+                // rewindSpeed: 1000,
+                // rewindByDrag: true,
                 
+                drag: true,
+                noDrag: 'a, button, .clickable, .btn',
+                dragMinThreshold: {
+                    mouse: 4,
+                    touch: 10,
+                },
+
                 //====> .Sniping Sliding. <====//
                 wheel: wheel, //===> Enable Wheel Sliding
                 wheelSleep: wheelSleep, //===> Time to Disable the Scroll before next slide
@@ -261,9 +265,9 @@ PhenixElements.prototype.slider = function (options?:{
                 heightRatio: heightRatio,
 
                 //====> Accessibility <====//
-                role: 'slider',
-                label: 'Slider',
-                labelledby: 'slider-label',
+                // role: 'group',
+                // label: 'Slider Carousel',
+                // labelledby: 'slider-label',
 
                 //====> Classes <====//
                 classes: {
@@ -367,6 +371,10 @@ PhenixElements.prototype.slider = function (options?:{
                 current_slider.track?.classList.add('mounted');
             }
         };
+
+        //====> Add to Global Sliders <====//
+        window.sliders = window.sliders || [];
+        window.sliders.push(the_slider);
 
         //====> Intersection Sliders <====//
         if (current_slider.intersection) {

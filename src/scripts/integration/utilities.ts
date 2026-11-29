@@ -199,67 +199,6 @@ PhenixElements.prototype.utilities = function (options?:{
         if (!toTopHook) toTopHook = document.querySelector('.main-header + *');
         if (toTopHook && !toTopHook.id) toTopHook.id = 'to-top-hook';
     }
-    
-    //====> Dynamic Word Coloring <====//
-    if (type.includes("text") || type === "all") {
-        //===> Dynamic Colors Variants for Elements Shadow <===//
-        Phenix("[class*='bx-shadow-gls'], .pds-sc-props").forEach((element:HTMLElement) => {
-            //====> Color Transformer <====//
-            const transformColor = (color: string, amount: number) => {
-                let rgb = color.match(/\d+/g).map(Number);
-                if (rgb.length > 4) rgb.splice(-(rgb.length - 3));
-                return rgb.map(c => Math.max(0, Math.min(255, c + amount))).join(', ');
-            };
-
-            //====> Color Contrast Checker <====//
-            const isLightOrDark = (color:string) => {
-                //===> get Colors Range <====//
-                let all = color.split(','),
-                    r = parseInt(all[0]), g = parseInt(all[1]), b = parseInt(all[2]);
-                //===> Calculate the luminance of the color <===//
-                let luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-                //===> Return 'light' or 'dark' based on the luminance <===//
-                return luminance;
-            }
-
-            //====> get the Background Color <====//
-            let bgColor = window.getComputedStyle(element).backgroundColor,
-                bgImage = window.getComputedStyle(element).backgroundImage,
-                darkerRgb:any = "0,0,0",
-                lighterRgb:any = "255,255,255";
-
-            //====> Check if has Background Gradient <====//
-            if (bgImage && bgImage.includes('gradient') && bgImage.match(/gradient\((.*?)\)/)) {
-                //===> Check for gradient Match colors <===//
-                let colors = [];
-
-                //===> Get Colors <===//
-                bgImage.match(/rgb\(\d{1,3}, \d{1,3}, \d{1,3}\)/g).forEach((color:string) => {
-                    colors.push(color.replace('rgb', '').replace('(', '').replace(')', ''));
-                });
-
-                //===> Get the colors from the gradient <===//
-                const colorOne = isLightOrDark(colors[colors.length - 1]),
-                    colorTwo = isLightOrDark(colors[0]);
-
-                //===> Set the Colors <===//
-                darkerRgb  = transformColor(colorOne < colorTwo ? colors[colors.length - 1] : colors[0], -95);
-                lighterRgb = transformColor(colorOne > colorTwo ? colors[colors.length - 1] : colors[0], 95);
-            }
-
-            //====> Check if has Background Color <====//
-            else if (bgColor) {
-                //====> Create a darker shade by subtracting 90 from each color component <====//
-                darkerRgb = transformColor(bgColor, -95);
-                //====> Create a lighter shade by adding 80 to each color component <====//
-                lighterRgb = transformColor(bgColor, 95);
-            }
-
-            //====> Add the Colors to the CSS Properties <====//
-            element.style.setProperty('--shadow-color-dark', darkerRgb);
-            element.style.setProperty('--shadow-color-light', lighterRgb);
-        });
-    }
 
     //====> icons List <====//
     if (type.includes("icons") || type === "all") Phenix('.icons-list').forEach((list:HTMLElement) => {
@@ -284,16 +223,12 @@ PhenixElements.prototype.utilities = function (options?:{
         //====> Images SEO/Performance <====//
         Phenix('img').forEach((img:any) => {
             //===> Get Image Data <===//
-            let img_width = img.getAttribute('width') || img.style.width || img.clientWidth,
-                img_height = img.getAttribute('height') || img.style.height || img.clientHeight,
+            let img_width = img.getAttribute('width'),
                 parent_width = img.parentNode.clientWidth;
-                // parent_height = Phenix(img.parentNode).height();
 
             //===> Set Width and Height <===//
-            setTimeout(() => {
-                if (!img_width && parent_width > 0)  img.setAttribute('width', `${parent_width}`);
-                // if (!img_height && parent_height > 0) img.setAttribute('height', `${parent_height}`);
-            }, 1500);
+            if (!img_width && parent_width > 0) img.setAttribute('width', `${parent_width}`);
+            // if (!img_height && parent_height > 0) img.setAttribute('height', `${parent_height}`);
 
             //===> Alternative Text <===//
             if (!img.getAttribute('alt') || img.getAttribute('alt') === "") {
@@ -305,10 +240,11 @@ PhenixElements.prototype.utilities = function (options?:{
         Phenix('a:not([title]):empty, button:not([title]):empty, a:not([title]), button:not([title])').forEach((link:any) => {
             //===> Text Checker <===//
             let text = link.getAttribute('data-title') || "";
+            let child = link.querySelectorAll('*')?.[0];
 
             //===> Get Text <===//
-            if (!link.querySelector('*') && link.textContent) text = link.textContent.trim();
-            else text = link.querySelector('h2')?.textContent || link.querySelector('h3')?.textContent || link.querySelector('h4')?.textContent || '';
+            if (link.textContent) text = link.textContent.trim();
+            else text = child?.textContent || child?.getAttribute('title') || "";
 
             //===> Alternative Text <===//
             if (!link.getAttribute('title') || link.getAttribute('title') === "") link.setAttribute('title', text);

@@ -51,9 +51,7 @@
 
             //===> Remove Sub Menu Items <===//
             $removable_sub = [
-                ['blocks-product-editor-for-woocommerce', 'pricing'],
-                ['blocks-product-editor-for-woocommerce', 'contact'],
-                ['blocks-product-editor-for-woocommerce', 'wp-support-forum'],
+                ['blocks-product-editor-for-woocommerce', 'wp-support-forum']
             ];
 
             foreach ($removable_sub as $item) { remove_submenu_page(...$item); }
@@ -128,6 +126,11 @@
             array('pds_woo_css', 'pds-admin', true),
             array('pds_woo_js', 'pds-admin', true),
             array('pds_woo_status', 'pds-admin', true),
+            array('pds_gfonts_api_key', 'pds-admin', true),
+            array('pds_enable_thumbnails_sizes', 'pds-admin', true),
+            array('pds_seo_image_dimensions', 'pds-admin', true),
+            array('pds_seo_image_alt', 'pds-admin', true),
+            array('pds_seo_link_titles', 'pds-admin', true),
 
             //===> Phenix Blocks <===//
             array('container_block', 'pds-admin', true),
@@ -267,7 +270,7 @@
             },
             //===> Editing Permission <===//
             "write_prem" => function () {
-                return current_user_can('manage_options');
+                return current_user_can('manage_options') && wp_verify_nonce($_SERVER['HTTP_X_WP_NONCE'] ?? '', 'wp_rest');
             },
             //===> Get Option Method <===//
             "get_method" => function($request) {
@@ -448,7 +451,9 @@
             $px_cdn_assets = WP_PLUGIN_DIR.'/pds-blocks/assets';
             if (get_option("pds_cdn") === "on") { $px_cdn_assets = "https://cdn.jsdelivr.net/gh/EngCode/pdb-assets/"; }
 
-            if (!get_option("countries_list")) {
+            if (!get_option("countries_list") && !get_transient('pds_countries_fetching')) {
+                //====> Set Transient to Prevent Concurrent Requests <====//
+                set_transient('pds_countries_fetching', true, 30);
                 //====> Get Countries JSON <====//
                 $countries_data = wp_remote_get($px_cdn_assets."/json/countries.json");
                 $countries_phone = wp_remote_get($px_cdn_assets."/json/countries-phones.json");
@@ -483,10 +488,14 @@
         
                     //===> Set Countries <===//
                     update_option("countries_list", $countries);
+                    //===> Clear Fetching Lock <===//
+                    delete_transient('pds_countries_fetching');
+                } else {
+                    //===> Clear Fetching Lock on Error <===//
+                    delete_transient('pds_countries_fetching');
                 }
             }
-        };
-
+        }
         add_action('pds_blocks_active', 'pds_countries_register');
     endif;
 

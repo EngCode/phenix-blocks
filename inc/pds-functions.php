@@ -75,17 +75,17 @@ if (!function_exists('pagination')) :
 		//===> Generate <===//
 		if(is_array($pages)) {
 			//===> List <===//
-			echo '<ul class="reset-list pagination '.$list_style.'">';
+			echo '<ul class="reset-list pagination ' . esc_attr($list_style) . '">';
 			//===> Pages Start <===//
 			foreach ($pages as $page) {
 				//===> if its the Current Page <===//
 				if (strpos($page, 'current') !== false) {
 					$page = str_replace("span", "a", $page);
-					echo "<li class='".$main_style." ".$active_btn."'>$page</li>";
+					echo "<li class='" . esc_attr($main_style) . " " . esc_attr($active_btn) . "'>" . wp_kses_post($page) . "</li>";
 				}
 				//===> else other pages <===//
 				else {
-					echo "<li class='".$main_style." ".$normal_btn."'>$page</li>";
+					echo "<li class='" . esc_attr($main_style) . " " . esc_attr($normal_btn) . "'>" . wp_kses_post($page) . "</li>";
 				}
 			}
 			//===> Pages End <===//
@@ -210,16 +210,16 @@ if (!function_exists('pds_get_theme_parts_select')) :
         echo '<select class="form-control tx-capitalize" name="theme-part" title="Template Part" style="max-width:unset;">';
             foreach (array_reverse($Files_List) as $key => $value) {
                 if (is_array($value)) {
-                    echo '<optgroup label="'.$key.'">';
+                    echo '<optgroup label="' . esc_attr($key) . '">';
                         foreach ($value as $key2 => $value2) {
                             $value2 = str_replace(".php", "",$value2);
-                            echo '<option value="'.$key.'/'.$value2.'">'.str_replace("-", " ",$value2).'</option>';
+                            echo '<option value="' . esc_attr($key.'/'.$value2) . '">' . esc_html(str_replace("-", " ",$value2)) . '</option>';
                         }
                     echo '</optgroup>';
                 } else {
                     $value = str_replace(".php", "",$value);
                     $value = str_replace("_", "", $value);
-                    echo '<option value="'.$value.'">'.str_replace("-", " ",$value).'</option>';
+                    echo '<option value="' . esc_attr($value) . '">' . esc_html(str_replace("-", " ",$value)) . '</option>';
                 }
             }
         echo '</select>';

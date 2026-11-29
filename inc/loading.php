@@ -5,23 +5,23 @@
     $background = $loading_opts["background"];
     if(!isset($loading_opts["size"])) { $loading_opts["size"] = "3.5rem"; };
 ?>
-<div class="px-page-loader" style="position: fixed; top:0; left:0; z-index: 999999999; width: 100vw; height: 100vh; background: <?php if($background) {echo $background;} else { echo 'var(--body-bg)'; } ?>; text-align: center;">
+<div class="px-page-loader" style="position: fixed; top:0; left:0; z-index: 999999999; width: 100vw; height: 100vh; background: <?php if($background) {echo esc_attr($background);} else { echo 'var(--body-bg)'; } ?>; text-align: center;">
     <!-- Content Box -->
     <div class="content-box" style="position: absolute; top: 50%; left: 50%; transform: translateX(-50%) translateY(-50%)">
         <!-- Spinner -->
         <?php if (isset($loading_opts["type"]) && $loading_opts["type"] == "image") : ?>
-            <img class="spinner" src="<?php echo $loading_opts["image"]; ?>" alt="<?php echo __('Loading', "pds-blocks");?>" style="width:<?php echo $loading_opts["size"]; ?>; height: auto!important" />
+            <img class="spinner" src="<?php echo esc_url($loading_opts["image"]); ?>" alt="<?php echo esc_html__('Loading', "pds-blocks");?>" style="width:<?php echo esc_attr($loading_opts["size"]); ?>; height: auto!important" />
         <?php 
             elseif (isset($loading_opts["type"]) && $loading_opts["type"] == "code") :
-                echo $loading_opts["code"]; 
+                echo wp_kses_post($loading_opts["code"]); 
             endif;
         ?>
         <!-- Paragraph -->
         <?php if (isset($loading_opts["showText"]) && $loading_opts["showText"] == "on") : ?>
-        <p style="margin-bottom: 0; font-size: 1rem; padding: 0.625rem 0.313rem;"><?php echo $loading_opts["text"]; ?></p>
+        <p style="margin-bottom: 0; font-size: 1rem; padding: 0.625rem 0.313rem;"><?php echo esc_html($loading_opts["text"]); ?></p>
         <?php endif; ?>
         <!-- Progress Bar -->
-        <?php if (isset($loading_opts["showProgressBar"]) && $loading_opts["showProgressBar"] == "on") : ?>
+        <?php if (isset($loading_opts["progressBar"]) && $loading_opts["progressBar"] == "on") : ?>
         <div class="progress" data-value="0"></div>
         <?php endif; ?>
     </div>
@@ -43,7 +43,7 @@
         if(phenixJsScript && phenixJsScript.hasAttribute("async")) phenixJsScript.removeAttribute('async');
     
         //===> Progress Bar Percentage <===//
-        <?php if (isset($loading_opts["showProgressBar"]) && $loading_opts["showProgressBar"] == "on") : ?>
+        <?php if (isset($loading_opts["progressBar"]) && $loading_opts["progressBar"] == "on") : ?>
         const progressBar = document.querySelector('.px-page-loader .progress');
         const progressPercentage = document.querySelector('.px-page-loader .progress::after');
         let progressWidth = 0;
@@ -54,20 +54,16 @@
     
         //===> When Loading is Complete <===//
         window.addEventListener('DOMContentLoaded', (loaded) => {
-            //===> WP7 Hacks <===//
-            const isFormProcessing = window.location.hash.substr(1).includes('wpcf7-');
-            const theForm = document.querySelector(`#${window.location.hash.substr(1) || 'xx'}`);
-    
-            //===> Keep Loading for Forms Submit <====//
-            if (isFormProcessing && theForm && !theForm.classList.contains('failed')) {
-                Phenix('.px-page-loader p')[0].innerHTML = "please wait your data is being processed.";
-            } else {
-                //===> Add the Last 10% of progress before hiding the loader <===//
-                <?php if (isset($loading_opts["showProgressBar"]) && $loading_opts["showProgressBar"] == "on") : ?>
-                progressBar.style.setProperty('--width', `100%`);
-                progressBar.setAttribute('data-value', `100%`);
-                <?php endif; ?>
-    
+            //===> Add the Last 10% of progress before hiding the loader <===//
+            let delayLoader = 0;
+
+            <?php if (isset($loading_opts["progressBar"]) && $loading_opts["progressBar"] == "on") : ?>
+            progressBar.style.setProperty('--width', `100%`);
+            progressBar.setAttribute('data-value', `100%`);
+            delayLoader = 500;
+            <?php endif; ?>
+
+            setTimeout(() => {
                 //===> Hide Loader with Circular Effect <===//
                 const pxLoader = document.querySelector('.px-page-loader');
                 //===> Add Hide Effect <===//
@@ -83,20 +79,19 @@
                         pxLoader.removeEventListener('transitionend', pxHideHandler);
                     }
                 });
-            }
+            }, delayLoader);
         });
             
         //===> Page Transition: Before Leaving the Page <===//
         window.addEventListener('beforeunload', (isLeaving) => {
-            //===> WP7 Hacks for Contact Form 7 <===//
-            const isFormProcessing = window.location.hash.substr(1).includes('wpcf7-');
-            const theForm = document.querySelector(`#${window.location.hash.substr(1) || 'xx'}`);
-    
-            //===> Cancel Loading Showup <===//
-            if (isFormProcessing && theForm && !theForm.classList.contains('failed')) return;
-
             //===> Show Loader with Circular Effect <===//
             const pxLoader = document.querySelector('.px-page-loader');
+            const progressBar = document.querySelector('.px-page-loader .progress');
+            //===> Reset Progress Bar <===//
+            <?php if (isset($loading_opts["progressBar"]) && $loading_opts["progressBar"] == "on") : ?>
+            progressBar.style.setProperty('--width', `0%`);
+            progressBar.setAttribute('data-value', `0%`);
+            <?php endif; ?>
             //===> Show Loader <===//
             pxLoader.style.display = '';
             //===> Add Show Effect <===//
@@ -114,7 +109,7 @@
         });
     
         //===> Progress Bar Timeloop <===//
-        <?php if (isset($loading_opts["showProgressBar"]) && $loading_opts["showProgressBar"] == "on") : ?>
+        <?php if (isset($loading_opts["progressBar"]) && $loading_opts["progressBar"] == "on") : ?>
         const interval = setInterval(() => {
             //===> Increase Progress Width <===//
             progressWidth += 1;
@@ -122,7 +117,7 @@
             progressBar.style.setProperty('--width', `${progressWidth}%`);
             progressBar.setAttribute('data-value', `${progressWidth}%`);
             //===> Stop Timeloop After 90% <===//
-            if (progressWidth >= 90) clearInterval(interval);
+            if (progressWidth >= 99) clearInterval(interval);
         }, 10);
         <?php endif; ?>
     </script>

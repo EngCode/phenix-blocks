@@ -76,19 +76,45 @@ function px_query_render($block_attributes, $content) {
     /*===> Check for Search Query <===*/
     if (isset($query['s'])) {
         //===> if Search is Enable <===//
-        if ($query['s'] === true && wp_verify_nonce($_GET['s'], "posts-query")) {
+        if ($query['s'] === true) {
             //===> Get Search Keywords <===//
-            $query['s'] = $_GET["s"];
+            $query['s'] = sanitize_text_field($_GET["s"] ?? '');
 
             //===> Get the Post Type <===//
             if (isset($_GET["post_type"])) {
-                $query['post_type'] = $_GET["post_type"];
+                $query['post_type'] = sanitize_text_field($_GET["post_type"]);
             }
 
             //===> Set Default Type <===//
             else if (!isset($query['post_type']) || empty($query['post_type'])) {
                 $query['post_type'] = "post";
             };
+
+            //===> Generate Taxonomies from the URL <===//
+            if (!isset($query['tax_query'])) {
+                $query['tax_query'] = array('relation' => 'AND');
+            }
+
+            //===> for Each Taxonomy of the Post Type <===//
+            foreach (get_object_taxonomies($query['post_type']) as $taxonomy) {
+                //===> Skip Taxonomies Not Present in the URL <===//
+                if (!isset($_GET[$taxonomy]) || $_GET[$taxonomy] === '') continue;
+
+                //===> Support Comma Separated & Array Params <===//
+                $url_terms = is_array($_GET[$taxonomy]) ? $_GET[$taxonomy] : array_map('trim', explode(',', $_GET[$taxonomy]));
+                $url_terms = array_values(array_filter($url_terms, function($term) { return $term !== ''; }));
+
+                //===> Add the Taxonomy to the Query <===//
+                if (count($url_terms) > 0) {
+                    $query['tax_query'][] = array(
+                        'terms' => $url_terms,
+                        'operator' => 'IN',
+                        'field' => 'slug',
+                        'taxonomy' => $taxonomy,
+                        'include_children' => true,
+                    );
+                }
+            }
         }
         //===> if its Disable Delete the Prop <===//
         else { unset($query['s']); }

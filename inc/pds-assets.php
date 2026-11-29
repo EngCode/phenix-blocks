@@ -27,11 +27,11 @@ if (!function_exists('phenix_core')) :
     //=====> Phenix Assets [Head] <=====//
     function phenix_core () {
         //====> define props <====//
-        $version = PDS_BLOCKS_VERSTION;
+        $version = PDS_BLOCKS_VERSION;
         $assets_url = plugin_dir_url(__DIR__)."assets/";
 
         //====> Check for CDN Option for the Core JS/CSS <====//
-        if (get_option('pds_cdn') && get_option('pds_cdn') == "on") {
+        if (get_option('pds_cdn') && get_option('pds_cdn') === "on") {
             $assets_url = "https://cdn.jsdelivr.net/gh/EngCode/phenix-blocks@latest/assets/";
         }
 
@@ -74,9 +74,8 @@ if (!function_exists('phenix_core')) :
 
     add_action('wp_enqueue_scripts', 'phenix_core');
     add_action('enqueue_block_assets', 'phenix_core');
-    add_action('enqueue_block_editor_assets', 'phenix_core');
     //===> Include Phenix Core in the Plugin Page <===//
-    if (get_option('pds_admin_style') && is_admin() && isset($_GET['page']) && strpos($_GET['page'], 'pds-') !== false) {
+    if (get_option('pds_admin_style') && is_admin() && isset($_GET['page']) && strpos($_GET['page'], 'pds-') !== false || isset($_GET["taxonomy"])) {
         add_action('admin_enqueue_scripts', 'phenix_core');
     }
 endif;
@@ -95,10 +94,30 @@ if (!function_exists('phenix_assets')) :
         $final_files = array();
         $assets_url = plugin_dir_url(__DIR__)."assets/";
         $icons_font  = get_option("pds_icon_font");
+        
+        // Default to Font Awesome v7 Free if not set
+        if (empty($icons_font)) {
+            $icons_font = "fontawesome-7-free";
+        }
+        
+        // Migrate old icon font values to new naming (remove pro, default to free)
+        if ($icons_font === 'fontawesome-5') {
+            $icons_font = 'fontawesome-5-free';
+        } else if ($icons_font === 'fontawesome-6') {
+            $icons_font = 'fontawesome-6-free';
+        } else if ($icons_font === 'fontawesome-5-pro') {
+            $icons_font = 'fontawesome-5-free';
+        } else if ($icons_font === 'fontawesome-6-pro') {
+            $icons_font = 'fontawesome-6-free';
+        } else if ($icons_font === 'fontawesome-7-pro') {
+            $icons_font = 'fontawesome-7-free';
+        } else if ($icons_font === 'ui-icons') {
+            $icons_font = 'ui-icons-straight';
+        }
         $fonts_list  = (array) get_option("pds_fonts");
 
         //====> Check for CDN Option for the Core JS/CSS <====//
-        if (get_option('pds_cdn') && get_option('pds_cdn') == "on") {
+        if (get_option('pds_cdn') && get_option('pds_cdn') === "on") {
             $assets_url = "https://cdn.jsdelivr.net/gh/EngCode/phenix-blocks@latest/assets/";
         }
 
@@ -115,8 +134,9 @@ if (!function_exists('phenix_assets')) :
             "ge-ss-two",
             "palsam-arabic",
             "palsam-arabic-cursive",
-            "ping-ar",
-            "Bahij-TheSansArabic-Bold"
+            "PingAR",
+            "Bahij-TheSansArabic-Bold",
+            "SpaceColony"
         ];
 
         //===> Style Font Fallback <===//
@@ -141,7 +161,7 @@ if (!function_exists('phenix_assets')) :
             //===> Define the Font File <===//
             if (is_array($fonts_list) && in_array($value, $custom_fonts, true)) {
                 $final_files[$key] = $assets_url. 'webfonts/'.$value.'.css';
-            } else if (get_option('pds_gfonts') == "on") {
+            } else if (get_option('pds_gfonts') === "on") {
                 $final_files[$key] = 'https://fonts.googleapis.com/css2?family='.str_replace(" ", "+", $value).':wght@100;200;300;400;500;600;700;800;900&display=swap';
             }
 
@@ -152,26 +172,33 @@ if (!function_exists('phenix_assets')) :
         }
 
         //===> Validate and Clean-up Files Names from Spaces and replace it with dash (-) <===//
-        $final_files['icons_name'] = str_replace("-", " ", $icons_font);
         $final_files['primary_name'] = ucwords(str_replace("-", " ", $prim_font));
         $final_files['secondary_name'] = ucwords(str_replace("-", " ", $sec_font));
         $final_files['style_name'] = ucwords(str_replace("-", " ", $style_font));
 
-        //===> Fix Fontawesome Family Name <===//
-        if (strpos($current_fonts['icon'], "fontawesome") !== false) {
-            //====> Filter Icons-Font Name <====//
-            $final_files['icons_name'] = str_replace("fontawesome", "Font Awesome", $final_files['icons_name']);
-
-            //===> Check if the Font is Pro Family and fix it <===//
-            if (strpos($current_fonts['icon'], "pro") === false) {
-                $final_files['icons_name'] = $final_files['icons_name']." Pro";
-                $final_files['icons_name'] = ucwords(str_replace("free", "pro", $final_files['icons_name']));
+        //===> Icon Font Name & Path <===//
+        if ($icons_font === "none") {
+            $final_files['icons_name'] = "none";
+            $final_files['icons_font'] = false;
+        } else {
+            // Build display name
+            $final_files['icons_name'] = str_replace("-", " ", $icons_font);
+            
+            // Fix display name based on font family
+            if (strpos($icons_font, "fontawesome") !== false) {
+                $final_files['icons_name'] = str_replace("fontawesome", "Font Awesome", $final_files['icons_name']);
+                $final_files['icons_name'] = ucwords($final_files['icons_name']);
+            } else if ($icons_font === "ui-icons-straight") {
+                $final_files['icons_name'] = "UI Icons Straight";
+            } else if ($icons_font === "ui-icons-rounded") {
+                $final_files['icons_name'] = "UI Icons Rounded";
+            } else {
+                $final_files['icons_name'] = ucwords($final_files['icons_name']);
             }
+            
+            // Build CSS file path (new naming keeps -free/-pro suffix)
+            $final_files['icons_font'] = $assets_url . 'webfonts/' . $icons_font . '.css';
         }
-
-        //===> Load Icon Font <===//
-        $icons_font = trim(preg_replace("/(-free|-pro)/i", "", $icons_font));
-        $final_files['icons_font'] = $assets_url. 'webfonts/'.$icons_font.'.css';
 
         //===> Return List of the Files <===//
         return $final_files;
@@ -179,7 +206,7 @@ if (!function_exists('phenix_assets')) :
 
     function pds_optimized_asset () {
         //====> Get the Assets Files <====//
-        $version = PDS_BLOCKS_VERSTION;
+        $version = PDS_BLOCKS_VERSION;
         $assets_files = phenix_assets();
 
         //===> Load Primary Font <===//
@@ -196,15 +223,8 @@ if (!function_exists('phenix_assets')) :
         }
 
         //===> Load Icons Font <===//
-        wp_enqueue_style('fontawesome', $assets_files['icons_font'], false, $version, 'screen and (min-width: 2500px)');
-
-        //===> Weird Fonts Names Fix <===//
-        if ($assets_files['primary_name'] === "Ping Ar") {
-            $assets_files['primary_name'] = "PingAR";
-        }
-
-        if ($assets_files['secondary_name'] === "Ping Ar") {
-            $assets_files['secondary_name'] = "PingAR";
+        if (!empty($assets_files['icons_font']) && $assets_files['icons_font'] !== false) {
+            wp_enqueue_style('fontawesome', $assets_files['icons_font'], false, $version, 'screen and (min-width: 2500px)');
         }
 
         //===> Set Font Css Settings <===//
@@ -244,13 +264,13 @@ add_filter( 'wp_resource_hints', function( $hints, $relation_type ) {
     //====> Pre-Connect Hints and DNS Prefetch Hints <====//
     if ('preconnect' === $relation_type || 'dns-prefetch' === $relation_type) {
         //====> Google Fonts <====//
-        if (get_option('pds_gfonts') == "on") {
+        if (get_option('pds_gfonts') === "on") {
             $hints[] = 'https://fonts.googleapis.com';
             $hints[] = 'https://fonts.gstatic.com';
         }
         
         //====> Pre-Connect to the cdn.jsdelivr.net URL <====//
-        if (get_option('pds_cdn') && get_option('pds_cdn') == "on") {
+        if (get_option('pds_cdn') && get_option('pds_cdn') === "on") {
             $hints[] = 'https://cdn.jsdelivr.net';
             $hints[] = 'https://cdn.jsdelivr.net';
         }
@@ -268,7 +288,7 @@ if (!function_exists('pds_admin_style') && is_admin()) :
     */
 
     function pds_admin_style($hook) {
-        $version = PDS_BLOCKS_VERSTION;
+        $version = PDS_BLOCKS_VERSION;
         //===> Global for Admin <===//
         if (is_rtl()) {
             wp_enqueue_style('pds-admin', plugin_dir_url(__DIR__).'assets/css/admin-rtl.css', array(), $version);
@@ -286,12 +306,23 @@ if (!function_exists('pds_admin_style') && is_admin()) :
 
         //===> Include Admin Script <===//
         wp_enqueue_script('phenix-admin-pages-script', plugin_dir_url(__DIR__).'admin/scripts.js', false, $version , true);
+
+        //===> Load Font Awesome Solid for Admin UI Icons <===//
+        wp_enqueue_style('font-awesome-solid', plugin_dir_url(__DIR__).'assets/webfonts/fontawesome-6-free.css', array(), $version);
     }
 
-    //===> Include Phenix Core in the Plugin Page <===//
+    //===> Include Phenix Core in the Plugin Pages / Editor <===//
+    add_action('enqueue_block_editor_assets', 'pds_admin_style');
     if (get_option('pds_admin_style') && is_admin() && isset($_GET['page']) && strpos($_GET['page'], 'pds-') !== false) {
         add_action('admin_enqueue_scripts', 'pds_admin_style');
     }
+
+    //===> Load Font Awesome Solid for Block Editor UI Icons <===//
+    function pds_block_editor_icons() {
+        $version = PDS_BLOCKS_VERSION;
+        wp_enqueue_style('font-awesome-solid', plugin_dir_url(__DIR__) . 'assets/webfonts/fontawesome-6-free.css', array(), $version);
+    }
+    add_action('enqueue_block_editor_assets', 'pds_block_editor_icons');
 endif;
 
 //====> Login Page Script <====//
@@ -303,7 +334,7 @@ if (!function_exists('pds_login_admin')) :
 	*/
     function pds_login_admin () {
         //===> Script <===//
-        include(dirname(__FILE__) . '/login-overwrite.php');
+        require_once(dirname(__FILE__) . '/login-overwrite.php');
     }
 
     // add_action('login_enqueue_scripts', 'pds_login_admin');
@@ -366,25 +397,17 @@ if (!function_exists('pds_loader_template')) :
         if(isset($theme_loading['theme']) && $theme_loading['theme'] == "on") {
             get_template_part('template-parts/loading');
         } else {
-            include(dirname(__FILE__) . '/loading.php');
+            require_once(dirname(__FILE__) . '/loading.php');
         }
 	}
 
 	add_action('wp_body_open', 'pds_loader_template');
 endif;
 
-//===> Phenix Backlinks <===//
-if (!function_exists('pds_copyrights_backlinks')) :
-    function pds_copyrights_backlinks() {
-        include(dirname(__FILE__) . '/backlinks.php');
-    }
-    // add_action('wp_footer', 'pds_copyrights_backlinks');
-endif;
-
 //===> Lightbox Template <===//
 if (!function_exists('pds_lightbox_template')) :
 	function pds_lightbox_template() {
-		include(dirname(__FILE__) . '/lightbox.php');
+		require_once(dirname(__FILE__) . '/lightbox.php');
 	}
 
 	add_action('wp_footer', 'pds_lightbox_template');

@@ -638,7 +638,7 @@ export class PhenixElements extends Array<HTMLElement | Record <string, any>> {
     /*====> Audio Trigger <=====*/
     audioTrigger = (trigger) => {
         //===> Check if the Trigger is HTML Element <===//
-        if (trigger instanceof HTMLElement) {
+        if (trigger) {
             //===> Define Objects <===//
             let audio_player:any = document.querySelector('#px-audio-player');
     
@@ -651,13 +651,15 @@ export class PhenixElements extends Array<HTMLElement | Record <string, any>> {
                 //=== Insert Player to the Document ===//
                 document.body.appendChild(audio_player);
             }
-    
-            //====> Audio Buttons <====//
-            Phenix(trigger).on('click', event => {
+
+            //===> Global Event Delegation <===//
+            Phenix(document).on("click", (event) => {
+                let button = event.target.closest("button[data-audio]");
+                if (!button) return;
+                
                 event.preventDefault();
                 //=== Get Data ===//
-                let button = event.target,
-                    audio_file = button.getAttribute('href') || button.getAttribute('data-audio');
+                let audio_file = button.getAttribute('href') || button.getAttribute('data-audio');
     
                 //=== Check if the Audio is Already Playing ===//
                 if (audio_player.getAttribute('src') === audio_file && !audio_player.paused) {
@@ -767,6 +769,24 @@ export default Phenix;
 (Phenix as any).PhenixElements = PhenixElements;
 (Phenix as any).px = Phenix;
 
+/*====> Plugin Registry <====*/
+(Phenix as any).plugins = new Map<string, Function>();
+
+//====> Register Plugin Method <====//
+(Phenix as any).register = (name: string, plugin: (Elements: typeof PhenixElements, px: typeof Phenix) => void) => {
+    //====> Check if the Plugin is Already Registered <====//
+    if ((Phenix as any).plugins.has(name)) return console.warn(`Phenix: plugin "${name}" already registered`);
+    //====> Register the Plugin <====//
+    plugin(PhenixElements, Phenix);
+    //====> Add the Plugin to the Registry <====//
+    (Phenix as any).plugins.set(name, plugin);
+};
+
+//===> Allow Extending Phenix Elements <====//
+(Phenix as any).extend = (method: string, fn: Function) => {
+  PhenixElements.prototype[method] = fn;
+};
+
 /*====> Import Methods <====*/
 import './features/get-info';   //==> Get Informations about elements
 import './features/viewport';   //==> Viewport Detection
@@ -799,27 +819,7 @@ import './integration/slider';    //==> Splide.js Slider
 import './integration/utilities'; //==> Phenix Utilities
 
 /*====> Integration WordPress <====*/
-import './integration/blocks';      //==> Front-end Blocks Scripts
 import './integration/wordpress';   //==> Wordpress Integration
-// import './integration/woocommerce'; //==> WooCommerce Integration
 
 /*====> Custom Scripts <====*/
 import './custom-scripts';
-
-/*====> Plugin Registry <====*/
-(Phenix as any).plugins = new Map<string, Function>();
-
-//====> Register Plugin Method <====//
-(Phenix as any).register = (name: string, plugin: (Elements: typeof PhenixElements, px: typeof Phenix) => void) => {
-    //====> Check if the Plugin is Already Registered <====//
-    if ((Phenix as any).plugins.has(name)) return console.warn(`Phenix: plugin "${name}" already registered`);
-    //====> Register the Plugin <====//
-    plugin(PhenixElements, Phenix);
-    //====> Add the Plugin to the Registry <====//
-    (Phenix as any).plugins.set(name, plugin);
-};
-
-//===> Allow Extending Phenix Elements <====//
-(Phenix as any).extend = (method: string, fn: Function) => {
-  PhenixElements.prototype[method] = fn;
-};

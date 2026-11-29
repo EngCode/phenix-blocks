@@ -14,14 +14,18 @@
         "ge-ss-two" => "GE SS Two",
         "palsam-arabic" => "Palsam Arabic",
         "palsam-arabic-cursive" => "Palsam Arabic Cursive",
-        "ping-ar" => "Ping AR + LT",
+        "PingAR" => "Ping AR + LT",
+        "SpaceColony" => "SpaceColony"
     ];
 
     //===> Icon Fonts <===//
     $fonts_list_icon = [
-        "ui-icons" => "UI Icons",
-        "fontawesome-5" => "Font Awesome v5",
-        "fontawesome-6" => "Font Awesome v6",
+        "none" => "None (Disable Icon Font)",
+        "ui-icons-straight" => "UI Icons Straight",
+        "ui-icons-rounded" => "UI Icons Rounded",
+        "fontawesome-5-free" => "Font Awesome v5 Free",
+        "fontawesome-6-free" => "Font Awesome v6 Free",
+        "fontawesome-7-free" => "Font Awesome v7 Free",
     ];
 
     //===> Get Current Fonts <===//
@@ -30,13 +34,31 @@
 
     //===> Get Google Fonts <===//
     if (get_option("pds_gfonts") === "on") {
-        //===> Get Google Fonts Json File <===//
-        $json_data = wp_remote_get("https://www.googleapis.com/webfonts/v1/webfonts?key=AIzaSyC3GNi2OCpFOJnJfeJZvzHjISPg__fqlUI");
-        $json_array = json_decode(wp_remote_retrieve_body($json_data));
-        //===> Convert to Array <===//
-        if($json_array) {
-            foreach ($json_array->items as $key => $value) {
-                $fonts_list[$value->family] = $value->family;
+        //===> Check Cache <===//
+        $cached_fonts = get_transient('pds_google_fonts_list');
+        
+        if (false !== $cached_fonts && is_array($cached_fonts)) {
+            //===> Use Cached Fonts <===//
+            $fonts_list = array_merge($fonts_list, $cached_fonts);
+        } else {
+            //===> Get Google Fonts API Key <===//
+            $api_key = get_option('pds_gfonts_api_key') ?: 'AIzaSyC3GNi2OCpFOJnJfeJZvzHjISPg__fqlUI';
+            //===> Fetch from Google Fonts API <===//
+            $json_data = wp_remote_get("https://www.googleapis.com/webfonts/v1/webfonts?key=" . urlencode($api_key));
+            
+            if (!is_wp_error($json_data)) {
+                $json_array = json_decode(wp_remote_retrieve_body($json_data));
+                //===> Convert to Array and Cache <===//
+                if ($json_array && isset($json_array->items)) {
+                    $google_fonts = array();
+                    foreach ($json_array->items as $key => $value) {
+                        $google_fonts[$value->family] = $value->family;
+                    }
+                    //===> Cache for 7 Days <===//
+                    set_transient('pds_google_fonts_list', $google_fonts, 7 * DAY_IN_SECONDS);
+                    //===> Merge with Local Fonts <===//
+                    $fonts_list = array_merge($fonts_list, $google_fonts);
+                }
             }
         }
     }
@@ -49,13 +71,13 @@
             <!-- Control Label -->
             <label class="mb-10 weight-medium fs-14"><?php echo esc_html__("Primary Font","pds-blocks"); ?> (LTR)</label>
             <!-- Form Control -->
-            <div class="control-icon far fa-text mb-5">
+            <div class="control-icon fas fa-font mb-5">
                 <select name="pds_fonts[primary]" value="<?php echo esc_attr($current_fonts["primary"]);?>" class="px-select form-control radius-sm fs-13" data-search="1" data-placeholder="<?php echo esc_html__('Primary Font' ,'phenix'); ?>">
                     <?php 
                         foreach ($fonts_list as $key => $value) {
                             $is_selected = "";
                             if ($current_fonts["primary"] === $key) { $is_selected = "selected"; }
-                            echo '<option value="'.$key.'" '. $is_selected .'>' . $value . '</option>';
+                            echo '<option value="' . esc_attr($key) . '" ' . $is_selected . '>' . esc_html($value) . '</option>';
                         }
                     ?>
                 </select>
@@ -65,13 +87,13 @@
             <!-- Control Label -->
             <label class="mb-10 weight-medium fs-14"><?php echo esc_html__("Secondary Font","pds-blocks"); ?> (LTR)</label>
             <!-- Form Control -->
-            <div class="control-icon far fa-font mb-5">
+            <div class="control-icon fas fa-font mb-5">
                 <select name="pds_fonts[secondary]" value="<?php echo esc_attr($current_fonts["secondary"]);?>" class="px-select form-control radius-sm fs-13" data-search="1" data-placeholder="<?php echo esc_html__('Secondary Font' ,'phenix'); ?>">
                     <?php 
                         foreach ($fonts_list as $key => $value) {
                             $is_selected = "";
                             if ($current_fonts["secondary"] === $key) { $is_selected = "selected"; }
-                            echo '<option value="'.$key.'" '. $is_selected .'>' . $value . '</option>';
+                            echo '<option value="' . esc_attr($key) . '" ' . $is_selected . '>' . esc_html($value) . '</option>';
                         }
                     ?>
                 </select>
@@ -81,13 +103,13 @@
             <!-- Control Label -->
             <label class="mb-10 weight-medium fs-14"><?php echo esc_html__("Style Font","pds-blocks"); ?> (LTR)</label>
             <!-- Form Control -->
-            <div class="control-icon far fa-font mb-5">
+            <div class="control-icon fas fa-font mb-5">
                 <select name="pds_fonts[style]" class="px-select form-control radius-sm fs-13" data-search="1" data-placeholder="<?php echo esc_html__('Style Font' ,'phenix'); ?>">
                     <?php 
                         foreach ($fonts_list as $key => $value) {
                             $is_selected = "";
                             if (isset($current_fonts["style"]) && $current_fonts["style"] === $key || $current_fonts["primary"] === $key) { $is_selected = "selected"; }
-                            echo '<option value="'.$key.'" '. $is_selected .'>' . $value . '</option>';
+                            echo '<option value="' . esc_attr($key) . '" ' . $is_selected . '>' . esc_html($value) . '</option>';
                         }
                     ?>
                 </select>
@@ -101,13 +123,13 @@
             <!-- Control Label -->
             <label class="mb-10 weight-medium fs-14"><?php echo esc_html__("Primary Font","pds-blocks"); ?> (RTL)</label>
             <!-- Form Control -->
-            <div class="control-icon far fa-text mb-5">
+            <div class="control-icon fas fa-font mb-5">
                 <select name="pds_fonts[primary_rtl]" value="<?php echo esc_attr($current_fonts["primary_rtl"]);?>" class="px-select form-control radius-sm fs-13" data-search="1" data-placeholder="<?php echo esc_html__('Primary Font' ,'phenix'); ?>">
                     <?php 
                         foreach ($fonts_list as $key => $value) {
                             $is_selected = "";
                             if ($current_fonts["primary_rtl"] === $key) { $is_selected = "selected"; }
-                            echo '<option value="'.$key.'" '. $is_selected .'>' . $value . '</option>';
+                            echo '<option value="' . esc_attr($key) . '" ' . $is_selected . '>' . esc_html($value) . '</option>';
                         }
                     ?>
                 </select>
@@ -117,13 +139,13 @@
             <!-- Control Label -->
             <label class="mb-10 weight-medium fs-14"><?php echo esc_html__("Secondary Font","pds-blocks"); ?> (RTL)</label>
             <!-- Form Control -->
-            <div class="control-icon far fa-font mb-5">
+            <div class="control-icon fas fa-font mb-5">
                 <select name="pds_fonts[secondary_rtl]" value="<?php echo esc_attr($current_fonts["secondary_rtl"]);?>" class="px-select form-control radius-sm fs-13" data-search="1" data-placeholder="<?php echo esc_html__('Secondary Font' ,'phenix'); ?>">
                     <?php 
                         foreach ($fonts_list as $key => $value) {
                             $is_selected = "";
                             if ($current_fonts["secondary_rtl"] === $key) { $is_selected = "selected"; }
-                            echo '<option value="'.$key.'" '. $is_selected .'>' . $value . '</option>';
+                            echo '<option value="' . esc_attr($key) . '" ' . $is_selected . '>' . esc_html($value) . '</option>';
                         }
                     ?>
                 </select>
@@ -133,13 +155,13 @@
             <!-- Control Label -->
             <label class="mb-10 weight-medium fs-14"><?php echo esc_html__("Style Font","pds-blocks"); ?> (RTL)</label>
             <!-- Form Control -->
-            <div class="control-icon far fa-font mb-5">
+            <div class="control-icon fas fa-font mb-5">
                 <select name="pds_fonts[style_rtl]" class="px-select form-control radius-sm fs-13" data-search="1" data-placeholder="<?php echo esc_html__('Style Font' ,'phenix'); ?>">
                     <?php 
                         foreach ($fonts_list as $key => $value) {
                             $is_selected = "";
                             if (isset($current_fonts["style_rtl"]) && $current_fonts["style_rtl"] === $key || $current_fonts["primary_rtl"] === $key) { $is_selected = "selected"; }
-                            echo '<option value="'.$key.'" '. $is_selected .'>' . $value . '</option>';
+                            echo '<option value="' . esc_attr($key) . '" ' . $is_selected . '>' . esc_html($value) . '</option>';
                         }
                     ?>
                 </select>
@@ -152,13 +174,13 @@
         <!-- Control Label -->
         <label class="mb-10 weight-medium fs-14"><?php echo esc_html__("Icons Font","pds-blocks"); ?></label>
         <!-- Form Control -->
-        <div class="control-icon far fa-star-half-alt mb-15">
+        <div class="control-icon fas fa-star-half-alt mb-15">
             <select name="pds_icon_font" value="<?php echo esc_attr(get_option("pds_icon_font"));?>" class="px-select form-control radius-sm fs-13" data-placeholder="<?php echo esc_html__('Icons Font' ,'phenix'); ?>">
                 <?php 
                     foreach ($fonts_list_icon as $key => $value) {
                         $is_selected = "";
-                        if ($key == "fontawesome-6") { $is_selected = "selected"; }
-                        echo '<option value="'.$key.'" '. $is_selected .'>' . $value . '</option>';
+                        if ($key == "fontawesome-7-free") { $is_selected = "selected"; }
+                        echo '<option value="' . esc_attr($key) . '" ' . $is_selected . '>' . esc_html($value) . '</option>';
                     }
                 ?>
             </select>

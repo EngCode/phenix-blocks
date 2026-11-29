@@ -169,6 +169,8 @@
 		transition: filter 0.3s;
 		transition: filter 0.3s, -webkit-filter 0.3s;
 	}
+
+	&::after {position: absolute;}
 }
 
 .pxi.px-active::before, .pxi.active::before,.option-control[data-type="button"] input:checked ~ .pxi::before {
@@ -184,6 +186,7 @@
 .flex-gap-fix {gap: calc(7px);}
 
 /*==== Align Icons ====*/
+.pxi::before {content: '';}
 .pxi-align-x-start::before   {background-image: url('../img/blocks/align-x-#{$direction-start}.svg');}
 .pxi-align-x-center::before  {background-image: url('../img/blocks/align-x-center.svg');}
 .pxi-align-x-between::before {background-image: url('../img/blocks/align-x-between.svg');}
@@ -200,3 +203,24 @@
 .pxi-arrow-end::before {background-image: url('../img/blocks/arrows-#{$direction-end}.png');}
 .pxi-outline-btn::before {background-image: url('../img/blocks/outline-btn.svg');}
 .pxi-lightbox-btn::before {background-image: url('../img/blocks/lightbox-btn.svg');}
+
+/*==== Data Collection ====*/
+.pds-admin-page {
+	margin-#{$direction-start}: -19px;
+	
+	i {pointer-events: none;}
+	
+	.tabs-navigation {
+		li:hover, li.px-active {
+			color: var(--primary-color);
+		}
+	}
+
+	.btn[name="submit"] {
+		top: 0;
+		position: absolute;
+		-webkit-transform: translateY(-150%);
+		        transform: translateY(-150%);
+		#{$direction-end}: 30px;
+	}
+}

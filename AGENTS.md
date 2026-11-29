@@ -4,8 +4,10 @@
 > current state of the plugin. The detailed style guide lives in `info/SKILL.md`; this
 > file is the short version an agent needs to start working safely.
 
-- **Last updated:** 2026-11-26
+- **Last updated:** 2026-11-29
 - **Axiom project:** Phenix Blocks (`PB`)
+- **Current line:** v2.0.0-alpha on branch `v2.0.0-alpha`; v1.x is maintained
+  separately for fixes only.
 - **Maintainer:** Abdullah Ramadan — https://phenixthemes.com
 
 ---
@@ -26,6 +28,15 @@ Phenix Blocks is the WordPress plugin half of the **Phenix Design System**. It s
 JS and backend tools live here. The theme only supplies `theme.json`, template parts and
 colour mappings. Blocks must remain portable when the theme changes.
 
+### v2 direction
+
+- Target **WordPress 7.0+** and **PHP 8.0+**. v2 work happens on `v2.0.0-alpha`; v1.x
+  gets fixes only, on its own branch.
+- **Phenix becomes front-end only.** The Phenix CSS/JS runtime is for rendered blocks
+  (front end and the editor canvas iframe). The editor shell, inspector controls and
+  admin screens move to `@wordpress/components` with their own admin styles (Phase 3
+  in §16).
+
 ### Identity
 
 | Item | Value |
@@ -37,7 +48,7 @@ colour mappings. Blocks must remain portable when the theme changes.
 | JS global | `window.Phenix` |
 | Block editor global | `window.PhenixBlocks` |
 | License | GPL-2.0-or-later (headers are inconsistent — see §15) |
-| Requires | WordPress 6.0+, PHP 7.4+ (see §15), Node 20+ for builds |
+| Requires (v2) | WordPress 7.0+, PHP 8.0+, Node 20+ for builds |
 
 ---
 
@@ -129,7 +140,7 @@ registered client-side only; dynamic blocks additionally call `register_block_ty
 ```bash
 npm install
 npm run watch     # SASS + TS + extension + blocks watchers in parallel
-npm run build     # one-shot: TS + extension + SASS + animations (does NOT build blocks today — PB-121)
+npm run build     # one-shot: TS + extension + SASS + animations (does NOT build blocks today — PB-101)
 ```
 
 | Command | What it does | Output |
@@ -148,9 +159,10 @@ npm run build     # one-shot: TS + extension + SASS + animations (does NOT build
 - `assets/js/blocks/` and `assets/css/` are committed so the plugin works from a ZIP.
   Keep them in sync when a release is cut.
 - `npm run build` is currently incomplete; use `npm run blocks` (watch) or
-  `npx wp-scripts build` for a one-shot block build until `PB-121` is fixed.
+  `npx wp-scripts build` for a one-shot block build until `PB-101` is fixed.
 - README/readme.txt still mention removed commands (`npm run phenix-start`,
-  `npm run sass-debug`). Trust `package.json`, not the README, until `PB-98` is fixed.
+  `npm run sass-debug`). Trust `package.json`, not the README, until that is fixed
+  (not yet tracked).
 
 ---
 
@@ -200,7 +212,7 @@ The renderer pattern-matches attribute names:
 
 They implement the same idea but are **separate implementations**. A change to one must
 be mirrored in the other, or output differs between editor and front end. This is tracked
-in `PB-103`; do not add new attribute behaviour to only one side.
+in `PB-111`; do not add new attribute behaviour to only one side.
 
 Typical static `save`:
 
@@ -275,8 +287,8 @@ $slider_attrs = $rendered['slider_attrs'];
 - For list-view naming use `supports.renaming` + `metadata.name`, not DOM hacks.
 - `viewScript` code can use `document` directly; do not query
   `iframe[name="editor-canvas"]`.
-- The plugin advertises WordPress 6.0+ while using API v3 (introduced later). Reconcile
-  this in `PB-100`.
+- v2 requires WordPress 7.0+, so API v3 is always available; `PB-100` moves every block
+  (including dynamic `index.php` registrations) to API v3.
 
 ---
 
@@ -344,7 +356,7 @@ Phenix-styled control exists.
 - **Admin menu:** `pds_admin_menu()` in `admin/pds-admin.php` creates “Design System”,
   “Data Manager” and “Documentation”.
 - **Options:** `get_pds_options_list()` is the master list; `create_pds_options()` calls
-  `register_setting()` on every `admin_init` (performance debt — see `PB-119`).
+  `register_setting()` on every `admin_init` (performance debt, not yet tracked).
 - **Default options:** `pds_get_default_options()` fetches a remote JSON and caches it in
   the `pds_default_options` transient for one day.
 - **REST:** `/wp-json/pds-blocks/v2/options` is registered with `pds_add_api()`; writes
@@ -433,7 +445,7 @@ Phenix-styled control exists.
   `*-pro` → `*-free`.
 - Provide the `none` option to disable the icon font.
 - The current code defaults to `fontawesome-7-free` while the plan/report expect
-  `ui-icons-rounded`; this is tracked in `PB-99`.
+  `ui-icons-rounded` (not yet tracked).
 
 ---
 
@@ -491,7 +503,7 @@ Before saying a change is done:
 - [ ] Test RTL if the change touches layout, spacing, or icons.
 - [ ] Test with WooCommerce active if the change touches `inc/woo-*` or the extension.
 - [ ] Confirm no generated file was hand-edited.
-- [ ] Confirm no new PHP 8-only syntax if the plugin still claims PHP 7.4.
+- [ ] Confirm no PHP 8.1+-only syntax while the plugin requires PHP 8.0.
 - [ ] Update the relevant Axiom task with what changed.
 
 ---
@@ -504,7 +516,7 @@ Before saying a change is done:
 - `info/Legacy Plan.md` — the tracked feature/progress plan.
 - `info/phenix-history-report.md` — migration history and pending icon work.
 - `README.md` / `readme.txt` — user-facing docs; currently inconsistent with the code
-  (`PB-98`).
+  (not yet tracked).
 
 When code and docs disagree, **the code is the source of truth**; fix the docs.
 
@@ -512,24 +524,25 @@ When code and docs disagree, **the code is the source of truth**; fix the docs.
 
 ## 15. Current known debt and gotchas
 
-These are verified as of 2026-11-26. Each maps to an Axiom task. The dead
-enqueues/includes and legacy file cleanup (`PB-97`, `PB-101`) are complete.
+These are verified as of 2026-11-26. Task keys refer to the v2.0.0-alpha plan in Axiom
+(created 2026-11-29; the older v1 task keys no longer exist and some numbers were reused
+with a different meaning).
 
 | Area | Issue | Task |
 |---|---|---|
-| Versions | Header 1.5.7, constant 1.5.6, package/readme 2.0.0; licence headers disagree | `PB-98` |
-| Icons | Code default `fontawesome-7-free` vs plan `ui-icons-rounded`; icon stylesheet media query is `min-width: 2500px`; admin uses FA6 while front end may use UI Icons | `PB-99` |
+| Versions | Header 1.5.7, constant 1.5.6, package/readme 2.0.0; licence headers disagree | `PB-99` |
 | Registration | `api_version => 2` in dynamic `index.php` vs `apiVersion: 3`; `page-head`/`px-head`, `users-query`/`px-users-query`/`px-query` handle mismatches; duplicate enqueues | `PB-100` |
-| Repo hygiene | `docs-src/` and `info/` ignored but present; `.vscode`/`dev.code-workspace` local; built assets committed; docs duplicated | `PB-102` |
-| Renderer drift | JS `OptionsRenderer` and PHP `pds_blocks_options_render()` are separate implementations | `PB-103` |
-| Icons (work) | ~30 admin PHP, ~50 block JS, ~20 TS/admin JS occurrences still use Font Awesome | `PB-104`–`PB-106` |
-| Missing blocks | Tabs/Accordion/Dropdown, Form Builder, Progress/Timer/Languages/Maps, Search Query | `PB-107`–`PB-110` |
-| Feature polish | Theme Part/Query/Menu/Slider, Meta Boxes/Templates Meta, Site Editor, general polish | `PB-111`–`PB-114` |
-| Docs | Developer docs and user docs incomplete | `PB-116`, `PB-117` |
-| QA | API v3 smoke tests not systematised; security/perf audit pending | `PB-118`, `PB-119` |
-| Bugs | `excerpt_length` filter uses the option as priority and returns unchanged; `gpy` `&&` precedence; duplicate `pds-loader` body class; block category uses `text-domain` | `PB-120` |
-| Build | `npm run build` does not compile blocks | `PB-121` |
-| PHP compat | `str_contains()` is used but PHP 7.4 is advertised | `PB-122` |
+| Build | `npm run build` does not compile blocks | `PB-101` |
+| Bugs | `excerpt_length` filter uses the option as priority and returns unchanged; `gpy` `&&` precedence; duplicate `pds-loader` body class; block category uses `text-domain`; `get_current_screen()` null check; icon stylesheet media query is `min-width: 2500px` | `PB-102` |
+| Renderer drift | JS `OptionsRenderer` and PHP `pds_blocks_options_render()` are separate implementations | `PB-111` |
+| QA | API v3 smoke tests not systematised | `PB-113` |
+| Icons | Code default `fontawesome-7-free` vs plan `ui-icons-rounded`; admin uses FA6 while front end may use UI Icons | not yet tracked |
+| Icons (work) | ~30 admin PHP, ~50 block JS, ~20 TS/admin JS occurrences still use Font Awesome | not yet tracked |
+| Repo hygiene | `docs-src/` and `info/` ignored but present; `.vscode`/`dev.code-workspace` local; built assets committed; docs duplicated | not yet tracked |
+| Missing blocks | Tabs/Accordion/Dropdown (interactive ones relate to `PB-112`), Form Builder, Progress/Timer/Languages/Maps, Search Query | not yet tracked |
+| Feature polish | Theme Part/Query/Menu/Slider, Meta Boxes/Templates Meta, Site Editor, general polish | not yet tracked |
+| Docs | Developer docs and user docs incomplete | not yet tracked |
+| QA | Security/performance audit pending | not yet tracked |
 
 ### Other gotchas
 
@@ -542,31 +555,35 @@ enqueues/includes and legacy file cleanup (`PB-97`, `PB-101`) are complete.
 - `pds_block_editor_icons()` enqueues the same `font-awesome-solid` handle as
   `pds_admin_style()`; WordPress deduplicates, but the duplication is noise.
 - The icon font is enqueued with media `screen and (min-width: 2500px)`, which prevents
-  it from loading on normal screens. Treat this as a bug until `PB-99` confirms intent.
+  it from loading on normal screens. Treat this as a bug (`PB-102`).
 
 ---
 
 ## 16. Axiom work queue
 
-The live plan is in Axiom under **Phenix Blocks (PB)**. Current open tasks:
+The live plan for **v2.0.0-alpha** (branch `v2.0.0-alpha`) is in Axiom under
+**Phenix Blocks (PB)**. Each task carries a phase label (`phase-1` … `phase-4`).
 
-- **Stabilise:** `PB-98` versions, `PB-99` icon default, `PB-100` registration,
-  `PB-120` functional bugs, `PB-121` build pipeline, `PB-122` PHP 7.4 compatibility.
-- **Architecture:** `PB-102` repo hygiene, `PB-103` renderer parity.
-- **Icons:** `PB-104` admin PHP, `PB-105` block JS, `PB-106` TS/admin JS.
-- **Features:** `PB-107` interactive blocks, `PB-108` form builder, `PB-109` utility
-  blocks, `PB-110` search, `PB-111` polish, `PB-112` meta boxes, `PB-113` site editor,
-  `PB-114` general polish, `PB-115` ideas.
-- **Docs:** `PB-116` developer, `PB-117` user.
-- **QA:** `PB-118` API v3 smoke tests, `PB-119` security/performance.
+- **Phase 1 — Stabilise:** `PB-99` bump to 2.0.0-alpha and set requirements (WP 7.0,
+  PHP 8.0, one licence), `PB-100` register blocks from `block.json` only, `PB-101`
+  `npm run build` compiles blocks, `PB-102` known functional bugs.
+- **Phase 2 — Audit:** `PB-103` feature audit (keep, move or drop).
+- **Phase 3 — Separate Phenix from the backend:** `PB-104` editor/admin stylesheet,
+  `PB-105` basic px-controls on `@wordpress/components`, `PB-106` colour and icon
+  pickers, `PB-107` option sets, `PB-108` remove Phenix runtime from the editor,
+  `PB-109` admin pages off Phenix.
+- **Phase 4 — Modernise blocks:** `PB-110` theme.json presets and native supports,
+  `PB-111` renderer parity, `PB-112` Interactivity API, `PB-113` editor smoke tests.
+- **Not yet tracked:** icon default and Font Awesome migration, repo hygiene, missing
+  blocks, feature polish, developer/user docs, security/performance audit (see §15).
 
 Run the helper from the skill directory:
 
 ```powershell
 $axiom = "$HOME/.config/opencode/skills/axiom-tasks/scripts/axiom.mjs"
 node $axiom issues --project PB
-node $axiom start PB-98
-node $axiom done PB-98 --note "Synced version metadata across plugin header, constant, package.json and readme."
+node $axiom start PB-99
+node $axiom done PB-99 --note "Synced version metadata across plugin header, constant, package.json and readme."
 ```
 
 ---
@@ -605,7 +622,7 @@ Ask before:
 - renaming existing classes, methods, options, or block names;
 - changing `OptionsRenderer` pattern-matching logic;
 - removing backward compatibility or a migration path;
-- adding a PHP 8 feature that breaks PHP 7.4 (or deciding to drop 7.4);
+- using PHP 8.1+ features or raising the PHP 8.0 / WordPress 7.0 minimums;
 - changing the database schema or adding custom tables;
 - removing a security measure (nonce, escaping, capability check);
 - changing the icon-font default, adding a new icon family, or changing the `::before`

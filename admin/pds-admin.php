@@ -122,6 +122,7 @@
             array('blocks_optimizer', 'pds-admin', true),
             array('pds_remove_layout_support', 'pds-admin', true),
             array('pds_loading', 'pds-admin', true),
+            array('pds_loading_enable', 'pds-admin', true),
             array('excerpt_length', 'pds-admin', true),
             array('pds_woo_css', 'pds-admin', true),
             array('pds_woo_js', 'pds-admin', true),

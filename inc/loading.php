@@ -1,125 +1,35 @@
 <?php
+    /**
+     * Page loader overlay (printed on wp_body_open by pds_loader_template()).
+     * CSS-first: the overlay fades out by itself after a short time even if no script runs,
+     * and a tiny inline script removes it as soon as the DOM is ready.
+     * @since Phenix Blocks 2.0.0
+    */
     if (!defined('ABSPATH')) : die('You are not allowed to call this page directly.'); endif;
+
     //===> Define Elements <===//
     $loading_opts = (array) get_option('pds_loading');
-    $background = $loading_opts["background"];
-    if(!isset($loading_opts["size"])) { $loading_opts["size"] = "3.5rem"; };
+    $background   = !empty($loading_opts['background']) ? $loading_opts['background'] : 'var(--body-bg, #fff)';
+    $size         = !empty($loading_opts['size']) ? $loading_opts['size'] : '3.5rem';
+    $image        = !empty($loading_opts['image']) ? $loading_opts['image'] : PDS_BLOCKS_URL . 'assets/img/loading.svg';
+    $type         = isset($loading_opts['type']) ? $loading_opts['type'] : 'image';
+    $show_text    = isset($loading_opts['showText']) && $loading_opts['showText'] === 'on';
+    $progress     = isset($loading_opts['progressBar']) && $loading_opts['progressBar'] === 'on';
 ?>
-<div class="px-page-loader" style="position: fixed; top:0; left:0; z-index: 999999999; width: 100vw; height: 100vh; background: <?php if($background) {echo esc_attr($background);} else { echo 'var(--body-bg)'; } ?>; text-align: center;">
-    <!-- Content Box -->
-    <div class="content-box" style="position: absolute; top: 50%; left: 50%; transform: translateX(-50%) translateY(-50%)">
-        <!-- Spinner -->
-        <?php if (isset($loading_opts["type"]) && $loading_opts["type"] == "image") : ?>
-            <img class="spinner" src="<?php echo esc_url($loading_opts["image"]); ?>" alt="<?php echo esc_html__('Loading', "pds-blocks");?>" style="width:<?php echo esc_attr($loading_opts["size"]); ?>; height: auto!important" />
-        <?php 
-            elseif (isset($loading_opts["type"]) && $loading_opts["type"] == "code") :
-                echo wp_kses_post($loading_opts["code"]); 
-            endif;
-        ?>
-        <!-- Paragraph -->
-        <?php if (isset($loading_opts["showText"]) && $loading_opts["showText"] == "on") : ?>
-        <p style="margin-bottom: 0; font-size: 1rem; padding: 0.625rem 0.313rem;"><?php echo esc_html($loading_opts["text"]); ?></p>
+<div class="px-page-loader pds-page-loader" aria-hidden="true" style="background: <?php echo esc_attr($background); ?>;">
+    <div class="px-page-loader-content">
+        <?php if ($type === 'code') : ?>
+            <?php echo wp_kses_post($loading_opts['code'] ?? ''); ?>
+        <?php else : ?>
+            <img class="spinner" src="<?php echo esc_url($image); ?>" alt="" style="width: <?php echo esc_attr($size); ?>; height: auto;" />
         <?php endif; ?>
-        <!-- Progress Bar -->
-        <?php if (isset($loading_opts["progressBar"]) && $loading_opts["progressBar"] == "on") : ?>
-        <div class="progress" data-value="0"></div>
+
+        <?php if ($show_text && !empty($loading_opts['text'])) : ?>
+            <p class="px-page-loader-text"><?php echo esc_html($loading_opts['text']); ?></p>
+        <?php endif; ?>
+
+        <?php if ($progress) : ?>
+            <div class="px-page-loader-progress"></div>
         <?php endif; ?>
     </div>
-    <!-- Loading Styles -->
-    <style>
-        /*====> Loader <====*/
-        .px-page-loader {clip-path: circle(150% at 50% 50%); transition: clip-path 0.8s cubic-bezier(.77,0,.18,1), opacity 0.3s;}
-        .px-page-loader.hide {clip-path: circle(0% at 50% 50%);}
-        /*====> Progress Bar <====*/
-        .px-page-loader .progress {width: 100%; height: 5px; background: rgba(0,0,0,0.15); border-radius: 5px; position: relative; margin-top: 1rem;}
-        .px-page-loader .progress::before {content: ''; width: var(--width, 0%); display: block; height: 100%; background: var(--primary-color); transition: width 0.3s;}
-        /*====> Progress Bar Percentage <====*/
-        .px-page-loader .progress::after {content: attr(data-value); position: absolute; top: 0; left: 0; padding: 0.313rem; font-size: 1rem; width: 100%; text-align: center;}
-    </style>
-    <!-- Loading Script -->
-    <script data-cfasync="false">
-        /*====> Unblock Phenix <====*/
-        const phenixJsScript = document.querySelector('#phenix-js') || document.querySelector("script[src*='phenix.js']");
-        if(phenixJsScript && phenixJsScript.hasAttribute("async")) phenixJsScript.removeAttribute('async');
-    
-        //===> Progress Bar Percentage <===//
-        <?php if (isset($loading_opts["progressBar"]) && $loading_opts["progressBar"] == "on") : ?>
-        const progressBar = document.querySelector('.px-page-loader .progress');
-        const progressPercentage = document.querySelector('.px-page-loader .progress::after');
-        let progressWidth = 0;
-        <?php endif; ?>
-    
-        //===> Defer Images <===//
-        document.querySelectorAll('img:not([loading])').forEach(image => image.setAttribute('loading', 'lazy'));
-    
-        //===> When Loading is Complete <===//
-        window.addEventListener('DOMContentLoaded', (loaded) => {
-            //===> Add the Last 10% of progress before hiding the loader <===//
-            let delayLoader = 0;
-
-            <?php if (isset($loading_opts["progressBar"]) && $loading_opts["progressBar"] == "on") : ?>
-            progressBar.style.setProperty('--width', `100%`);
-            progressBar.setAttribute('data-value', `100%`);
-            delayLoader = 500;
-            <?php endif; ?>
-
-            setTimeout(() => {
-                //===> Hide Loader with Circular Effect <===//
-                const pxLoader = document.querySelector('.px-page-loader');
-                //===> Add Hide Effect <===//
-                pxLoader.classList.add('hide');
-    
-                //===> Remove Loader <===//
-                pxLoader.addEventListener('transitionend', function pxHideHandler(e) {
-                    //===> Remove Loader <===//
-                    if (e.propertyName === 'clip-path') {
-                        //===> Hide Loader <===//
-                        pxLoader.style.display = 'none';
-                        //===> Remove Transition <===//
-                        pxLoader.removeEventListener('transitionend', pxHideHandler);
-                    }
-                });
-            }, delayLoader);
-        });
-            
-        //===> Page Transition: Before Leaving the Page <===//
-        window.addEventListener('beforeunload', (isLeaving) => {
-            //===> Show Loader with Circular Effect <===//
-            const pxLoader = document.querySelector('.px-page-loader');
-            const progressBar = document.querySelector('.px-page-loader .progress');
-            //===> Reset Progress Bar <===//
-            <?php if (isset($loading_opts["progressBar"]) && $loading_opts["progressBar"] == "on") : ?>
-            progressBar.style.setProperty('--width', `0%`);
-            progressBar.setAttribute('data-value', `0%`);
-            <?php endif; ?>
-            //===> Show Loader <===//
-            pxLoader.style.display = '';
-            //===> Add Show Effect <===//
-            void pxLoader.offsetWidth;
-            //===> Remove Hide Effect <===//
-            pxLoader.classList.remove('hide');
-            //===> Add Show Effect <===//
-            pxLoader.addEventListener('transitionend', function pxShowHandler(ev) {
-                //===> Check for Clip Path <===//
-                if (ev.propertyName === 'clip-path') {
-                    //===> Remove Show Effect <===//
-                    pxLoader.removeEventListener('transitionend', pxShowHandler);
-                }
-            });
-        });
-    
-        //===> Progress Bar Timeloop <===//
-        <?php if (isset($loading_opts["progressBar"]) && $loading_opts["progressBar"] == "on") : ?>
-        const interval = setInterval(() => {
-            //===> Increase Progress Width <===//
-            progressWidth += 1;
-            //===> Update Progress Bar <===//
-            progressBar.style.setProperty('--width', `${progressWidth}%`);
-            progressBar.setAttribute('data-value', `${progressWidth}%`);
-            //===> Stop Timeloop After 90% <===//
-            if (progressWidth >= 99) clearInterval(interval);
-        }, 10);
-        <?php endif; ?>
-    </script>
-    <!-- // Loading End -->
 </div>

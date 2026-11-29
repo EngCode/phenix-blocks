@@ -345,20 +345,71 @@ if (!function_exists('pds_body_class')) :
     add_filter('body_class', 'pds_body_class');
     
     function pds_body_class( $classes ) {
-        $classes[] = 'pds-loader';
+        if (pds_loader_enabled()) { $classes[] = 'pds-loader'; }
         return $classes;
     }
 endif;
 
 //===> Loading Page <===//
+if (!function_exists('pds_loader_enabled')) :
+	/**
+	 * Whether the page loader should print on this request
+	 * @since Phenix Blocks 2.0.0
+	 * @return bool
+	*/
+	function pds_loader_enabled() {
+		if (get_option('pds_loading_enable') !== 'on') return false;
+		if (is_admin() || wp_doing_ajax() || wp_is_json_request() || (defined('REST_REQUEST') && REST_REQUEST)) return false;
+		if (is_feed() || is_embed() || is_customize_preview() || pds_is_editor_context()) return false;
+		return true;
+	}
+
+	//===> One-time: keep the loader on for sites that already had one (v1 printed it everywhere) <===//
+	function pds_loader_migrate() {
+		if (get_option('pds_loading_enable', null) !== null) return;
+		add_option('pds_loading_enable', is_array(get_option('pds_loading')) ? 'on' : '');
+	}
+
+	add_action('plugins_loaded', 'pds_loader_migrate', 5);
+endif;
+
+if (!function_exists('pds_loader_failsafe')) :
+	/**
+	 * Loader CSS + tiny hide script, shared by the plugin and theme loaders.
+	 * The overlay fades out by CSS after 2.5s even if no script runs.
+	 * @since Phenix Blocks 2.0.0
+	 * @return void
+	*/
+	function pds_loader_failsafe() {
+		?>
+<style id="pds-loader-css">
+.px-page-loader{animation:pds-loader-out .4s ease 2.5s forwards}
+.pds-page-loader{position:fixed;inset:0;z-index:999999999;display:flex;align-items:center;justify-content:center;text-align:center}
+.pds-loaded .px-page-loader{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s ease,visibility 0s linear .3s}
+@keyframes pds-loader-out{to{opacity:0;visibility:hidden;pointer-events:none}}
+.px-page-loader-text{margin:0;font-size:1rem;padding:.625rem .313rem}
+.px-page-loader-progress{width:12rem;max-width:80vw;height:5px;margin:1rem auto 0;background:rgba(0,0,0,.15);border-radius:5px;overflow:hidden}
+.px-page-loader-progress::before{content:"";display:block;height:100%;width:0;background:var(--primary-color,currentColor);animation:pds-loader-progress 2s ease-out forwards}
+.pds-loaded .px-page-loader-progress::before{width:100%}
+@keyframes pds-loader-progress{to{width:90%}}
+@media (prefers-reduced-motion:reduce){.px-page-loader,.px-page-loader *{transition:none!important;animation-duration:0s!important}}
+</style>
+<script data-cfasync="false">(function(){var d=document.documentElement,h=function(){d.classList.add('pds-loaded')};if(document.readyState!=='loading')h();else document.addEventListener('DOMContentLoaded',h);window.addEventListener('pageshow',h)})();</script>
+		<?php
+	}
+endif;
+
 if (!function_exists('pds_loader_template')) :
 	function pds_loader_template() {
+        if (!pds_loader_enabled()) return;
         $theme_loading = (array) get_option("pds_loading");
 
         if(isset($theme_loading['theme']) && $theme_loading['theme'] == "on") {
             get_template_part('template-parts/loading');
+            pds_loader_failsafe();
         } else {
             require_once(dirname(__FILE__) . '/loading.php');
+            pds_loader_failsafe();
         }
 	}
 

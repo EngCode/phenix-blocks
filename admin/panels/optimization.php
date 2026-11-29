@@ -1,6 +1,7 @@
 <?php 
     if (!defined('ABSPATH')) : die('You are not allowed to call this page directly.'); endif;
     $loadingOptions = (array) get_option('pds_loading');
+    if (empty($loadingOptions["image"])) { $loadingOptions["image"] = PDS_BLOCKS_URL . 'assets/img/loading.svg'; }
     if(!isset($loadingOptions["size"])) {$loadingOptions["size"] = "3.5rem";}
 ?>
 <!-- Grid -->
@@ -72,6 +73,8 @@
     <div class="col col-12 col-md-8">
         <!-- Loading Screen -->
         <h3 class="fs-16 mb-10"><?php echo esc_html__("Loading Screen", "pds-blocks");?></h3>
+        <?php echo pds_toggle_controls(array(array("name" => 'pds_loading_enable', "title" => __('Enable Loading Screen', 'pds-blocks')))); ?>
+        <p class="fs-12 color-gray mb-15"><?php echo esc_html__("Shows a full-screen overlay until the page is ready. It always disappears after 2.5 seconds, and never shows in the editor.", "pds-blocks"); ?></p>
         <div class="row gpy-30">
             <!-- Preview -->
             <div class="col-12 col-md-5 col-xl-6">

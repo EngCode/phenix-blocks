@@ -38,6 +38,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed (smooth scrolling)
 - `html, body { scroll-behavior: smooth }` now applies only under `prefers-reduced-motion: no-preference`. `Phenix().smothScroll()` is a small wrapper over native `window.scrollTo({behavior})` that keeps `data-offset` / `data-into` / `data-delay`, handles same-page `/page/#id` links and CSS-selector targets, and updates the hash with `history.pushState` (no jump). `data-duration` is ignored; the browser picks the duration
 
+### Changed (page loader)
+- The loading screen is opt-in: new "Enable Loading Screen" switch (`pds_loading_enable`). A one-time migration keeps it on for sites that already had a `pds_loading` setting and off for new installs. It never prints in admin, AJAX/REST/JSON requests, feeds, embeds, the Customizer preview or the editor, and the `pds-loader` body class is only added when it prints
+- `inc/loading.php` is rewritten: a CSS-first overlay that fades out by itself after 2.5s even if no script runs, plus a one-line inline script that hides it on `DOMContentLoaded` and on back/forward-cache restores (`pageshow`). Respects `prefers-reduced-motion`. Removed: the 10 ms progress `setInterval` (now a CSS animation), the `beforeunload` re-show (it left the overlay stuck on downloads, `mailto:` links and back navigation), forcing `loading="lazy"` on every image (it delayed the main image), and the `async`-removal of `phenix.js`. Theme loaders (`template-parts/loading.php`) get the same 2.5s fallback
+- Default `pds_loading.image` no longer points at a development URL (`http://phenix.localhost/...`); an empty image falls back to the plugin's `assets/img/loading.svg`
+
 ### Added
 - Optimization → "Remove Core Layout Styles" (`pds_remove_layout_support`): turns off the optimizer step that removes core layout support from rendered blocks. It stays on until a site turns it off, so nothing changes by default
 

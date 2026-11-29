@@ -76,10 +76,8 @@ pds-blocks/
 │   ├── pds-woocommerce.php     # WooCommerce theme support
 │   ├── woo-functions.php       # WooCommerce query/cart/attribute helpers
 │   ├── import-export.php       # JSON import/export/removal endpoints
-│   ├── posts-duplicator.php    # Duplicate post action
 │   ├── loading.php             # Page loader markup (loaded on wp_body_open)
-│   ├── lightbox.php            # Shared lightbox modal markup
-│   └── login-overwrite.php     # Optional login screen styling
+│   └── lightbox.php            # Shared lightbox modal markup
 ├── src/
 │   ├── blocks/
 │   │   ├── blocks.php          # Category, helpers, PHP renderer, editor enqueues, dynamic includes
@@ -87,12 +85,11 @@ pds-blocks/
 │   │   ├── pds-data-list.js    # window.PhenixBlocks.dataLists (button/menu/theme data)
 │   │   ├── core-blocks-remover.js # Optional core-block removal (mostly commented out)
 │   │   ├── px-controls/        # Reusable editor controls + option sets
-│   │   ├── _new_block/         # Scaffold for a new block (not a shipped block)
 │   │   └── <block>/            # One folder per block: block.json, index.js, edit.js, preview, optional index.php
 │   ├── scripts/                # TypeScript front-end runtime (Phenix global)
 │   │   ├── index.ts            # Core object, DOM helpers, features, integrations
-│   │   ├── components/         # datatable, dropdown, media, menu, popup, progress, rating, select, tabs, timer, uploader
-│   │   ├── features/           # animations, collapse, connect, counter, effects, notifications, scroll-spy, sticky, validation, viewport
+│   │   ├── components/         # dropdown, media, menu, popup, progress, rating, select, tabs, timer, uploader
+│   │   ├── features/           # animations, collapse, counter, effects, notifications, scroll-spy, smooth-scroll, sticky, validation, viewport
 │   │   ├── integration/        # slider, utilities, woocommerce, wordpress
 │   │   └── custom-scripts.ts   # Site-specific custom script hook
 │   ├── sass/                   # CSS framework source (phenix, phenix-utils, admin, RTL)
@@ -102,7 +99,7 @@ pds-blocks/
 │   ├── js/                     # phenix.js, woocommerce.js, blocks/<slug>/index.js (do not hand-edit)
 │   ├── webfonts/               # Icon fonts + Arabic/Latin font families
 │   ├── json/                   # Icon lists, countries, default options
-│   ├── lib/                    # three.js, GSAP, range-slider
+│   ├── lib/                    # splide, masonry, marquee, typewriter, mixitup, range-slider (lazy-loaded)
 │   └── img/                    # Admin/block images
 ├── docs-src/                   # VitePress documentation source (local, gitignored)
 ├── info/                       # Plans and style guide (mostly local, gitignored)
@@ -164,8 +161,8 @@ npm run build     # one-shot: TS + extension + SASS + animations + blocks (+ man
   rebuild.
 - `assets/js/blocks/` and `assets/css/` are committed so the plugin works from a ZIP.
   Keep them in sync when a release is cut.
-- `webpack.config.js` skips `_new_block` and `px-controls` (entries and copied
-  `block.json`), so the scaffold never reaches `assets/js/blocks/` or the manifest.
+- `webpack.config.js` builds every folder in `src/blocks/` that has an `index.js`, except
+  `px-controls`.
 - When README/readme.txt and `package.json` disagree on commands, trust `package.json`.
 
 ---
@@ -242,9 +239,11 @@ $slider_attrs = $rendered['slider_attrs'];
 
 ### 5.4 Adding a block
 
-1. Copy `src/blocks/_new_block/` to `src/blocks/<slug>/`.
-2. Change `block.json`: `name` (`phenix/<slug>`), `title`, `description`, attributes,
-   `apiVersion: 3`, `supports`, `editorScript`.
+1. Create `src/blocks/<slug>/`. The quickest start is to copy a similar shipped block
+   (`text` or `group` for static blocks, `custom-code` for a small dynamic one).
+2. Write `block.json`: `name` (`phenix/<slug>`), `title`, `description`, `category:
+   "phenix-blocks"`, the grouped attributes from §5.2, `apiVersion: 3`, `supports`, and
+   `"editorScript": "file:./index.js"`.
 3. Build `edit.js` with `px-controls` and the option sets (`sets/padding`, `sets/margin`,
    `sets/styles`, `sets/typography`, `sets/responsive`, `sets/animations`, `sets/effects`).
 4. Build `index.js` with `registerBlockType(metadata, { icon, edit, save })`.
@@ -280,7 +279,6 @@ $slider_attrs = $rendered['slider_attrs'];
 | `theme-part` | `phenix/theme-part` | dynamic |
 | `logical-block` | `phenix/logical-block` | dynamic |
 | `custom-code` | `phenix/custom-code` | dynamic |
-| `_new_block` | `phenix/newBlockName` | scaffold — never enqueue or ship as a real block |
 
 ### 5.6 Gutenberg / API v3 rules
 
@@ -553,8 +551,9 @@ with a different meaning).
 
 ### Other gotchas
 
-- `src/blocks/_new_block/` is a scaffold only; `webpack.config.js` excludes it from the
-  build, so it has no built folder and is not in the manifest.
+- The media-element 3D viewer needs a `three-utils.js` from a future 3D add-on: it passes
+  the URL through the `pds_three_utils_url` filter (localised as `PDS_WP_KEY.threeUtils`).
+  Without it the viewer does nothing and makes no request.
 - Custom spacing CSS is printed on the front end only; the editor canvas does not get the
   collector CSS.
 - The editor's Font Awesome solid font (`font-awesome-solid`) is enqueued only by

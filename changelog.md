@@ -21,12 +21,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - README and readme.txt build commands match `package.json` (removed the old `phenix-start` / `phenix-ts` / `phenix-sass` / `phenix-blocks` / `animate-sass` names)
 
 ### Removed
+- Login screen restyle (`inc/login-overwrite.php`, `pds_login_admin()`); its hook was already commented out
+- Post duplicator (`inc/posts-duplicator.php`: "Duplicate" row action, `pds_add_duplicate_button()`, `pds_duplicate_post()`); it broke blocks when copying. Existing `_original_post_id` meta is left in the database
+- Bundled three.js (`assets/lib/three/`, ~18 MB). The media-element 3D viewer now does nothing (no request, no error, loading class removed) unless a 3D add-on supplies `three-utils.js` through the new `pds_three_utils_url` filter (localised as `PDS_WP_KEY.threeUtils`). Block attributes are unchanged
+- `src/blocks/_new_block/` scaffold (and its webpack exclusion)
+- Unused TypeScript modules that were never imported: `components/datatable.ts`, `features/connect.ts`, `features/effects-scroll.ts`
+- Empty `assets/lib/gsap/` folder
 - `pds_cdn` option ("Phenix CDN"): Phenix CSS, JS, fonts and the WooCommerce extension always load from the plugin. The stale option and the `pds_default_options` transient are deleted on the next admin load
 - Remote default options: `pds_get_default_options()` reads the bundled `assets/json/default-options.json` instead of fetching `@latest` from jsDelivr
 - Default options no longer change the WooCommerce core-blocks setting (`pds_core.pds_core_woo`) depending on whether WooCommerce is active; the bundled default (off) is used. All WooCommerce features stay opt-in
 
 ### Security
 - SVG uploads are allowed only for users with `manage_options` or `unfiltered_upload` (previously anyone who could upload files). Every uploaded SVG is sanitised first by the new `PDS_SVG_Sanitizer` (`inc/pds-svg-sanitizer.php`): element allow-list (drops `script`, `foreignObject`, etc.), event-handler attributes removed, `javascript:`/`data:` links removed (raster `data:image/*` kept on `<image>`), `@import`/`expression()` CSS removed. Files with a DOCTYPE/ENTITY, `.svgz` files and files that fail to parse are rejected. No new dependencies. SVGs uploaded before this change are not re-checked
+
+### Changed (smooth scrolling)
+- `html, body { scroll-behavior: smooth }` now applies only under `prefers-reduced-motion: no-preference`. `Phenix().smothScroll()` is a small wrapper over native `window.scrollTo({behavior})` that keeps `data-offset` / `data-into` / `data-delay`, handles same-page `/page/#id` links and CSS-selector targets, and updates the hash with `history.pushState` (no jump). `data-duration` is ignored; the browser picks the duration
 
 ### Added
 - Optimization → "Remove Core Layout Styles" (`pds_remove_layout_support`): turns off the optimizer step that removes core layout support from rendered blocks. It stays on until a site turns it off, so nothing changes by default

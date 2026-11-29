@@ -92,7 +92,6 @@ Blocks use a shared renderer (`OptionsRenderer`) that reads block attributes and
 
 ### Post Management
 - **Bulk Operations:** Edit or delete multiple posts at once
-- **Post Duplication:** Clone a post with one click
 - **Import/Export:** Transfer posts between sites as JSON
 
 ### Custom Post Types & Taxonomies

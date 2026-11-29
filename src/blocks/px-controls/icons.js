@@ -7,10 +7,11 @@
 //===> WordPress Modules <===//
 import { __ } from '@wordpress/i18n';
 import apiFetch from '@wordpress/api-fetch';
-import React, { useState, useEffect, useCallback } from '@wordpress/element';
+import React, { useState, useEffect, useCallback, useRef } from '@wordpress/element';
 
 //===> Phenix Modules <===//
 import PhenixSelect from './select';
+import { faVersion, iconFamily, iconsFile, defaultIconType } from './icons-files';
 
 //===> Phenix Icons <===//
 const PhenixIcons = (props) => {
@@ -39,21 +40,6 @@ const PhenixIcons = (props) => {
         return { type, icon };
     };
 
-    //===> Get JSON file for current type <===//
-    const getJSONFile = (iconFont, type) => {
-        if (iconFont.startsWith("fontawesome")) {
-            let version = iconFont.replace("fontawesome-", "fa").replace("-free", "").replace("-pro", "");
-            if (!version.match(/^fa[567]$/)) version = "fa7";
-            
-            if (type === "fab") return `${version}-brands.json`;
-            if (type === "far") return `${version}-regular.json`;
-            return `${version}-solid.json`;
-        } else if (iconFont.startsWith("ui-icons")) {
-            return "ui-icons.json";
-        }
-        return null;
-    };
-
     //===> States <===//
     const [state, setState] = useState({
         iconsPage: 1,
@@ -69,9 +55,12 @@ const PhenixIcons = (props) => {
         isUIIcons: false,
     });
 
-    //===> Load Icons JSON <===//
+    //===> Load Icons JSON (only the latest request may update the list) <===//
+    const lastRequest = useRef(0);
     const loadIcons = useCallback((file, setType, setIcon, version, family, types, isUI) => {
+        const request = ++lastRequest.current;
         fetch(`${PDS_WP_KEY.json}/${file}`).then((res) => res.json()).then((json) => {
+            if (request !== lastRequest.current) return;
             const newIconsList = json.icons || [];
             const pages = {};
             for (let item = 0; item < newIconsList.length; item += 200) {
@@ -91,6 +80,7 @@ const PhenixIcons = (props) => {
                 iconsPage: 1,
             }));
         }).catch(() => {
+            if (request !== lastRequest.current) return;
             setState(prevState => ({
                 ...prevState,
                 iconsList: [],
@@ -103,13 +93,15 @@ const PhenixIcons = (props) => {
     useEffect(() => {
         apiFetch({ path: "pds-blocks/v2/options" }).then((options) => {
             let iconFont = options.pds_icon_font || "fontawesome-7-free";
-            let version = "ui-rounded";
-            let family = "ui-icons";
-            let isUI = true;
-            let types = uiTypes;
-            let defaultType = "fas";
-            let defaultIcon = "fa-add";
-            let file = "fa7-solid.json";
+            let family = iconFamily(iconFont);
+            let isUI = family === "ui-icons";
+            let version = isUI ? iconFont : faVersion(iconFont);
+            let types = isUI ? uiTypes : faTypes;
+            //===> Keep the saved weight only if it belongs to the current icon font <===//
+            let typeFits = parsed.type && (isUI ? parsed.type.startsWith("fi-") : ["fab", "far", "fas"].includes(parsed.type));
+            let defaultType = typeFits ? parsed.type : defaultIconType(iconFont);
+            let defaultIcon = parsed.icon || (isUI ? "fi-add" : "fa-icons");
+            let file = iconsFile(iconFont, defaultType);
 
             if (iconFont === "none") {
                 setState(prevState => ({
@@ -121,20 +113,7 @@ const PhenixIcons = (props) => {
                 return;
             }
 
-            if (iconFont.startsWith("fontawesome")) {
-                family = "fontawesome";
-                version = iconFont.replace("fontawesome-", "fa").replace("-free", "").replace("-pro", "");
-                if (!version.match(/^fa[567]$/)) version = "fa7";
-                
-                types = faTypes;
-                defaultType = parsed.type || "far";
-                defaultIcon = parsed.icon || "fa-icons";
-                file = getJSONFile(iconFont, defaultType);
-            } else if (iconFont === "ui-icons-straight") {
-                defaultType = "fi-straight fi-regular";
-            }
-
-            if (state.iconsList.length < 1 || state.iconsFamily !== family) {
+            if (file && (state.iconsList.length < 1 || state.iconsFamily !== family)) {
                 loadIcons(file, defaultType, defaultIcon, version, family, types, isUI);
             }
         });
@@ -177,7 +156,7 @@ const PhenixIcons = (props) => {
         //===> Font Awesome: reload JSON for new weight <===//
         apiFetch({ path: "pds-blocks/v2/options" }).then((opts) => {
             let iconFont = opts.pds_icon_font || "fontawesome-7-free";
-            let newFile = getJSONFile(iconFont, newType);
+            let newFile = iconsFile(iconFont, newType);
             
             // Default icon for each weight
             let newIcon = parsed.icon;

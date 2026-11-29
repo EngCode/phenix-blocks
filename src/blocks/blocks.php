@@ -12,7 +12,7 @@ add_filter( 'block_categories_all', function($categories, $post) {
     // Add a custom section (category) for your blocks
     $custom_category = array(
         'slug'  => 'phenix-blocks',        // Unique slug for the category
-        'title' => __('Phenix Blocks', 'text-domain'), // Display name for the category
+        'title' => __('Phenix Blocks', 'pds-blocks'), // Display name for the category
         'icon'  => 'screenoptions', // Optional: icon for the category in the list
     );
 
@@ -143,7 +143,7 @@ if (!function_exists("pds_blocks_options_render")) :
                         //===> Positions Values <===//
                         elseif (strpos($sub_option, 'pos-') !== false) {$grid_classes .= " $sub_option-$sub_value";}
                         //===> Layout Gap <===//
-                        elseif (strpos($sub_option, 'gpx') !== false || strpos($sub_option, 'gpy') !== false && $sub_option !== "gpy-fix") {$grid_classes .= " $sub_option-$sub_value";}
+                        elseif ((strpos($sub_option, 'gpx') !== false || strpos($sub_option, 'gpy') !== false) && $sub_option !== "gpy-fix") {$grid_classes .= " $sub_option-$sub_value";}
                         //===> Other Values <===//
                         elseif (!isBooleanVal($sub_value)) {
                             $grid_classes .= " " . str_replace(',', ' ', $sub_value) . " ";

@@ -287,9 +287,12 @@ PhenixElements.prototype.multimedia = function (options?:{
                             window.threeUtils.initializeViewer(canvas, viewerOptions, assetsBasePath).catch(err => console.error("Error during Three.js initialization:", err, canvas));
                             //====> Set the Initialized Attribute ====//
                             canvas.dataset.threeInitialized = 'true';
+                        } else if (!window.PDS_WP_KEY?.threeUtils) {
+                            //====> No 3D library installed (a 3D add-on provides it): leave the canvas empty, no request ====//
+                            element.classList.remove('px-loading', 'px-is-loading');
                         } else {
-                            //====> Import the Script ====//
-                            Phenix(document).import("three-utils", "script", "three/three-utils.js", () => {
+                            //====> Import the Script supplied by the 3D add-on (full URL) ====//
+                            Phenix(document).import("three-utils", "script", window.PDS_WP_KEY.threeUtils, () => {
                                 //====> Initialize the Viewer ====//
                                 if (window.threeUtils?.initializeViewer) {
                                     //====> Initialize the Viewer ====//    
@@ -299,7 +302,7 @@ PhenixElements.prototype.multimedia = function (options?:{
                                 }
                                 //====> Remove Loading Class from Canvas Wrapper ====//
                                 element.classList.remove('px-loading');
-                            }, { integrated: true, module: false });
+                            }, { integrated: false, module: false });
                         }
                     }
                     

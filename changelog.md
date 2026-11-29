@@ -9,7 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Phase 3: separate the editor and admin from the Phenix front-end design system.
 
+### Added
+- `pds-admin.css` (+ RTL): plugin UI stylesheet independent of Phenix, built from `src/sass/admin/` with WordPress admin tokens, scoped under `.pds-ui`; loads next to `admin.css` in the editor and on Phenix admin pages. Inspector panels and admin page roots carry the `.pds-ui` class. The block option icons (`.pxi-*`) moved into it.
+
 ### Fixed
+- Phenix CSS/JS loaded on every taxonomy screen even with "Admin UI Style" off (operator precedence).
+- The media library script loaded on every admin page; it now loads only on Phenix pages and post/term screens.
 - Image sizes: the repair of the core sizes zeroed by v1 now runs whenever all four are 0, not only once, so a site that runs a 1.x version again (rollback or branch switch) gets its sizes back.
 
 ## [2.0.0-alpha.1] — 2026-11-29

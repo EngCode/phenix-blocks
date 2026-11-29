@@ -151,7 +151,6 @@ This project is under active maintenance. These are the known gaps, so you don't
 
 - **License headers disagree:** the plugin header, `readme.txt`, `package.json` and the `LICENSE` file don't state the same license yet.
 - **Icon fonts:** the default font in code and the planned default differ, and the icon stylesheet currently loads only on very wide screens (`min-width: 2500px`), which looks like a bug.
-- **Block registration:** dynamic blocks use `api_version => 2` while `block.json` uses `apiVersion: 3`, and some editor script handles are declared in more than one place.
 - **Renderer drift risk:** the JS and PHP renderers must be kept in step by hand.
 - **Build:** `npm run build` does not compile blocks.
 - **Spacing CSS on archives:** custom spacing CSS is only printed on singular views.

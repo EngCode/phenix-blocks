@@ -11,6 +11,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Version set to `2.0.0-alpha` in the plugin header, `PDS_BLOCKS_VERSION`, `package.json` (and its lockfile) and `readme.txt` (previously 1.5.7 / 1.5.6 / 2.0.0 / 2.0.0)
 - Minimum requirements raised to WordPress 7.0 and PHP 8.0 (`Requires at least` / `Requires PHP` added to the plugin header and updated in `readme.txt`; previously WordPress 6.0 and PHP 7.4)
 - README requirements and known issues updated to match
+- Blocks are registered on the server from their built `block.json` (one path, `pds_blocks_register()` in `src/blocks/blocks.php`) with a generated `assets/js/blocks/blocks-manifest.php`. The per-block `wp_enqueue_script()` calls and the per-block `register_block_type()` functions in dynamic blocks' `index.php` were removed, which also removes `api_version => 2` and the mismatched editor script handles (`px-head`, `px-query`, `px-users-query`, …). Each block's enable option is still respected
+- Block editor scripts now use the dependencies from `index.asset.php` and always load after `pds-blocks-logic` / `pds-blocks-data`
+- `npm run blocks:build` builds blocks and regenerates the manifest
 
 ## [2.0.0] — 2025-06-17
 

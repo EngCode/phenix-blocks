@@ -127,11 +127,15 @@ pds-blocks/
    markup, dynamic blocks render through `index.php` on the server.
 7. `PDS_Optimizer::init()` and `PDS_Spacing_Collector` hooks run from their own files.
 
-**Important:** the plugin has two parallel “registration” paths. Most blocks are
-registered client-side only; dynamic blocks additionally call `register_block_type()` in
-`index.php`. Editor script handles are declared in `blocks.php`, in `block.json`
-(`editorScript`), and sometimes in `index.php`. They do not always agree — see §15 and
-`PB-100`.
+**Registration (v2):** there is one path. `pds_blocks_register()` in `blocks.php` runs on
+`init`, loads `assets/js/blocks/blocks-manifest.php` with
+`wp_register_block_metadata_collection()`, and calls `register_block_type()` on each
+enabled block's built folder (`pds_blocks_list()` maps folder → option → render
+callback). Every `block.json` uses `editorScript: "file:./index.js"`, so WordPress
+registers the handle (`phenix-<name>-editor-script`) with the deps from
+`index.asset.php`; `pds-blocks-logic` and `pds-blocks-data` are added as deps so the
+helpers always load first. Dynamic blocks' `index.php` files hold only the render
+callback.
 
 ---
 
@@ -244,10 +248,10 @@ $slider_attrs = $rendered['slider_attrs'];
 3. Build `edit.js` with `px-controls` and the option sets (`sets/padding`, `sets/margin`,
    `sets/styles`, `sets/typography`, `sets/responsive`, `sets/animations`, `sets/effects`).
 4. Build `index.js` with `registerBlockType(metadata, { icon, edit, save })`.
-5. If it needs PHP rendering, add `index.php` with a `render_callback` and include it from
-   `src/blocks/blocks.php` behind an option check.
-6. Add the editor enqueue to `src/blocks/blocks.php` if it is not self-registered by
-   `block.json`.
+5. If it needs PHP rendering, add `index.php` containing only the render callback.
+6. Add the block to `pds_blocks_list()` in `src/blocks/blocks.php`
+   (`'<folder>' => array('<option_key>', '<render_callback or null>')`). Do not add
+   `wp_enqueue_script()` or `register_block_type()` calls anywhere else.
 7. Add the option key to `get_pds_options_list()` in `admin/pds-admin.php` and to
    `assets/json/default-options.json` (default off until the block ships).
 8. Add a preview image and run the block build.
@@ -497,7 +501,8 @@ Before saying a change is done:
 
 - [ ] `php -l` every changed PHP file.
 - [ ] `npx tsc --noEmit -p src/scripts/tsconfig.json` (or at least `npm run ts`) for TS.
-- [ ] Build the affected block (`npm run blocks` or `npx wp-scripts build`).
+- [ ] Build the affected block (`npm run blocks:build`, which also regenerates
+      `assets/js/blocks/blocks-manifest.php`).
 - [ ] Rebuild SASS if styles changed (`npm run sass` once or `npm run build`).
 - [ ] Test in the block editor iframe (API v3), not just the front end.
 - [ ] Test RTL if the change touches layout, spacing, or icons.
@@ -531,7 +536,7 @@ with a different meaning).
 | Area | Issue | Task |
 |---|---|---|
 | Versions | Header 1.5.7, constant 1.5.6, package/readme 2.0.0; licence headers disagree | `PB-99` |
-| Registration | `api_version => 2` in dynamic `index.php` vs `apiVersion: 3`; `page-head`/`px-head`, `users-query`/`px-users-query`/`px-query` handle mismatches; duplicate enqueues | `PB-100` |
+| Registration | Fixed on `v2.0.0-alpha` (single `block.json` path, no `api_version => 2`, no handle mismatches); editor check in a browser still pending | `PB-100` |
 | Build | `npm run build` does not compile blocks | `PB-101` |
 | Bugs | `excerpt_length` filter uses the option as priority and returns unchanged; `gpy` `&&` precedence; duplicate `pds-loader` body class; block category uses `text-domain`; `get_current_screen()` null check; icon stylesheet media query is `min-width: 2500px` | `PB-102` |
 | Renderer drift | JS `OptionsRenderer` and PHP `pds_blocks_options_render()` are separate implementations | `PB-111` |

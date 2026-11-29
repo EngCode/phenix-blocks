@@ -11,14 +11,14 @@ body[class*="phenix-blocks_page"], body.toplevel_page_pds-admin {
 	
 	/*==== Error State ====*/
 	.control-icon.error, .form-control.error, .option-control.error {
-		color : var(--danger-color)!important;
-		border-color : var(--danger-color)!important;
+		color : var(--pds-color-danger, #cc1818)!important;
+		border-color : var(--pds-color-danger, #cc1818)!important;
 	}
 	
 	/*==== Success State ====*/
 	.control-icon.success, .form-control.success, .option-control.success {
-		color: var(--success-color)!important;
-		border-color: var(--success-color)!important;
+		color: var(--pds-color-success, #00a32a)!important;
+		border-color: var(--pds-color-success, #00a32a)!important;
 	}
 	
 	/*==== Tabs Navigation ====*/
@@ -66,7 +66,7 @@ body.wp-admin[class*="taxonomy-"] {
 		.form-field {
 			margin-top: 0!important;
 			margin-bottom: 0!important;
-			label {font-size: 13px; font-weight: var(--strong-weight);}
+			label {font-size: 13px; font-weight: 600;}
 			/*==== Fields ====*/
 			select, input, textarea, .form-control, .px-select {width: 100%; max-width: 100%; border-radius: REM(6);}
 			input, select, textarea, .form-control, .px-select {

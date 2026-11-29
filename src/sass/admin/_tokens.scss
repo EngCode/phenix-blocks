@@ -1,7 +1,8 @@
 /*==== PDS Admin Tokens ====*/
 //===> Plugin UI colours, spacing and type come from WordPress admin tokens, not from Phenix <===//
 //===> --wp-admin-theme-color follows the user's admin colour scheme; the fallbacks are WP defaults <===//
-.pds-ui {
+//===> Also on body.wp-admin, so editor-shell and admin rules outside .pds-ui can use them (the canvas iframe body is not .wp-admin) <===//
+body.wp-admin, .pds-ui {
     --pds-color-primary: var(--wp-admin-theme-color, #3858e9);
     --pds-color-primary-darker: var(--wp-admin-theme-color-darker-10, #2145e6);
     --pds-color-primary-darkest: var(--wp-admin-theme-color-darker-20, #183ad6);

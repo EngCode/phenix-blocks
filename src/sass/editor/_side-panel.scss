@@ -1,6 +1,6 @@
 %thin-scrollbar {
 	scrollbar-width: thin;
-    scrollbar-color: var(--gray-color) rgba(#000, 0.05);
+    scrollbar-color: var(--pds-color-muted, #757575) rgba(#000, 0.05);
     &::-webkit-scrollbar-track {background-color: rgba(#000, 0.15);}
     &::-webkit-scrollbar-thumb {background-color: rgba(#000, 0.15);}
     &::-webkit-scrollbar {width: 5px;box-shadow: inset 1px 0 0 0 1px rgba(#000, 0.1);}
@@ -36,7 +36,7 @@ body[class*="block-editor"], body[class*="site-editor"] {
 			.option-control[data-type="checkbox"] .fa-check::before {padding: 3px;}
 			.option-control[data-type="checkbox"] input:checked + .fa-check::before {
 				color: #FFF;
-				background-color: var(--color-active);
+				background-color: var(--pds-color-primary, #3858e9);
 			}
 		}
 	}
@@ -72,7 +72,6 @@ body[class*="block-editor"], body[class*="site-editor"] {
 
 		/*==== Buttons ====*/
 		.components-button {
-			--wp-admin-theme-color : var(--primary-color);
 			height: 32px;
 			font-size: 12px;
 			padding: 0 10px;
@@ -85,11 +84,11 @@ body[class*="block-editor"], body[class*="site-editor"] {
 			&:not(:first-child) {border-#{$direction-start}: 1px solid rgba(#000, 0.15);}
 			/*==== Primary ====*/
 			&.is-primary {box-shadow: unset;}
-			&.is-primary:hover {background-color: var(--primary-hover);}
+			&.is-primary:hover {background-color: var(--pds-color-primary-darker, #2145e6);}
 			/*==== Secondary ====*/
 			&.is-secondary, &.is-secondary:hover {
 				box-shadow: none;
-				color: var(--gray-color);
+				color: var(--pds-color-muted, #757575);
 			}
 		}
 	}
@@ -123,7 +122,7 @@ body[class*="block-editor"], body[class*="site-editor"] {
 			padding: 0 12px!important;
 			margin-bottom: 0!important;
 			border-radius: 5px!important;
-			font-family: var(--secondary-font);
+			font-family: var(--pds-font, sans-serif);
 		}
 
 		.components-text-control__input, input.form-control {border: 1px solid rgba(#000, 0.2)!important;}
@@ -158,21 +157,21 @@ body[class*="block-editor"], body[class*="site-editor"] {
 		
 		.components-form-toggle {
 			top: 1px!important;
-			.components-form-toggle__track {border: 1px solid var(--gray-color)!important;}
+			.components-form-toggle__track {border: 1px solid var(--pds-color-muted, #757575)!important;}
 
 			.components-form-toggle__thumb {
-				background-color: var(--gray-light)!important;
-				border-color: var(--gray-light)!important;
+				background-color: var(--pds-color-border, #dddddd)!important;
+				border-color: var(--pds-color-border, #dddddd)!important;
 			}
 
 			&.is-checked {
 				.components-form-toggle__thumb {
-					background-color: var(--primary-color)!important;
+					background-color: var(--pds-color-primary, #3858e9)!important;
 				}
 
 				.components-form-toggle__track {
 					background: transparent!important;
-					border: 1px solid var(--primary-color)!important;
+					border: 1px solid var(--pds-color-primary, #3858e9)!important;
 				}
 			}
 		}
@@ -183,7 +182,7 @@ body[class*="block-editor"], body[class*="site-editor"] {
 	/*==== field label ====*/
 	.components-base-control__label, .components-input-control__label, label {
 		font-weight: 500!important;
-		font-family: var(--secondary-font)!important;
+		font-family: var(--pds-font, sans-serif)!important;
 		&:not([class*="fs-"]) {font-size: 12px!important;}
 	}
 
@@ -207,9 +206,9 @@ body[class*="block-editor"], body[class*="site-editor"] {
 		/*==== Title ====*/
 		.block-editor-block-patterns-list__item-title {
 			padding: 10px 15px;
-			font-weight: var(--medium-weight);
+			font-weight: 500;
 			border: 1px solid rgba(#000, 0.15);
-			background-color: var(--primary-offwhite);
+			background-color: var(--pds-color-surface-alt, #f0f0f0);
 		}
 	}
 
@@ -277,13 +276,13 @@ body[class*="block-editor"], body[class*="site-editor"] {
 
 		.handlediv {
 			margin-#{$direction-end}: 5px;
-			.toggle-indicator::before {content: '\f347'!important;font-size: 15px;color: var(--dark-color);}
+			.toggle-indicator::before {content: '\f347'!important;font-size: 15px;color: var(--pds-color-text, #1e1e1e);}
 		}
 
 		h2 {
 			padding: 0 15px!important;
 			font-size: 13px!important;
-			font-weight: var(--medium-weight)!important;
+			font-weight: 500!important;
 		}
 	}
 	.postbox.closed .handlediv .toggle-indicator::before {content: '\f343'!important;}

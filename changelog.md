@@ -20,7 +20,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - First full rebuild picked up source changes that had not been built yet: `phenix.css` / `phenix-rtl.css` (sticky header transition `all` → `box-shadow`) and `woocommerce.js` (`woocommerce.ts` changes from Oct 2026). Animation CSS was re-minified by the current Sass (`0.7` → `.7`), no rule changes
 - README and readme.txt build commands match `package.json` (removed the old `phenix-start` / `phenix-ts` / `phenix-sass` / `phenix-blocks` / `animate-sass` names)
 
+### Removed
+- `pds_cdn` option ("Phenix CDN"): Phenix CSS, JS, fonts and the WooCommerce extension always load from the plugin. The stale option and the `pds_default_options` transient are deleted on the next admin load
+- Remote default options: `pds_get_default_options()` reads the bundled `assets/json/default-options.json` instead of fetching `@latest` from jsDelivr
+
 ### Fixed
+- Countries list setup (`pds_countries_register()`) read the bundled JSON through `wp_remote_get()` with a file path, which always failed; it now reads the files directly
 - Excerpt optimizer: the `excerpt_length` filter passed the option as the hook priority and returned the length unchanged, so the setting did nothing. It now returns the `excerpt_length` option (default 175) at priority 999
 - `pds_blocks_options_render()`: gap check grouped as `(gpx || gpy) && !== 'gpy-fix'` (same output, clearer intent)
 - Block category title now uses the `pds-blocks` text domain instead of `text-domain`, so it can be translated

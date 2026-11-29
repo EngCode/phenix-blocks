@@ -11,10 +11,6 @@
         <?php
             echo pds_toggle_controls(array(
                 array(
-                    "name"  => 'pds_cdn',
-                    "title" => 'Phenix CDN',
-                ),
-                array(
                     "name"  => 'pds_admin_style',
                     "title" => 'Admin UI Style',
                 ),

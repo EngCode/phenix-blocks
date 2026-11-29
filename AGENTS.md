@@ -360,8 +360,10 @@ Phenix-styled control exists.
   “Data Manager” and “Documentation”.
 - **Options:** `get_pds_options_list()` is the master list; `create_pds_options()` calls
   `register_setting()` on every `admin_init` (performance debt, not yet tracked).
-- **Default options:** `pds_get_default_options()` fetches a remote JSON and caches it in
-  the `pds_default_options` transient for one day.
+- **Default options:** `pds_get_default_options()` reads the bundled
+  `assets/json/default-options.json` (once per request). There is no CDN option; all
+  Phenix assets load from the plugin. Only country flag images still come from the
+  `pdb-assets` repo on jsDelivr (they are not bundled).
 - **REST:** `/wp-json/pds-blocks/v2/options` is registered with `pds_add_api()`; writes
   require `manage_options` and a valid `X-WP-Nonce`.
 - **Data Manager:** `admin/data-collection.php` includes the panels for post types,

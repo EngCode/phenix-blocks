@@ -14,30 +14,36 @@
          * @return void
         */
         
-        function pds_get_default_options($json_url = NULL) {
-            //====> Check Transient Cache <====//
-            $cached = get_transient('pds_default_options');
-            if (false !== $cached) return $cached;
+        function pds_get_default_options($json_file = NULL) {
+            //====> Read Once per Request <====//
+            static $default_options = null;
+            if (null !== $default_options && !$json_file) return $default_options;
 
-            //====> Default Json File <====//
-            if (!$json_url) { $json_url =  "https://cdn.jsdelivr.net/gh/EngCode/phenix-blocks@latest/assets/json/default-options.json"; }
+            //====> Bundled Json File (a custom local path can be passed) <====//
+            if (!$json_file) { $json_file = PDS_BLOCKS_PATH.'assets/json/default-options.json'; }
+            if (!is_readable($json_file)) return array();
 
             //====> Define Options Data <====//
-            $default_options = wp_remote_get($json_url);
-            $default_options = json_decode(wp_remote_retrieve_body($default_options));
-            $default_options = (array) $default_options;
+            $default_options = (array) json_decode((string) file_get_contents($json_file));
 
             //====> Add WooCommerce Option <====//
-            if ($default_options && class_exists("woocommerce")) {
-                $default_options["pds_core"]->pds_core_woo = "";
-            } else if ($default_options) {
-                $default_options["pds_core"]->pds_core_woo = "on";
+            if (isset($default_options["pds_core"]) && is_object($default_options["pds_core"])) {
+                $default_options["pds_core"]->pds_core_woo = class_exists("woocommerce") ? "" : "on";
             }
 
-            //====> Cache and Return <====//
-            set_transient('pds_default_options', $default_options, DAY_IN_SECONDS);
             return $default_options;
         }
+    endif;
+
+    //====> Remove the Cached Remote Defaults (v1.x) <====//
+    if (!function_exists('pds_remove_remote_defaults_cache')) :
+        function pds_remove_remote_defaults_cache() {
+            if (get_option('pds_cdn') === false && get_transient('pds_default_options') === false) return;
+            delete_transient('pds_default_options');
+            delete_option('pds_cdn');
+        }
+
+        add_action('admin_init', 'pds_remove_remote_defaults_cache');
     endif;
 
     //====> Set Default Options <====//

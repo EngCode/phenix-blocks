@@ -30,11 +30,6 @@ if (!function_exists('phenix_core')) :
         $version = PDS_BLOCKS_VERSION;
         $assets_url = plugin_dir_url(__DIR__)."assets/";
 
-        //====> Check for CDN Option for the Core JS/CSS <====//
-        if (get_option('pds_cdn') && get_option('pds_cdn') === "on") {
-            $assets_url = "https://cdn.jsdelivr.net/gh/EngCode/phenix-blocks@latest/assets/";
-        }
-
         //====> Phenix CSS <====//
         if (!is_rtl()) :
             //====> Phenix LTR <====//
@@ -115,11 +110,6 @@ if (!function_exists('phenix_assets')) :
             $icons_font = 'ui-icons-straight';
         }
         $fonts_list  = (array) get_option("pds_fonts");
-
-        //====> Check for CDN Option for the Core JS/CSS <====//
-        if (get_option('pds_cdn') && get_option('pds_cdn') === "on") {
-            $assets_url = "https://cdn.jsdelivr.net/gh/EngCode/phenix-blocks@latest/assets/";
-        }
 
         //===> Custom Fonts <===//
         $custom_fonts = [
@@ -267,12 +257,6 @@ add_filter( 'wp_resource_hints', function( $hints, $relation_type ) {
         if (get_option('pds_gfonts') === "on") {
             $hints[] = 'https://fonts.googleapis.com';
             $hints[] = 'https://fonts.gstatic.com';
-        }
-        
-        //====> Pre-Connect to the cdn.jsdelivr.net URL <====//
-        if (get_option('pds_cdn') && get_option('pds_cdn') === "on") {
-            $hints[] = 'https://cdn.jsdelivr.net';
-            $hints[] = 'https://cdn.jsdelivr.net';
         }
     }
     //====> Return the Hints <====//

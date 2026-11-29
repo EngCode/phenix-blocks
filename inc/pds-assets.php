@@ -224,7 +224,7 @@ if (!function_exists('phenix_assets')) :
 
         //===> Load Icons Font <===//
         if (!empty($assets_files['icons_font']) && $assets_files['icons_font'] !== false) {
-            wp_enqueue_style('fontawesome', $assets_files['icons_font'], false, $version, 'screen and (min-width: 2500px)');
+            wp_enqueue_style('fontawesome', $assets_files['icons_font'], false, $version, 'all');
         }
 
         //===> Set Font Css Settings <===//
@@ -300,7 +300,7 @@ if (!function_exists('pds_admin_style') && is_admin()) :
         $screen = get_current_screen();
 
         //===> Collection Data <===//
-        if (str_contains($screen->id, 'pds-data-collection')) {
+        if ($screen && str_contains($screen->id, 'pds-data-collection')) {
             wp_enqueue_script('phenix-data-collection', plugin_dir_url(__DIR__).'admin/data-collection.js', false, $version , true);
         }
 
@@ -316,13 +316,6 @@ if (!function_exists('pds_admin_style') && is_admin()) :
     if (get_option('pds_admin_style') && is_admin() && isset($_GET['page']) && strpos($_GET['page'], 'pds-') !== false) {
         add_action('admin_enqueue_scripts', 'pds_admin_style');
     }
-
-    //===> Load Font Awesome Solid for Block Editor UI Icons <===//
-    function pds_block_editor_icons() {
-        $version = PDS_BLOCKS_VERSION;
-        wp_enqueue_style('font-awesome-solid', plugin_dir_url(__DIR__) . 'assets/webfonts/fontawesome-6-free.css', array(), $version);
-    }
-    add_action('enqueue_block_editor_assets', 'pds_block_editor_icons');
 endif;
 
 //====> Login Page Script <====//
@@ -368,10 +361,6 @@ if (!function_exists('pds_defer_scripts')) :
     }
     
     add_filter('script_loader_tag', 'pds_defer_scripts', 10, 3);
-
-    add_filter('body_class', function( $classes ) {
-        return array_merge($classes, array('pds-loader'));
-    });
 endif;
 
 //====> Custom Body Classes <====//

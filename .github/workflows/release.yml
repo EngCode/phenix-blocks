@@ -53,7 +53,7 @@ jobs:
         run: |
           git archive --format=zip --prefix=pds-blocks/ -o "pds-blocks-$VERSION.zip" "$TAG" -- . \
             ':(exclude)src/scripts' ':(exclude)src/sass' ':(exclude)src/animations' \
-            ':(exclude)docs-src' ':(exclude)info' ':(exclude).vscode' ':(exclude)dev.code-workspace' \
+            ':(exclude)docs-src' ':(exclude)info-private' ':(exclude).vscode' ':(exclude)dev.code-workspace' \
             ':(exclude).git*' ':(exclude).github' ':(exclude).npmrc' ':(exclude)package.json' ':(exclude)package-lock.json' \
             ':(exclude)webpack.config.js' ':(exclude)typescript.webpack.js' ':(exclude)typescript.webpack.ext.js' \
             ':(exclude)scripts' ':(exclude)AGENTS.md' ':(exclude).cursorignore'

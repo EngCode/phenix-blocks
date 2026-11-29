@@ -1,13 +1,13 @@
 # AGENTS.md — Phenix Blocks Agent Handbook
 
 > **Read this file before changing anything.** It is the map, the conventions, and the
-> current state of the plugin. The detailed style guide lives in `info/SKILL.md`; this
+> current state of the plugin. The detailed style guide lives in `info-private/SKILL.md`; this
 > file is the short version an agent needs to start working safely.
 
-- **Last updated:** 2026-11-29
+- **Last updated:** 2026-11-30
 - **Axiom project:** Phenix Blocks (`PB`)
-- **Current line:** v2.0.0-alpha on branch `v2.0.0-alpha`; v1.x is maintained
-  separately for fixes only.
+- **Current line:** 2.0.0-alpha.2 on branch `v2.0.0-alpha`; v1 fixes on `v1.5-stable`
+  (latest 1.5.8). `main` becomes v2 when 2.0.0 is ready.
 - **Maintainer:** Abdullah Ramadan — https://phenixthemes.com
 
 ---
@@ -102,7 +102,7 @@ pds-blocks/
 │   ├── lib/                    # splide, masonry, marquee, typewriter, mixitup, range-slider (lazy-loaded)
 │   └── img/                    # Admin/block images
 ├── docs-src/                   # VitePress documentation source (local, gitignored)
-├── info/                       # Plans and style guide (mostly local, gitignored)
+├── info-private/               # Private plans, history and style guide (gitignored)
 ├── languages/                  # Arabic + English translations
 ├── scripts/build-icon-json.mjs # Regenerates assets/json icon lists from the font CSS + woff2 (npm run icons)
 └── build configs               # webpack.config.js, typescript.webpack.js, typescript.webpack.ext.js
@@ -382,7 +382,7 @@ Phenix-styled control exists.
 
 ---
 
-## 10. Coding conventions (condensed from `info/SKILL.md`)
+## 10. Coding conventions (condensed from `info-private/SKILL.md`)
 
 ### PHP
 
@@ -521,11 +521,13 @@ Before saying a change is done:
 
 ## 14. Documentation sources
 
-- `docs-src/` — VitePress docs (frontend CSS/JS, WordPress blocks, dev tools). It is
-  gitignored and has some duplication (`wordpress/php` vs `wordpress/php-methods`).
-- `info/SKILL.md` — the detailed coding-style guide (local, gitignored).
-- `info/Legacy Plan.md` — the tracked feature/progress plan.
-- `info/phenix-history-report.md` — migration history and pending icon work.
+- `docs-src/` — VitePress docs written by AI models; it contains made-up content, so treat it
+  as untrusted (structure ideas only, verify every claim). Gitignored.
+- The maintainer's original docs are WordPress posts on the main local site: post types
+  `design-docs` (front-end framework) and `blocks-docs` (plugin and blocks).
+- `info-private/` (gitignored) — `SKILL.md` coding-style guide, `history.md` finished work per
+  release, `Legacy Plan.md`, `phenix-history-report.md`, and the open-item notes
+  (`v2-feature-audit.md`, `v1-backport-candidates.md`, `pb-104-phenix-usage.md`).
 - `README.md` / `readme.txt` — user-facing docs; currently inconsistent with the code
   (not yet tracked).
 
@@ -533,25 +535,38 @@ When code and docs disagree, **the code is the source of truth**; fix the docs.
 
 ---
 
-## 15. Current known debt and gotchas
+## 15. Open debt, decisions and gotchas
 
-These are verified as of 2026-11-26. Task keys refer to the v2.0.0-alpha plan in Axiom
-(created 2026-11-29; the older v1 task keys no longer exist and some numbers were reused
-with a different meaning).
+Only open items are listed here. Finished work is in `changelog.md` and
+`info-private/history.md` (per release, with Axiom keys and commits).
+
+### Waiting for the maintainer's decision
+
+| Item | Notes |
+|---|---|
+| Licence | `LICENSE` is the Phenix Themes premium licence; headers say GPL (`GPL2`, `GPLv2 or later`, `GPL-2.0-or-later`). Blocks WordPress.org later |
+| Old changelog heading | `[2.0.0] — 2025-06-17` sorts above 2.0.0-alpha.x; rename to the 1.5.x version it was |
+| Unconfirmed drops | Nav menu ID stripping, core-blocks-remover JS (+27 `pds_core_*` options), Documentation screen, 16 unused options, Font Awesome 5. Details: `info-private/v2-feature-audit.md` |
+| Old media without sizes | Images uploaded while the v1 thumbnail optimizer ran have no generated sizes (no `srcset`) until regenerated (`wp media regenerate`) |
+| Country flag images | Still loaded from the `pdb-assets` repo on jsDelivr; bundle them or keep the CDN |
+| Loader re-show on leave | Removed (it got stuck); could return for same-site link clicks only |
+| Admin UI icons | Keep Font Awesome or switch to `@wordpress/icons` (~230 KB less in the editor). §18 applies |
+| PB-104 check | Maintainer to check the editor, Design System page and Posts → Categories (option off) before `v2.0.0-alpha` is pushed |
+| Icon default | Code defaults to `fontawesome-7-free`; the plan said `ui-icons-rounded`. §18 applies |
+
+### Known bugs and debt
 
 | Area | Issue | Task |
 |---|---|---|
-| Versions | Header 1.5.7, constant 1.5.6, package/readme 2.0.0; licence headers disagree | `PB-99` |
-| Renderer | JS `OptionsRenderer` gap check in `pds-helpers.js` has the same `gpx \|\| gpy && !fix` precedence that was fixed in PHP (output is the same today) | `PB-111` |
-| Renderer drift | JS `OptionsRenderer` and PHP `pds_blocks_options_render()` are separate implementations | `PB-111` |
-| QA | API v3 smoke tests not systematised | `PB-113` |
-| Icons | Code default `fontawesome-7-free` vs plan `ui-icons-rounded`; admin uses FA6 while front end may use UI Icons | not yet tracked |
-| Icons (work) | ~30 admin PHP, ~50 block JS, ~20 TS/admin JS occurrences still use Font Awesome | not yet tracked |
-| Repo hygiene | `docs-src/` and `info/` ignored but present; `.vscode`/`dev.code-workspace` local; built assets committed; docs duplicated | not yet tracked |
-| Missing blocks | Tabs/Accordion/Dropdown (interactive ones relate to `PB-112`), Form Builder, Progress/Timer/Languages/Maps, Search Query | not yet tracked |
-| Feature polish | Theme Part/Query/Menu/Slider, Meta Boxes/Templates Meta, Site Editor, general polish | not yet tracked |
-| Docs | Developer docs and user docs incomplete | not yet tracked |
-| QA | Security/performance audit pending | not yet tracked |
+| Performance | `pds_blocks_default_values()` re-adds 65 defaults and rescans theme parts on every `init`; `pds_reset` looks up `$default_options['on']` and never works | `PB-135` |
+| Query block | When rendered from the CLI (`do_blocks()`), `phenix/query` prints part of its markup instead of returning it | not yet tracked |
+| Build output | Committed `*.js.map` files don't match fresh builds (paths differ), so they show as changed after every build | not yet tracked |
+| Renderer | JS `OptionsRenderer` and PHP `pds_blocks_options_render()` are separate implementations; the JS gap check still has the `gpx \|\| gpy && !fix` precedence fixed in PHP | `PB-111` |
+| Editor QA | No automated editor smoke tests | `PB-113` |
+| Icons (work) | ~30 admin PHP, ~50 block JS, ~20 TS/admin JS places still use Font Awesome classes | not yet tracked |
+| Repo hygiene | `docs-src/` is local and untrusted; built assets are committed | not yet tracked |
+| Missing blocks | Tabs/Accordion/Dropdown (with `PB-112`), Form Builder, Progress/Timer/Languages/Maps, Search Query | not yet tracked |
+| Security/perf audit | Not done yet (see `info-private/v2-feature-audit.md` recommendations) | not yet tracked |
 
 ### Other gotchas
 
@@ -562,35 +577,42 @@ with a different meaning).
   collector CSS.
 - The editor's Font Awesome solid font (`font-awesome-solid`) is enqueued only by
   `pds_admin_style()`, which runs on `enqueue_block_editor_assets` and on Phenix admin
-  pages.
+  pages. `pds-admin.css` loads next to `admin.css` there.
+- Running a 1.x version on a site zeroes the core image sizes; v2 repairs them on the next
+  request.
 
 ---
 
-## 16. Axiom work queue
+## 16. Axiom work queue (open only)
 
-The live plan for **v2.0.0-alpha** (branch `v2.0.0-alpha`) is in Axiom under
-**Phenix Blocks (PB)**. Each task carries a phase label (`phase-1` … `phase-4`).
+The live plan is in Axiom under **Phenix Blocks (PB)**. v2 work happens on branch
+`v2.0.0-alpha` (current version 2.0.0-alpha.2); v1 fixes on `v1.5-stable`. Releases: bump the
+version and changelog, push a tag `v<version>`; `.github/workflows/release.yml` publishes
+the GitHub release. CI (`.github/workflows/ci.yml`) runs on every push.
 
-- **Phase 1 — Stabilise:** `PB-99` bump to 2.0.0-alpha and set requirements (WP 7.0,
-  PHP 8.0, one licence), `PB-100` register blocks from `block.json` only, `PB-101`
-  `npm run build` compiles blocks, `PB-102` known functional bugs.
-- **Phase 2 — Audit:** `PB-103` feature audit (keep, move or drop).
-- **Phase 3 — Separate Phenix from the backend:** `PB-104` editor/admin stylesheet,
-  `PB-105` basic px-controls on `@wordpress/components`, `PB-106` colour and icon
-  pickers, `PB-107` option sets, `PB-108` remove Phenix runtime from the editor,
-  `PB-109` admin pages off Phenix.
+- **Phase 3 — Separate Phenix from the backend:** `PB-104` editor/admin stylesheet (in
+  progress: `pds-admin.css` added and loaded next to `admin.css`; remaining steps in
+  `info-private/pb-104-phenix-usage.md`), `PB-105` basic px-controls on
+  `@wordpress/components`, `PB-106` colour and icon pickers, `PB-107` option sets, `PB-108`
+  remove Phenix runtime from the editor, `PB-109` admin pages off Phenix.
 - **Phase 4 — Modernise blocks:** `PB-110` theme.json presets and native supports,
-  `PB-111` renderer parity, `PB-112` Interactivity API, `PB-113` editor smoke tests.
-- **Not yet tracked:** icon default and Font Awesome migration, repo hygiene, missing
-  blocks, feature polish, developer/user docs, security/performance audit (see §15).
+  `PB-111` renderer parity, `PB-112` Interactivity API, `PB-113` editor smoke tests,
+  `PB-123` animations in small sets, `PB-124` mixitup filter, `PB-125` users-query block.
+- **Fixes:** `PB-135` default options on every init + broken `pds_reset`.
+- **Docs:** `PB-127` audit and new structure (sources of truth: code + the maintainer's WP
+  posts; `docs-src` untrusted), `PB-128` block reference, `PB-129` editor and admin,
+  `PB-130` developer guide, `PB-131` front-end cleanup, `PB-132` v2 migration notes.
+- **Distribution:** `PB-134` in-plugin updater from GitHub Releases (release workflow done;
+  WordPress.org deferred).
+- **v1:** optional 1.6.0 with the visible fixes in `info-private/v1-backport-candidates.md`.
 
 Run the helper from the skill directory:
 
 ```powershell
 $axiom = "$HOME/.config/opencode/skills/axiom-tasks/scripts/axiom.mjs"
 node $axiom issues --project PB
-node $axiom start PB-99
-node $axiom done PB-99 --note "Synced version metadata across plugin header, constant, package.json and readme."
+node $axiom start PB-105
+node $axiom done PB-105 --note "What changed, commits, how it was verified."
 ```
 
 ---
@@ -617,7 +639,7 @@ node $axiom done PB-99 --note "Synced version metadata across plugin header, con
 | Public creator APIs | `admin/modules/` |
 | WooCommerce | `inc/pds-woocommerce.php`, `inc/woo-functions.php`, `src/scripts/integration/woocommerce.ts` |
 | Docs | `docs-src/` |
-| Plan / style guide | `info/` |
+| Plan / history / style guide | `info-private/` |
 
 ---
 

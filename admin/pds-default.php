@@ -15,22 +15,35 @@
         */
         
         function pds_get_default_options($json_url = NULL) {
-            //====> Check Transient Cache <====//
-            $cached = get_transient('pds_default_options');
-            if (false !== $cached) return $cached;
+            //====> Read Once per Request <====//
+            static $bundled = null;
 
-            //====> Default Json File <====//
-            if (!$json_url) { $json_url =  "https://cdn.jsdelivr.net/gh/EngCode/phenix-blocks@latest/assets/json/default-options.json"; }
+            //====> A custom remote JSON can still be passed (old behaviour, cached for a day) <====//
+            if ($json_url && preg_match('#^https?://#', $json_url)) {
+                $cached = get_transient('pds_default_options_remote');
+                if (false !== $cached) return $cached;
+                $remote = (array) json_decode(wp_remote_retrieve_body(wp_remote_get($json_url)));
+                set_transient('pds_default_options_remote', $remote, DAY_IN_SECONDS);
+                return $remote;
+            }
 
-            //====> Define Options Data <====//
-            $default_options = wp_remote_get($json_url);
-            $default_options = json_decode(wp_remote_retrieve_body($default_options));
-            $default_options = (array) $default_options;
+            //====> Bundled defaults shipped with this version of the plugin <====//
+            if (null === $bundled) {
+                $json_file = PDS_BLOCKS_PATH . 'assets/json/default-options.json';
+                $bundled = is_readable($json_file) ? (array) json_decode((string) file_get_contents($json_file)) : array();
+            }
 
-            //====> Cache and Return <====//
-            set_transient('pds_default_options', $default_options, DAY_IN_SECONDS);
-            return $default_options;
+            return $bundled;
         }
+    endif;
+
+    //====> Remove the old remote defaults cache (fetched from jsDelivr @latest before 1.5.8) <====//
+    if (!function_exists('pds_remove_remote_defaults_cache')) :
+        function pds_remove_remote_defaults_cache() {
+            if (get_transient('pds_default_options') !== false) delete_transient('pds_default_options');
+        }
+
+        add_action('admin_init', 'pds_remove_remote_defaults_cache');
     endif;
 
     //====> Set Default Options <====//

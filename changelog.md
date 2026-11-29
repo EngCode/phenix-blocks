@@ -18,6 +18,7 @@ Maintenance release for the 1.5 line: fixes only, no new requirements. Taken fro
 - WooCommerce: the plugin's WooCommerce script, body class, query filters and cart/product requests load only when "Enable WooCommerce" is on and WooCommerce is active.
 - Default options no longer switch the WooCommerce core-blocks setting depending on whether WooCommerce is active.
 - Countries list setup can read its bundled data again.
+- Default settings are read from the file bundled with the plugin instead of being downloaded from GitHub (jsDelivr `@latest`), so a site always uses the defaults of the version it runs. The old downloaded copy is cleared on the next admin page load.
 - No error on admin screens where `get_current_screen()` isn't available yet.
 - Removed a duplicate Font Awesome stylesheet request in the editor and a duplicate `pds-loader` body class.
 - Block category title can be translated (it used the wrong text domain).

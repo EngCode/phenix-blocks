@@ -12,6 +12,10 @@ Phase 3: separate the editor and admin from the Phenix front-end design system.
 ### Added
 - `pds-admin.css` (+ RTL): plugin UI stylesheet independent of Phenix, built from `src/sass/admin/` with WordPress admin tokens, scoped under `.pds-ui`; loads next to `admin.css` in the editor and on Phenix admin pages. Inspector panels and admin page roots carry the `.pds-ui` class. The block option icons (`.pxi-*`) moved into it.
 
+### Changed
+- Editor sidebar styles (`admin.css`) use WordPress admin tokens instead of Phenix variables: the admin colour scheme for primary/toggle/button-group colours, the system UI font for labels and inputs, WP greys for borders and muted text. The sidebar no longer re-themes `--wp-admin-theme-color` with the site's Phenix primary colour. The tokens are defined on `body.wp-admin` and `.pds-ui`, so they never reach the editor canvas. Canvas rules (block outlines, colour swatches) keep the site's Phenix colours.
+- The editor style partials moved from `src/sass/editor/` to `src/sass/admin/` (same compiled output).
+
 ### Fixed
 - Phenix CSS/JS loaded on every taxonomy screen even with "Admin UI Style" off (operator precedence).
 - The media library script loaded on every admin page; it now loads only on Phenix pages and post/term screens.

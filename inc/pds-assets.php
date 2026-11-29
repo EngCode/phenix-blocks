@@ -48,6 +48,7 @@ if (!function_exists('phenix_core')) :
         wp_enqueue_script('phenix', $assets_url.'js/phenix.js', false, $version , true);
 
         //=====> Create Phenix API Key <=====//
+        //===> threeUtils: URL of a three-utils.js supplied by a 3D add-on (filter pds_three_utils_url); empty = 3D viewer off <===//
         if (is_user_logged_in() && current_user_can('manage_options') || current_user_can('edit_others_posts')) {
             wp_localize_script('phenix', 'PDS_WP_KEY', array(
                 'site' => esc_url_raw(site_url()),
@@ -55,11 +56,13 @@ if (!function_exists('phenix_core')) :
                 'json' => esc_url_raw($assets_url."json"),
                 'nonce' => wp_create_nonce('wp_rest'),
                 'assetsBasePath' => trailingslashit($assets_url),
+                'threeUtils' => esc_url_raw(apply_filters('pds_three_utils_url', '')),
             ));
         } else {
             wp_localize_script('phenix', 'PDS_WP_KEY', array(
                 'site' => esc_url_raw(site_url()),
                 'assetsBasePath' => trailingslashit($assets_url),
+                'threeUtils' => esc_url_raw(apply_filters('pds_three_utils_url', '')),
             ));
         }
 
@@ -300,21 +303,6 @@ if (!function_exists('pds_admin_style') && is_admin()) :
     if (get_option('pds_admin_style') && is_admin() && isset($_GET['page']) && strpos($_GET['page'], 'pds-') !== false) {
         add_action('admin_enqueue_scripts', 'pds_admin_style');
     }
-endif;
-
-//====> Login Page Script <====//
-if (!function_exists('pds_login_admin')) :
-	/**
-	 * Overwrite Login Page Design
-	 * @since Phenix Blocks 1.0
-	 * @return void
-	*/
-    function pds_login_admin () {
-        //===> Script <===//
-        require_once(dirname(__FILE__) . '/login-overwrite.php');
-    }
-
-    // add_action('login_enqueue_scripts', 'pds_login_admin');
 endif;
 
 //====> Defer Scripts <====//

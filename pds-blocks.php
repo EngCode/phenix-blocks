@@ -59,7 +59,6 @@ require_once(PDS_BLOCKS_PATH . 'inc/pds-assets.php');
 require_once(PDS_BLOCKS_PATH . 'src/blocks/blocks.php');
 //====> Other Features <====//
 require_once(PDS_BLOCKS_PATH . 'inc/import-export.php');
-require_once(PDS_BLOCKS_PATH . 'inc/posts-duplicator.php');
 
 //===> WooCommerce Integration (opt-in) <===//
 if (!function_exists('pds_woo_enabled')) :

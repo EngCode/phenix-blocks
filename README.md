@@ -151,7 +151,7 @@ Plugin options are read with `get_option()` and compared strictly (`=== 'on'`).
 This project is under active maintenance. These are the known gaps, so you don't have to discover them yourself.
 
 - **License headers disagree:** the plugin header, `readme.txt`, `package.json` and the `LICENSE` file don't state the same license yet.
-- **Icon fonts:** the default font in code and the planned default differ, and the icon stylesheet currently loads only on very wide screens (`min-width: 2500px`), which looks like a bug.
+- **Icon fonts:** the default font in code and the planned default differ.
 - **Renderer drift risk:** the JS and PHP renderers must be kept in step by hand.
 - **Spacing CSS on archives:** custom spacing CSS is only printed on singular views.
 - **Not yet shipped:** Tabs/Accordion/Dropdown blocks, Form Builder, Progress/Timer/Languages/Maps blocks, and a Search Query block.

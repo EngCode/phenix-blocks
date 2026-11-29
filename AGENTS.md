@@ -535,7 +535,8 @@ with a different meaning).
 | Area | Issue | Task |
 |---|---|---|
 | Versions | Header 1.5.7, constant 1.5.6, package/readme 2.0.0; licence headers disagree | `PB-99` |
-| Bugs | `excerpt_length` filter uses the option as priority and returns unchanged; `gpy` `&&` precedence; duplicate `pds-loader` body class; block category uses `text-domain`; `get_current_screen()` null check; icon stylesheet media query is `min-width: 2500px` | `PB-102` |
+| Spacing collector | `build_css()` emits `top:` / `bottom:` instead of `padding-top` / `margin-top` etc. for top/bottom custom values; CSS is printed only on singular views (not archives, templates or template parts) | not yet tracked |
+| Renderer | JS `OptionsRenderer` gap check in `pds-helpers.js` has the same `gpx \|\| gpy && !fix` precedence that was fixed in PHP (output is the same today) | `PB-111` |
 | Renderer drift | JS `OptionsRenderer` and PHP `pds_blocks_options_render()` are separate implementations | `PB-111` |
 | QA | API v3 smoke tests not systematised | `PB-113` |
 | Icons | Code default `fontawesome-7-free` vs plan `ui-icons-rounded`; admin uses FA6 while front end may use UI Icons | not yet tracked |
@@ -552,11 +553,9 @@ with a different meaning).
   build, so it has no built folder and is not in the manifest.
 - `PDS_Spacing_Collector::output()` only runs on singular views; archives with custom
   spacing may not receive the generated CSS.
-- `pds_admin_style()` calls `get_current_screen()` without a null check.
-- `pds_block_editor_icons()` enqueues the same `font-awesome-solid` handle as
-  `pds_admin_style()`; WordPress deduplicates, but the duplication is noise.
-- The icon font is enqueued with media `screen and (min-width: 2500px)`, which prevents
-  it from loading on normal screens. Treat this as a bug (`PB-102`).
+- The editor's Font Awesome solid font (`font-awesome-solid`) is enqueued only by
+  `pds_admin_style()`, which runs on `enqueue_block_editor_assets` and on Phenix admin
+  pages.
 
 ---
 

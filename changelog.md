@@ -21,6 +21,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - README and readme.txt build commands match `package.json` (removed the old `phenix-start` / `phenix-ts` / `phenix-sass` / `phenix-blocks` / `animate-sass` names)
 
 ### Fixed
+- Excerpt optimizer: the `excerpt_length` filter passed the option as the hook priority and returned the length unchanged, so the setting did nothing. It now returns the `excerpt_length` option (default 175) at priority 999
+- `pds_blocks_options_render()`: gap check grouped as `(gpx || gpy) && !== 'gpy-fix'` (same output, clearer intent)
+- Block category title now uses the `pds-blocks` text domain instead of `text-domain`, so it can be translated
+- `pds_admin_style()` no longer fails when `get_current_screen()` returns null
+- Front-end icon font stylesheet is loaded with media `all` instead of `screen and (min-width: 2500px)`, which kept it from loading on normal screens
+- Removed `pds_block_editor_icons()`: `pds_admin_style()` already enqueues the same Font Awesome handle in the block editor
+- `pds-loader` body class was added twice; the duplicate filter was removed
 - `src/scripts/tsconfig.json`: `moduleResolution` `bundler` → `node`; TypeScript 5.9 rejects `bundler` with `module: commonjs` (TS5095), so the one-shot TS build failed. `phenix.js` output is byte-for-byte unchanged
 
 ## [2.0.0] — 2025-06-17

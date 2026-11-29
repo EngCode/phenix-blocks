@@ -15,6 +15,7 @@
     "ts": "webpack --config typescript.webpack.js --watch",
     "ext": "webpack --config typescript.webpack.ext.js --watch",
     "blocks": "wp-scripts start",
+    "icons": "node scripts/build-icon-json.mjs",
     "blocks:build": "wp-scripts build && wp-scripts build-blocks-manifest --input=assets/js/blocks --output=assets/js/blocks/blocks-manifest.php",
     "animate": "sass --watch src/animations:assets/css/animations --style=compressed",
     "build": "npm run build:ts && npm run build:ext && npm run build:sass && npm run build:animate && npm run blocks:build",

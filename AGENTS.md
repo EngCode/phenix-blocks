@@ -104,6 +104,7 @@ pds-blocks/
 ├── docs-src/                   # VitePress documentation source (local, gitignored)
 ├── info/                       # Plans and style guide (mostly local, gitignored)
 ├── languages/                  # Arabic + English translations
+├── scripts/build-icon-json.mjs # Regenerates assets/json icon lists from the font CSS + woff2 (npm run icons)
 └── build configs               # webpack.config.js, typescript.webpack.js, typescript.webpack.ext.js
 ```
 
@@ -152,6 +153,7 @@ npm run build     # one-shot: TS + extension + SASS + animations + blocks (+ man
 | `npm run ext` | Watch `src/scripts/integration/woocommerce.ts` | `assets/js/woocommerce.js` + map |
 | `npm run blocks` | `wp-scripts start` | `assets/js/blocks/<slug>/index.js` + `index.asset.php` + copied `block.json` |
 | `npm run animate` | Watch `src/animations` | `assets/css/animations/*.css` |
+| `npm run icons` | Rebuild icon lists from `assets/webfonts` (`-- --check` to only report) | `assets/json/fa*-*.json`, `ui-icons.json` |
 | `npm run blocks:build` | `wp-scripts build` + `build-blocks-manifest` | `assets/js/blocks/` + `blocks-manifest.php` |
 | `npm run build` | `build:ts` → `build:ext` → `build:sass` → `build:animate` → `blocks:build` | Everything above, once |
 
@@ -445,6 +447,8 @@ Phenix-styled control exists.
 - Font Awesome classes: `fas fa-*`, `far fa-*`, `fab fa-*`.
 - Per-weight icon JSON lives in `assets/json/` (`fa5-solid.json`, `fa6-regular.json`,
   `fa7-brands.json`, `ui-icons.json`, …).
+- Never edit the icon JSON by hand: run `npm run icons`. It keeps only classes whose glyph
+  exists in that weight's woff2 and one name per glyph (aliases skipped).
 - `src/blocks/px-controls/icons.js` loads the correct JSON per weight.
 - `inc/pds-assets.php` must migrate old values:
   `fontawesome-5` → `fontawesome-5-free`, `ui-icons` → `ui-icons-straight`, and all

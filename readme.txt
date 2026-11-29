@@ -1,13 +1,13 @@
 === Phenix Blocks ===
 Contributors: abdullah.ramadan, abdullahramadan, EngCode
 Tags: phenix, phenix themes, phenix blocks, block, blocks, gutenberg blocks, gutenberg, block editor, metaboxes, post-types, taxonomies, optimizing, admin style, design system
-Version: 2.0.0-alpha
+Version: 2.0.0-alpha.1
 Author: Abdullah.Ramadan
 Author URI:https://phenixthemes.com/en/abdullah-ramadan
 Requires at least: 7.0
 Tested up to: 6.7.1
 Requires PHP: 8.0
-Stable tag: 2.0.0-alpha
+Stable tag: 2.0.0-alpha.1
 License: GPLv2 or later
 
 # Phenix

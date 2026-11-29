@@ -188,22 +188,51 @@ if (!class_exists('PDS_Optimizer')) :
 
         //=====> Thumbnail Optimizer <=====//
         private static function thumbnail_optimizer() {
-            add_action('init', function() {
-                if (get_option('pds_enable_thumbnails_sizes') === 'on') return;
+            add_action('init', [__CLASS__, 'migrate_image_sizes']);
 
-                $media_sizes = array('thumbnail', 'small', 'medium', 'medium_large', 'large', 'scaled', 'medium_large', 'medium-large');
-                foreach ($media_sizes as $size) {
-                    update_option("{$size}_size_w", 0);
-                    update_option("{$size}_size_h", 0);
-                }
-                foreach (get_intermediate_image_sizes() as $size) {
-                    if (!in_array($size, $media_sizes)) {
-                        remove_image_size($size);
-                    }
-                }
-            });
+            //===> Keep uploaded originals as they are (no extra "-scaled" copy) <===//
+            if (get_option('pds_keep_original_images') === 'on') {
+                add_filter('big_image_size_threshold', '__return_false');
+            }
 
-            add_filter('big_image_size_threshold', '__return_false');
+            //===> "Generate all image sizes" turns the size filter off <===//
+            if (get_option('pds_enable_thumbnails_sizes') === 'on') return;
+            add_filter('intermediate_image_sizes_advanced', [__CLASS__, 'filter_image_sizes']);
+        }
+
+        //=====> Sizes generated when the size list has never been saved <=====//
+        public static function default_image_sizes() {
+            //===> Theme/plugin sizes, without the two large sizes core itself adds <===//
+            $extra_sizes = array_diff(array_keys(wp_get_additional_image_sizes()), array('1536x1536', '2048x2048'));
+            return array_merge(array('medium', 'large'), array_values($extra_sizes));
+        }
+
+        //=====> Sizes the site has chosen to generate <=====//
+        public static function allowed_image_sizes() {
+            $saved = get_option('pds_image_sizes');
+            if (!is_array($saved)) return self::default_image_sizes();
+            return array_values(array_filter($saved, function($size) { return is_string($size) && $size !== ''; }));
+        }
+
+        //=====> Generate Only the Allowed Sizes on Upload <=====//
+        public static function filter_image_sizes($sizes) {
+            return array_intersect_key($sizes, array_flip(self::allowed_image_sizes()));
+        }
+
+        //=====> One-time: restore the core sizes the v1 optimizer set to 0 <=====//
+        public static function migrate_image_sizes() {
+            if (get_option('pds_image_sizes_migrated')) return;
+
+            $core_sizes = array('thumbnail' => array(150, 150), 'medium' => array(300, 300), 'medium_large' => array(768, 0), 'large' => array(1024, 1024));
+            foreach ($core_sizes as $size => $dimensions) {
+                if ((int) get_option("{$size}_size_w") > 0 || (int) get_option("{$size}_size_h") > 0) continue;
+                update_option("{$size}_size_w", $dimensions[0]);
+                update_option("{$size}_size_h", $dimensions[1]);
+            }
+
+            //===> v1 always kept originals; keep that unless the site says otherwise <===//
+            add_option('pds_keep_original_images', 'on');
+            update_option('pds_image_sizes_migrated', '1');
         }
 
         //=====> CDN Cookie Optimizer <=====//

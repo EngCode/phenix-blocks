@@ -158,163 +158,104 @@ if (!function_exists("pds_blocks_options_render")) :
     }
 endif;
 
-//=====> Enqueue Phenix Blocks <=====//
+//====> Blocks List [folder => option, render callback] <====//
+if (!function_exists('pds_blocks_list')) :
+    function pds_blocks_list() {
+        return array(
+            'container'      => array('container_block', null),
+            'group'          => array('group_block', null),
+            'logo'           => array('logo_block', null),
+            'navigation'     => array('navigation_block', 'px_navigation_render'),
+            'grid-row'       => array('row_block', null),
+            'grid-column'    => array('column_block', null),
+            'page-head'      => array('head_block', 'px_head_render'),
+            'query'          => array('query_block', 'px_query_render'),
+            'taxonomies'     => array('taxonomies_block', 'pds_taxonomies_render'),
+            'theme-part'     => array('theme_part_block', 'px_theme_part_render'),
+            'popup'          => array('popups_block', null),
+            'button'         => array('button_block', null),
+            'text-list-item' => array('text_list_item_block', null),
+            'text'           => array('text_elements_block', null),
+            'media-element'  => array('media_element_block', null),
+            'icon-element'   => array('icon_element_block', null),
+            'custom-code'    => array('custom_code_block', 'px_custom_code_render'),
+            'logical-block'  => array('pds_logical_block', 'px_logical_block_render'),
+            'users-query'    => array('pds_users_query_block', 'px_users_query_render'),
+        );
+    }
+endif;
+
+//====> Shared Editor Scripts <====//
+if (!function_exists('pds_blocks_register_editor_helpers')) :
+    function pds_blocks_register_editor_helpers() {
+        $version = PDS_BLOCKS_VERSION;
+        $helpers_uri = plugin_dir_url(__FILE__);
+        $dependencies = array('wp-blocks', 'wp-element', 'wp-editor', 'wp-edit-site', 'wp-plugins');
+
+        wp_register_script('pds-blocks-logic', $helpers_uri.'pds-helpers.js', $dependencies, $version, true);
+        wp_register_script('pds-blocks-data', $helpers_uri.'pds-data-list.js', $dependencies, $version, true);
+        wp_register_script('core-block-remover', $helpers_uri.'core-blocks-remover.js', $dependencies, $version, true);
+    }
+endif;
+
+//====> Make a Block Editor Script Load After the Helpers <====//
+if (!function_exists('pds_blocks_add_editor_deps')) :
+    function pds_blocks_add_editor_deps($block_type) {
+        $scripts = wp_scripts();
+
+        foreach ($block_type->editor_script_handles as $handle) {
+            if (!isset($scripts->registered[$handle])) { continue; }
+            $deps = $scripts->registered[$handle]->deps;
+            $scripts->registered[$handle]->deps = array_unique(array_merge($deps, array('pds-blocks-logic', 'pds-blocks-data')));
+        }
+    }
+endif;
+
+//====> Register Enabled Blocks from the Built block.json <====//
+if (!function_exists('pds_blocks_register')) :
+    function pds_blocks_register() {
+        $build_path = PDS_BLOCKS_PATH.'assets/js/blocks';
+        $manifest = $build_path.'/blocks-manifest.php';
+
+        pds_blocks_register_editor_helpers();
+
+        //===> Read all metadata from one cached file <===//
+        if (file_exists($manifest) && function_exists('wp_register_block_metadata_collection')) {
+            wp_register_block_metadata_collection($build_path, $manifest);
+        }
+
+        foreach (pds_blocks_list() as $folder => $block) {
+            if (!get_option($block[0])) { continue; }
+
+            $args = $block[1] ? array('render_callback' => $block[1]) : array();
+            $block_type = register_block_type($build_path.'/'.$folder, $args);
+
+            if ($block_type) { pds_blocks_add_editor_deps($block_type); }
+        }
+    }
+
+    add_action('init', 'pds_blocks_register');
+endif;
+
+//=====> Enqueue Phenix Blocks Editor Helpers <=====//
 if (!function_exists('phenix_blocks')) :
     function phenix_blocks() {
-        //====> Shared Options <====//
-        $version = PDS_BLOCKS_VERSION;
-        $blocksPath = plugin_dir_url(__FILE__);
-        $blocksDependencies = array('wp-blocks', 'wp-element', 'wp-editor', 'wp-edit-site', 'wp-plugins');
-        $blocksPath = str_replace('src/', 'assets/js/', $blocksPath);
-
-        //====> Blocks Logic and Data <====//
-        if (is_admin()) :
-            wp_enqueue_script('pds-blocks-logic', plugin_dir_url(__FILE__).'pds-helpers.js', $blocksDependencies, $version , true);
-            wp_enqueue_script('pds-blocks-data', plugin_dir_url(__FILE__).'pds-data-list.js', $blocksDependencies, $version , true);
-        endif;
+        wp_enqueue_script('pds-blocks-logic');
+        wp_enqueue_script('pds-blocks-data');
 
         //====> GB Core Blocks Remover <====//
-        if (is_admin() && !get_option("pds_core_post_elements")) :
+        if (!get_option("pds_core_post_elements")) :
             add_filter('extendify_load_library', '__return_false');
-            wp_enqueue_script('core-block-remover', plugin_dir_url(__FILE__).'core-blocks-remover.js', $blocksDependencies, $version , true);
+            wp_enqueue_script('core-block-remover');
         endif;
-
-        //====> Phenix Section <====//
-        if (get_option('container_block')) {
-            wp_enqueue_script('section', $blocksPath.'container/index.js', $blocksDependencies, $version , true);
-        }
-
-        //====> Phenix Group <====//
-        if (get_option('group_block')) {
-            wp_enqueue_script('px-group', $blocksPath.'group/index.js', $blocksDependencies, $version , true);
-        }
-
-        //====> Phenix Logo <====//
-        if (get_option('logo_block')) {
-            wp_enqueue_script('px-logo', $blocksPath.'logo/index.js', $blocksDependencies, $version , true);
-        }
-
-        //====> Phenix Menu <====//
-        if (get_option('navigation_block')) {
-            wp_enqueue_script('px-navigation', $blocksPath.'navigation/index.js', $blocksDependencies, $version , true);
-        }
-
-        //====> Phenix Row <====//
-        if (get_option('row_block')) {
-            wp_enqueue_script('px-row', $blocksPath.'grid-row/index.js', $blocksDependencies, $version , true);
-        }
-
-        //====> Phenix Column <====//
-        if (get_option('column_block')) {
-            wp_enqueue_script('grid-column', $blocksPath.'grid-column/index.js', $blocksDependencies, $version , true);
-        }
-
-        //====> Phenix Head <====//
-        if (get_option('head_block')) {
-            wp_enqueue_script('page-head', $blocksPath.'page-head/index.js', $blocksDependencies, $version , true);
-        }
-
-        //====> Phenix Query <====//
-        if (get_option('query_block')) {
-            wp_enqueue_script('px-query', $blocksPath.'query/index.js', $blocksDependencies, $version , true);
-        }
-
-        //====> Taxonomies List <====//
-        if (get_option('taxonomies_block')) {
-            wp_enqueue_script('pds-taxonomies', $blocksPath.'taxonomies/index.js', $blocksDependencies, $version , true);
-        }
-        
-        //====> Theme Part <====//
-        if (get_option('theme_part_block')) {
-            wp_enqueue_script('theme-part', $blocksPath.'theme-part/index.js', $blocksDependencies, $version , true);
-        }
-        
-        //====> Popups <====//
-        if (get_option('popups_block')) {
-            wp_enqueue_script('popup', $blocksPath.'popup/index.js', $blocksDependencies, $version , true);
-        }
-        
-        //====> Phenix Button <====//
-        if (get_option('button_block')) {
-            wp_enqueue_script('px-button', $blocksPath.'button/index.js', $blocksDependencies, $version , true);
-        }
-        
-        //====> Inline Elements <====//
-        if (get_option('text_list_item_block')) {
-            wp_enqueue_script('text-list-item', $blocksPath.'text-list-item/index.js', $blocksDependencies, $version , true);
-        }
-
-        //====> Text Elements <====//
-        if (get_option('text_elements_block')) {
-            wp_enqueue_script('text-elements', $blocksPath.'text/index.js', $blocksDependencies, $version , true);
-        }
-        
-        //====> Media Element <====//
-        if (get_option('media_element_block')) {
-            wp_enqueue_script('media-element', $blocksPath.'media-element/index.js', $blocksDependencies, $version , true);
-        }
-        
-        //====> Icon Element <====//
-        if (get_option('icon_element_block')) {
-            wp_enqueue_script('icon-element', $blocksPath.'icon-element/index.js', $blocksDependencies, $version , true);
-        }
-        
-        //====> Custom Code <====//
-        if (get_option('custom_code_block')) {
-            wp_enqueue_script('custom-code', $blocksPath.'custom-code/index.js', $blocksDependencies, $version , true);
-        }
-
-        //====> Logical Block <====//
-        if (get_option('pds_logical_block')) {
-            wp_enqueue_script('logical-block', $blocksPath.'logical-block/index.js', $blocksDependencies, $version , true);
-        }
-
-        //====> Users Query <====//
-        if (get_option('pds_users_query_block')) {
-            wp_enqueue_script('users-query', $blocksPath.'users-query/index.js', $blocksDependencies, $version , true);
-        }
-
     }
 
     add_action('enqueue_block_editor_assets', 'phenix_blocks');
 endif;
 
-//====> Phenix Navigation <====//
-if (get_option('navigation_block')) {
-    include(dirname(__FILE__) . '/navigation/index.php');
-}
-
-//====> Phenix Page-Head <====//
-if (get_option('head_block')) {
-    include(dirname(__FILE__) . '/page-head/index.php');
-}
-
-//====> Phenix Query <====//
-if (get_option('query_block')) {
-    include(dirname(__FILE__) . '/query/index.php');
-}
-
-//====> Taxonomies List <====//
-if (get_option('taxonomies_block')) {
-    include(dirname(__FILE__) . '/taxonomies/index.php');
-}
-
-//====> Theme Part <====//
-if (get_option('theme_part_block')) {
-    include(dirname(__FILE__) . '/theme-part/index.php');
-}
-
-//====> Logical Block <====//
-if (get_option('pds_logical_block')) {
-    include(dirname(__FILE__) . '/logical-block/index.php');
-}
-
-//====> Users Query <====//
-if (get_option('pds_users_query_block')) {
-    include(dirname(__FILE__) . '/users-query/index.php');
-}
-
-//====> Custom Code <====//
-if (get_option('custom_code_block')) {
-    include(dirname(__FILE__) . '/custom-code/index.php');
+//====> Dynamic Blocks Render Callbacks <====//
+foreach (pds_blocks_list() as $folder => $block) {
+    if ($block[1] && get_option($block[0])) {
+        require_once dirname(__FILE__).'/'.$folder.'/index.php';
+    }
 }

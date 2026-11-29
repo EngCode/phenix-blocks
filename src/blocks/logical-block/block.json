@@ -31,5 +31,5 @@
         "attributes": {"preview": true}
     },
 	"textdomain": "pds-blocks",
-	"editorScript": "logical-block"
+	"editorScript": "file:./index.js"
 }

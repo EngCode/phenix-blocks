@@ -43,5 +43,5 @@
         "attributes": {"preview": true}
     },
 	"textdomain": "pds-blocks",
-	"editorScript": "custom-code"
+	"editorScript": "file:./index.js"
 }

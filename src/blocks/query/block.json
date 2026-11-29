@@ -82,5 +82,5 @@
     },
 
 	"textdomain": "pds-blocks",
-	"editorScript": "px-query"
+	"editorScript": "file:./index.js"
 }

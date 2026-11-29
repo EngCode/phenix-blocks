@@ -61,6 +61,10 @@
                     "title" => 'WooCommerce CSS',
                 ),
             ));
+
+            if (!class_exists('WooCommerce')) {
+                echo '<p class="fs-12 color-gray mt-5">' . esc_html__("WooCommerce isn't active, so the WooCommerce options have no effect.", "pds-blocks") . '</p>';
+            }
         ?>
     </div>
     <!-- Column -->

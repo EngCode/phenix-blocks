@@ -21,7 +21,7 @@
 if (!defined('ABSPATH')) : die('You are not allowed to call this page directly.'); endif;
 
 //====> . Check IF WooCommerce not Enabled . <=====//
-if (!get_option('pds_woo_status') || get_option('pds_woo_status') == "off") {return;}
+if (!function_exists('pds_woo_enabled') || !pds_woo_enabled()) {return;}
 
 //====> WooCommerce Optimizer <====//
 if (!function_exists('woo_scripts_optimize')) :

@@ -50,6 +50,7 @@ require_once(PDS_BLOCKS_PATH . 'admin/pds-default.php');
 //=====> Phenix Functions <=====//
 require_once(PDS_BLOCKS_PATH . 'inc/pds-functions.php');
 require_once(PDS_BLOCKS_PATH . 'inc/woo-functions.php');
+require_once(PDS_BLOCKS_PATH . 'inc/pds-svg-sanitizer.php');
 require_once(PDS_BLOCKS_PATH . 'inc/pds-optimizer.php');
 require_once(PDS_BLOCKS_PATH . 'inc/pds-spacing-collector.php');
 //====> Assets and Blocks <====//

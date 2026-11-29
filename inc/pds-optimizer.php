@@ -277,10 +277,11 @@ if (!class_exists('PDS_Optimizer')) :
 
         //=====> SVG Upload Optimizer <=====//
         private static function svg_optimizer() {
-            add_filter('upload_mimes', function($mimes) {
-                $mimes['svg'] = 'image/svg+xml';
-                return $mimes;
-            });
+            //===> Admins only; files are sanitised before WordPress stores them <===//
+            if (!class_exists('PDS_SVG_Sanitizer')) return;
+            add_filter('upload_mimes', array('PDS_SVG_Sanitizer', 'mimes'));
+            add_filter('wp_handle_upload_prefilter', array('PDS_SVG_Sanitizer', 'prefilter'));
+            add_filter('wp_handle_sideload_prefilter', array('PDS_SVG_Sanitizer', 'prefilter'));
         }
 
         //=====> Emoji TinyMCE Helper <=====//

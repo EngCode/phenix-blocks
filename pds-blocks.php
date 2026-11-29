@@ -51,17 +51,36 @@ require_once(PDS_BLOCKS_PATH . 'admin/pds-admin.php');
 require_once(PDS_BLOCKS_PATH . 'admin/pds-default.php');
 //=====> Phenix Functions <=====//
 require_once(PDS_BLOCKS_PATH . 'inc/pds-functions.php');
-require_once(PDS_BLOCKS_PATH . 'inc/woo-functions.php');
 require_once(PDS_BLOCKS_PATH . 'inc/pds-svg-sanitizer.php');
 require_once(PDS_BLOCKS_PATH . 'inc/pds-optimizer.php');
 require_once(PDS_BLOCKS_PATH . 'inc/pds-spacing-collector.php');
 //====> Assets and Blocks <====//
 require_once(PDS_BLOCKS_PATH . 'inc/pds-assets.php');
-require_once(PDS_BLOCKS_PATH . 'inc/pds-woocommerce.php');
 require_once(PDS_BLOCKS_PATH . 'src/blocks/blocks.php');
 //====> Other Features <====//
 require_once(PDS_BLOCKS_PATH . 'inc/import-export.php');
 require_once(PDS_BLOCKS_PATH . 'inc/posts-duplicator.php');
+
+//===> WooCommerce Integration (opt-in) <===//
+if (!function_exists('pds_woo_enabled')) :
+	/**
+	 * True only when the "Enable WooCommerce" option is on and WooCommerce is active
+	 * @since Phenix Blocks 2.0.0
+	 * @return bool
+	*/
+	function pds_woo_enabled() {
+		return get_option('pds_woo_status') === 'on' && class_exists('WooCommerce');
+	}
+
+	//===> Load after all plugins, so the WooCommerce check is reliable <===//
+	function pds_woo_load() {
+		if (!pds_woo_enabled()) return;
+		require_once(PDS_BLOCKS_PATH . 'inc/woo-functions.php');
+		require_once(PDS_BLOCKS_PATH . 'inc/pds-woocommerce.php');
+	}
+
+	add_action('plugins_loaded', 'pds_woo_load', 20);
+endif;
 
 //===> Blocks Patterns Categories <===//
 if (!function_exists('pds_patterns_cats')) :

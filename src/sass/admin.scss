@@ -8,8 +8,8 @@ $direction-end: right;
 @import 'assets/mixin';     //===> SASS Mixin
 
 /*==== GB Editor ====*/
-@import "editor/side-panel";
-@import "editor/blocks-list";
+@import "admin/side-panel";
+@import "admin/blocks-list";
 
 /*==== Phenix Blocks ====*/
-@import "editor/phenix-blocks";
+@import "admin/phenix-blocks";

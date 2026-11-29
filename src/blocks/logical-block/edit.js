@@ -35,7 +35,7 @@ export default function Edit({ attributes, setAttributes }) {
         {/*====> Controls Layout <====*/}
         <InspectorControls key={`${uniqueKey}-inspector`}>
             {/*===> Widget Panel <===*/}
-            <PanelBody title="Logic Settings" initialOpen={true}>
+            <PanelBody className="pds-ui" title="Logic Settings" initialOpen={true}>
                 {/*===> Visibility Rule <===*/}
                 <PhenixSelect key={`visibility`} name="visibility" placeholder={__("All", "pds-blocks")} label={__("Show Only For", "pds-blocks")} value={attributes.logic?.visibility} onChange={set_logic} options={visibility_opts} />
             </PanelBody>

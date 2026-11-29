@@ -8,7 +8,7 @@
     $media_folder = $px_cdn_assets.'/media';
 ?>
 <!-- Dashboard Wrapper -->
-<div class="pds-dashboard me-30 mgx-xl-auto pdy-50" style="max-width: 1100px; direction: ltr">
+<div class="pds-ui pds-dashboard me-30 mgx-xl-auto pdy-50" style="max-width: 1100px; direction: ltr">
     <!-- Quick Guide -->
     <div class="bg-white radius-lg overflow-hidden pd-25">
         <!-- CTA Banners -->

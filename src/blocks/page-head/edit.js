@@ -90,7 +90,7 @@ export default function Edit(props) {
         {/* //====> Controls Layout <====// */}
         <InspectorControls key={`${uniqueKey}-inspector`}>
             {/*===> Widget Panel <===*/}
-            <PanelBody title="General Settings" initialOpen={true}>
+            <PanelBody className="pds-ui" title="General Settings" initialOpen={true}>
                 {/*===> Styles Options <===*/}
                 <StylesSet key={`styles-${uniqueKey}`} attributes={attributes} setAttributes={setAttributes} objectSetter={PhenixBlocks.setObject} mainSetter={set_style} colorSetter={set_typography} options="support" />
             </PanelBody>

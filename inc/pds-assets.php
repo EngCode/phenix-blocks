@@ -73,7 +73,9 @@ if (!function_exists('phenix_core')) :
     add_action('wp_enqueue_scripts', 'phenix_core');
     add_action('enqueue_block_assets', 'phenix_core');
     //===> Include Phenix Core in the Plugin Page <===//
-    if (get_option('pds_admin_style') && is_admin() && isset($_GET['page']) && strpos($_GET['page'], 'pds-') !== false || isset($_GET["taxonomy"])) {
+    //===> Only when "Admin UI Style" is on: Phenix admin pages and taxonomy screens (term meta boxes) <===//
+    $pds_is_plugin_page = isset($_GET['page']) && strpos($_GET['page'], 'pds-') !== false;
+    if (get_option('pds_admin_style') && is_admin() && ($pds_is_plugin_page || isset($_GET["taxonomy"]))) {
         add_action('admin_enqueue_scripts', 'phenix_core');
     }
 endif;
@@ -283,6 +285,9 @@ if (!function_exists('pds_admin_style') && is_admin()) :
             wp_enqueue_style('pds-admin', plugin_dir_url(__DIR__).'assets/css/admin.css', array(), $version);
         }
 
+        //===> Plugin UI sheet without Phenix (WP admin tokens, scoped under .pds-ui); loads next to admin.css for now <===//
+        wp_enqueue_style('pds-admin-ui', plugin_dir_url(__DIR__).'assets/css/pds-admin'.(is_rtl() ? '-rtl' : '').'.css', array('pds-admin'), $version);
+
         //===> Check Current Admin Page <===//
         $screen = get_current_screen();
 
@@ -425,9 +430,12 @@ if (!function_exists('pds_lightbox_template')) :
 	add_action('wp_footer', 'pds_lightbox_template');
 endif;
 
-//===> Loading Media Library Scripts <===//
-add_action('admin_enqueue_scripts', function () {
-    wp_enqueue_media();
+//===> Loading Media Library Scripts (Phenix admin pages, post and term screens with uploaders) <===//
+add_action('admin_enqueue_scripts', function ($hook) {
+    $is_plugin_page = isset($_GET['page']) && strpos(sanitize_key($_GET['page']), 'pds-') === 0;
+    if ($is_plugin_page || in_array($hook, array('post.php', 'post-new.php', 'edit-tags.php', 'term.php'), true)) {
+        wp_enqueue_media();
+    }
 });
 
 //===> Allow GLTF/GLB file upload in WordPress <===//

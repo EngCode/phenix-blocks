@@ -120,7 +120,7 @@ export default function Edit(props) {
         {/* //====> Controls Layout <====// */}
         <InspectorControls key={`${uniqueKey}-inspector`}>
             {/*===> Widget Panel <===*/}
-            <PanelBody title={__("General Setting", "pds-blocks")} initialOpen={true}>
+            <PanelBody className="pds-ui" title={__("General Setting", "pds-blocks")} initialOpen={true}>
                 {/*===> Group <===*/}
                 <div className='row gpx-10'>
                     {/*===> Column <===*/}
@@ -162,7 +162,7 @@ export default function Edit(props) {
                 {/*===> Group <===*/}
             </PanelBody>
             {/*===> Widget Panel <===*/}
-            {attributes.flexbox.slider ? <PanelBody title={__("Slider Options", "pds-blocks")} initialOpen={true}>
+            {attributes.flexbox.slider ? <PanelBody className="pds-ui" title={__("Slider Options", "pds-blocks")} initialOpen={true}>
                 <SliderSet attributes={attributes} mainSetter={set_slider} flexSetter={set_flexbox} />
             </PanelBody> : null}
             {/*===> End Widgets Panels <===*/}

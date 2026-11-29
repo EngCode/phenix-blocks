@@ -55,7 +55,7 @@ export default function Edit({ attributes, setAttributes }) {
         {/*====> Controls Layout <====*/}
         <InspectorControls key={`${uniqueKey}-inspector`}>
             {/*===> Widget Panel <===*/}
-            <PanelBody title="General Settings" initialOpen={true}>
+            <PanelBody className="pds-ui" title="General Settings" initialOpen={true}>
                 {/*===> Select Control <===*/}
                 <PhenixSelect label={__("Code Type", "pds-blocks")} className="mb-10" name="type" value={attributes.type} onChange={set_value} options={[
                     { label: __('HTML', "pds-blocks"), value: 'html' },

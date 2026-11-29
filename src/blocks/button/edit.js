@@ -268,7 +268,7 @@ export default function Edit({ attributes, setAttributes, clientId }) {
         {/*====> Setting Panels <====*/}
         <InspectorControls key={`${uniqueKey}-inspector`}>
             {/*===> General Options <===*/}
-            <PanelBody title={__("General Options", "pds-blocks")} initialOpen={true}>
+            <PanelBody className="pds-ui" title={__("General Options", "pds-blocks")} initialOpen={true}>
                 {/*===> Screen Tabs <===*/}
                 <ScreensTabs key={`responsive-${uniqueKey}`} 
                     //===> Small Screen <===//
@@ -311,7 +311,7 @@ export default function Edit({ attributes, setAttributes, clientId }) {
                 />
             </PanelBody>
             {/*===> Trigger Options <===*/}
-            <PanelBody title={__("Trigger Options", "pds-blocks")} initialOpen={false}>
+            <PanelBody className="pds-ui" title={__("Trigger Options", "pds-blocks")} initialOpen={false}>
                 {/*===> Elements Group <===*/}
                 <div className='row gpx-15 gpy-10'>
                     {/*===> Column <===*/}

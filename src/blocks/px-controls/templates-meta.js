@@ -247,9 +247,9 @@ export default class TemplateOptions extends Component {
             });
 
             {/*===> Options Panel <===*/}
-            if(controls.length > 0) panels.push(<PanelBody key="template-options" title={__("Template Options", "pds-blocks")} initialOpen={true}><div className='row gpx-10'>{controls}</div></PanelBody>)
+            if(controls.length > 0) panels.push(<PanelBody className="pds-ui" key="template-options" title={__("Template Options", "pds-blocks")} initialOpen={true}><div className='row gpx-10'>{controls}</div></PanelBody>)
             {/*===> Features Panel <===*/}
-            if(features_panels.length > 0) panels.push(<PanelBody key="template-features" title={__("Template Features", "pds-blocks")} initialOpen={true}><div className='row gpx-10'>{features_panels}</div></PanelBody>)
+            if(features_panels.length > 0) panels.push(<PanelBody className="pds-ui" key="template-features" title={__("Template Features", "pds-blocks")} initialOpen={true}><div className='row gpx-10'>{features_panels}</div></PanelBody>)
         }
 
         //===> Output <===//

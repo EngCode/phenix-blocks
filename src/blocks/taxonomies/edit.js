@@ -108,7 +108,7 @@ export default function Edit(props) {
         {/* //====> Controls Layout <====// */}
         <InspectorControls key={`${uniqueKey}-inspector`}>
             {/*===> Widget Panel <===*/}
-            <PanelBody title={__("Query Setting", "pds-blocks")} initialOpen={true}>
+            <PanelBody className="pds-ui" title={__("Query Setting", "pds-blocks")} initialOpen={true}>
                 {/*===> Group <===*/}
                 <div className='row gpx-10'>
                     {/*===> Column <===*/}
@@ -157,7 +157,7 @@ export default function Edit(props) {
                 </div>
                 {/*===> Group <===*/}
             </PanelBody>
-            <PanelBody title={__("Grid Layout", "pds-blocks")} initialOpen={true}>
+            <PanelBody className="pds-ui" title={__("Grid Layout", "pds-blocks")} initialOpen={true}>
                 <ScreensTabs
                     sm={(screen) => <FlexboxSet attributes={attributes} mainSetter={set_flexbox}></FlexboxSet>}
                     md={(screen) => <FlexboxSet screen={screen} attributes={attributes} mainSetter={set_flexbox} options={"grid-props, align"}></FlexboxSet>}
@@ -166,7 +166,7 @@ export default function Edit(props) {
                 />
             </PanelBody>
             {/*===> Widget Panel <===*/}
-            {attributes.flexbox.slider ? <PanelBody title={__("Slider Options", "pds-blocks")} initialOpen={true}>
+            {attributes.flexbox.slider ? <PanelBody className="pds-ui" title={__("Slider Options", "pds-blocks")} initialOpen={true}>
                 <SliderSet attributes={attributes} mainSetter={set_slider} flexSetter={set_flexbox} />
             </PanelBody> : null}
             {/*===> End Widgets Panels <===*/}

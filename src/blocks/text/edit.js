@@ -231,7 +231,7 @@ export default function Edit({ attributes, setAttributes, clientId }) {
         {/*====> Controls Layout <====*/}
         <InspectorControls key={`${uniqueKey}-inspector`}>
             {/*===> Widget Panel <===*/}
-            <PanelBody title="General Settings" initialOpen={true}>
+            <PanelBody className="pds-ui" title="General Settings" initialOpen={true}>
                 {/*=== Form Control  ===*/}
                 <PhenixInput className="mb-15" name="id" label={__("HTML ID [Anchor]", "pds-blocks")} value={ attributes.id } onChange={set_value} />
                 {/*===> Styles Options <===*/}

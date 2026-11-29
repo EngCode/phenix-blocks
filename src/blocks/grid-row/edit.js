@@ -178,11 +178,11 @@ export default function Edit({ attributes, setAttributes }) {
         {/*====> Controls Layout <====*/}
         <InspectorControls key={`${uniqueKey}-inspector`}>
             {/*===> Widget Panel <===*/}
-            {attributes.flexbox.slider ? <PanelBody title={__("Slider Options", "pds-blocks")} initialOpen={true}>
+            {attributes.flexbox.slider ? <PanelBody className="pds-ui" title={__("Slider Options", "pds-blocks")} initialOpen={true}>
                 <SliderSet attributes={attributes} mainSetter={set_slider} flexSetter={set_flexbox} />
             </PanelBody> : null}
             {/*===> Widget Panel <===*/}
-            <PanelBody title={__("Layout Options", "pds-blocks")} initialOpen={true}>
+            <PanelBody className="pds-ui" title={__("Layout Options", "pds-blocks")} initialOpen={true}>
                 <ScreensTabs
                     sm={(screen) => <FlexboxSet attributes={attributes} mainSetter={set_flexbox} options={attributes.flexbox.slider ? "flex-props, grid-props" : null}>
                         {/*===> Switch Button <===*/}
@@ -200,7 +200,7 @@ export default function Edit({ attributes, setAttributes }) {
                 />
             </PanelBody>
             {/*===> General Options <===*/}
-            <PanelBody title={__("General Options", "pds-blocks")} initialOpen={true}>
+            <PanelBody className="pds-ui" title={__("General Options", "pds-blocks")} initialOpen={true}>
                 {/*=== Form Control  ===*/}
                 <PhenixInput className="mb-15" name="id" label={__("HTML ID [Anchor]", "pds-blocks")} value={attributes.id} onChange={set_value} />
                 {/*===> Styles Options <===*/}

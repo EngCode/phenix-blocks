@@ -74,7 +74,7 @@ export default function Edit({ attributes, setAttributes }) {
         {/* //====> Controls Layout <====// */}
         <InspectorControls key={`${uniqueKey}-inspector`}>
             {/*===> Widget Panel <===*/}
-            <PanelBody title={__("General Setting", "pds-blocks")} initialOpen={true}>
+            <PanelBody className="pds-ui" title={__("General Setting", "pds-blocks")} initialOpen={true}>
                 {/*=== Template Name ===*/}
                 <SelectFromData key={`${uniqueKey}-part_name`} label={__("Template Name", "pds-blocks")} placeholder={__("Template Name", "pds-blocks")} name="part_name" options="template-parts" value={attributes.part_name} valueSetter={set_value} className="mb-15" />
                 {/*=== Template Custom Options ===*/}

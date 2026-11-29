@@ -193,7 +193,7 @@ export default function Edit({ attributes, setAttributes }) {
         {/*====> Controls Layout <====*/}
         <InspectorControls key={`${uniqueKey}-inspector`}>
             {/*===> General Options <===*/}
-            <PanelBody title={__("General Options", "pds-blocks")} initialOpen={true}>
+            <PanelBody className="pds-ui" title={__("General Options", "pds-blocks")} initialOpen={true}>
                 {/*=== Form Control  ===*/}
                 <PhenixInput className="mb-15" name="id" label={__("HTML ID [Anchor]", "pds-blocks")} value={attributes.id} onChange={set_value} />
                 {/*===> Styles Options <===*/}

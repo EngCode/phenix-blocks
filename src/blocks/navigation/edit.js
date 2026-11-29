@@ -155,7 +155,7 @@ export default function Edit(props) {
         {/* //====> Controls Layout <====// */}
         <InspectorControls key={`${uniqueKey}-inspector`}>
             {/*===> Widget Panel <===*/}
-            <PanelBody title="Setting" initialOpen={true}>
+            <PanelBody className="pds-ui" title="Setting" initialOpen={true}>
                 {/*=== Menu ID [Taxonomies/Posts] ===*/}
                 {attributes.menu_type === "posts" || attributes.menu_type === "taxonomies" ? <div className={`row gpx-15`}>
                     {/*===> Column <===*/}
@@ -197,7 +197,7 @@ export default function Edit(props) {
             </PanelBody>
             {/*===> Widget Panel <===*/}
             {attributes.responsive ? <>
-                <PanelBody title="Responsive Options" initialOpen={true}>
+                <PanelBody className="pds-ui" title="Responsive Options" initialOpen={true}>
                     {/*===> Elements Group <===*/}
                     <div className='row gpx-20'>
                         {/*===> Column <===*/}

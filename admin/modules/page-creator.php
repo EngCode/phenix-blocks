@@ -23,7 +23,7 @@ if (!function_exists('pds_add_admin_page')) :
         //===> Get the File <===//
 ?>
 <!-- Phenix Admin -->
-<div class="bg-white pds-admin-page px-tabs" data-hash="1" data-active="0" data-navigation=".tabs-navigation">
+<div class="bg-white pds-ui pds-admin-page px-tabs" data-hash="1" data-active="0" data-navigation=".tabs-navigation">
     <!-- Setting Wrapper -->
 
     <?php if (isset($submit_button) && $submit_button) : ?> <form method="post" action="options.php" id="pds-form" class="pds-form"> <?php else:?> <div> <?php endif; ?>

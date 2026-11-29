@@ -76,7 +76,7 @@ export default function Edit({ attributes, setAttributes }) {
         {/* //====> Controls Layout <====// */}
         <InspectorControls key={`${uniqueKey}-inspector`}>
             {/*===> Widget Panel <===*/}
-            <PanelBody key={`${uniqueKey}-settings`} title="Logo Setting" initialOpen={true}>
+            <PanelBody className="pds-ui" key={`${uniqueKey}-settings`} title="Logo Setting" initialOpen={true}>
                 {/*===> Group <===*/}
                 <div className='row gpx-10 mb-10'>
                     {/*===> Column <===*/}

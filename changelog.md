@@ -5,6 +5,10 @@ All notable changes to Phenix Blocks will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.0-alpha.2] — Unreleased
+
+Phase 3: separate the editor and admin from the Phenix front-end design system.
+
 ## [2.0.0-alpha.1] — 2026-11-29
 
 First v2 alpha: requirements raised, one block registration path, a full build, and fixes for problems found in the v1 code. No block markup changes; existing content keeps validating.

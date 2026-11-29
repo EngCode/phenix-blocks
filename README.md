@@ -31,8 +31,8 @@ Bundled libraries live in `assets/lib/` (three.js, GSAP, range-slider).
 
 | | Declared | Notes |
 | --- | --- | --- |
-| WordPress | 6.0+ | Blocks use `apiVersion: 3` (iframe editor), which needs a more recent WordPress than 6.0. Use a current release. See [Known issues](#known-issues). |
-| PHP | 7.4+ | The code uses `str_contains()`, which is PHP 8.0+. Use PHP 8.0 or newer until this is resolved. |
+| WordPress | 7.0+ | Required from 2.0.0-alpha. Blocks use `apiVersion: 3` (iframe editor). |
+| PHP | 8.0+ | Required from 2.0.0-alpha. |
 | Node | 20+ | Only needed to build from source. |
 
 ---
@@ -149,12 +149,11 @@ Plugin options are read with `get_option()` and compared strictly (`=== 'on'`).
 
 This project is under active maintenance. These are the known gaps, so you don't have to discover them yourself.
 
-- **Versions disagree:** the plugin header, the version constant and `package.json` don't match yet, and the license headers are inconsistent.
+- **License headers disagree:** the plugin header, `readme.txt`, `package.json` and the `LICENSE` file don't state the same license yet.
 - **Icon fonts:** the default font in code and the planned default differ, and the icon stylesheet currently loads only on very wide screens (`min-width: 2500px`), which looks like a bug.
 - **Block registration:** dynamic blocks use `api_version => 2` while `block.json` uses `apiVersion: 3`, and some editor script handles are declared in more than one place.
 - **Renderer drift risk:** the JS and PHP renderers must be kept in step by hand.
 - **Build:** `npm run build` does not compile blocks.
-- **PHP compatibility:** PHP 7.4 is advertised, but `str_contains()` requires PHP 8.0+.
 - **Spacing CSS on archives:** custom spacing CSS is only printed on singular views.
 - **Not yet shipped:** Tabs/Accordion/Dropdown blocks, Form Builder, Progress/Timer/Languages/Maps blocks, and a Search Query block.
 

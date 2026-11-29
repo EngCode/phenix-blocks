@@ -5,6 +5,13 @@ All notable changes to Phenix Blocks will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.0-alpha] — Unreleased
+
+### Changed
+- Version set to `2.0.0-alpha` in the plugin header, `PDS_BLOCKS_VERSION`, `package.json` (and its lockfile) and `readme.txt` (previously 1.5.7 / 1.5.6 / 2.0.0 / 2.0.0)
+- Minimum requirements raised to WordPress 7.0 and PHP 8.0 (`Requires at least` / `Requires PHP` added to the plugin header and updated in `readme.txt`; previously WordPress 6.0 and PHP 7.4)
+- README requirements and known issues updated to match
+
 ## [2.0.0] — 2025-06-17
 
 ### Added

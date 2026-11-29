@@ -253,6 +253,42 @@ if (!function_exists('phenix_blocks')) :
     add_action('enqueue_block_editor_assets', 'phenix_blocks');
 endif;
 
+//====> Media Element: let core add width/height/srcset to library images <====//
+if (!function_exists('pds_media_attachment_id')) :
+    //===> Find the attachment for an uploads URL (handles -WxH and -scaled copies) <===//
+    function pds_media_attachment_id($src) {
+        static $found = array();
+        if (isset($found[$src])) return $found[$src];
+
+        $id = attachment_url_to_postid($src);
+        if (!$id) {
+            $original = preg_replace('/-\d+x\d+(?=\.[a-z0-9]+$)/i', '', $src);
+            $id = attachment_url_to_postid($original);
+            if (!$id) { $id = attachment_url_to_postid(preg_replace('/(\.[a-z0-9]+)$/i', '-scaled$1', $original)); }
+        }
+
+        return $found[$src] = (int) $id;
+    }
+
+    //===> Add the wp-image-{id} class core needs; wp_filter_content_tags() does the rest <===//
+    function pds_media_element_image_class($block_content) {
+        if (strpos($block_content, 'px-media-img') === false) return $block_content;
+
+        $tags = new WP_HTML_Tag_Processor($block_content);
+        while ($tags->next_tag(array('tag_name' => 'img', 'class_name' => 'px-media-img'))) {
+            $src = (string) $tags->get_attribute('src');
+            if ($src === '' || preg_match('/\bwp-image-\d+\b/', (string) $tags->get_attribute('class'))) continue;
+
+            $id = pds_media_attachment_id($src);
+            if ($id && wp_attachment_is_image($id)) { $tags->add_class('wp-image-' . $id); }
+        }
+
+        return $tags->get_updated_html();
+    }
+
+    add_filter('render_block_phenix/media-element', 'pds_media_element_image_class');
+endif;
+
 //====> Dynamic Blocks Render Callbacks <====//
 foreach (pds_blocks_list() as $folder => $block) {
     if ($block[1] && get_option($block[0])) {

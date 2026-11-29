@@ -130,7 +130,6 @@
             array('pds_enable_thumbnails_sizes', 'pds-admin', true),
             array('pds_image_sizes', 'pds-admin', true),
             array('pds_keep_original_images', 'pds-admin', true),
-            array('pds_seo_image_dimensions', 'pds-admin', true),
             array('pds_seo_image_alt', 'pds-admin', true),
             array('pds_seo_link_titles', 'pds-admin', true),
 

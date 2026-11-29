@@ -222,13 +222,17 @@ if (!class_exists('PDS_Optimizer')) :
             return array_intersect_key($sizes, array_flip(self::allowed_image_sizes()));
         }
 
-        //=====> One-time: restore the core sizes the v1 optimizer set to 0 <=====//
+        //=====> Restore the core sizes the v1 optimizer set to 0 <=====//
+        //===> Checked on every init (4 autoloaded reads), so a site that ran v1 again (e.g. a rollback) is repaired too <===//
         public static function migrate_image_sizes() {
-            if (get_option('pds_image_sizes_migrated')) return;
-
             $core_sizes = array('thumbnail' => array(150, 150), 'medium' => array(300, 300), 'medium_large' => array(768, 0), 'large' => array(1024, 1024));
+
+            //===> v1 zeroes all four together; anything else is the site's own choice <===//
             foreach ($core_sizes as $size => $dimensions) {
-                if ((int) get_option("{$size}_size_w") > 0 || (int) get_option("{$size}_size_h") > 0) continue;
+                if ((int) get_option("{$size}_size_w") > 0 || (int) get_option("{$size}_size_h") > 0) return;
+            }
+
+            foreach ($core_sizes as $size => $dimensions) {
                 update_option("{$size}_size_w", $dimensions[0]);
                 update_option("{$size}_size_h", $dimensions[1]);
             }

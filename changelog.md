@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Phase 3: separate the editor and admin from the Phenix front-end design system.
 
+### Fixed
+- Image sizes: the repair of the core sizes zeroed by v1 now runs whenever all four are 0, not only once, so a site that runs a 1.x version again (rollback or branch switch) gets its sizes back.
+
 ## [2.0.0-alpha.1] — 2026-11-29
 
 First v2 alpha: requirements raised, one block registration path, a full build, and fixes for problems found in the v1 code. No block markup changes; existing content keeps validating.

@@ -27,13 +27,6 @@
             $default_options = json_decode(wp_remote_retrieve_body($default_options));
             $default_options = (array) $default_options;
 
-            //====> Add WooCommerce Option <====//
-            if ($default_options && class_exists("woocommerce")) {
-                $default_options["pds_core"]->pds_core_woo = "";
-            } else if ($default_options) {
-                $default_options["pds_core"]->pds_core_woo = "on";
-            }
-
             //====> Cache and Return <====//
             set_transient('pds_default_options', $default_options, DAY_IN_SECONDS);
             return $default_options;

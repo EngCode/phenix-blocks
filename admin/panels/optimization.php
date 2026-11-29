@@ -27,6 +27,11 @@
                     "title" => 'GB Blocks Optimizer',
                 ),
                 array(
+                    "name"  => 'pds_remove_layout_support',
+                    "title" => 'Remove Core Layout Styles',
+                    "value" => get_option('pds_remove_layout_support', 'on') === 'on',
+                ),
+                array(
                     "name"  => 'comments_css',
                     "title" => 'Clean Comments CSS',
                 )

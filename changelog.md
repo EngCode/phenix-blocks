@@ -27,6 +27,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Security
 - SVG uploads are allowed only for users with `manage_options` or `unfiltered_upload` (previously anyone who could upload files). Every uploaded SVG is sanitised first by the new `PDS_SVG_Sanitizer` (`inc/pds-svg-sanitizer.php`): element allow-list (drops `script`, `foreignObject`, etc.), event-handler attributes removed, `javascript:`/`data:` links removed (raster `data:image/*` kept on `<image>`), `@import`/`expression()` CSS removed. Files with a DOCTYPE/ENTITY, `.svgz` files and files that fail to parse are rejected. No new dependencies. SVGs uploaded before this change are not re-checked
 
+### Added
+- Optimization → "Remove Core Layout Styles" (`pds_remove_layout_support`): turns off the optimizer step that removes core layout support from rendered blocks. It stays on until a site turns it off, so nothing changes by default
+
 ### Fixed
 - Image sizes optimizer: instead of setting every core size to 0 with `update_option()` on every request and removing theme sizes, it now filters `intermediate_image_sizes_advanced` so only the chosen sizes are generated on upload. New settings in Optimization → Image Sizes: the list of sizes to generate (default `medium`, `large` and sizes registered by the theme/plugins), "Generate all image sizes" (`pds_enable_thumbnails_sizes`) and "Keep large originals as uploaded" (`pds_keep_original_images`, replaces the always-on `big_image_size_threshold` filter). A one-time migration restores the core size dimensions the old optimizer had zeroed (150/300/768/1024) and keeps originals on, so `srcset` works again for new uploads. Images uploaded earlier need their sizes regenerated to get `srcset`
 - Countries list setup (`pds_countries_register()`) read the bundled JSON through `wp_remote_get()` with a file path, which always failed; it now reads the files directly

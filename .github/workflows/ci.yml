@@ -1,48 +1,62 @@
-# Checks every push and pull request: PHP syntax on each supported PHP version,
-# a full build, the TypeScript type check and the icon picker tests.
 name: CI
 
 on:
   push:
-    branches: ['**']
+    branches: [main, v1.5-stable, 'v2*']
   pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   php-lint:
+    name: PHP lint (${{ matrix.php }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        php: ["8.0", "8.3"]
+        php: ['8.0', '8.3', '8.4']
     steps:
       - uses: actions/checkout@v4
       - uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php }}
           coverage: none
-      - name: Lint PHP
+          tools: none
+      - name: Lint every PHP file
         run: |
-          failed=0
-          while IFS= read -r -d '' file; do
-            php -l "$file" > /dev/null || { echo "::error file=$file::PHP syntax error"; failed=1; }
-          done < <(find . -name '*.php' -not -path './node_modules/*' -not -path './docs-src/*' -print0)
-          exit $failed
+          find . -name '*.php' -not -path './node_modules/*' -not -path './vendor/*' -print0 \
+            | xargs -0 -n1 -P4 php -l > lint.log 2>&1 || { grep -v '^No syntax errors' lint.log; exit 1; }
+          echo "$(grep -c '^No syntax errors' lint.log) files OK"
 
   build:
+    name: Build and checks
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
-      - name: Install
-        run: npm ci --no-audit --no-fund
-      - name: Type check
+      - run: npm ci
+      - name: Type-check front-end scripts
         run: npx tsc --noEmit -p src/scripts/tsconfig.json
-      - name: Build
+      - name: Icon picker file mapping
+        if: hashFiles('scripts/test-icon-files.mjs') != ''
+        run: node scripts/test-icon-files.mjs
+      - name: Icon lists match the fonts
+        if: hashFiles('scripts/build-icon-json.mjs') != ''
+        run: npm run icons -- --check
+      - name: Full build
         run: npm run build
-      - name: Icon picker tests
+      - name: Built assets are committed
         run: |
-          if [ -f scripts/test-icon-files.mjs ]; then node scripts/test-icon-files.mjs; fi
-          if [ -f scripts/build-icon-json.mjs ]; then node scripts/build-icon-json.mjs --check; fi
+          if ! git diff --quiet -- assets; then
+            echo "::warning::Built files in assets/ differ from the commit. Run npm run build and commit the result."
+            git diff --stat -- assets
+          fi

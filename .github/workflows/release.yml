@@ -1,16 +1,13 @@
-# Creates the GitHub release for the version in pds-blocks.php once its tag exists.
-# - Runs on pushes to the release branches and on version tags.
-# - Does nothing if the tag v<version> doesn't exist yet or its release already exists,
-#   so it is safe on every push. Versions with a "-" (2.0.0-alpha.1) become pre-releases.
-# - The ZIP has a pds-blocks/ top folder and leaves out sources and dev files
-#   (src/blocks stays: the plugin loads PHP and editor JS from it at runtime).
 name: Release
 
 on:
   push:
-    branches: [v1.5-stable, v2.0.0-alpha, main]
     tags: ['v*']
   workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing tag to release (for example v1.5.8)
+        required: true
 
 permissions:
   contents: write
@@ -21,58 +18,41 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0
-
-      - name: Read version
-        id: version
+          ref: ${{ inputs.tag || github.ref }}
+      - name: Resolve version
+        id: v
         run: |
-          version=$(grep -m1 -E '^\s*\*\s*Version:' pds-blocks.php | sed -E 's/.*Version:\s*//' | tr -d '\r ')
-          echo "version=$version" >> "$GITHUB_OUTPUT"
-          echo "tag=v$version" >> "$GITHUB_OUTPUT"
-          echo "Plugin version: $version"
-
-      - name: Check tag and existing release
-        id: check
+          TAG="${{ inputs.tag || github.ref_name }}"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "version=${TAG#v}" >> "$GITHUB_OUTPUT"
+          case "$TAG" in *-*) echo "prerelease=true" >> "$GITHUB_OUTPUT";; *) echo "prerelease=false" >> "$GITHUB_OUTPUT";; esac
+          HEADER=$(grep -m1 -oP '^\s*\*?\s*Version:\s*\K\S+' pds-blocks.php)
+          if [ "$HEADER" != "${TAG#v}" ]; then echo "::error::Plugin header says $HEADER but the tag is $TAG"; exit 1; fi
+      - name: Build release ZIP
+        run: |
+          mkdir -p dist/pds-blocks
+          git archive HEAD | tar -x -C dist/pds-blocks
+          cd dist/pds-blocks
+          # Dev-only files. src/blocks stays: the plugin loads PHP and editor helpers from it at runtime.
+          rm -rf .github .gitignore .gitattributes .npmrc .vscode dev.code-workspace docs docs-src info scripts \
+                 node_modules package.json package-lock.json webpack.config.js typescript.webpack.js \
+                 typescript.webpack.ext.js AGENTS.md README-Front-End.md src/scripts src/sass src/animations
+          find . -name '*.php' -print0 | xargs -0 -n1 php -l > /dev/null
+          cd .. && zip -qr "pds-blocks-${{ steps.v.outputs.version }}.zip" pds-blocks
+      - name: Release notes from changelog
+        run: |
+          V="${{ steps.v.outputs.version }}"
+          awk -v v="$V" 'index($0,"## ["v"]")==1{f=1;next} /^## \[/{if(f)exit} f' changelog.md > dist/notes.md
+          [ -s dist/notes.md ] || echo "See changelog.md." > dist/notes.md
+      - name: Publish GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ steps.version.outputs.tag }}
         run: |
-          if ! git rev-parse -q --verify "refs/tags/$TAG" >/dev/null; then
-            echo "No tag $TAG yet, nothing to release."; echo "go=false" >> "$GITHUB_OUTPUT"; exit 0
+          TAG="${{ steps.v.outputs.tag }}"
+          FLAGS="--title ${{ steps.v.outputs.version }} --notes-file dist/notes.md"
+          if [ "${{ steps.v.outputs.prerelease }}" = "true" ]; then FLAGS="$FLAGS --prerelease"; else FLAGS="$FLAGS --latest"; fi
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release upload "$TAG" dist/*.zip --clobber
+          else
+            gh release create "$TAG" dist/*.zip $FLAGS --verify-tag
           fi
-          if gh release view "$TAG" >/dev/null 2>&1; then
-            echo "Release $TAG already exists."; echo "go=false" >> "$GITHUB_OUTPUT"; exit 0
-          fi
-          echo "go=true" >> "$GITHUB_OUTPUT"
-
-      - name: Build ZIP and notes from the tag
-        if: steps.check.outputs.go == 'true'
-        env:
-          TAG: ${{ steps.version.outputs.tag }}
-          VERSION: ${{ steps.version.outputs.version }}
-        run: |
-          git archive --format=zip --prefix=pds-blocks/ -o "pds-blocks-$VERSION.zip" "$TAG" -- . \
-            ':(exclude)src/scripts' ':(exclude)src/sass' ':(exclude)src/animations' \
-            ':(exclude)docs-src' ':(exclude)info-private' ':(exclude).vscode' ':(exclude)dev.code-workspace' \
-            ':(exclude).git*' ':(exclude).github' ':(exclude).npmrc' ':(exclude)package.json' ':(exclude)package-lock.json' \
-            ':(exclude)webpack.config.js' ':(exclude)typescript.webpack.js' ':(exclude)typescript.webpack.ext.js' \
-            ':(exclude)scripts' ':(exclude)AGENTS.md' ':(exclude).cursorignore'
-          ls -l "pds-blocks-$VERSION.zip"
-          # Release notes: the changelog section for this version
-          git show "$TAG:changelog.md" | tr -d '\r' | awk -v v="$VERSION" '
-            index($0, "## [" v "]") == 1 {f=1; next}
-            /^## \[/ {if (f) exit}
-            f' > notes.md
-          [ -s notes.md ] || echo "Phenix Blocks $VERSION" > notes.md
-          cat notes.md
-
-      - name: Create release
-        if: steps.check.outputs.go == 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
-          TAG: ${{ steps.version.outputs.tag }}
-          VERSION: ${{ steps.version.outputs.version }}
-        run: |
-          flags="--latest"
-          case "$VERSION" in *-*) flags="--prerelease --latest=false";; esac
-          gh release create "$TAG" "pds-blocks-$VERSION.zip" --title "$VERSION" --notes-file notes.md --verify-tag $flags

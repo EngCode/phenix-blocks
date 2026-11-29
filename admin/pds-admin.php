@@ -447,21 +447,20 @@
     //====> Setup Countries <====//
     if (!function_exists('pds_countries_register')) :
         function pds_countries_register() {
-            //===> CDN URL <===//
-            $px_cdn_assets = WP_PLUGIN_DIR.'/pds-blocks/assets';
-            if (get_option("pds_cdn") === "on") { $px_cdn_assets = "https://cdn.jsdelivr.net/gh/EngCode/pdb-assets/"; }
+            //===> Bundled JSON + Flags Location <===//
+            $json_path = PDS_BLOCKS_PATH.'assets/json/';
+            //===> Flag images are not bundled with the plugin; they stay in the pdb-assets repo <===//
+            $flags_url = "https://cdn.jsdelivr.net/gh/EngCode/pdb-assets";
 
             if (!get_option("countries_list") && !get_transient('pds_countries_fetching')) {
                 //====> Set Transient to Prevent Concurrent Requests <====//
                 set_transient('pds_countries_fetching', true, 30);
-                //====> Get Countries JSON <====//
-                $countries_data = wp_remote_get($px_cdn_assets."/json/countries.json");
-                $countries_phone = wp_remote_get($px_cdn_assets."/json/countries-phones.json");
+                //====> Read the Bundled Countries JSON <====//
+                $phones_json = json_decode((string) file_get_contents($json_path.'countries-phones.json'));
+                $countries_json = json_decode((string) file_get_contents($json_path.'countries.json'));
 
-                //====> Convert the JSON data into a PHP object (Check if the data is valid json string before decoding) <====//
-                if (!is_wp_error($countries_data) && !is_wp_error($countries_phone)) {
-                    $phones_json = json_decode($countries_phone);
-                    $countries_json = json_decode($countries_data);
+                //====> Continue only when both files decoded <====//
+                if (is_array($countries_json) && is_array($phones_json)) {
 
                     //====> Create new List <====//
                     $countries = array();
@@ -481,8 +480,8 @@
                             "code" => $country->code,
                             "dial_code" => $country_phone,
                             "capital" => isset($country->capital) ? $country->capital : $country->name,
-                            "flag" => $px_cdn_assets."/img/countries/".$country->flag_4x3,
-                            "flag_1x1" => $px_cdn_assets."/img/countries/".$country->flag_1x1,
+                            "flag" => $flags_url."/img/countries/".$country->flag_4x3,
+                            "flag_1x1" => $flags_url."/img/countries/".$country->flag_1x1,
                         );
                     }
         

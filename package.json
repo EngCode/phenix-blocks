@@ -15,6 +15,7 @@
     "ts": "webpack --config typescript.webpack.js --watch",
     "ext": "webpack --config typescript.webpack.ext.js --watch",
     "blocks": "wp-scripts start",
+    "blocks:build": "wp-scripts build && wp-scripts build-blocks-manifest --input=assets/js/blocks --output=assets/js/blocks/blocks-manifest.php",
     "animate": "sass --watch src/animations:assets/css/animations --style=compressed",
     "build": "webpack --config typescript.webpack.js && webpack --config typescript.webpack.ext.js && sass src/sass:assets/css --style=compressed --source-map && sass src/animations:assets/css/animations --style=compressed"
   },

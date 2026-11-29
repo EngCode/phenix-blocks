@@ -102,5 +102,5 @@
     }
   },
   "textdomain": "pds-blocks",
-  "editorScript": "px-navigation"
+  "editorScript": "file:./index.js"
 }

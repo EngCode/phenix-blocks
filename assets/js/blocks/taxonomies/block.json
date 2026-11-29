@@ -74,5 +74,5 @@
     }
   },
   "textdomain": "pds-blocks",
-  "editorScript": "pds-taxonomies"
+  "editorScript": "file:./index.js"
 }

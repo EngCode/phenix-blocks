@@ -1,0 +1,29 @@
+/*==== PDS Admin Tokens ====*/
+//===> Plugin UI colours, spacing and type come from WordPress admin tokens, not from Phenix <===//
+//===> --wp-admin-theme-color follows the user's admin colour scheme; the fallbacks are WP defaults <===//
+.pds-ui {
+    --pds-color-primary: var(--wp-admin-theme-color, #3858e9);
+    --pds-color-primary-darker: var(--wp-admin-theme-color-darker-10, #2145e6);
+    --pds-color-primary-darkest: var(--wp-admin-theme-color-darker-20, #183ad6);
+    --pds-color-text: var(--wp-components-color-foreground, #1e1e1e);
+    --pds-color-muted: var(--wp-components-color-gray-700, #757575);
+    --pds-color-border: var(--wp-components-color-gray-300, #dddddd);
+    --pds-color-surface: var(--wp-components-color-background, #ffffff);
+    --pds-color-surface-alt: var(--wp-components-color-gray-100, #f0f0f0);
+    --pds-color-danger: #cc1818;
+    --pds-color-success: #00a32a;
+
+    //===> WP 8px grid <===//
+    --pds-space-1: 4px;
+    --pds-space-2: 8px;
+    --pds-space-3: 12px;
+    --pds-space-4: 16px;
+    --pds-space-6: 24px;
+
+    --pds-radius: 2px;
+    --pds-radius-lg: 4px;
+    --pds-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+    --pds-font-size: 13px;
+    --pds-font-size-sm: 12px;
+    --pds-font-size-xs: 11px;
+}

@@ -1,0 +1,20 @@
+/*==== Block Option Icons (moved from editor/_phenix-blocks.scss) ====*/
+//===> Image icons used by the alignment/position buttons in the block inspector. <===//
+//===> Not scoped: the .pxi-* names are plugin-only and these rules need no Phenix CSS. <===//
+.pxi::before {content: '';}
+.pxi-align-x-start::before   {background-image: url('../img/blocks/align-x-#{$direction-start}.svg');}
+.pxi-align-x-center::before  {background-image: url('../img/blocks/align-x-center.svg');}
+.pxi-align-x-between::before {background-image: url('../img/blocks/align-x-between.svg');}
+.pxi-align-x-around::before  {background-image: url('../img/blocks/align-x-around.svg');}
+.pxi-align-x-end::before     {background-image: url('../img/blocks/align-x-#{$direction-end}.svg');}
+.pxi-align-y-start::before   {background-image: url('../img/blocks/align-y-start.svg');}
+.pxi-align-y-center::before  {background-image: url('../img/blocks/align-y-center.svg');}
+.pxi-align-y-end::before     {background-image: url('../img/blocks/align-y-end.svg');}
+.pxi-arrows-y::before {background-image: url('../img/blocks/arrows-y.png');}
+.pxi-arrows-x::before {background-image: url('../img/blocks/arrows-x.png');}
+.pxi-arrow-top::before {background-image: url('../img/blocks/arrows-top.png');}
+.pxi-arrow-bottom::before {background-image: url('../img/blocks/arrows-bottom.png');}
+.pxi-arrow-start::before {background-image: url('../img/blocks/arrows-#{$direction-start}.png');}
+.pxi-arrow-end::before {background-image: url('../img/blocks/arrows-#{$direction-end}.png');}
+.pxi-outline-btn::before {background-image: url('../img/blocks/outline-btn.svg');}
+.pxi-lightbox-btn::before {background-image: url('../img/blocks/lightbox-btn.svg');}

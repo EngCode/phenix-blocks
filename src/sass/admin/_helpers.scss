@@ -1,0 +1,44 @@
+/*==== PDS Admin Helpers ====*/
+//===> A small, prefixed set for plugin UI that isn't built from @wordpress/components yet. <===//
+//===> Everything sits under .pds-ui and uses the pds- prefix, so it never meets Phenix utilities in the canvas. <===//
+.pds-ui {
+    //===> Layout <===//
+    .pds-flex {display: flex;}
+    .pds-inline-flex {display: inline-flex;}
+    .pds-grid {display: grid;}
+    .pds-wrap {flex-wrap: wrap;}
+    .pds-column {flex-direction: column;}
+    .pds-items-center {align-items: center;}
+    .pds-justify-between {justify-content: space-between;}
+    .pds-justify-center {justify-content: center;}
+    .pds-grow {flex: 1 1 0;}
+    .pds-w-full {width: 100%;}
+    .pds-hidden {display: none !important;}
+    .pds-grid-2 {grid-template-columns: repeat(2, minmax(0, 1fr));}
+    .pds-grid-3 {grid-template-columns: repeat(3, minmax(0, 1fr));}
+
+    //===> Gaps and spacing on the 4px/8px grid (1 = 4px, 2 = 8px, 3 = 12px, 4 = 16px, 6 = 24px) <===//
+    @each $step in 0, 1, 2, 3, 4, 6 {
+        $size: if($step == 0, 0, var(--pds-space-#{$step}));
+        .pds-gap-#{$step} {gap: $size;}
+        .pds-mb-#{$step} {margin-bottom: $size;}
+        .pds-mt-#{$step} {margin-top: $size;}
+        .pds-p-#{$step} {padding: $size;}
+        .pds-px-#{$step} {padding-inline: $size;}
+        .pds-py-#{$step} {padding-block: $size;}
+    }
+
+    //===> Text <===//
+    .pds-text {font-family: var(--pds-font); font-size: var(--pds-font-size); color: var(--pds-color-text);}
+    .pds-text-sm {font-size: var(--pds-font-size-sm);}
+    .pds-text-xs {font-size: var(--pds-font-size-xs);}
+    .pds-muted {color: var(--pds-color-muted);}
+    .pds-strong {font-weight: 600;}
+    .pds-center {text-align: center;}
+
+    //===> Surfaces <===//
+    .pds-box {background: var(--pds-color-surface); border: 1px solid var(--pds-color-border); border-radius: var(--pds-radius);}
+    .pds-box-alt {background: var(--pds-color-surface-alt); border-radius: var(--pds-radius);}
+    .pds-divider-b {border-bottom: 1px solid var(--pds-color-border);}
+    .pds-divider-t {border-top: 1px solid var(--pds-color-border);}
+}

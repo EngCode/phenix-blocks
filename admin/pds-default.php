@@ -26,11 +26,6 @@
             //====> Define Options Data <====//
             $default_options = (array) json_decode((string) file_get_contents($json_file));
 
-            //====> Add WooCommerce Option <====//
-            if (isset($default_options["pds_core"]) && is_object($default_options["pds_core"])) {
-                $default_options["pds_core"]->pds_core_woo = class_exists("woocommerce") ? "" : "on";
-            }
-
             return $default_options;
         }
     endif;

@@ -23,6 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Removed
 - `pds_cdn` option ("Phenix CDN"): Phenix CSS, JS, fonts and the WooCommerce extension always load from the plugin. The stale option and the `pds_default_options` transient are deleted on the next admin load
 - Remote default options: `pds_get_default_options()` reads the bundled `assets/json/default-options.json` instead of fetching `@latest` from jsDelivr
+- Default options no longer change the WooCommerce core-blocks setting (`pds_core.pds_core_woo`) depending on whether WooCommerce is active; the bundled default (off) is used. All WooCommerce features stay opt-in
 
 ### Security
 - SVG uploads are allowed only for users with `manage_options` or `unfiltered_upload` (previously anyone who could upload files). Every uploaded SVG is sanitised first by the new `PDS_SVG_Sanitizer` (`inc/pds-svg-sanitizer.php`): element allow-list (drops `script`, `foreignObject`, etc.), event-handler attributes removed, `javascript:`/`data:` links removed (raster `data:image/*` kept on `<image>`), `@import`/`expression()` CSS removed. Files with a DOCTYPE/ENTITY, `.svgz` files and files that fail to parse are rejected. No new dependencies. SVGs uploaded before this change are not re-checked

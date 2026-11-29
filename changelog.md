@@ -5,6 +5,24 @@ All notable changes to Phenix Blocks will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.5.8] — Unreleased
+
+Maintenance release for the 1.5 line: fixes only, no new requirements. Taken from the 2.0 work.
+
+### Security
+- **SVG uploads are now limited to administrators** (users with `manage_options` or `unfiltered_upload`). Editors and authors can no longer upload SVG files. Every SVG is cleaned when it's uploaded (scripts, event handlers, `foreignObject`, `javascript:`/`data:` links removed); files that can't be read safely are rejected. SVGs already in the media library are not changed.
+
+### Fixed
+- Icon picker: switching Font Awesome between Solid, Regular and Brands now shows that weight's icons (it kept showing Solid).
+- Icon picker lists only show icons that exist in each weight, and include icons that were missing.
+- WooCommerce: the plugin's WooCommerce script, body class, query filters and cart/product requests load only when "Enable WooCommerce" is on and WooCommerce is active.
+- Default options no longer switch the WooCommerce core-blocks setting depending on whether WooCommerce is active.
+- Countries list setup can read its bundled data again.
+- No error on admin screens where `get_current_screen()` isn't available yet.
+- Removed a duplicate Font Awesome stylesheet request in the editor and a duplicate `pds-loader` body class.
+- Block category title can be translated (it used the wrong text domain).
+- Developer: the TypeScript build no longer fails on TypeScript 5.9.
+
 ## [2.0.0] — 2025-06-17
 
 ### Added

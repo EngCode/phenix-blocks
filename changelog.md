@@ -14,6 +14,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Blocks are registered on the server from their built `block.json` (one path, `pds_blocks_register()` in `src/blocks/blocks.php`) with a generated `assets/js/blocks/blocks-manifest.php`. The per-block `wp_enqueue_script()` calls and the per-block `register_block_type()` functions in dynamic blocks' `index.php` were removed, which also removes `api_version => 2` and the mismatched editor script handles (`px-head`, `px-query`, `px-users-query`, …). Each block's enable option is still respected
 - Block editor scripts now use the dependencies from `index.asset.php` and always load after `pds-blocks-logic` / `pds-blocks-data`
 - `npm run blocks:build` builds blocks and regenerates the manifest
+- `npm run build` now builds everything once: `build:ts`, `build:ext`, `build:sass`, `build:animate` (no source maps, as before) and `blocks:build`
+- The `_new_block` scaffold is excluded from the block build and the manifest; its built folder was removed
+- Removed stale `assets/js/blocks/*/index.js.map` files: the production block build emits no source maps and the bundles no longer reference them
+- First full rebuild picked up source changes that had not been built yet: `phenix.css` / `phenix-rtl.css` (sticky header transition `all` → `box-shadow`) and `woocommerce.js` (`woocommerce.ts` changes from Oct 2026). Animation CSS was re-minified by the current Sass (`0.7` → `.7`), no rule changes
+- README and readme.txt build commands match `package.json` (removed the old `phenix-start` / `phenix-ts` / `phenix-sass` / `phenix-blocks` / `animate-sass` names)
+
+### Fixed
+- `src/scripts/tsconfig.json`: `moduleResolution` `bundler` → `node`; TypeScript 5.9 rejects `bundler` with `module: commonjs` (TS5095), so the one-shot TS build failed. `phenix.js` output is byte-for-byte unchanged
 
 ## [2.0.0] — 2025-06-17
 

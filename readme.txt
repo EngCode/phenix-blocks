@@ -33,18 +33,21 @@ A UI framework for building WordPress sites with a unified design language.
 git clone https://gitlab.com/EngCode/pds-blocks-pro.git
 cd pds-blocks-pro
 npm install
-npm run phenix-start
+npm run watch
 ```
 
 ## Build commands
 
 | Command | What it does |
 |---------|-------------|
-| `npm run phenix-start` | Runs SASS, TypeScript, and blocks watcher in parallel |
-| `npm run phenix-ts` | Compiles the front-end JavaScript (`assets/js/phenix.js`) |
-| `npm run phenix-sass` | Compiles the CSS framework (`assets/css/phenix.css`) |
-| `npm run phenix-blocks` | Compiles the Gutenberg blocks |
-| `npm run animate-sass` | Compiles the animation CSS separately |
+| `npm run watch` | Runs the SASS, TypeScript, extension and blocks watchers in parallel |
+| `npm run sass` | Watches the CSS framework (`assets/css/`) |
+| `npm run ts` | Watches the front-end JavaScript (`assets/js/phenix.js`) |
+| `npm run ext` | Watches the WooCommerce extension (`assets/js/woocommerce.js`) |
+| `npm run blocks` | Watches the Gutenberg blocks |
+| `npm run animate` | Watches the animation CSS |
+| `npm run blocks:build` | Builds the blocks once and regenerates `blocks-manifest.php` |
+| `npm run build` | Builds everything once (TS, extension, SASS, animations, blocks) |
 
 ### Plugin Installation
 

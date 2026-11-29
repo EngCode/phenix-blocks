@@ -73,9 +73,10 @@ npm run watch
 | `npm run ext` | Watches the WooCommerce extension | `assets/js/woocommerce.js` |
 | `npm run blocks` | Runs `wp-scripts start` for the blocks | `assets/js/blocks/<slug>/` |
 | `npm run animate` | Watches `src/animations` | `assets/css/animations/*.css` |
-| `npm run build` | One-shot TS, extension, SASS and animations build | same as above, **but no blocks** |
+| `npm run blocks:build` | One-shot block build plus `blocks-manifest.php` | `assets/js/blocks/` |
+| `npm run build` | One-shot build of everything: TS, extension, SASS, animations and blocks | all of the above |
 
-**Heads up:** `npm run build` does not compile blocks yet. For a one-shot block build, run `npx wp-scripts build`.
+`npm run build` runs `build:ts`, `build:ext`, `build:sass`, `build:animate` and `blocks:build`; each can also be run on its own. The `_new_block` scaffold is never built.
 
 Never hand-edit `assets/css/` or `assets/js/`. They are generated. Edit `src/` and rebuild.
 
@@ -152,7 +153,6 @@ This project is under active maintenance. These are the known gaps, so you don't
 - **License headers disagree:** the plugin header, `readme.txt`, `package.json` and the `LICENSE` file don't state the same license yet.
 - **Icon fonts:** the default font in code and the planned default differ, and the icon stylesheet currently loads only on very wide screens (`min-width: 2500px`), which looks like a bug.
 - **Renderer drift risk:** the JS and PHP renderers must be kept in step by hand.
-- **Build:** `npm run build` does not compile blocks.
 - **Spacing CSS on archives:** custom spacing CSS is only printed on singular views.
 - **Not yet shipped:** Tabs/Accordion/Dropdown blocks, Form Builder, Progress/Timer/Languages/Maps blocks, and a Search Query block.
 

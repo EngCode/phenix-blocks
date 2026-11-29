@@ -2,17 +2,38 @@ const defaultConfig = require("@wordpress/scripts/config/webpack.config");
 const path = require('path');
 const glob = require('glob');
 
-// Auto-discover all blocks with index.js
+//===> Folders under src/blocks that are not shipped blocks <===//
+const excludedBlocks = ['_new_block', 'px-controls'];
+
+//===> Auto-discover all blocks with index.js <===//
 const blockEntries = {};
 glob.sync('./src/blocks/*/index.js').forEach(file => {
     const name = path.basename(path.dirname(file));
+    if (excludedBlocks.includes(name)) return;
     blockEntries[name] = './' + file;
+});
+
+//===> Keep excluded folders' block.json out of the copied metadata <===//
+const plugins = defaultConfig.plugins.map(plugin => {
+    if (plugin.constructor.name !== 'CopyPlugin' || !Array.isArray(plugin.patterns)) return plugin;
+    plugin.patterns = plugin.patterns.map(pattern => ({
+        ...pattern,
+        globOptions: {
+            ...(pattern.globOptions || {}),
+            ignore: [
+                ...((pattern.globOptions && pattern.globOptions.ignore) || []),
+                ...excludedBlocks.map(name => `**/${name}/**`),
+            ],
+        },
+    }));
+    return plugin;
 });
 
 module.exports = {
     ...defaultConfig,
     mode: "production",
     entry: blockEntries,
+    plugins,
     output: {
         path: path.join(__dirname, './assets/js/'),
         filename: 'blocks/[name]/index.js'

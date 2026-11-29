@@ -144,7 +144,7 @@ callback.
 ```bash
 npm install
 npm run watch     # SASS + TS + extension + blocks watchers in parallel
-npm run build     # one-shot: TS + extension + SASS + animations (does NOT build blocks today — PB-101)
+npm run build     # one-shot: TS + extension + SASS + animations + blocks (+ manifest)
 ```
 
 | Command | What it does | Output |
@@ -154,7 +154,8 @@ npm run build     # one-shot: TS + extension + SASS + animations (does NOT build
 | `npm run ext` | Watch `src/scripts/integration/woocommerce.ts` | `assets/js/woocommerce.js` + map |
 | `npm run blocks` | `wp-scripts start` | `assets/js/blocks/<slug>/index.js` + `index.asset.php` + copied `block.json` |
 | `npm run animate` | Watch `src/animations` | `assets/css/animations/*.css` |
-| `npm run build` | One-shot TS + ext + SASS + animations | Same as above, but **no block build** |
+| `npm run blocks:build` | `wp-scripts build` + `build-blocks-manifest` | `assets/js/blocks/` + `blocks-manifest.php` |
+| `npm run build` | `build:ts` → `build:ext` → `build:sass` → `build:animate` → `blocks:build` | Everything above, once |
 
 ### Rules
 
@@ -162,11 +163,9 @@ npm run build     # one-shot: TS + extension + SASS + animations (does NOT build
   rebuild.
 - `assets/js/blocks/` and `assets/css/` are committed so the plugin works from a ZIP.
   Keep them in sync when a release is cut.
-- `npm run build` is currently incomplete; use `npm run blocks` (watch) or
-  `npx wp-scripts build` for a one-shot block build until `PB-101` is fixed.
-- README/readme.txt still mention removed commands (`npm run phenix-start`,
-  `npm run sass-debug`). Trust `package.json`, not the README, until that is fixed
-  (not yet tracked).
+- `webpack.config.js` skips `_new_block` and `px-controls` (entries and copied
+  `block.json`), so the scaffold never reaches `assets/js/blocks/` or the manifest.
+- When README/readme.txt and `package.json` disagree on commands, trust `package.json`.
 
 ---
 
@@ -536,8 +535,6 @@ with a different meaning).
 | Area | Issue | Task |
 |---|---|---|
 | Versions | Header 1.5.7, constant 1.5.6, package/readme 2.0.0; licence headers disagree | `PB-99` |
-| Registration | Fixed on `v2.0.0-alpha` (single `block.json` path, no `api_version => 2`, no handle mismatches); editor check in a browser still pending | `PB-100` |
-| Build | `npm run build` does not compile blocks | `PB-101` |
 | Bugs | `excerpt_length` filter uses the option as priority and returns unchanged; `gpy` `&&` precedence; duplicate `pds-loader` body class; block category uses `text-domain`; `get_current_screen()` null check; icon stylesheet media query is `min-width: 2500px` | `PB-102` |
 | Renderer drift | JS `OptionsRenderer` and PHP `pds_blocks_options_render()` are separate implementations | `PB-111` |
 | QA | API v3 smoke tests not systematised | `PB-113` |
@@ -551,9 +548,8 @@ with a different meaning).
 
 ### Other gotchas
 
-- `src/blocks/_new_block/` is auto-discovered by `webpack.config.js` and built into
-  `assets/js/blocks/_new_block/`. It is not enqueued, but do not mistake it for a real
-  block.
+- `src/blocks/_new_block/` is a scaffold only; `webpack.config.js` excludes it from the
+  build, so it has no built folder and is not in the manifest.
 - `PDS_Spacing_Collector::output()` only runs on singular views; archives with custom
   spacing may not receive the generated CSS.
 - `pds_admin_style()` calls `get_current_screen()` without a null check.

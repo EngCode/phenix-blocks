@@ -1,7 +1,7 @@
 <?php
 /*=====> Phenix Custom Spacing Collector <=====//
  * Generates flat CSS classes for custom padding/margin values
- * Replaces the old CSS variable cascade that killed performance
+ * (values outside the 0-100 / step 5 utility scale).
  * Version: 2.0.0
  */
 
@@ -9,19 +9,24 @@
 if (!defined('ABSPATH')) : die('You are not allowed to call this page directly.'); endif;
 
 /*=====> Spacing Collector Class <=====//
- * Collects custom spacing values from block attributes and generates
- * flat CSS classes on save_post. Outputs them in wp_head.
+ * Collects custom spacing values from Phenix blocks while they render
+ * (posts, archives, templates and template parts alike) and prints the
+ * CSS in wp_head, plus wp_footer for anything rendered after the head.
  */
+if (!class_exists('PDS_Spacing_Collector')) :
 class PDS_Spacing_Collector {
     //===> Collected Rules <===//
     private static $rules = [];
 
-    //===> Breakpoints Map <===//
+    //===> Classes already printed on this page <===//
+    private static $printed = [];
+
+    //===> Breakpoints Map (same as src/sass/assets/mixin/_breakpoints.scss) <===//
     private static $breakpoints = [
-        'sm' => '576px',
+        'sm' => '500px',
         'md' => '768px',
-        'lg' => '992px',
-        'xl' => '1200px',
+        'lg' => '1200px',
+        'xl' => '1400px',
     ];
 
     //===> Predefined Range <===//
@@ -30,7 +35,7 @@ class PDS_Spacing_Collector {
     //=====> Register a Custom Spacing Rule <=====//
     public static function add($property, $direction, $value, $breakpoint = '') {
         //===> Skip if in predefined range <===//
-        if (in_array((int)$value, self::$utilities_range)) {
+        if (in_array((int)$value, self::$utilities_range, true)) {
             return null;
         }
 
@@ -51,77 +56,44 @@ class PDS_Spacing_Collector {
         return $class;
     }
 
-    //=====> Build CSS Class Name <=====//
+    //=====> Build CSS Class Name (matches OptionsRenderer: pdt-md-17, mt-md-17, mt--20) <=====//
     private static function build_class($property, $direction, $value, $breakpoint) {
         //===> Prefix <===//
-        $prefix = $property === 'padding' ? 'pd' : 'mg';
+        $prefix = $property === 'padding' ? 'pd' : 'm';
 
         //===> Direction <===//
-        $dir = 't';
-        if ($direction === 'bottom')  $dir = 'b';
-        if ($direction === 'start')   $dir = 's';
-        if ($direction === 'end')     $dir = 'e';
-        if ($direction === 'inline')  $dir = 'x';
-        if ($direction === 'block')   $dir = 'y';
+        $dirs = ['top' => 't', 'bottom' => 'b', 'start' => 's', 'end' => 'e'];
+        $dir = $dirs[$direction] ?? 't';
 
         //===> Breakpoint Suffix <===//
         $suffix = $breakpoint ? "-{$breakpoint}" : "";
 
-        return $prefix . $dir . $suffix . '-' . $value;
+        return $prefix . $dir . $suffix . '-' . (int) $value;
     }
 
-    //=====> Output CSS in wp_head <=====//
+    //=====> Collect from a Block While it Renders <=====//
+    public static function collect($block_content, $block) {
+        if (!empty($block['blockName']) && strpos($block['blockName'], 'phenix/') === 0) {
+            self::extract_spacing($block['attrs'] ?? []);
+        }
+        return $block_content;
+    }
+
+    //=====> Print the Collected CSS (head, then footer for late blocks) <=====//
     public static function output() {
-        //===> Get Cached CSS <===//
-        if (!is_singular()) return;
-        $post_id = get_queried_object_id();
-        $css = get_post_meta($post_id, '_pds_custom_spacing', true);
+        if (is_admin()) return;
 
-        //===> Print if Exists <===//
-        if (!empty($css)) {
-            echo '<style id="pds-custom-spacing">' . wp_strip_all_tags($css) . '</style>';
-        }
+        $pending = array_diff_key(self::$rules, self::$printed);
+        if (empty($pending)) return;
+
+        self::$printed += $pending;
+        echo '<style class="pds-custom-spacing">' . wp_strip_all_tags(self::build_css($pending)) . '</style>';
     }
 
-    //=====> Generate and Cache CSS <=====//
-    public static function generate($post_id, $post) {
-        //===> Skip Autosaves <===//
-        if (wp_is_post_autosave($post_id) || wp_is_post_revision($post_id)) return;
-
-        //===> Reset Rules <===//
-        self::$rules = [];
-
-        //===> Parse Blocks <===//
-        $blocks = parse_blocks($post->post_content);
-        self::walk_blocks($blocks);
-
-        //===> Build CSS String <===//
-        $css = self::build_css();
-
-        //===> Save or Delete <===//
-        if (!empty($css)) {
-            update_post_meta($post_id, '_pds_custom_spacing', $css);
-        } else {
-            delete_post_meta($post_id, '_pds_custom_spacing');
-        }
-    }
-
-    //=====> Walk Blocks Recursively <=====//
-    private static function walk_blocks($blocks) {
+    //=====> Walk Blocks Recursively (used by tools/tests) <=====//
+    public static function walk_blocks($blocks) {
         foreach ($blocks as $block) {
-            //===> Skip Non-Phenix <===//
-            if (!isset($block['blockName']) || strpos($block['blockName'], 'phenix/') !== 0) {
-                if (!empty($block['innerBlocks'])) {
-                    self::walk_blocks($block['innerBlocks']);
-                }
-                continue;
-            }
-
-            //===> Extract Attributes <===//
-            $attrs = $block['attrs'] ?? [];
-            self::extract_spacing($attrs);
-
-            //===> Inner Blocks <===//
+            self::collect('', $block);
             if (!empty($block['innerBlocks'])) {
                 self::walk_blocks($block['innerBlocks']);
             }
@@ -130,89 +102,45 @@ class PDS_Spacing_Collector {
 
     //=====> Extract Spacing from Attributes <=====//
     private static function extract_spacing($attrs) {
-        //===> Padding Keys <===//
-        $is_padding = ['pdt', 'pds', 'pde', 'pdb'];
-        //===> Margin Keys <===//
-        $is_margin  = ['mt', 'mb', 'ms', 'me'];
-        //===> Direction Map <===//
-        $directions = [
-            'pdt' => 'top',    'mt' => 'top',
-            'pdb' => 'bottom', 'mb' => 'bottom',
-            'pds' => 'start',  'ms' => 'start',
-            'pde' => 'end',    'me' => 'end',
+        //===> Prefix => [property, direction] (longest prefixes first) <===//
+        $prefixes = [
+            'pdt' => ['padding', 'top'], 'pdb' => ['padding', 'bottom'],
+            'pds' => ['padding', 'start'], 'pde' => ['padding', 'end'],
+            'mt' => ['margin', 'top'], 'mb' => ['margin', 'bottom'],
+            'ms' => ['margin', 'start'], 'me' => ['margin', 'end'],
         ];
 
         //===> Walk Attribute Groups <===//
-        foreach ($attrs as $group_name => $group_values) {
+        foreach ($attrs as $group_values) {
             if (!is_array($group_values)) continue;
 
             foreach ($group_values as $key => $value) {
-                //===> Validate Value <===//
-                if (!is_numeric($value) || $value < 0) continue;
+                //===> Key must be exactly prefix or prefix-breakpoint (e.g. "mt", "pdt-md") <===//
+                if (!is_numeric($value) || !preg_match('/^(pdt|pdb|pds|pde|mt|mb|ms|me)(?:-(sm|md|lg|xl))?$/', (string) $key, $match)) continue;
 
-                //===> Check if Padding or Margin <===//
-                $is_pad = false;
-                $is_mar = false;
-                $clean_key = $key;
+                [$property, $direction] = $prefixes[$match[1]];
 
-                foreach ($is_padding as $prefix) {
-                    if (strpos($key, $prefix) === 0) {
-                        $is_pad = true;
-                        $clean_key = $prefix;
-                        break;
-                    }
-                }
+                //===> Padding can't be negative; margins can <===//
+                if ($property === 'padding' && $value < 0) continue;
 
-                foreach ($is_margin as $prefix) {
-                    if (strpos($key, $prefix) === 0) {
-                        $is_mar = true;
-                        $clean_key = $prefix;
-                        break;
-                    }
-                }
-
-                if (!$is_pad && !$is_mar) continue;
-
-                //===> Extract Breakpoint <===//
-                $breakpoint = '';
-                if (preg_match('/-(md|lg|xl|sm)$/', $key, $matches)) {
-                    $breakpoint = $matches[1];
-                }
-
-                //===> Determine Property and Direction <===//
-                $property = $is_pad ? 'padding' : 'margin';
-                $direction = $directions[$clean_key] ?? 'top';
-
-                //===> Register <===//
-                self::add($property, $direction, $value, $breakpoint);
+                self::add($property, $direction, $value, $match[2] ?? '');
             }
         }
     }
 
     //=====> Build CSS from Rules <=====//
-    private static function build_css() {
-        if (empty(self::$rules)) return '';
-
+    private static function build_css($rules) {
         $base = [];
         $responsive = [];
 
-        foreach (self::$rules as $rule) {
+        //===> Direction => CSS property suffix <===//
+        $sides = ['top' => 'top', 'bottom' => 'bottom', 'start' => 'inline-start', 'end' => 'inline-end'];
+
+        foreach ($rules as $rule) {
             //===> Convert to REM <===//
             $rem = ($rule['value'] / 16) . 'rem';
-
-            //===> Property Name <===//
-            $prop = $rule['property'];
-
-            //===> Direction <===//
-            $dir = 'top';
-            if ($rule['direction'] === 'bottom')  $dir = 'bottom';
-            if ($rule['direction'] === 'start')    $dir = $prop . '-inline-start';
-            if ($rule['direction'] === 'end')      $dir = $prop . '-inline-end';
-            if ($rule['direction'] === 'inline')   $dir = $prop . '-inline';
-            if ($rule['direction'] === 'block')    $dir = $prop . '-block';
-
-            //===> Build Rule <===//
-            $css = ".{$rule['class']} {{$dir}: {$rem};}\n";
+            $side = $sides[$rule['direction']] ?? 'top';
+            $css = ".{$rule['class']}{{$rule['property']}-{$side}:{$rem}}\n";
 
             if (empty($rule['breakpoint'])) {
                 $base[] = $css;
@@ -221,30 +149,19 @@ class PDS_Spacing_Collector {
             }
         }
 
-        //===> Assemble Output <===//
-        $output = '';
-        foreach ($base as $rule) {
-            $output .= $rule;
-        }
-
-        foreach ($responsive as $bp => $rules) {
-            $width = self::$breakpoints[$bp] ?? '768px';
-            $output .= "@media (min-width: {$width}) {\n";
-            foreach ($rules as $rule) {
-                $output .= $rule;
-            }
-            $output .= "}\n";
+        //===> Assemble Output (base first, then breakpoints small to large) <===//
+        $output = implode('', $base);
+        foreach (self::$breakpoints as $bp => $width) {
+            if (empty($responsive[$bp])) continue;
+            $output .= "@media (min-width: {$width}) {\n" . implode('', $responsive[$bp]) . "}\n";
         }
 
         return $output;
     }
 }
+endif;
 
 //=====> Hooks <=====//
-add_action('save_post', function($post_id, $post, $update) {
-    PDS_Spacing_Collector::generate($post_id, $post);
-}, 10, 3);
-
-add_action('wp_head', function() {
-    PDS_Spacing_Collector::output();
-}, 20);
+add_filter('render_block', ['PDS_Spacing_Collector', 'collect'], 10, 2);
+add_action('wp_head', ['PDS_Spacing_Collector', 'output'], 20);
+add_action('wp_footer', ['PDS_Spacing_Collector', 'output'], 5);

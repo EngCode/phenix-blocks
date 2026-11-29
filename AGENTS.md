@@ -375,8 +375,10 @@ Phenix-styled control exists.
 - **Optimizer:** `PDS_Optimizer::init()` groups head/script/style/comment/admin-bar/CF7/
   Gutenberg/layout/image/thumbnail/CDN/SEO/archive/excerpt/SVG optimisations behind
   options.
-- **Spacing collector:** `PDS_Spacing_Collector::generate()` runs on `save_post` and stores
-  flat CSS in `_pds_custom_spacing`; `output()` prints it in `wp_head` for singular views.
+- **Spacing collector:** `PDS_Spacing_Collector::collect()` runs on `render_block` for every
+  `phenix/*` block (posts, archives, templates, template parts) and `output()` prints the
+  flat CSS in `wp_head`, then in `wp_footer` for blocks rendered after the head. Class
+  names match the renderer: `pdt-md-17`, `mt--20`; breakpoints match `_breakpoints.scss`.
 
 ---
 
@@ -538,7 +540,6 @@ with a different meaning).
 | Area | Issue | Task |
 |---|---|---|
 | Versions | Header 1.5.7, constant 1.5.6, package/readme 2.0.0; licence headers disagree | `PB-99` |
-| Spacing collector | `build_css()` emits `top:` / `bottom:` instead of `padding-top` / `margin-top` etc. for top/bottom custom values; CSS is printed only on singular views (not archives, templates or template parts) | not yet tracked |
 | Renderer | JS `OptionsRenderer` gap check in `pds-helpers.js` has the same `gpx \|\| gpy && !fix` precedence that was fixed in PHP (output is the same today) | `PB-111` |
 | Renderer drift | JS `OptionsRenderer` and PHP `pds_blocks_options_render()` are separate implementations | `PB-111` |
 | QA | API v3 smoke tests not systematised | `PB-113` |
@@ -554,8 +555,8 @@ with a different meaning).
 
 - `src/blocks/_new_block/` is a scaffold only; `webpack.config.js` excludes it from the
   build, so it has no built folder and is not in the manifest.
-- `PDS_Spacing_Collector::output()` only runs on singular views; archives with custom
-  spacing may not receive the generated CSS.
+- Custom spacing CSS is printed on the front end only; the editor canvas does not get the
+  collector CSS.
 - The editor's Font Awesome solid font (`font-awesome-solid`) is enqueued only by
   `pds_admin_style()`, which runs on `enqueue_block_editor_assets` and on Phenix admin
   pages.

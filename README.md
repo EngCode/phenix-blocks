@@ -20,7 +20,7 @@ The WordPress plugin half of the **Phenix Design System**: a utility-first CSS f
 | **Editor controls** | Reusable controls (`src/blocks/px-controls/`): spacing, colours, typography, responsive, animations, effects, flexbox, grid, position, sizes, borders and more. |
 | **Front-end runtime** | A TypeScript library exposed as `window.Phenix` with chainable DOM helpers, components, features and integrations. |
 | **Backend tools** | Creators for custom post types, taxonomies, meta boxes, block patterns, REST endpoints and admin pages, available as PHP helpers and through the Data Manager screen. Also import/export (JSON), post duplication and custom admin columns. |
-| **Optimisation** | `PDS_Optimizer` groups head, script, style, SEO, image and other optimisations behind options. `PDS_Spacing_Collector` turns custom spacing values into flat CSS on `save_post`. |
+| **Optimisation** | `PDS_Optimizer` groups head, script, style, SEO, image and other optimisations behind options. `PDS_Spacing_Collector` turns custom spacing values into flat CSS while blocks render. |
 | **WooCommerce** | Theme support, query/cart/attribute helpers and a separate `woocommerce.js` extension. |
 
 Bundled libraries live in `assets/lib/` (three.js, GSAP, range-slider).
@@ -153,7 +153,6 @@ This project is under active maintenance. These are the known gaps, so you don't
 - **License headers disagree:** the plugin header, `readme.txt`, `package.json` and the `LICENSE` file don't state the same license yet.
 - **Icon fonts:** the default font in code and the planned default differ.
 - **Renderer drift risk:** the JS and PHP renderers must be kept in step by hand.
-- **Spacing CSS on archives:** custom spacing CSS is only printed on singular views.
 - **Not yet shipped:** Tabs/Accordion/Dropdown blocks, Form Builder, Progress/Timer/Languages/Maps blocks, and a Search Query block.
 
 ---

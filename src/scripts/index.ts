@@ -733,8 +733,8 @@ export class PhenixElements extends Array<HTMLElement | Record <string, any>> {
     design; themes; animations;
 
     /*====> Define Components <====*/
-    dropdown; tabs; collapse; connect;
-    popup; lightbox; menu; datatable;
+    dropdown; tabs; collapse;
+    popup; lightbox; menu;
     validation; uploader; progress; rebuildSelect
     select; repeater; rating; seo; loader;
     slider; utilities; notifications; init;

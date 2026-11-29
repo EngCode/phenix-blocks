@@ -3,7 +3,7 @@ const path = require('path');
 const glob = require('glob');
 
 //===> Folders under src/blocks that are not shipped blocks <===//
-const excludedBlocks = ['_new_block', 'px-controls'];
+const excludedBlocks = ['px-controls'];
 
 //===> Auto-discover all blocks with index.js <===//
 const blockEntries = {};

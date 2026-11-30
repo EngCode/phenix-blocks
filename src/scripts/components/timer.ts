@@ -12,7 +12,7 @@ import Phenix, { PhenixElements } from "..";
 /*====> Timer Component <====*/
 PhenixElements.prototype.timer = function (options?:{
     type?:string,    //===> Timer Type [countdown, stopwatch]
-    time?:string,    //===> Time = Hour:Minutes
+    time?:string,    //===> countdown: Hour:Minutes[:Seconds] of the date; stopwatch: the time to count up to [hh:mm:ss, mm:ss, ss]
     date?:string,    //===> Date = Year-Month-Day
     message?:string, //===> Time End Message
     lazyloading?:boolean,   //===> Lazyloading Timer
@@ -30,8 +30,54 @@ PhenixElements.prototype.timer = function (options?:{
         const start_event = new Event('timerStart'),
               end_event = new Event('timerEnd');
 
+        //====> Time is Up <====//
+        const time_up = () => {
+            element.innerHTML = `<p class="timer-message reset-block">${message}</p>`;
+            element.classList.add('px-timer-ended');
+            element.dispatchEvent(end_event);
+        };
+
+        //====> Stopwatch: counts up from 00 to data-time [hh:mm:ss, mm:ss or ss], or forever when it is 0 <====//
+        const stopwatch_handler = () => {
+            //====> The Units Shown Follow the data-time Format <====//
+            let units = time.split(':').map(unit => parseInt(unit, 10) || 0),
+                target = units.reduce((total, unit) => total * 60 + unit, 0),
+                total_seconds = 0,
+                childs:any = {
+                    hours   : units.length >= 3 ? element.querySelector('.hours')   || Phenix(element).insert('append', `<span data-label="hours" class="hours">00</span>`) : null,
+                    minutes : units.length >= 2 ? element.querySelector('.minutes') || Phenix(element).insert('append', `<span data-label="minutes" class="minutes">00</span>`) : null,
+                    seconds : element.querySelector('.seconds') || Phenix(element).insert('append', `<span data-label="seconds" class="seconds">00</span>`),
+                };
+
+            //====> Fire Starting Event <====//
+            setTimeout(() => element.dispatchEvent(start_event), 200);
+
+            //====> Time Loop <====//
+            let update = setInterval(() => {
+                total_seconds++;
+                //====> Split into the Shown Units [the largest shown unit keeps the rest] <====//
+                let hours = units.length >= 3 ? Math.floor(total_seconds / 3600) : 0,
+                    minutes = units.length >= 2 ? Math.floor((total_seconds - hours * 3600) / 60) : 0,
+                    seconds = total_seconds - hours * 3600 - minutes * 60;
+
+                //====> Update Timer <====//
+                if (childs.hours) childs.hours.innerHTML = hours.toString().padStart(2, '0');
+                if (childs.minutes) childs.minutes.innerHTML = minutes.toString().padStart(2, '0');
+                childs.seconds.innerHTML = seconds.toString().padStart(2, '0');
+
+                //====> Clear Time Loop <====//
+                if (target > 0 && total_seconds >= target) {
+                    clearInterval(update);
+                    time_up();
+                }
+            }, 1000);
+        };
+
         //====> Timer Handler <====//
         let timer_handler = () => {
+            //====> Stopwatch Mode <====//
+            if (type === 'stopwatch') return stopwatch_handler();
+
             //====> Timer Markup Elements <====//
             let childs  = {
                 seconds : element.querySelector('.seconds') || Phenix(element).insert('append', `<span data-label="seconds" class="seconds">00</span>`),
@@ -67,10 +113,7 @@ PhenixElements.prototype.timer = function (options?:{
                     //====> Clear Time Loop <====//
                     if (elapsed < 0) {
                         clearInterval(update);
-                        element.innerHTML = `<p class="timer-message reset-block">${message}</p>`;
-                        element.classList.add('px-timer-ended');
-                        //====> Fire Ending Event <====//
-                        element.dispatchEvent(end_event);
+                        time_up();
                     }
                 }, 1000);
         }

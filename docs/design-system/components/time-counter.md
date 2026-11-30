@@ -7,7 +7,7 @@ source_modified: 2025-01-10
 
 # Time Counter
 
-`.timer()` counts down to a date and time, for offers and events. It writes the days, hours, minutes and seconds into the element every second and shows a message when the time is up. The timer has no CSS of its own: style it with utilities.
+`.timer()` counts down to a date and time, for offers and events, or counts up as a [stopwatch](#stopwatch). It writes the days, hours, minutes and seconds into the element every second and shows a message when the time is up. The timer has no CSS of its own: style it with utilities.
 
 ```html
 <div class="px-timer" data-date="2027-10-15" data-time="18:00" data-message="The event has started."></div>
@@ -39,6 +39,20 @@ When the time is up, the element's content is replaced with `<p class="timer-mes
 - `data-date`: `YYYY-MM-DD`. `DD-MM-YYYY` also works (it is reversed into `YYYY-MM-DD`). `MM-DD-YYYY` and dates with `/` are **not** understood and give an invalid date.
 - `data-time`: `hh:mm` or `hh:mm:ss`, 24-hour, in the visitor's local time zone. Default `00:00`.
 
+## Stopwatch
+
+With `data-type="stopwatch"` the timer counts **up** from zero, once a second, until it reaches `data-time`, then shows the message like a countdown does. No date is needed.
+
+```html
+<div class="px-timer" data-type="stopwatch" data-time="01:30" data-message="Time is up."></div>
+```
+
+- The format of `data-time` picks the units shown: `hh:mm:ss` shows hours, minutes and seconds; `mm:ss` minutes and seconds; `ss` seconds only. The largest unit shown keeps counting past 59 (`ss` with 90 shows 90).
+- Missing `.hours` / `.minutes` / `.seconds` elements are added for the units shown.
+- With a time of zero (or no `data-time`), it counts up without stopping.
+
+The stopwatch was dropped from the code in v1.3.0 (commit `5b29e5d2`) and is back in 2.0.0-alpha.2.
+
 ## Events
 
 The element fires `timerStart` (200ms after the timer starts) and `timerEnd` (when the time is up).
@@ -55,13 +69,8 @@ Each option can be set in the `timer()` call or as an attribute; the attribute w
 
 | Option | Attribute | Default | Description |
 |---|---|---|---|
+| `type` | `data-type` | `countdown` | `countdown` or `stopwatch` |
 | `date` | `data-date` | | the target date, see above |
-| `time` | `data-time` | `00:00` | the target time |
+| `time` | `data-time` | `00:00` | countdown: the time of day on `date`; stopwatch: the time to count up to |
 | `message` | `data-message` | `Time is up.` | shown when the time is up |
 | `lazyloading` | `data-lazy` | off | start only when the element is within 100px of the viewport |
-
-::: warning Not implemented
-The old docs described a `stopwatch` type (`data-type="stopwatch"` counting down a duration such as `00:01:50`). The code reads `type` but never uses it: every timer counts down to `data-date` + `data-time`, and without a date it shows invalid numbers.
-
-Tracked as PB-157.
-:::

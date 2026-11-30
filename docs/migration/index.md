@@ -23,7 +23,6 @@ Design-system features the original docs described that are not in the v2 code. 
 | Audio Player | [audio-player](https://phenix-projects.test/blog/design-docs/audio-player/) | No custom player. Only play/pause buttons remain: a `button[data-audio="file.mp3"]` plays the file in one shared `<audio>` element and swaps `fa-play` / `fa-pause`. |
 | Data Generator | [data-generator](https://phenix-projects.test/blog/design-docs/data-generator/) | Not in the code. |
 | Swiper Slider | [swiper-slider](https://phenix-projects.test/blog/blocks-docs/swiper-slider/) | Sliders use Splide: [Carousel Slider](/design-system/js-components/carousel-slider). A `sets/slider-swiper.js` editor control is still in the source but no block uses it. |
-| Timer stopwatch | [time-counter](https://phenix-projects.test/blog/design-docs/time-counter/) | The `stopwatch` type was never implemented; timers only count down to a date. |
 | Popovers | [tooltip-popovers](https://phenix-projects.test/blog/design-docs/tooltip-popovers/) | The post had no content and there is no popover code; CSS [tooltips](/design-system/components/tooltip-popovers) remain. |
 | `phenix-ui` / `phenix-js` / `phenix-ts` packages | [installation](https://phenix-projects.test/blog/design-docs/installation/) | Phenix ships inside this plugin; the npm packages and CDN links are an older release. |
 

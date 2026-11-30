@@ -2,6 +2,7 @@
 /**
   * Plugin Name: Phenix Design System - Blocks
   * Plugin URI: https://github.com/EngCode/phenix-blocks
+  * Update URI: https://github.com/EngCode/phenix-blocks
   * Description: Phenix Design System - Blocks Ecosystem for WordPress v6.0+ and block based themes designed for phenix themes.
   * Version: 1.5.8
   * Author: Abdullah.Ramadan
@@ -52,6 +53,7 @@ require_once(PDS_BLOCKS_PATH . 'inc/pds-functions.php');
 require_once(PDS_BLOCKS_PATH . 'inc/pds-svg-sanitizer.php');
 require_once(PDS_BLOCKS_PATH . 'inc/pds-optimizer.php');
 require_once(PDS_BLOCKS_PATH . 'inc/pds-spacing-collector.php');
+require_once(PDS_BLOCKS_PATH . 'inc/pds-updater.php');
 //====> Assets and Blocks <====//
 require_once(PDS_BLOCKS_PATH . 'inc/pds-assets.php');
 require_once(PDS_BLOCKS_PATH . 'src/blocks/blocks.php');

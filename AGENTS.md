@@ -72,6 +72,7 @@ pds-blocks/
 │   ├── pds-optimizer.php       # PDS_Optimizer class (head/script/style/SEO optimisations)
 │   ├── pds-spacing-collector.php # PDS_Spacing_Collector (custom spacing → flat CSS)
 │   ├── pds-svg-sanitizer.php   # PDS_SVG_Sanitizer (SVG uploads: admins only, sanitised)
+│   ├── pds-updater.php         # PDS_Updater: updates from GitHub Releases (Update URI, channels, details popup)
 │   ├── pds-woocommerce.php     # WooCommerce theme support
 │   ├── woo-functions.php       # WooCommerce query/cart/attribute helpers
 │   ├── import-export.php       # JSON import/export/removal endpoints

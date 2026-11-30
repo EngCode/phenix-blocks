@@ -124,6 +124,7 @@
             array('pds_keep_original_images', 'pds-admin', true),
             array('pds_seo_image_alt', 'pds-admin', true),
             array('pds_seo_link_titles', 'pds-admin', true),
+            array('pds_update_prerelease', 'pds-admin', true),
         );
 
         //===> Return Options <===//

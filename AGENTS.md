@@ -323,7 +323,8 @@ Phenix-styled control exists.
 ## 7. Styling system (`src/sass/`)
 
 - Entry points: `phenix.scss` (components/layout), `phenix-utils.scss` (utilities),
-  `admin.scss` (editor sidebar/canvas rules), `pds-admin.scss` (plugin UI: WP tokens, page
+  `admin.scss` (editor-shell fixes), `pds-editor-canvas.scss` (editor-only rules for blocks
+  inside the canvas iframe, loaded only there), `pds-admin.scss` (plugin UI: WP tokens, page
   shell, custom fields), `pds-phenix-ui.scss` (the Phenix partials nested under `.pds-ui`
   for the editor sidebar, admin pages and custom-field screens: no reset, no base element
   rules), plus RTL variants. One source: a fix in a Phenix partial reaches the front end
@@ -551,12 +552,10 @@ Only open items are listed here. Finished work is in `changelog.md` and
 | Licence | `LICENSE` is the Phenix Themes premium licence; headers say GPL (`GPL2`, `GPLv2 or later`, `GPL-2.0-or-later`). Blocks WordPress.org later |
 | Old changelog heading | `[2.0.0] — 2025-06-17` sorts above 2.0.0-alpha.x; rename to the 1.5.x version it was |
 | Unconfirmed drops | Nav menu ID stripping, 16 unused options, Font Awesome 5. Details: `info-private/v2-feature-audit.md` |
-| `pds_admin_style` | "Admin UI Style" no longer changes anything (plugin pages always load their UI). Proposed: remove the option and its toggle |
 | Old media without sizes | Images uploaded while the v1 thumbnail optimizer ran have no generated sizes (no `srcset`) until regenerated (`wp media regenerate`) |
 | Country flag images | Still loaded from the `pdb-assets` repo on jsDelivr; bundle them or keep the CDN |
 | Loader re-show on leave | Removed (it got stuck); could return for same-site link clicks only |
 | Admin UI icons | Keep Font Awesome or switch to `@wordpress/icons` (~230 KB less in the editor). §18 applies |
-| PB-104 check | Maintainer to check the editor, Design System page and Posts → Categories (option off) before `v2.0.0-alpha` is pushed |
 | Icon default | Code defaults to `fontawesome-7-free`; the plan said `ui-icons-rounded`. §18 applies |
 
 ### Known bugs and debt
@@ -584,8 +583,8 @@ Only open items are listed here. Finished work is in `changelog.md` and
   `pds_admin_style()`, which runs on `enqueue_block_editor_assets` and on the plugin's
   admin pages. Admin screens get `pds_phenix_admin_ui()`: `pds-phenix-ui.css`,
   `pds-admin.css` and `phenix.js` (never `phenix.css`).
-- Block and core-block on/off options (`*_block`, `pds_core_*`) were removed in v2; their
-  stored values stay in the database unused.
+- Block and core-block on/off options (`*_block`, `pds_core_*`) and `pds_admin_style` were
+  removed in v2; their stored values stay in the database unused.
 - Running a 1.x version on a site zeroes the core image sizes; v2 repairs them on the next
   request.
 
@@ -598,11 +597,11 @@ The live plan is in Axiom under **Phenix Blocks (PB)**. v2 work happens on branc
 version and changelog, push a tag `v<version>`; `.github/workflows/release.yml` publishes
 the GitHub release. CI (`.github/workflows/ci.yml`) runs on every push.
 
-- **Phase 3 — Separate Phenix from the backend:** `PB-104` editor/admin stylesheet (in
-  progress: `pds-admin.css` added and loaded next to `admin.css`; remaining steps in
-  `info-private/pb-104-phenix-usage.md`), `PB-105` basic px-controls on
-  `@wordpress/components`, `PB-106` colour and icon pickers, `PB-107` option sets, `PB-108`
-  remove Phenix runtime from the editor, `PB-109` admin pages off Phenix.
+- **Phase 3 — Separate Phenix from the backend:** done for CSS (PB-104, 108, 109, 139,
+  140): Phenix CSS loads only on the front end and in the canvas; the plugin UI uses
+  `pds-phenix-ui.css` + `pds-admin.css`. `phenix.js` stays in the admin by decision (advanced
+  select). Left: `PB-105` basic px-controls, `PB-106` colour and icon pickers, `PB-107`
+  option sets (the select stays Phenix-based).
 - **Phase 4 — Modernise blocks:** `PB-110` theme.json presets and native supports,
   `PB-111` renderer parity, `PB-112` Interactivity API, `PB-113` editor smoke tests,
   `PB-123` animations in small sets, `PB-124` mixitup filter, `PB-125` users-query block.

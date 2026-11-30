@@ -15,6 +15,9 @@ Phase 3: separate the editor and admin from the Phenix front-end design system.
 ### Changed
 - Editor sidebar styles (`admin.css`) use WordPress admin tokens instead of Phenix variables: the admin colour scheme for primary/toggle/button-group colours, the system UI font for labels and inputs, WP greys for borders and muted text. The sidebar no longer re-themes `--wp-admin-theme-color` with the site's Phenix primary colour. The tokens are defined on `body.wp-admin` and `.pds-ui`, so they never reach the editor canvas. Canvas rules (block outlines, colour swatches) keep the site's Phenix colours.
 - The editor style partials moved from `src/sass/editor/` to `src/sass/admin/` (same compiled output).
+- **Phenix CSS no longer loads on WordPress admin screens or in the block editor shell**, only on the front end, inside the editor canvas iframe and (until PB-109) on the plugin's own Design System / Data Manager pages. `pds_is_editor_shell()` tells the editor page apart from the canvas: WordPress collects the canvas assets with `should_load_block_editor_scripts_and_styles` turned off. In the shell only the site's icon font loads (the icon picker previews it); text fonts stay in the canvas.
+- Term and post screens with Data Manager custom fields load `phenix.js` (media uploader) and `pds-admin.css` only; the fields are wrapped in `.pds-ui.pds-fields` and get native WordPress styles from the new `src/sass/admin/_fields.scss`. Before, every taxonomy screen loaded the full Phenix CSS.
+- The inspector controls still use Phenix class names, so the editor sidebar gets `pds-editor-phenix.css`: Phenix scoped to `.pds-ui` (the plugin's inspector panels) by the new `scripts/build-scoped-phenix.mjs` (part of `npm run build:sass`). It can't restyle WordPress's own UI. It goes away when PB-105–107 rebuild the controls.
 
 ### Fixed
 - Phenix CSS/JS loaded on every taxonomy screen even with "Admin UI Style" off (operator precedence).

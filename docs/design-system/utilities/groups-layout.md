@@ -11,11 +11,11 @@ source_modified: 2025-01-10
 Imported from the original docs post [Groups Layout](https://phenix-projects.test/blog/design-docs/groups-layout/) (last modified 2025-01-10). Check it against the current code before relying on it.
 :::
 
-Documentation and examples on how to group a series of elements together to build a panel of [buttons](http://phenix.localhost/test/buttons/) and [form-controls](http://phenix.localhost/test/form-controls/) on a single line or stack them in a vertical column.
+Documentation and examples on how to group a series of elements together to build a panel of [buttons](/design-system/) and [form-controls](/design-system/) on a single line or stack them in a vertical column.
 
 ## Overview
 
-in this documentation we will use `.px-group` **opt-in** style class name and `.radius-{size}` to group a [form-controls](http://phenix.localhost/test/form-controls/) with each other attached like on panel or [buttons](http://phenix.localhost/test/buttons/) to create a tabs panel and extend with our modifiers classes and [CSS Variables](http://phenix.localhost/test/css-customize/) to make different style out of it
+in this documentation we will use `.px-group` **opt-in** style class name and `.radius-{size}` to group a [form-controls](/design-system/) with each other attached like on panel or [buttons](/design-system/) to create a tabs panel and extend with our modifiers classes and [CSS Variables](/design-system/) to make different style out of it
 
 ## Buttons Group
 

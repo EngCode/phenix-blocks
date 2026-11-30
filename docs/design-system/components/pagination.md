@@ -15,7 +15,7 @@ Learn how to build an pagination component with Phenix Design System css utiliti
 
 ## Pagination Component
 
-in the example below we will use the [PDS Utilities](http://phenix.localhost/test/utilities/) to build a standard pagination component using unordered list with flexbox and buttons utilities.
+in the example below we will use the [PDS Utilities](/design-system/) to build a standard pagination component using unordered list with flexbox and buttons utilities.
 
 -   [Previous Page](#)
 -   [01](#)
@@ -45,7 +45,7 @@ in the example below we will use the [PDS Utilities](http://phenix.localhost/tes
 
 ## Pagination With icons
 
-in the example below we will use the [PDS Utilities](http://phenix.localhost/test/utilities/) to build a standard pagination component using unordered list with flexbox and buttons utilities along side font icons for next/prev buttons.
+in the example below we will use the [PDS Utilities](/design-system/) to build a standard pagination component using unordered list with flexbox and buttons utilities along side font icons for next/prev buttons.
 
 -   [](#)
 -   [01](#)

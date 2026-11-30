@@ -15,7 +15,7 @@ Learn how to build an alert components with Phenix Design System css utilities w
 
 ## Alert Component
 
-in the example below we will use the [PDS Utilities](http://phenix.localhost/test/utilities/) to build a standard alert component with multiple status to send a message to the user alerting him for something.
+in the example below we will use the [PDS Utilities](/design-system/) to build a standard alert component with multiple status to send a message to the user alerting him for something.
 
 **Alert :** with gray background and the global color of the document.
 
@@ -61,7 +61,7 @@ in the example below we will use the [PDS Utilities](http://phenix.localhost/tes
 
 ## Colorful Alerts
 
-in the example below we will use the [PDS Utilities](http://phenix.localhost/test/utilities/) to build an alert component with multiple colorful status to send a message to the user alerting him for something.
+in the example below we will use the [PDS Utilities](/design-system/) to build an alert component with multiple colorful status to send a message to the user alerting him for something.
 
 **Alert :** with dark background and the white color for its text.
 
@@ -107,7 +107,7 @@ in the example below we will use the [PDS Utilities](http://phenix.localhost/tes
 
 ## Alert w/ Dismissal
 
-in the example below we will use the [PDS Utilities](http://phenix.localhost/test/utilities/) to build an alert component that can be removed from a closing button using the `.remove-item` helper.
+in the example below we will use the [PDS Utilities](/design-system/) to build an alert component that can be removed from a closing button using the `.remove-item` helper.
 
 **Alert :** with warning background and the white color for its text.
 
@@ -135,7 +135,7 @@ in the example below we will use the [PDS Utilities](http://phenix.localhost/tes
 
 ## Alert w/ icons
 
-in the example below we will use the [PDS Utilities](http://phenix.localhost/test/utilities/) to build an alert component with icons and colorful status to send a message to the user alerting him for something.
+in the example below we will use the [PDS Utilities](/design-system/) to build an alert component with icons and colorful status to send a message to the user alerting him for something.
 
 Alert : with warning background and the white color for its text.
 

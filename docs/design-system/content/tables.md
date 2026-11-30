@@ -189,7 +189,7 @@ Responsive tables allow tables to be scrolled horizontally with ease. Make any t
 
 ## Utilities and Helpers
 
-the table and all tr, td, th inside of it can benefit from [PDS utilities](https://phenixthemes.com/pds-docs/category/utilities/) like [Colors](https://phenixthemes.com/pds-docs/colors/), [Backgrounds](https://phenixthemes.com/pds-docs/backgrounds/), [Borders](https://phenixthemes.com/pds-docs/borders/), and [Alignment](https://phenixthemes.com/pds-docs/typography/) classes provided by phenix and you can see a list of the related helpers to the .table listed below.
+the table and all tr, td, th inside of it can benefit from [PDS utilities](/design-system/) like [Colors](/design-system/utilities/colors), [Backgrounds](/design-system/utilities/backgrounds), [Borders](/design-system/utilities/borders), and [Alignment](/design-system/content/typography) classes provided by phenix and you can see a list of the related helpers to the .table listed below.
 
 | Cheat | Description | Markup |
 | --- | --- | --- |

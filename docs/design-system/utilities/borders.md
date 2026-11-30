@@ -106,7 +106,7 @@ in the table below you can find a list of shorthand for the most common `border-
 
 ## Colors Customize
 
-you can customize the colors from the [CSS Customization](http://phenix.localhost/test/css-customize/) document with css variables.
+you can customize the colors from the [CSS Customization](/design-system/) document with css variables.
 
 | Classname | Description | Markup |
 | --- | --- | --- |

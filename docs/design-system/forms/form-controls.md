@@ -17,7 +17,7 @@ learn how to build and style all kind of forms controls elements like `input`, `
 
 hello there, to get start and style your form controls you can do it by adding class-name `form-control` to the controller element and if you can’t reach the control element in some case, you can use the group style by adding class-name `px-form` to any wrapper of the controls at any structure level.
 
-you can see a simple example below of different default form controls `inputs, select, text-area` styled with class-name `form-control` and the layout view structured with [Flex-box grid](http://phenix.localhost/test/flexbox-grid/)
+you can see a simple example below of different default form controls `inputs, select, text-area` styled with class-name `form-control` and the layout view structured with [Flex-box grid](/design-system/)
 
 [HTML](#tab-1) [CSS](#tab-2)
 
@@ -292,7 +292,7 @@ Form Control with Success.
 
 ## Fieldset and Groups
 
-in this example below you can see in example for the `.form-control` elements inside a `fieldset` element build and styled with Phenix [Utilities](http://phenix.localhost/test/category/utilities/) classes, and another example for the `.px-form` group style controls.
+in this example below you can see in example for the `.form-control` elements inside a `fieldset` element build and styled with Phenix [Utilities](/design-system/) classes, and another example for the `.px-form` group style controls.
 
 Fieldset Example : First name :  Last name :  
 

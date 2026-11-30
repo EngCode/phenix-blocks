@@ -15,11 +15,11 @@ Learn how to work with the default style of the Typography elements and its util
 
 ## Overview
 
-typography is the essence of the web application and with phenix, you have a standard typography styling by default with great [helper utilities](https://phenixthemes.com/pds-docs/category/utilities/) class names to transform and change your content you need first you need to keep in mind the default [Reset](https://phenixthemes.com/pds-docs/default-reset/) style from the document before,
+typography is the essence of the web application and with phenix, you have a standard typography styling by default with great [helper utilities](/design-system/) class names to transform and change your content you need first you need to keep in mind the default [Reset](/design-system/content/default-reset) style from the document before,
 
-and you can start working with the typography elements you can start by customizing the [font properties](https://phenixthemes.com/pds-docs/css-customize/) and [responsive](https://phenixthemes.com/pds-docs/responsive-break-points/) base line sizes for everything related like the example below,
+and you can start working with the typography elements you can start by customizing the [font properties](/design-system/getting-started/css-customize) and [responsive](/design-system/getting-started/responsive) base line sizes for everything related like the example below,
 
-in this document, we will cover an example of the default style of the typography elements alongside the [utility](https://phenixthemes.com/pds-docs/category/utilities/) class names to control these elements and keep in mind: the `font-family` is applied to the `<body>` and automatically inherited globally throughout Phenix DS.
+in this document, we will cover an example of the default style of the typography elements alongside the [utility](/design-system/) class names to control these elements and keep in mind: the `font-family` is applied to the `<body>` and automatically inherited globally throughout Phenix DS.
 
 ```css
 :root {

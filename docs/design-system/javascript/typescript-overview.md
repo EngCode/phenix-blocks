@@ -17,7 +17,7 @@ Learn how to work around Phenix Query JS/TypeScript source code to build fancy a
 
 ## What is Phenix Query
 
--   **Phenix Query** is JavaScript Objects Query Creator with Prototypes functionality that lets you [traverse](https://phenixthemes.com/pds-docs/dom-traversing/) and [manipulate](https://phenixthemes.com/pds-docs/dom-manipulation/), [event handling](https://phenixthemes.com/pds-docs/dom-events/) HTML Elements and create interactive components like [slideshow](https://phenixthemes.com/pds-docs/carousel-slider/), [tabbing panels](https://phenixthemes.com/pds-docs/tabs-panels/), etc. kind of like [jQuery](https://jquery.com/) but with Typescript and Plain JS . (ES-Next)
+-   **Phenix Query** is JavaScript Objects Query Creator with Prototypes functionality that lets you [traverse](/design-system/javascript/dom-traversing) and [manipulate](/design-system/javascript/dom-manipulation), [event handling](/design-system/javascript/dom-events) HTML Elements and create interactive components like [slideshow](/design-system/js-components/carousel-slider), [tabbing panels](/design-system/js-components/tabs-panels), etc. kind of like [jQuery](https://jquery.com/) but with Typescript and Plain JS . (ES-Next)
 -   **Phenix is an** Elements Selector you can use to select HTML elements with CSS Selectors or JS Object and play with it, and it will always return itself which is an object  of HTML Elements. (array)
 -   **Phenix** has its collection of plugins and modules to create an amazing user interface, it almost has everything you will ever need to build a creative web app.
 -   **Phenix JavaScript** can be used individually without the CSS/SASS files as a completely self-independent JavaScript Library.
@@ -29,7 +29,7 @@ you can import and use the TypeScript modules into your project typescript by im
 
 or you can use it as a JavaScript module by import Phenix from “./node\_modules/phenix-js”
 
-inside your script file or even with HTML script in the example below, for more information about how to use [P.D.S TypeScript/JavaScript click here](https://phenixthemes.com/pds-docs/category/typescript-js/)
+inside your script file or even with HTML script in the example below, for more information about how to use [P.D.S TypeScript/JavaScript click here](/design-system/)
 
 ```html
 <script type="module">

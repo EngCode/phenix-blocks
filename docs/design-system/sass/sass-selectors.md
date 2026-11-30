@@ -13,11 +13,11 @@ Imported from the original docs post [Sass Selectors](https://phenix-projects.te
 
 ## SASS Variables
 
-Learn how to work around Phenix Sass variables to build and customize dynamic layout and style which mainly take effect on the [document flow](https://phenixthemes.com/pds-docs/rtl-ltr/).
+Learn how to work around Phenix Sass variables to build and customize dynamic layout and style which mainly take effect on the [document flow](/design-system/getting-started/rtl-ltr).
 
 ## Overview
 
-phenix has only a little collection of variables that help write custom css/sass code that acts dynamically with page flow direction RTL, and LTR these variables exist to support old browsers, and fact that phenix has a version for each you can learn more about that in [Compatibility](https://phenixthemes.com/pds-docs/compatibility/), [RTL/LTR](https://phenixthemes.com/pds-docs/rtl-ltr/), [SASS Overview](https://phenixthemes.com/pds-docs/sass-overview/) documents
+phenix has only a little collection of variables that help write custom css/sass code that acts dynamically with page flow direction RTL, and LTR these variables exist to support old browsers, and fact that phenix has a version for each you can learn more about that in [Compatibility](/design-system/getting-started/compatibility), [RTL/LTR](/design-system/getting-started/rtl-ltr), [SASS Overview](/design-system/sass/sass-overview) documents
 
 ## Page Direction
 
@@ -81,7 +81,7 @@ finally, we have $direction-end which represents the current page direction endp
 
 ## Breakpoints
 
-breakpoints variables help to define the start and the end point of screens size and it used only for creating media query [mixin](https://phenixthemes.com/pds-docs/sass-mixins/) which you can learn more about it in [Mixin and Functions](https://phenixthemes.com/pds-docs/sass-mixins/) document, and these variables exist in ./sass/assets/mixin/\_breakpoints.scss, where you can modify it.
+breakpoints variables help to define the start and the end point of screens size and it used only for creating media query [mixin](/design-system/sass/mixin-functions) which you can learn more about it in [Mixin and Functions](/design-system/sass/mixin-functions) document, and these variables exist in ./sass/assets/mixin/\_breakpoints.scss, where you can modify it.
 
 ```css
 /*==== Small Screens Points ====*/

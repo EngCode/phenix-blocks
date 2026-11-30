@@ -21,7 +21,7 @@ Start building responsive, mobile-first web applications with Phenix Design Sys
 
 ## Where to Start
 
-To get started with Phenix DS and understand its design patterns, it’s essential to familiarize yourself with the utility class names for [spacing](https://phenixthemes.com/pds-docs/post/spacing/), [sizing](https://phenixthemes.com/pds-docs/post/sizing/), [colors](https://phenixthemes.com/pds-docs/post/colors/), and [backgrounds](https://phenixthemes.com/pds-docs/post/backgrounds/). These utility classes allow you to customize and modify any component used in the documentation examples and builds.
+To get started with Phenix DS and understand its design patterns, it’s essential to familiarize yourself with the utility class names for [spacing](/design-system/utilities/spacing), [sizing](/design-system/utilities/sizing), [colors](/design-system/utilities/colors), and [backgrounds](/design-system/utilities/backgrounds). These utility classes allow you to customize and modify any component used in the documentation examples and builds.
 
 ## Quick Setup
 
@@ -29,7 +29,7 @@ If you want to quickly install and start using Phenix DS, you can include the co
 
 ## CDN CSS
 
-the next piece of code will load [Phenix D.S](https://phenixthemes.com/pds-docs/) Stylesheet “LTR” version from npm CDN Links you can copy it and place it into your document `<head>` tag.
+the next piece of code will load [Phenix D.S](/design-system/) Stylesheet “LTR” version from npm CDN Links you can copy it and place it into your document `<head>` tag.
 
 ```html
 <!-- Phenix CSS LTR -->
@@ -38,7 +38,7 @@ the next piece of code will load [Phenix D.S](https://phenixthemes.com/pds-docs
 
 ## Right-to-Left (RTL)
 
-if your document language is right-to-left you can use [Phenix D.S](https://phenixthemes.com/pds-docs/) Stylesheet “RTL” version from npm CDN Links you can copy it and place it into your document `<head>` tag.
+if your document language is right-to-left you can use [Phenix D.S](/design-system/) Stylesheet “RTL” version from npm CDN Links you can copy it and place it into your document `<head>` tag.
 
 ```html
 <!-- Phenix CSS RTL -->

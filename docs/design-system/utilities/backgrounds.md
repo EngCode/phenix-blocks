@@ -57,7 +57,7 @@ Learn how to color your elements background with the background utilities to mod
 
 ## Colors Customize
 
-you can customize the colors from the [CSS Customization](http://phenix.localhost/test/css-customize/) document with css variables.
+you can customize the colors from the [CSS Customization](/design-system/) document with css variables.
 
 ## Assets Backgrounds
 

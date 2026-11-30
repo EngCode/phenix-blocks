@@ -12,10 +12,31 @@ source_modified: 2025-01-07
 
 | Class | Values | Breakpoints | Sets |
 |---|---|---|---|
-| `.col` | — | `sm` `md` `lg` `xl`: `.col-{bp}` | flex-grow, max-width |
-| `.col-{value}` | 1–12 (every 1), auto | `sm` `md` `lg` `xl`: `.col-{bp}-{value}` | width, max-width |
-| `.col-adaptive` | — | `sm` `md` `lg` `xl`: `.col-{bp}-adaptive` | flex-grow, max-width |
-| `.order-{value}` | 0–24 (every 1) | `sm` `md` `lg` `xl`: `.order-{bp}-{value}` | order |
+| `.align-around` | — | `sm` `md` `lg` `xl`: `.align-{bp}-around` | justify-content |
+| `.align-between` | — | `sm` `md` `lg` `xl`: `.align-{bp}-between` | justify-content |
+| `.align-center` | — | `sm` `md` `lg` `xl`: `.align-{bp}-center` | justify-content, align-items |
+| `.align-center-x` | — | `sm` `md` `lg` `xl`: `.align-{bp}-center-x` | justify-content |
+| `.align-center-y` | — | `sm` `md` `lg` `xl`: `.align-{bp}-center-y` | align-items |
+| `.align-end` | — | `sm` `md` `lg` `xl`: `.align-{bp}-end` | justify-content, align-items |
+| `.align-end-x` | — | `sm` `md` `lg` `xl`: `.align-{bp}-end-x` | justify-content |
+| `.align-end-y` | — | `sm` `md` `lg` `xl`: `.align-{bp}-end-y` | align-items |
+| `.align-self-center` | — | `sm` `md` `lg` `xl`: `.align-self-{bp}-center` | align-self |
+| `.align-self-end` | — | `sm` `md` `lg` `xl`: `.align-self-{bp}-end` | align-self |
+| `.align-self-start` | — | `sm` `md` `lg` `xl`: `.align-self-{bp}-start` | align-self |
+| `.align-start` | — | `sm` `md` `lg` `xl`: `.align-{bp}-start` | justify-content, align-items |
+| `.align-start-x` | — | `sm` `md` `lg` `xl`: `.align-{bp}-start-x` | justify-content |
+| `.align-start-y` | — | `sm` `md` `lg` `xl`: `.align-{bp}-start-y` | align-items |
+| `.flex-grow-off` | — | `sm` `md` `lg` `xl`: `.flex-grow-{bp}-off` | flex-grow |
+| `.flex-grow-on` | — | `sm` `md` `lg` `xl`: `.flex-grow-{bp}-on` | flex-grow |
+| `.flex-shrink-off` | — | `sm` `md` `lg` `xl`: `.flex-shrink-{bp}-off` | flex-shrink |
+| `.flex-shrink-on` | — | `sm` `md` `lg` `xl`: `.flex-shrink-{bp}-on` | flex-shrink |
+| `.flexbox` | — | — | display, flex-wrap |
+| `.flow-columns` | — | `sm` `md` `lg` `xl`: `.flow-{bp}-columns` | flex-flow |
+| `.flow-columns-reverse` | — | `sm` `md` `lg` `xl`: `.flow-{bp}-columns-reverse` | flex-flow |
+| `.flow-nowrap` | — | `sm` `md` `lg` `xl`: `.flow-{bp}-nowrap` | flex-wrap |
+| `.flow-reverse` | — | `sm` `md` `lg` `xl`: `.flow-{bp}-reverse` | flex-flow, flex-wrap |
+| `.flow-wrap` | — | `sm` `md` `lg` `xl`: `.flow-{bp}-wrap` | flex-wrap |
+| `.row` | — | — | display, flex-wrap, margin-left, margin-right; columns inside: padding-left, padding-right, -ms-flex-negative, flex-shrink |
 
 <!-- generated:end -->
 
@@ -25,15 +46,15 @@ Imported from the original docs post [Columns](https://phenix-projects.test/blog
 
 ## Grid Columns
 
-Learn how to modify columns with a handful of options for alignment, ordering, and offsetting thanks to our [flexbox grid system](https://phenixthemes.com/pds-docs/flexbox-grid/). Plus, see how to use column classes to manage the widths of non-grid elements.
+Learn how to modify columns with a handful of options for alignment, ordering, and offsetting thanks to our [flexbox grid system](/design-system/grid/flexbox-grid). Plus, see how to use column classes to manage the widths of non-grid elements.
 
 ## How it Works
 
-Heads up! Be sure to [read the Grid page](https://phenixthemes.com/pds-docs/flexbox-grid/) first before diving into how to modify and customize your grid columns.
+Heads up! Be sure to [read the Grid page](/design-system/grid/flexbox-grid) first before diving into how to modify and customize your grid columns.
 
 -   **Columns build on the grid’s flexbox architecture.** Flexbox means we have options for changing individual columns and modifying groups of columns at the row level. You choose how columns grow, shrink, or otherwise change.
--   **When building grid layouts, all content goes in columns.** The hierarchy of Bootstrap’s grid goes from a [container](https://phenixthemes.com/pds-docs/containers/) to a row to a column to your content. On rare occasions, you may combine content and column, but be aware there can be unintended consequences.
--   **Phenix includes predefined classes for creating fast, responsive layouts.** With [five breakpoints](https://phenixthemes.com/pds-docs/responsive-break-points/) and a dozen columns at each grid breakpoint, we have dozens of classes already built for you to create your desired layouts. [This can be disabled via Sass](https://phenixthemes.com/pds-docs/sass-overview/) if you wish.
+-   **When building grid layouts, all content goes in columns.** The hierarchy of Bootstrap’s grid goes from a [container](/design-system/grid/containers) to a row to a column to your content. On rare occasions, you may combine content and column, but be aware there can be unintended consequences.
+-   **Phenix includes predefined classes for creating fast, responsive layouts.** With [five breakpoints](/design-system/getting-started/responsive) and a dozen columns at each grid breakpoint, we have dozens of classes already built for you to create your desired layouts. [This can be disabled via Sass](/design-system/sass/sass-overview) if you wish.
 
 ## Sorting & Order
 

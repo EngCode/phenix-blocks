@@ -17,7 +17,7 @@ Documentation and examples on how to build card components, with our amazing css
 
 ## Overview
 
-in this documentation we will purely use our [css utilities](http://phenix.localhost/test/category/utilities/) to build up simple card components that can be used quickly and extend it as desired so there is no a preset or opt-in classes required to style these cards.
+in this documentation we will purely use our [css utilities](/design-system/) to build up simple card components that can be used quickly and extend it as desired so there is no a preset or opt-in classes required to style these cards.
 
 ## Standard Card
 

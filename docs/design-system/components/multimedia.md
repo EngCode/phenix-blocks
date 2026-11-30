@@ -13,13 +13,13 @@ Imported from the original docs post [Multimedia](https://phenix-projects.test/b
 
 ## Responsive Multimedia
 
-create absolute responsive multimedia elements with [aspect-ratio](https://phenixthemes.com/pds-docs/responsive-multimedia/) resizing support, with the Phenix multimedia plugin you can create images, backgrounds, videos, mixed backgrounds, iframe, and also [Video](https://phenixthemes.com/pds-docs/video-player/) & [Audio](https://phenixthemes.com/pds-docs/audio-player/) players.
+create absolute responsive multimedia elements with [aspect-ratio](/design-system/components/multimedia) resizing support, with the Phenix multimedia plugin you can create images, backgrounds, videos, mixed backgrounds, iframe, and also [Video](/todo) & [Audio](/todo) players.
 
 ## Multimedia Overview
 
 phenix .multimedia(options) is all about creating responsive media elements for images, videos, or iframe, it was created in Tornado to solve a problem with image *stretch* in layout responsive, and to fix it we make the images as css background for a block-level element then make the background-size: cover to prevent any visual issues,
 
-but in Phenix, it has evolved to include videos embed, gradients, mixed backgrounds, and also creating customizable advanced video/audio players, which you can learn more about in [Video Player](https://phenixthemes.com/pds-docs/video-player/) and [Audio Player](https://phenixthemes.com/pds-docs/audio-player/) documents, and it uses the aspect-ratio elements as the root element to build any of these fancy multimedia aspect-ratio responsive elements.
+but in Phenix, it has evolved to include videos embed, gradients, mixed backgrounds, and also creating customizable advanced video/audio players, which you can learn more about in [Video Player](/todo) and [Audio Player](/todo) documents, and it uses the aspect-ratio elements as the root element to build any of these fancy multimedia aspect-ratio responsive elements.
 
 ## Aspect-Ratio Element
 
@@ -260,7 +260,7 @@ Phenix('.px-media').multimedia({
 
 ## Custom Audio & Video
 
-the [Advanced Audio](https://phenixthemes.com/pds-docs/audio-player/) and [Video Player](https://phenixthemes.com/pds-docs/video-player/) is the most complex thing in the multimedia plugin of Phenix, which has a custom player built in so you can do much more useful stuff for building streaming apps and designing your player for your app and you can know more in their document.
+the [Advanced Audio](/todo) and [Video Player](/todo) is the most complex thing in the multimedia plugin of Phenix, which has a custom player built in so you can do much more useful stuff for building streaming apps and designing your player for your app and you can know more in their document.
 
 ## Options Table
 

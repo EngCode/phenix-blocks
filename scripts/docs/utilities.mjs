@@ -22,7 +22,7 @@ const readClasses = (root) => {
             const decls = rule.nodes.filter(n => n.type === 'decl').map(d => ({ prop: d.prop, value: d.value.replace(/\s*!important/, '') }));
             rule.selectors.forEach(selector => {
                 const m = selector.trim().match(/^\.([a-zA-Z][a-zA-Z0-9_-]*)(.*)$/);
-                if (!m || (m[2] && !/^\s*>/.test(m[2]))) return;
+                if (!m || (m[2] && !/^(:not\([^)]*\))?\s*>/.test(m[2]))) return;
                 if (!classes.has(m[1])) classes.set(m[1], []);
                 classes.get(m[1]).push({ media, decls, child: !!m[2] });
             });
@@ -37,7 +37,7 @@ const splitClass = (name) => {
     let bp = '', rest = name, shape = name;
     const b = name.match(/^(.+?)-(sm|md|lg|xl)(?=-|$)(.*)$/);
     if (b) { rest = b[1] + b[3]; bp = b[2]; shape = `${b[1]}-{bp}${b[3]}`; }
-    const v = rest.match(/^(.+?)-(-?\d+(?:vh|vw)?|auto|fix|none|full|n|reverse)$/);
+    const v = rest.match(/^(.+?)-(-?\d+(?:vh|vw)?|auto|fix|none|full|n)$/);
     if (v) shape = shape.replace(new RegExp(`-${v[2]}$`), '-{value}');
     return v ? { stem: v[1], bp, value: v[2], shape } : { stem: rest, bp, value: '', shape };
 };
@@ -139,8 +139,12 @@ export const utilityPages = (root) => {
             generated: ['`max-width` of each container class per screen, as in the build:', '', mediaTable(classes, ['container', 'container-xs', 'container-sm', 'container-md', 'container-lg', 'container-xl', 'container-fluid'], 'max-width')].join('\n'),
         },
         {
-            page: 'design-system/grid/columns.md', title: 'Columns',
+            page: 'design-system/grid/flexbox-grid.md', title: 'Flexbox Grid',
             generated: stemTable(classes, s => /^(col|row-cols|order|col-adaptive)$/.test(s)),
+        },
+        {
+            page: 'design-system/grid/columns.md', title: 'Columns',
+            generated: stemTable(classes, s => /^(row|flexbox|align-(start|center|end|between|around)(-[xy])?|align-self-(start|center|end)|flow-(wrap|nowrap|reverse|columns|columns-reverse)|flex-(grow|shrink)-(on|off))$/.test(s)),
         },
         {
             page: 'design-system/grid/gutters.md', title: 'Gutters',

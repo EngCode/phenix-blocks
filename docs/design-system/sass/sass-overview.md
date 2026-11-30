@@ -63,7 +63,7 @@ after learning about phenix sass and how to build it and what the main files rep
 
 assets directory holds a collection of functions and mixin and resets that build up everything else in PDS, we have the \_reset file which is built on [Normalize.css](https://necolas.github.io/normalize.css/) extended and modified for phenix,
 
-and the \_selectors file you will find a collection of useful sass selectors to extend and use in your custom CSS you can learn more about these selectors and how to use them in the [SASS Selectors](https://phenixthemes.com/pds-docs/sass-selectors/) document.
+and the \_selectors file you will find a collection of useful sass selectors to extend and use in your custom CSS you can learn more about these selectors and how to use them in the [SASS Selectors](/design-system/sass/sass-selectors) document.
 
 ```html
 💼-your-project[phenix]
@@ -79,7 +79,7 @@ and the \_selectors file you will find a collection of useful sass selectors to 
 
 ## SASS Mixin
 
-mixin directory inside src/sass/\_assets contains a collection of helpers and functions like [responsive breakpoints](https://phenixthemes.com/pds-docs/responsive-break-points/), [logical properties](https://phenixthemes.com/pds-docs/rtl-ltr/#section-3) [utilities](https://phenixthemes.com/pds-docs/category/utilities/) PX to REM converter, and you can learn more about these mixin & functions in the [SASS Mixin](https://phenixthemes.com/pds-docs/sass-mixins/) section.
+mixin directory inside src/sass/\_assets contains a collection of helpers and functions like [responsive breakpoints](/design-system/getting-started/responsive), [logical properties](/design-system/getting-started/rtl-ltr) [utilities](/design-system/) PX to REM converter, and you can learn more about these mixin & functions in the [SASS Mixin](/design-system/sass/mixin-functions) section.
 
 ```html
 💼-your-project[phenix]
@@ -95,7 +95,7 @@ mixin directory inside src/sass/\_assets contains a collection of helpers and 
 
 ## Grid Modules
 
-grid directory contains the grid system modules such as flexbox, the main properties for creating layout and columns, and the utilities that are related and affect layout you can learn more [about layouts and grid system](https://phenixthemes.com/pds-docs/category/grid-layout/) in its document.
+grid directory contains the grid system modules such as flexbox, the main properties for creating layout and columns, and the utilities that are related and affect layout you can learn more [about layouts and grid system](/design-system/) in its document.
 
 ```html
 💼-your-project[phenix]
@@ -110,7 +110,7 @@ grid directory contains the grid system modules such as flexbox, the main proper
 
 ## Components Modules
 
-components directory contains all [components](https://phenixthemes.com/pds-docs/category/utilities/) modules such as [buttons,](https://phenixthemes.com/pds-docs/buttons/) [Accordion](https://phenixthemes.com/pds-docs/accordion/), [Navbar](https://phenixthemes.com/pds-docs/navbar-and-header/), Tabs, [Popup](https://phenixthemes.com/pds-docs/popup-modals/), and more and each component is explained in its document.
+components directory contains all [components](/design-system/) modules such as [buttons,](/design-system/components/buttons) [Accordion](/design-system/js-components/accordion), [Navbar](/design-system/js-components/navbars-and-menus), Tabs, [Popup](/design-system/js-components/popup-modals), and more and each component is explained in its document.
 
 ```html
 💼-your-project[phenix]
@@ -122,7 +122,7 @@ components directory contains all [components](https://phenixthemes.com/pds-doc
 
 ## Form Controls
 
-form controls directory contains all [components](https://phenixthemes.com/pds-docs/category/forms/) for controllers such as [inputs,](https://phenixthemes.com/pds-docs/form-controls/) [select](https://phenixthemes.com/pds-docs/advanced-select/), [uploader](https://phenixthemes.com/pds-docs/files-upload/), [repeater](https://phenixthemes.com/pds-docs/form-repeater/), [validation](https://phenixthemes.com/pds-docs/form-validation/), etc, and each controller is explained in its document.
+form controls directory contains all [components](/design-system/) for controllers such as [inputs,](/design-system/forms/form-controls) [select](/design-system/forms/advanced-select), [uploader](/todo), [repeater](/todo), [validation](/design-system/forms/form-validation), etc, and each controller is explained in its document.
 
 ```html
 💼-your-project[phenix]
@@ -134,7 +134,7 @@ form controls directory contains all [components](https://phenixthemes.com/pds-
 
 ## Utility Modules
 
-utility directory contains all [helper properties modules such as margin, padding, width, height, colors,](https://phenixthemes.com/pds-docs/category/utilities/) etc, and each utility is explained in its document.
+utility directory contains all [helper properties modules such as margin, padding, width, height, colors,](/design-system/) etc, and each utility is explained in its document.
 
 ```html
 💼-your-project[phenix]

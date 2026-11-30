@@ -20,7 +20,7 @@ Here’s how the Standard Default HTML form validation works :
 -   form validation is applied via CSS’s two pseudo-classes, `:invalid` and `:valid`, and the status class-names `.error`, `.success` whitch It applies to `<input>`, `<select>`, and `<textarea>` elements that have `.form-control` class-name.
 -   PDS scopes the `:invalid` and `:valid` styles to parent `.was-validated` class, usually applied to the `<form>`. Otherwise, any required field without a value shows up as invalid on page load. This way, you may choose when to activate them (typically after form submission is attempted).
 -   To reset the appearance of the form (for instance, in the case of dynamic form submissions using AJAX), remove the `.was-validated` class from the `<form>` again after submission.
--   Due to constraints in how CSS works, we cannot (at present) apply styles to a `<label>` that comes before a form control in the DOM without the help of custom JavaScript using the [colors utilties](http://phenix.localhost/test/colors/).
+-   Due to constraints in how CSS works, we cannot (at present) apply styles to a `<label>` that comes before a form control in the DOM without the help of custom JavaScript using the [colors utilties](/design-system/).
 -   All modern browsers support the [constraint validation API](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#the-constraint-validation-api), a series of JavaScript methods for validating form controls.
 -   Feedback messages may utilize the browser defaults (different for each browser, and unstylable via CSS) or our custom feedback styles with additional HTML and CSS.
 -   You may provide custom validity messages with `setCustomValidity` in JavaScript.
@@ -163,7 +163,7 @@ Form Control with Success.
 
 ## Phenix Validation
 
-phenix design system provide a simple yet powerful method to make the custom validation as easy as possible using the [CSS utilities](http://phenix.localhost/test/category/utilities/) and javascript flexibility to build a better User-Interface friendly validation, the `Phenix('.form-selector').validation();` gives you the ability to change the default validation messages and check for pattern `while the user is inputing` values to each control with a nice ui style with the optional array of `name,pattern,message` for each input you have.
+phenix design system provide a simple yet powerful method to make the custom validation as easy as possible using the [CSS utilities](/design-system/) and javascript flexibility to build a better User-Interface friendly validation, the `Phenix('.form-selector').validation();` gives you the ability to change the default validation messages and check for pattern `while the user is inputing` values to each control with a nice ui style with the optional array of `name,pattern,message` for each input you have.
 
 Letters Demo 
 

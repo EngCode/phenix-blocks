@@ -74,4 +74,4 @@ phenix provides a small collection of reset class names to remove default margi
 
 ## More On Reset
 
-for more information and examples about the default style of the elements like [Typography](https://phenixthemes.com/pds-docs/typography/), [Tables](https://phenixthemes.com/pds-docs/tables/), [Lists](https://phenixthemes.com/pds-docs/typography/), [Form Elements](https://phenixthemes.com/pds-docs/form-controls/) and more keep reading the documentation related to those elements you’re searching for and you can always use the search to find it quickly.
+for more information and examples about the default style of the elements like [Typography](/design-system/content/typography), [Tables](/design-system/content/tables), [Lists](/design-system/content/typography), [Form Elements](/design-system/forms/form-controls) and more keep reading the documentation related to those elements you’re searching for and you can always use the search to find it quickly.

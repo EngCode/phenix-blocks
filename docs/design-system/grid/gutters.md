@@ -29,13 +29,13 @@ Gutters are the padding between your columns, used to responsively space and ali
 ## How it Works
 
 -   **Gutters are the gaps between column content, created by horizontal `padding`.** We set `padding-right` and `padding-left` on each column, and use negative `margin` to offset that at the start and end of each row to align content.
--   **Gutters are responsive and customizable.** [Gutter classes are available](https://phenixthemes.com/pds-docs/gutters/) across all breakpoints, with all the same sizes as our [margin and padding spacing](https://phenixthemes.com/pds-docs/spacing/). Change horizontal gutters with `.gpx-*` classes, vertical gutters with, or all gutters with `.gp-*` classes. `.gp-0` is also available to remove gutters.
--   **Gutters start at `1.875rem` (`30px`) wide.** This allows us to match our grid to the [padding and margin spacers](https://phenixthemes.com/pds-docs/spacing/) scale.
+-   **Gutters are responsive and customizable.** [Gutter classes are available](/design-system/grid/gutters) across all breakpoints, with all the same sizes as our [margin and padding spacing](/design-system/utilities/spacing). Change horizontal gutters with `.gpx-*` classes, vertical gutters with, or all gutters with `.gp-*` classes. `.gp-0` is also available to remove gutters.
+-   **Gutters start at `1.875rem` (`30px`) wide.** This allows us to match our grid to the [padding and margin spacers](/design-system/utilities/spacing) scale.
 -   **Gutters can be responsively adjusted.** Use breakpoint-specific gutter classes to modify horizontal gutters, vertical gutters, and all gutters.
 
 ## Responsive Classes
 
-the gutters [utilities](https://phenixthemes.com/pds-docs/category/utilities/) also support [responsive](https://phenixthemes.com/pds-docs/responsive-break-points/) classes which can apply the gutters at [specific breakpoints you can learn the responsive classes and breakpoint patterns](https://phenixthemes.com/pds-docs/responsive-break-points/) from the table below.
+the gutters [utilities](/design-system/) also support [responsive](/design-system/getting-started/responsive) classes which can apply the gutters at [specific breakpoints you can learn the responsive classes and breakpoint patterns](/design-system/getting-started/responsive) from the table below.
 
 | Feature | xSmall | Small | Medium | Large | xLarge |
 | --- | --- | --- | --- | --- | --- |

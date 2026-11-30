@@ -179,7 +179,7 @@ Phenix('.px-slider').slider({
 
 ## Slider Events
 
-the slider comes with a set of events to help you do stuff to the slider and its elements when ever an event of them Fired on your slider element and you can use them as any javascript events or with the `.on()` of [Phenix Javascript](http://phenix.localhost/test/dom-events/), and you can find a List of all available [Events](https://splidejs.com/guides/events/) from the Original [Documentation](https://splidejs.com/guides/events/) of `Splide.js`, and all events return to you the `slider` and its `track`, `slides-list` elements with `event.detail` method.
+the slider comes with a set of events to help you do stuff to the slider and its elements when ever an event of them Fired on your slider element and you can use them as any javascript events or with the `.on()` of [Phenix Javascript](/design-system/), and you can find a List of all available [Events](https://splidejs.com/guides/events/) from the Original [Documentation](https://splidejs.com/guides/events/) of `Splide.js`, and all events return to you the `slider` and its `track`, `slides-list` elements with `event.detail` method.
 
 ```js
 //====> Event With Phenix <====//
@@ -198,7 +198,7 @@ document.querySelector("#slider-id").addEventListener('mounted', mounted => {
 
 ## Carousel Example
 
-in the next example we will use data-attributes to create a responsive multi-slides carousel that changes the displayed slides number on each screen, with `data-items` you define how many slides to be visible from the smallest screen and up, with the help of the [Grid System](http://phenix.localhost/test/flexbox-grid/) utilities,
+in the next example we will use data-attributes to create a responsive multi-slides carousel that changes the displayed slides number on each screen, with `data-items` you define how many slides to be visible from the smallest screen and up, with the help of the [Grid System](/design-system/) utilities,
 
 and for changing the visible number of the slides you can use `data-sm` from small screen and up, `data-md` for medium screens and up, `data-lg` for large screens and up, `data-xl` for the xLarge screens and forward.
 

@@ -17,7 +17,7 @@ Phenix uses npm scripts for its build system. Our package.json includes conv
 
 ## Install Node-JS
 
-after you [download the source code](https://phenixthemes.com/pds-docs/installation/) and before using the Phenix build system you will need to Install the latest stable [NodeJS](https://nodejs.org/en/download/) version then you can install dependencies by running the command line npm install inside your phenix directory in the same path as the package.json file.
+after you [download the source code](/design-system/getting-started/installation) and before using the Phenix build system you will need to Install the latest stable [NodeJS](https://nodejs.org/en/download/) version then you can install dependencies by running the command line npm install inside your phenix directory in the same path as the package.json file.
 
 ```html
 💼-your-project[phenix]
@@ -59,7 +59,7 @@ in the sass directory phenix/src/sass you will find two main files for includi
 
 ## Custom Theme
 
-after setting up your choices in phenix.scss, phenix-rtl.scss you will find one more file named \_customize.scss you can customize the design options and [CSS variables](https://phenixthemes.com/pds-docs/css-customize/) to your brand theme in it and it’s ready for your custom CSS.
+after setting up your choices in phenix.scss, phenix-rtl.scss you will find one more file named \_customize.scss you can customize the design options and [CSS variables](/design-system/getting-started/css-customize) to your brand theme in it and it’s ready for your custom CSS.
 
 ```html
 💼-your-project[phenix]

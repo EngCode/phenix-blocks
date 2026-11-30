@@ -13,11 +13,11 @@ Imported from the original docs post [Mixin & Functions](https://phenix-projects
 
 ## SASS Mixin
 
-Learn how to work around [Phenix Sass](https://phenixthemes.com/pds-docs/sass-overview/) Mixin, which is a collection of sass functionality to create different stuff compatible with [phenix and old browsers](https://phenixthemes.com/pds-docs/compatibility/) like [responsive breakpoints](https://phenixthemes.com/pds-docs/responsive-break-points/), [logical properties](https://phenixthemes.com/pds-docs/rtl-ltr/), PX to REM Converter, etc.
+Learn how to work around [Phenix Sass](/design-system/sass/sass-overview) Mixin, which is a collection of sass functionality to create different stuff compatible with [phenix and old browsers](/design-system/getting-started/compatibility) like [responsive breakpoints](/design-system/getting-started/responsive), [logical properties](/design-system/getting-started/rtl-ltr), PX to REM Converter, etc.
 
 ## Overview
 
-sass mixin is divided into each function as a separate module and it all goes into src/sass/assets/\_mixin.scss file you can include each function/mixin individually or all together as in phenix.scss and phenix-rtl.scss sass main files and as mentioned above the mixin is core modules to build different stuff that has [compatibility with old browsers](https://phenixthemes.com/pds-docs/compatibility/) such as [logical properties](https://phenixthemes.com/pds-docs/rtl-ltr/) etc.
+sass mixin is divided into each function as a separate module and it all goes into src/sass/assets/\_mixin.scss file you can include each function/mixin individually or all together as in phenix.scss and phenix-rtl.scss sass main files and as mentioned above the mixin is core modules to build different stuff that has [compatibility with old browsers](/design-system/getting-started/compatibility) such as [logical properties](/design-system/getting-started/rtl-ltr) etc.
 
 ```css
 💼-your-project[phenix]
@@ -30,9 +30,9 @@ sass mixin is divided into each function as a separate module and it all goes in
 
 ## Breakpoints
 
-the breakpoints mixin are a collection of mixin to create media query breakpoints for [multiple screen sizes](https://phenixthemes.com/pds-docs/responsive-break-points/) that match phenix [responsive layout](https://phenixthemes.com/pds-docs/category/grid-layout/) and [utilities](https://phenixthemes.com/pds-docs/category/utilities/), [components](https://phenixthemes.com/pds-docs/category/components/), etc.
+the breakpoints mixin are a collection of mixin to create media query breakpoints for [multiple screen sizes](/design-system/getting-started/responsive) that match phenix [responsive layout](/design-system/) and [utilities](/design-system/), [components](/design-system/), etc.
 
-and each screen size has a start point as minimum width and an end point as the maximum width and toggle the by adding the parameter “down” to the mixin function [you can learn more about Breakpoints in Responsive Section](https://phenixthemes.com/pds-docs/responsive-break-points/).
+and each screen size has a start point as minimum width and an end point as the maximum width and toggle the by adding the parameter “down” to the mixin function [you can learn more about Breakpoints in Responsive Section](/design-system/getting-started/responsive).
 
 ```css
 /*====> Extra Small [0 => 480]px Screens Media Query <====*/
@@ -102,7 +102,7 @@ utility repeater is a simple mixin to create multiple classes with increasing va
 
 ## REM Calculator
 
-REM Calculator function converts pixels to the CSS unit REM value based on the default font size of the document which in phenix is based on [rem CSS variables](https://phenixthemes.com/pds-docs/css-customize/), you can use it to set values with pixels and it will always return a rem value, you can use it like the example below.
+REM Calculator function converts pixels to the CSS unit REM value based on the default font size of the document which in phenix is based on [rem CSS variables](/design-system/getting-started/css-customize), you can use it to set values with pixels and it will always return a rem value, you can use it like the example below.
 
 ```css
 /*==== Basic Usage ====*/

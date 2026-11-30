@@ -59,7 +59,7 @@ Phenix('.button').collapse({
 
 ## Standard Accordion
 
-in the code below you can see an example of accordion built with [PDS Utilities](http://phenix.localhost/test/utilities/) and `collapse` js method of Phenix Design System.
+in the code below you can see an example of accordion built with [PDS Utilities](/design-system/) and `collapse` js method of Phenix Design System.
 
 #### Accordion Example #1 Item
 

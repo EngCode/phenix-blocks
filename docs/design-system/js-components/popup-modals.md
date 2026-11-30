@@ -22,11 +22,11 @@ Before getting started with Phenix popup component, be sure to keep in mind a fe
 -   Popups only supports one modal window at a time any modal opens it closes any other existing modal.
 -   Modals use `position: fixed`, which can sometimes be a bit particular about its rendering. Whenever possible, place your modal HTML in a top-level position to avoid potential interference from other elements. You’ll likely run into issues when nesting a `modal` within another fixed element.
 -   every thing begins with `.px-modal` the modal behavior and its triggers of every kind and it most have an id attribute.
--   `.px-modal` is `flexbox` which let you use the [grid system utilities](http://phenix.localhost/test/flexbox-grid/) to align or resize your `.modal-content`
+-   `.px-modal` is `flexbox` which let you use the [grid system utilities](/design-system/) to align or resize your `.modal-content`
 
 ## Live Demo
 
-in the demo below you will find the very basic structure styled with [PDS CSS Utilities](http://phenix.localhost/test/utilities/) for a popup modal component and the js plugin initial code for basic usage.
+in the demo below you will find the very basic structure styled with [PDS CSS Utilities](/design-system/) for a popup modal component and the js plugin initial code for basic usage.
 
 Complete Empty Modal Box
 

@@ -61,7 +61,7 @@ Phenix('.px-dropdown').dropdown({
 
 ## Dropdown Button
 
-in the example below we will build together a dropdown button with phenix [Utilities](http://phenix.localhost/test/category/utilities/), [Buttons](http://phenix.localhost/test/buttons/) and the default initiate of `dropdown();` function, although the class name `.px-dropdown-list` has basic style for simple menu.
+in the example below we will build together a dropdown button with phenix [Utilities](/design-system/), [Buttons](/design-system/) and the default initiate of `dropdown();` function, although the class name `.px-dropdown-list` has basic style for simple menu.
 
 -   [Dropdown Item No. 01](#)
 -   [Dropdown Item No. 02](#)
@@ -134,7 +134,7 @@ the hover behavior to show/hide the dropdown only works with phenix css included
 
 ## Dropdown Effects
 
-the dropdown with have two show/hide effects `(fade, slide)` and you can assign `"custom"` to the effect attribute or type option and make your own animations using `.px-active` class name for both the dropdown toggle and list, and sense we are using phenix builtin [effects](http://phenix.localhost/test/ui-effects/) functionality we can also assign the same options to the dropdown buttons.
+the dropdown with have two show/hide effects `(fade, slide)` and you can assign `"custom"` to the effect attribute or type option and make your own animations using `.px-active` class name for both the dropdown toggle and list, and sense we are using phenix builtin [effects](/design-system/) functionality we can also assign the same options to the dropdown buttons.
 
 -   [Dropdown Item No. 01](#)
 -   [Dropdown Item No. 02](#)

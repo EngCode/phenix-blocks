@@ -123,7 +123,7 @@ Phenix('.px-select').select({
 
 ## Callback Events
 
-the select comes with a set of events to help you do stuff to the select and its elements when ever an event of them Fired on your select element and you can use them as any javascript events or with the `.on()` of [Phenix Javascript](http://phenix.localhost/test/dom-events/), and you can find a List of all available Events from the example below, and all events return to you the `select` and its `original`, `list`, `value` with `event.detail` method.
+the select comes with a set of events to help you do stuff to the select and its elements when ever an event of them Fired on your select element and you can use them as any javascript events or with the `.on()` of [Phenix Javascript](/design-system/), and you can find a List of all available Events from the example below, and all events return to you the `select` and its `original`, `list`, `value` with `event.detail` method.
 
 and if the `<option>` element has css classes on it it will be transferred to the items so you can use `font-icons` for the options `<li>` element as classes, you can learn more from the example below.
 

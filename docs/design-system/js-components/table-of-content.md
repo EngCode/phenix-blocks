@@ -15,11 +15,11 @@ Learn how to build a Table of Content component to navigate through the page co
 
 ## Overview
 
-the Table of Content functionality of spying and navigate through your content by the headlines can be done easily by using phenix [SpyScroll](http://phenix.localhost/test/ui-effects/ui-effects#section-5) and a little bit of JavaScript, you can see a live example of it on this documentation of Phenix Design System,
+the Table of Content functionality of spying and navigate through your content by the headlines can be done easily by using phenix [SpyScroll](/design-system/javascript/ui-effects) and a little bit of JavaScript, you can see a live example of it on this documentation of Phenix Design System,
 
 ## Markup
 
-you start by building an empty list in your html and give what ever class names you desire and style it as your design require using our [CSS utilities](http://phenix.localhost/test/utilities/),
+you start by building an empty list in your html and give what ever class names you desire and style it as your design require using our [CSS utilities](/design-system/),
 
 ```html
 <ul class="reset scrollspy-menu"></ul>
@@ -64,7 +64,7 @@ Phenix(headlines).forEach((element, index) => {
 
 ## ScrollSpy
 
-now we have our Table of Content list in our DOM we need to use [Phenix SpyScroll](http://phenix.localhost/test/ui-effects/ui-effects#section-5) on the list to activate the spying on what the current headline is and scrolling to the clicked headline if need to.
+now we have our Table of Content list in our DOM we need to use [Phenix SpyScroll](/design-system/javascript/ui-effects) on the list to activate the spying on what the current headline is and scrolling to the clicked headline if need to.
 
 ```js
 /*====> Scroll Spy Active <====*/

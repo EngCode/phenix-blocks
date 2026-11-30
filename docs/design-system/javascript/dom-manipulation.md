@@ -15,7 +15,7 @@ Learn how to work around Phenix Functions and helpers, add/remove classes, get e
 
 ## What is Phenix Query
 
--   **Phenix Query** is JavaScript Objects Query Creator with Prototypes functionality that lets you [traverse](https://phenixthemes.com/pds-docs/dom-traversing/) and [manipulate](https://phenixthemes.com/pds-docs/dom-manipulation/), [event handling](https://phenixthemes.com/pds-docs/dom-events/) HTML Elements and create interactive components like [slideshow](https://phenixthemes.com/pds-docs/carousel-slider/), [tabbing panels](https://phenixthemes.com/pds-docs/tabs-panels/), etc. kind of like [jQuery](https://jquery.com/) but with Typescript and Plain JS . (ES-Next)
+-   **Phenix Query** is JavaScript Objects Query Creator with Prototypes functionality that lets you [traverse](/design-system/javascript/dom-traversing) and [manipulate](/design-system/javascript/dom-manipulation), [event handling](/design-system/javascript/dom-events) HTML Elements and create interactive components like [slideshow](/design-system/js-components/carousel-slider), [tabbing panels](/design-system/js-components/tabs-panels), etc. kind of like [jQuery](https://jquery.com/) but with Typescript and Plain JS . (ES-Next)
 -   **Phenix is an** Elements Selector you can use to select HTML elements with CSS Selectors or JS Object and play with it, and it will always return itself which is an object  of HTML Elements. (array)
 -   **Phenix** has its collection of plugins and modules to create an amazing user interface, it almost has everything you will ever need to build a creative web app.
 -   **Phenix JavaScript** can be used individually without the CSS/SASS files as a completely self-independent JavaScript Library.
@@ -35,7 +35,7 @@ Phenix(document).ready((event:any) => {
 
 ## DOM Selecting
 
-Phenix can be used as an element selector and will return a collection\[object\] of HTML Elements for you to loop through and play with them, and it can accept any [DOM](https://www.w3schools.com/js/js_htmldom.asp) & [CSS Selector](https://www.w3schools.com/cssref/css_selectors.asp), once you select elements with Phenix you can use any of its Prototypes [functions](https://phenixthemes.com/pds-docs/category/typescript-js/) and [plugins](https://phenixthemes.com/pds-docs/category/components/).
+Phenix can be used as an element selector and will return a collection\[object\] of HTML Elements for you to loop through and play with them, and it can accept any [DOM](https://www.w3schools.com/js/js_htmldom.asp) & [CSS Selector](https://www.w3schools.com/cssref/css_selectors.asp), once you select elements with Phenix you can use any of its Prototypes [functions](/design-system/) and [plugins](/design-system/).
 
 ```js
 //====> Select Elements [Object] <====//

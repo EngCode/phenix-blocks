@@ -17,7 +17,7 @@ Learn how to enable support for right-to-left language direction in Phenix Desig
 
 ## CSS RTL Version
 
-phenix has a CSS version for RTL languages ready for quick usage and you can find [CDN](https://phenixthemes.com/pds-docs/installation/) links in the [Installation](https://phenixthemes.com/pds-docs/installation/) document and all pre-designed [layouts](https://phenixthemes.com/pds-docs/grid-utilities/), [components](https://phenixthemes.com/pds-docs/category/components/), and [utilities](https://phenixthemes.com/pds-docs/category/utilities/), the best to get familiar with phenix logical classes.
+phenix has a CSS version for RTL languages ready for quick usage and you can find [CDN](/design-system/getting-started/installation) links in the [Installation](/design-system/getting-started/installation) document and all pre-designed [layouts](/design-system/grid/flexbox-grid), [components](/design-system/), and [utilities](/design-system/), the best to get familiar with phenix logical classes.
 
 ```html
 <!-- Phenix CSS RTL -->
@@ -26,7 +26,7 @@ phenix has a CSS version for RTL languages ready for quick usage and you can fin
 
 ## RTL via SASS
 
-[phenix sass](https://phenixthemes.com/pds-docs/sass-overview/) has two main files phenix-rtl.scss and phenix.scss and those files is what gets compiled and watch by the npm sass script each of that file possess only the Fonts & Text direction for more information about building sass go back to [Build Tools](https://phenixthemes.com/pds-docs/build-tools/) document.
+[phenix sass](/design-system/sass/sass-overview) has two main files phenix-rtl.scss and phenix.scss and those files is what gets compiled and watch by the npm sass script each of that file possess only the Fonts & Text direction for more information about building sass go back to [Build Tools](/design-system/getting-started/build-tools) document.
 
 ```html
 💼-your-project[phenix]
@@ -38,13 +38,13 @@ phenix has a CSS version for RTL languages ready for quick usage and you can fin
 
 ## Logical Classes
 
-Phenix CSS [utilities](https://phenixthemes.com/pds-docs/category/utilities/) and class names for anything that is related to flow direction from top to bottom and left to right, or right to left depending on what language the document is, phenix uses the new CSS concept [Logical Properties](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Logical_Properties) for naming classes for example:
+Phenix CSS [utilities](/design-system/) and class names for anything that is related to flow direction from top to bottom and left to right, or right to left depending on what language the document is, phenix uses the new CSS concept [Logical Properties](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Logical_Properties) for naming classes for example:
 
 let’s assume your document language is English which means your main Block flow is from the document Top to Bottom and the Inline Flow is Left to Right, but we do not use those terms anymore, in phenix, the classes are named logically in this case of ours Left means Start and Right means End which leads us to classes like,
 
 for example, tx-align-start to align text to the left in case of LTR and to the right in case of RTL, another example is tx-align-end to align text to the right in case of LTR and to the left in case of RTL.
 
-and for properties that go both ways you will find class names like gpx-\* to create even space between [columns](https://phenixthemes.com/pds-docs/columns/) horizontally inside [grid](https://phenixthemes.com/pds-docs/category/grid-layout/) or [flexbox](https://phenixthemes.com/pds-docs/flexbox-grid/) layouts and also class names like gpy-\* to create even space between [columns](https://phenixthemes.com/pds-docs/columns/) vertically,
+and for properties that go both ways you will find class names like gpx-\* to create even space between [columns](/design-system/grid/columns) horizontally inside [grid](/design-system/) or [flexbox](/design-system/grid/flexbox-grid) layouts and also class names like gpy-\* to create even space between [columns](/design-system/grid/columns) vertically,
 
 ## Conclusion
 

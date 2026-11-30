@@ -5,6 +5,20 @@ All notable changes to Phenix Blocks will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.5.9] — 2026-11-30
+
+Maintenance release for the 1.5 line: fixes and in-plugin updates, no visible changes on sites and no new requirements. Taken from the 2.0 work.
+
+### Added
+- **Updates from GitHub Releases:** the plugin header has `Update URI: https://github.com/EngCode/phenix-blocks`, and the plugin checks the public GitHub releases itself (cached 12 hours, no token). It offers only 1.x releases that carry the `pds-blocks-<version>.zip` file, never 2.x. Design System → Optimization → Updates has "Include pre-releases" (off by default) and "Check for updates now", which is also on the Plugins screen.
+
+### Fixed
+- Design System: saving the settings no longer resets the icon font to Font Awesome 7 or the loading screen type to Image. The selects now show the saved values (old icon font names are mapped the same way the front end maps them).
+- Data Manager: editing a second metabox in the same page load no longer leaves an extra field row, which duplicated a field when saving.
+- Default options are added once per plugin version (on activation, install or update) instead of on every request. Before, every request parsed the bundled defaults file, ran an `add_option()` call per default and rescanned the theme's template parts. Stored settings are never overwritten, and a plugin setting that isn't stored reads its bundled default as before.
+- The theme's template-parts list is refreshed in the admin (at most every 5 minutes), on theme switch and on a plugin update, instead of on every request.
+- `pds_reset` works: set to an option name (through the options REST endpoint), that option goes back to its bundled default, then `pds_reset` returns to `off`. It looked up the wrong key before, so it never reset anything.
+
 ## [1.5.8] — 2026-11-29
 
 Maintenance release for the 1.5 line: fixes only, no new requirements. Taken from the 2.0 work.

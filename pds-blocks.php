@@ -2,8 +2,9 @@
 /**
   * Plugin Name: Phenix Design System - Blocks
   * Plugin URI: https://github.com/EngCode/phenix-blocks
+  * Update URI: https://github.com/EngCode/phenix-blocks
   * Description: Phenix Design System - Blocks Ecosystem for WordPress v6.0+ and block based themes designed for phenix themes.
-  * Version: 1.5.8
+  * Version: 1.5.9
   * Author: Abdullah.Ramadan
   * Author URI: https://phenixthemes.com
   * License: GPL2
@@ -16,7 +17,7 @@
 if (!defined('ABSPATH')) : die('You are not allowed to call this page directly.'); endif;
 
 //====> Define Constants <====//
-if (!defined('PDS_BLOCKS_VERSION')) define('PDS_BLOCKS_VERSION', '1.5.8');
+if (!defined('PDS_BLOCKS_VERSION')) define('PDS_BLOCKS_VERSION', '1.5.9');
 if (!defined('PDS_BLOCKS_URL')) define('PDS_BLOCKS_URL', plugin_dir_url(__FILE__));
 if (!defined('PDS_BLOCKS_PATH')) define('PDS_BLOCKS_PATH', plugin_dir_path(__FILE__));
 
@@ -52,6 +53,7 @@ require_once(PDS_BLOCKS_PATH . 'inc/pds-functions.php');
 require_once(PDS_BLOCKS_PATH . 'inc/pds-svg-sanitizer.php');
 require_once(PDS_BLOCKS_PATH . 'inc/pds-optimizer.php');
 require_once(PDS_BLOCKS_PATH . 'inc/pds-spacing-collector.php');
+require_once(PDS_BLOCKS_PATH . 'inc/pds-updater.php');
 //====> Assets and Blocks <====//
 require_once(PDS_BLOCKS_PATH . 'inc/pds-assets.php');
 require_once(PDS_BLOCKS_PATH . 'src/blocks/blocks.php');

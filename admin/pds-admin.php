@@ -131,6 +131,7 @@
             array('pds_seo_image_dimensions', 'pds-admin', true),
             array('pds_seo_image_alt', 'pds-admin', true),
             array('pds_seo_link_titles', 'pds-admin', true),
+            array('pds_update_prerelease', 'pds-admin', true),
 
             //===> Phenix Blocks <===//
             array('container_block', 'pds-admin', true),

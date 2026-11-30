@@ -1,126 +1,65 @@
 ---
 title: "Breadcrumb"
-status: unverified
+verified: 2026-11-30
 source: https://phenix-projects.test/blog/design-docs/breadcrumb/
 source_modified: 2025-01-10
 ---
 
 # Breadcrumb
 
-::: warning Unverified
-Imported from the original docs post [Breadcrumb](https://phenix-projects.test/blog/design-docs/breadcrumb/) (last modified 2025-01-10). Check it against the current code before relying on it.
+A breadcrumb shows where the current page sits in the site's hierarchy. Put the `.px-breadcrumb` class on a list; Phenix adds a separator after every item except the last. The rest of the look comes from utilities.
+
+## How it works
+
+- The separator is the `--divider-icon` CSS variable: `/` in LTR and `\` in RTL by default.
+- Items are spaced 10px apart, with the separator in the middle.
+- With `data-type="font-icon"` on the list, the separator is drawn with the icon font selected under Design System → Fonts (the `--icons-font` variable), so `--divider-icon` can be an icon's character code.
+
+## Standard separator
+
+```html
+<ul class="px-breadcrumb reset-list flexbox pdx-20 pdy-10 bg-white radius-sm mb-15 bx-shadow-dp-1 color-gray">
+    <li><a href="#">Home</a></li>
+    <li><a href="#">Services</a></li>
+    <li>Web Design</li>
+</ul>
+```
+
+## Custom separator
+
+Set `--divider-icon` on your own class. `custom-angle` and `custom-arrows` here are example names, not Phenix classes.
+
+```html
+<ul class="px-breadcrumb custom-angle reset-list flexbox pdx-20 pdy-10 bg-white radius-sm mb-15">
+    <li><a href="#">Home</a></li>
+    <li><a href="#">Services</a></li>
+    <li>Web Design</li>
+</ul>
+```
+
+```css
+.px-breadcrumb.custom-angle  {--divider-icon: '>';}
+.px-breadcrumb.custom-arrows {--divider-icon: '»';}
+```
+
+## Font icon separator
+
+```html
+<ul class="px-breadcrumb custom-icon reset-list flexbox pdx-20 pdy-10 bg-white radius-sm mb-15" data-type="font-icon">
+    <li><a href="#" class="tx-icon fas fa-home">Home</a></li>
+    <li><a href="#">Services</a></li>
+    <li>Web Design</li>
+</ul>
+```
+
+```css
+/* \f101 is "angles right" in Font Awesome; solid glyphs need weight 900 */
+.px-breadcrumb.custom-icon {--divider-icon: '\f101';}
+.px-breadcrumb.custom-icon > li::after {font-weight: 900;}
+```
+
+The character code must exist in the selected icon font. The separator only sets `font-family`, so set the weight yourself when the font needs one (Font Awesome solid icons are weight 900).
+
+::: warning Known issue
+With UI Icons selected as the icon font, `--icons-font` is set to `"UI Icons Rounded"` / `"UI Icons Straight"`, but the font itself is named `uicons-rounded` / `uicons-straight`, so a font icon separator does not show. Font Awesome works.
 :::
-
-Learn how to build breadcrumb navigator component that Indicate the current page’s location within a navigational hierarchy that automatically adds separators with Phenix CSS Utilities.
-
-## Overview
-
-Use an ordered or unordered list with linked list items to create a minimally styled breadcrumb. Use our utilities to add additional styles as desired, for the basic breadcrumb component the breadcrumb wrapper should have `.px-breadcrumb` class name for the separator style to work.
-
--   the breadcrumb separator style only applied under the `.px-breadcrumb` list.
--   you can change the symbol with CSS variable `--divider-icon ">"` to the `.px-breadcrumb`.
--   if you need yo use a font icon data attribute `data-type="font-icon"` to the `.px-breadcrumb`.
-
-## Standard Separator
-
-in the example below you can see the default separator with a simple breadcrumb setup with CSS utilities.
-
--   [Home](#)
--   [Services](#)
--   Web Design
-
-```html
-<!-- Breadcrumb -->
-<ul class="px-breadcrumb reset-list flexbox pdx-20 pdy-10 bg-white border-r-sm mb-15 bx-shadow-dp-1 color-gray">
-    <li><a href="#">Home</a></li>
-    <li><a href="#">Services</a></li>
-    <li>Web Design</li>
-</ul>
-<!-- // Breadcrumb -->
-```
-
-## Custom Separator
-
-in the example below you can see an example for a custom separator symbol with css.
-
--   [Home](#)
--   [Services](#)
--   Web Design
-
--   [Home](#)
--   [Services](#)
--   Web Design
-
-[HTML](#tab-1) [CSS](#tab-2)
-
-```html
-<!-- Breadcrumb -->
-<ul class="px-breadcrumb custom-angle reset-list flexbox pdx-20 pdy-10 bg-white border-r-sm mb-15 bx-shadow-dp-1 color-gray">
-    <li><a href="#">Home</a></li>
-    <li><a href="#">Services</a></li>
-    <li>Web Design</li>
-</ul>
-<!-- // Breadcrumb -->
-
-<!-- Breadcrumb -->
-<ul class="px-breadcrumb custom-arrows reset-list flexbox pdx-20 pdy-10 bg-white border-r-sm mb-15 bx-shadow-dp-1 color-gray">
-    <li><a href="#">Home</a></li>
-    <li><a href="#">Services</a></li>
-    <li>Web Design</li>
-</ul>
-<!-- // Breadcrumb -->
-```
-
-```css
-/*===> Custom Angle Arrow Example <===*/
-.px-breadcrumb.custom-angle {--divider-icon : '>';}
-
-/*===> Custom Double Arrow Example <===*/
-.px-breadcrumb.custom-arrows {--divider-icon : '»';}
-```
-
-## Font-icon Separator
-
--   [Home](#)
--   [Services](#)
--   Web Design
-
-[HTML](#tab-3) [CSS](#tab-4)
-
-```html
-<!-- Breadcrumb -->
-<ul class="px-breadcrumb reset-list flexbox pdx-20 pdy-10 bg-white border-r-sm mb-15 bx-shadow-dp-1 color-gray custom-icon" data-type="font-icon">
-    <li><a href="#">Home</a></li>
-    <li><a href="#">Services</a></li>
-    <li>Web Design</li>
-</ul>
-<!-- // Breadcrumb -->
-```
-
-```css
-/*===> Custom Font-Icon Example <===*/
-.px-breadcrumb.custom-icon {--divider-icon : '\f101';}
-```
-
-## Breadcrumb with icons
-
--   [Home](#)
--   [Services](#)
--   Web Design
-
-[HTML](#tab-5) [CSS](#tab-6)
-
-```html
-<!-- Breadcrumb -->
-<ul class="px-breadcrumb reset-list flexbox pdx-20 pdy-10 bg-white border-r-sm mb-15 bx-shadow-dp-1 color-gray custom-icon" data-type="font-icon">
-    <li><a href="#" class="tx-icon far fa-home">Home</a></li>
-    <li><a href="#" class="tx-icon far fa-cog">Services</a></li>
-    <li class="tx-icon far fa-star">Web Design</li>
-</ul>
-<!-- // Breadcrumb -->
-```
-
-```css
-/*===> Custom Font-Icon Example <===*/
-.px-breadcrumb.custom-icon {--divider-icon : '\f101';}
-```

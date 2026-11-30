@@ -1,126 +1,65 @@
 ---
 title: "Time Counter"
-status: unverified
+verified: 2026-11-30
 source: https://phenix-projects.test/blog/design-docs/time-counter/
 source_modified: 2025-01-10
 ---
 
 # Time Counter
 
-::: warning Unverified
-Imported from the original docs post [Time Counter](https://phenix-projects.test/blog/design-docs/time-counter/) (last modified 2025-01-10). Check it against the current code before relying on it.
+`.timer()` counts down to a date and time, for offers and events. It writes the days, hours, minutes and seconds into the element every second and shows a message when the time is up. The timer has no CSS of its own: style it with utilities.
+
+```html
+<div class="px-timer" data-date="2027-10-15" data-time="18:00" data-message="The event has started."></div>
+```
+
+```js
+Phenix('.px-timer').timer();
+```
+
+In WordPress the plugin already runs `Phenix('.px-timer').timer()` on every page, so `.px-timer` elements need no extra code.
+
+## Markup
+
+The timer looks for elements with the classes `.days`, `.hours`, `.minutes` and `.seconds` inside it, and adds the missing ones (`<span data-label="…" class="…">00</span>`, appended in the order seconds, minutes, hours, days). Write them yourself to control the order and the labels:
+
+```html
+<div class="px-timer flexbox align-center-x" data-date="2027-10-15" data-time="18:00">
+    <span class="days pd-10 tx-align-center" data-label="days">00</span>
+    <span class="hours pd-10 tx-align-center" data-label="hours">00</span>
+    <span class="minutes pd-10 tx-align-center" data-label="minutes">00</span>
+    <span class="seconds pd-10 tx-align-center" data-label="seconds">00</span>
+</div>
+```
+
+When the time is up, the element's content is replaced with `<p class="timer-message reset-block">` holding the message, and the element gets the `px-timer-ended` class.
+
+## Date and time
+
+- `data-date`: `YYYY-MM-DD`. `DD-MM-YYYY` also works (it is reversed into `YYYY-MM-DD`). `MM-DD-YYYY` and dates with `/` are **not** understood and give an invalid date.
+- `data-time`: `hh:mm` or `hh:mm:ss`, 24-hour, in the visitor's local time zone. Default `00:00`.
+
+## Events
+
+The element fires `timerStart` (200ms after the timer starts) and `timerEnd` (when the time is up).
+
+```js
+Phenix('.px-timer').on('timerEnd', event => {
+    console.log('Time is up');
+});
+```
+
+## Options
+
+Each option can be set in the `timer()` call or as an attribute; the attribute wins.
+
+| Option | Attribute | Default | Description |
+|---|---|---|---|
+| `date` | `data-date` | | the target date, see above |
+| `time` | `data-time` | `00:00` | the target time |
+| `message` | `data-message` | `Time is up.` | shown when the time is up |
+| `lazyloading` | `data-lazy` | off | start only when the element is within 100px of the viewport |
+
+::: warning Not implemented
+The old docs described a `stopwatch` type (`data-type="stopwatch"` counting down a duration such as `00:01:50`). The code reads `type` but never uses it: every timer counts down to `data-date` + `data-time`, and without a date it shows invalid numbers.
 :::
-
-## Timer Countdown
-
-Learn how to build a time/date countdown with the Phenix timer Javascript plugin, to build amazing offers timers, event date timers, a sport stopwatch, etc.
-
-## Overview
-
-Phenix date counter is a js plugin that lets you create an event date, countdown, and create a stopwatch for anything that needs to, the use of the plugin is simple you define a container for the date/time elements then you set a date and time with a valid time/date string format to count, and when you build a timer component you need to keep in mind :
-
--   **the timer**: have a specific HTML markup, and it’s built dynamically through the javascript inside your timer container.
--   **the timer**: doesn’t have any specific CSS style is up to you, to style the component as you see fit in your design.
--   **markup**: can be built manually if you need to, just remember to use the plugin classes to define each unit of the timer.
--   **the date**: is only required when using the timer in `countdown` mode, and the `stopwatch` can work fine with the time format.
--   **the time**: is only required when using the timer in `stopwatch` mode, and it only accepts a string time format `hh:mm:ss`.
--   **the date**: can be in any valid string date format, and also it converts the `MM/DD/YY` to `MM-DD-YY` and `MM-DD-YYYY` to `YYYY-MM-DD` to convert the date to an EcmaScript valid date.
-
-[HTML](#tab-1) [Javascript](#tab-2)
-
-```html
-<!-- Basic Init [date: MM-DD-YYYY or YYYY-MM-DD] [time: hh:mm] -->
-<div class="timer-demo" data-date="10-15-2022" data-time="00:00" data-message="event has ended."></div>
-
-<!-- Basic Init as Stopwatch [time: hh:mm:ss] -->
-<div class="timer-demo" data-type="stopwatch" data-time="00:00:50" data-message="time is up."></div>
-```
-
-```js
-//====> Build Timer's <====//
-Phenix('.timer-demo').timer({
-    type : "countdown",  //===> Timer Type [countdown, stopwatch]
-    time : "10:15:00",   //===> Time = Hour:Minutes:Seconds
-    date : "YYY-MM-DD",  //===> Date = Year-Month-Day
-    message : string,    //===> Time End Message
-    lazy : false,        //===> Lazyloading Timer
-    callback : function(){}, //===> Callback Function When timer is finished
-});
-```
-
-## Countdown Timer
-
-with Phenix .timer(options) you can build a Date and Time countdown Component, you can see an example below for the timer, and you can use the code to build one and style it as you like.
-
-[HTML](#tab-3) [Javascript](#tab-4)
-
-```html
-<!-- Date Counter Example -->
-<div class="timer-demo" data-date="2022-10-15" data-message="event has ended.">
-    <span data-label="seconds" class="seconds">41</span>
-    <span data-label="minutes" class="minutes">15</span>
-    <span data-label="hours" class="hours">17</span>
-    <span data-label="days" class="days">201</span>
-</div>
-<!-- // Date Counter Example -->
-```
-
-```js
-//====> Build Timer's <====//
-Phenix('.timer-demo').timer();
-```
-
-## Stopwatch Timer
-
-with Phenix .timer(options) you can build a Timer stopwatch Component, you can see an example below for the timer, and you can use the code to build one and style it as you like.
-
-[HTML](#tab-5) [Javascript](#tab-6)
-
-```html
-<!-- Timer Wrapper -->
-<div class="timer-demo" data-type="stopwatch" data-time="00:01:50" data-message="event has ended.">
-    <span data-label="seconds" class="seconds">00</span>
-    <span data-label="minutes" class="minutes">00</span>
-    <span data-label="hours" class="hours">00</span>
-</div>
-<!-- // Timer Wrapper -->
-```
-
-```js
-//====> Build Timer's <====//
-Phenix('.timer-demo').timer({
-    type : "stopwatch"
-});
-```
-
-## Callback Events
-
-the timer has Two events to help you do stuff when the timer start counting or when it ends and you can use it like any JavaScript event see the example below.
-
-```js
-//====> Build Timer's <====//
-Phenix('.timer-demo').timer();
-
-//===> Do Something When the Timer Start <===//
-Phenix('.timer-demo').on('timerStart', event => {
-    console.log("Hello There :) Starting Time");
-});
-
-//===> Do Something When the Timer Ends <===//
-Phenix('.timer-demo').on('timerEnd', event => {
-    console.log("Hello There :) Ending Time")
-});
-```
-
-## Timer Options
-
-in the table and the code below, you will find the plugin options and an example of its syntax.
-
-| Option | Description | Default | Data Type |
-| --- | --- | --- | --- |
-| **type** | the type of timer \[`countdown`, `stopwatch`\] | countdown | string |
-| **date** | the date value in string date format `mm-dd-yy` | `none` | date string |
-| **time** | the time value in string time format `hh:mm:ss` | none | time string |
-| **message** | the message to display when the timer is finished | “Time is up.” | string |
-| **events** | the timer fires two events `"timerStart"` when it starts counting and `"timerEnd"` when it ends. | `none` | event |
-| **lazyloading** | start the timer only when the user arrives at its location. | false | boolean |

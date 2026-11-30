@@ -1,179 +1,124 @@
 ---
 title: "Buttons"
-status: unverified
+verified: 2026-11-30
 source: https://phenix-projects.test/blog/design-docs/buttons/
 source_modified: 2025-01-10
 ---
 
 # Buttons
 
-::: warning Unverified
-Imported from the original docs post [Buttons](https://phenix-projects.test/blog/design-docs/buttons/) (last modified 2025-01-10). Check it against the current code before relying on it.
-:::
+Add `.btn` to a `<button>`, `<a>` or any other element, then add a colour, a size and other modifiers. A button is an inline flex box with its content centred; its look is driven by CSS variables you can override.
 
-Documentation and examples for styles of button component of Phenix Design System.
-
-## Overview
-
-PDS buttons are **preset** style, Add the base class `.btn` to any `<element>`, then extend with our optional modifier classes or custom styles or via CSS variables that comes with it,
-
-## Standard Buttons
-
-in the example below you can find the normal size button with multiple colors and the CSS variables to customize it as you desire.
-
-      
-    
-
-[HTML](#tab-1) [CSS](#tab-2)
+## Colours
 
 ```html
-<!-- Button -->
-<button class="btn border-alpha-10">Button</button>
-
-<!-- Button -->
+<button class="btn">Default</button>
 <button class="btn primary">Primary</button>
-
-<!-- Button -->
 <button class="btn secondary">Secondary</button>
-
-<!-- Button -->
-<button class="btn info">Informative</button>
-
-<!-- Button -->
+<button class="btn info">Info</button>
 <button class="btn success">Success</button>
-
-<!-- Button -->
-<button class="btn dark">Dark</button>
-
-<!-- Button -->
-<button class="btn danger">Danger</button>
-
-<!-- Button -->
 <button class="btn warning">Warning</button>
-
-<!-- Button -->
+<button class="btn danger">Danger</button>
+<button class="btn dark">Dark</button>
+<button class="btn gray">Gray</button>
 <button class="btn light">Light</button>
-
-<!-- Button -->
-<button class="btn disabled">Light</button>
+<button class="btn disabled">Disabled</button>
 ```
 
+- The default `.btn` has a light primary background (`--primary-offwhite`) and dark text.
+- `.white` is the same as `.light`.
+- `.disabled`, `[disabled]` and `:disabled` get the gray disabled colours. They only change the colours; they don't block clicks on a link.
+
+## Sizes
+
+| Class | Height | Side padding | Text size |
+|---|---|---|---|
+| `.xtiny` | 22px | 10px | 12px |
+| `.tiny` | 30px | 15px | 13px |
+| `.small` | 36px | 20px | 14px |
+| (none) or `.medium` | 42px | 20px | 16px |
+| `.large` | 52px | 25px | 17px |
+| `.xlarge` | 62px | 35px | 18px |
+
+Every size also has breakpoint versions with the breakpoint at the end: `.small-sm`, `.large-md`, `.xlarge-lg`, `.tiny-xl`.
+
+```html
+<button class="btn primary tiny">Tiny</button>
+<button class="btn primary small">Small</button>
+<button class="btn primary">Normal</button>
+<button class="btn primary small large-lg">Small, large from 1200px</button>
+```
+
+::: warning Known issue
+The breakpoint sizes are written to the CSS from the widest breakpoint down (xl, lg, md, sm). Because all of them apply from their width up, a smaller breakpoint class wins over a larger one on wide screens: `small-md large-lg` stays small at 1200px and wider. Use only one breakpoint size class per button until this is fixed.
+:::
+
+## Outline
+
+`.outline` gives a 2px border in the button's colour and a transparent background; on hover the background fills with the colour.
+
+```html
+<button class="btn outline">Default</button>
+<button class="btn outline primary">Primary</button>
+<button class="btn outline light">Light (for dark backgrounds)</button>
+```
+
+## Square
+
+`.square` makes the width equal to the height, for icon-only buttons.
+
+```html
+<button class="btn square primary fas fa-cog" aria-label="Settings"></button>
+```
+
+## Icons
+
+The icon class goes on the button itself; the icon is drawn in `::before`.
+
+- `.btn-icon` puts a gap after the icon (the icon comes first).
+- `.btn-icon-end` reverses the order, so the icon comes after the text.
+- `.labeled` draws the icon in a square box (darker by 10% black) at the edge of the button.
+
+```html
+<button class="btn light btn-icon far fa-star">Favourite</button>
+<button class="btn primary btn-icon-end fas fa-arrow-right">Next</button>
+<button class="btn primary btn-icon labeled fas fa-user">Account</button>
+<button class="btn primary btn-icon-end labeled fas fa-user">Account</button>
+```
+
+An `<img>` or an element with the `.icon` class inside the button works the same way as the `::before` icon.
+
+## Icon only on small screens
+
+`.btn-responsive` (or `.responsive-btn`) hides the text below 768px: the button becomes a square showing only its icon.
+
+```html
+<a href="#" class="btn primary btn-icon fas fa-phone btn-responsive">Call us</a>
+```
+
+## Active state
+
+`.active`, `.px-active` and `.is-active` show the hover colours permanently, for the current item in a group of buttons.
+
+## CSS variables
+
+Override these on `.btn` or on your own class to restyle buttons without new classes:
+
 ```css
-/*==== CSS Options ====*/
 .btn {
-    /*==== Options ====*/
-    --padding : 20px;
-    --text-weight : var(--medium-weight);
-    /*==== Size Options ====*/
-    --height : 42px;
-    --text-size : 15px;
-    --border-size : 0;
-    /*==== Colors Options ====*/
-    --color : var(--dark-color);
-    --background : var(--primary-offwhite);
-    --border-color : transparent;
+    --padding: 1.25rem;               /* side padding */
+    --text-weight: var(--normal-weight);
+    --height: 2.625rem;
+    --text-size: 1rem;
+    --border-size: 0;
+    --color: var(--dark-color);
+    --background: var(--primary-offwhite);
+    --border-color: transparent;
+    /* hover */
+    --color-hvr: var(--primary-color);
+    --border-hvr: var(--border-color);
+    --background-hvr: var(--primary-reverse);
 }
 ```
 
-## Buttons Sizes
-
-in the example below you can find and see 5 different sizes of the buttons sizing classes `.tiny`, `.small`, `.large`, .`xlarge`.
-
-    
-
-```html
-<!-- Tiny-->
-<button class="btn primary tiny">tiny</button>
-
-<!-- Small -->
-<button class="btn primary small">small</button>
-
-<!-- Normal -->
-<button class="btn primary">Normal</button>
-
-<!-- Large -->
-<button class="btn primary large">Large Button</button>
-
-<!-- xLarge -->
-<button class="btn primary xlarge">xLarge Button</button>
-```
-
-## Buttons Outline
-
-in the example below you can find and see the buttons with the `.outline` style class.
-
-   
-
-```html
-<!-- Button -->
-<button class="btn outline">Button</button>
-
-<!-- Button -->
-<button class="btn outline primary">Primary</button>
-
-<!-- Button -->
-<button class="btn outline secondary">Secondary</button>
-
-<!-- Button -->
-<button class="btn outline info">Informative</button>
-```
-
-## Buttons with icons
-
-in the example below you can find and see the buttons with icons style class `.btn-icon` and `.btn-icon-end` for reversing the icon position to the otherside.
-
-   
-
-```html
-<!-- Button -->
-<button class="btn light btn-icon far fa-star">Button</button>
-
-<!-- Button -->
-<button class="btn primary btn-icon-end far fa-user">Primary</button>
-
-<!-- Button -->
-<button class="btn secondary outline btn-icon fas fa-cog">Button</button>
-
-<!-- Button -->
-<button class="btn outline primary btn-icon-end fas fa-star">Primary</button>
-```
-
-## Labeled icons
-
-in this example you can use `.labeled` to make the icon of any button inside labeled box before or after the text of the button.
-
- 
-
-```html
-<!-- Button -->
-<button class="btn primary btn-icon labeled far fa-user">Primary</button>
-
-<!-- Button -->
-<button class="btn primary btn-icon-end far fa-user labeled">Primary</button>
-```
-
-## Classes List
-
-| Cheat | Description | Markup |
-| --- | --- | --- |
-| `` `.btn` `` | main class name for buttons `op-in` style. | `<any>` |
-| ``` `` `.outline` `` ``` | for buttons with outline style. | `` `.btn` `` |
-| `` `.tiny` `` | resize the button to a tiny \[30px\] size. | ``` `` `.btn` `` ``` |
-| `` `.small` `` | resize the button to a Small \[36px\] size. | `` `.btn` `` |
-| `` `.large` `` | resize the button to a Large \[52px\] size. | `` `.btn` `` |
-| `` `.xlarge` `` | resize the button to a xLarge \[62px\] size. | `` `.btn` `` |
-| ``` `` `.square` `` ``` | making a fixed width equal to the button height. | ``````` `````` ````` ```` ``` `` `.btn` `` ``` ```` ````` `````` ``````` |
-| ``` `` `.primary` `` ``` | primary colored button. | ``````` `````` ````` ```` ``` `` `.btn` `` ``` ```` ````` `````` ``````` |
-| `` `.secondary` `` | secondary colored button. | ``````` `````` ````` ```` ``` `` `.btn` `` ``` ```` ````` `````` ``````` |
-| `` `.dark` `` | button with dark colors. | `` `.btn` `` |
-| `` `.light` `` | button with white colors. | `` `.btn` `` |
-| `` `.success` `` | button with success/green colors. | `` `.btn` `` |
-| `` `.danger` `` | button with danger/error colors. | `` `.btn` `` |
-| `` `.warning` `` | button with warning colors. | `` `.btn` `` |
-| `` `.info` `` | button with informative colors. | `` `.btn` `` |
-| `` `.disabled` `` | button with disabled/gray colors. | `` `.btn` `` |
-| `` `.btn-icon` `` | for buttons with icons before its text. | `` `.btn` `` |
-| `` `.btn-icon-end` `` | for buttons with icons after its text. | `` `.btn` `` |
-| `` `.labeled` `` | for buttons with labeled icons | `` `.btn-icon` `` |
-
-Note : ( —— ) refer to the same value as the column before.
+Two small helpers: `.fix-lineheight` sets the line height to the button height minus 3px, and `.fix-icon` moves the icon up by 15% of its height.

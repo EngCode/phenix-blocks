@@ -1,168 +1,78 @@
 ---
 title: "Alerts"
-status: unverified
+verified: 2026-11-30
 source: https://phenix-projects.test/blog/design-docs/alerts/
 source_modified: 2025-01-08
 ---
 
 # Alerts
 
-::: warning Unverified
-Imported from the original docs post [Alerts](https://phenix-projects.test/blog/design-docs/alerts/) (last modified 2025-01-08). Check it against the current code before relying on it.
-:::
+Phenix has no alert component class. An alert is a box built from utilities: spacing, a background colour and a radius. `.alert-box` in the examples is only a name to target the box (for example with the remove button below); it has no CSS.
 
-Learn how to build an alert components with Phenix Design System css utilities with live examples ready for quick usage.
+## Light alerts
 
-## Alert Component
-
-in the example below we will use the [PDS Utilities](/design-system/) to build a standard alert component with multiple status to send a message to the user alerting him for something.
-
-**Alert :** with gray background and the global color of the document.
-
-**Alert :** with warning background and the global color of the document.
-
-**Alert :** with success background and the global color of the document.
-
-**Alert :** with info background and the global color of the document.
-
-**Alert :** with danger background and the global color of the document.
+Use the light `bg-offwhite-*` backgrounds with the document's text colour.
 
 ```html
-<!-- Alert -->
-<div class="alert-box pdy-15 pdx-20 border-r-sm bg-offwhite-gray mb-15">
-    <strong>Alert : </strong> with gray background and the global color of the document.
+<div class="alert-box pdy-15 pdx-20 radius-sm bg-offwhite-gray mb-15">
+    <strong>Note:</strong> gray background.
 </div>
-<!-- // Alert -->
-
-<!-- Alert -->
-<div class="alert-box pdy-15 pdx-20 border-r-sm bg-offwhite-warning mb-15">
-    <strong>Alert : </strong> with warning background and the global color of the document.
+<div class="alert-box pdy-15 pdx-20 radius-sm bg-offwhite-warning mb-15">
+    <strong>Warning:</strong> light warning background.
 </div>
-<!-- // Alert -->
-
-<!-- Alert -->
-<div class="alert-box pdy-15 pdx-20 border-r-sm bg-offwhite-success mb-15">
-    <strong>Alert : </strong> with success background and the global color of the document.
+<div class="alert-box pdy-15 pdx-20 radius-sm bg-offwhite-success mb-15">
+    <strong>Done:</strong> light success background.
 </div>
-<!-- // Alert -->
-
-<!-- Alert -->
-<div class="alert-box pdy-15 pdx-20 border-r-sm bg-offwhite-info mb-15">
-    <strong>Alert : </strong> with info background and the global color of the document.
+<div class="alert-box pdy-15 pdx-20 radius-sm bg-offwhite-info mb-15">
+    <strong>Info:</strong> light info background.
 </div>
-<!-- // Alert -->
-
-<!-- Alert -->
-<div class="alert-box pdy-15 pdx-20 border-r-sm bg-offwhite-danger mb-15">
-    <strong>Alert : </strong> with danger background and the global color of the document.
+<div class="alert-box pdy-15 pdx-20 radius-sm bg-offwhite-danger mb-15">
+    <strong>Error:</strong> light danger background.
 </div>
-<!-- // Alert -->
 ```
 
-## Colorful Alerts
+## Solid alerts
 
-in the example below we will use the [PDS Utilities](/design-system/) to build an alert component with multiple colorful status to send a message to the user alerting him for something.
-
-**Alert :** with dark background and the white color for its text.
-
-**Alert :** with warning background and the white color for its text.
-
-**Alert :** with success background and the white color for its text.
-
-**Alert :** with info background and the white color for its text.
-
-**Alert :** with danger background and the white color for its text.
+Use the solid theme backgrounds with a text colour that contrasts with them.
 
 ```html
-<!-- Alert -->
-<div class="alert-box pdy-15 pdx-20 border-r-sm bg-dark mb-15 color-white">
-    <strong>Alert : </strong> with dark background and the white color for its text.
-</div>
-<!-- // Alert -->
-
-<!-- Alert -->
-<div class="alert-box pdy-15 pdx-20 border-r-sm bg-warning mb-15 color-dark">
-    <strong>Alert : </strong> with warning background and the white color for its text.
-</div>
-<!-- // Alert -->
-
-<!-- Alert -->
-<div class="alert-box pdy-15 pdx-20 border-r-sm bg-success mb-15 color-white">
-    <strong>Alert : </strong> with success background and the white color for its text.
-</div>
-<!-- // Alert -->
-
-<!-- Alert -->
-<div class="alert-box pdy-15 pdx-20 border-r-sm bg-info mb-15 color-white">
-    <strong>Alert : </strong> with info background and the white color for its text.
-</div>
-<!-- // Alert -->
-
-<!-- Alert -->
-<div class="alert-box pdy-15 pdx-20 border-r-sm bg-danger mb-15 color-white">
-    <strong>Alert : </strong> with danger background and the white color for its text.
-</div>
-<!-- // Alert -->
+<div class="alert-box pdy-15 pdx-20 radius-sm bg-dark color-white mb-15">Dark</div>
+<div class="alert-box pdy-15 pdx-20 radius-sm bg-warning color-dark mb-15">Warning</div>
+<div class="alert-box pdy-15 pdx-20 radius-sm bg-success color-white mb-15">Success</div>
+<div class="alert-box pdy-15 pdx-20 radius-sm bg-info color-white mb-15">Info</div>
+<div class="alert-box pdy-15 pdx-20 radius-sm bg-danger color-white mb-15">Danger</div>
 ```
 
-## Alert w/ Dismissal
+## Dismissible alerts
 
-in the example below we will use the [PDS Utilities](/design-system/) to build an alert component that can be removed from a closing button using the `.remove-item` helper.
+An element with the `.remove-item` class removes its target when clicked. The target is the selector in `data-target`; without `data-target` it falls back to the `href`, and without both it removes the element's parent. `data-relation` says where to look for the target:
 
-**Alert :** with warning background and the white color for its text.
+| `data-relation` | Removes |
+|---|---|
+| `ancestor` (default) | the closest ancestor that matches the selector |
+| `sibling` | every sibling that matches the selector |
+| `global` | the first element on the page that matches the selector |
 
-[](javascript:void\(0\);)
-
-**Alert :** with danger background and the white color for its text.
-
-[](javascript:void\(0\);)
+Use a `<button>` with `data-target`. A link with `href="#"` or `href="javascript:void(0);"` and no `data-target` does not work, because the `href` is then used as the selector.
 
 ```html
-<!-- Alert -->
-<div class="alert-box pdy-15 pdx-20 border-r-sm bg-offwhite-warning mb-15 flexbox align-between">
-    <p class="mb-0"><strong>Alert : </strong> with warning background and the white color for its text.</p>
-    <a href="javascript:void(0);" class="remove-item fas fa-times color-inherit"></a>
+<div class="alert-box pdy-15 pdx-20 radius-sm bg-offwhite-warning mb-15 flexbox align-between align-center-y">
+    <p class="mb-0"><strong>Warning:</strong> this alert can be closed.</p>
+    <button type="button" class="remove-item fas fa-times color-inherit bg-transparent border-reset" data-target=".alert-box" aria-label="Close"></button>
 </div>
-<!-- // Alert -->
-
-<!-- Alert -->
-<div class="alert-box pdy-15 pdx-20 border-r-sm bg-danger mb-15 color-white flexbox align-between">
-    <p class="mb-0"><strong>Alert : </strong> with warning background and the white color for its text.</p>
-    <a href="javascript:void(0);" class="remove-item fas fa-times color-inherit"></a>
-</div>
-<!-- // Alert -->
 ```
 
-## Alert w/ icons
+The click handler is set up by `Phenix(document).utilities()` (the "other" group), which the plugin runs on every page.
 
-in the example below we will use the [PDS Utilities](/design-system/) to build an alert component with icons and colorful status to send a message to the user alerting him for something.
+## Alerts with icons
 
-Alert : with warning background and the white color for its text.
-
-[](javascript:void\(0\);)
-
-Alert : with danger background and the white color for its text.
-
-[](javascript:void\(0\);)
+Add a font icon before the text; `.tx-icon` or a margin utility keeps a gap between them.
 
 ```html
-<!-- Alert -->
-<div class="alert-box pdy-10 pdx-15 border-r-sm bg-offwhite-warning mb-15 flexbox align-between align-center-y">
-    <p class="mb-0">
-        <i class="far fa-exclamation-triangle fs-20 me-10"></i>
-        Alert :  with warning background and the white color for its text.
-    </p>
-    <a href="javascript:void(0);" class="remove-item fas fa-times color-inherit"></a>
+<div class="alert-box pdy-10 pdx-15 radius-sm bg-danger color-white mb-15 flexbox align-between align-center-y">
+    <p class="mb-0"><i class="fas fa-exclamation-circle fs-20 me-10"></i> Something went wrong.</p>
+    <button type="button" class="remove-item fas fa-times color-inherit bg-transparent border-reset" data-target=".alert-box" aria-label="Close"></button>
 </div>
-<!-- // Alert -->
-
-<!-- Alert -->
-<div class="alert-box pdy-10 pdx-15 border-r-sm bg-danger mb-15 color-white flexbox align-between align-center-y">
-    <p class="mb-0">
-        <i class="far fa-exclamation-circle fs-20 me-10"></i>
-        Alert :  with danger background and the white color for its text.
-    </p>
-    <a href="javascript:void(0);" class="remove-item fas fa-times color-inherit"></a>
-</div>
-<!-- // Alert -->
 ```
+
+The icon class names depend on the icon font chosen under Design System → Fonts (Font Awesome is shown here).

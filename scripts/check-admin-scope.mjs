@@ -6,8 +6,8 @@
 import fs from 'node:fs';
 import postcss from 'postcss';
 
-//===> Plugin roots, plus the plugin's own .pxi-* option icons (not Phenix classes) <===//
-const allowed = /^(\.pds-ui|\.pxi\b|body\.wp-admin|\.pds-toasts|\.pds-toast|body\.pds-modal-open|\.rtl \.pds-ui|\.rtl \.pds-admin-page|:is\(\.pds-admin-page|\.pds-admin-page|\.pds-fields)/;
+//===> Plugin roots (also :where(.pds-ui) for the zero-specificity element reset), plus the plugin's own .pxi-* option icons (not Phenix classes) <===//
+const allowed = /^(\.pds-ui|:where\(\.pds-ui\) |\.pxi\b|body\.wp-admin|\.pds-toasts|\.pds-toast|body\.pds-modal-open|\.rtl \.pds-ui|\.rtl \.pds-admin-page|:is\(\.pds-admin-page|\.pds-admin-page|\.pds-fields)/;
 let failed = 0;
 for (const file of process.argv.slice(2)) {
     const bad = new Map();

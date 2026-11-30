@@ -9,6 +9,11 @@
  * ===> 08 - Reset Classes
 */
 
+//===> $px-reset-page: page-level rules (html, body, :root, view transitions). $px-reset-classes: the reset helper classes. <===//
+//===> The admin build (pds-phenix-ui.scss) turns both off and nests the element reset under :where(.pds-ui). <===//
+$px-reset-page: true !default;
+$px-reset-classes: true !default;
+
 /*==== Box Resize for All Elements ====*/
 *, *:before, *:after {
     // min-width: 0;
@@ -17,8 +22,10 @@
 }
 
 //===> Smooth in-page scrolling, only when the user allows motion <===//
+@if $px-reset-page {
 @media (prefers-reduced-motion: no-preference) {
     html,body{ scroll-behavior: smooth }
+}
 }
 
 /*==== Display Resets ====*/
@@ -175,6 +182,7 @@ input {
     }
 }
 
+@if $px-reset-page {
 /*==== Responsive REM Base ====*/
 :root {
     --current-rem : var(--rem-xs);
@@ -209,6 +217,7 @@ body {
     position: relative;
     background: var(--body-bg);
     color: var(--typography-color);
+}
 }
 
 iframe {
@@ -254,8 +263,9 @@ dl {
     }
 }
 
-@import 'reset-classes'; //===> also used by the admin build (pds-phenix-ui.scss) <===//
+@import 'reset-classes'; //===> also used by the admin build (pds-phenix-ui.scss); skipped here when $px-reset-classes is false <===//
 
+@if $px-reset-page {
 /*==== CSS Multi-Page Transition ====*/
 @view-transition {
     navigation: auto;
@@ -264,4 +274,5 @@ dl {
 /*==== Fix Megamenu and Dropdown Before Loading ====*/
 body:not(.wp-admin):not([class*="-editor"]) {
     .pds-megamenu, .px-dropdown-list {display: none;}
+}
 }

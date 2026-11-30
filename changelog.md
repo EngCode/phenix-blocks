@@ -28,6 +28,7 @@ Phase 3: separate the editor and admin from the Phenix front-end design system.
 - `pds-editor-phenix.css` and `scripts/build-scoped-phenix.mjs` (replaced by `pds-phenix-ui.css`).
 
 ### Fixed
+- Editor sidebar, block toolbars and admin pages get the Phenix element reset again, scoped to the plugin's UI at zero specificity (`:where(.pds-ui)`), so the controls look as they did with `phenix.css` and WordPress's own classes (notices, tabs, components) still win. `pds-phenix-ui.css` had only three base rules, so selects, buttons, lists and inputs inside the plugin's controls rendered differently (PB-140). `assets/_reset.scss` has `$px-reset-page` / `$px-reset-classes` switches so the admin build leaves out `html`, `body`, `:root` and view transitions; front-end CSS unchanged.
 - Block toolbar controls (selects, dropdowns, option buttons) of all 17 blocks with a toolbar lost their styles once Phenix CSS left the editor shell: the plugin's `ToolbarGroup` now carries `.pds-ui`, like the inspector panels (PB-139).
 - Phenix CSS/JS loaded on every taxonomy screen even with "Admin UI Style" off (operator precedence).
 - Design System → Fonts: saving the page reset the icon font to Font Awesome 7 every time, and Optimization reset the loading screen type to Image: both selects ignored the saved value. They now show it (old icon font names map like `phenix_assets()` does).

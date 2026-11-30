@@ -28,12 +28,16 @@ $px-root-props: false;
     --line-height: 1.5;
 }
 
-/*==== Component base: the three reset rules the components rely on, inside .pds-ui only (not the Phenix reset) ====*/
-.pds-ui {
-    &, *, *::before, *::after {box-sizing: border-box;}
-    :where(figure, h1, h2, h3, h4, h5, h6, p) {margin: 0;}
-    img {max-width: 100%; height: auto;}
+/*==== Phenix element reset, inside the plugin UI only ====*/
+//===> Same rules the front end gets, without the page-level ones (html, body, :root, view transitions). <===//
+//===> :where() keeps the scope at zero specificity, so they weigh like a global reset: WordPress's own <===//
+//===> classes (notices, nav tabs, components) still win, exactly as when phenix.css loaded in the editor. <===//
+$px-reset-page: false;
+$px-reset-classes: false;
+:where(.pds-ui) {
+    @import 'assets/reset';
 }
+$px-reset-classes: true;
 
 /*==== Phenix Components and Utilities, scoped ====*/
 .pds-ui {

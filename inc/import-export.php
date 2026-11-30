@@ -93,7 +93,7 @@ if (!function_exists('pds_posts_remover')) :
     /**
      * Data Manager: remove every post of one post type (admins only).
      * Posts go to the trash unless the admin asks for permanent deletion.
-     * @since Phenix Blocks 1.0 (admins only and trash by default since 2.0.0-alpha.2)
+     * @since Phenix Blocks 1.0 (admins only and trash by default since 1.5.10)
      * @return void
     */
 	function pds_posts_remover() {

@@ -5,6 +5,8 @@
  *   - docs/developer/options.md every option in get_pds_options_list() with its bundled default
  *   - docs/developer/hooks.md   the plugin's own actions and filters (do_action / apply_filters)
  *   - docs/developer/controls.md the editor controls in src/blocks/px-controls/ (props, and which blocks use them)
+ *   - design-system utility tables (breakpoints, containers, columns, gutters, spacing, sizing, colours, display,
+ *     borders, backgrounds) from the built CSS, see utilities.mjs
  * Only the text between <!-- generated:start --> and <!-- generated:end --> is rewritten; everything else on a page
  * is hand-written and left alone. Missing pages are created with an empty hand-written part.
  *
@@ -14,6 +16,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { utilityPages } from './utilities.mjs';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const docs = path.join(root, 'docs');
@@ -176,6 +179,10 @@ writeGenerated('developer/controls.md', 'Editor controls', [
     ...controls.map(c => `| ${code(c.name)} | \`${c.relative}\` | ${c.props.length ? c.props.map(code).join(', ') : '—'} | ${[...c.usedBy, ...c.usedByControls].join(', ') || '—'} |`),
 ].join('\n'));
 
+//====> Design-system utility tables (from the built CSS and the breakpoints) <====//
+const utilities = utilityPages(root);
+for (const page of utilities) writeGenerated(page.page, page.title, page.generated);
+
 //====> Block pages need hand-written usage notes (--check) <====//
 if (check) {
     for (const block of blocks) {
@@ -186,7 +193,7 @@ if (check) {
         if (!notes) problems.push(`no usage notes: docs/blocks/${block.folder}.md`);
     }
     if (problems.length) { console.error(`docs:check — ${problems.length} problem(s):\n  ${problems.join('\n  ')}`); process.exit(1); }
-    console.log(`docs:check — OK: ${blocks.length} blocks, ${options.length} options, ${own.length} hooks, ${controls.length} controls documented and up to date`);
+    console.log(`docs:check — OK: ${blocks.length} blocks, ${options.length} options, ${own.length} hooks, ${controls.length} controls, ${utilities.length} utility tables documented and up to date`);
 } else {
-    console.log(`docs:ref — ${blocks.length} blocks, ${options.length} options, ${own.length} hooks, ${controls.length} controls; pages created ${stats.created}, updated ${stats.updated}`);
+    console.log(`docs:ref — ${blocks.length} blocks, ${options.length} options, ${own.length} hooks, ${controls.length} controls, ${utilities.length} utility tables; pages created ${stats.created}, updated ${stats.updated}`);
 }

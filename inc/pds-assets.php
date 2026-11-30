@@ -289,6 +289,26 @@ add_filter( 'wp_resource_hints', function( $hints, $relation_type ) {
     return $hints;
 }, 10, 2);
 
+//=====> Phenix UI for admin screens <=====//
+if (!function_exists('pds_phenix_admin_ui')) :
+	/**
+	 * Phenix components for the plugin's own admin UI: pds-phenix-ui.css (Phenix partials scoped to .pds-ui, no reset),
+	 * pds-admin.css (WordPress tokens and plugin-only rules) and, unless $with_js is false, phenix.js without phenix.css.
+	 * @since Phenix Blocks 2.0.0
+	 * @return void
+	*/
+	function pds_phenix_admin_ui($with_js = true) {
+		$version = PDS_BLOCKS_VERSION;
+		$rtl = is_rtl() ? '-rtl' : '';
+		wp_enqueue_style('pds-phenix-ui', PDS_BLOCKS_URL . 'assets/css/pds-phenix-ui' . $rtl . '.css', array(), $version);
+		wp_enqueue_style('pds-admin-ui', PDS_BLOCKS_URL . 'assets/css/pds-admin' . $rtl . '.css', array('pds-phenix-ui'), $version);
+		if (!$with_js) return;
+		phenix_core();
+		wp_dequeue_style('phenix-utils');
+		wp_dequeue_style('phenix');
+	}
+endif;
+
 //=====> Phenix Admin CSS <=====//
 if (!function_exists('pds_admin_style') && is_admin()) :
     /**
@@ -303,23 +323,21 @@ if (!function_exists('pds_admin_style') && is_admin()) :
         $rtl = is_rtl() ? '-rtl' : '';
         $is_editor = current_filter() === 'enqueue_block_editor_assets';
 
-        //===> Editor shell: sidebar/block-list styles, and Phenix scoped to .pds-ui for the inspector controls (until PB-105-107) <===//
+        //===> Editor shell: sidebar/block-list styles (phenix.js comes from enqueue_block_assets there) <===//
         if ($is_editor) {
             wp_enqueue_style('pds-admin', $url.'assets/css/admin'.$rtl.'.css', array(), $version);
-            wp_enqueue_style('pds-editor-phenix', $url.'assets/css/pds-editor-phenix'.$rtl.'.css', array(), $version);
         }
 
-        //===> Plugin UI sheet without Phenix (WP admin tokens, scoped under .pds-ui) <===//
-        wp_enqueue_style('pds-admin-ui', $url.'assets/css/pds-admin'.$rtl.'.css', $is_editor ? array('pds-admin') : array(), $version);
+        //===> Phenix components scoped to .pds-ui (inspector panels, admin pages) + the plugin UI sheet <===//
+        pds_phenix_admin_ui(!$is_editor);
 
         //===> Font Awesome Solid for Admin UI Icons <===//
         wp_enqueue_style('font-awesome-solid', $url.'assets/webfonts/fontawesome-6-free.css', array(), $version);
 
         if ($is_editor) return;
 
-        //===> Plugin admin pages (?page=pds-*): plain JS for tabs, modals, notices, repeater and media uploader; no Phenix <===//
-        wp_enqueue_script('phenix-admin-pages-script', $url.'admin/scripts.js', array(), $version, true);
-        wp_localize_script('phenix-admin-pages-script', 'PDS_WP_KEY', pds_wp_key_data());
+        //===> Plugin admin pages (?page=pds-*): page tabs, modals, notices and fixes next to phenix.js (selects, uploaders, repeater) <===//
+        wp_enqueue_script('phenix-admin-pages-script', $url.'admin/scripts.js', array('phenix'), $version, true);
 
         //===> Data Manager <===//
         $screen = get_current_screen();
@@ -493,17 +511,14 @@ function fix_gltf_mime_type_detection($data, $file, $filename, $mimes) {
 
 add_filter('wp_check_filetype_and_ext', 'fix_gltf_mime_type_detection', 10, 4);
 //===> Custom field screens (Data Manager meta boxes on post and term screens) <===//
-//===> Phenix JS only (media uploader); the fields are styled by pds-admin.css, so no Phenix CSS reaches these screens <===//
+//===> phenix.js (uploader, selects, repeater) + Phenix components scoped to .pds-ui; the fields keep their native look from pds-admin.css <===//
 if (!function_exists('pds_metabox_screen_assets')) :
 	function pds_metabox_screen_assets($hook) {
 		if (!in_array($hook, array('post.php', 'post-new.php', 'edit-tags.php', 'term.php'), true)) return;
 		$metaboxes = get_option('pds_metabox');
 		if (!is_array($metaboxes) || count($metaboxes) === 0) return;
 
-		phenix_core();
-		wp_dequeue_style('phenix-utils');
-		wp_dequeue_style('phenix');
-		wp_enqueue_style('pds-admin-ui', PDS_BLOCKS_URL . 'assets/css/pds-admin' . (is_rtl() ? '-rtl' : '') . '.css', array(), PDS_BLOCKS_VERSION);
+		pds_phenix_admin_ui();
 	}
 
 	add_action('admin_enqueue_scripts', 'pds_metabox_screen_assets', 20);

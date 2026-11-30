@@ -254,14 +254,18 @@ document.addEventListener('DOMContentLoaded', ready => {
                 //===> Define Data <===//
                 let data_value = typeof(control_data) === 'string' ? control_data.split(' ') : control_data;
 
-                //===> Select the Options <===//
+                //===> Select the Options (attribute for the Phenix select, property for the native one) <===//
                 control.querySelectorAll('option').forEach(option => {
-                    //===> Check for Value <===//
-                    if (option.value.length > 0) data_value.forEach(val => option.value === val ? option.selected = true : null);
+                    const isSelected = option.value.length > 0 && data_value.includes(option.value);
+                    if (isSelected) { option.setAttribute('selected', true); option.selected = true; }
+                    else if (!control.multiple) option.removeAttribute('selected');
                 });
 
                 //===> Single select: set the value (a multiple select keeps the options selected above) <===//
                 if (!control.multiple) control.value = control_data;
+
+                //===> Redraw the Phenix select <===//
+                PdsAdmin.refreshSelect(control);
             }
             //===> Textarea Controls <===//
             else if (control_tag === 'TEXTAREA') {
@@ -282,7 +286,7 @@ document.addEventListener('DOMContentLoaded', ready => {
     reset_controls = (FormControls, FormElement) => {
         //===> Repeater Reset <====//
         FormElement.querySelectorAll('[data-item-key]').forEach(repeater => {
-            if (parseInt(repeater.getAttribute('data-item-key')) > 1) repeater.remove();
+            if (parseInt(repeater.getAttribute('data-item-key')) > 0) repeater.remove(); //===> keep only the first row (> 1 left a stale row when a second item was edited) <===//
         });
 
         //===> Reset Controls <====//
@@ -295,6 +299,7 @@ document.addEventListener('DOMContentLoaded', ready => {
                 //===> Unselect the Options <===//
                 control.querySelectorAll('option').forEach(option => { option.removeAttribute('selected'); option.selected = false; });
                 if (!control.multiple) control.value = "";
+                PdsAdmin.refreshSelect(control);
             }
     
             //===> Textarea Controls <===//

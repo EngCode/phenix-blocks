@@ -1,0 +1,58 @@
+/*==== Phenix UI for the plugin's admin screens and editor sidebar (ltr) ====*/
+//===> The same Phenix partials as phenix.css / phenix-utils.css, nested under .pds-ui so they only reach the <===//
+//===> plugin's own UI (inspector panels, admin pages, custom fields). No reset, no base element styles, no <===//
+//===> WordPress/slider integration. Fixes in src/sass apply to the front end and the admin alike. <===//
+
+/*==== Direction Options ====*/
+$direction: ltr;
+$direction-reverse: rtl;
+$direction-start: left;
+$direction-end: right;
+
+/*==== Required Modules ====*/
+@import 'assets/mixin';
+@import 'assets/selectors';
+
+/*==== Phenix Variables ====*/
+//===> Global at zero specificity (:where), so a theme's own :root values (editor shell) always win <===//
+$px-root: ':where(:root)';
+$px-root-props: false;
+@import 'theme';
+
+/*==== Admin values for the font/weight variables phenix.scss sets on :root ====*/
+.pds-ui {
+    --primary-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+    --secondary-font: var(--primary-font);
+    --thin-weight: 100; --xlight-weight: 200; --light-weight: 300; --normal-weight: 400; --medium-weight: 500;
+    --bold-weight: 600; --strong-weight: 700; --xbold-weight: 800; --black-weight: 900;
+    --line-height: 1.5;
+}
+
+/*==== Component base: the three reset rules the components rely on, inside .pds-ui only (not the Phenix reset) ====*/
+.pds-ui {
+    &, *, *::before, *::after {box-sizing: border-box;}
+    :where(figure, h1, h2, h3, h4, h5, h6, p) {margin: 0;}
+    img {max-width: 100%; height: auto;}
+}
+
+/*==== Phenix Components and Utilities, scoped ====*/
+.pds-ui {
+    @import 'assets/reset-classes';
+    @import 'grid/main';
+    @import 'components/buttons';
+    @import 'components/dropdown';
+    @import 'components/tabs';
+    @import 'form/uploader';
+    @import 'form/form-controls';
+    @import 'utilities/main';
+    @import 'utilities/position';
+    @import 'utilities/typography';
+    @import 'utilities/sizes';
+    @import 'utilities/margin';
+    @import 'utilities/padding';
+    @import 'utilities/colors';
+    @import 'utilities/borders';
+    @import 'utilities/visibility';
+    @import 'utilities/plugins';
+    @import 'utilities/effects';
+}

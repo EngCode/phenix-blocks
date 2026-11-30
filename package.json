@@ -21,7 +21,8 @@
     "build": "npm run build:ts && npm run build:ext && npm run build:sass && npm run build:animate && npm run blocks:build",
     "build:ts": "webpack --config typescript.webpack.js",
     "build:ext": "webpack --config typescript.webpack.ext.js",
-    "build:sass": "sass src/sass:assets/css --style=compressed --source-map && node scripts/build-scoped-phenix.mjs",
+    "build:sass": "sass src/sass:assets/css --style=compressed --source-map && npm run check:admin-css",
+    "check:admin-css": "node scripts/check-admin-scope.mjs assets/css/pds-phenix-ui.css assets/css/pds-phenix-ui-rtl.css assets/css/pds-admin.css assets/css/pds-admin-rtl.css",
     "build:animate": "sass src/animations:assets/css/animations --style=compressed --no-source-map"
   },
   "devDependencies": {

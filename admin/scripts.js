@@ -1,6 +1,7 @@
 /**
- * Phenix Blocks admin pages (?page=pds-*): tabs, modals, notices, the custom-fields repeater and the media uploader.
- * Plain JS, no Phenix runtime (PB-109). Exposed as window.PdsAdmin for admin/data-collection.js and panel scripts.
+ * Phenix Blocks admin pages (?page=pds-*): page tabs, modals, notices, validation and repeater fixes.
+ * Runs next to phenix.js (advanced selects, uploaders, the repeater, notifications) and works without it.
+ * Exposed as window.PdsAdmin for admin/data-collection.js and panel scripts.
  */
 (() => {
     //===> Tabs: .pds-tabs-nav [data-tab] links switch .pds-tab-panel; the URL hash keeps the open tab <===//
@@ -56,8 +57,9 @@
         document.addEventListener('keydown', event => { if (event.key === 'Escape') modal.close(); });
     };
 
-    //===> Notices: a small toast at the bottom of the screen <===//
+    //===> Notices: Phenix notifications, or a small toast when phenix.js is not loaded <===//
     const notify = (message, type = 'success') => {
+        if (window.Phenix) { Phenix(document).notifications({ type, message, position: ['bottom', 'end'] }); return; }
         let area = document.querySelector('.pds-toasts');
         if (!area) {
             area = document.body.appendChild(document.createElement('div'));
@@ -82,8 +84,17 @@
         return valid;
     };
 
-    //===> Multi-select value as an array (native <select multiple>) <===//
-    const selectValues = (select) => [...select.selectedOptions].map(option => option.value).filter(value => value !== '');
+    //===> Multi-select value as an array: the Phenix select keeps it in data-value on its wrapper, else the native selection <===//
+    const selectValues = (select) => {
+        const wrapper = select.parentElement?.closest('.px-select');
+        const values = wrapper?.hasAttribute('data-value') ? wrapper.getAttribute('data-value').split(',') : [...select.selectedOptions].map(option => option.value);
+        return values.filter(value => value !== '');
+    };
+
+    //===> After a script changed a select's options, rebuild the Phenix select from the native one (also for cloned rows) <===//
+    const refreshSelect = (select) => {
+        if (window.Phenix && select.parentElement?.closest('.px-select')) Phenix(select).rebuildSelect();
+    };
 
     //===> Repeater: .px-form-repeater[data-fields-key] > .px-repeater-items > [data-item-key] rows <===//
     const repeaters = () => document.querySelectorAll('.px-form-repeater').forEach(container => {
@@ -93,14 +104,7 @@
               original = items?.querySelector('[data-item-key]');
         if (!addButton || !original) return;
 
-        //===> Field names become fields[row][name]; the bare name is kept in data-original-name <===//
-        original.setAttribute('data-item-key', original.getAttribute('data-item-key') || '0');
-        original.querySelectorAll('[name]').forEach(element => {
-            const name = element.getAttribute('name');
-            element.setAttribute('data-original-name', name);
-            element.setAttribute('name', `${fieldsKey}[${original.getAttribute('data-item-key')}][${name}]`);
-        });
-
+        //===> Remove buttons for rows added later (also the edit form pre-fill in data-collection.js) <===//
         const addRemoveButton = (row) => {
             if (row.querySelector('.px-repeater-remove')) return;
             const button = row.appendChild(document.createElement('button'));
@@ -108,14 +112,22 @@
             button.className = 'btn tiny square danger px-repeater-remove fas fa-minus';
             button.setAttribute('aria-label', 'Remove');
         };
-
-        //===> Rows added later (edit form pre-fill in data-collection.js) also get a remove button <===//
         const sync = () => items.querySelectorAll('[data-item-key]:not([data-item-key="0"])').forEach(addRemoveButton);
         new MutationObserver(sync).observe(items, { childList: true });
-
         items.addEventListener('click', event => {
             const remove = event.target.closest('.px-repeater-remove');
             if (remove) remove.closest('[data-item-key]')?.remove();
+        });
+
+        //===> phenix.js runs the repeater itself (Phenix utilities 'form'); the rest is the fallback without it <===//
+        if (window.Phenix) return;
+
+        //===> Field names become fields[row][name]; the bare name is kept in data-original-name <===//
+        original.setAttribute('data-item-key', original.getAttribute('data-item-key') || '0');
+        original.querySelectorAll('[name]').forEach(element => {
+            const name = element.getAttribute('name');
+            element.setAttribute('data-original-name', name);
+            element.setAttribute('name', `${fieldsKey}[${original.getAttribute('data-item-key')}][${name}]`);
         });
 
         addButton.addEventListener('click', () => {
@@ -160,11 +172,16 @@
     //===> Same global as phenix.js, so inline onClick="PxWpUploader(event)" keeps working without Phenix <===//
     if (typeof window.PxWpUploader !== 'function') window.PxWpUploader = mediaUploader;
 
-    window.PdsAdmin = { modal, notify, validate, selectValues };
+    window.PdsAdmin = { modal, notify, validate, selectValues, refreshSelect };
 
     document.addEventListener('DOMContentLoaded', () => {
         document.querySelectorAll('.pds-admin-page[data-tabs]').forEach(tabs);
         modals();
         repeaters();
+        //===> Phenix components: advanced selects (search, multiple) and file uploaders <===//
+        if (window.Phenix) {
+            Phenix('.pds-admin-page .px-select').select();
+            Phenix('.pds-admin-page .px-uploader').uploader();
+        }
     });
 })();

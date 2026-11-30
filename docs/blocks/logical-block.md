@@ -54,8 +54,5 @@ Shows its inner blocks only to logged-in users or only to visitors (not logged i
 
 Dynamic (rendered in PHP by `px_logical_block_render`): the inner blocks, or nothing when the condition doesn't match.
 
-::: warning Known issue
-Choosing **All** after another value saves an empty condition, and the block then shows its content to nobody. Until this is fixed, remove the block's condition by deleting and re-adding the block, or keep Users Only / Visitors Only.
-
-Tracked as PB-147.
-:::
+- **All** (or no condition) shows the content to everyone. Choosing All after another value saves an empty condition; since 2.0.0-alpha.2 that also shows to everyone (before, it hid the content from everyone, PB-147).
+- An unknown condition value hides the content, so restricted content is never shown by mistake.

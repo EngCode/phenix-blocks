@@ -13,27 +13,27 @@ Imported from the original docs post [Multimedia](https://phenix-projects.test/b
 
 ## Responsive Multimedia
 
-create absolute responsive multimedia elements with [aspect-ratio](/design-system/components/multimedia) resizing support, with the Phenix multimedia plugin you can create images, backgrounds, videos, mixed backgrounds, iframe, and also [Video](/todo) & [Audio](/todo) players.
+create absolute responsive multimedia elements with [aspect-ratio](/design-system/components/multimedia) resizing support, with the Phenix multimedia plugin you can create images, backgrounds, videos, mixed backgrounds, iframe, and also [Video](/todo) & [Audio](/todo) players.
 
 ## Multimedia Overview
 
-phenix .multimedia(options) is all about creating responsive media elements for images, videos, or iframe, it was created in Tornado to solve a problem with image *stretch* in layout responsive, and to fix it we make the images as css background for a block-level element then make the background-size: cover to prevent any visual issues,
+phenix .multimedia(options) is all about creating responsive media elements for images, videos, or iframe, it was created in Tornado to solve a problem with image *stretch* in layout responsive, and to fix it we make the images as css background for a block-level element then make the background-size: cover to prevent any visual issues,
 
-but in Phenix, it has evolved to include videos embed, gradients, mixed backgrounds, and also creating customizable advanced video/audio players, which you can learn more about in [Video Player](/todo) and [Audio Player](/todo) documents, and it uses the aspect-ratio elements as the root element to build any of these fancy multimedia aspect-ratio responsive elements.
+but in Phenix, it has evolved to include videos embed, gradients, mixed backgrounds, and also creating customizable advanced video/audio players, which you can learn more about in [Video Player](/todo) and [Audio Player](/todo) documents, and it uses the aspect-ratio elements as the root element to build any of these fancy multimedia aspect-ratio responsive elements.
 
 ## Aspect-Ratio Element
 
-The aspect ratio of an element is the ratio of its width to its height, and is expressed with a relative height percentage that resizes with the element width, it’s a built-in Phenix with a padding-bottom by percentage trick, the element has usually a relative position, to help create Media elements inside of it that act the same as the aspect-ratio element.
+The aspect ratio of an element is the ratio of its width to its height, and is expressed with a relative height percentage that resizes with the element width, it’s a built-in Phenix with a padding-bottom by percentage trick, the element has usually a relative position, to help create Media elements inside of it that act the same as the aspect-ratio element.
 
 ## Core Concept
 
-the .aspect-ratio element is built with CSS tricks and not a natively supported feature of JS or CSS the element has no specific width and its height is calculated by padding-bottom: \*% to make the element height resizable relative to its width, here are a few points to keep in mind when you work with aspect-ratio elements.
+the .aspect-ratio element is built with CSS tricks and not a natively supported feature of JS or CSS the element has no specific width and its height is calculated by padding-bottom: \*% to make the element height resizable relative to its width, here are a few points to keep in mind when you work with aspect-ratio elements.
 
--   **aspect-ratio element:** most have a `display:block` like, which can be any of `[block, flex, grid, inline-block, etc]` and any `display:inline` will cause problems.
--   **the element:** that any child must have a position `relative, absolute, fixed, sticky` to work correctly.
--   **the element:** can’t be a direct column of the grid system and if you use it so, make sure to remove the `padding-bottom`.
--   **the media:** children of the element usually have a position: absolute and width, and height of 100% to fill the parent.
--   **the children’s:** elements act differently from the media child’s the regular elements are centered in the aspect-ratio parent and take their own width/height.
+-   **aspect-ratio element:** most have a `display:block` like, which can be any of `[block, flex, grid, inline-block, etc]` and any `display:inline` will cause problems.
+-   **the element:** that any child must have a position `relative, absolute, fixed, sticky` to work correctly.
+-   **the element:** can’t be a direct column of the grid system and if you use it so, make sure to remove the `padding-bottom`.
+-   **the media:** children of the element usually have a position: absolute and width, and height of 100% to fill the parent.
+-   **the children’s:** elements act differently from the media child’s the regular elements are centered in the aspect-ratio parent and take their own width/height.
 
 [HTML](#tab-1) [Javascript](#tab-2)
 
@@ -55,7 +55,7 @@ Phenix('.px-media').multimedia();
 
 Multimedia backgrounds can set dynamic css backgrounds to the element, by defining the type of media as the background will make it so, the default size of the multimedia element is a 1×1 ratio, and it accepts custom % size.
 
-and you can also turn off the aspect ratio sizing by making data-size=”none” to turn it off or by adding a class name ratio-x to the element.
+and you can also turn off the aspect ratio sizing by making data-size=”none” to turn it off or by adding a class name ratio-x to the element.
 
 [HTML](#tab-3) [Javascript](#tab-4)
 
@@ -73,7 +73,7 @@ Phenix('.px-media').multimedia({
 
 ## Set Image
 
-the image media type is exactly like the background the only difference is it creates a hidden image HTML tag for SEO-friendly media, and do not forget the default size of the multimedia element is a 1×1 ratio, and it accepts custom % size and you can always turn it off with none.
+the image media type is exactly like the background the only difference is it creates a hidden image HTML tag for SEO-friendly media, and do not forget the default size of the multimedia element is a 1×1 ratio, and it accepts custom % size and you can always turn it off with none.
 
 [HTML](#tab-5) [Javascript](#tab-6)
 
@@ -195,7 +195,7 @@ Phenix('.px-media').multimedia({
 
 ## Element Size
 
-phenix multimedia plugin uses predefined aspect ratio sizes from Phenix Aspect Ratio elements, which you can set with the data-size attribute or the size option from the js function, or by adding a class name ratio-#{size} to the media element,
+phenix multimedia plugin uses predefined aspect ratio sizes from Phenix Aspect Ratio elements, which you can set with the data-size attribute or the size option from the js function, or by adding a class name ratio-#{size} to the media element,
 
 and the multimedia plugin adds an extra option to the aspect ratio sizing so that you can define the size by custom percentage number instead of the ratio prefix.
 
@@ -260,24 +260,24 @@ Phenix('.px-media').multimedia({
 
 ## Custom Audio & Video
 
-the [Advanced Audio](/todo) and [Video Player](/todo) is the most complex thing in the multimedia plugin of Phenix, which has a custom player built in so you can do much more useful stuff for building streaming apps and designing your player for your app and you can know more in their document.
+the [Advanced Audio](/todo) and [Video Player](/todo) is the most complex thing in the multimedia plugin of Phenix, which has a custom player built in so you can do much more useful stuff for building streaming apps and designing your player for your app and you can know more in their document.
 
 ## Options Table
 
 | Option | Description | Default | Data Type |
 | --- | --- | --- | --- |
-| **type** | the type of media \[`background`, `image`, `embed`, `iframe`, `mixed-bg`, `gradient`, `html`\] | background | String |
-| **size** | the ratio size of the media element \[`1x1`, `4x3`, `16x9`, `16x10`, `21x9`, `*%`, `false`\] | 60% | String |
+| **type** | the type of media \[`background`, `image`, `embed`, `iframe`, `mixed-bg`, `gradient`, `html`\] | background | String |
+| **size** | the ratio size of the media element \[`1x1`, `4x3`, `16x9`, `16x10`, `21x9`, `*%`, `false`\] | 60% | String |
 | **src** | the source URL for the media file. | none | String |
 | **lazyloading** | enable or disable lazy-loading for all media. | false | Boolean |
 | **alt** | alternative text for the image media type. | none | String |
 | **cover** | the cover image for the video media type. | none | String |
-| **player** | the player type for video and audio media \[`phenix`, `html`\]. | html | String |
+| **player** | the player type for video and audio media \[`phenix`, `html`\]. | html | String |
 | **gradient** | the gradient media type options. | none | Object |
 | **value** | the gradient value or \[`data-gradient`\] attribute | none | Array |
-| **mode** | the gradient mode \[`linear`, `radial`, `conic`\] | linear | String |
+| **mode** | the gradient mode \[`linear`, `radial`, `conic`\] | linear | String |
 | **repeat** | the gradient repeater mode. | false | Boolean |
-| **embed** | the embedded source \[`video`, `youtube`, `vemio`, `other`\] | video | String |
+| **embed** | the embedded source \[`video`, `youtube`, `vemio`, `other`\] | video | String |
 | **controls** | the embedded media controls enable/disable | true | Boolean |
 | **Autoplay** | the embedded media Auto-Play enable/disable | false | Boolean |
 | **loop** | the embedded media infinite loop enable/disable | false | Boolean |

@@ -13,11 +13,11 @@ Imported from the original docs post [Build Tools](https://phenix-projects.test/
 
 ## Phenix Build Tools
 
-Phenix uses npm scripts for its build system. Our package.json includes convenient methods for working with the framework, and compiling code.
+Phenix uses npm scripts for its build system. Our package.json includes convenient methods for working with the framework, and compiling code.
 
 ## Install Node-JS
 
-after you [download the source code](/design-system/getting-started/installation) and before using the Phenix build system you will need to Install the latest stable [NodeJS](https://nodejs.org/en/download/) version then you can install dependencies by running the command line npm install inside your phenix directory in the same path as the package.json file.
+after you [download the source code](/design-system/getting-started/installation) and before using the Phenix build system you will need to Install the latest stable [NodeJS](https://nodejs.org/en/download/) version then you can install dependencies by running the command line npm install inside your phenix directory in the same path as the package.json file.
 
 ```html
 💼-your-project[phenix]
@@ -29,7 +29,7 @@ after you [download the source code](/design-system/getting-started/installatio
 
 ## Build Sass
 
-phenix uses node-sass to build the CSS files which uses Libsass which is made with C/C++ to compile sass files to valid CSS files you can run the build script by command line npm run phenix-sass and it will watch any changes you make to the sass files and compile them instantly to CSS files,
+phenix uses node-sass to build the CSS files which uses Libsass which is made with C/C++ to compile sass files to valid CSS files you can run the build script by command line npm run phenix-sass and it will watch any changes you make to the sass files and compile them instantly to CSS files,
 
 ```html
 💼-your-project[phenix]
@@ -43,7 +43,7 @@ phenix uses node-sass to build the CSS files which uses Libsass which is mad
 
 ## Sass Main Files
 
-in the sass directory phenix/src/sass you will find two main files for including/excluding any module and customizing RTL/LTR options like fonts, the file named phenix.scss is for LTR version options, and the phenix-rtl.scss is for RTL version,
+in the sass directory phenix/src/sass you will find two main files for including/excluding any module and customizing RTL/LTR options like fonts, the file named phenix.scss is for LTR version options, and the phenix-rtl.scss is for RTL version,
 
 ```html
 💼-your-project[phenix]
@@ -59,7 +59,7 @@ in the sass directory phenix/src/sass you will find two main files for includi
 
 ## Custom Theme
 
-after setting up your choices in phenix.scss, phenix-rtl.scss you will find one more file named \_customize.scss you can customize the design options and [CSS variables](/design-system/getting-started/css-customize) to your brand theme in it and it’s ready for your custom CSS.
+after setting up your choices in phenix.scss, phenix-rtl.scss you will find one more file named \_customize.scss you can customize the design options and [CSS variables](/design-system/getting-started/css-customize) to your brand theme in it and it’s ready for your custom CSS.
 
 ```html
 💼-your-project[phenix]
@@ -75,7 +75,7 @@ after setting up your choices in phenix.scss, phenix-rtl.scss you will find o
 
 ## Build TypeScript
 
-phenix uses webpack to compile the typescript files to valid JavaScript files and you can run the build script by command line npm run phenix-ts and it will watch any changes you make to the typescripts files and compile it instantly to JS files,
+phenix uses webpack to compile the typescript files to valid JavaScript files and you can run the build script by command line npm run phenix-ts and it will watch any changes you make to the typescripts files and compile it instantly to JS files,
 
 ```html
 💼-your-project[phenix]
@@ -89,7 +89,7 @@ phenix uses webpack to compile the typescript files to valid JavaScript fi
 
 ## Custom Scripts
 
-in the typescript directory phenix/src/typescript you will find a custom-scripts.ts file for your design script you can use and extend the phenix query object and its modules there.
+in the typescript directory phenix/src/typescript you will find a custom-scripts.ts file for your design script you can use and extend the phenix query object and its modules there.
 
 ```html
 💼-your-project[phenix]
@@ -103,7 +103,7 @@ in the typescript directory phenix/src/typescript you will find a custom-scri
 
 ## Build CSS/JavaScript
 
-to build and compile both the SASS/CSS and typescript/JavaScript you can use the command line `npm run phenix-start`and it will watch both `sass` and `typescript` files for any changes and instantly compile them.
+to build and compile both the SASS/CSS and typescript/JavaScript you can use the command line `npm run phenix-start`and it will watch both `sass` and `typescript` files for any changes and instantly compile them.
 
 ```html
 💼-your-project[phenix]

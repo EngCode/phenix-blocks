@@ -1,6 +1,6 @@
 ---
 title: "Flexbox Grid"
-status: unverified
+verified: 2026-11-30
 source: https://phenix-projects.test/blog/design-docs/flexbox-grid/
 source_modified: 2025-01-07
 ---
@@ -20,10 +20,6 @@ source_modified: 2025-01-07
 
 <!-- generated:end -->
 
-::: warning Unverified
-Imported from the original docs post [Flexbox Grid](https://phenix-projects.test/blog/design-docs/flexbox-grid/) (last modified 2025-01-07). Check it against the current code before relying on it.
-:::
-
 ## Flex-box Grid
 
 Use our powerful mobile-first flexbox grid to build layouts of all shapes and sizes thanks to a twelve-column system, five default responsive tiers, Sass variables and mixin, and dozens of predefined classes.
@@ -32,13 +28,13 @@ Use our powerful mobile-first flexbox grid to build layouts of all shapes and si
 
 Breaking it down, here’s how the grid system comes together:
 
--   **The grid system supports [five responsive breakpoints](/design-system/getting-started/responsive).** Breakpoints are based on `min-width` media queries, meaning they affect that breakpoint and all those above it (e.g., `.col-sm-4` applies to `sm`, `md`, `lg`, and `xl`). This means you can control container and column sizing and behavior by each breakpoint.
--   **Containers center and horizontally pad your content.** Use `.container` a responsive pixel width, `.container-fluid` for `width: 100%` across all viewports and devices, or a responsive container (e.g., `.container-md`) for a combination of fluid and pixel widths.
--   **Rows are wrappers for columns.** support modifier classes to uniformly apply column sizing and [gutter classes](/design-system/grid/gutters) to change the spacing of your content.
--   **Columns are incredibly flexible.** There are 12 template columns available per row, allowing you to create different combinations of elements that span any number of columns. Column classes indicate the number of template columns to span (e.g., `col-4` spans four). `width`s are set in percentages so you always have the same relative sizing.
--   **Gutters are also responsive and customizable.** [Gutter classes are available](/design-system/grid/gutters) across all breakpoints, with all the same sizes as our [margin and padding spacing](/design-system/utilities/spacing). Change horizontal gutters with `.gpx-*` classes, vertical gutters with, `.gpy-*` or all gutters with `.gp-*` classes. `.gp-0` is also available to remove gutters.
+-   **The grid system supports [five responsive breakpoints](/design-system/getting-started/responsive).** Breakpoints are based on `min-width` media queries, meaning they affect that breakpoint and all those above it (e.g., `.col-sm-4` applies to `sm`, `md`, `lg`, and `xl`). This means you can control container and column sizing and behavior by each breakpoint.
+-   **Containers center and horizontally pad your content.** Use `.container` a responsive pixel width, `.container-fluid` for `width: 100%` across all viewports and devices, or a responsive container (e.g., `.container-md`) for a combination of fluid and pixel widths.
+-   **Rows are wrappers for columns.** support modifier classes to uniformly apply column sizing and [gutter classes](/design-system/grid/gutters) to change the spacing of your content.
+-   **Columns are incredibly flexible.** There are 12 template columns available per row, allowing you to create different combinations of elements that span any number of columns. Column classes indicate the number of template columns to span (e.g., `col-4` spans four). `width`s are set in percentages so you always have the same relative sizing.
+-   **Gutters are also responsive and customizable.** [Gutter classes are available](/design-system/grid/gutters) across all breakpoints, on their own scale: 0, 10, 15, 20 … 50 (see [Gutters](/design-system/grid/gutters)). Change horizontal gutters with `.gpx-*` classes, vertical gutters with, `.gpy-*` or all gutters with `.gp-*` classes. `.gp-0` is also available to remove gutters.
 
-Be aware of the limitations and [bugs around flexbox](https://github.com/philipwalton/flexbugs), like the [inability to use some HTML elements as flex containers](https://github.com/philipwalton/flexbugs#flexbug-9).
+Be aware of the limitations and [bugs around flexbox](https://github.com/philipwalton/flexbugs), like the [inability to use some HTML elements as flex containers](https://github.com/philipwalton/flexbugs#flexbug-9).
 
 ##### Example :
 
@@ -64,13 +60,12 @@ here is an example of a grid layout for auto equal columns using container as wr
 
 ## Grid options
 
-the grid system can adapt across all five default breakpoints, and any breakpoints you customize. The five default grid tiers are as mentioned and explained in the [Responsive section](/design-system/getting-started/responsive),
+the grid system can adapt across all five default breakpoints, and any breakpoints you customize. The five default grid tiers are as mentioned and explained in the [Responsive section](/design-system/getting-started/responsive),
 
 As noted above, each of these breakpoints has its container, unique class prefix, and modifiers. Here’s how the grid changes across these breakpoints :
 
 | Feature | xSmall | Small | Medium | Large | xLarge |
 | --- | --- | --- | --- | --- | --- |
-| **Breakpoint** | \> 0 | \> 576 | \> 768 | \> 1200 | \> 1366 |
 | **Class Prefix** | `col-*` | col-sm-\* | col-md-\* | col-lg-\* | col-xl-\* |
 | **\# of columns** | 12 Columns | —– | —– | —– | —– |
 | **Gutter width** | 1.875rem | —– | —– | —– | —– |
@@ -78,11 +73,11 @@ As noted above, each of these breakpoints has its container, unique class prefix
 | **Nestable** | Supported | —– | —– | —– | —– |
 | **Column ordering** | Supported | —– | —– | —– | —– |
 
-Note : ( —— ) refer to the same value as the column before.
+Note : ( —— ) refer to the same value as the column before.
 
 ## Auto-layout columns
 
-Utilize breakpoints-specific column classes for easy column sizing without an explicit numbered class like .col-sm-6 For example, here are two grid layouts that apply to every device and viewport, from xs to xl. Add any number of unit-less classes for each breakpoint you need and every column will be the same width.
+Utilize breakpoints-specific column classes for easy column sizing without an explicit numbered class like .col-sm-6 For example, here are two grid layouts that apply to every device and viewport, from xs to xl. Add any number of unit-less classes for each breakpoint you need and every column will be the same width.
 
 ```html
 <!-- Container -->
@@ -136,7 +131,7 @@ Auto-layout for flexbox grid columns also means you can set the width of one col
 
 ## Adaptive Columns
 
-Use col-{breakpoint}-auto classes to size columns based on the natural width of their content.
+Use col-{breakpoint}-auto classes to size columns based on the natural width of their content.
 
 ```html
 <!-- Container -->
@@ -162,7 +157,7 @@ grid includes five breakpoints of predefined classes for building complex respon
 
 ## All breakpoints
 
-For grids that are the same from the smallest of devices to the largest, use the .col and .col-\* classes. Specify a numbered class when you need a particularly sized column; otherwise, feel free to stick to .col.
+For grids that are the same from the smallest of devices to the largest, use the .col and .col-\* classes. Specify a numbered class when you need a particularly sized column; otherwise, feel free to stick to .col.
 
 ```html
 <!-- Container -->
@@ -198,7 +193,7 @@ For grids that are the same from the smallest of devices to the largest, use the
 
 ## Stacked to horizontal
 
-Using a single set of .col-sm-\* classes, you can create a basic grid system that starts stacked and becomes horizontal at the small breakpoint (sm).
+Using a single set of .col-sm-\* classes, you can create a basic grid system that starts stacked and becomes horizontal at the small breakpoint (sm).
 
 ```html
 <!-- Container -->
@@ -264,13 +259,12 @@ Don’t want your columns to simply stack in some grid breakpoints? Use a combin
 
 ## Row columns
 
-Use the responsive .row-cols-\* classes to quickly set the number of columns that best render your content and layout. Whereas normal .col-\* classes apply to the individual columns (e.g., .col-md-4), the row columns classes are set on the parent .row as a default for contained columns. You can give the columns their natural width.
+Use the responsive .row-cols-\* classes to quickly set the number of columns that best render your content and layout. Whereas normal .col-\* classes apply to the individual columns (e.g., .col-md-4), the row columns classes are set on the parent .row as a default for contained columns. You can give the columns their natural width.
 
 Use these row columns classes to quickly create basic grid layouts or to control your card layouts and override when needed at the column level.
 
 | Feature | xSmall | Small | Medium | Large | xLarge |
 | --- | --- | --- | --- | --- | --- |
-| **Breakpoint** | \> 0 | \> 576 | \> 768 | \> 1200 | \> 1366 |
 | **Class Prefix** | `.row-cols-*` | .row-cols-sm-\* | .row-cols-md-\* | .row-cols-lg-\* | .row-cols-xl-\* |
 | **\# of columns** | 12 Columns | —– | —– | —– | —– |
 | **gutters** | Supported | —– | —– | —– | —– |
@@ -346,7 +340,7 @@ Don’t want your columns to simply stack in some grid breakpoints? Use a combin
 
 ## Masonry Grid
 
-Phenix JavaScript has a utility to activate the masonry mode on the flexbox grid system but it only works if the columns are equally sized and you can activate it by adding a class name .px-masonry to the .row element and in case you need to reload the js you can do it by Phenix(document).utilities(‘libraries’);
+Phenix JavaScript has a utility to activate the masonry mode on the flexbox grid system but it only works if the columns are equally sized and you can activate it by adding a class name .px-masonry to the .row element and in case you need to reload the js you can do it by Phenix(document).utilities(‘libraries’);
 
 [HTML](#tab-1) [Javascript](#tab-2)
 
@@ -362,7 +356,7 @@ Phenix(document).utilities('libraries');
 
 ## Grid SASS Modules
 
-if your working from the [sass source code](/design-system/getting-started/installation) grid directory in src/sass contains the [grid system](/design-system/) modules such as flexbox, the main properties for [creating layout and columns](/design-system/), and the [utilities](/design-system/grid/flexbox-grid) that are related to and affect layout you can customize the grid system and extend it from these [sass files modules](/design-system/sass/sass-overview) the code inside the files is well organized and self-documented.
+if your working from the [sass source code](/design-system/getting-started/installation) grid directory in src/sass contains the [grid system](/design-system/) modules such as flexbox, the main properties for [creating layout and columns](/design-system/), and the [utilities](/design-system/grid/flexbox-grid) that are related to and affect layout you can customize the grid system and extend it from these [sass files modules](/design-system/sass/sass-overview) the code inside the files is well organized and self-documented.
 
 ```html
 💼-your-project[phenix]

@@ -96,7 +96,7 @@ Note : ( —— ) refer to the same value as the column before.
 
 ## Z-index Assets
 
-when you put the CSS, and JS together your document code should look like the one below it is the most basic structure for a Responsive & SEO Friendly WebApp.
+when you put the CSS, and JS together your document code should look like the one below it is the most basic structure for a Responsive & SEO Friendly WebApp.
 
 | Classname | Description | Markup |
 | --- | --- | --- |

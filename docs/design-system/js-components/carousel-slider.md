@@ -243,7 +243,7 @@ Phenix('.px-slider').slider();
 
 ## Gallery Example
 
-in the next example we will learn how create a gallery slider with custom thumbnails slider that sync and interactive with the large slider, A carousel can sync with another carousel by `sync` option, and `isNavigation` option makes the carousel clickable for navigation. By using these 2 features, we can make a carousel with a thumbnail control like this:
+in the next example we will learn how create a gallery slider with custom thumbnails slider that sync and interactive with the large slider, A carousel can sync with another carousel by `sync` option, and `isNavigation` option makes the carousel clickable for navigation. By using these 2 features, we can make a carousel with a thumbnail control like this:
 
 ![](https://via.placeholder.com/900x500.webp?text=01)
 

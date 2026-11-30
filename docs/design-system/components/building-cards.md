@@ -177,7 +177,7 @@ Some quick example text to build on the card title and make up the bulk of the c
 
 ## Horizontal Card
 
-in this example we will build a simple card that holds a `title`, `description` and `image` stacked horizontally with flexbox utilities.
+in this example we will build a simple card that holds a `title`, `description` and `image` stacked horizontally with flexbox utilities.
 
 ![](https://via.placeholder.com/375x275)
 

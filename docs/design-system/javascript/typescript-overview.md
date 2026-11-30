@@ -17,11 +17,11 @@ Learn how to work around Phenix Query JS/TypeScript source code to build fancy a
 
 ## What is Phenix Query
 
--   **Phenix Query** is JavaScript Objects Query Creator with Prototypes functionality that lets you [traverse](/design-system/javascript/dom-traversing) and [manipulate](/design-system/javascript/dom-manipulation), [event handling](/design-system/javascript/dom-events) HTML Elements and create interactive components like [slideshow](/design-system/js-components/carousel-slider), [tabbing panels](/design-system/js-components/tabs-panels), etc. kind of like [jQuery](https://jquery.com/) but with Typescript and Plain JS . (ES-Next)
--   **Phenix is an** Elements Selector you can use to select HTML elements with CSS Selectors or JS Object and play with it, and it will always return itself which is an object  of HTML Elements. (array)
--   **Phenix** has its collection of plugins and modules to create an amazing user interface, it almost has everything you will ever need to build a creative web app.
--   **Phenix JavaScript** can be used individually without the CSS/SASS files as a completely self-independent JavaScript Library.
--   **Phenix JavaScript** can be merged and work side by side with any other JavaScript framework like `vue, react, angular`, etc.
+-   **Phenix Query** is JavaScript Objects Query Creator with Prototypes functionality that lets you [traverse](/design-system/javascript/dom-traversing) and [manipulate](/design-system/javascript/dom-manipulation), [event handling](/design-system/javascript/dom-events) HTML Elements and create interactive components like [slideshow](/design-system/js-components/carousel-slider), [tabbing panels](/design-system/js-components/tabs-panels), etc. kind of like [jQuery](https://jquery.com/) but with Typescript and Plain JS . (ES-Next)
+-   **Phenix is an** Elements Selector you can use to select HTML elements with CSS Selectors or JS Object and play with it, and it will always return itself which is an object  of HTML Elements. (array)
+-   **Phenix** has its collection of plugins and modules to create an amazing user interface, it almost has everything you will ever need to build a creative web app.
+-   **Phenix JavaScript** can be used individually without the CSS/SASS files as a completely self-independent JavaScript Library.
+-   **Phenix JavaScript** can be merged and work side by side with any other JavaScript framework like `vue, react, angular`, etc.
 
 ## Typescript Modules
 
@@ -39,7 +39,7 @@ inside your script file or even with HTML script in the example below, for more 
 
 ## Build TypeScript
 
-phenix uses webpack to compile the typescript files to valid JavaScript files and you can run the build script by command linenpm run phenix-ts and it will watch any changes you make to the typescripts files and compile it instantly to js files,
+phenix uses webpack to compile the typescript files to valid JavaScript files and you can run the build script by command linenpm run phenix-ts and it will watch any changes you make to the typescripts files and compile it instantly to js files,
 
 ```html
 💼-your-project[phenix]
@@ -53,7 +53,7 @@ phenix uses webpack to compile the typescript files to valid JavaScript fi
 
 ## Custom Scripts
 
-in the typescript directory phenix/src/typescript you will find a custom-scripts.ts file for your design script you can use and extend the phenix query object and its modules there.
+in the typescript directory phenix/src/typescript you will find a custom-scripts.ts file for your design script you can use and extend the phenix query object and its modules there.
 
 ```js
 💼-your-project[phenix]

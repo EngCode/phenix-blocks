@@ -19,11 +19,11 @@ Learn how to work around with Phenix DOM Effects JS/TypeScript source code to bu
 
 with Phenix slide effects you can show and hide elements with animated sliding effects and there are three functions to do so.
 
--   `slideUp(duration, delay)` to hide elements
--   `slideDown(duration, delay, display)` to show elements
--   `slideToggle(duration, delay, display)` to change between show/hide,
+-   `slideUp(duration, delay)` to hide elements
+-   `slideDown(duration, delay, display)` to show elements
+-   `slideToggle(duration, delay, display)` to change between show/hide,
 
-> the slide effects take two main parameters `duration` for the animation speed by milliseconds, and `delay` for delaying before the effect animation start, and only the show functionality supports the `display` the parameter which can make the element show with specific css display values like `flex` instead of `block`.
+> the slide effects take two main parameters `duration` for the animation speed by milliseconds, and `delay` for delaying before the effect animation start, and only the show functionality supports the `display` the parameter which can make the element show with specific css display values like `flex` instead of `block`.
 
 [slideUp](#tab-1) [slideDown](#tab-2) [slideToggle](#tab-3)
 
@@ -55,11 +55,11 @@ Phenix('.targets').slideToggle(700, 0, 'inline-block');
 
 with Phenix fade effects you can show and hide elements with animated fading effect and there are three functions to do so,
 
--   `fadeOut(duration, delay)` to hide elements
--   `fadeIn(duration, delay, display)` to show elements
--   `fadeToggle(duration, delay, display)` to change between show/hide,
+-   `fadeOut(duration, delay)` to hide elements
+-   `fadeIn(duration, delay, display)` to show elements
+-   `fadeToggle(duration, delay, display)` to change between show/hide,
 
-the fade effects take two main parameters `duration` for the animation speed by milliseconds, and `delay` for delaying before the effect animation start, and only the show functionality supports the `display` the parameter which can make the element show with specific css display values like `flex` instead of `block`.
+the fade effects take two main parameters `duration` for the animation speed by milliseconds, and `delay` for delaying before the effect animation start, and only the show functionality supports the `display` the parameter which can make the element show with specific css display values like `flex` instead of `block`.
 
 [fadeOut](#tab-4) [fadeIn](#tab-5) [fadeToggle](#tab-6)
 
@@ -170,7 +170,7 @@ Phenix('.fading-example .fade-btn').on('click', click => {
 
 Phenix has a simple function to make the scroll act smoothly animated to the target with clickable links usually, .smothScroll(options), and it comes with a collection of handy options to make the scroll goes after the target start position or before it, etc, you can learn how to use it from the examples below.
 
-!important: you can’t use offset and into with each other, you can only increase or decrease the target position.
+!important: you can’t use offset and into with each other, you can only increase or decrease the target position.
 
 | Option | Description | Default | Data Type |
 | --- | --- | --- | --- |
@@ -210,14 +210,14 @@ Phenix('.scroll-trigger').smothScroll({
 
 ## Scrollspy
 
-with Phenix .scrollspy() you can create a scroll tracker to tell you where you are on the page while scrolling through the document you can see a live demo example of it on this documentation Sidebar \[Table of Content\], and you can learn how to build one from the example below.
+with Phenix .scrollspy() you can create a scroll tracker to tell you where you are on the page while scrolling through the document you can see a live demo example of it on this documentation Sidebar \[Table of Content\], and you can learn how to build one from the example below.
 
-!important: you can’t use offset and into with each other, you can only increase or decrease the target position.
+!important: you can’t use offset and into with each other, you can only increase or decrease the target position.
 
 | Option | Description | Default | Data Type |
 | --- | --- | --- | --- |
 | **active** | activation class name for the tracker and its targets | `**phenix-active**` | string |
-| **flow** | scroll flow direction it can be `start` or `end` or `both` | `**both**` | string |
+| **flow** | scroll flow direction it can be `start` or `end` or `both` | `**both**` | string |
 | **into** | increase target Position by \[Number\] | none | Number |
 | **offset** | decrease target Position by \[Number\] | none | Number |
 
@@ -256,15 +256,15 @@ Phenix('.scroll-tracker').scrollSpy({
 
 ## Sticky Elements
 
-with Phenix .sticky() you can create sticky elements by toggling the class name .is-sticky while you’re scrolling through the document like the header and both sidebars on this documentation, and it uses the css position: sticky with support for position: fixed for the browsers and elements that don’t support sticky positions like tables
+with Phenix .sticky() you can create sticky elements by toggling the class name .is-sticky while you’re scrolling through the document like the header and both sidebars on this documentation, and it uses the css position: sticky with support for position: fixed for the browsers and elements that don’t support sticky positions like tables
 
 !important: you can’t use offset and into with each other, you can only increase or decrease the target position.
 
 | Option | Description | Default | Data Type |
 | --- | --- | --- | --- |
 | **active** | activation class name for the sticky elements | `**is-sticky**` | string |
-| **type** | position type for the element **\[fixed, sticky\]** | `**sticky**` | string |
-| **flow** | scroll flow direction it can be `x` or `y` | `**y**` | string |
+| **type** | position type for the element **\[fixed, sticky\]** | `**sticky**` | string |
+| **flow** | scroll flow direction it can be `x` or `y` | `**y**` | string |
 | **into** | increase target Position by \[Number\] | none | Number |
 | **offset** | decrease target Position by \[Number\] | none | Number |
 
@@ -284,7 +284,7 @@ Phenix('.targets').sticky({
 
 ## Animated Counter
 
-with Phenix .counter(options) you can animate counting of a number increases or decrease step by step to make a nice animated number counter, you can simply run the function on any element that holds a number as its content and it will work just fine, if you need more advanced options you can look at the options table below.
+with Phenix .counter(options) you can animate counting of a number increases or decrease step by step to make a nice animated number counter, you can simply run the function on any element that holds a number as its content and it will work just fine, if you need more advanced options you can look at the options table below.
 
 [Count Up](#)
 

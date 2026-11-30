@@ -17,11 +17,11 @@ Learn how to work around with Phenix Sass source code and control each piece of 
 
 ## Build Sass
 
-phenix uses node-sass to build the CSS files which uses Libsass which is built with C/C++ to compile sass files to valid CSS files you can run the build script by command line npm run phenix-sass and it will watch any changes you make to the sass files and compile them instantly to CSS files.
+phenix uses node-sass to build the CSS files which uses Libsass which is built with C/C++ to compile sass files to valid CSS files you can run the build script by command line npm run phenix-sass and it will watch any changes you make to the sass files and compile them instantly to CSS files.
 
 ## Sass Main Files
 
-in the sass directory phenix/src/sass, you will find two main files for including/excluding any module and customizing RTL/LTR options like fonts, the file named phenix.scss is for LTR version options, and the phenix-rtl.scss is for RTL version.
+in the sass directory phenix/src/sass, you will find two main files for including/excluding any module and customizing RTL/LTR options like fonts, the file named phenix.scss is for LTR version options, and the phenix-rtl.scss is for RTL version.
 
 ```html
 💼-your-project[phenix]
@@ -61,9 +61,9 @@ after learning about phenix sass and how to build it and what the main files rep
 
 ## SASS Assets
 
-assets directory holds a collection of functions and mixin and resets that build up everything else in PDS, we have the \_reset file which is built on [Normalize.css](https://necolas.github.io/normalize.css/) extended and modified for phenix,
+assets directory holds a collection of functions and mixin and resets that build up everything else in PDS, we have the \_reset file which is built on [Normalize.css](https://necolas.github.io/normalize.css/) extended and modified for phenix,
 
-and the \_selectors file you will find a collection of useful sass selectors to extend and use in your custom CSS you can learn more about these selectors and how to use them in the [SASS Selectors](/design-system/sass/sass-selectors) document.
+and the \_selectors file you will find a collection of useful sass selectors to extend and use in your custom CSS you can learn more about these selectors and how to use them in the [SASS Selectors](/design-system/sass/sass-selectors) document.
 
 ```html
 💼-your-project[phenix]
@@ -79,7 +79,7 @@ and the \_selectors file you will find a collection of useful sass selectors to 
 
 ## SASS Mixin
 
-mixin directory inside src/sass/\_assets contains a collection of helpers and functions like [responsive breakpoints](/design-system/getting-started/responsive), [logical properties](/design-system/getting-started/rtl-ltr) [utilities](/design-system/) PX to REM converter, and you can learn more about these mixin & functions in the [SASS Mixin](/design-system/sass/mixin-functions) section.
+mixin directory inside src/sass/\_assets contains a collection of helpers and functions like [responsive breakpoints](/design-system/getting-started/responsive), [logical properties](/design-system/getting-started/rtl-ltr) [utilities](/design-system/) PX to REM converter, and you can learn more about these mixin & functions in the [SASS Mixin](/design-system/sass/mixin-functions) section.
 
 ```html
 💼-your-project[phenix]
@@ -95,7 +95,7 @@ mixin directory inside src/sass/\_assets contains a collection of helpers and 
 
 ## Grid Modules
 
-grid directory contains the grid system modules such as flexbox, the main properties for creating layout and columns, and the utilities that are related and affect layout you can learn more [about layouts and grid system](/design-system/) in its document.
+grid directory contains the grid system modules such as flexbox, the main properties for creating layout and columns, and the utilities that are related and affect layout you can learn more [about layouts and grid system](/design-system/) in its document.
 
 ```html
 💼-your-project[phenix]
@@ -110,7 +110,7 @@ grid directory contains the grid system modules such as flexbox, the main proper
 
 ## Components Modules
 
-components directory contains all [components](/design-system/) modules such as [buttons,](/design-system/components/buttons) [Accordion](/design-system/js-components/accordion), [Navbar](/design-system/js-components/navbars-and-menus), Tabs, [Popup](/design-system/js-components/popup-modals), and more and each component is explained in its document.
+components directory contains all [components](/design-system/) modules such as [buttons,](/design-system/components/buttons) [Accordion](/design-system/js-components/accordion), [Navbar](/design-system/js-components/navbars-and-menus), Tabs, [Popup](/design-system/js-components/popup-modals), and more and each component is explained in its document.
 
 ```html
 💼-your-project[phenix]
@@ -122,7 +122,7 @@ components directory contains all [components](/design-system/) modules such a
 
 ## Form Controls
 
-form controls directory contains all [components](/design-system/) for controllers such as [inputs,](/design-system/forms/form-controls) [select](/design-system/forms/advanced-select), [uploader](/todo), [repeater](/todo), [validation](/design-system/forms/form-validation), etc, and each controller is explained in its document.
+form controls directory contains all [components](/design-system/) for controllers such as [inputs,](/design-system/forms/form-controls) [select](/design-system/forms/advanced-select), [uploader](/todo), [repeater](/todo), [validation](/design-system/forms/form-validation), etc, and each controller is explained in its document.
 
 ```html
 💼-your-project[phenix]
@@ -134,7 +134,7 @@ form controls directory contains all [components](/design-system/) for control
 
 ## Utility Modules
 
-utility directory contains all [helper properties modules such as margin, padding, width, height, colors,](/design-system/) etc, and each utility is explained in its document.
+utility directory contains all [helper properties modules such as margin, padding, width, height, colors,](/design-system/) etc, and each utility is explained in its document.
 
 ```html
 💼-your-project[phenix]
@@ -146,7 +146,7 @@ utility directory contains all [helper properties modules such as margin, paddi
 
 ## Integration
 
-integration directory holdout assets and integration with some plugins and CMS like [WordPress](https://phenixthemes.com/wp-docs) to make it work smoothly with Phenix Design System \[PDS\].
+integration directory holdout assets and integration with some plugins and CMS like [WordPress](https://phenixthemes.com/wp-docs) to make it work smoothly with Phenix Design System \[PDS\].
 
 ```html
 💼-your-project[phenix]

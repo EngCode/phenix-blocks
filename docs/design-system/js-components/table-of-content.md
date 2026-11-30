@@ -11,7 +11,7 @@ source_modified: 2025-01-10
 Imported from the original docs post [Table of Content](https://phenix-projects.test/blog/design-docs/table-of-content/) (last modified 2025-01-10). Check it against the current code before relying on it.
 :::
 
-Learn how to build a Table of Content component to navigate through the page content and jump to any piece of content quickly with Phenix Javascript and CSS Utilities
+Learn how to build a Table of Content component to navigate through the page content and jump to any piece of content quickly with Phenix Javascript and CSS Utilities
 
 ## Overview
 

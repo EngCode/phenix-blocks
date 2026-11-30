@@ -17,11 +17,11 @@ Phenix Design System is lightweight user-interface framework build for simple st
 
 ## Introduction
 
-Start building responsive, mobile-first web applications with Phenix Design System (Phenix DS). Similar to popular frameworks like Bootstrap and Material CSS, Phenix DS offers a lightweight user-interface framework designed for simplicity, fast execution, and optimal performance. Initially developed for personal use, Phenix DS has now been published as an open-source project for the benefit of the web community.
+Start building responsive, mobile-first web applications with Phenix Design System (Phenix DS). Similar to popular frameworks like Bootstrap and Material CSS, Phenix DS offers a lightweight user-interface framework designed for simplicity, fast execution, and optimal performance. Initially developed for personal use, Phenix DS has now been published as an open-source project for the benefit of the web community.
 
 ## Where to Start
 
-To get started with Phenix DS and understand its design patterns, it’s essential to familiarize yourself with the utility class names for [spacing](/design-system/utilities/spacing), [sizing](/design-system/utilities/sizing), [colors](/design-system/utilities/colors), and [backgrounds](/design-system/utilities/backgrounds). These utility classes allow you to customize and modify any component used in the documentation examples and builds.
+To get started with Phenix DS and understand its design patterns, it’s essential to familiarize yourself with the utility class names for [spacing](/design-system/utilities/spacing), [sizing](/design-system/utilities/sizing), [colors](/design-system/utilities/colors), and [backgrounds](/design-system/utilities/backgrounds). These utility classes allow you to customize and modify any component used in the documentation examples and builds.
 
 ## Quick Setup
 
@@ -29,7 +29,7 @@ If you want to quickly install and start using Phenix DS, you can include the co
 
 ## CDN CSS
 
-the next piece of code will load [Phenix D.S](/design-system/) Stylesheet “LTR” version from npm CDN Links you can copy it and place it into your document `<head>` tag.
+the next piece of code will load [Phenix D.S](/design-system/) Stylesheet “LTR” version from npm CDN Links you can copy it and place it into your document `<head>` tag.
 
 ```html
 <!-- Phenix CSS LTR -->
@@ -38,7 +38,7 @@ the next piece of code will load [Phenix D.S](/design-system/) Stylesheet “
 
 ## Right-to-Left (RTL)
 
-if your document language is right-to-left you can use [Phenix D.S](/design-system/) Stylesheet “RTL” version from npm CDN Links you can copy it and place it into your document `<head>` tag.
+if your document language is right-to-left you can use [Phenix D.S](/design-system/) Stylesheet “RTL” version from npm CDN Links you can copy it and place it into your document `<head>` tag.
 
 ```html
 <!-- Phenix CSS RTL -->
@@ -47,7 +47,7 @@ if your document language is right-to-left you can use [Phenix D.S](/design-sys
 
 ## Starter template
 
-when you put the CSS, and JS together your document code should look like the one below it is the most basic structure for a Responsive & SEO Friendly WebApp.
+when you put the CSS, and JS together your document code should look like the one below it is the most basic structure for a Responsive & SEO Friendly WebApp.
 
 ```html
 <!DOCTYPE html>

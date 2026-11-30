@@ -1,6 +1,6 @@
 ---
 title: "Containers"
-status: unverified
+verified: 2026-11-30
 source: https://phenix-projects.test/blog/design-docs/containers/
 source_modified: 2025-01-07
 ---
@@ -24,38 +24,24 @@ source_modified: 2025-01-07
 
 <!-- generated:end -->
 
-::: warning Unverified
-Imported from the original docs post [Containers](https://phenix-projects.test/blog/design-docs/containers/) (last modified 2025-01-07). Check it against the current code before relying on it.
-:::
-
 ## Responsive Containers
 
 Containers are a fundamental building block of Phenix Design System that contain, pad, and align your content within a given device or viewport max-width size.
 
 ## How they work
 
-Containers are the most basic layout element in Phenix and are required when using our default grid system. Containers are used to contain, pad, and (sometimes) center the content within them. While containers *can* be nested, most layouts do not require a nested container,
+Containers centre their content (`margin-inline: auto`) inside a maximum width and add horizontal padding: 15px, and 30px from 1450px wide for `.container-lg`, `.container-xl` and `.container-fluid`. A `.row` inside a container lines up with it, because the row's negative margins (half the 30px gutter) match that padding. Containers are not required by the grid, but without one a row's negative margins can overflow its parent.
 
-**Phenix comes in three different containers:**
+The classes:
 
--   `.container`, which sets a `max-width` as a standard responsive grid
--   `.container-fluid`, which is `width: 100%` at all breakpoints
--   `.container-{breakpoint}`, which is `width: 100%` until the specified breakpoint
-
-The table below illustrates how each container’s max-width compares to the original .container and .container-fluid across each breakpoint.
-
-| Containers | xSmall | Small | Medium | Large | xLarge |
-| --- | --- | --- | --- | --- | --- |
-| `.container` | 100% | 100% | 100% | 1200px | 1200px |
-| `.container-xs` | 360px | 480px | 480px | 480px | 480px |
-| `.container-sm` | 100% | 576px | 640px | 640px | 640px |
-| `.container-md` | 100% | 100% | 768px | 1024px | 1024px |
-| `.container-xl` | 100% | 100% | 100% | 100% | 1400px |
-| `.container-fluid` | 100% | 100% | 100% | 100% | 100% |
+- `.container`: up to 1200px.
+- `.container-lg` and `.container-xl` (identical): 100% up to 1100px wide screens, 97% up to 1449px, then 1400px.
+- `.container-xs`, `.container-sm`, `.container-md`: narrower fixed maximum widths that grow at a breakpoint (see the table above).
+- `.container-fluid`: always 100% wide.
 
 ## Default Container
 
-phenix default .container class is a responsive, fixed-width standard grid container, meaning its max-width has 100% until the viewport changes to the standard design grid size of 1200px with auto margin-inline and a relative position and white space padding-inline by default,
+`.container` has a `max-width` of 1200px, `margin-inline: auto`, `position: relative` and the container padding. On screens narrower than 1200px it simply fills the width.
 
 ```html
 <div class="container">
@@ -65,25 +51,25 @@ phenix default .container class is a responsive, fixed-width standard grid con
 
 ## Responsive containers
 
-Responsive containers allow you to specify a class that is 100% wide until the specified breakpoint is reached, after which we apply max widths for each of the higher breakpoints. For example, .container-xs is 100% wide to start until the xs breakpoint is reached, where it will scale up with sm, md, and xl.
+The smaller containers keep content narrow, for forms, articles or cards. `.container-xs` is at most 360px, and 480px from the small breakpoint (500px). `.container-sm` is at most 567px, and 640px from the medium breakpoint (768px). `.container-md` is at most 768px, and 1024px from the large breakpoint (1200px).
 
 ```html
 <!-- Extra Small Container -->
-<div class="container-xs">maxed width from zero</div>
+<div class="container-xs">360px, 480px from 500px wide</div>
 
 <!-- Small Container -->
-<div class="container-sm">100% wide until small breakpoint</div>
+<div class="container-sm">567px, 640px from 768px wide</div>
 
 <!-- Medium Container -->
-<div class="container-md">100% wide until medium breakpoint</div>
+<div class="container-md">768px, 1024px from 1200px wide</div>
 
 <!-- Extra Large Container -->
-<div class="container-xl">100% wide until extra large breakpoint</div>
+<div class="container-xl">100% / 97% on smaller screens, 1400px from 1450px wide</div>
 ```
 
 ## Fluid Container
 
-Use .container-fluid for a full-width container, spanning the entire width of the viewport.
+Use .container-fluid for a full-width container, spanning the entire width of the viewport.
 
 ```html
 <div class="container-fluid">

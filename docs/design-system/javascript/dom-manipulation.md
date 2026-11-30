@@ -15,15 +15,15 @@ Learn how to work around Phenix Functions and helpers, add/remove classes, get e
 
 ## What is Phenix Query
 
--   **Phenix Query** is JavaScript Objects Query Creator with Prototypes functionality that lets you [traverse](/design-system/javascript/dom-traversing) and [manipulate](/design-system/javascript/dom-manipulation), [event handling](/design-system/javascript/dom-events) HTML Elements and create interactive components like [slideshow](/design-system/js-components/carousel-slider), [tabbing panels](/design-system/js-components/tabs-panels), etc. kind of like [jQuery](https://jquery.com/) but with Typescript and Plain JS . (ES-Next)
--   **Phenix is an** Elements Selector you can use to select HTML elements with CSS Selectors or JS Object and play with it, and it will always return itself which is an object  of HTML Elements. (array)
--   **Phenix** has its collection of plugins and modules to create an amazing user interface, it almost has everything you will ever need to build a creative web app.
--   **Phenix JavaScript** can be used individually without the CSS/SASS files as a completely self-independent JavaScript Library.
--   **Phenix JavaScript** can be merged and work side by side with any other JavaScript framework like `vue, react, angular`, etc.
+-   **Phenix Query** is JavaScript Objects Query Creator with Prototypes functionality that lets you [traverse](/design-system/javascript/dom-traversing) and [manipulate](/design-system/javascript/dom-manipulation), [event handling](/design-system/javascript/dom-events) HTML Elements and create interactive components like [slideshow](/design-system/js-components/carousel-slider), [tabbing panels](/design-system/js-components/tabs-panels), etc. kind of like [jQuery](https://jquery.com/) but with Typescript and Plain JS . (ES-Next)
+-   **Phenix is an** Elements Selector you can use to select HTML elements with CSS Selectors or JS Object and play with it, and it will always return itself which is an object  of HTML Elements. (array)
+-   **Phenix** has its collection of plugins and modules to create an amazing user interface, it almost has everything you will ever need to build a creative web app.
+-   **Phenix JavaScript** can be used individually without the CSS/SASS files as a completely self-independent JavaScript Library.
+-   **Phenix JavaScript** can be merged and work side by side with any other JavaScript framework like `vue, react, angular`, etc.
 
 ## DOM Ready
 
-The .ready() function in Phenix executes the code only when the DOM (Document object model) is fully loaded, It is an inbuilt function in Phenix. It can fire before loading all images, etc. but only when the DOM is ready, The code inserted betweenPhenix(document).ready() is executed only when the page is ready for JavaScript code to execute.
+The .ready() function in Phenix executes the code only when the DOM (Document object model) is fully loaded, It is an inbuilt function in Phenix. It can fire before loading all images, etc. but only when the DOM is ready, The code inserted betweenPhenix(document).ready() is executed only when the page is ready for JavaScript code to execute.
 
 ```js
 //====> Check for Document Loading <====//
@@ -35,7 +35,7 @@ Phenix(document).ready((event:any) => {
 
 ## DOM Selecting
 
-Phenix can be used as an element selector and will return a collection\[object\] of HTML Elements for you to loop through and play with them, and it can accept any [DOM](https://www.w3schools.com/js/js_htmldom.asp) & [CSS Selector](https://www.w3schools.com/cssref/css_selectors.asp), once you select elements with Phenix you can use any of its Prototypes [functions](/design-system/) and [plugins](/design-system/).
+Phenix can be used as an element selector and will return a collection\[object\] of HTML Elements for you to loop through and play with them, and it can accept any [DOM](https://www.w3schools.com/js/js_htmldom.asp) & [CSS Selector](https://www.w3schools.com/cssref/css_selectors.asp), once you select elements with Phenix you can use any of its Prototypes [functions](/design-system/) and [plugins](/design-system/).
 
 ```js
 //====> Select Elements [Object] <====//
@@ -71,7 +71,7 @@ Phenix('.some-list li').toggleClass('className');
 
 ## Set CSS
 
-with Phenix .css(style-object, clear:boolean) the function you can add/set multiple inline CSS properties to a group of matched selected elements, and you can learn how to use it from the example below, and it has an optional parameter to clear the elements inline-style before setting the new CSS.
+with Phenix .css(style-object, clear:boolean) the function you can add/set multiple inline CSS properties to a group of matched selected elements, and you can learn how to use it from the example below, and it has an optional parameter to clear the elements inline-style before setting the new CSS.
 
 ```js
 //====> set multiple inline css <====//
@@ -88,7 +88,7 @@ Phenix('.dom-element').css({
 
 ## Get CSS
 
-with .getCSS(property, pseudo) you can get the css value of a specific HTML element and you can get all the Computed styles of the element or target specific property or pseudo-elements, and it will return the value of the css as an object for all and string value for the targeted property, you can learn how to use it from the example below.
+with .getCSS(property, pseudo) you can get the css value of a specific HTML element and you can get all the Computed styles of the element or target specific property or pseudo-elements, and it will return the value of the css as an object for all and string value for the targeted property, you can learn how to use it from the example below.
 
 ```js
 //====> Get Element All CSS Information <====//
@@ -103,7 +103,7 @@ let pseudo = Phenix(element).getCss("display", ":before");
 
 ## Set Attributes
 
-with Phenix .setAttributes(attr…) the function you can add/set multiple attributes to a group of matched selected elements, and you can learn how to use it from the example below.
+with Phenix .setAttributes(attr…) the function you can add/set multiple attributes to a group of matched selected elements, and you can learn how to use it from the example below.
 
 ```js
 //====> set multiple Attributes to multiple elements <====//
@@ -116,7 +116,7 @@ Phenix('.links').setAttributes({
 
 ## Insert Elements
 
-with Phenix .insert(postion, html) you can create HTML elements or move from their place and insert it in another place hooked up to another element and insert it after the element or before the element or as first children of the element or even the last children of the element.
+with Phenix .insert(postion, html) you can create HTML elements or move from their place and insert it in another place hooked up to another element and insert it after the element or before the element or as first children of the element or even the last children of the element.
 
 ```js
 //====> Create HTML String Element <====//

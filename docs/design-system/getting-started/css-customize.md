@@ -17,7 +17,7 @@ Learn how to customize Phenix design style by CSS variables, it uses a group of 
 
 ## Document Options
 
-you may want to start with customizing the document properties like background and REM base size through all [responsive breakpoints](/design-system/getting-started/responsive) and direction options if you need to change the document directions in any specific case,
+you may want to start with customizing the document properties like background and REM base size through all [responsive breakpoints](/design-system/getting-started/responsive) and direction options if you need to change the document directions in any specific case,
 
 ```css
 :root {
@@ -40,7 +40,7 @@ you may want to start with customizing the document properties like background a
 
 ## Font Options
 
-font CSS properties let you identify a primary font for headlines and secondary font for document text and those custom CSS properties used across Phenix [layout](/design-system/) and [components](/design-system/), here is a list of the options available for [typography](/design-system/content/typography) :
+font CSS properties let you identify a primary font for headlines and secondary font for document text and those custom CSS properties used across Phenix [layout](/design-system/) and [components](/design-system/), here is a list of the options available for [typography](/design-system/content/typography) :
 
 ```css
 :root {
@@ -67,7 +67,7 @@ font CSS properties let you identify a primary font for headlines and secondary 
 
 ## Main Colors
 
-in the next custom CSS properties you will find a primary & secondary color to make phenix fit your brand style, which is used across Phenix [layout](/design-system/), [components](/design-system/), [utilities](/design-system/)
+in the next custom CSS properties you will find a primary & secondary color to make phenix fit your brand style, which is used across Phenix [layout](/design-system/), [components](/design-system/), [utilities](/design-system/)
 
 ```css
 :root {
@@ -98,7 +98,7 @@ in the next custom CSS properties you will find a primary & secondary color to m
 
 ## Typography Colors
 
-in the next custom CSS properties you will find the text and typography colors, which are used across Phenix [layout](/design-system/), [components](/design-system/), [](http://utlitlies/)[utilities](/design-system/), and [typography](/design-system/content/typography)
+in the next custom CSS properties you will find the text and typography colors, which are used across Phenix [layout](/design-system/), [components](/design-system/), [](http://utlitlies/)[utilities](/design-system/), and [typography](/design-system/content/typography)
 
 ```css
 :root {
@@ -112,7 +112,7 @@ in the next custom CSS properties you will find the text and typography colors, 
 
 ## Assets Colors
 
-in the next custom CSS properties you will find assets and status colors to customize with your design concept, which take effect on [layout](/design-system/), [components](/design-system/), [utilities](/design-system/), etc.
+in the next custom CSS properties you will find assets and status colors to customize with your design concept, which take effect on [layout](/design-system/), [components](/design-system/), [utilities](/design-system/), etc.
 
 ```css
 :root {
@@ -138,7 +138,7 @@ in the next custom CSS properties you will find assets and status colors to cust
 
 ## Brands Colors
 
-in the next custom CSS properties you will find the top famous brands’ colors to customize with your design concept, which takes effect on [layout](/design-system/), [components](/design-system/), [utilities](/design-system/), etc.
+in the next custom CSS properties you will find the top famous brands’ colors to customize with your design concept, which takes effect on [layout](/design-system/), [components](/design-system/), [utilities](/design-system/), etc.
 
 ```css
 :root {

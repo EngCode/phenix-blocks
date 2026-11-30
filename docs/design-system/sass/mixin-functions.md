@@ -13,11 +13,11 @@ Imported from the original docs post [Mixin & Functions](https://phenix-projects
 
 ## SASS Mixin
 
-Learn how to work around [Phenix Sass](/design-system/sass/sass-overview) Mixin, which is a collection of sass functionality to create different stuff compatible with [phenix and old browsers](/design-system/getting-started/compatibility) like [responsive breakpoints](/design-system/getting-started/responsive), [logical properties](/design-system/getting-started/rtl-ltr), PX to REM Converter, etc.
+Learn how to work around [Phenix Sass](/design-system/sass/sass-overview) Mixin, which is a collection of sass functionality to create different stuff compatible with [phenix and old browsers](/design-system/getting-started/compatibility) like [responsive breakpoints](/design-system/getting-started/responsive), [logical properties](/design-system/getting-started/rtl-ltr), PX to REM Converter, etc.
 
 ## Overview
 
-sass mixin is divided into each function as a separate module and it all goes into src/sass/assets/\_mixin.scss file you can include each function/mixin individually or all together as in phenix.scss and phenix-rtl.scss sass main files and as mentioned above the mixin is core modules to build different stuff that has [compatibility with old browsers](/design-system/getting-started/compatibility) such as [logical properties](/design-system/getting-started/rtl-ltr) etc.
+sass mixin is divided into each function as a separate module and it all goes into src/sass/assets/\_mixin.scss file you can include each function/mixin individually or all together as in phenix.scss and phenix-rtl.scss sass main files and as mentioned above the mixin is core modules to build different stuff that has [compatibility with old browsers](/design-system/getting-started/compatibility) such as [logical properties](/design-system/getting-started/rtl-ltr) etc.
 
 ```css
 💼-your-project[phenix]
@@ -30,9 +30,9 @@ sass mixin is divided into each function as a separate module and it all goes in
 
 ## Breakpoints
 
-the breakpoints mixin are a collection of mixin to create media query breakpoints for [multiple screen sizes](/design-system/getting-started/responsive) that match phenix [responsive layout](/design-system/) and [utilities](/design-system/), [components](/design-system/), etc.
+the breakpoints mixin are a collection of mixin to create media query breakpoints for [multiple screen sizes](/design-system/getting-started/responsive) that match phenix [responsive layout](/design-system/) and [utilities](/design-system/), [components](/design-system/), etc.
 
-and each screen size has a start point as minimum width and an end point as the maximum width and toggle the by adding the parameter “down” to the mixin function [you can learn more about Breakpoints in Responsive Section](/design-system/getting-started/responsive).
+and each screen size has a start point as minimum width and an end point as the maximum width and toggle the by adding the parameter “down” to the mixin function [you can learn more about Breakpoints in Responsive Section](/design-system/getting-started/responsive).
 
 ```css
 /*====> Extra Small [0 => 480]px Screens Media Query <====*/
@@ -102,7 +102,7 @@ utility repeater is a simple mixin to create multiple classes with increasing va
 
 ## REM Calculator
 
-REM Calculator function converts pixels to the CSS unit REM value based on the default font size of the document which in phenix is based on [rem CSS variables](/design-system/getting-started/css-customize), you can use it to set values with pixels and it will always return a rem value, you can use it like the example below.
+REM Calculator function converts pixels to the CSS unit REM value based on the default font size of the document which in phenix is based on [rem CSS variables](/design-system/getting-started/css-customize), you can use it to set values with pixels and it will always return a rem value, you can use it like the example below.
 
 ```css
 /*==== Basic Usage ====*/
@@ -122,7 +122,7 @@ REM($px_size, $rem_base);
 
 ## Logical Margin
 
-logical margin is a mixin that let you set a CSS Logical margin block and inline, you have margin\_block($value, $position); to set margin vertically to any element, we have margin\_inline($value, $position); to set margin horizontally to any element, and you can learn more from the example below
+logical margin is a mixin that let you set a CSS Logical margin block and inline, you have margin\_block($value, $position); to set margin vertically to any element, we have margin\_inline($value, $position); to set margin horizontally to any element, and you can learn more from the example below
 
 ```css
 /*==== Set Margin Top and Bottom Logically ====*/
@@ -160,7 +160,7 @@ logical margin is a mixin that let you set a CSS Logical margin block and inline
 
 ## Logical Padding
 
-logical padding is a mixin that let you set a CSS Logical padding block and inline, you have padding\_block($value, $position); to set padding vertically to any element, we have padding\_inline($value, $position); to set padding horizontally to any element, and you can learn more from the example below
+logical padding is a mixin that let you set a CSS Logical padding block and inline, you have padding\_block($value, $position); to set padding vertically to any element, we have padding\_inline($value, $position); to set padding horizontally to any element, and you can learn more from the example below
 
 ```css
 /*==== Set Padding Top and Bottom Logically ====*/

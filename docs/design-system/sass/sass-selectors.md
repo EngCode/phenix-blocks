@@ -13,15 +13,15 @@ Imported from the original docs post [Sass Selectors](https://phenix-projects.te
 
 ## SASS Variables
 
-Learn how to work around Phenix Sass variables to build and customize dynamic layout and style which mainly take effect on the [document flow](/design-system/getting-started/rtl-ltr).
+Learn how to work around Phenix Sass variables to build and customize dynamic layout and style which mainly take effect on the [document flow](/design-system/getting-started/rtl-ltr).
 
 ## Overview
 
-phenix has only a little collection of variables that help write custom css/sass code that acts dynamically with page flow direction RTL, and LTR these variables exist to support old browsers, and fact that phenix has a version for each you can learn more about that in [Compatibility](/design-system/getting-started/compatibility), [RTL/LTR](/design-system/getting-started/rtl-ltr), [SASS Overview](/design-system/sass/sass-overview) documents
+phenix has only a little collection of variables that help write custom css/sass code that acts dynamically with page flow direction RTL, and LTR these variables exist to support old browsers, and fact that phenix has a version for each you can learn more about that in [Compatibility](/design-system/getting-started/compatibility), [RTL/LTR](/design-system/getting-started/rtl-ltr), [SASS Overview](/design-system/sass/sass-overview) documents
 
 ## Page Direction
 
-first, we have the $direction variable which represents the current page direction in phenix.scss the value should be ltr and in phenix-rtl.scss the value should be rtl, in the next code you can learn multiple cases of using that variable
+first, we have the $direction variable which represents the current page direction in phenix.scss the value should be ltr and in phenix-rtl.scss the value should be rtl, in the next code you can learn multiple cases of using that variable
 
 ```css
 /*====> Set Current Page Direction [ltr] to any Element <====*/
@@ -35,7 +35,7 @@ first, we have the $direction variable which represents the current page direc
 
 ## Reverse Direction
 
-and another variable $direction-reverse which represents the current page direction reverse value in phenix.scss the value should be rtl and in phenix-rtl.scss the value should be ltr, in the next code you can learn multiple cases of using that variable
+and another variable $direction-reverse which represents the current page direction reverse value in phenix.scss the value should be rtl and in phenix-rtl.scss the value should be ltr, in the next code you can learn multiple cases of using that variable
 
 ```css
 /*====> Set Reversed Page Direction [rtl] to any Element <====*/
@@ -49,7 +49,7 @@ and another variable $direction-reverse which represents the current page dire
 
 ## Direction Start
 
-and we have $direction-start which represents the current page direction start point value in phenix.scss the value should be left and in phenix-rtl.scss the value should be right, in the next code you can learn multiple cases of using that variable
+and we have $direction-start which represents the current page direction start point value in phenix.scss the value should be left and in phenix-rtl.scss the value should be right, in the next code you can learn multiple cases of using that variable
 
 ```css
 /*====> Set float as Current Page Direction [ltr] Start Point [left] <====*/
@@ -81,7 +81,7 @@ finally, we have $direction-end which represents the current page direction endp
 
 ## Breakpoints
 
-breakpoints variables help to define the start and the end point of screens size and it used only for creating media query [mixin](/design-system/sass/mixin-functions) which you can learn more about it in [Mixin and Functions](/design-system/sass/mixin-functions) document, and these variables exist in ./sass/assets/mixin/\_breakpoints.scss, where you can modify it.
+breakpoints variables help to define the start and the end point of screens size and it used only for creating media query [mixin](/design-system/sass/mixin-functions) which you can learn more about it in [Mixin and Functions](/design-system/sass/mixin-functions) document, and these variables exist in ./sass/assets/mixin/\_breakpoints.scss, where you can modify it.
 
 ```css
 /*==== Small Screens Points ====*/

@@ -17,14 +17,14 @@ Learn how to build a time/date countdown with the Phenix timer Javascript plugin
 
 ## Overview
 
-Phenix date counter is a js plugin that lets you create an event date, countdown, and create a stopwatch for anything that needs to, the use of the plugin is simple you define a container for the date/time elements then you set a date and time with a valid time/date string format to count, and when you build a timer component you need to keep in mind :
+Phenix date counter is a js plugin that lets you create an event date, countdown, and create a stopwatch for anything that needs to, the use of the plugin is simple you define a container for the date/time elements then you set a date and time with a valid time/date string format to count, and when you build a timer component you need to keep in mind :
 
 -   **the timer**: have a specific HTML markup, and it’s built dynamically through the javascript inside your timer container.
 -   **the timer**: doesn’t have any specific CSS style is up to you, to style the component as you see fit in your design.
 -   **markup**: can be built manually if you need to, just remember to use the plugin classes to define each unit of the timer.
--   **the date**: is only required when using the timer in `countdown` mode, and the `stopwatch` can work fine with the time format.
--   **the time**: is only required when using the timer in `stopwatch` mode, and it only accepts a string time format `hh:mm:ss`.
--   **the date**: can be in any valid string date format, and also it converts the `MM/DD/YY` to `MM-DD-YY` and `MM-DD-YYYY` to `YYYY-MM-DD` to convert the date to an EcmaScript valid date.
+-   **the date**: is only required when using the timer in `countdown` mode, and the `stopwatch` can work fine with the time format.
+-   **the time**: is only required when using the timer in `stopwatch` mode, and it only accepts a string time format `hh:mm:ss`.
+-   **the date**: can be in any valid string date format, and also it converts the `MM/DD/YY` to `MM-DD-YY` and `MM-DD-YYYY` to `YYYY-MM-DD` to convert the date to an EcmaScript valid date.
 
 [HTML](#tab-1) [Javascript](#tab-2)
 
@@ -50,7 +50,7 @@ Phenix('.timer-demo').timer({
 
 ## Countdown Timer
 
-with Phenix .timer(options) you can build a Date and Time countdown Component, you can see an example below for the timer, and you can use the code to build one and style it as you like.
+with Phenix .timer(options) you can build a Date and Time countdown Component, you can see an example below for the timer, and you can use the code to build one and style it as you like.
 
 [HTML](#tab-3) [Javascript](#tab-4)
 
@@ -72,7 +72,7 @@ Phenix('.timer-demo').timer();
 
 ## Stopwatch Timer
 
-with Phenix .timer(options) you can build a Timer stopwatch Component, you can see an example below for the timer, and you can use the code to build one and style it as you like.
+with Phenix .timer(options) you can build a Timer stopwatch Component, you can see an example below for the timer, and you can use the code to build one and style it as you like.
 
 [HTML](#tab-5) [Javascript](#tab-6)
 
@@ -118,9 +118,9 @@ in the table and the code below, you will find the plugin options and an example
 
 | Option | Description | Default | Data Type |
 | --- | --- | --- | --- |
-| **type** | the type of timer \[`countdown`, `stopwatch`\] | countdown | string |
-| **date** | the date value in string date format `mm-dd-yy` | `none` | date string |
-| **time** | the time value in string time format `hh:mm:ss` | none | time string |
+| **type** | the type of timer \[`countdown`, `stopwatch`\] | countdown | string |
+| **date** | the date value in string date format `mm-dd-yy` | `none` | date string |
+| **time** | the time value in string time format `hh:mm:ss` | none | time string |
 | **message** | the message to display when the timer is finished | “Time is up.” | string |
-| **events** | the timer fires two events `"timerStart"` when it starts counting and `"timerEnd"` when it ends. | `none` | event |
+| **events** | the timer fires two events `"timerStart"` when it starts counting and `"timerEnd"` when it ends. | `none` | event |
 | **lazyloading** | start the timer only when the user arrives at its location. | false | boolean |

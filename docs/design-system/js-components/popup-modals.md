@@ -17,10 +17,10 @@ Learn how to build a popup modal with phenix javascript modals plugin and css ut
 
 Before getting started with Phenix popup component, be sure to keep in mind a few rules :
 
--   Modals are built with HTML, CSS, and JavaScript. They’re positioned over everything else in the document and remove scroll from the `<body>` so that modal content scrolls instead.
+-   Modals are built with HTML, CSS, and JavaScript. They’re positioned over everything else in the document and remove scroll from the `<body>` so that modal content scrolls instead.
 -   Clicking on the modal `“backdrop”` will automatically close the modal.
 -   Popups only supports one modal window at a time any modal opens it closes any other existing modal.
--   Modals use `position: fixed`, which can sometimes be a bit particular about its rendering. Whenever possible, place your modal HTML in a top-level position to avoid potential interference from other elements. You’ll likely run into issues when nesting a `modal` within another fixed element.
+-   Modals use `position: fixed`, which can sometimes be a bit particular about its rendering. Whenever possible, place your modal HTML in a top-level position to avoid potential interference from other elements. You’ll likely run into issues when nesting a `modal` within another fixed element.
 -   every thing begins with `.px-modal` the modal behavior and its triggers of every kind and it most have an id attribute.
 -   `.px-modal` is `flexbox` which let you use the [grid system utilities](/design-system/) to align or resize your `.modal-content`
 
@@ -277,6 +277,6 @@ Phenix('.px-modal').on('modal-hidden', event => {
 | ``` `` `showon` `` ``` | Show the Modal when the ‘#target’ is in View-Point | `` `false` `` | ````` ```` ``` `` `selector` `` ``` ```` ````` |
 | `` `timeout` `` | Delay the Modal from showing work for \[`hash_url`, `onload`\] only | `` `0` `` | ````` ```` ``` `` `number` `` ``` ```` ````` |
 | `data-group` | added to thumbnail trigger for showing a group of media inside lightbox modal. | `none` | `attribute` |
-| `data-media` | added to thumbnail trigger to define the type of media to play if its `video` or `embed` or `image`. | `image` | `attribute` |
+| `data-media` | added to thumbnail trigger to define the type of media to play if its `video` or `embed` or `image`. | `image` | `attribute` |
 
 Note : ( —— ) refer to the same value as the column before.

@@ -15,11 +15,11 @@ Learn how to work around with Phenix Query DOM Traversing to move from one eleme
 
 ## What is Phenix Query
 
--   **Phenix Query** is JavaScript Objects Query Creator with Prototypes functionality that lets you [traverse](/design-system/javascript/dom-traversing) and [manipulate](/design-system/javascript/dom-manipulation), [event handling](/design-system/javascript/dom-events) HTML Elements and create interactive components like [slideshow](/design-system/js-components/carousel-slider), [tabbing panels](/design-system/js-components/tabs-panels), etc. kind of like [jQuery](https://jquery.com/) but with Typescript and Plain JS . (ES-Next)
--   **Phenix is an** Elements Selector you can use to select HTML elements with CSS Selectors or JS Object and play with it, and it will always return itself which is an object  of HTML Elements. (array)
--   **Phenix** has its collection of plugins and modules to create an amazing user interface, it almost has everything you will ever need to build a creative web app.
--   **Phenix JavaScript** can be used individually without the CSS/SASS files as a completely self-independent JavaScript Library.
--   **Phenix JavaScript** can be merged and work side by side with any other JavaScript framework like `vue, react, angular`, etc.
+-   **Phenix Query** is JavaScript Objects Query Creator with Prototypes functionality that lets you [traverse](/design-system/javascript/dom-traversing) and [manipulate](/design-system/javascript/dom-manipulation), [event handling](/design-system/javascript/dom-events) HTML Elements and create interactive components like [slideshow](/design-system/js-components/carousel-slider), [tabbing panels](/design-system/js-components/tabs-panels), etc. kind of like [jQuery](https://jquery.com/) but with Typescript and Plain JS . (ES-Next)
+-   **Phenix is an** Elements Selector you can use to select HTML elements with CSS Selectors or JS Object and play with it, and it will always return itself which is an object  of HTML Elements. (array)
+-   **Phenix** has its collection of plugins and modules to create an amazing user interface, it almost has everything you will ever need to build a creative web app.
+-   **Phenix JavaScript** can be used individually without the CSS/SASS files as a completely self-independent JavaScript Library.
+-   **Phenix JavaScript** can be merged and work side by side with any other JavaScript framework like `vue, react, angular`, etc.
 
 ## Get Ancestor
 
@@ -35,7 +35,7 @@ Phenix(element).ancestor('.target-name');
 
 ## Get Siblings
 
-with Phenix .siblings(target) you can select the current element siblings that match your target selector, it will loop through the element siblings and check all of them for a matched element, and it returns an Array of HTML Elements, you can learn how to use it in the example below.
+with Phenix .siblings(target) you can select the current element siblings that match your target selector, it will loop through the element siblings and check all of them for a matched element, and it returns an Array of HTML Elements, you can learn how to use it in the example below.
 
 ```js
 //====> Get All Siblings of Element <====//
@@ -47,7 +47,7 @@ Phenix(element).siblings('.target-name');
 
 ## Get Next Siblings
 
-with Phenix .next(target, all) you can select the current element, and the next siblings that match your target selector, it will loop through the element’s next siblings and check all of them for a matched element, and you can learn how to use it in the example below.
+with Phenix .next(target, all) you can select the current element, and the next siblings that match your target selector, it will loop through the element’s next siblings and check all of them for a matched element, and you can learn how to use it in the example below.
 
 ```js
 //====> Get the Next Sibling of Element <====//
@@ -65,7 +65,7 @@ Phenix(element).next('.target-name', true);
 
 ## Get Previous Siblings
 
-with Phenix .prev(target, all) you can select the current element siblings that match your target selector, it will loop through the element siblings and check all of them for a matched element, and it returns an Array of HTML Elements, you can learn how to use it in the example below.
+with Phenix .prev(target, all) you can select the current element siblings that match your target selector, it will loop through the element siblings and check all of them for a matched element, and it returns an Array of HTML Elements, you can learn how to use it in the example below.
 
 ```js
 //====> Get the Previous Sibling of Element <====//
@@ -83,7 +83,7 @@ Phenix(element).prev('.target-name', true);
 
 ## Get Children’s
 
-with Phenix .child(target) you can select the current element direct children that matches your target selector, it will loop through the element children’s and check all of them for a matched element, and it returns an Array of HTML Elements, you can learn how to use it in the example below.
+with Phenix .child(target) you can select the current element direct children that matches your target selector, it will loop through the element children’s and check all of them for a matched element, and it returns an Array of HTML Elements, you can learn how to use it in the example below.
 
 ```js
 //====> Get the Direct Children's of Element <====//

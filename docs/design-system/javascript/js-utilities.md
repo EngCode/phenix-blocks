@@ -18,7 +18,7 @@ Phenix(document).utilities({type: 'form, other'}); // only some groups
 
 | Group | What it does |
 |---|---|
-| `form` | clears a field's placeholder while it has focus; the [form repeater](#form-repeater); `.px-rating` controls. (The `.px-form` wrapper is broken, see [Form Controls](/design-system/forms/form-controls).) |
+| `form` | clears a field's placeholder while it has focus; the [form repeater](#form-repeater); `.px-rating` controls; the [`.px-form` wrapper](/design-system/forms/form-controls#form-wrapper) |
 | `other` | the `.remove-item` [remove button](/design-system/components/alerts#dismissible-alerts); `.px-counter` [counters](/design-system/javascript/ui-effects#animated-counter); the `+`/`−` buttons of `.px-counter-input` number fields (`.increase-btn`, `.decrease-btn`, with `min`, `max` and `data-step`); gives the first content element the id `to-top-hook` |
 | `icons` | copies `data-icon` of an `.icons-list` to its items ([Lists](/design-system/content/list-components#icon-lists)) |
 | `seo` | adds a hidden `<h1>` with the page title if the page has none; gives images without `width` their parent's width and images without `alt` their file name; gives links and buttons without `title` / `aria-label` their text; builds the [table of content](/design-system/js-components/table-of-content) |

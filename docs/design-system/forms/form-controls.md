@@ -154,8 +154,16 @@ Tracked as PB-168.
 }
 ```
 
-::: warning Known issue
-The old docs describe a `.px-form` (or `.form-ui`) wrapper that adds `.form-control` to every control inside it, with `data-size` for the size. The script for it currently fails (its selector is invalid), so the controls stay unstyled and the rest of `utilities()` stops on that page. Add `.form-control` to each control instead.
+## Form wrapper
 
-Tracked as PB-150.
-:::
+When you can't add classes to each control (for example in forms printed by another plugin), put `.px-form` (or `.form-ui`) on a wrapper. `utilities()` (run on every page) adds `.form-control` to every `input`, `select` and `textarea` inside it, except submit, button, radio, checkbox and hidden inputs and controls that already have `.btn` or `.form-control`. `data-size` on the wrapper adds that size class to each of them.
+
+```html
+<form class="px-form" data-size="small">
+    <input type="text" name="name">
+    <select name="topic">…</select>
+    <button class="btn primary small">Send</button>
+</form>
+```
+
+Before 2.0.0-alpha.2 this did not work: an invalid selector stopped the script (PB-150).

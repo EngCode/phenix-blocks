@@ -27,7 +27,8 @@
     "docs:ref": "node scripts/docs/generate-reference.mjs",
     "docs:dev": "vitepress dev docs",
     "docs:build": "npm run docs:ref && vitepress build docs",
-    "docs:preview": "vitepress preview docs"
+    "docs:preview": "vitepress preview docs",
+    "docs:check": "node scripts/docs/generate-reference.mjs --check"
   },
   "devDependencies": {
     "@wordpress/scripts": "^30.0.0",

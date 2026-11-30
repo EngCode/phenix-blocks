@@ -52,6 +52,9 @@ jobs:
       - name: Icon lists match the fonts
         if: hashFiles('scripts/build-icon-json.mjs') != ''
         run: npm run icons -- --check
+      - name: Docs cover every block, option, hook and control, and the generated parts are current
+        if: hashFiles('scripts/docs/generate-reference.mjs') != ''
+        run: npm run docs:check
       - name: Full build
         run: npm run build
       - name: Built assets are committed

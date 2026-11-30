@@ -1,0 +1,65 @@
+/*==== Custom Fields (Data Manager meta boxes on post and term screens) ====*/
+//===> The field markup still uses Phenix class names; these rules give it a native WordPress look <===//
+//===> without loading Phenix on admin screens. Scoped to .pds-ui.pds-fields only. <===//
+.pds-ui.pds-fields {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--pds-space-3);
+    font-family: var(--pds-font);
+    color: var(--pds-color-text);
+
+    //===> One field per row <===//
+    > .col {flex: 0 0 100%; max-width: 100%; box-sizing: border-box;}
+
+    //===> Labels <===//
+    label, .fs-14, .fs-12 {display: block; margin: 0 0 var(--pds-space-1); font-size: var(--pds-font-size); font-weight: 600;}
+
+    //===> Inputs <===//
+    .form-control {
+        width: 100%;
+        max-width: 100%;
+        min-height: 36px;
+        margin: 0;
+        padding: 0 var(--pds-space-2);
+        font-size: var(--pds-font-size);
+        border: 1px solid var(--pds-color-border);
+        border-radius: var(--pds-radius);
+        background: var(--pds-color-surface);
+        box-sizing: border-box;
+        &:focus {border-color: var(--pds-color-primary); box-shadow: 0 0 0 1px var(--pds-color-primary); outline: none;}
+    }
+    textarea.form-control {min-height: 80px; padding: var(--pds-space-2);}
+
+    //===> Media uploader row <===//
+    .px-custom-uploader {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--pds-space-2);
+        padding: var(--pds-space-2) var(--pds-space-3);
+        border: 1px solid var(--pds-color-border);
+        border-radius: var(--pds-radius);
+        background: var(--pds-color-surface);
+        .input-value {overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--pds-color-muted);}
+    }
+
+    //===> Buttons (uploader, repeater) <===//
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        min-height: 32px;
+        padding: 0 var(--pds-space-3);
+        font-size: var(--pds-font-size);
+        color: var(--pds-color-primary);
+        background: transparent;
+        border: 1px solid var(--pds-color-primary);
+        border-radius: var(--pds-radius);
+        cursor: pointer;
+        &:hover {color: var(--pds-color-primary-darker); border-color: var(--pds-color-primary-darker);}
+    }
+
+    //===> Repeater <===//
+    .px-repeater-items {padding: var(--pds-space-3); border: 1px solid var(--pds-color-border); border-radius: var(--pds-radius);}
+    .px-form-repeater-fields {display: flex; align-items: stretch; gap: var(--pds-space-2); margin-bottom: var(--pds-space-2);}
+    .px-repeater-sub-field {flex: 1 1 0; min-width: 0;}
+}

@@ -235,7 +235,8 @@ if (!function_exists('pds_metabox_create')) :
                 $output .= '<div class="col col-12 '.$metabox["type"].'-field">'.$field_html.'</div>';
             }
 
-            return $output;
+            //===> .pds-ui.pds-fields: styled by pds-admin.css, so admin screens need no Phenix CSS <===//
+            return '<div class="pds-ui pds-fields">'.$output.'</div>';
         };
     endif;
 

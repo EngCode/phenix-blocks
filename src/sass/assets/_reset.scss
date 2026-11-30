@@ -254,41 +254,7 @@ dl {
     }
 }
 
-/*==== Reset Classes ====*/
-.reset-all  {all: unset;}
-.no-border  {border: 0 none;}
-.reset-list {@extend %reset-list;}
-.reset-block, .reset {@extend %reset-space;}
-[class*="fa-"]::before {vertical-align: middle;}
-
-.reset-button {
-    height: auto;
-    border: 0 none;
-    text-align: inherit;
-    background-color: transparent;
-}
-
-.reset-input {
-    border: 0 none;
-    background-color: transparent;
-    &:focus {
-        outline: none;
-        border: 0 none;
-    }
-}
-
-.input-inherit {
-    color: inherit;
-    height: inherit;
-    font-size: inherit;
-}
-
-.reset-appearance {
-    -webkit-appearance: none!important;
-       -moz-appearance: none!important;
-            appearance: none!important;
-    &[type=number] {-moz-appearance: textfield!important;-webkit-appearance: textfield!important;appearance: textfield!important;}
-}
+@import 'reset-classes'; //===> also used by the admin build (pds-phenix-ui.scss) <===//
 
 /*==== CSS Multi-Page Transition ====*/
 @view-transition {

@@ -93,7 +93,6 @@
     
             //===> General Settings <===//
             array('pds_gfonts', 'pds-admin', true),
-            array('pds_admin_style', 'pds-admin', true),
             array('pds_template_parts', 'pds-general', true),
             array('pds_fonts', 'pds-admin', true),
             array('pds_icon_font', 'pds-admin', true),

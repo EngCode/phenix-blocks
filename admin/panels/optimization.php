@@ -98,8 +98,8 @@
                         <!-- Loading Type -->
                         <div class="col">
                             <select id="pds_loading_type" name="pds_loading[type]" value="<?php echo esc_attr( $loadingOptions["type"] ); ?>" class="mb-20 px-select form-control small radius-sm">
-                                <option value="image">Image</option>
-                                <option value="code">Custom Code</option>
+                                <option value="image" <?php selected(isset($loadingOptions["type"]) ? $loadingOptions["type"] : 'image', 'image'); ?>>Image</option>
+                                <option value="code" <?php selected(isset($loadingOptions["type"]) ? $loadingOptions["type"] : 'image', 'code'); ?>>Custom Code</option>
                             </select>
                         </div>
                         <!-- Image Uploader -->

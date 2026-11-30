@@ -11,6 +11,8 @@ The full list of changes is in the [changelog](/changelog). The points that matt
 - **Removed:** the Documentation admin page, the CDN option, the login restyle, the post duplicator, the bundled three.js (the 3D viewer needs an add-on), the core-blocks remover and the "Admin UI Style" option. Stored option values stay in the database unused.
 - **Admin and editor styles:** Phenix CSS loads only on the front end and in the editor canvas. The plugin's own admin UI uses its own scoped stylesheets.
 - **Updates:** 2.x updates itself from GitHub releases; 1.x sites are only offered 1.x releases and never jump to 2.x.
+- **Data Manager > Remove All Posts** is for administrators only and moves the posts to the trash; "Delete permanently" skips the trash. Before 2.0.0-alpha.2 and 1.5.10, any user who could delete posts (authors too) could permanently delete every post of a type.
+- **Custom Code block:** users without `unfiltered_html` can no longer save new JavaScript in it.
 
 ## Removed in v2
 

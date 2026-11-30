@@ -33,3 +33,60 @@ function px_custom_code_render($block_attributes, $content) {
     $markup  .= $blockOutput;
     return "{$markup}";
 }
+
+//==== Save Guard: only users with unfiltered_html can add or change JavaScript ====//
+if (!function_exists('pds_custom_code_js_list')) :
+    /**
+     * Collect the code of every Custom Code block of the JavaScript type in parsed blocks.
+     * @since Phenix Blocks 2.0.0-alpha.2
+     * @return array
+    */
+    function pds_custom_code_js_list($blocks, $list = array()) {
+        foreach ($blocks as $block) {
+            if ($block['blockName'] === 'phenix/custom-code' && ($block['attrs']['type'] ?? '') === 'javascript') $list[] = (string) ($block['attrs']['code'] ?? '');
+            if (!empty($block['innerBlocks'])) $list = pds_custom_code_js_list($block['innerBlocks'], $list);
+        }
+        return $list;
+    }
+
+    /**
+     * Empty the JavaScript of Custom Code blocks that are new or changed, keeping code that was already saved.
+     * @since Phenix Blocks 2.0.0-alpha.2
+     * @return array [blocks, changed]
+    */
+    function pds_custom_code_strip_js($blocks, $allowed) {
+        $changed = false;
+        foreach ($blocks as $i => $block) {
+            if ($block['blockName'] === 'phenix/custom-code' && ($block['attrs']['type'] ?? '') === 'javascript') {
+                $code = (string) ($block['attrs']['code'] ?? '');
+                if ($code !== '' && !in_array($code, $allowed, true)) { $blocks[$i]['attrs']['code'] = ''; $changed = true; }
+            }
+            if (!empty($block['innerBlocks'])) {
+                list($blocks[$i]['innerBlocks'], $inner_changed) = pds_custom_code_strip_js($block['innerBlocks'], $allowed);
+                $changed = $changed || $inner_changed;
+            }
+        }
+        return array($blocks, $changed);
+    }
+
+    /**
+     * Users without unfiltered_html can't save new JavaScript in Custom Code blocks. WordPress already filters
+     * the HTML type with kses for them; plain script text is not markup, so it has to be checked here.
+     * Code an administrator saved before stays when such a user edits the post.
+     * @since Phenix Blocks 2.0.0-alpha.2
+     * @return array
+    */
+    function pds_custom_code_save_guard($data, $postarr) {
+        if (current_user_can('unfiltered_html') || empty($data['post_content']) || !str_contains($data['post_content'], 'wp:phenix/custom-code')) return $data;
+
+        $content = wp_unslash($data['post_content']);
+        $old = !empty($postarr['ID']) ? get_post_field('post_content', (int) $postarr['ID'], 'raw') : '';
+        $allowed = $old ? pds_custom_code_js_list(parse_blocks($old)) : array();
+
+        list($blocks, $changed) = pds_custom_code_strip_js(parse_blocks($content), $allowed);
+        if ($changed) $data['post_content'] = wp_slash(serialize_blocks($blocks));
+        return $data;
+    }
+
+    add_filter('wp_insert_post_data', 'pds_custom_code_save_guard', 20, 2);
+endif;

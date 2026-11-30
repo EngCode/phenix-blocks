@@ -1,0 +1,14 @@
+/*==== Editor Canvas (ltr): editor-only rules for the blocks inside the canvas iframe ====*/
+//===> Loaded with the canvas assets only (enqueue_block_assets outside the editor shell), next to phenix.css <===//
+
+/*==== Direction Options ====*/
+$direction: ltr;
+$direction-reverse: rtl;
+$direction-start: left;
+$direction-end: right;
+
+/*==== Required Modules ====*/
+@import 'assets/mixin';
+
+/*==== Canvas ====*/
+@import "admin/canvas";

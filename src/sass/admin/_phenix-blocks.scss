@@ -1,33 +1,4 @@
-/*==== Phenix Blocks ====*/
-.wp-block-phenix-column, .wp-block-phenix-row[data-type="phenix/row"] {
-	&.block-editor-block-list__block, &[data-block] {
-		min-width: 75px;
-		&:not([class*="pdt-"]):not([class*="pdb-"]) {
-			padding-top: min(5px, 150px);
-			padding-bottom: min(5px, 150px);
-		}
-	}
-}
-
-/*==== Container Block ====*/
-.wp-block-phenix-container[data-block]:not([class*="h-"]) {
-	min-height: 2.5rem;
-	outline: 1px dashed var(--primary-color);
-}
-
-/*==== Grid Blocks ====*/
-.col-adaptive {-webkit-box-flex: 1;-ms-flex: 1 1 0px;flex: 1 1 0;}
-.wp-block-phenix-column.block-editor-block-list__block,
-.wp-block-phenix-column[data-block] {outline: 1px dashed var(--secondary-color);}
-
-/*==== Popup Modal ====*/
-.wp-block-phenix-popup {
-	padding: 2rem;
-	min-height: 50vh;
-	background-color: rgba(#000, 0.75);
-	.modal-content {pointer-events: none;}
-}
-
+/*==== Phenix block controls (editor shell) ====*/
 /*==== General Component ====*/
 .px-gb-component {
 	//===> Chessboard Backgrounds <===//
@@ -44,7 +15,7 @@
 
 	/*==== Borders ====*/
 	.options-list {
-		.px-active {outline: 1px dashed var(--primary-color);border-color: var(--primary-color);}
+		.px-active {outline: 1px dashed var(--pds-color-primary);border-color: var(--pds-color-primary);}
 	}
 
 	.borderd-group .btn:not(:last-child):not(.outline) {border-#{$direction-end}: 1px solid rgba(#000, 0.2);}
@@ -54,7 +25,7 @@
 		button i {pointer-events: none;}
 		.px-active {
 			outline: 0 none;
-			color: var(--primary-color);
+			color: var(--pds-color-primary);
 		}
 	}
 
@@ -64,24 +35,24 @@
 	}
 
 	.option-control[data-type="button"] input:checked ~ .btn {
-		color: var(--primary-reverse);
-		background-color: var(--primary-color);
+		color: #fff;
+		background-color: var(--pds-color-primary);
 	}
 
 	.lined-tabs .btn.outline {
 		border: 0px none!important;
-		border-bottom: 1px solid var(--dark-color)!important;
+		border-bottom: 1px solid var(--pds-color-text)!important;
 		&.primary {
 			border-width: 0px!important;
-			border-color: var(--primary-color);
+			border-color: var(--pds-color-primary);
 			border-bottom-width: 1px!important;
 		}
 	}
 
 	/*==== Checkboxes ====*/
 	.option-control[data-type="checkbox"] input:checked + span {
-		color : var(--success-color);
-		&::before {--border-color: var(--success-color);}
+		color : var(--pds-color-success);
+		&::before {--border-color: var(--pds-color-success);}
 	}
 
 	.options-toggle span {pointer-events: none;}
@@ -187,23 +158,3 @@
 
 /*==== Align Icons: moved to _editor-icons.scss (pds-admin.css) ====*/
 
-/*==== Data Collection ====*/
-.pds-admin-page {
-	margin-#{$direction-start}: -19px;
-	
-	i {pointer-events: none;}
-	
-	.tabs-navigation {
-		li:hover, li.px-active {
-			color: var(--primary-color);
-		}
-	}
-
-	.btn[name="submit"] {
-		top: 0;
-		position: absolute;
-		-webkit-transform: translateY(-150%);
-		        transform: translateY(-150%);
-		#{$direction-end}: 30px;
-	}
-}

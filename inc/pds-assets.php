@@ -309,6 +309,22 @@ if (!function_exists('pds_phenix_admin_ui')) :
 	}
 endif;
 
+//=====> Editor Canvas CSS <=====//
+if (!function_exists('pds_editor_canvas_style')) :
+	/**
+	 * Editor-only rules for blocks inside the canvas iframe (outlines, empty-area hints, preview fixes): pds-editor-canvas.css.
+	 * enqueue_block_assets runs for the shell and for the canvas; this loads only for the canvas, never on the front end.
+	 * @since Phenix Blocks 2.0.0
+	 * @return void
+	*/
+	function pds_editor_canvas_style() {
+		if (!is_admin() || pds_is_editor_shell()) return;
+		wp_enqueue_style('pds-editor-canvas', PDS_BLOCKS_URL . 'assets/css/pds-editor-canvas' . (is_rtl() ? '-rtl' : '') . '.css', array('phenix'), PDS_BLOCKS_VERSION);
+	}
+
+	add_action('enqueue_block_assets', 'pds_editor_canvas_style', 20);
+endif;
+
 //=====> Phenix Admin CSS <=====//
 if (!function_exists('pds_admin_style') && is_admin()) :
     /**

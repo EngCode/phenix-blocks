@@ -158,29 +158,29 @@ if (!function_exists("pds_blocks_options_render")) :
     }
 endif;
 
-//====> Blocks List [folder => option, render callback] <====//
+//====> Blocks List [folder => render callback] <====//
 if (!function_exists('pds_blocks_list')) :
     function pds_blocks_list() {
         return array(
-            'container'      => array('container_block', null),
-            'group'          => array('group_block', null),
-            'logo'           => array('logo_block', null),
-            'navigation'     => array('navigation_block', 'px_navigation_render'),
-            'grid-row'       => array('row_block', null),
-            'grid-column'    => array('column_block', null),
-            'page-head'      => array('head_block', 'px_head_render'),
-            'query'          => array('query_block', 'px_query_render'),
-            'taxonomies'     => array('taxonomies_block', 'pds_taxonomies_render'),
-            'theme-part'     => array('theme_part_block', 'px_theme_part_render'),
-            'popup'          => array('popups_block', null),
-            'button'         => array('button_block', null),
-            'text-list-item' => array('text_list_item_block', null),
-            'text'           => array('text_elements_block', null),
-            'media-element'  => array('media_element_block', null),
-            'icon-element'   => array('icon_element_block', null),
-            'custom-code'    => array('custom_code_block', 'px_custom_code_render'),
-            'logical-block'  => array('pds_logical_block', 'px_logical_block_render'),
-            'users-query'    => array('pds_users_query_block', 'px_users_query_render'),
+            'container'      => null,
+            'group'          => null,
+            'logo'           => null,
+            'navigation'     => 'px_navigation_render',
+            'grid-row'       => null,
+            'grid-column'    => null,
+            'page-head'      => 'px_head_render',
+            'query'          => 'px_query_render',
+            'taxonomies'     => 'pds_taxonomies_render',
+            'theme-part'     => 'px_theme_part_render',
+            'popup'          => null,
+            'button'         => null,
+            'text-list-item' => null,
+            'text'           => null,
+            'media-element'  => null,
+            'icon-element'   => null,
+            'custom-code'    => 'px_custom_code_render',
+            'logical-block'  => 'px_logical_block_render',
+            'users-query'    => 'px_users_query_render',
         );
     }
 endif;
@@ -194,7 +194,6 @@ if (!function_exists('pds_blocks_register_editor_helpers')) :
 
         wp_register_script('pds-blocks-logic', $helpers_uri.'pds-helpers.js', $dependencies, $version, true);
         wp_register_script('pds-blocks-data', $helpers_uri.'pds-data-list.js', $dependencies, $version, true);
-        wp_register_script('core-block-remover', $helpers_uri.'core-blocks-remover.js', $dependencies, $version, true);
     }
 endif;
 
@@ -224,10 +223,9 @@ if (!function_exists('pds_blocks_register')) :
             wp_register_block_metadata_collection($build_path, $manifest);
         }
 
-        foreach (pds_blocks_list() as $folder => $block) {
-            if (!get_option($block[0])) { continue; }
-
-            $args = $block[1] ? array('render_callback' => $block[1]) : array();
+        //===> Every block is registered; hiding blocks is done in the editor (Preferences → Blocks) <===//
+        foreach (pds_blocks_list() as $folder => $render_callback) {
+            $args = $render_callback ? array('render_callback' => $render_callback) : array();
             $block_type = register_block_type($build_path.'/'.$folder, $args);
 
             if ($block_type) { pds_blocks_add_editor_deps($block_type); }
@@ -242,12 +240,6 @@ if (!function_exists('phenix_blocks')) :
     function phenix_blocks() {
         wp_enqueue_script('pds-blocks-logic');
         wp_enqueue_script('pds-blocks-data');
-
-        //====> GB Core Blocks Remover <====//
-        if (!get_option("pds_core_post_elements")) :
-            add_filter('extendify_load_library', '__return_false');
-            wp_enqueue_script('core-block-remover');
-        endif;
     }
 
     add_action('enqueue_block_editor_assets', 'phenix_blocks');
@@ -290,8 +282,8 @@ if (!function_exists('pds_media_attachment_id')) :
 endif;
 
 //====> Dynamic Blocks Render Callbacks <====//
-foreach (pds_blocks_list() as $folder => $block) {
-    if ($block[1] && get_option($block[0])) {
+foreach (pds_blocks_list() as $folder => $render_callback) {
+    if ($render_callback) {
         require_once dirname(__FILE__).'/'.$folder.'/index.php';
     }
 }

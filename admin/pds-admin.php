@@ -36,14 +36,6 @@
                 'pds_data_collection'
             );
 
-            //===> Dashboard Settings <===//
-            add_submenu_page('pds-admin',
-                __('Documentation', "pds-blocks"),
-                __('Documentation', "pds-blocks"),
-                'edit_posts',
-                'pds-dashboard',
-                'pds_dash_page'
-            );
             
             //===> Remove Menu Items <===//
             // $removable = ['edit-comments.php'];
@@ -58,7 +50,6 @@
 
             //===> Organize Menu Items <===//
             $movable = [
-                ['pds-dashboard', null, __('WordPress', "pds-blocks"), 'edit_posts', 'about.php'],
                 ['users.php', null, __('Comments', "pds-blocks"), 'manage_options', 'edit-comments.php'],
                 ['options-general.php', null, __('Core Updates', "pds-blocks"), 'manage_options', 'update-core.php'],
             ];
@@ -133,68 +124,6 @@
             array('pds_keep_original_images', 'pds-admin', true),
             array('pds_seo_image_alt', 'pds-admin', true),
             array('pds_seo_link_titles', 'pds-admin', true),
-
-            //===> Phenix Blocks <===//
-            array('container_block', 'pds-admin', true),
-            array('logo_block', 'pds-admin', true),
-            array('navigation_block', 'pds-admin', true),
-            array('button_block', 'pds-admin', true),
-            array('row_block', 'pds-admin', true),
-            array('column_block', 'pds-admin', true),
-            array('head_block', 'pds-admin', true),
-            array('query_block', 'pds-admin', true),
-            array('taxonomies_block', 'pds-admin', true),
-            array('taxonomies_list_block', 'pds-admin', true),
-            array('theme_part_block', 'pds-admin', true),
-            array('group_block', 'pds-admin', true),
-            array('inline_elements_block', 'pds-admin', true),
-            array('popups_block', 'pds-admin', true),
-            array('media_element_block', 'pds-admin', true),
-            array('icon_element_block', 'pds-admin', true),
-            array('custom_code_block', 'pds-admin', true),
-            array('pds_logical_block', 'pds-admin', true),
-            array('pds_users_query_block', 'pds-admin', true),
-            array('text_elements_block', 'pds-admin', true),
-            array('text_list_item_block', 'pds-admin', true),
-            
-            array('search_query_block', 'pds-admin', true),
-            array('tabs_block', 'pds-admin', true),
-            array('pds_form_block', 'pds-admin', true),
-            array('dropdowns_block', 'pds-admin', true),
-            array('accordion_block', 'pds-admin', true),
-            array('pds_gmaps_block', 'pds-admin', true),
-            array('pds_progress_block', 'pds-admin', true),
-            array('pds_languages_block', 'pds-admin', true),
-            array('pds_timer_block', 'pds-admin', true),
-    
-            //===> Core Blocks <===//
-            array('pds_core_quote', 'pds-admin'),
-            array('pds_core_preformatted', 'pds-admin'),
-            array('pds_core_code', 'pds-admin'),
-            array('pds_core_pullquote', 'pds-admin'),
-            array('pds_core_verse', 'pds-admin'),
-            array('pds_core_gallery', 'pds-admin'),
-            array('pds_core_file', 'pds-admin'),
-            array('pds_core_mediatext', 'pds-admin'),
-            array('pds_core_cover', 'pds-admin'),
-            array('pds_core_buttons', 'pds-admin'),
-            array('pds_core_columns', 'pds-admin'),
-            array('pds_core_group', 'pds-admin'),
-            array('pds_core_more', 'pds-admin'),
-            array('pds_core_nextpage', 'pds-admin'),
-            array('pds_core_separator', 'pds-admin'),
-            array('pds_core_spacer', 'pds-admin'),
-            array('pds_core_embed', 'pds-admin'),
-            array('pds_core_logo', 'pds-admin'),
-            array('pds_core_title', 'pds-admin'),
-            array('pds_core_tagline', 'pds-admin'),
-            array('pds_core_query', 'pds-admin'),
-            array('pds_core_navigation', 'pds-admin'),
-            array('pds_core_avatar', 'pds-admin'),
-            array('pds_core_post_elements', 'pds-admin'),
-            array('pds_core_tag_cloud', 'pds-admin'),
-            array('pds_core_widgets_blocks', 'pds-admin'),
-            array('pds_core_woo', 'pds-admin'),
         );
 
         //===> Return Options <===//
@@ -214,19 +143,6 @@
     }
 
     add_action('admin_init', 'create_pds_options');
-
-    //====> Phenix Admin [Dashboard] <====//
-    if (!function_exists('pds_dash_page')) :
-        /**
-         * Create Admin Pages for Phenix Blocks
-         * @since Phenix Blocks 1.0
-         * @return void
-        */
-
-        function pds_dash_page () {
-            include(dirname(__FILE__) . '/pds-dashboard.php');
-        };
-    endif;
 
     //====> Phenix Admin [General Settings] <====//
     if (!function_exists('pds_admin_page')) :
@@ -278,7 +194,6 @@
             "get_method" => function($request) {
                 $pds_options_list = get_pds_options_list();
                 //===> Define Options List <===//
-                $core_blocks = array();
                 $current_options = array();
 
                 //===> Get Option Value <===//
@@ -288,19 +203,11 @@
                     $option_api  = false;
                     if (isset($option[2])) { $option_api = $option[2]; }
 
-                    //===> Core Blocks <===//
-                    if (strpos($option_name, "pds_core") !== false) {
-                        $core_blocks[$option_name] = get_option($option_name);
-                    }
-
                     //===> Options with API Enabled <===// 
                     if ($option_api) {
                         $current_options[$option_name] = get_option($option_name);
                     }
                 }
-
-                //===> add Core Blocks <===//
-                $current_options["pds_core"] = $core_blocks;
 
                 //===> Return Options <===//
                 return $current_options;
@@ -316,16 +223,7 @@
 
                 //===> Update Options <===//
                 foreach ($response['data'] as $option => $value) {
-                    //===> for Core Blocks Options <===//
-                    if ($option == "pds_core") {
-                        foreach ($option as $block => $value) {
-                            update_option($block, $value);
-                        }
-                    }
-                    //===> for Other Options <===//
-                    else {
-                        update_option($option, $value);
-                    } 
+                    update_option($option, $value);
                 }
 
                 //===> Return Success <===//

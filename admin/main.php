@@ -15,21 +15,6 @@
         }
     }
 
-    //===> Blocks Panel <===//
-    if (!function_exists('pds_blocks_panel')) {
-        function pds_blocks_panel() {
-            //===> Start Data <===//
-            $template_markup = '';
-            ob_start();
-            //===> Get Panel Template <===//
-            include(dirname(__FILE__) . '/panels/blocks-settings.php');
-            //===> Stop Data <===//
-            $template_output = ob_get_clean();
-            $template_markup .= $template_output;
-            return "{$template_markup}";
-        }
-    }
-
     //===> Optimization Panel <===//
     if (!function_exists('pds_optimization_panel')) {
         function pds_optimization_panel() {
@@ -63,14 +48,6 @@
                     "slug"  => "pds-settings",
                     "icon"  => "fas fa-font",
                     "content" => 'pds_fonts_panel',
-                ),
-                //==> Tabs Panel <==//
-                array(
-                    "title" => "Phenix Blocks",
-                    "slug"  => "pds-blocks",
-                    "icon"  => "fas fa-layer-group",
-                    "content" => 'pds_blocks_panel',
-                    "description" => 'by default phenix blocks are enabled to replace the core blocks within gutenberg, and in the options below you can choose which "phenix blocks" to enable, be sure to select only the blocks that you need and will use.',
                 ),
                 //==> Tabs Panel <==//
                 array(

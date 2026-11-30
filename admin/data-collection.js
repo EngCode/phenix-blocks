@@ -288,7 +288,7 @@ document.addEventListener('DOMContentLoaded', ready => {
     reset_controls = (FormControls, FormElement) => {
         //===> Repeater Reset <====//
         FormElement.querySelectorAll('[data-item-key]').forEach(repeater => {
-            if (parseInt(repeater.getAttribute('data-item-key')) > 1) repeater.remove();
+            if (parseInt(repeater.getAttribute('data-item-key')) > 0) repeater.remove(); //===> keep only the first row (> 1 left a stale row when a second item was edited) <===//
         });
 
         //===> Reset Controls <====//

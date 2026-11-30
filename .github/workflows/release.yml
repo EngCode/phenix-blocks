@@ -8,7 +8,7 @@ name: Release
 
 on:
   push:
-    branches: [v1.5-stable, v2.0.0-alpha, main]
+    branches: [v1.x, v2.0.0-alpha, main]
     tags: ['v*']
   workflow_dispatch:
 

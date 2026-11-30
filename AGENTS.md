@@ -6,8 +6,8 @@
 
 - **Last updated:** 2026-11-30
 - **Axiom project:** Phenix Blocks (`PB`)
-- **Current line:** 2.0.0-alpha.2 on branch `v2.0.0-alpha`; v1 fixes on `v1.5-stable`
-  (latest 1.5.8). `main` becomes v2 when 2.0.0 is ready.
+- **Branches:** `main` holds the latest v2.x stable; `v2.0.0-alpha` is the testing line
+  (current 2.0.0-alpha.2); `v1.x` (was `v1.5-stable`) carries every 1.x.x release (latest 1.5.9).
 - **Maintainer:** Abdullah Ramadan — https://phenixthemes.com
 
 ---
@@ -605,7 +605,7 @@ Only open items are listed here. Finished work is in `changelog.md` and
 ## 16. Axiom work queue (open only)
 
 The live plan is in Axiom under **Phenix Blocks (PB)**. v2 work happens on branch
-`v2.0.0-alpha` (current version 2.0.0-alpha.2); v1 fixes on `v1.5-stable`. Releases: bump the
+`v2.0.0-alpha` (current version 2.0.0-alpha.2) and reaches `main` when stable; v1 fixes on `v1.x`. Releases: bump the
 version and changelog, push a tag `v<version>`; `.github/workflows/release.yml` publishes
 the GitHub release. CI (`.github/workflows/ci.yml`) runs on every push.
 

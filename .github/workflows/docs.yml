@@ -1,6 +1,6 @@
 # Builds the docs (docs/, VitePress) and publishes them to GitHub Pages.
 # - Runs on pushes to v2.0.0-alpha and main that touch the docs or the code the reference pages are generated from.
-#   This file exists only on the v2 line, so v1.5-stable never runs it.
+#   This file exists only on the v2 line, so the v1.x branch never runs it.
 # - Needs Settings → Pages → Source: "GitHub Actions" in the repository.
 name: Docs
 

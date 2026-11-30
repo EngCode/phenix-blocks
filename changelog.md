@@ -5,6 +5,14 @@ All notable changes to Phenix Blocks will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.5.10] — Unreleased
+
+Security release for the 1.5 line. Taken from the 2.0 work.
+
+### Security
+- Data Manager → Remove All Posts checked only `delete_posts`, so authors could permanently delete every post of any type, including other users' posts and pages. It now needs `manage_options`, validates the post type, asks for confirmation, and moves the posts to the trash unless "Delete permanently" is ticked.
+- Custom Code block: JavaScript saved by users without `unfiltered_html` (authors, editors on a multisite) was printed on the page. New or changed JavaScript from such users is now emptied on save; code an administrator saved stays when other users edit the post. The HTML type keeps WordPress's own filtering.
+
 ## [1.5.9] — 2026-11-30
 
 Maintenance release for the 1.5 line: fixes and in-plugin updates, no visible changes on sites and no new requirements. Taken from the 2.0 work.

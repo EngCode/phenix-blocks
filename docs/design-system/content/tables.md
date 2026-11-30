@@ -1,202 +1,66 @@
 ---
 title: "Tables Style"
-status: unverified
+verified: 2026-11-30
 source: https://phenix-projects.test/blog/design-docs/tables/
 source_modified: 2025-01-08
 ---
 
-# Tables Style
+# Tables
 
-::: warning Unverified
-Imported from the original docs post [Tables Style](https://phenix-projects.test/blog/design-docs/tables/) (last modified 2025-01-08). Check it against the current code before relying on it.
-:::
-
-## Tables
-
-Documentation and examples for opt-in styling of table component of Phenix Design System.
-
-## Overview
-
-Due to the widespread use of &lt;table> elements across third-party widgets like calendars and date pickers, PDS tables are opt-in, Add the base class .table to any &lt;table>, then extend with our optional modifier classes or custom styles. All table styles are not inherited, meaning any nested tables can be styled independently from the parent.
-
-| # | First Name | Last Name | Phone No. | Rule |
-| --- | --- | --- | --- | --- |
-| 01 | Abdullah | Ramadan | 02-01122974539 | PDS Creator |
-| 02 | Aser | Ramadan | 02-01122974539 | PDS Chief |
-| 03 | Johny | Kaosaki | 02-011X2X7XX39 | PDS Member |
-| 04 | Jakson | Bearse | 02-01122974539 | Dedsec Member |
-
-[HTML](#tab-1) [CSS](#tab-2)
+Table styles are opt-in, so tables in third-party widgets (calendars, date pickers) are not affected: add `.table` to a `<table>`. Core Table blocks (`.wp-block-table table`) get the same style.
 
 ```html
-<!-- Table -->
 <table class="table">
-    <!-- Headlines -->
     <thead>
-        <tr>
-            <th>#</th>
-            <th>First Name</th>
-            <th>Last Name</th>
-            <th>Phone No.</th>
-            <th>Rule</th>
-        </tr>
+        <tr><th>#</th><th>Name</th><th>Role</th></tr>
     </thead>
-    <!-- Body -->
     <tbody>
-        <!-- Row -->
-        <tr>
-            <td>01</td>
-            <td>Abdullah</td>
-            <td>Ramadan</td>
-            <td>02-01122974539</td>
-            <td>PDS Creator</td>
-        </tr>
-        <!-- // Row -->
+        <tr><td>1</td><td>First person</td><td>Designer</td></tr>
+        <tr><td>2</td><td>Second person</td><td>Developer</td></tr>
     </tbody>
-    <!-- // Body -->
 </table>
-<!-- // Table -->
 ```
 
-```css
-/*==== Tables CSS ====*/
-.table {
-    /*==== Options ====*/
-    --table-background : inherit;
-    --table-head-bg    : inherit;
-    --table-striped    : #f4f4f4;
-    --table-border     : 1px solid rgba(0,0,0, 0.1);
-    --table-padding    : 15px;
-    --table-radius     : 5px;
-}
-```
+A `.table` is full width with collapsed borders and a line under every row. Header cells keep the text alignment of the table.
 
-## Striped rows[](https://getbootstrap.com/docs/5.0/content/tables/#striped-rows)
+## Variations
 
-Use `.striped` to add zebra-striping to any table row within the `<tbody>`.
-
-| # | First Name | Last Name | Phone No. | Rule |
-| --- | --- | --- | --- | --- |
-| 01 | Abdullah | Ramadan | 02-01122974539 | PDS Creator |
-| 02 | Aser | Ramadan | 02-01122974539 | PDS Chief |
-| 03 | Johny | Kaosaki | 02-011X2X7XX39 | PDS Member |
-| 04 | Jakson | Bearse | 02-01122974539 | Dedsec Member |
-
-[HTML](#tab-3) [CSS](#tab-4)
+| Class | Look |
+|---|---|
+| `.striped` | every even row in `tbody` gets the `--table-striped` background |
+| `.bordered` | borders around the table and every cell, no row lines |
+| `.borderless` | no row lines |
 
 ```html
-<!-- Table -->
-<table class="table striped">
-    ...
-</table>
-<!-- // Table -->
+<table class="table striped bordered">…</table>
 ```
 
-```css
-/*==== Tables CSS ====*/
-.table {
-    /*==== Options ====*/
-    --table-background : inherit;
-    --table-head-bg    : inherit;
-    --table-striped    : #f4f4f4;
-    --table-border     : 1px solid rgba(0,0,0, 0.1);
-    --table-padding    : 15px;
-    --table-radius     : 5px;
-}
-```
+## Responsive tables
 
-## Bordered Table
+Wrap a wide table in `.table-responsive`: the table gets a fixed width and the wrapper scrolls sideways when the screen is narrower.
 
-Use `.bordered` for borders on all sides of the table and cells.
-
-| # | First Name | Last Name | Phone No. | Rule |
-| --- | --- | --- | --- | --- |
-| 01 | Abdullah | Ramadan | 02-01122974539 | PDS Creator |
-| 02 | Aser | Ramadan | 02-01122974539 | PDS Chief |
-| 03 | Johny | Kaosaki | 02-011X2X7XX39 | PDS Member |
-| 04 | Jakson | Bearse | 02-01122974539 | Dedsec Member |
-
-[HTML](#tab-5) [CSS](#tab-6)
+| Wrapper class | Table width | Applies |
+|---|---|---|
+| `.table-responsive` | 1100px | always |
+| `.table-responsive-xl` | 1400px | up to 2560px wide screens |
+| `.table-responsive-lg` | 1200px | below 1400px |
+| `.table-responsive-md` | 1024px | below 1200px |
+| `.table-responsive-sm` | 768px | below 768px |
 
 ```html
-<!-- Table -->
-<table class="table bordered">
-    ...
-</table>
-<!-- // Table -->
-```
-
-```css
-/*==== Tables CSS ====*/
-.table {
-    /*==== Options ====*/
-    --table-background : inherit;
-    --table-head-bg    : inherit;
-    --table-striped    : #f4f4f4;
-    --table-border     : 1px solid rgba(0,0,0, 0.1);
-    --table-padding    : 15px;
-    --table-radius     : 5px;
-}
-```
-
-## Tables borderless
-
-Use `` .`borderless` `` for a table without borders.
-
-| # | First Name | Last Name | Phone No. | Rule |
-| --- | --- | --- | --- | --- |
-| 01 | Abdullah | Ramadan | 02-01122974539 | PDS Creator |
-| 02 | Aser | Ramadan | 02-01122974539 | PDS Chief |
-| 03 | Johny | Kaosaki | 02-011X2X7XX39 | PDS Member |
-| 04 | Jakson | Bearse | 02-01122974539 | Dedsec Member |
-
-[HTML](#tab-7) [CSS](#tab-8)
-
-```html
-<!-- Table -->
-<table class="table borderless">
-    ...
-</table>
-<!-- // Table -->
-```
-
-```css
-/*==== Tables CSS ====*/
-.table {
-    /*==== Options ====*/
-    --table-background : inherit;
-    --table-head-bg    : inherit;
-    --table-striped    : #f4f4f4;
-    --table-border     : 1px solid rgba(0,0,0, 0.1);
-    --table-padding    : 15px;
-    --table-radius     : 5px;
-}
-```
-
-## Responsive Tables
-
-Responsive tables allow tables to be scrolled horizontally with ease. Make any table responsive across all viewports by wrapping a .table with .table-responsive. or, pick a maximum breakpoint with which to have a responsive table by using .table-responsive{-sm|-md|-lg|-xl} From that breakpoint and up, the table will behave normally and not scroll horizontally.
-
-```html
-<!-- Table Wrapper -->
-<div class="table-responsive">
-    <table class="table">
-        ...
-    </table>
+<div class="table-responsive-md">
+    <table class="table">…</table>
 </div>
-<!-- Table Wrapper -->
 ```
 
-## Utilities and Helpers
+## CSS variables
 
-the table and all tr, td, th inside of it can benefit from [PDS utilities](/design-system/) like [Colors](/design-system/utilities/colors), [Backgrounds](/design-system/utilities/backgrounds), [Borders](/design-system/utilities/borders), and [Alignment](/design-system/content/typography) classes provided by phenix and you can see a list of the related helpers to the .table listed below.
+```css
+.table {
+    --table-striped: #f4f4f4;
+    --table-border: 1px solid rgba(0,0,0,0.1);
+    --table-padding: 0.9375rem;   /* side padding of the cells; vertical padding is derived from it */
+}
+```
 
-| Cheat | Description | Markup |
-| --- | --- | --- |
-| `.table` | adding phenix table style to any table. | `<table>` |
-| `.striped` | add zebra-striping to any table row within the `<tbody>`. | `.table` |
-| `.bordered` | add borders on all sides of the table and cells. | `.table` |
-| `.borderless` | for a table without borders. | `.table` |
-| `.table-responsive` | allow tables to be responsive and scrolled horizontally with ease. | `<table-wrapper>` |
-
-Note : ( —— ) refer to the same value as the column before.
+`--table-background`, `--table-head-bg` and `--table-radius` are also declared but not used by any rule.

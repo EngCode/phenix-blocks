@@ -1,360 +1,157 @@
 ---
 title: "Form Controls"
-status: unverified
+verified: 2026-11-30
 source: https://phenix-projects.test/blog/design-docs/form-controls/
 source_modified: 2025-01-10
 ---
 
 # Form Controls
 
-::: warning Unverified
-Imported from the original docs post [Form Controls](https://phenix-projects.test/blog/design-docs/form-controls/) (last modified 2025-01-10). Check it against the current code before relying on it.
-:::
-
-learn how to build and style all kind of forms controls elements like `input`, `select`, `textarea`, `checkbox, radio` buttons, etc and in this page we will take a tour in the standard controls.
-
-## Overview
-
-hello there, to get start and style your form controls you can do it by adding class-name `form-control` to the controller element and if you can’t reach the control element in some case, you can use the group style by adding class-name `px-form` to any wrapper of the controls at any structure level.
-
-you can see a simple example below of different default form controls `inputs, select, text-area` styled with class-name `form-control` and the layout view structured with [Flex-box grid](/design-system/)
-
-[HTML](#tab-1) [CSS](#tab-2)
+Add `.form-control` to an `input`, `select` or `textarea` to give it the Phenix look: full width, 42px high, 1px light border, and the component background and text colours. Sizes, status colours and icons are added with classes; the look comes from CSS variables.
 
 ```html
-<!-- Grid -->
 <div class="row gpx-15">
-    <!-- Column -->
-    <div class="col-12 col-md-6 col-lg-4 mb-15">
-        <!-- Form Control -->
-        <input type="text" placeholder="Text Control Example" class="form-control">
+    <div class="col-12 col-md-6 mb-15"><input type="text" placeholder="Text" class="form-control"></div>
+    <div class="col-12 col-md-6 mb-15">
+        <select class="form-control"><option value="">Choose…</option></select>
     </div>
-    <!-- Column -->
-    <div class="col-12 col-md-6 col-lg-4 mb-15">
-        <!-- Form Control -->
-        <input type="number" placeholder="Number Control Example" class="form-control">
-    </div>
-    <!-- Column -->
-    <div class="col-12 col-md-6 col-lg-4 mb-15">
-        <!-- Form Control -->
-        <select class="form-control">
-            <option value="">Select Example</option>
-        </select>
-    </div>
-    <!-- Column -->
-    <div class="col-12 mb-15">
-        <!-- Form Control -->
-        <textarea class="form-control" placeholder="Textarea Example"></textarea>
-    </div>
-    <!-- // Column -->
+    <div class="col-12 mb-15"><textarea class="form-control" placeholder="Message"></textarea></div>
 </div>
-<!-- // Grid -->
 ```
 
-```css
-.form-control {
-    /*==== CSS Options ====*/
-    --radius  : 4px;
-    --padding : 15px;
-    --txt-weight : var(--medium-weight);
-    /*==== Size Options ====*/
-    --height   : 42px;
-    --txt-size : 15px;
-    /*==== Colors Options ====*/
-    --color : var(--dark-color);
-    --box-shadow   : unset;
-    --background   : #FFFFFF;
-    --border-size  : 1px;
-    --border-color : rgba(0,0,0, 0.1);
-}
-```
+- A control is 100% wide unless it has a `col-*` class or `.inline`.
+- `select.form-control` gets a small arrow at the end; `.arrow-gray` and `.arrow-white` change its colour.
+- A `textarea` is at least twice the control height and can be resized vertically.
+- On focus, the outline is a dashed line in the primary colour.
+- Date and time inputs are aligned like text inputs.
 
-## Controls Sizes
+## Sizes
 
-the `.form-control` selector have preset multiple sizes for `height` which can be applied by adding any of `.tiny`, `.small`, `.large,` .`xlarge` class names and you can simply set a custom size through the css variables you can see in example of all sizes below, and you can resize the controls with infix of the breakpoint after the size : `.large-md` to make it large from medium screens and up so the pattern would be `.size-{breakpoint}`.
+| Class | Height | Side padding | Text size |
+|---|---|---|---|
+| `.tiny` | 30px | 10px | 12px |
+| `.small` | 36px | 12px | 13px |
+| (none) or `.medium` | 42px | 15px | 14px |
+| `.large` | 52px | 20px | 15px |
+| `.xlarge` | 62px | 25px | 16px |
 
-[HTML](#tab-3) [CSS](#tab-4)
+Each size has breakpoint versions with the breakpoint at the end: `.small-md`, `.large-lg`, `.xlarge-xl` (and `-sm`).
 
 ```html
-<!-- Form Control -->
-<input type="text" placeholder="Tiny Control" class="form-control tiny">
-
-<!-- Form Control -->
-<input type="text" placeholder="Small Control" class="form-control small">
-
-<!-- Form Control -->
-<input type="text" placeholder="Normal Size Example" class="form-control">
-
-<!-- Form Control -->
-<input type="text" placeholder="Large Control" class="form-control large">
-
-<!-- Form Control -->
-<input type="text" placeholder="xLarge Control" class="form-control xlarge">
+<input type="text" class="form-control small large-lg" placeholder="Small, large from 1200px">
 ```
 
-```css
-/*==== Custom Form Control Size ====*/
-.form-control {
-    --padding :  15px;
-    --txt-weight : var(--medium-weight);
-    --height   : 42px;
-    --txt-size : 15px;
-}
-```
+## Status colours
 
-## Options Controls
-
-with `.option-control` class name you can prepare a wrapper to be custom styled option control like `"checkbox"` and `"radio"` input types and by defining `data-type` it will take the style of the type you need you can know the types available from the table below , and you can see the examples.
-
-#### Checkbox & Radio
-
- Checkbox Example (unchecked)
-
- Checkbox Example (checked)
-
- Radio Example (unchecked)
-
- Radio Example (checked)
-
-#### Switchs & Buttons
-
- Switch Example
-
- Another Switch
-
- Button Options  Example
-
-| Type | Description | Element |
-| --- | --- | --- |
-| `` `checkbox` `` | `data-type` attribute value for defining a `checkbox` style for the option control. | `` `.option-control` `` |
-| `radio` | `data-type` attribute value for defining a `` `radio` `` style for the option control. | ``` `` `.option-control` `` ``` |
-| `switch` | `data-type` attribute value for defining a `` `switch` `` style for the option control. | ``` `` `.option-control` `` ``` |
-| `button` | `data-type` attribute value for defining a `` `button` `` style for the option control. | ``` `` `.option-control` `` ``` |
-
-Note : ( —— ) refer to the same value as the column before.
-
-[Checkbox](#tab-5) [Switch](#tab-6) [CSS](#tab-7)
+`.success`, `.error` and `.warning` colour the text and the border; `.disable`, `.disabled` or the `disabled` attribute give the gray disabled look. Inside a `.was-validated` wrapper, controls are coloured by the browser's `:valid` / `:invalid` state.
 
 ```html
-<!-- Option Control [checkbox] -->
-<label class="option-control" data-type="checkbox">
-    <input type="checkbox" name="check-1">
-    <span class="fas fa-check">Checkbox Example <sub>(unchecked)</sub></span>
-</label>
-<!-- Option Control [checkbox] -->
-
-<!-- Option Control [radio-button] -->
-<label class="option-control" data-type="radio">
-    <input type="radio" name="radio-1">
-    <span class="fas fa-circle">Radio Example <sub>(unchecked)</sub></span>
-</label>
-<!-- Option Control [radio-button] -->
+<input type="email" class="form-control error" placeholder="Error">
+<p class="fs-12 color-danger mt-5">Please enter a valid email.</p>
 ```
+
+## Inline controls
+
+`.inline` keeps the control's own width, so it can sit inside a line of text.
 
 ```html
-<!-- Option Control [switch] -->
-<label class="option-control" data-type="switch">
-    Switch
-    <input type="checkbox" name="check-1">
-    <span class="switch"></span>
-    Example
-</label>
-<!-- Option Control [switch] -->
-
-<!-- Option Control [button] -->
-<label class="option-control me-10" data-type="button">
-    <input type="checkbox" name="radio-2">
-    <span class="btn outline">Example</span>
-</label>
-<!-- Option Control [button] -->
-```
-
-```css
-/*==== CSS Options ====*/
-.option-control {
-    --radius  : 4px;
-    --height  : 1.875rem;
-    --text-size : 0.9375rem;
-    --color : var(--gray-color);
-    --color-active : var(--success-color);
-}
-```
-
-## Inline Controls
-
-in this section you can see an example for the form control as inline element with class name `.inline` added to the `.form-control` element.
-
-an Example of inline Form Control  that can be part of any other block or inline-block element.
-
-```html
-<p>an Example of inline Form Control 
-    <!-- Form Control -->
-    <input type="text" placeholder="Tiny Control" class="form-control tiny inline ms-5 me-5">
-    that can be part of any other block or inline-block element.
-</p>
+<p>Show <input type="number" class="form-control tiny inline w-80 mx-5" value="10"> items per page.</p>
 ```
 
 ## Controls with icons
 
-in this section you can learn how to add an icon for the form controller, and that can be done by creating a `wrapper` for the `.form-control` element and add to the wrapper class name `.control-icon` along side your icon classes from any font icon library in this example below we are using Font Awesome,
-
-and you can reverse the icon position to the other side with `.icon-end` class name added to the `.control-icon` element
-
-[HTML](#tab-8) [CSS](#tab-9)
+Wrap the control in `.control-icon` with an icon class; the icon sits inside the control at the start, and the control gets the extra padding. `.icon-end` puts the icon at the end. The wrapper takes the same size and status classes as the control.
 
 ```html
-<!-- Control Wrapper -->
 <div class="control-icon fas fa-user">
-    <!-- Form Control -->
-    <input type="text" placeholder="Normal Control" class="form-control">
+    <input type="text" class="form-control" placeholder="Name">
 </div>
-<!-- // Control Wrapper -->
 
-<!-- Reversed icon Position -->
-<div class="control-icon far fa-calendar-alt icon-end">
-    <!-- Form Control -->
-    <input type="text" class="form-control">
+<div class="control-icon far fa-calendar icon-end success">
+    <input type="date" class="form-control success">
 </div>
-<!-- // Reversed icon Position -->
-
-<!-- Control icon with Status -->
-<div class="control-icon far fa-calendar-alt icon-end success">
-    <!-- Form Control -->
-    <input type="text" placeholder="Status Example" class="form-control success">
-</div>
-<!-- Control icon with Status -->
 ```
 
+It also works around an [advanced select](/design-system/forms/advanced-select).
+
+## Option controls
+
+`.option-control` is a `<label>` that styles a hidden checkbox or radio input. `data-type` picks the look:
+
+| `data-type` | Look |
+|---|---|
+| `checkbox` | a square box with the icon of the `span` (for example `fas fa-check`) |
+| `radio` | a round box with the icon of the `span` (for example `fas fa-circle`) |
+| `switch` | an on/off switch drawn by `<span class="switch">` |
+| `button` | a `.btn` inside the label that takes the active colour when checked |
+
+The icon or switch is gray; when the input is checked it takes `--color-active` (the success colour by default).
+
+```html
+<label class="option-control" data-type="checkbox">
+    <input type="checkbox" name="terms">
+    <span class="fas fa-check">I agree</span>
+</label>
+
+<label class="option-control" data-type="radio">
+    <input type="radio" name="plan" value="basic">
+    <span class="fas fa-circle">Basic</span>
+</label>
+
+<label class="option-control" data-type="switch">
+    <input type="checkbox" name="news">
+    <span class="switch"></span> Newsletter
+</label>
+
+<label class="option-control" data-type="button">
+    <input type="checkbox" name="extra">
+    <span class="btn outline small">Extra</span>
+</label>
+```
+
+The checkbox box takes its corner radius from a `--radius` variable if one is set on the control or a parent.
+
+## Form themes
+
+Classes on a wrapper that change all the controls inside:
+
+- `.gray-form`: light gray background and border.
+- `.dark-form`: dark background and white text.
+- `.form-borderless`: no border.
+
+## Rating
+
+`.px-rating` is a star rating built around a hidden input by `Phenix('.px-rating').rating()` (WordPress runs it on every page). It adds one icon per point (the input's `max`, default 5) using `data-icon` (default `fas fa-star`). Hovering highlights the stars up to the pointer; a click writes the number to the input and fires its `change` event. Inactive icons are gray and active ones take the warning colour.
+
+```html
+<div class="px-rating" data-icon="fas fa-star">
+    <input type="number" name="rating" max="5" value="0">
+</div>
+```
+
+::: warning Known issue
+A starting `value` shows one star too many (`value="3"` lights four).
+:::
+
+## CSS variables
+
 ```css
-/*==== CSS Options ====*/
-.control-icon {
-    --padding : 0.9375rem;
-    --height  : 2.625rem;
-    --text-size : 0.9375rem;
-    --color : var(--dark-color);
-    /*===> White-Space Fix for .form-control <===*/
-    --white-space : calc(var(--padding)*2.4);
+.form-control, .control-icon, .option-control {
+    --padding: 0.9375rem;
+    --height: 2.625rem;
+    --text-size: 0.875rem;
+    --color: var(--component-tx-lvl-1);
+    --background: var(--component-bg-lvl-1);
+    --box-shadow: unset;
+    --border-size: 1px;
+    --border-color: rgba(0,0,0,0.1);
+}
+
+.option-control {
+    --color-active: var(--success-color);
 }
 ```
 
-## Validation Status
-
-in this section we will use the status classes for coloring form controls to send a message of `warning`, `error`, `success`, `disable` added to the `.form-control` element which can be used for validation purposes, you can learn and watch it in action from the example below.
-
-Form Control with Error.
-
-Form Control with Warning.
-
-Form Control with Success.
-
-```html
-<!-- Grid -->
-<div class="row">
-    <!-- Column -->
-    <div class="col-6 col-md-4">
-        <!-- Form Control -->
-        <input type="text" placeholder="Error Example" class="form-control error">
-        <!-- Messages -->
-        <p class="fs-12 color-danger mt-5">Form Control with Error.</p>
-    </div>
-    <!-- Column -->
-    <div class="col-6 col-md-4">
-        <!-- Form Control -->
-        <input type="text" placeholder="Warning Example" class="form-control warning">
-        <!-- Messages -->
-        <p class="fs-12 color-warning mt-5">Form Control with Warning.</p>
-    </div>
-    <!-- Column -->
-    <div class="col-6 col-md-4">
-        <!-- Form Control -->
-        <input type="text" placeholder="Success Example" class="form-control success">
-        <!-- Messages -->
-        <p class="fs-12 color-success mt-5">Form Control with Success.</p>
-    </div>
-    <!-- Column -->
-    <div class="col-6 col-md-4 mb-15">
-        <!-- Form Control -->
-        <input type="text" placeholder="Disabled Example" class="form-control disable" disabled>
-    </div>
-    <!-- Column -->
-    <div class="col-6 col-md-4 mb-15">
-        <!-- Control Wrapper -->
-        <div class="control-icon fas fa-user error">
-            <!-- Form Control -->
-            <input type="text" placeholder="Control icon Example" class="form-control error">
-        </div>
-        <!-- // Control Wrapper -->
-    </div>
-    <!-- // Column -->
-</div>
-<!-- // Grid -->
-```
-
-## Fieldset and Groups
-
-in this example below you can see in example for the `.form-control` elements inside a `fieldset` element build and styled with Phenix [Utilities](/design-system/) classes, and another example for the `.px-form` group style controls.
-
-Fieldset Example : First name :  Last name :  
-
-Fieldset Example with .px-form : First name :  Last name :  
-
-[Example 01](#tab-10) [Example 02](#tab-11)
-
-```html
-<!-- Field Set -->
-<fieldset class="w-max-360 pdx-20 pdb-20 mb-30 bg-white border-alpha-10 radius-gl">
-    <!-- Fieldset Label -->
-    <legend class="pdx-15 pdy-5 mb-5 bg-white strong-weight radius-gl">Fieldset Example :</legend>
-    <!-- Form Control -->
-    <label class="mb-5">First name : </label>
-    <input type="text" value="" class="form-control small mb-20">
-    <!-- Form Control -->
-    <label class="mb-5">Last name:</label>
-    <input type="text"value="" class="form-control small mb-20">
-    <!-- Button -->
-    <input type="submit" value="Submit" class="btn primary small miw-120">
-</fieldset>
-<!-- // Field Set -->
-```
-
-```html
-<!-- Field Set -->
-<fieldset class="w-max-360 pdx-20 pdb-20 mb-30 bg-primary-offwhite border-none radius-gl px-form" data-size="small">
-    <!-- Fieldset Label -->
-    <legend class="pdx-15 pdy-5 mb-5 bg-inherit strong-weight radius-gl">Fieldset Example with .px-form :</legend>
-    <!-- Form Control -->
-    <label class="mb-5">First name :</label>
-    <input type="text" value="" class="mb-15">
-    <!-- Form Control -->
-    <label class="mb-5">Last name :</label>
-    <input type="text"value="" class="mb-20">
-    <!-- Button -->
-    <input type="submit" value="Submit" class="btn success small miw-120">
-</fieldset>
-<!-- // Field Set -->
-```
-
-## Options Table
-
-a sheet table of all class names available in phenix for form controls.
-
-| Options | Description | Element |
-| --- | --- | --- |
-| `` `.form-control` `` | the Main Controller Style Class name | `` `&lt;controls`> `` |
-| `.px-form` | controls wrapper to style the controls that can’t have `.from-control` on it. | `<Wrapper>` |
-| `` `.tiny` `` | resize `.form-control` element to a tiny size. | ``` `` `<controls`> `` ``` |
-| ``` `` `.small` `` ``` | resize `.form-control` element to a small size. | ``` `` `<controls`> `` ``` |
-| ``` `` `.large` `` ``` | resize `.form-control` element to a large size. | ``` `` `<controls`> `` ``` |
-| ```` ``` `` `.xlarge` `` ``` ```` | resize `.form-control` element to a xLarge size. | ``` `` `<controls`> `` ``` |
-| ```` ``` `` `.size-{breakpoint}` `` ``` ```` | resize the .form-control element to the {size} from a specific breakpoint and up. | ``` `` `<controls`> `` ``` |
-| `.control-icon` | a wrapper to add icon above the `.form-control` element. | `<Wrapper>` |
-| `.inline` | making `.form-control` behave like `inline` element | ```` ``` `` `&lt;controls`> `` ``` ```` |
-| `.error` | coloring the value and the border with `Error` status color | ```` ``` `` `&lt;controls`> `` ``` ```` |
-| `.warning` | coloring the value and the border with `Warning` status color | ```` ``` `` `&lt;controls`> `` ``` ```` |
-| `.success` | coloring the value and the border with `Success` status color | ```` ``` `` `&lt;controls`> `` ``` ```` |
-| `.disable` | coloring the form control with gray `Disabled` style. | ```` ``` `` `&lt;controls`> `` ``` ```` |
-| `[data-size]` | resize a group of controls in `.px-form` wrapper and take the same sizes value. | `<px-form>` |
-| `.icon-end` | reverse the icon position from direction start to the direction end | `<control-icon>` |
-| `` `.option-control` `` | creating custom styled option \[checkbox/radio buttons\] controllers. | `<Wrapper>` |
-
-Note : ( —— ) refer to the same value as the column before.
+::: warning Known issue
+The old docs describe a `.px-form` (or `.form-ui`) wrapper that adds `.form-control` to every control inside it, with `data-size` for the size. The script for it currently fails (its selector is invalid), so the controls stay unstyled and the rest of `utilities()` stops on that page. Add `.form-control` to each control instead.
+:::

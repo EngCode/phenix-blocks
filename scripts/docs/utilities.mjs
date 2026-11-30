@@ -35,8 +35,8 @@ const readClasses = (root) => {
 //===> mt-md-15 → {stem: mt, bp: md, value: 15, shape: mt-{bp}-{value}}; hidden-md-up → {stem: hidden-up, shape: hidden-{bp}-up} <===//
 const splitClass = (name) => {
     let bp = '', rest = name, shape = name;
-    //===> bx-shadow-tw-sm and radius-sm … are sizes, not breakpoints <===//
-    const b = /^(bx-shadow-tw|radius-)/.test(name) ? null : name.match(/^(.+?)-(sm|md|lg|xl)(?=-|$)(.*)$/);
+    //===> bx-shadow-tw-sm, tx-shadow-tw-sm and radius-sm … are sizes, not breakpoints <===//
+    const b = /^(bx-shadow-tw|tx-shadow-tw|radius-)/.test(name) ? null : name.match(/^(.+?)-(sm|md|lg|xl)(?=-|$)(.*)$/);
     if (b) { rest = b[1] + b[3]; bp = b[2]; shape = `${b[1]}-{bp}${b[3]}`; }
     const v = rest.match(/^(.+?)-(-?\d+(?:vh|vw)?|auto|fix|none|full|n)$/);
     if (v) shape = shape.replace(new RegExp(`-${v[2]}$`), '-{value}');
@@ -184,6 +184,10 @@ export const utilityPages = (root) => {
         {
             page: 'design-system/utilities/backgrounds.md', title: 'Backgrounds',
             generated: stemTable(classes, s => /^(bg-alpha|bg-revert|bg-parallax|bg-clip-text|bg-animated-[a-z-]+|bgp-[a-z]+|bgs|bgr(-[a-z])?|bgh|bgw|overlay-[a-z]+|bg-grade(-\d+n)?)$/.test(s)),
+        },
+        {
+            page: 'design-system/content/typography.md', title: 'Typography',
+            generated: stemTable(classes, s => /^(fs|fs-inherit|h[1-6]|display-h[1-6]|(tiny|small|large|xlarge)-text|tx-align-[a-z]+|tx-[a-z-]+|weight-[a-z]+|lineheight|lineheight-inherit|primary-font|secondary-font|style-font)$/.test(s)),
         },
     ];
 };

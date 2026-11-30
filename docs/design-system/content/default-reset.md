@@ -1,77 +1,78 @@
 ---
 title: "Default"
-status: unverified
+verified: 2026-11-30
 source: https://phenix-projects.test/blog/design-docs/default-reset/
 source_modified: 2025-01-08
 ---
 
-# Default
+# Default Reset
 
-::: warning Unverified
-Imported from the original docs post [Default](https://phenix-projects.test/blog/design-docs/default-reset/) (last modified 2025-01-08). Check it against the current code before relying on it.
-:::
-
-## DOM Reset
-
-DOM Reset, a collection of element-specific CSS changes in a single file, kickstarts Phenix to provide an elegant, consistent, and simple baseline to build upon.
-
-## Overview
-
-Reset builds upon [Normalize.css](https://necolas.github.io/normalize.css/), providing many HTML elements with somewhat opinionated styles using only element selectors. Additional styling is done only with classes. For example, we reboot some &lt;table> styles for a simpler baseline and later provide .table, .table-bordered, and more.
-
-Here are our guidelines and reasons for choosing what to override in Reboot:
-
--   Update some browser default values to use `rem`s instead of `em`s for scalable component spacing.
--   Avoid `margin-top`. Vertical margins can collapse, yielding unexpected results. More importantly, though, a single direction `margin` is a simpler mental model.
--   For easier scaling across device sizes, block elements should use `rem`s for `margin`s.
--   Keep declarations of `font`related properties to a minimum, using `inherit` whenever possible.
--   All heading elements `<h1>`—`<h6>` and `<p>` are reset to have them `margin-top` removed. Headings have `margin-bottom: .5rem` added and paragraphs `margin-bottom: 1rem` for easy spacing.
--   All lists—`<ul>`, `<ol>`, and `<dl>`—have their `margin-top` removed and a `margin-bottom: 1rem`. Nested lists have no `margin-bottom`. We’ve also reset the `padding-left` on `<ul>` and `<ol>` elements.
+`phenix.css` starts with a reset: a set of element rules (no classes) that removes browser differences and gives a simple base to build on. It is based on Normalize.css, with some choices of its own.
 
 ## Page defaults
 
-The `<html>` and `<body>` elements are updated to provide better page-wide defaults. More specifically:
+- Every element and pseudo-element uses `box-sizing: border-box`.
+- `html` and `body` take the page direction, the `--line-height` (1.625), the secondary font (with the system emoji fonts as fallback), tabular numbers and font smoothing.
+- `body` has no margin, the `--body-bg` background (`#f6f6f6`) and the `--typography-color` text colour (`#111111`).
+- In-page scrolling is smooth, unless the visitor prefers reduced motion.
+- Same-site page loads use a cross-document view transition (`@view-transition { navigation: auto; }`).
 
--   The `box-sizing` is globally set on every element—including `::before` and `::after`, to `border-box`. This ensures that the declared width of the element is never exceeded due to padding or border.
--   The `<body>` also sets a global `font-family`, `font-weight`, `line-height`, and `color`. This is inherited later by some form elements to prevent font inconsistencies.
+### Responsive rem
 
-## HTML5 \[hidden\]
-
-HTML5 adds [a new global attribute named \[hidden\]](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/hidden), which is styled as display: none by default. and to improve upon this default by making \[hidden\] { display: none !important; } to help prevent its display from getting accidentally overridden.
-
-## Font Families
-
-the font-family is applied to the &lt;body> and automatically inherited globally throughout Phenix DS. To switch the font-family, update :root css variable for –primary-font and –secondary-font and change –icons-font variable to use your favorite font icon, with those custom font families there is a fallback for the default operation systems emoji icons font families.
+The root font size is the `--current-rem` variable, which takes `--rem-xs`, `--rem-sm`, `--rem-md`, `--rem-lg` or `--rem-xl` from each breakpoint up. All five are `16px` by default; change them to scale every `rem` value (spacing, type) per screen size:
 
 ```css
 :root {
-    /*==== Font Families ====*/
-    --primary-font   : 'Roboto';  /*===> Headlines */
-    --secondary-font : 'Roboto';  /*===> Global Text */
-    --icons-font: "Font Awesome 5";
-    /*==== Font Weight ====*/
-    --normal-weight: 400;
-    --medium-weight: 500;
-    --strong-weight: 700;
-    /*==== Standard Line-Height ====*/
-    --line-height: 1.625;
+    --rem-xs: 14px;
+    --rem-md: 15px;
+    --rem-lg: 16px;
 }
 ```
 
-## Reset Classes
+## Elements
 
-phenix provides a small collection of reset class names to remove default margin, padding, border, lists you can learn each class name and what it does in the table below.
+- **Headings** (`h1`–`h6` and the `.h1`–`.h6` classes): no top margin, `margin-bottom: .5rem`, the primary font, the strong weight (700), and `text-wrap: pretty`.
+- **Paragraphs:** no top margin and `margin-bottom: 1rem` (none on the last paragraph of its parent).
+- `figure` has no margin.
+- **Lists:** `ul` and `ol` have no top margin and 25px padding at the start. `dl` has a 25px bottom margin; `dt` is bold and `dd` is indented by 15px.
+- **Links** use `--links-color` (the primary colour) and are never underlined. Links inside headings and paragraphs inherit the text colour unless they have a `color-*` class.
+- `b` and `strong` use `--strong-weight`; `small` is 0.8rem; `mark` uses the light warning colour.
+- **Images** are responsive (`max-width: 100%`, `height: auto`), inline-block and vertically centred.
+- `iframe` has no border and never overflows.
+- Focused links and buttons get a 1px dashed outline in the primary colour.
+- **Form elements** use the secondary font at 0.875rem with a line height of 1 and no margin. Buttons get a pointer cursor. Checkboxes, radios, range and colour inputs have no padding or border.
+- `[hidden]` is `display: none !important`, so it can't be overridden by accident.
 
-| Class Name | Description | Element |
-| --- | --- | --- |
-| .reset, .reset-block | removes the default margin and padding for any element. | `<any>` |
-| .reset-list | removes the default list-style for ul, ol elements | `<ul, ol>` |
-| .no-border | removes the border from any element. | `<any>` |
-| .reset-all | removes any style from any element using all property | `<any>` |
-| .reset-input | removes the default input style | `` `&lt;input>` `` |
-| .reset-appearance | removes the default appearance of the browser to any element | `<select>` |
-| .input-inherit | inherit font size and height from the parent for inputs. | `<input>` |
+## Font variables
 
-## More On Reset
+```css
+:root {
+    --primary-font: "Tajawal";    /* headings */
+    --secondary-font: "Tajawal";  /* body text */
+    --line-height: 1.625;
+    --thin-weight: 100;
+    --xlight-weight: 200;
+    --light-weight: 300;
+    --normal-weight: 400;
+    --medium-weight: 500;
+    --bold-weight: 600;
+    --strong-weight: 700;
+    --xbold-weight: 800;
+    --black-weight: 900;
+}
+```
 
-for more information and examples about the default style of the elements like [Typography](/design-system/content/typography), [Tables](/design-system/content/tables), [Lists](/design-system/content/typography), [Form Elements](/design-system/forms/form-controls) and more keep reading the documentation related to those elements you’re searching for and you can always use the search to find it quickly.
+In WordPress the plugin sets `--primary-font`, `--secondary-font`, `--style-font` and `--icons-font` from Design System → Fonts. See [Typography](/design-system/content/typography) for the font classes.
+
+## Reset classes
+
+| Class | What it does |
+|---|---|
+| `.reset`, `.reset-block` | removes margin and padding |
+| `.reset-list` | removes list bullets, padding and vertical margins |
+| `.reset-button` | removes a button's border and background, `height: auto` |
+| `.reset-input` | removes an input's border, background and focus outline |
+| `.input-inherit` | the input inherits colour, height and font size from its parent |
+| `.reset-appearance` | removes the browser's native look (`appearance: none`) |
+| `.reset-all` | `all: unset` |
+| `.no-border` | removes the border |

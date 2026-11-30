@@ -10,77 +10,63 @@ if (!defined('ABSPATH')) : die('You are not allowed to call this page directly.'
 //====> Default Options <====//
 if (!function_exists('pds_add_admin_page')) :
     /**
-     * Register Default Options for Phenix Blocks
+     * Admin page with tabs (WordPress admin markup, styled by pds-admin.css under .pds-admin-page; no Phenix)
+     * Panels may still use the Phenix layout class names: pds-admin.css styles the ones the plugin uses, inside .pds-admin-page only.
      * @since Phenix Blocks 1.0
-     * @return void
+     * @return string
     */
 
     function pds_add_admin_page($page_title, $page_description, $form_page, $tabs_list, $submit_button) {
         //===> Start Data <===//
-        $template_markup = '';
         ob_start();
-
-        //===> Get the File <===//
+        $has_form = isset($submit_button) && $submit_button;
 ?>
 <!-- Phenix Admin -->
-<div class="bg-white pds-ui pds-admin-page px-tabs" data-hash="1" data-active="0" data-navigation=".tabs-navigation">
-    <!-- Setting Wrapper -->
+<div class="wrap pds-ui pds-admin-page" data-tabs="1">
+    <h1 class="pds-admin-title"><?php echo esc_html($page_title); ?></h1>
 
-    <?php if (isset($submit_button) && $submit_button) : ?> <form method="post" action="options.php" id="pds-form" class="pds-form"> <?php else:?> <div> <?php endif; ?>
+    <?php if ($has_form) : ?><form method="post" action="options.php" id="pds-form" class="pds-form"><?php else : ?><div class="pds-admin-body"><?php endif; ?>
         <?php
             //===> Hidden Inputs Handler for WP Options Register <===//
             settings_fields($form_page);
             do_settings_sections($form_page);
         ?>
         <!-- Tabs Navigation -->
-        <ul class="tabs-navigation reset-list fs-15 divider-b flexbox bg-alpha-05">
-            <?php foreach ($tabs_list as $tab) { ?>
-                <!-- Tab Button -->
-                <li data-tab="<?php echo esc_attr($tab['slug']);?>" class="pdy-10 pdx-25 bg-white mb-0 fs-14 weight-bold tx-align-center divider-e">
-                    <i class="display-block fs-22 <?php echo esc_attr($tab['icon']);?>"></i>
+        <nav class="nav-tab-wrapper pds-tabs-nav" role="tablist">
+            <?php foreach ($tabs_list as $index => $tab) : ?>
+                <a href="#<?php echo esc_attr($tab['slug']); ?>" id="<?php echo esc_attr($tab['slug']); ?>-tab" class="nav-tab<?php echo $index === 0 ? ' nav-tab-active' : ''; ?>" data-tab="<?php echo esc_attr($tab['slug']); ?>" role="tab" aria-controls="<?php echo esc_attr($tab['slug']); ?>" aria-selected="<?php echo $index === 0 ? 'true' : 'false'; ?>">
+                    <?php if (!empty($tab['icon'])) : ?><i class="<?php echo esc_attr($tab['icon']); ?>" aria-hidden="true"></i><?php endif; ?>
                     <?php echo esc_html($tab['title']); ?>
-                </li>
-            <?php }; ?>
-            <!-- Empty -->
-            <li></li>
-        </ul>
+                </a>
+            <?php endforeach; ?>
+        </nav>
         <!-- Panels Group -->
-        <div class="container-fluid tabs-panels pd-30 pd-xl-50">
-            <!-- Panels -->
+        <div class="pds-tabs-panels">
             <?php
-                foreach ($tabs_list as $tab) {
+                foreach ($tabs_list as $index => $tab) {
                     $content = $tab['content'];
                     //===> Panel Start <===//
-                    echo '<div class="tab-panel mb-15" id="' . esc_attr($tab['slug']) . '">';
+                    echo '<div class="pds-tab-panel" id="' . esc_attr($tab['slug']) . '" role="tabpanel" aria-labelledby="' . esc_attr($tab['slug']) . '-tab"' . ($index === 0 ? '' : ' hidden') . '>';
                     //===> Panel Description <===//
                     if (isset($tab['description'])) {
-                        echo '<p class="mb-10 fs-15">' . esc_html($tab['description']) . '</p>';
+                        echo '<p class="pds-tab-description">' . esc_html($tab['description']) . '</p>';
                     }
                     //===> Panel End <===//
-                    echo $content().'</div>';
+                    echo $content() . '</div>';
                 }
             ?>
-            <!-- // Panels -->
-
-            <!-- // Panels Group -->
-            <?php if (isset($submit_button) && $submit_button) : ?>
-                <input type="submit" name="submit" id="submit" class="btn primary w-min-120 radius-sm fs-13 weight-medium tx-uppercase" value="<?php echo esc_attr(__('Save Changes',"pds-blocks")); ?>">
-            <?php endif; ?>
         </div>
         <!-- // Panels Group -->
-        <?php if (isset($submit_button) && $submit_button) : ?>
+        <?php if ($has_form) : ?>
+            <?php submit_button(__('Save Changes', 'pds-blocks')); ?>
         </form>
-        <?php else:?>
-            </div>
+        <?php else : ?>
+        </div>
         <?php endif; ?>
-    <!-- // Setting Wrapper -->
 </div>
 <!-- // Phenix Admin -->
 <?php
-
         //===> Stop Data <===//
-        $template_output = ob_get_clean();
-        $template_markup .= $template_output;
-        return "{$template_markup}";
+        return ob_get_clean();
     }
 endif;

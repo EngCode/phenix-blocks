@@ -1,4 +1,7 @@
 document.addEventListener('DOMContentLoaded', ready => {
+    //===> Bind an event to every element matching a selector (window.PdsAdmin comes from admin/scripts.js) <===//
+    const onAll = (selector, event, callback) => document.querySelectorAll(selector).forEach(element => element.addEventListener(event, callback));
+
     //===> Get Options Method <===//
     async function get_options() {
         //===> Connect to the API <===//
@@ -158,11 +161,7 @@ document.addEventListener('DOMContentLoaded', ready => {
 
     //===> Success Notification <===//
     const data_success = (message) => {
-        Phenix(document).notifications({
-            type     : "success",
-            message  : message,
-            position : ["bottom", "end"],
-        });
+        PdsAdmin.notify(message, "success");
     };
 
     //===> Create New Item Method <===//
@@ -174,7 +173,7 @@ document.addEventListener('DOMContentLoaded', ready => {
         form_Controls.forEach(control => {
             //===> Define Data <===//
             let control_name = control.getAttribute('name'),
-                isFormRepeater = Phenix(control).ancestor('.px-form-repeater') || false,
+                isFormRepeater = control.parentElement.closest('.px-form-repeater') || false,
                 control_value = getControlValue(control);
 
             //===> Validate Name as ID <===//
@@ -219,8 +218,7 @@ document.addEventListener('DOMContentLoaded', ready => {
         //===> if the Field is Multiple Select <===//
         if (control.tagName === "SELECT" && control.getAttribute('multiple') !== null) {
             //===> Get and Filter Data <===//
-            let values = Phenix(control).ancestor('.px-select').getAttribute('data-value').split(','),
-                array_val = values.filter(val => val !== "");
+            let array_val = PdsAdmin.selectValues(control);
 
             //===> Set Data <===//
             control_value = array_val;
@@ -233,7 +231,7 @@ document.addEventListener('DOMContentLoaded', ready => {
     //===> Update Controls Method <===//
     update_controls = (FormControls) => FormControls.forEach(control => {
         //===> Define Data <===//
-        let isFormRepeater = Phenix(control).ancestor('.px-form-repeater') || false,
+        let isFormRepeater = control.parentElement.closest('.px-form-repeater') || false,
             control_name = control.getAttribute('name'),
             control_tag  = control.tagName,
             control_data = dataItem[control_name],
@@ -243,7 +241,7 @@ document.addEventListener('DOMContentLoaded', ready => {
         if (isFormRepeater) {
             //===> Get Data <===//
             let repeaterKey = isFormRepeater.getAttribute('data-fields-key'),
-                repeaterRow = Phenix(control).ancestor(`.px-form-repeater-fields`).getAttribute('data-item-key'),
+                repeaterRow = control.closest(`.px-form-repeater-fields`).getAttribute('data-item-key'),
                 real_name   = control_name.replace(`${repeaterKey}`, '').replace(`[${repeaterRow}]`, '').replace('[', '').replace(']', '');
             //===> Correct Data <===//
             control_data = dataItem[repeaterKey][parseInt(repeaterRow)][real_name];
@@ -254,20 +252,16 @@ document.addEventListener('DOMContentLoaded', ready => {
             //===> Select Controls <===//
             if (control_tag === 'SELECT') {
                 //===> Define Data <===//
-                let pds_select = Phenix(control).ancestor('.px-select'),
-                    data_value = typeof(control_data) === 'string' ? control_data.split(' ') : control_data;
+                let data_value = typeof(control_data) === 'string' ? control_data.split(' ') : control_data;
 
                 //===> Select the Options <===//
                 control.querySelectorAll('option').forEach(option => {
                     //===> Check for Value <===//
-                    if (option.value.length > 0) data_value.forEach(val => option.value === val ? option.setAttribute('selected', true) : null);
+                    if (option.value.length > 0) data_value.forEach(val => option.value === val ? option.selected = true : null);
                 });
 
-                //===> Set the Value <===//
-                control.value = control_data;
-                
-                //===> Update PDS : Select <===//
-                if (pds_select) Phenix(control).rebuildSelect();
+                //===> Single select: set the value (a multiple select keeps the options selected above) <===//
+                if (!control.multiple) control.value = control_data;
             }
             //===> Textarea Controls <===//
             else if (control_tag === 'TEXTAREA') {
@@ -298,19 +292,10 @@ document.addEventListener('DOMContentLoaded', ready => {
     
             //===> Reset Value <===//
             if (control_tag === 'SELECT') {
-                //===> Check for PDS <===//
-                let pds_select = Phenix(control).ancestor('.px-select');
-    
                 //===> Unselect the Options <===//
-                control.querySelectorAll('option[selected]').forEach(option => option.removeAttribute('selected'));
-    
-                //===> Reset Value <===//
-                if (pds_select) {
-                    control.value = "";
-                    pds_select.setAttribute('data-value', "");
-                    control.dispatchEvent(new Event('update'));
-                } else control.value = "";
-            } 
+                control.querySelectorAll('option').forEach(option => { option.removeAttribute('selected'); option.selected = false; });
+                if (!control.multiple) control.value = "";
+            }
     
             //===> Textarea Controls <===//
             else if (control_tag === 'TEXTAREA') {
@@ -375,7 +360,7 @@ document.addEventListener('DOMContentLoaded', ready => {
                     dataList?.querySelectorAll(':scope > li:not(.list-head)').forEach(item => item.remove());
 
                     //===> Create Page <===//
-                    dataPages[currentPage].forEach(item => Phenix(dataList).insert('append', template(item)));
+                    dataPages[currentPage].forEach(item => dataList.insertAdjacentHTML('beforeend', template(item)));
                 }
     
                 //===> Get Previous Page <===//
@@ -387,7 +372,7 @@ document.addEventListener('DOMContentLoaded', ready => {
                     //===> Clear Current Page <===//
                     dataList?.querySelectorAll(':scope > li:not(.list-head)').forEach(item => item.remove());
                     //===> Create Page <===//
-                    dataPages[currentPage].forEach(item => Phenix(dataList).insert('append', template(item)));
+                    dataPages[currentPage].forEach(item => dataList.insertAdjacentHTML('beforeend', template(item)));
                 }
 
                 //===> Update Pagination Info <===//
@@ -405,7 +390,7 @@ document.addEventListener('DOMContentLoaded', ready => {
             dataList?.querySelectorAll(':scope > li:not(.list-head)').forEach(item => item.remove());
 
             //===> Create First Page <===//
-            dataPages[currentPage].forEach(item => Phenix(dataList).insert('append', template(item)));
+            dataPages[currentPage].forEach(item => dataList.insertAdjacentHTML('beforeend', template(item)));
 
             //===> Activate Next Page Button <===//
             dataList.parentNode.querySelector('.next-btn')?.addEventListener('click', paginationButton);
@@ -414,26 +399,23 @@ document.addEventListener('DOMContentLoaded', ready => {
             dataList.parentNode.querySelector('.prev-btn')?.addEventListener('click', paginationButton);
 
             //===> Activate Edit Method <===//
-            Phenix(`${list} .edit-item`).on('click', event => edit_item(event.target));
+            onAll(`${list} .edit-item`, 'click', event => edit_item(event.target));
             //===> Activate Remove Method <===//
-            Phenix(`${list} .remove-item`).on('click', event => remove_item(event.target));
+            onAll(`${list} .remove-item`, 'click', event => remove_item(event.target));
             //===> Activate Toggle Method <===//
-            Phenix(`${list} input[name="item-status"]`).on('change', event => toggle_item(event.target));
+            onAll(`${list} input[name="item-status"]`, 'change', event => toggle_item(event.target));
         }).then(response => {}).catch(error => {error.message});
     },
 
     //===> Add Items Method <===//
     add_item = (trigger) => {
         //===> define Elements and Data <===//
-        let data_form = Phenix(trigger).ancestor(".collection-form"),
+        let data_form = trigger.parentElement.closest(".collection-form"),
             data_type = data_form.getAttribute('data-type'),
             form_Controls = data_form.querySelectorAll("input, select, textarea");
 
-        //===> Validate Form <===//
-        Phenix(...form_Controls).validation();
-
-        //===> Check for Errors <===//
-        if (!data_form.querySelector('.error')) {
+        //===> Validate Form (native constraint checks, invalid controls get .error) <===//
+        if (PdsAdmin.validate(form_Controls)) {
             //===> Create New Item <===//
             let new_item = createNewItem(form_Controls);
 
@@ -474,7 +456,7 @@ document.addEventListener('DOMContentLoaded', ready => {
                         update_list(current[data_type], `.${data_type}_list`, correct_template);
 
                         //===> Close the Form <===//
-                        Phenix('.px-modal.active').fadeOut(500).removeClass('active');
+                        PdsAdmin.modal.close();
                         //===> Refresh <===//
                         setTimeout(()=>window.location.reload(), 500);
                     } else if (new_item['enable']) {
@@ -488,9 +470,9 @@ document.addEventListener('DOMContentLoaded', ready => {
     //===> Remove Item Method <===//
     remove_item = (trigger) => {
         //===> Define Elements <===//
-        let menu_item = Phenix(trigger).ancestor('li'),
+        let menu_item = trigger.parentElement.closest('li'),
             item_stats = menu_item.querySelector(`[name="item-status"]`)?.checked || false,
-            item_name = Phenix(trigger).ancestor('li').querySelector('.item-name')?.textContent;
+            item_name = trigger.parentElement.closest('li').querySelector('.item-name')?.textContent;
 
         //===> Set Loading Mode <===//
         menu_item.classList.add('px-loading-inline');
@@ -498,7 +480,7 @@ document.addEventListener('DOMContentLoaded', ready => {
         //===> Get Data from Rest-API <===//
         get_options().then(options => {
             //===> Define Data <===//
-            let data_type = Phenix(menu_item).ancestor('ul').getAttribute('data-type'),
+            let data_type = menu_item.parentElement.closest('ul').getAttribute('data-type'),
                 current = options;
 
             //===> Find the item and Excluded from the new List <===//
@@ -551,9 +533,9 @@ document.addEventListener('DOMContentLoaded', ready => {
     toggle_item = (trigger) => {
         //===> Define Elements <===//
         let item_stats = trigger.checked,
-            menu_item = Phenix(trigger).ancestor('li'),
-            dataType = Phenix(menu_item).ancestor('ul').getAttribute('data-type'),
-            item_name = Phenix(trigger).ancestor('li').querySelector('.item-name')?.textContent;
+            menu_item = trigger.parentElement.closest('li'),
+            dataType = menu_item.parentElement.closest('ul').getAttribute('data-type'),
+            item_name = trigger.parentElement.closest('li').querySelector('.item-name')?.textContent;
 
         //===> Set Loading Mode <===//
         menu_item.classList.add('px-loading-inline');
@@ -577,16 +559,16 @@ document.addEventListener('DOMContentLoaded', ready => {
     //===> Edit Item Method <===//
     edit_item = (trigger) => {
         //===> Define Elements <===//
-        let menu_item = Phenix(trigger).ancestor('li'),
-            dataType  = Phenix(menu_item).ancestor('ul').getAttribute('data-type'),
-            data_form = Phenix(`#${dataType}_form`),
-            item_name = Phenix(trigger).ancestor('li').querySelector('.item-name')?.textContent;
+        let menu_item = trigger.parentElement.closest('li'),
+            dataType  = menu_item.parentElement.closest('ul').getAttribute('data-type'),
+            data_form = document.getElementById(`${dataType}_form`),
+            item_name = trigger.parentElement.closest('li').querySelector('.item-name')?.textContent;
 
         //===> Define Data and Get Controls <===//
-        let FormControls = data_form[0].querySelectorAll('input, select, textarea');
+        let FormControls = data_form.querySelectorAll('input, select, textarea');
 
         //===> Reset Controls <===//
-        reset_controls(FormControls, data_form[0]);
+        reset_controls(FormControls, data_form);
 
         //===> Get Data from Rest-API <===//
         get_options().then(options => {
@@ -600,7 +582,7 @@ document.addEventListener('DOMContentLoaded', ready => {
                 //===> Get the Fields List <===//
                 let fields = dataItem.fields;
                 //===> Get the First Row of the Repeater <===//
-                let fields_row = Phenix('[data-fields-key="fields"] [data-item-key="0"]')[0];
+                let fields_row = document.querySelector('[data-fields-key="fields"] [data-item-key="0"]');
 
                 //===> Clone the Row as much as Fields <===//
                 fields.forEach((field, index) => {
@@ -630,13 +612,13 @@ document.addEventListener('DOMContentLoaded', ready => {
             //===> Check for Data Item <===//
             if (dataItem) {
                 //====> Re-Select Controls <====//
-                FormControls = data_form[0].querySelectorAll('input, select, textarea');
+                FormControls = data_form.querySelectorAll('input, select, textarea');
 
                 //====> Update Controls Values <===//
                 update_controls(FormControls);
 
                 //===> Show the Form <===//
-                data_form.addClass('active').removeClass('hidden').fadeIn(500, 0, 'flex');
+                PdsAdmin.modal.open(data_form);
             }
         });
     };
@@ -649,13 +631,13 @@ document.addEventListener('DOMContentLoaded', ready => {
     update_list("pds_metabox", ".pds_metabox_list", metabox_template);
 
     //===> Add Item Trigger <===//
-    Phenix('.collection-form .add-item').on('click', event => add_item(event.target));
+    onAll('.collection-form .add-item', 'click', event => add_item(event.target));
 
     //===> Reset Data Trigger <===//
-    Phenix('.pds-reset-data').on('click', event => reset_item(event.target));
+    onAll('.pds-reset-data', 'click', event => reset_item(event.target));
 
     //===> Data Exporter <===//
-    Phenix('.pds-data-exporter').on('click', event => {
+    onAll('.pds-data-exporter', 'click', event => {
         //===> ...Default... <===//
         event.preventDefault();
         let dataTarget = event.target.getAttribute('data-target');
@@ -678,7 +660,7 @@ document.addEventListener('DOMContentLoaded', ready => {
     });
 
     //===> Data Importer <===//
-    Phenix('.pds-data-importer').on('change', event => {
+    onAll('.pds-data-importer', 'change', event => {
         //===> Get the File <===//
         let file = event.target.files[0],
             dataTarget = event.target.getAttribute('data-target');
@@ -714,7 +696,7 @@ document.addEventListener('DOMContentLoaded', ready => {
     });
 
     //===> Export PDS Options <===//
-    Phenix('#export-pds-data-btn').on('click', event => {
+    onAll('#export-pds-data-btn', 'click', event => {
         //===> ...Default... <===//
         event.preventDefault();
 
@@ -736,7 +718,7 @@ document.addEventListener('DOMContentLoaded', ready => {
     });
 
     //===> Import PDS Options <===//
-    Phenix('#import-pds-data-uploader').on('change', event => {
+    onAll('#import-pds-data-uploader', 'change', event => {
         //===> Get the File <===//
         let file = event.target.files[0];
 
@@ -807,7 +789,7 @@ document.addEventListener('DOMContentLoaded', ready => {
     }
     
     //===> Posts Uploader <===//
-    Phenix('#import-posts-uploader').on('change', event => {
+    onAll('#import-posts-uploader', 'change', event => {
         //===> Get the File <===//
         let file = event.target.files[0];
 
@@ -867,9 +849,9 @@ document.addEventListener('DOMContentLoaded', ready => {
     }
 
     //===> Posts Uploader <===//
-    Phenix('#pds-posts-remover').on('click', event => {
+    onAll('#pds-posts-remover', 'click', event => {
         //===> Get the Post Type <===//
-        const post_type = Phenix(event.target).ancestor(".posts-remover-wrapper").querySelector("[name='post_type']").value;
+        const post_type = event.target.parentElement.closest(".posts-remover-wrapper").querySelector("[name='post_type']").value;
         //===> Send AJAX request to WordPress to import posts <===//
         remove_posts({"post_type": post_type}).catch(error => console.error('Error:', error));
     });
@@ -916,9 +898,9 @@ document.addEventListener('DOMContentLoaded', ready => {
         return result;
     }
 
-    Phenix('#pds-posts-exporter').on('click', event => {
+    onAll('#pds-posts-exporter', 'click', event => {
         //===> Get the Post Type <===//
-        const exporter_wrapper = Phenix(event.target).ancestor(".posts-exporter-wrapper");
+        const exporter_wrapper = event.target.parentElement.closest(".posts-exporter-wrapper");
         const post_type = exporter_wrapper.querySelector("[name='post_type']").value;
         const metaboxes = exporter_wrapper.querySelector("[name='metaboxes']")?.value;
         

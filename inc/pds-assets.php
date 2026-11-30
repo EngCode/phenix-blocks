@@ -30,6 +30,30 @@ if (!function_exists('pds_is_editor_shell')) :
 	}
 endif;
 
+//====> PDS_WP_KEY (site, REST root and nonce for editors, asset paths) <====//
+if (!function_exists('pds_wp_key_data')) :
+	/**
+	 * Data localised as PDS_WP_KEY on phenix.js, and on admin/scripts.js on the plugin's admin pages (no phenix.js there).
+	 * threeUtils: URL of a three-utils.js supplied by a 3D add-on (filter pds_three_utils_url); empty = 3D viewer off.
+	 * @since Phenix Blocks 2.0.0
+	 * @return array
+	*/
+	function pds_wp_key_data() {
+		$assets_url = plugin_dir_url(__DIR__) . 'assets/';
+		$data = array(
+			'site' => esc_url_raw(site_url()),
+			'assetsBasePath' => trailingslashit($assets_url),
+			'threeUtils' => esc_url_raw(apply_filters('pds_three_utils_url', '')),
+		);
+		if (is_user_logged_in() && current_user_can('manage_options') || current_user_can('edit_others_posts')) {
+			$data['root'] = esc_url_raw(rest_url('pds-blocks/v2/'));
+			$data['json'] = esc_url_raw($assets_url . 'json');
+			$data['nonce'] = wp_create_nonce('wp_rest');
+		}
+		return $data;
+	}
+endif;
+
 //====> Phenix Core <====//
 if (!function_exists('phenix_core')) :
 	/**
@@ -55,7 +79,7 @@ if (!function_exists('phenix_core')) :
             wp_register_style('phenix-utils', $assets_url. 'css/phenix-utils-rtl.css', array('phenix'), $version);
         endif;
 
-        //====> Phenix CSS: front end, canvas iframe and the plugin's own admin pages; never the editor shell <====//
+        //====> Phenix CSS: front end and canvas iframe; never the editor shell or admin screens <====//
         if (!pds_is_editor_shell()) {
             wp_enqueue_style('phenix');
             wp_enqueue_style('phenix-utils');
@@ -65,23 +89,7 @@ if (!function_exists('phenix_core')) :
         wp_enqueue_script('phenix', $assets_url.'js/phenix.js', false, $version , true);
 
         //=====> Create Phenix API Key <=====//
-        //===> threeUtils: URL of a three-utils.js supplied by a 3D add-on (filter pds_three_utils_url); empty = 3D viewer off <===//
-        if (is_user_logged_in() && current_user_can('manage_options') || current_user_can('edit_others_posts')) {
-            wp_localize_script('phenix', 'PDS_WP_KEY', array(
-                'site' => esc_url_raw(site_url()),
-                'root' => esc_url_raw(rest_url('pds-blocks/v2/')),
-                'json' => esc_url_raw($assets_url."json"),
-                'nonce' => wp_create_nonce('wp_rest'),
-                'assetsBasePath' => trailingslashit($assets_url),
-                'threeUtils' => esc_url_raw(apply_filters('pds_three_utils_url', '')),
-            ));
-        } else {
-            wp_localize_script('phenix', 'PDS_WP_KEY', array(
-                'site' => esc_url_raw(site_url()),
-                'assetsBasePath' => trailingslashit($assets_url),
-                'threeUtils' => esc_url_raw(apply_filters('pds_three_utils_url', '')),
-            ));
-        }
+        wp_localize_script('phenix', 'PDS_WP_KEY', pds_wp_key_data());
 
         //====> Get the Translation Files <====//
         wp_set_script_translations('phenix', 'pds-blocks', plugin_dir_path(__FILE__).'languages');
@@ -89,11 +97,6 @@ if (!function_exists('phenix_core')) :
 
     add_action('wp_enqueue_scripts', 'phenix_core');
     add_action('enqueue_block_assets', 'phenix_core');
-    //===> The plugin's own admin pages still need Phenix until they move to WordPress components (PB-109) <===//
-    $pds_is_plugin_page = isset($_GET['page']) && strpos($_GET['page'], 'pds-') !== false;
-    if (get_option('pds_admin_style') && is_admin() && $pds_is_plugin_page) {
-        add_action('admin_enqueue_scripts', 'phenix_core');
-    }
 endif;
 
 //=====> Phenix Assets <=====//
@@ -270,10 +273,6 @@ if (!function_exists('phenix_assets')) :
 
     add_action('wp_enqueue_scripts', 'pds_optimized_asset');
     add_action('enqueue_block_assets', 'pds_optimized_asset');
-    //===> Include Phenix Core in the Plugin Page <===//
-    if (get_option('pds_admin_style') && is_admin() && isset($_GET['page']) && strpos($_GET['page'], 'pds-') !== false) {
-        add_action('admin_enqueue_scripts', 'pds_optimized_asset');
-    }
 endif;
 
 //====> Optimized Assets Resources <====//
@@ -300,39 +299,38 @@ if (!function_exists('pds_admin_style') && is_admin()) :
 
     function pds_admin_style($hook) {
         $version = PDS_BLOCKS_VERSION;
-        //===> Global for Admin <===//
-        if (is_rtl()) {
-            wp_enqueue_style('pds-admin', plugin_dir_url(__DIR__).'assets/css/admin-rtl.css', array(), $version);
-        } else {
-            wp_enqueue_style('pds-admin', plugin_dir_url(__DIR__).'assets/css/admin.css', array(), $version);
+        $url = plugin_dir_url(__DIR__);
+        $rtl = is_rtl() ? '-rtl' : '';
+        $is_editor = current_filter() === 'enqueue_block_editor_assets';
+
+        //===> Editor shell: sidebar/block-list styles, and Phenix scoped to .pds-ui for the inspector controls (until PB-105-107) <===//
+        if ($is_editor) {
+            wp_enqueue_style('pds-admin', $url.'assets/css/admin'.$rtl.'.css', array(), $version);
+            wp_enqueue_style('pds-editor-phenix', $url.'assets/css/pds-editor-phenix'.$rtl.'.css', array(), $version);
         }
 
-        //===> Editor sidebar: Phenix classes used by the inspector controls, scoped to .pds-ui (until PB-105-107 replace them) <===//
-        if (current_filter() === 'enqueue_block_editor_assets') {
-            wp_enqueue_style('pds-editor-phenix', plugin_dir_url(__DIR__).'assets/css/pds-editor-phenix'.(is_rtl() ? '-rtl' : '').'.css', array(), $version);
-        }
+        //===> Plugin UI sheet without Phenix (WP admin tokens, scoped under .pds-ui) <===//
+        wp_enqueue_style('pds-admin-ui', $url.'assets/css/pds-admin'.$rtl.'.css', $is_editor ? array('pds-admin') : array(), $version);
 
-        //===> Plugin UI sheet without Phenix (WP admin tokens, scoped under .pds-ui); loads next to admin.css for now <===//
-        wp_enqueue_style('pds-admin-ui', plugin_dir_url(__DIR__).'assets/css/pds-admin'.(is_rtl() ? '-rtl' : '').'.css', array('pds-admin'), $version);
+        //===> Font Awesome Solid for Admin UI Icons <===//
+        wp_enqueue_style('font-awesome-solid', $url.'assets/webfonts/fontawesome-6-free.css', array(), $version);
 
-        //===> Check Current Admin Page <===//
+        if ($is_editor) return;
+
+        //===> Plugin admin pages (?page=pds-*): plain JS for tabs, modals, notices, repeater and media uploader; no Phenix <===//
+        wp_enqueue_script('phenix-admin-pages-script', $url.'admin/scripts.js', array(), $version, true);
+        wp_localize_script('phenix-admin-pages-script', 'PDS_WP_KEY', pds_wp_key_data());
+
+        //===> Data Manager <===//
         $screen = get_current_screen();
-
-        //===> Collection Data <===//
         if ($screen && str_contains($screen->id, 'pds-data-collection')) {
-            wp_enqueue_script('phenix-data-collection', plugin_dir_url(__DIR__).'admin/data-collection.js', false, $version , true);
+            wp_enqueue_script('phenix-data-collection', $url.'admin/data-collection.js', array('phenix-admin-pages-script'), $version, true);
         }
-
-        //===> Include Admin Script <===//
-        wp_enqueue_script('phenix-admin-pages-script', plugin_dir_url(__DIR__).'admin/scripts.js', false, $version , true);
-
-        //===> Load Font Awesome Solid for Admin UI Icons <===//
-        wp_enqueue_style('font-awesome-solid', plugin_dir_url(__DIR__).'assets/webfonts/fontawesome-6-free.css', array(), $version);
     }
 
-    //===> Include Phenix Core in the Plugin Pages / Editor <===//
+    //===> Editor shell, and the plugin's admin pages (also pages other code builds with pds_add_admin_page() under a pds-* slug) <===//
     add_action('enqueue_block_editor_assets', 'pds_admin_style');
-    if (get_option('pds_admin_style') && is_admin() && isset($_GET['page']) && strpos($_GET['page'], 'pds-') !== false) {
+    if (is_admin() && isset($_GET['page']) && strpos(sanitize_key($_GET['page']), 'pds-') === 0) {
         add_action('admin_enqueue_scripts', 'pds_admin_style');
     }
 endif;

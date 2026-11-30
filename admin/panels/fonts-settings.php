@@ -176,10 +176,15 @@
         <!-- Form Control -->
         <div class="control-icon fas fa-star-half-alt mb-15">
             <select name="pds_icon_font" value="<?php echo esc_attr(get_option("pds_icon_font"));?>" class="px-select form-control radius-sm fs-13" data-placeholder="<?php echo esc_html__('Icons Font' ,'phenix'); ?>">
-                <?php 
+                <?php
+                    //===> Saved font is selected; old names map like phenix_assets() does; anything else shows the default (fontawesome-7-free) <===//
+                    $current_icon_font = (string) get_option("pds_icon_font");
+                    $legacy_icon_fonts = array('fontawesome-5' => 'fontawesome-5-free', 'fontawesome-6' => 'fontawesome-6-free', 'fontawesome-5-pro' => 'fontawesome-5-free', 'fontawesome-6-pro' => 'fontawesome-6-free', 'fontawesome-7-pro' => 'fontawesome-7-free', 'ui-icons' => 'ui-icons-straight');
+                    if (isset($legacy_icon_fonts[$current_icon_font])) { $current_icon_font = $legacy_icon_fonts[$current_icon_font]; }
+                    if (!isset($fonts_list_icon[$current_icon_font])) { $current_icon_font = "fontawesome-7-free"; }
                     foreach ($fonts_list_icon as $key => $value) {
                         $is_selected = "";
-                        if ($key == "fontawesome-7-free") { $is_selected = "selected"; }
+                        if ($key === $current_icon_font) { $is_selected = "selected"; }
                         echo '<option value="' . esc_attr($key) . '" ' . $is_selected . '>' . esc_html($value) . '</option>';
                     }
                 ?>

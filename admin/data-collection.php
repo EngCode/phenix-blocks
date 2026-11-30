@@ -154,9 +154,3 @@
         );
     endif;
 ?>
-<!-- Button Uploader -->
-<style>
-    .px-uploader.pds-data-importer-wrapper {--text-size: inherit; border: 0 none;}
-    .px-uploader.pds-data-importer-wrapper::before {display: none;}
-    .px-uploader.pds-data-importer-wrapper::after {text-align: center; width: 100%; }
-</style>

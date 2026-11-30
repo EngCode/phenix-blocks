@@ -16,6 +16,20 @@
 
 if (!defined('ABSPATH')) : die('You are not allowed to call this page directly.'); endif;
 
+//====> Where Phenix may load <====//
+if (!function_exists('pds_is_editor_shell')) :
+	/**
+	 * True while WordPress enqueues assets for the block editor page itself (the shell around the canvas).
+	 * When WordPress collects the canvas iframe assets it turns should_load_block_editor_scripts_and_styles off,
+	 * so this is false there, on the front end and on other admin screens.
+	 * @since Phenix Blocks 2.0.0
+	 * @return bool
+	*/
+	function pds_is_editor_shell() {
+		return is_admin() && function_exists('wp_should_load_block_editor_scripts_and_styles') && wp_should_load_block_editor_scripts_and_styles();
+	}
+endif;
+
 //====> Phenix Core <====//
 if (!function_exists('phenix_core')) :
 	/**
@@ -41,8 +55,11 @@ if (!function_exists('phenix_core')) :
             wp_register_style('phenix-utils', $assets_url. 'css/phenix-utils-rtl.css', array('phenix'), $version);
         endif;
 
-        wp_enqueue_style('phenix');
-        wp_enqueue_style('phenix-utils');
+        //====> Phenix CSS: front end, canvas iframe and the plugin's own admin pages; never the editor shell <====//
+        if (!pds_is_editor_shell()) {
+            wp_enqueue_style('phenix');
+            wp_enqueue_style('phenix-utils');
+        }
 
         //====> Enqueue Phenix JS <====//
         wp_enqueue_script('phenix', $assets_url.'js/phenix.js', false, $version , true);
@@ -72,10 +89,9 @@ if (!function_exists('phenix_core')) :
 
     add_action('wp_enqueue_scripts', 'phenix_core');
     add_action('enqueue_block_assets', 'phenix_core');
-    //===> Include Phenix Core in the Plugin Page <===//
-    //===> Only when "Admin UI Style" is on: Phenix admin pages and taxonomy screens (term meta boxes) <===//
+    //===> The plugin's own admin pages still need Phenix until they move to WordPress components (PB-109) <===//
     $pds_is_plugin_page = isset($_GET['page']) && strpos($_GET['page'], 'pds-') !== false;
-    if (get_option('pds_admin_style') && is_admin() && ($pds_is_plugin_page || isset($_GET["taxonomy"]))) {
+    if (get_option('pds_admin_style') && is_admin() && $pds_is_plugin_page) {
         add_action('admin_enqueue_scripts', 'phenix_core');
     }
 endif;
@@ -204,6 +220,12 @@ if (!function_exists('phenix_assets')) :
         $version = PDS_BLOCKS_VERSION;
         $assets_files = phenix_assets();
 
+        //===> Editor shell: only the icon font (the icon picker previews it); text fonts belong to the canvas <===//
+        if (pds_is_editor_shell()) {
+            if (!empty($assets_files['icons_font'])) { wp_enqueue_style('fontawesome', $assets_files['icons_font'], false, $version, 'all'); }
+            return;
+        }
+
         //===> Load Primary Font <===//
         wp_enqueue_style('pds-primary-font', $assets_files['primary'], array('phenix'), $version);
 
@@ -283,6 +305,11 @@ if (!function_exists('pds_admin_style') && is_admin()) :
             wp_enqueue_style('pds-admin', plugin_dir_url(__DIR__).'assets/css/admin-rtl.css', array(), $version);
         } else {
             wp_enqueue_style('pds-admin', plugin_dir_url(__DIR__).'assets/css/admin.css', array(), $version);
+        }
+
+        //===> Editor sidebar: Phenix classes used by the inspector controls, scoped to .pds-ui (until PB-105-107 replace them) <===//
+        if (current_filter() === 'enqueue_block_editor_assets') {
+            wp_enqueue_style('pds-editor-phenix', plugin_dir_url(__DIR__).'assets/css/pds-editor-phenix'.(is_rtl() ? '-rtl' : '').'.css', array(), $version);
         }
 
         //===> Plugin UI sheet without Phenix (WP admin tokens, scoped under .pds-ui); loads next to admin.css for now <===//
@@ -467,3 +494,19 @@ function fix_gltf_mime_type_detection($data, $file, $filename, $mimes) {
 }
 
 add_filter('wp_check_filetype_and_ext', 'fix_gltf_mime_type_detection', 10, 4);
+//===> Custom field screens (Data Manager meta boxes on post and term screens) <===//
+//===> Phenix JS only (media uploader); the fields are styled by pds-admin.css, so no Phenix CSS reaches these screens <===//
+if (!function_exists('pds_metabox_screen_assets')) :
+	function pds_metabox_screen_assets($hook) {
+		if (!in_array($hook, array('post.php', 'post-new.php', 'edit-tags.php', 'term.php'), true)) return;
+		$metaboxes = get_option('pds_metabox');
+		if (!is_array($metaboxes) || count($metaboxes) === 0) return;
+
+		phenix_core();
+		wp_dequeue_style('phenix-utils');
+		wp_dequeue_style('phenix');
+		wp_enqueue_style('pds-admin-ui', PDS_BLOCKS_URL . 'assets/css/pds-admin' . (is_rtl() ? '-rtl' : '') . '.css', array(), PDS_BLOCKS_VERSION);
+	}
+
+	add_action('admin_enqueue_scripts', 'pds_metabox_screen_assets', 20);
+endif;

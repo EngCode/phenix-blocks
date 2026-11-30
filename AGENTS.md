@@ -61,11 +61,10 @@ pds-blocks/
 │   ├── pds-admin.php           # Menu, option registration, /options REST endpoint
 │   ├── pds-default.php         # Default options (remote JSON + transient cache)
 │   ├── main.php                # “Design System” settings screen
-│   ├── pds-dashboard.php       # Documentation dashboard screen
 │   ├── data-collection.php     # Data Manager screen (CPT, tax, meta, patterns, import/export)
 │   ├── panels/                 # Settings panels included by main/data-collection
 │   ├── modules/                # Public helper APIs: pds_add_api(), pds_add_admin_page(), etc.
-│   ├── scripts.js              # Admin UI behaviour (tabs, selects, validation)
+│   ├── scripts.js              # Admin pages: tabs, modals, notices, fixes next to phenix.js (window.PdsAdmin)
 │   └── data-collection.js      # Data Manager REST client
 ├── inc/
 │   ├── pds-functions.php       # pagination(), patterns, theme parts, CF7 helpers
@@ -83,7 +82,6 @@ pds-blocks/
 │   │   ├── blocks.php          # Category, helpers, PHP renderer, editor enqueues, dynamic includes
 │   │   ├── pds-helpers.js      # window.PhenixBlocks.OptionsRenderer + editor helpers
 │   │   ├── pds-data-list.js    # window.PhenixBlocks.dataLists (button/menu/theme data)
-│   │   ├── core-blocks-remover.js # Optional core-block removal (mostly commented out)
 │   │   ├── px-controls/        # Reusable editor controls + option sets
 │   │   └── <block>/            # One folder per block: block.json, index.js, edit.js, preview, optional index.php
 │   ├── scripts/                # TypeScript front-end runtime (Phenix global)
@@ -129,8 +127,8 @@ pds-blocks/
 **Registration (v2):** there is one path. `pds_blocks_register()` in `blocks.php` runs on
 `init`, loads `assets/js/blocks/blocks-manifest.php` with
 `wp_register_block_metadata_collection()`, and calls `register_block_type()` on each
-enabled block's built folder (`pds_blocks_list()` maps folder → option → render
-callback). Every `block.json` uses `editorScript: "file:./index.js"`, so WordPress
+block's built folder (`pds_blocks_list()` maps folder → render callback). All blocks
+are always registered; users hide blocks in the editor (Preferences → Blocks). Every `block.json` uses `editorScript: "file:./index.js"`, so WordPress
 registers the handle (`phenix-<name>-editor-script`) with the deps from
 `index.asset.php`; `pds-blocks-logic` and `pds-blocks-data` are added as deps so the
 helpers always load first. Dynamic blocks' `index.php` files hold only the render
@@ -251,12 +249,10 @@ $slider_attrs = $rendered['slider_attrs'];
 4. Build `index.js` with `registerBlockType(metadata, { icon, edit, save })`.
 5. If it needs PHP rendering, add `index.php` containing only the render callback.
 6. Add the block to `pds_blocks_list()` in `src/blocks/blocks.php`
-   (`'<folder>' => array('<option_key>', '<render_callback or null>')`). Do not add
-   `wp_enqueue_script()` or `register_block_type()` calls anywhere else.
-7. Add the option key to `get_pds_options_list()` in `admin/pds-admin.php` and to
-   `assets/json/default-options.json` (default off until the block ships).
-8. Add a preview image and run the block build.
-9. Test in the iframe editor (API v3), RTL, and the Site Editor.
+   (`'<folder>' => '<render_callback>'` or `null`). Do not add `wp_enqueue_script()` or
+   `register_block_type()` calls anywhere else. There is no per-block on/off option.
+7. Add a preview image and run the block build.
+8. Test in the iframe editor (API v3), RTL, and the Site Editor.
 
 ### 5.5 Block inventory (shipped)
 
@@ -326,7 +322,14 @@ Phenix-styled control exists.
 ## 7. Styling system (`src/sass/`)
 
 - Entry points: `phenix.scss` (components/layout), `phenix-utils.scss` (utilities),
-  `admin.scss` (editor/admin UI), plus RTL variants.
+  `admin.scss` (editor sidebar/canvas rules), `pds-admin.scss` (plugin UI: WP tokens, page
+  shell, custom fields), `pds-phenix-ui.scss` (the Phenix partials nested under `.pds-ui`
+  for the editor sidebar, admin pages and custom-field screens: no reset, no base element
+  rules), plus RTL variants. One source: a fix in a Phenix partial reaches the front end
+  and the admin. `npm run check:admin-css` fails if an admin sheet has a selector outside
+  the plugin's scope. Phenix CSS (`phenix.css`) never loads on admin screens.
+- `_theme.scss` / `utilities/_colors.scss` write their variables to `$px-root` (`:root`
+  by default; the admin build uses `:where(:root)` so a theme's own values win).
 - `assets/mixin/_breakpoints.scss` provides `small()`, `medium()`, `large()`, `xlarge()`.
 - `$space_range` (0–100 in steps of 5) is the canonical spacing scale.
 - Use `REM()` to convert px; do not hardcode rem values.
@@ -357,8 +360,8 @@ Phenix-styled control exists.
 ## 9. PHP backend and admin tools
 
 - **Bootstrap:** `pds-blocks.php` uses `require_once` for plugin files.
-- **Admin menu:** `pds_admin_menu()` in `admin/pds-admin.php` creates “Design System”,
-  “Data Manager” and “Documentation”.
+- **Admin menu:** `pds_admin_menu()` in `admin/pds-admin.php` creates “Design System”
+  (Fonts, Optimization) and “Data Manager”.
 - **Options:** `get_pds_options_list()` is the master list; `create_pds_options()` calls
   `register_setting()` on every `admin_init` (performance debt, not yet tracked).
 - **Default options:** `pds_get_default_options()` reads the bundled
@@ -546,7 +549,8 @@ Only open items are listed here. Finished work is in `changelog.md` and
 |---|---|
 | Licence | `LICENSE` is the Phenix Themes premium licence; headers say GPL (`GPL2`, `GPLv2 or later`, `GPL-2.0-or-later`). Blocks WordPress.org later |
 | Old changelog heading | `[2.0.0] — 2025-06-17` sorts above 2.0.0-alpha.x; rename to the 1.5.x version it was |
-| Unconfirmed drops | Nav menu ID stripping, core-blocks-remover JS (+27 `pds_core_*` options), Documentation screen, 16 unused options, Font Awesome 5. Details: `info-private/v2-feature-audit.md` |
+| Unconfirmed drops | Nav menu ID stripping, 16 unused options, Font Awesome 5. Details: `info-private/v2-feature-audit.md` |
+| `pds_admin_style` | "Admin UI Style" no longer changes anything (plugin pages always load their UI). Proposed: remove the option and its toggle |
 | Old media without sizes | Images uploaded while the v1 thumbnail optimizer ran have no generated sizes (no `srcset`) until regenerated (`wp media regenerate`) |
 | Country flag images | Still loaded from the `pdb-assets` repo on jsDelivr; bundle them or keep the CDN |
 | Loader re-show on leave | Removed (it got stuck); could return for same-site link clicks only |
@@ -576,8 +580,11 @@ Only open items are listed here. Finished work is in `changelog.md` and
 - Custom spacing CSS is printed on the front end only; the editor canvas does not get the
   collector CSS.
 - The editor's Font Awesome solid font (`font-awesome-solid`) is enqueued only by
-  `pds_admin_style()`, which runs on `enqueue_block_editor_assets` and on Phenix admin
-  pages. `pds-admin.css` loads next to `admin.css` there.
+  `pds_admin_style()`, which runs on `enqueue_block_editor_assets` and on the plugin's
+  admin pages. Admin screens get `pds_phenix_admin_ui()`: `pds-phenix-ui.css`,
+  `pds-admin.css` and `phenix.js` (never `phenix.css`).
+- Block and core-block on/off options (`*_block`, `pds_core_*`) were removed in v2; their
+  stored values stay in the database unused.
 - Running a 1.x version on a site zeroes the core image sizes; v2 repairs them on the next
   request.
 

@@ -34,3 +34,20 @@ title: "Blocks"
 <!-- generated:end -->
 
 <!-- hand-written: usage notes go below this line -->
+
+## Common options
+
+Most Phenix blocks share the same editor layout:
+
+- **Block toolbar** (above the selected block): the block's own quick controls first, then dropdowns for the shared option sets. Each dropdown opens a small panel; options with a phone/tablet/desktop tab are responsive.
+  - **Sizes**: width, height and their min/max values.
+  - **Style**: text colour, background (colour, gradient, image or video) and the **Support** list, which turns on extra options such as radius, position, display and marquee.
+  - **Typography**: font family (primary, secondary, style), size, weight, line height, text shadow, alignment and text styles.
+  - **Animation**: entrance animation, duration and delay.
+  - **Padding** / **Margin**: spacing on the 0–100 scale per side and screen; values outside the scale are written as custom spacing classes.
+  - **Position**: position type, offsets and z-index.
+  - **Border**: border width, style, colour and radius.
+  - **Effects**: hover effects, continuous animations and box-shadow presets.
+- **Sidebar**: a **General Options** panel with the HTML ID (anchor) and block-specific settings, plus the Style set.
+
+All options become Phenix utility classes or `data-*` attributes on the block's element (see the [Design system](/design-system/)); the editor and the front end use the same classes. The controls themselves are listed in [Editor controls](/developer/controls).

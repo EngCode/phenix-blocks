@@ -49,11 +49,19 @@ title: "Posts Query"
 
 <!-- hand-written: usage notes go below this line -->
 
-## Usage
+## What it is for
 
-::: warning Unverified
-Imported from the original docs post [Dynamic Query Block](https://phenix-projects.test/blog/blocks-docs/dynamic-query-block/) (last modified 2025-01-10). Check it against the current code before relying on it.
-:::
+Lists posts of any post type, rendered with a card template from the theme (`template-parts/…`), as a grid or a slider, with optional pagination.
 
-Hello, and welcome once more, in this page you will learn about,  
-**This Document is in Progress…..**
+## Editor options
+
+- **Toolbar:** **Columns Number** per screen and the Sizes set.
+- **Sidebar:**
+  - **General Setting:** HTML ID, post type, **Card Template** (a file from the theme's `template-parts`), order, order by, posts per page, **Pagination**, **IS Search** (use the search keywords and taxonomy filters from the URL on search pages).
+  - **Query by Taxonomies:** filter by terms.
+  - **Grid Layout:** grid mode and flexbox options.
+  - **Slider Options**.
+
+## Output
+
+Dynamic (rendered in PHP by `px_query_render`): runs a `WP_Query` and calls `get_template_part('template-parts/(card template)')` for each post, inside the grid or slider wrapper, followed by the pagination when it is on.

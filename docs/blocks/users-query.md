@@ -49,11 +49,17 @@ title: "Users Query"
 
 <!-- hand-written: usage notes go below this line -->
 
-## Usage
+## What it is for
 
-::: warning Unverified
-Imported from the original docs post [Users Query Block](https://phenix-projects.test/blog/blocks-docs/users-query-block/) (last modified 2025-01-10). Check it against the current code before relying on it.
-:::
+Lists site users (for example a team page) with a card template from the theme, as a grid or a slider.
 
-Hello, and welcome once more, in this page you will learn about,  
-**This Document is in Progress…..**
+## Editor options
+
+- **Toolbar:** **Columns Number** per screen, **Grid Options** (flexbox) and the Sizes set.
+- **Sidebar:**
+  - **General Setting:** user roles, **Card Template**, order, order by, max items.
+  - **Slider Options**.
+
+## Output
+
+Dynamic (rendered in PHP by `px_users_query_render`): `get_users()` with the settings and `get_template_part()` for each user.

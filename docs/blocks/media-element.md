@@ -45,14 +45,27 @@ title: "Multimedia"
 
 <!-- hand-written: usage notes go below this line -->
 
-## Usage
+## What it is for
 
-::: warning Unverified
-Imported from the original docs post [Media Element Block](https://phenix-projects.test/blog/blocks-docs/media-element-block/) (last modified 2025-01-10). Check it against the current code before relying on it.
-:::
+Images, videos, embeds (YouTube, Vimeo, others), iframes and 3D models in a responsive box with a fixed aspect ratio.
 
-Hello, and welcome once more, in this page you will learn about, Media Element Block, which is a block to insert any kind of media with a responsive settings for Sizing based on aspect ratio, and it can insert Images, Videos, Embeds, iFrame.
+![Multimedia block](/images/2025/01/element-media-2-png.avif)
 
-and it Comes with all the styling options you are going to need to customize it as you like.
+*Screenshot from the original docs (v1 editor); the v2 toolbar has the same options.*
 
-![Media Element Block](/images/2025/01/element-media-2-png.avif)
+## Editor options
+
+- **Toolbar:**
+  - **Type** (Image, Video, iFrame, 3D Viewer) and **Ratio Size** (R-1x1 … R-21x9, R-None, Other).
+  - For video: **Embed Source** (file, YouTube, Vimeo, others) and **Media Source**.
+  - **Media Settings:** lazy loading, inner blocks (content over the media), controls, autoplay, loop and muted for videos.
+  - **URL Options** / **Convert to Link**, **Lightbox Options** / **View Source in Lightbox**, **Add Icon**.
+  - The shared option sets (no padding set).
+- **Sidebar:** the Style set.
+- **3D Viewer** needs the separate 3D add-on: without it, the viewer does nothing and loads nothing.
+
+The shared option sets (Sizes, Style, Typography, Animation, Padding, Margin, Position, Border, Effects) are described in [Blocks → Common options](/blocks/#common-options).
+
+## Output
+
+A static `<div class="px-media …">`, or `<a href>` as a link or lightbox trigger. On the front end, images from the media library get `width`, `height`, `srcset` and lazy loading from WordPress.

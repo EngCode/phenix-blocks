@@ -49,11 +49,17 @@ title: "Taxonomies"
 
 <!-- hand-written: usage notes go below this line -->
 
-## Usage
+## What it is for
 
-::: warning Unverified
-Imported from the original docs post [Taxonomies Query Block](https://phenix-projects.test/blog/blocks-docs/taxonomies-query-block/) (last modified 2025-01-10). Check it against the current code before relying on it.
-:::
+Lists the terms of a taxonomy (categories, tags or custom taxonomies) with a card template from the theme, as a grid or a slider.
 
-Hello, and welcome once more, in this page you will learn about,  
-**This Document is in Progress…..**
+## Editor options
+
+- **Toolbar:** **Columns Number** per screen and the Sizes set.
+- **Sidebar:**
+  - **Query Setting:** taxonomy, post type, **Card Template**, order, order by, max items.
+  - **Grid Layout** and **Slider Options**.
+
+## Output
+
+Dynamic (rendered in PHP by `pds_taxonomies_render`): `get_terms()` with the settings (empty terms included unless hidden; top-level terms unless child terms are allowed), and `get_template_part()` for each term.

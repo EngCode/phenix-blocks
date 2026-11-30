@@ -46,98 +46,21 @@ title: "Group"
 
 <!-- hand-written: usage notes go below this line -->
 
-## Usage
+## What it is for
 
-::: warning Unverified
-Imported from the original docs post [Group Block](https://phenix-projects.test/blog/blocks-docs/group-block/) (last modified 2025-01-10). Check it against the current code before relying on it.
-:::
+Groups blocks together without a grid: a flexbox wrapper for rows of buttons, icon + text pairs, cards and similar layouts.
 
-Hello, and welcome once more, in this page you will learn about, the Group Block which its main Purpose is to group elements together, with the option to align them next to each other,
+![Group block](/images/2025/01/group-block.avif)
 
-![Group Block](/images/2025/01/group-block.avif)
+*Screenshot from the original docs (v1 editor); the v2 toolbar has the same options.*
 
-without the Extra layers of the Grid System that has to be a Row and a Column inside it to make this types of Layout, you get the Grid options without the Limits, and it is based on the CSS Flexbox properties, which is available from the Design System as Responsive properties across Devices and Screen Sizes.
+## Editor options
 
-## Toolbar Options
+- **Toolbar:** HTML tag, **Flexbox Layouts** (with Layout Options: direction, alignment, wrapping, gaps per screen), **Convert to Link** (the group becomes an `<a>`; URL Options sets the address and "open in a new tab"), and the shared option sets.
+- **Sidebar:** General Options (HTML ID, Self Align) and the Style set.
 
-in every Block you have, you will find often the main options of the block in the Quick access Toolbar that shows above the selected block, and here is a list of the Options you may came across:
+The shared option sets (Sizes, Style, Typography, Animation, Padding, Margin, Position, Border, Effects) are described in [Blocks → Common options](/blocks/#common-options).
 
-the block editor is very straight forward you have 3 areas to focus on the Content big area where your content is, and Top Bar, which you will find the quick controls and options of any part of the content you’re selecting at the moment.
+## Output
 
-[![Group Block](/images/2025/01/05-toolbar-options-highlight.avif)](/images/2025/01/05-toolbar-options-highlight.avif)
-
-[![Group Block](/images/2025/01/responsive-highlight.avif)](/images/2025/01/responsive-highlight.avif)
-
-## Layouts Options
-
-on Every block that has been designed to wrap up children elements and layout, like Container, Group, Row, Column, etc. which allow you to create any layout and make it responsive across all devices and screen size, you have all CSS Flexbox options,
-
-and Phenix Grid System with the Support to Convert this layout into a Sliders and Carousels, you can control each column size in each screen, you can create equal columns layouts, or go more complex with the Masonry, and Gallery layout design patterns.
-
-[![Group Block](/images/2025/01/flexbox-png.avif)](/images/2025/01/05-toolbar-options-highlight.avif)
-
-Flexbox layout options
-
-[![Group Block](/images/2025/01/grid-ops-png.avif)](/images/2025/01/05-toolbar-options-highlight.avif)
-
-Grid Row Options
-
-[![Group Block](/images/2025/01/column-sizes-png.avif)](/images/2025/01/05-toolbar-options-highlight.avif)
-
-Columns Sizes 01 – 12 Max Size No.13 Will take all Available Space
-
-[![Group Block](/images/2025/01/slider-ops-png.avif)](/images/2025/01/05-toolbar-options-highlight.avif)
-
-Slider/Carousel Options
-
-## Slider Options
-
-you can turn the Row block to a slider of any kind, Powered by swiper slider and all its features at your editor.
-
-![Group Block](/images/2025/01/support-options.PNG-png.avif)
-
-## CSS Properties
-
-in the sidebar of the Block Editor, when you focus on one of Phenix Blocks you will often find a Field called Support, and from this Field you can Activate a lot of styling options to customize your content Freely and here is an Example of some of these options.
-
-![Group Block](/images/2025/01/09-typography-png.avif)
-
-## Typography Options
-
-1.  **Font Family**
-2.  **Font Size**
-3.  **Font Weight**
-4.  **Line-Height**
-5.  **Preset Shadows**
-6.  **Text Alignment**
-7.  **Text Styles**
-    1.  **Uppercase**
-    2.  **Capitalize**
-    3.  **Underline**
-    4.  **Strikethrough**
-    5.  **LTR/RTL**
-    6.  **No-Wrap Text**
-    7.  **Colored Last World**
-    8.  **Gradient Text Colors**
-    9.  **Clip Background into the Text**
-    10.  **Animated Count Up Numbers**
-
-![Group Block](/images/2025/01/colors-ops-png.avif)
-
-## Text Colors
-
-all the available colors are Pre-Registered by the Theme you have, and based on Phenix Design System (the Front-End Framework), it has a set of colors for both background and text that you can use without getting out of your Brand, and makes it easier for Content Creators to align their content with the theme and the brand colors.
-
-and you can add more colors by adding custom colors from your editor styles.
-
-## Backgrounds Styles
-
-the Background colors set however have more colors range then the text one, based on the design system logic the text always most have the higher contrast,
-
-beside the One Color background, you have also a Pre-set gradients that align with your Brand and Theme colors palate, and you can add more colors and gradients by adding them from your editor styles.
-
-![Group Block](/images/2025/01/colors-backgrounds-icons.avif)
-
-### MEdia Background
-
-with the Colors and Gradient you have two more options for making background images with all the CSS options available to control that background properties with the option to create a Dark/Light Overlay layer over the background, and a video background that can be File or Embed video from any stream platform.
+A static block rendered as the chosen tag, or as `<a href>` when Convert to Link is on.

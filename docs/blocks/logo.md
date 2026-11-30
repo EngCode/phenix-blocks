@@ -49,29 +49,24 @@ title: "Phenix Logo"
 
 <!-- hand-written: usage notes go below this line -->
 
-## Usage
+## What it is for
 
-::: warning Unverified
-Imported from the original docs post [Logo Block](https://phenix-projects.test/blog/blocks-docs/logo-block/) (last modified 2025-01-10). Check it against the current code before relying on it.
-:::
+The site logo for headers: a link to the home page with the logo image, an optional separate mobile logo, and a button that saves the logo and favicon as the site's own (Site Logo and Site Icon).
 
-Hello, and welcome once more, in this page you will learn about, the Logo Block which you can use to Create Responsive Logo and Update your website Favicon and Meta Data for the Brand.
+![Logo block](/images/2025/01/logo-block-png.avif)
 
-> Notice: click (UPDATE SITE LOGO) to update the meta-data for SEO.
+*Screenshot from the original docs (v1 editor); the v2 toolbar has the same options.*
 
-![Logo Block](/images/2025/01/logo-block-png.avif)
+## Editor options
 
-the Logo Block is very simple block, to create a Responsive Logo that gives you the option to add a Logo for the Mobile version and one for Desktop, beside replacing the WP Logo Block, to Update your website logo meta and favicon, that appears in the Browser address bar.
+- **Sidebar:**
+  - **Size (Height)**: maximum logo height (required).
+  - **Width (Optional)**.
+  - **Upload Logo**, **Upload Favicon**.
+  - **Responsive Logo**: a second logo shown on small screens (or the favicon used as the mobile logo).
+  - **Update Site Logo** writes the logo and favicon into the site settings (Site Logo and Site Icon).
+- No toolbar options.
 
-![Logo Block](/images/2025/01/logo-block-2-png.avif)
+## Output
 
-## Options Table
-
-in the table below you can find the Features and Options that Logo Block have.
-
-| Options | Description |
-| --- | --- |
-| **Favicon** | add Favicon to the website. |
-| **Width** | define width for the Logo (Optional) |
-| **Height** | define a max height for the Logo (Required) |
-| **Responsive Logo** | two versions of the logo for mobile and desktop devices. |
+A static `<a href="(site URL)" class="inline-block">` with the logo `<img>`. With a responsive logo, the desktop image is hidden on small screens and the mobile image is shown there.

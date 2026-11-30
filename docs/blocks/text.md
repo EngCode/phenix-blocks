@@ -45,70 +45,18 @@ title: "Text Element"
 
 <!-- hand-written: usage notes go below this line -->
 
-## Usage
+## What it is for
 
-::: warning Unverified
-Imported from the original docs post [Text Elements Block](https://phenix-projects.test/blog/blocks-docs/text-elements-block/) (last modified 2025-01-10). Check it against the current code before relying on it.
-:::
+Headlines, paragraphs, inline text and lists, with the full typography and colour options.
 
-Hello, and welcome once more, in this page you will learn about,
+## Editor options
 
-> **This Document is in Progress…..**
+- **Toolbar:** **Text Type** (Headline, Paragraph, Span, List Bullets, List Numbers, List Custom), **HTML Tag** for headlines (H1–H6), **Convert to Link** with URL Options, **Add Icon** / **Text Icon** (an icon before the text), and the shared option sets.
+- **Sidebar:** General Options (HTML ID) and the Style set.
+- **Lists:** the list types hold [List Item](./text-list-item) blocks as their children.
 
-## Toolbar Options
+The shared option sets (Sizes, Style, Typography, Animation, Padding, Margin, Position, Border, Effects) are described in [Blocks → Common options](/blocks/#common-options).
 
-in every Block you have, you will find often the main options of the block in the Quick access Toolbar that shows above the selected block, and here is a list of the Options you may came across:
+## Output
 
-the block editor is very straight forward you have 3 areas to focus on the Content big area where your content is, and Top Bar, which you will find the quick controls and options of any part of the content you’re selecting at the moment.
-
-[![Text Elements Block](/images/2025/01/05-toolbar-options-highlight.avif)](/images/2025/01/05-toolbar-options-highlight.avif)
-
-[![Text Elements Block](/images/2025/01/responsive-highlight.avif)](/images/2025/01/responsive-highlight.avif)
-
-![Text Elements Block](/images/2025/01/09-typography-png.avif)
-
-## Typography Options
-
-1.  **Font Family**
-2.  **Font Size**
-3.  **Font Weight**
-4.  **Line-Height**
-5.  **Preset Shadows**
-6.  **Text Alignment**
-7.  **Text Styles**
-    1.  **Uppercase**
-    2.  **Capitalize**
-    3.  **Underline**
-    4.  **Strikethrough**
-    5.  **LTR/RTL**
-    6.  **No-Wrap Text**
-    7.  **Colored Last World**
-    8.  **Gradient Text Colors**
-    9.  **Clip Background into the Text**
-    10.  **Animated Count Up Numbers**
-
-![Text Elements Block](/images/2025/01/colors-ops-png.avif)
-
-## Text Colors
-
-all the available colors are Pre-Registered by the Theme you have, and based on Phenix Design System (the Front-End Framework), it has a set of colors for both background and text that you can use without getting out of your Brand, and makes it easier for Content Creators to align their content with the theme and the brand colors.
-
-and you can add more colors by adding custom colors from your editor styles.
-
-## Backgrounds Styles
-
-the Background colors set however have more colors range then the text one, based on the design system logic the text always most have the higher contrast,
-
-beside the One Color background, you have also a Pre-set gradients that align with your Brand and Theme colors palate, and you can add more colors and gradients by adding them from your editor styles.
-
-![Text Elements Block](/images/2025/01/colors-backgrounds-icons.avif)
-
-### MEdia Background
-
-with the Colors and Gradient you have two more options for making background images with all the CSS options available to control that background properties with the option to create a Dark/Light Overlay layer over the background, and a video background that can be File or Embed video from any stream platform.
-
-![Text Elements Block](/images/2025/01/support-options.PNG-png.avif)
-
-## CSS Properties
-
-in the sidebar of the Block Editor, when you focus on one of Phenix Blocks you will often find a Field called Support, and from this Field you can Activate a lot of styling options to customize your content Freely and here is an Example of some of these options.
+A static block. Headlines without a valid heading tag fall back to `<h2>`; "Span" renders a `<span>`; "List Custom" adds `reset-list` (no bullets). With Convert to Link on, the text is wrapped in a link.

@@ -46,52 +46,17 @@ title: "Grid Column"
 
 <!-- hand-written: usage notes go below this line -->
 
-## Usage
+## What it is for
 
-::: warning Unverified
-Imported from the original docs post [Grid Column Block](https://phenix-projects.test/blog/blocks-docs/grid-column-block/) (last modified 2025-01-10). Check it against the current code before relying on it.
-:::
+One column inside a **Grid Row**. Its width is a number of the 12 grid columns, set per screen size.
 
-Hello, and welcome once more, in this page you will learn about, Grid Column Block, which represent a piece of layout inside a canvas of Grid system that represent its Width as 12 columns sizes, and the Column Block allows you to create Responsive Columns that change its size based on the Device or Screen size.
+## Editor options
 
-## Layouts Options
+- **Toolbar:** **Column Size** per screen (0 = as wide as its content, `col-auto`; 1–12 = that many twelfths, `col-6` …; 13 = fill the remaining space, `col`), HTML tag, **Flexbox Layouts** with Layout Options, and the shared option sets.
+- **Sidebar:** General Options (HTML ID, Self Align) and the Style set.
 
-on Every block that has been designed to wrap up children elements and layout, like Container, Group, Row, Column, etc. which allow you to create any layout and make it responsive across all devices and screen size, you have all CSS Flexbox options,
+The shared option sets (Sizes, Style, Typography, Animation, Padding, Margin, Position, Border, Effects) are described in [Blocks → Common options](/blocks/#common-options).
 
-and Phenix Grid System with the Support to Convert this layout into a Sliders and Carousels, you can control each column size in each screen, you can create equal columns layouts, or go more complex with the Masonry, and Gallery layout design patterns.
+## Output
 
-[![Grid Column Block](/images/2025/01/flexbox-png.avif)](/images/2025/01/05-toolbar-options-highlight.avif)
-
-Flexbox layout options
-
-[![Grid Column Block](/images/2025/01/grid-ops-png.avif)](/images/2025/01/05-toolbar-options-highlight.avif)
-
-Grid Row Options
-
-[![Grid Column Block](/images/2025/01/column-sizes-png.avif)](/images/2025/01/05-toolbar-options-highlight.avif)
-
-Columns Sizes 01 – 12 Max Size No.13 Will take all Available Space
-
-[![Grid Column Block](/images/2025/01/slider-ops-png.avif)](/images/2025/01/05-toolbar-options-highlight.avif)
-
-Slider/Carousel Options
-
-## Slider Options
-
-you can turn the Row block to a slider of any kind, Powered by swiper slider and all its features at your editor.
-
-## Toolbar Options
-
-in every Block you have, you will find often the main options of the block in the Quick access Toolbar that shows above the selected block, and here is a list of the Options you may came across:
-
-the block editor is very straight forward you have 3 areas to focus on the Content big area where your content is, and Top Bar, which you will find the quick controls and options of any part of the content you’re selecting at the moment.
-
-[![Grid Column Block](/images/2025/01/05-toolbar-options-highlight.avif)](/images/2025/01/05-toolbar-options-highlight.avif)
-
-[![Grid Column Block](/images/2025/01/responsive-highlight.avif)](/images/2025/01/responsive-highlight.avif)
-
-![Grid Column Block](/images/2025/01/support-options.PNG-png.avif)
-
-## CSS Properties
-
-in the sidebar of the Block Editor, when you focus on one of Phenix Blocks you will often find a Field called Support, and from this Field you can Activate a lot of styling options to customize your content Freely and here is an Example of some of these options.
+A static block: the chosen tag with `col-*` classes per screen (for example `col-12 col-md-6`).

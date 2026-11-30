@@ -45,26 +45,29 @@ title: "Popup/Modal"
 
 <!-- hand-written: usage notes go below this line -->
 
-## Usage
+## What it is for
 
-::: warning Unverified
-Imported from the original docs post [Popup Modals Block](https://phenix-projects.test/blog/blocks-docs/popup-modals-block/) (last modified 2025-01-10). Check it against the current code before relying on it.
-:::
+A modal window. Put any blocks inside it and open it from a [Button](./button) with **Modal (ID)**, from a link to `#id`, or automatically.
 
-Hello, and welcome once more, in this page you will learn about, Popup Modals Block, which allows you to create Responsive, Interactive Popup Modals,
+![Popup block](/images/2025/01/popup-modal.PNG-png.avif)
 
-you show this modal with many methods like with a Button trigger, or a specific element ID that trigger the popup when ever its in the View Point of the user screen, and control this Popup if you want it to be hidden after a certain time or event called with a URL ID hash like this https//:website.com/#popup-id
+*Screenshot from the original docs (v1 editor); the v2 toolbar has the same options.*
 
-![Popup Modals Block](/images/2025/01/popup-modal.PNG-png.avif)
+## Editor options
 
-## Options Table
+- **Toolbar:**
+  - **Layout Options** (flexbox).
+  - **Modal Settings:**
+    - **Modal ID**, used by the triggers.
+    - **Trigger ID**: open when that element scrolls into view.
+    - **Duration**: delay in milliseconds, used with on-load and trigger.
+    - **Open from URL hash**.
+    - **Open on page load**.
+  - The shared option sets.
+- **Sidebar:** Modal ID and the Style set.
 
-in the table below you can find the Features and Options.
+The shared option sets (Sizes, Style, Typography, Animation, Padding, Margin, Position, Border, Effects) are described in [Blocks → Common options](/blocks/#common-options).
 
-| Options | Description |
-| --- | --- |
-| Modal ID | a unique ID for this Popup to be called with and is Required |
-| Trigger ID | enter an Element ID when this element is on the screen the Popup will show. |
-| Open by Hash URL | show the popup, with a URL hash ID like this https//:website.com/#popup-id |
-| Open When Page Loads | make the popup lazyloading only show and work when the page has loaded. |
-| Duration | a delay by millisecond for the Hash URL Call and Page Loading |
+## Output
+
+A static `<div class="px-modal hidden …">` with the inner blocks. The Phenix popup script on the front end shows and hides it. In the editor the popup is shown in place with a dark backdrop so its content can be edited.

@@ -48,86 +48,21 @@ title: "Container"
 
 <!-- hand-written: usage notes go below this line -->
 
-## Usage
+## What it is for
 
-::: warning Unverified
-Imported from the original docs post [Container Block](https://phenix-projects.test/blog/blocks-docs/container-block/) (last modified 2025-01-10). Check it against the current code before relying on it.
-:::
+The outer wrapper of a page section. It centres its content inside a maximum width that follows the Phenix container sizes (`container-sm`, `container-md`, `container`, `container-xl`, `container-fluid`). Put rows, groups or any other blocks inside it.
 
-Hello, and welcome once more, in this page you will learn about, the Container Block one of the most important Blocks in the Design System, and you will use it every time to create your design layouts and divide them into Sections,
+![Container block](/images/2025/01/container.avif)
 
-with the content wrapped and contained within a pre-defined maximum boundaries, that fits each Screen size in the Design System of Phenix, it is Required to use the Grid Row, or to create any proper responsive layouts.
+*Screenshot from the original docs (v1 editor); the v2 toolbar has the same options.*
 
-![Container Block](/images/2025/01/container.avif)
+## Editor options
 
-## Toolbar Options
+- **Toolbar:** HTML tag (`div`, `section`, `header`, …), container size, **Container Wrapper** (adds an inner wrapper element), **Flexbox Layouts** (turns the content into a flexbox; the Layout Options dropdown then sets direction, alignment and wrapping), and the shared option sets.
+- **Sidebar:** General Options (HTML ID) and the Style set.
 
-in every Block you have, you will find often the main options of the block in the Quick access Toolbar that shows above the selected block, and here is a list of the Options you may came across:
+The shared option sets (Sizes, Style, Typography, Animation, Padding, Margin, Position, Border, Effects) are described in [Blocks → Common options](/blocks/#common-options).
 
-the block editor is very straight forward you have 3 areas to focus on the Content big area where your content is, and Top Bar, which you will find the quick controls and options of any part of the content you’re selecting at the moment.
+## Output
 
-[![Container Block](/images/2025/01/05-toolbar-options-highlight.avif)](/images/2025/01/05-toolbar-options-highlight.avif)
-
-[![Container Block](/images/2025/01/responsive-highlight.avif)](/images/2025/01/responsive-highlight.avif)
-
-![Container Block](/images/2025/01/support-options.PNG-png.avif)
-
-## CSS Properties
-
-in the sidebar of the Block Editor, when you focus on one of Phenix Blocks you will often find a Field called Support, and from this Field you can Activate a lot of styling options to customize your content Freely and here is an Example of some of these options.
-
-![Container Block](/images/2025/01/13-animations-png.avif)
-
-## Block Animations
-
-you can animate your blocks and make show-up on the user scroll with a nice, animated effects, and you can make the animations sync one after another by activating the group-animations on the top wrapper block.
-
-and you can define a time speed and a delay duration for the animation to start alongside a different animation when the block is about to disappear from the screen viewpoint.
-
-![Container Block](/images/2025/01/14-effects-png.avif)
-
-## Block Effects
-
-in the Effect options set of the Style support, you can add a Hover effect for the block when the user mouse is over the block, and you can add animation effect that runs all the time or selecting one of the Box-Shadow pre-defined styles.
-
-![Container Block](/images/2025/01/09-typography-png.avif)
-
-## Typography Options
-
-1.  **Font Family**
-2.  **Font Size**
-3.  **Font Weight**
-4.  **Line-Height**
-5.  **Preset Shadows**
-6.  **Text Alignment**
-7.  **Text Styles**
-    1.  **Uppercase**
-    2.  **Capitalize**
-    3.  **Underline**
-    4.  **Strikethrough**
-    5.  **LTR/RTL**
-    6.  **No-Wrap Text**
-    7.  **Colored Last World**
-    8.  **Gradient Text Colors**
-    9.  **Clip Background into the Text**
-    10.  **Animated Count Up Numbers**
-
-![Container Block](/images/2025/01/colors-ops-png.avif)
-
-## Text Colors
-
-all the available colors are Pre-Registered by the Theme you have, and based on Phenix Design System (the Front-End Framework), it has a set of colors for both background and text that you can use without getting out of your Brand, and makes it easier for Content Creators to align their content with the theme and the brand colors.
-
-and you can add more colors by adding custom colors from your editor styles.
-
-## Backgrounds Styles
-
-the Background colors set however have more colors range then the text one, based on the design system logic the text always most have the higher contrast,
-
-beside the One Color background, you have also a Pre-set gradients that align with your Brand and Theme colors palate, and you can add more colors and gradients by adding them from your editor styles.
-
-![Container Block](/images/2025/01/colors-backgrounds-icons.avif)
-
-### MEdia Background
-
-with the Colors and Gradient you have two more options for making background images with all the CSS options available to control that background properties with the option to create a Dark/Light Overlay layer over the background, and a video background that can be File or Embed video from any stream platform.
+A static block. The element uses the chosen tag and gets the container size class. With **Container Wrapper** on, the outer element keeps the section styles and an inner `<div>` gets the container class, so a background can run full width while the content stays contained.

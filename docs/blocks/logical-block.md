@@ -38,14 +38,22 @@ title: "Logic Content"
 
 <!-- hand-written: usage notes go below this line -->
 
-## Usage
+## What it is for
 
-::: warning Unverified
-Imported from the original docs post [Logical Content Block](https://phenix-projects.test/blog/blocks-docs/logical-content-block/) (last modified 2025-01-10). Check it against the current code before relying on it.
+Shows its inner blocks only to logged-in users or only to visitors (not logged in): for example a login form for visitors and an account link for members.
+
+![Logic Content block](/images/2025/01/logical-block.PNG-png.avif)
+
+*Screenshot from the original docs (v1 editor); the v2 toolbar has the same options.*
+
+## Editor options
+
+- **Sidebar:** **Show Only For**: All, Users Only, Visitors Only.
+
+## Output
+
+Dynamic (rendered in PHP by `px_logical_block_render`): the inner blocks, or nothing when the condition doesn't match.
+
+::: warning Known issue
+Choosing **All** after another value saves an empty condition, and the block then shows its content to nobody. Until this is fixed, remove the block's condition by deleting and re-adding the block, or keep Users Only / Visitors Only.
 :::
-
-Hello, and welcome once more, in this page you will learn about, the Logical Content Block, which is a block that you can use to create content only visible to the logged-in users or visitors it is an experimental Block, that will be improved and add more logical conditions to it, and make you add your own logical conditions for the content of the Logical Block to show or not.
-
-![Logical Content Block](/images/2025/01/logical-block.PNG-png.avif)
-
-for now it can be useful if you have a membership system installed, and want to control some blocks to show only for Visitors or Users like Login Form, Register Form etc.

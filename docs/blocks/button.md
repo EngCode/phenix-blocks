@@ -58,22 +58,23 @@ title: "Button"
 
 <!-- hand-written: usage notes go below this line -->
 
-## Usage
+## What it is for
 
-::: warning Unverified
-Imported from the original docs post [Button Block](https://phenix-projects.test/blog/blocks-docs/button-block/) (last modified 2025-01-10). Check it against the current code before relying on it.
-:::
+Buttons and links: a normal button, an icon button or a square icon-only button. A button can also open a popup, a responsive menu, or an image/video in a lightbox.
 
-Hello, and welcome once more, in this page you will learn about, the Button Block, which is Very advanced block to create any kind of button, and make Responsive
+![Button block](/images/2025/01/button.avif)
 
-![Button Block](/images/2025/01/button.avif)
+*Screenshot from the original docs (v1 editor); the v2 toolbar has the same options.*
 
-style it, add icon to it or Add an Interactive Functionality, like opening Popups, Opening Responsive Menus, Light Boxes, Dropdown list and much much more.
+## Editor options
 
-![Button Block](/images/2025/01/button-block.avif)
+- **Toolbar:** **Button Icon** (icon picker, larger icon, icon as label, icon after the text, responsive button), **URL Options** / **Convert to Link** (the button becomes an `<a>`), **Custom Hover Style**, **Outline Style**, **Lightbox Options** / **View Source in Lightbox** (image, video or embed source), and the shared option sets.
+- **Sidebar:**
+  - General Options: type (normal, with icon, square), size (tiny → xlarge), HTML ID and the button label.
+  - **Trigger Options:** **Menu (ID)** makes the button toggle a responsive menu (`menu-toggle` + `data-id`); **Modal (ID)** makes it open the [Popup](./popup) with that ID (`data-modal`).
 
-## Toolbar Options
+The shared option sets (Sizes, Style, Typography, Animation, Padding, Margin, Position, Border, Effects) are described in [Blocks → Common options](/blocks/#common-options).
 
-the Button Block, has many options with a quick access in the toolbar, Like its base Size, What type of button is it, Styles for text/backgrounds and typography styles, add URL and make it a Link, Switch between Filled and Outline styles, or Open a Media Image/Video in a Lightbox Popup
+## Output
 
-![Button Block](/images/2025/01/buttons-ops.avif)
+A static `<button>`, or `<a href>` when it is a link or opens a lightbox.

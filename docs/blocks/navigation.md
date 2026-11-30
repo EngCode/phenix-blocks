@@ -55,19 +55,23 @@ title: "Dynamic Menu"
 
 <!-- hand-written: usage notes go below this line -->
 
-## Usage
+## What it is for
 
-::: warning Unverified
-Imported from the original docs post [Responsive Menu Block](https://phenix-projects.test/blog/blocks-docs/responsive-menu-block/) (last modified 2025-03-24). Check it against the current code before relying on it.
-:::
+A menu built on the server: a WordPress menu location, a list of taxonomy terms, or a list of posts. It has a responsive mobile mode.
 
-## Dynamic Menu Block
+![Dynamic Menu block](/images/2025/01/navigation.avif)
 
-Hello, and welcome once more, in this page you will learn about,  
-**This Document is in Progress…..**
+*Screenshot from the original docs (v1 editor); the v2 toolbar has the same options.*
 
-![Responsive Menu Block](/images/2025/01/navigation.avif)
+## Editor options
 
-## Megamenu
+- **Toolbar:** HTML wrapper tag, **Menu Type** (Classic, Taxonomies, Posts List), direction (Vertical, Horizontal), item height and padding, and the Typography set.
+- **Sidebar:**
+  - **Menu-ID**: the menu location for Classic menus; for the other types, the taxonomy or post type and **Max Items**.
+  - **Dropdown Icon** and **Items Icon**.
+  - **Responsive Options:** **Mode** (Default, Dropdown, Offcanvas) and **Effect**.
+- **Mega menus:** give a [Container](./container) an ID and the classes `pds-megamenu`, then add the class `mgh-(that ID)` to the menu item it belongs to. The front-end script moves the container into that item.
 
-to Create a megamenu you can use a container block and give it an id and a class names **“megamenu pds-megamenu”** and the menu item parent must have a class name that **“mgh-menu\_id”**
+## Output
+
+Dynamic (rendered in PHP by `px_navigation_render`): a `px-navigation` list with the chosen items. A [Button](./button) with **Menu (ID)** opens it on small screens.

@@ -41,36 +41,22 @@ title: "Icon Element"
 
 <!-- hand-written: usage notes go below this line -->
 
-## Usage
+## What it is for
 
-::: warning Unverified
-Imported from the original docs post [Icon Element Block](https://phenix-projects.test/blog/blocks-docs/icon-element-block/) (last modified 2025-01-10). Check it against the current code before relying on it.
-:::
+A single icon, from the site's icon font or an uploaded image, always centred in a square box.
 
-Hello, and welcome once more, in this page you will learn about, the Icon Element Block, which is a very simple block to create an icon either with Icon Font, or an Custom Image that will always be centered in Square size.
+![Icon Element block](/images/2025/01/icon-block.PNG-png.avif)
 
-![Icon Element Block](/images/2025/01/icon-block.PNG-png.avif)
+*Screenshot from the original docs (v1 editor); the v2 toolbar has the same options.*
 
-## Toolbar Options
+## Editor options
 
-in every Block you have, you will find often the main options of the block in the Quick access Toolbar that shows above the selected block, and here is a list of the Options you may came across:
+- **Toolbar:** type (font icon or image), **Change Icon** (icon picker, or upload for images; size; free width), **URL Options** / **Convert to Link**, and the shared option sets.
+- **Sidebar:** the Style set.
+- The icon picker lists the icons of the font chosen in **Design System → Fonts → Icons Font** (UI Icons or Font Awesome 5/6/7).
 
-the block editor is very straight forward you have 3 areas to focus on the Content big area where your content is, and Top Bar, which you will find the quick controls and options of any part of the content you’re selecting at the moment.
+The shared option sets (Sizes, Style, Typography, Animation, Padding, Margin, Position, Border, Effects) are described in [Blocks → Common options](/blocks/#common-options).
 
-[![Icon Element Block](/images/2025/01/05-toolbar-options-highlight.avif)](/images/2025/01/05-toolbar-options-highlight.avif)
+## Output
 
-[![Icon Element Block](/images/2025/01/responsive-highlight.avif)](/images/2025/01/responsive-highlight.avif)
-
-![Icon Element Block](/images/2025/01/icons.PNG-png.avif)
-
-## Icons Panel
-
-in the icons panel, in the supported Blocks, like buttons, text elements, navigation menu, icon element you can use Font Awesome 6 with All its Variation and insert an icon to your Block element
-
-and it comes with various options to make the icon inside Label box, make Larger then its text, change its position, or use it as responsive representing element label.
-
-![Icon Element Block](/images/2025/01/support-options.PNG-png.avif)
-
-## CSS Properties
-
-in the sidebar of the Block Editor, when you focus on one of Phenix Blocks you will often find a Field called Support, and from this Field you can Activate a lot of styling options to customize your content Freely and here is an Example of some of these options.
+A static `<i>` (or `<a>` as a link) with `tx-align-center inline-block` and the icon classes; image icons use the uploaded file.

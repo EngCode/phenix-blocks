@@ -43,3 +43,18 @@ title: "List Item"
 <!-- generated:end -->
 
 <!-- hand-written: usage notes go below this line -->
+
+## What it is for
+
+One item of a list made with the [Text Element](./text) block (types List Bullets, List Numbers and List Custom). It is added inside those lists only.
+
+## Editor options
+
+- **Toolbar:** **Add Icon** / **Text Icon** (an icon before the text, optionally larger) and the shared option sets.
+- **Sidebar:** General Options (HTML ID) and the Style set.
+
+The shared option sets (Sizes, Style, Typography, Animation, Padding, Margin, Position, Border, Effects) are described in [Blocks → Common options](/blocks/#common-options).
+
+## Output
+
+A static `<li>` with the item's rich text.

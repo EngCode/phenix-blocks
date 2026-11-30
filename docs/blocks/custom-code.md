@@ -41,14 +41,25 @@ title: "Custom Code"
 
 <!-- hand-written: usage notes go below this line -->
 
-## Usage
+## What it is for
 
-::: warning Unverified
-Imported from the original docs post [Custom Code Block](https://phenix-projects.test/blog/blocks-docs/custom-code-block/) (last modified 2025-01-10). Check it against the current code before relying on it.
-:::
+Adds custom HTML, CSS or JavaScript to a page.
 
-Hello, and welcome once more, in this page you will learn about, Custom Code Block, which is very simple block to insert custom HTML, CSS or JavaScript directly into any place you want, and the block makes sure that your JavaScript is always running after the Document is loaded.
+![Custom Code block](/images/2025/01/custom-code.PNG-png.avif)
 
-and you can preview your code, without treating it as an outside content like the Core/Code block does, and you will see your custom code running as part of the editor like any other editable block.
+*Screenshot from the original docs (v1 editor); the v2 toolbar has the same options.*
 
-![Custom Code Block](/images/2025/01/custom-code.PNG-png.avif)
+## Editor options
+
+- **Toolbar:** **Code Type** (HTML, CSS, JS), **Preview** (render the code in the editor) and **Developer Mode**.
+- **Sidebar:** Code Type.
+- The code is typed in the block itself.
+
+## Output
+
+Dynamic (rendered in PHP by `px_custom_code_render`):
+
+- **HTML** is printed as it is.
+- **CSS** goes into a `<style>` tag (tags are stripped).
+- **JS** goes into a `<script>` that runs after `DOMContentLoaded` (tags are stripped).
+- The renderer also understands a `shortcode` type, but the editor doesn't offer it yet.

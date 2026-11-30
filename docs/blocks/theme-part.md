@@ -42,11 +42,14 @@ title: "Theme Part"
 
 <!-- hand-written: usage notes go below this line -->
 
-## Usage
+## What it is for
 
-::: warning Unverified
-Imported from the original docs post [Dynamic Theme Part](https://phenix-projects.test/blog/blocks-docs/dynamic-theme-part/) (last modified 2025-01-10). Check it against the current code before relying on it.
-:::
+Inserts a PHP template part from the active theme's `template-parts` folder: headers, footers, cards or any custom section the theme provides.
 
-Hello, and welcome once more, in this page you will learn about,  
-**This Document is in Progress…..**
+## Editor options
+
+- **Toolbar** and **sidebar:** **Template Name**, a list of the theme's template parts. The list is refreshed in the admin (at most every 5 minutes), when the theme changes and when the plugin updates.
+
+## Output
+
+Dynamic (rendered in PHP by `px_theme_part_render`): `get_template_part('template-parts/(name)', null, $attributes)`. The block's attributes are passed to the template part as its `$args`.

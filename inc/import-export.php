@@ -90,51 +90,51 @@ endif;
 
 //====> Remove Posts <====//
 if (!function_exists('pds_posts_remover')) :
-    //====> Remove Posts <====//
-	function pds_posts_remover($post_type) {
+    /**
+     * Data Manager: remove every post of one post type (admins only).
+     * Posts go to the trash unless the admin asks for permanent deletion.
+     * @since Phenix Blocks 1.0 (admins only and trash by default since 2.0.0-alpha.2)
+     * @return void
+    */
+	function pds_posts_remover() {
 		//====> Clear output buffer to prevent unexpected output <====//
-        ob_clean();
+		if (ob_get_level()) ob_clean();
 
-        //====> Verify capability <====//
-        if (!current_user_can('delete_posts')) {
-            wp_send_json_error(['message' => 'Insufficient permissions.']);
-            return;
-        }
+		//====> Verify nonce and capability: site admins only (authors have delete_posts) <====//
+		check_ajax_referer('wp_rest', '_ajax_nonce');
+		if (!current_user_can('manage_options')) {
+			wp_send_json_error(['message' => 'Insufficient permissions.'], 403);
+		}
 
-        //====> Verify nonce <====//
-        check_ajax_referer('wp_rest', '_ajax_nonce');
-
-        //====> Check if data exists <====//
-        if (!isset($_POST['data'])) {
-            wp_send_json_error(['message' => 'No data provided.']);
-            return;
-        }
-
-        //====> Decode JSON data <====//
-        $response_data = json_decode(stripslashes($_POST['data']), true);
-
-        //====> Check if JSON decoding was successful <====//
-        if (!$response_data) {
-            wp_send_json_error(['message' => 'Invalid JSON data.']);
-            return;
-        }
+		//====> Decode and check the request <====//
+		$response_data = isset($_POST['data']) ? json_decode(wp_unslash($_POST['data']), true) : null;
+		$post_type = is_array($response_data) && isset($response_data['post_type']) ? sanitize_key($response_data['post_type']) : '';
+		if (!$post_type || !post_type_exists($post_type)) {
+			wp_send_json_error(['message' => 'Invalid post type.'], 400);
+		}
+		$permanent = !empty($response_data['permanent']) && rest_sanitize_boolean($response_data['permanent']);
 
 		//===> Get All Posts <===//
 		$query = new WP_Query([
-			'post_type'      => $response_data["post_type"],
+			'post_type'      => $post_type,
 			'posts_per_page' => -1, // Retrieve all posts
 			'fields'         => 'ids' // Only get post IDs
 		]);
 
-		//===> Loop through each post and delete it <===//
-		if ($query->have_posts()) {
-			foreach ($query->posts as $post_id) {
-				wp_delete_post($post_id, true);
-			}
-			
-			//===> Success Message <===//
-			wp_send_json_success(['message' => "All posts of type '{$response_data["post_type"]}' have been deleted."]);
+		//===> Trash (default) or delete each post <===//
+		$removed = 0;
+		foreach ($query->posts as $post_id) {
+			$done = $permanent ? wp_delete_post($post_id, true) : wp_trash_post($post_id);
+			if ($done) $removed++;
 		}
+
+		//===> Result <===//
+		wp_send_json_success([
+			'message' => $permanent
+				? sprintf("%d posts of type '%s' were deleted permanently.", $removed, $post_type)
+				: sprintf("%d posts of type '%s' were moved to the trash.", $removed, $post_type),
+			'removed' => $removed,
+		]);
 	}
 
     add_action('wp_ajax_pds_posts_remover', 'pds_posts_remover');

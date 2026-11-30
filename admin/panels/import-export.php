@@ -86,7 +86,7 @@
         <div class="pd-25 bg-offwhite-primary radius-lg mb-30">
             <!-- Area Head -->
             <h3 class="fs-16 mb-10 weight-medium mb-15"><?php echo esc_html__('Posts Remover', "pds-blocks"); ?></h3>
-            <p class="fs-16"><?php echo esc_html__('you can remove all posts from a specific post type.', "pds-blocks"); ?></p>
+            <p class="fs-16"><?php echo esc_html__('Move all posts of a post type to the trash (administrators only).', "pds-blocks"); ?></p>
             <!-- Posts Remover -->
             <div class="row posts-remover-wrapper">
                 <!-- Form Control -->
@@ -107,6 +107,14 @@
                 <!-- Button -->
                 <div class="col-12 col-md-5">
                     <button id="pds-posts-remover" type="button" class="btn dark radius-sm fluid"><?php echo esc_html__('Remove All Posts', "pds-blocks"); ?></button>
+                </div>
+                <!-- Permanent Deletion [off: posts go to the trash] -->
+                <div class="col-12 mt-10">
+                    <label class="mb-0 small fs-14 option-control flexbox align-center-y weight-medium" data-type="switch">
+                        <input type="checkbox" name="pds_remove_permanently" value="1" />
+                        <span class="switch"></span>
+                        <?php echo esc_html__('Delete permanently (skip the trash)', "pds-blocks"); ?>
+                    </label>
                 </div>
             </div>
             <!-- // Posts Remover -->

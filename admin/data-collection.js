@@ -868,10 +868,18 @@ document.addEventListener('DOMContentLoaded', ready => {
 
     //===> Posts Uploader <===//
     Phenix('#pds-posts-remover').on('click', event => {
-        //===> Get the Post Type <===//
-        const post_type = Phenix(event.target).ancestor(".posts-remover-wrapper").querySelector("[name='post_type']").value;
-        //===> Send AJAX request to WordPress to import posts <===//
-        remove_posts({"post_type": post_type}).catch(error => console.error('Error:', error));
+        //===> Get the Post Type and the Mode <===//
+        const wrapper = Phenix(event.target).ancestor(".posts-remover-wrapper"),
+              post_type = wrapper.querySelector("[name='post_type']").value,
+              permanent = !!wrapper.querySelector("[name='pds_remove_permanently']")?.checked;
+        if (!post_type) return;
+        //===> Ask First: this removes every post of the type <===//
+        const question = permanent
+            ? `Delete ALL "${post_type}" posts permanently? This cannot be undone.`
+            : `Move ALL "${post_type}" posts to the trash?`;
+        if (!window.confirm(question)) return;
+        //===> Send AJAX request to WordPress to remove the posts <===//
+        remove_posts({"post_type": post_type, "permanent": permanent}).catch(error => console.error('Error:', error));
     });
 
     //===> Posts Exporter <===//

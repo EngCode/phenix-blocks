@@ -1,261 +1,84 @@
 ---
 title: "Dropdown"
-status: unverified
+verified: 2026-11-30
 source: https://phenix-projects.test/blog/design-docs/dropdown/
 source_modified: 2025-01-10
 ---
 
 # Dropdown
 
-::: warning Unverified
-Imported from the original docs post [Dropdown](https://phenix-projects.test/blog/design-docs/dropdown/) (last modified 2025-01-10). Check it against the current code before relying on it.
-:::
-
-## Phenix Dropdown
-
-learn how to build drop-downs buttons with phenix `dropdown()` function, to create amazing dropdown buttons components.
-
-## Dropdown Overview
-
-the `.dropdown(options);` function of Phenix query is the best way to build any dropdown buttons it holds the basic simple functionality to show/hide menu or box when click or hover on button toggle
-
-to apply and build a dropdown button you need to assign a main wrapper for the button toggle and its dropdown target like the markup below that is a markup for basic install with no style at all,
-
-and after you build your markup you will need to activate the js plugin on it with `Phenix('.px-dropdown').dropdown(options);` in the code below you will find an example for the plugin and its options
-
-**!important** you need only one type of options data-attributes or js options no need to write both
-
-[HTML](#tab-1) [Javascript](#tab-2)
+`.dropdown()` shows and hides a list or panel when its toggle button is clicked. The wrapper holds the toggle and the target; the target must be a sibling of the toggle.
 
 ```html
-<!-- Dropdown Wrapper -->
-<div class="px-dropdown" data-toggle=".px-toggle" data-target=".px-dropdown-list" data-effect="fade">
-    <!-- Toggle Button -->
-    <button class="px-toggle"></button>
-    <!-- Dropdown Target -->
-    <ul class="px-dropdown-list">
-        <li>...</li>
+<div class="px-dropdown">
+    <button class="px-toggle btn small primary btn-icon-end fas fa-angle-down">Menu</button>
+    <ul class="px-dropdown-list reset-list bg-white fs-14 w-min-200 bx-shadow-dp-1">
+        <li><a href="#">Item one</a></li>
+        <li><a href="#">Item two</a></li>
+        <li><a href="#">Item three</a></li>
     </ul>
-    <!-- // Dropdown Target -->
 </div>
-<!-- // Dropdown Wrapper -->
 ```
 
 ```js
-//====> Dropdown Buttons <====//
-Phenix('.px-dropdown').dropdown({
-    toggle : ".px-toggle",        //====> Toggle Button Class Name : px-toggle
-    target : ".px-dropdown-list", //====> Target to Toggle (add/remove) Active Class
-    active : "px-active",         //====> Active Class Name : px-active
-    hover  : false,               //====> Support on Hover Show/Hide
-    position :  "bottom, start",  //====> Dropdown position [Y => top|bottom, X => start|center|end]
-    //====> Show/Hide Toggle Effect [fade, slide]  <====//
-    effect:{
-        type: "fade",      //====> Effect Type [fade, slide]
-        duration : 300,    //====> Animation Speed in Millisecond
-        delay : 0,         //====> Animation Delay
-        display : "block", //====> CSS Display Property
-    },
-});
-```
-
-## Dropdown Button
-
-in the example below we will build together a dropdown button with phenix [Utilities](/design-system/), [Buttons](/design-system/) and the default initiate of `dropdown();` function, although the class name `.px-dropdown-list` has basic style for simple menu.
-
--   [Dropdown Item No. 01](#)
--   [Dropdown Item No. 02](#)
--   [Dropdown Item No. 03](#)
--   [Dropdown Item No. 04](#)
--   [Dropdown Item No. 05](#)
-
--   [Dropdown Item No. 01](#)
--   [Dropdown Item No. 02](#)
--   [Dropdown Item No. 03](#)
--   [Dropdown Item No. 04](#)
--   [Dropdown Item No. 05](#)
-
-[HTML](#tab-3) [Javascript](#tab-4)
-
-```html
-<!-- Dropdown Wrapper -->
-<div class="px-dropdown mb-15">
-    <!-- Toggle Button -->
-    <button class="px-toggle btn small primary">
-        Dropdown Example <i class="ms-5 fas fa-angle-down"></i>
-    </button>
-    <!-- Dropdown Target -->
-    <ul class="px-dropdown-list reset-list bg-white fs-14 w-min-200">
-        <li><a href="#">Dropdown Item No. 01</a></li>
-        <li><a href="#">Dropdown Item No. 02</a></li>
-        <li><a href="#">Dropdown Item No. 03</a></li>
-        <li><a href="#">Dropdown Item No. 04</a></li>
-        <li><a href="#">Dropdown Item No. 05</a></li>
-    </ul>
-    <!-- // Dropdown Target -->
-</div>
-<!-- // Dropdown Wrapper -->
-```
-
-```js
-//====> Dropdown Buttons <====//
 Phenix('.px-dropdown').dropdown();
 ```
 
-## Hover Dropdown
+In WordPress the plugin already runs `Phenix('.px-dropdown').dropdown()` on every page.
 
-the hover behavior to show/hide the dropdown only works with phenix css included its better and more effective to use the css instead of js in the mouse hover trigger and you can simply activated by adding `[data-hover]` to the `.px-dropdown` component.
+## How it works
 
--   [Dropdown Item No. 01](#)
--   [Dropdown Item No. 02](#)
--   [Dropdown Item No. 03](#)
--   [Dropdown Item No. 04](#)
--   [Dropdown Item No. 05](#)
+- The wrapper gets `position-rv`; the target gets `position-ab`, `z-index-dropdown`, `hidden` and the position classes (see below).
+- A click on the toggle toggles the `px-active` class on the toggle and the target and shows or hides the target with the effect. Opening one dropdown closes the other open ones.
+- A click anywhere outside the toggle and the target closes it. Clicks inside the target keep it open, except on links whose `href` starts with `#`.
+- The toggle gets `role="button"` and `tabindex="0"`. A wrapper is set up once (it gets `px-mounted`).
+- `.px-dropdown-list` has a light default style: items get `8px 15px` padding (unless they have a `pd*` class) and a divider line between them, and links inherit the text colour.
 
-```html
-<!-- Dropdown Wrapper -->
-<div class="px-dropdown mb-15" data-hover>
-    <!-- Toggle Button -->
-    <button class="px-toggle btn small primary">
-        Dropdown Example <i class="ms-5 fas fa-angle-down"></i>
-    </button>
-    <!-- Dropdown Target -->
-    <ul class="px-dropdown-list reset-list bg-white fs-14 w-min-200">
-        <li><a href="#">Dropdown Item No. 01</a></li>
-        <li><a href="#">Dropdown Item No. 02</a></li>
-        <li><a href="#">Dropdown Item No. 03</a></li>
-        <li><a href="#">Dropdown Item No. 04</a></li>
-        <li><a href="#">Dropdown Item No. 05</a></li>
-    </ul>
-    <!-- // Dropdown Target -->
-</div>
-<!-- // Dropdown Wrapper -->
-```
+## Position
 
-## Dropdown Effects
+`data-position="Y, X"` (or the `position` option):
 
-the dropdown with have two show/hide effects `(fade, slide)` and you can assign `"custom"` to the effect attribute or type option and make your own animations using `.px-active` class name for both the dropdown toggle and list, and sense we are using phenix builtin [effects](/design-system/) functionality we can also assign the same options to the dropdown buttons.
-
--   [Dropdown Item No. 01](#)
--   [Dropdown Item No. 02](#)
--   [Dropdown Item No. 03](#)
--   [Dropdown Item No. 04](#)
--   [Dropdown Item No. 05](#)
-
--   [Dropdown Item No. 01](#)
--   [Dropdown Item No. 02](#)
--   [Dropdown Item No. 03](#)
--   [Dropdown Item No. 04](#)
--   [Dropdown Item No. 05](#)
-
-[HTML](#tab-5) [Javascript](#tab-6)
+- **Y:** `bottom` (below the toggle, default) or `top` (above it). When the list is open, Phenix moves it above or below by itself, depending on the space left in the viewport, and checks again while the page scrolls.
+- **X:** `start` (default), `center` or `end`: the list is aligned with the toggle's start, centre or end.
 
 ```html
-<!-- Dropdown Wrapper -->
-<div class="px-dropdown" data-effect="fade" data-duration="500" data-display="flex" data-delay="delay">
-    <!-- Toggle Button -->
-    <button class="px-toggle"></button>
-    <!-- Dropdown Target -->
-    <ul class="px-dropdown-list">
-        <li>...</li>
-    </ul>
-    <!-- // Dropdown Target -->
-</div>
-<!-- // Dropdown Wrapper -->
+<div class="px-dropdown" data-position="bottom, end">…</div>
 ```
 
-```js
-//====> Dropdown Example <====//
-Phenix('.px-dropdown').dropdown({
-    //====> Show/Hide Toggle Effect [fade, slide]  <====//
-    effect:{
-        type: "slide",      //====> Effect Type [fade, slide]
-        duration : 300,    //====> Animation Speed in Millisecond
-        delay : 0,         //====> Animation Delay
-        display : "flex", //====> CSS Display Property
-    },
-});
+## Effects
+
+`data-effect` (or `effect.type`): `fade` (default) or `slide`, with `data-duration` (ms, default 300), `data-delay` (ms, default 0) and `data-display` (the `display` value when shown, default `block`).
+
+Any other value (for example `custom`) turns the animation off: only the `px-active` class is toggled, and you show the list with your own CSS:
+
+```css
+.px-dropdown[data-effect="custom"] .px-dropdown-list.px-active {display: block;}
 ```
 
-## Dropdown Position
+## Open on hover
 
-phenix dropdown component has a very useful option to change the dropdown target position and it take a string array `"Y, X"` to identify the position in Y vertically and X horizontally the Y takes one of tow values `"top"` or `"bottom"` and the X takes one of three position `"start"` or `"center"` or `"end"` you can see the examples below for live demo.
-
--   [Dropdown Item No. 01](#)
--   [Dropdown Item No. 02](#)
--   [Dropdown Item No. 03](#)
--   [Dropdown Item No. 04](#)
--   [Dropdown Item No. 05](#)
-
--   [Dropdown Item No. 01](#)
--   [Dropdown Item No. 02](#)
--   [Dropdown Item No. 03](#)
--   [Dropdown Item No. 04](#)
--   [Dropdown Item No. 05](#)
-
--   [Dropdown Item No. 01](#)
--   [Dropdown Item No. 02](#)
--   [Dropdown Item No. 03](#)
--   [Dropdown Item No. 04](#)
--   [Dropdown Item No. 05](#)
-
--   [Dropdown Item No. 01](#)
--   [Dropdown Item No. 02](#)
--   [Dropdown Item No. 03](#)
--   [Dropdown Item No. 04](#)
--   [Dropdown Item No. 05](#)
-
--   [Dropdown Item No. 01](#)
--   [Dropdown Item No. 02](#)
--   [Dropdown Item No. 03](#)
--   [Dropdown Item No. 04](#)
--   [Dropdown Item No. 05](#)
-
-[HTML](#tab-5) [Javascript](#tab-6)
+Add `data-hover` to the wrapper: the CSS then shows the list while the mouse is over the wrapper. Clicking still works as usual.
 
 ```html
-<!-- Dropdown Wrapper -->
-<div class="px-dropdown" data-position="bottom, end">
-    <!-- Toggle Button -->
-    <button class="px-toggle btn small secondary">
-        Bottom, End <i class="ms-5 fas fa-plus fs-12"></i>
-    </button>
-    <!-- Dropdown Target -->
-    <ul class="px-dropdown-list reset-list bg-white fs-14 w-min-200">
-        <li><a href="#">Dropdown Item No. 01</a></li>
-        <li><a href="#">Dropdown Item No. 02</a></li>
-        <li><a href="#">Dropdown Item No. 03</a></li>
-        <li><a href="#">Dropdown Item No. 04</a></li>
-        <li><a href="#">Dropdown Item No. 05</a></li>
-    </ul>
-    <!-- // Dropdown Target -->
-</div>
-<!-- // Dropdown Wrapper -->
+<div class="px-dropdown" data-hover>…</div>
 ```
 
-```js
-//====> Dropdown Example <====//
-Phenix('.px-dropdown').dropdown({
-    //====> Dropdown position [Y => top || bottom, X => start || center || end]
-    position :  "bottom, end",
-});
-```
+## Options
 
-## Options Table
+Each option can be set in the `dropdown()` call or as an attribute on the wrapper; the attribute wins.
 
-in the table below you will find the javascript options for the `dropdown()` function of phenix.
+| Option | Attribute | Default | Description |
+|---|---|---|---|
+| `toggle` | `data-toggle` | `.px-toggle` | selector of the toggle button |
+| `target` | `data-target` | `.px-dropdown-list` | selector of the list or panel |
+| `active` | `data-active` | `px-active` | class added while open |
+| `position` | `data-position` | `bottom, start` | see above |
+| `exclude` | `data-exclude` | `.px-toggle` | elements inside the target that close the dropdown when clicked |
+| `effect.type` | `data-effect` | `fade` | `fade`, `slide`, or anything else for no animation |
+| `effect.duration` | `data-duration` | `300` | ms |
+| `effect.delay` | `data-delay` | `0` | ms |
+| `effect.display` | `data-display` | `block` | `display` value when shown |
 
-| Option | Description | Default | Data Type |
-| --- | --- | --- | --- |
-| `target` | Target to Toggle Show/Hide (add/remove) Class | `.px-dropdown-list` | selector |
-| `toggle` | Toggle Button Class Name : px-toggle | `.px-toggle` | selector |
-| `active` | Active Class Name : px-active | `px-active` | string |
-| `exclude` | *Exclude from on Blank Click only `[CSS :not()... Selector]`* | `any-links` | selectors |
-| `position` | the position of the target \[top or bottom, start or end\] | `bottom, start` | string |
-| `` `effect` `` | Effect Options | `none` | object |
-| `type` | Effect Type \[fade, slide\] | `` `none` `` | string |
-| `duration` | Animation Speed in Millisecond | `300` | number |
-| `delay` | Animation Delay in Millisecond | `0` | number |
-| `display` | CSS Display Property | `block` | string |
-
-Drop-down Plugin Options Table.
+::: warning Known issue
+Closing the other open dropdowns looks for a `.px-toggle` element in their wrappers, so a custom `toggle` selector should still keep the `px-toggle` class on the button.
+:::

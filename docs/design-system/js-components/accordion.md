@@ -1,253 +1,101 @@
 ---
 title: "Accordion"
-status: unverified
+verified: 2026-11-30
 source: https://phenix-projects.test/blog/design-docs/accordion/
 source_modified: 2025-01-10
 ---
 
 # Accordion
 
-::: warning Unverified
-Imported from the original docs post [Accordion](https://phenix-projects.test/blog/design-docs/accordion/) (last modified 2025-01-10). Check it against the current code before relying on it.
-:::
+`.collapse()` turns an element into a toggle button that shows and hides a target panel with a slide animation. Grouped under a parent, the toggles become an accordion: opening one panel closes the others.
 
-## Accordion & Collapse
+## Collapse
 
-Learn how to build vertically collapsing accordions components in combination with Phenix Javascript collapse plugin and CSS Utilities.
-
-## Overview
-
-the accordion can be built with `Phenix('.toggle-button').collapse();` and the css utilities classes for styling, the collapse plugin works simply by defining a toggle button that when the user click on it, will show/hide a panel of content with options for more advanced and wide usage cases, and here is a few points to keep in mind and use it for your own advantage :
-
--   when you click on the toggle button it adds `**.px-collapse-active**` class name to its self and its target when its activated.
--   the target most have `.hidden` class name if you want it to be hidden by default.
--   If `**parent**` is provided, then all collapsible elements under the specified parent will be closed when this collapsible item is shown. (similar to traditional accordion behavior). The attribute has to be set on the `**target**` collapsible area.
--   the `**collapse events**` are fired on both the toggle button and its target.
--   the `**related**` option allows you to find a target that is related as sibling for the toggle button in the DOM tree
-
-## Phenix Collapse
-
-in the code below you can see an example for the basic collapse plugin, showing the syntax and the plugin options, all of the options can be used as `data attributes` instead of js object.
-
-| Option | Description | Default | Data Type |
-| --- | --- | --- | --- |
-| **target** | panel target selector to show and hide with the toggle button. | `none` | selector |
-| **related** | enable you to target the closest sibling target that matches your selector. | `false` | boolean |
-| **parent** | group wrapper selector to close collapsible elements under the specified parent will be closed when this collapsible item is shown.. | `none` | selector |
-| **events** | the collapse fires two events `"collapse-showed"` when the target is shown and `"collapse-hidden"` when the target has been hidden. | `none` | JS Event |
-
-Plugin Options Table.
-
-[HTML](#tab-1) [Javascript](#tab-2)
-
-```js
-<!-- Collapse Button -->
-<button class="button" data-target="#target">Click Me</button>
-
-<!-- Collapse Target -->
-<div id="target" class="hidden">..Hi, i'm a hidden panel..</div>
+```html
+<button class="btn collapse-btn" data-target="#more">Show more</button>
+<div id="more" class="hidden">Hidden content.</div>
 ```
 
 ```js
-//====> Collapse <====//
-Phenix('.button').collapse({
-    target: '#target',  //===> Panel Target Selector
-    parent: false,      //===> Accordion Group Selector
-    related: false;     //===> Panel Target is related to the button as sibling in the DOM Tree
+Phenix('.collapse-btn').collapse();
+```
+
+- The panel is shown when its computed `display` is `none`, and hidden otherwise. Start it hidden with `.hidden`.
+- When the panel opens, the button and the panel get the `px-collapse-active` class; closing removes it.
+- The button gets `role="button"` and `tabindex="0"`. A button is set up once (it gets `pxjs-done`), so calling `collapse()` again is safe.
+
+### Options
+
+Each option can be set in the `collapse()` call or as an attribute on the **button**; the attribute wins.
+
+| Option | Attribute | Description |
+|---|---|---|
+| `target` | `data-target` | selector of the panel |
+| `related` | `data-related` | look for the panel among the button's siblings instead of the whole page (any attribute value turns it on) |
+| `parent` | `data-parent` | selector of the group wrapper: opening a panel closes the other open panels in it |
+| `hover` | | also open on mouse enter |
+
+### Icons
+
+If the button has a Font Awesome icon class (`fa-…`), the icon changes while the panel is open: a name with `plus` becomes `minus` (`fa-plus` → `fa-minus`) and `down` becomes `up` (`fa-chevron-down` → `fa-chevron-up`). Other icon fonts are not changed.
+
+## Accordion
+
+In WordPress, any `.px-accordion` (without `.custom-accordion`) is set up for you: each `.accordion-btn` opens the `.accordion-content` next to it, and only one panel per `.px-accordion` is open at a time. Outside WordPress, run the same call yourself:
+
+```js
+Phenix('.px-accordion .accordion-btn').collapse({
+    related: true,
+    parent : '.px-accordion',
+    target : '.accordion-content',
 });
 ```
 
-## Standard Accordion
-
-in the code below you can see an example of accordion built with [PDS Utilities](/design-system/) and `collapse` js method of Phenix Design System.
-
-#### Accordion Example #1 Item
-
-Lorem ipsum is placeholder text commonly used in the graphic, print, and publishing industries for previewing layouts and visual mockups.
-
-#### Accordion Example #2 Item
-
-Lorem ipsum is placeholder text commonly used in the graphic, print, and publishing industries for previewing layouts and visual mockups.
-
-#### Accordion Example #3 Item
-
-Lorem ipsum is placeholder text commonly used in the graphic, print, and publishing industries for previewing layouts and visual mockups.
-
-[HTML](#tab-3) [Javascript](#tab-4) [CSS](#tab-5)
-
-```js
-<!-- Accordion Wrapper -->
+```html
 <div class="px-accordion">
-    <!-- Accordion Item -->
-    <div class="accordion-item mb-15 bg-white border-1 border-r-sm border-alpha-10">
-        <!-- Heading -->
-        <h4 class="fs-15 pdx-20 pdy-10 mb-0 accordion-btn flexbox align-between align-center-y transtion-fast mouse-pointer">
-            Accordion Example #1 Item 
-            <i class="far fa-plus lineheight-100 color-gray"></i>
+    <div class="accordion-item mb-15 bg-white border-1 border-solid border-alpha-10 radius-sm">
+        <h4 class="accordion-btn fs-15 pdx-20 pdy-10 mb-0 flexbox align-between align-center-y mouse-pointer fas fa-plus">
+            First item
         </h4>
-        <!-- Content -->
-        <div class="accordion-content pd-20 hidden divider-t fs-14">
-            Lorem ipsum is placeholder text commonly used in the graphic, print, and publishing industries for previewing layouts and visual mockups.
-        </div>
-        <!-- // Content -->
+        <div class="accordion-content hidden pd-20 divider-t fs-14">First panel.</div>
     </div>
-    <!-- // Accordion Item -->
-
-    <!-- Accordion Item -->
-    <div class="accordion-item mb-15 bg-white border-1 border-r-sm border-alpha-10">
-        <!-- Heading -->
-        <h4 class="fs-15 pdx-20 pdy-10 mb-0 accordion-btn flexbox align-between align-center-y transtion-fast mouse-pointer">
-            Accordion Example #2 Item 
-            <i class="far fa-plus lineheight-100 color-gray"></i>
+    <div class="accordion-item mb-15 bg-white border-1 border-solid border-alpha-10 radius-sm">
+        <h4 class="accordion-btn fs-15 pdx-20 pdy-10 mb-0 flexbox align-between align-center-y mouse-pointer fas fa-plus">
+            Second item
         </h4>
-        <!-- Content -->
-        <div class="accordion-content pd-20 hidden divider-t fs-14">
-            Lorem ipsum is placeholder text commonly used in the graphic, print, and publishing industries for previewing layouts and visual mockups.
-        </div>
-        <!-- // Content -->
+        <div class="accordion-content hidden pd-20 divider-t fs-14">Second panel.</div>
     </div>
-    <!-- // Accordion Item -->
-
-    <!-- Accordion Item -->
-    <div class="accordion-item mb-15 bg-white border-1 border-r-sm border-alpha-10">
-        <!-- Heading -->
-        <h4 class="fs-15 pdx-20 pdy-10 mb-0 accordion-btn flexbox align-between align-center-y transtion-fast mouse-pointer">
-            Accordion Example #3 Item 
-            <i class="far fa-plus lineheight-100 color-gray"></i>
-        </h4>
-        <!-- Content -->
-        <div class="accordion-content pd-20 hidden divider-t fs-14">
-            Lorem ipsum is placeholder text commonly used in the graphic, print, and publishing industries for previewing layouts and visual mockups.
-        </div>
-        <!-- // Content -->
-    </div>
-    <!-- // Accordion Item -->
 </div>
-<!-- // Accordion Wrapper -->
 ```
 
-```js
-//====> Accordion <====//
-Phenix('.accordion-btn').collapse({
-    target  : '.accordion-content',
-    related : true,
-    parent  : '.px-accordion',
-});
-```
+Here the button and its panel are siblings inside `.accordion-item`, which is why `related` is on. Style the open item with the active class:
 
 ```css
-/*==== Change Headline Color When its Activated ====*/
 .px-accordion .accordion-btn.px-collapse-active {
     color: var(--primary-color);
     background-color: var(--primary-offwhite);
 }
 ```
 
-## Pr-Activated Panel
+### Open by default
 
-in the code below we will use a javascript fallback to show a hidden panel by default on initiate by simply targeting a specific element by its order and remove `.hidden` class from it.
+Give the button and its panel `px-collapse-active` and leave `.hidden` off the panel. The icon is switched when the accordion is set up.
 
-#### Accordion Example #1 Item
-
-Lorem ipsum is placeholder text commonly used in the graphic, print, and publishing industries for previewing layouts and visual mockups.
-
-#### Accordion Example #2 Item
-
-Lorem ipsum is placeholder text commonly used in the graphic, print, and publishing industries for previewing layouts and visual mockups.
-
-#### Accordion Example #3 Item
-
-Lorem ipsum is placeholder text commonly used in the graphic, print, and publishing industries for previewing layouts and visual mockups.
-
-[HTML](#tab-6) [Javascript](#tab-7) [CSS](#tab-8)
-
-```js
-<!-- Accordion Wrapper -->
-<div class="px-accordion">
-    <!-- Accordion Item -->
-    <div class="accordion-item mb-15 bg-white border-1 border-r-sm border-alpha-10">
-        <!-- Heading -->
-        <h4 class="fs-15 pdx-20 pdy-10 mb-0 accordion-btn flexbox align-between align-center-y transtion-fast mouse-pointer">
-            Accordion Example #1 Item 
-            <i class="far fa-plus lineheight-100 color-gray"></i>
-        </h4>
-        <!-- Content -->
-        <div class="accordion-content pd-20 hidden divider-t fs-14">
-            Lorem ipsum is placeholder text commonly used in the graphic, print, and publishing industries for previewing layouts and visual mockups.
-        </div>
-        <!-- // Content -->
-    </div>
-    <!-- // Accordion Item -->
-
-    <!-- Accordion Item -->
-    <div class="accordion-item mb-15 bg-white border-1 border-r-sm border-alpha-10">
-        <!-- Heading -->
-        <h4 class="fs-15 pdx-20 pdy-10 mb-0 accordion-btn flexbox align-between align-center-y transtion-fast mouse-pointer">
-            Accordion Example #2 Item 
-            <i class="far fa-plus lineheight-100 color-gray"></i>
-        </h4>
-        <!-- Content -->
-        <div class="accordion-content pd-20 hidden divider-t fs-14">
-            Lorem ipsum is placeholder text commonly used in the graphic, print, and publishing industries for previewing layouts and visual mockups.
-        </div>
-        <!-- // Content -->
-    </div>
-    <!-- // Accordion Item -->
-
-    <!-- Accordion Item -->
-    <div class="accordion-item mb-15 bg-white border-1 border-r-sm border-alpha-10">
-        <!-- Heading -->
-        <h4 class="fs-15 pdx-20 pdy-10 mb-0 accordion-btn flexbox align-between align-center-y transtion-fast mouse-pointer">
-            Accordion Example #3 Item 
-            <i class="far fa-plus lineheight-100 color-gray"></i>
-        </h4>
-        <!-- Content -->
-        <div class="accordion-content pd-20 hidden divider-t fs-14">
-            Lorem ipsum is placeholder text commonly used in the graphic, print, and publishing industries for previewing layouts and visual mockups.
-        </div>
-        <!-- // Content -->
-    </div>
-    <!-- // Accordion Item -->
-</div>
-<!-- // Accordion Wrapper -->
+```html
+<h4 class="accordion-btn px-collapse-active … fas fa-plus">First item</h4>
+<div class="accordion-content px-collapse-active pd-20">First panel, open on load.</div>
 ```
 
-```js
-//====> Accordion <====//
-Phenix('.accordion-btn').collapse({
-    target  : '.accordion-content',
-    related : true,
-    parent  : '.px-accordion',
-});
+### Open on hover
 
-//====> Activate the First Item By Default <====//
-Phenix('.accordion-item:first-of-type .accordion-content').removeClass('hidden').addClass('px-collapse-active');
-Phenix('.accordion-item:first-of-type .accordion-btn').addClass('px-collapse-active');
-```
+Add `px-accordion-hover` to the wrapper: panels open when the mouse enters a button, and a click no longer closes an open panel.
 
-```css
-/*==== Change Headline Color When its Activated ====*/
-.px-accordion .accordion-btn.px-collapse-active {
-    color: var(--primary-color);
-    background-color: var(--primary-offwhite);
-}
-```
+## Events
 
-## Callback Events
-
-the collapse has Two events to help you do stuff when the target is shown or when it hides and you can use it like any javascript event see the example below and keep in mind that the Events are fired on both the toggle `button` and its `target`.
+`collapse-showed` and `collapse-hidden` fire on both the button and the panel.
 
 ```js
-//====> Build Collapse <====//
-Phenix('.collapse-button').collapse();
-
-//===> Do Something When the Target is shown <===//
-Phenix('.collapse-button').on('collapse-showed', event => {
-    console.log("Hello There :) the Target is Visible");
-});
-
-//===> Do Something When the Target is Hidden <===//
-Phenix('.collapse-target').on('collapse-hidden', event => {
-    console.log("Hello There :) the Target is hidden")
+Phenix('.accordion-content').on('collapse-showed', event => {
+    console.log('opened', event.target);
 });
 ```

@@ -1,62 +1,57 @@
 ---
 title: "Notifications"
-status: unverified
+verified: 2026-11-30
 source: https://phenix-projects.test/blog/design-docs/notifications/
 source_modified: 2025-01-10
 ---
 
 # Notifications
 
-::: warning Unverified
-Imported from the original docs post [Notifications](https://phenix-projects.test/blog/design-docs/notifications/) (last modified 2025-01-10). Check it against the current code before relying on it.
-:::
-
-Learn how to create notifications components with phenix javascript and css utilities
-
-## Overview
-
-the Notifications javascript plugin of phenix is quite simple and you can see an example of how to use below its a javascript function that you fire when ever you need to show-up a message to the user with a timeout to disappear and it comes with a few options :
-
--   `type` which define the type of the message for colorful notifications like errors or success
--   `message` which represents your message to the user at the moment of action
--   `duration` for defining how much time it have to wait before it removes the message
--   `position` defining where the message should show-up
-
-and you can customize the notifications style by targeting the `.px-notfications` for the main wrapper and `.px-item` for each notification you put in their.
-
-   
-
-###### Position Example
-
-         
-
-[Example 01](#tab-1) [Example 02](#tab-2)
+`Phenix(document).notifications()` shows a short message (a "toast") that disappears after a few seconds or when clicked.
 
 ```js
-//=====> When Click on Button <=====//
-Phenix('.notification-demo').on('click', isClicked => {
-    //====> Get Data <====//
-    let type = isClicked.target.getAttribute('data-type'),
-        message = isClicked.target.getAttribute('data-messge'),
-        position = isClicked.target.getAttribute('data-position');
-    //====> Show Notifications <====//
+Phenix('.save-button').on('click', () => {
     Phenix(document).notifications({
-        type     : type, //=== Message Type [normal, error, success, warning]
-        message  : message, //=== Message Content
-        position : position,  //=== Message Position [top,center,bottom] [start,center,end]
+        type: 'success',
+        message: 'Your changes were saved.',
     });
 });
 ```
 
+## How it works
+
+- The first call adds a `<div class="px-notifications">` at the end of `<body>`; every message is added to it as a `.px-item` (at most 320px wide, 14px text, small radius).
+- A message fades in, fades out after `duration` ms, and is removed. A click on it closes it at once.
+- The area doesn't block clicks on the page; the messages themselves can be clicked.
+- Style them by targeting `.px-notifications .px-item`.
+
+## Types
+
+| `type` | Look |
+|---|---|
+| `normal` (default) | `bg-primary color-white` |
+| `success` | `bg-success color-white` |
+| `error` | `bg-danger color-white` |
+| `warning` | `bg-warning color-dark` |
+| `custom` | `message` is inserted as HTML, with no wrapper or style: write your own markup |
+
+## Position
+
+Without `position`, messages stack at the bottom start of the screen.
+
+`position` is `"Y, X"` (a string or an array). The X part works: `start`, `center` or `end`. The Y part (`top`, `center`, `bottom`) currently has no effect: a message with a position is always centred vertically.
+
 ```js
-//=====> When Click on Button <=====//
-Phenix('.action-button').on('click', isClicked => {
-    //====> Show Notifications <====//
-    Phenix(document).notifications({
-        type     : string, //=== Message Type [normal, error, success, warning]
-        message  : string, //=== Message Content
-        duration : number, //=== Message Timeout
-        position : [y,x],  //=== Message Position [top,center,bottom] [start,center,end]
-    });
-});
+Phenix(document).notifications({message: 'Saved', position: 'center, end'});
 ```
+
+The notifications area is built once, by the first call: if the first call has no `position`, later calls with a position still use the bottom-start layout.
+
+## Options
+
+| Option | Default | Description |
+|---|---|---|
+| `type` | `normal` | see Types |
+| `message` | `No Message Defined.` | the text; it is inserted as HTML, so escape anything that comes from users |
+| `duration` | `3000` | ms before the message fades out |
+| `position` | bottom start | `"Y, X"`, see Position |

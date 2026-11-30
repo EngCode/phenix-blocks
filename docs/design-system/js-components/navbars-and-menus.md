@@ -1,656 +1,132 @@
 ---
 title: "Navbars and Menus"
-status: unverified
+verified: 2026-11-30
 source: https://phenix-projects.test/blog/design-docs/navbars-and-menus/
 source_modified: 2025-01-10
 ---
 
 # Navbars and Menus
 
-::: warning Unverified
-Imported from the original docs post [Navbars and Menus](https://phenix-projects.test/blog/design-docs/navbars-and-menus/) (last modified 2025-01-10). Check it against the current code before relying on it.
-:::
-
-learn how to create and build a responsive menu and navbar/header with phenix css/js combined to make the creation of a responsive menu/navigation as easy as possible
-
-## Core Concept
-
-the concept and mechanism behind phenix menu javascript plugin is simple and has only the functionality that you need to build multi-level dropdown menu that you can style it as you wish or use the pre-designed phenix menu and customize it to fit your design concept, and here a few points to keep in mind while you working with the menu :
-
--   the menu most have a `[data-id]` value for proper responsive show/hide behavior along side the \[menu-toggle\] button.
--   the `mobile` option allows you to create a new `clone` of the menu to style it differently and freely out side the original menu and it goes directly before `</body>`.
--   the menu mechanism supports infinite number of `nested menus` level and `mega-menu`.
--   using the main style class `px-navigation` is highly recommended for proper and easy styling.
--   the hover option adds support for showing the sub-menus on hover and it works only for desktop screens and phenix css `px-navigation` is required for it.
-
-[HTML](#tab-1) [Javascript](#tab-2)
+`.menu()` turns nested lists into a multi-level dropdown menu. With the `.px-navigation` class the menu gets Phenix's default look, which you can change through CSS variables. The Navigation block outputs this markup.
 
 ```html
-<!-- Main Menu -->
-<nav class="px-navigation hidden-md-down" data-id="main-menu" data-hover="true" data-mobile="custom" data-effect="fade">
-    <ul>
-        <li>....</li>
+<nav class="px-navigation hidden-md-down" data-id="main-menu" data-hover="true" data-arrow="fas fa-angle-down">
+    <ul class="flexbox reset-list">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Services</a>
+            <ul>
+                <li><a href="#">Design</a></li>
+                <li><a href="#">Development</a>
+                    <ul>
+                        <li><a href="#">Third level</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </li>
+        <li><a href="#">Contact</a></li>
     </ul>
 </nav>
-<!-- // Main Menu -->
 
-<!-- Toggle Button for Responsive -->
-<a href="#" class="btn primary menu-toggle hidden-lg-up" data-id="main-menu">Main Menu</a>
+<button class="btn light menu-toggle hidden-lg-up" data-id="main-menu">Menu</button>
 ```
 
 ```js
-//====> Basic Init <====//
-Phenix('.px-navigation').menu();
-
-//====> Custom Options <====//
-Phenix('.px-navigation').menu({
-    menu_id : 'main-menu', //===> Menu CSS ID
-    hover  : true,         //===> Dropdown on Hover [Desktop only]
-    mobile : 'dropdown',   //===> Responsive Mode [dropdown, custom]
-    effect : 'slide',      //===> Dropdown Effect [slide, fade, custom]
-    sub_active : 'px-submenu-active', //===> Submenus CSS Active Class [px-submenu-active]
-    arrow : "fas fa-angle-down",  //===> Dropdown Arrow icon class names
-});
-```
-
-## Options Table
-
-| Option | Description | Default | Data Type |
-| --- | --- | --- | --- |
-| `menu_id` | the id of the menu wrapper for responsive toggle show/hide. | none | string |
-| `mobile` | the mobile responsive mode as toggle dropdown or custom build menu. | `dropdown` | string |
-| `hover` | enable or disable show/hide on hover for desktop. | `false` | boolean |
-| `effect` | show/hide effect \[fade, slide, custom\] | `slide` | string |
-| `sub_active` | the active class name for the all sub-menu in primary menu. | `px-submenu-active` | string |
-| `arrow` | dropdown arrow icon class names | none | string |
-
-Options Table.
-
-## Navigation Menu
-
-in the next example you can see a navigation menu built with phenix menu component and the Utilities css you can use it directly in your code and customize it with your own style.
-
--   [Responsive Menu](#)
--   [Phenix Themes](#)
-    -   [submenu item](#)
-    -   [checkboxes list](#)
-        -    Checkbox Example
-        -    Checkbox Example
-        -    Checkbox Example
-    -   [nested menu](#)
-    -   [Unlimited levels](#)
-        -   [the 2nd Level Menu](#)
-        -   [Demo Link](#)
-        -   [Get in Touch](#)
-            -   [the 3rd Level Menu](#)
-            -   [Demo Link](#)
-            -   [Get in Touch](#)
-            -   [Learn About Us](#)
-        -   [Learn About Us](#)
--   [Menu Item](#)
--   [Another Link](#)
--   [Developers Guide](#)
-
--   [Custom Responsive Menu](#)
--   [Phenix Themes](#)
-    -   [submenu item](#)
-    -   [Unlimited levels](#)
-        -   [the 3rd Level Menu](#)
-        -   [Demo Link](#)
-        -   [Get in Touch](#)
-        -   [Learn About Us](#)
-    -   [nested menu](#)
--   [Menu Item](#)
--   [Another Link](#)
--   [Developers Guide](#)
-    -   [the 1st Level Menu](#)
-    -   [Demo Link](#)
-    -   [Get in Touch](#)
-    -   [Learn About Us](#)
-        -   [the 2nd Level Menu](#)
-        -   [Demo Link](#)
-        -   [Get in Touch](#)
-            -   [the 3rd Level Menu](#)
-            -   [Demo Link](#)
-            -   [Get in Touch](#)
-            -   [Learn About Us](#)
-        -   [Learn About Us](#)
-
-[Toggle Menu \[Custom\]](#)
-
-[HTML](#tab-3) [CSS](#tab-4) [Javascript](#tab-5)
-
-```html
-<!-- Main Menu -->
-<nav class="px-navigation hidden-md-down pdx-20 pdy-10 bg-white mb-20" data-arrow="far fa-angle-down" data-id="main-menu" data-hover="true" data-mobile="custom" data-effect="fade">
-    <ul class="flexbox reset-list fs-15">
-        <li><a href="#">Custom Responsive Menu</a></li>
-        <li><a href="#">Phenix Themes</a>
-            <!-- Submenu [lvl-1] -->
-            <ul>
-                <li><a href="#">submenu item</a></li>
-                <li><a href="#">Unlimited levels</a>
-                    <!-- Submenu [lvl-2] -->
-                    <ul>
-                        <li><a href="#">the 3rd Level Menu</a></li>
-                        <li><a href="#">Demo Link</a></li>
-                        <li><a href="#">Get in Touch</a></li>
-                        <li><a href="#">Learn About Us</a></li>
-                    </ul>
-                    <!-- // Submenu [lvl-2] -->
-                </li>
-                <li><a href="#">nested menu</a></li>
-            </ul>
-            <!-- // Submenu [lvl-1] -->
-        </li>
-        <li><a href="#">Menu Item</a></li>
-        <li><a href="#">Another Link</a></li>
-        <li><a href="#">Developers Guide</a>
-            <!-- Submenu [lvl-1] -->
-            <ul>
-                <li><a href="#">the 1st Level Menu</a></li>
-                <li><a href="#">Demo Link</a></li>
-                <li><a href="#">Get in Touch</a></li>
-                <li><a href="#">Learn About Us</a>
-                    <!-- Submenu [lvl-2] -->
-                    <ul>
-                        <li><a href="#">the 2nd Level Menu</a></li>
-                        <li><a href="#">Demo Link</a></li>
-                        <li><a href="#">Get in Touch</a>
-                            <!-- Submenu [lvl-3] -->
-                            <ul>
-                                <li><a href="#">the 3rd Level Menu</a></li>
-                                <li><a href="#">Demo Link</a></li>
-                                <li><a href="#">Get in Touch</a></li>
-                                <li><a href="#">Learn About Us</a></li>
-                            </ul>
-                            <!-- Submenu [lvl-3] -->
-                        </li>
-                        <li><a href="#">Learn About Us</a></li>
-                    </ul>
-                    <!-- // Submenu [lvl-2] -->
-                </li>
-            </ul>
-            <!-- // Submenu [lvl-1] -->
-        </li>
-    </ul>
-</nav>
-<!-- // Main Menu -->
-
-<!-- Toggle Button for Responsive -->
-<a href="#" class="btn light menu-toggle hidden-lg-up" data-id="main-menu">Toggle Menu</a>
-```
-
-```css
-/*==== Phenix Navigation ====*/
-.px-navigation {
-    /*==== CSS Options ====*/
-    --font-size : 14px;
-    --space-in  : 10px;
-    --height : 34px;
-    --color  : var(--gray-color);
-    --color-hvr : var(--primary-color);
-    --background : transparent;
-    --background-hvr : var(--primary-offwhite);
-    --font-weight : var(--bold-weight);
-}
-
-/*==== Submenu Theme ====*/
-.submenu {
-    /*==== CSS Options ====*/
-    --height : 26px;
-    --radius : 5px;
-    --background : white;
-    --space-in : 15px;
-    --color : var(--gray-color);
-    --color-hvr : var(--primary-color);
-    --box-shadow : 3px 3px 8px 0 rgba(0,0,0, 0.05);
-}
-```
-
-```css
-//====> Menu Activate <====//
 Phenix('.px-navigation').menu();
 ```
 
-## Nested Vertical Menu
+In WordPress the plugin already runs `Phenix('.px-navigation').menu()` on every page.
 
-in the examples below we will use the same menu with different style as vertical multi-level menu by using `.px-vertical` class-name added to the `.px-navigation` wrapper and of course using the css utilities to modify and customize the general design.
+## How it works
 
-#### Vertical Menu
+- Every `ul` and `.megamenu` directly inside an `li` becomes a submenu: it gets the `submenu` class and is hidden, and its `li` gets `submenu-item`. Any number of levels works.
+- **Click mode** (default): a click on a submenu's link opens or closes it with the effect, and closes the open submenus next to it. The open `li` gets `px-submenu-active` (or your `sub_active` class); a closed one gets `px-submenu-deactivate`. The link itself is not followed.
+- **Hover mode** (`data-hover`): on screens 1200px and wider, submenus are shown by CSS on hover, as dropdown panels (level 3+ opens to the side). It needs the `.px-navigation` class. On screens narrower than 1100px it falls back to click mode, but only after the window is resized (see the known issues).
+- `data-arrow` adds icon classes and `arrow-icon` to each submenu's link, for a dropdown arrow at the end of the link.
 
--   [Responsive Menu](#)
--   [Phenix Themes](#)
-    -   [submenu item](#)
-    -   [Unlimited levels](#)
-        -   [the 3rd Level Menu](#)
-        -   [Demo Link](#)
-        -   [Get in Touch](#)
-        -   [Learn About Us](#)
-    -   [nested menu](#)
--   [Menu Item](#)
--   [Another Link](#)
--   [Developers Guide](#)
-    -   [the 1st Level Menu](#)
-    -   [Demo Link](#)
-    -   [Get in Touch](#)
-    -   [Learn About Us](#)
-        -   [the 2nd Level Menu](#)
-        -   [Demo Link](#)
-        -   [Get in Touch](#)
-            -   [the 3rd Level Menu](#)
-            -   [Demo Link](#)
-            -   [Get in Touch](#)
-            -   [Learn About Us](#)
-        -   [Learn About Us](#)
+## Mobile menu
 
-#### Vertical Nested Menu
+`.menu-toggle` buttons open and close the menu. The button names the menu with `data-id` (or `href="#id"`); the menu gets the `px-menu-active` class.
 
--   [Responsive Menu](#)
--   [Phenix Themes](#)
-    -   [submenu item](#)
-    -   [Unlimited levels](#)
-        -   [the 3rd Level Menu](#)
-        -   [Demo Link](#)
-        -   [Get in Touch](#)
-        -   [Learn About Us](#)
-    -   [nested menu](#)
--   [Menu Item](#)
--   [Another Link](#)
--   [Developers Guide](#)
-    -   [the 1st Level Menu](#)
-    -   [Demo Link](#)
-    -   [Get in Touch](#)
-    -   [Learn About Us](#)
-        -   [the 2nd Level Menu](#)
-        -   [Demo Link](#)
-        -   [Get in Touch](#)
-            -   [the 3rd Level Menu](#)
-            -   [Demo Link](#)
-            -   [Get in Touch](#)
-            -   [Learn About Us](#)
-        -   [Learn About Us](#)
-
-[Vertical](#tab-3) [Dropdown](#tab-4)
+- **`data-mobile="dropdown"`** (default): `data-id` becomes the menu's `id` (if it has none), and the toggle slides or fades the menu itself. Show the menu on small screens with your own classes, as it is hidden with `hidden-md-down` in the example.
+- **`data-mobile="custom"`**: a copy of the menu is added before `</body>` as `<nav id="{data-id}" class="px-custom-menu">`: a centred, 300px wide panel (`--width`) over a dark backdrop. A click on the backdrop closes it. Submenus in the copy always slide. Use `data-effect="fade"` with this mode: without an effect the panel never shows.
 
 ```html
-<!-- Main Menu -->
-<nav class="px-navigation px-vertical bg-white mb-20 border-1 border-alpha-10" data-hover="1" data-arrow="far fa-angle-right" data-id="demo-menu-3">
-    <!-- Title -->
-    <h4 class="fs-14 pdy-10 pdx-20 bg-alpha-05">Vertical Menu</h4>
-    <!--  -->
-    <ul class="reset-list fs-15 pdx-20">
-        <li><a href="#">Responsive Menu</a></li>
-        <li><a href="#">Phenix Themes</a>
-            <!-- Submenu [lvl-1] -->
-            <ul>
-                <li><a href="#">submenu item</a></li>
-                <li><a href="#">Unlimited levels</a>
-                    <!-- Submenu [lvl-2] -->
-                    <ul>
-                        <li><a href="#">the 3rd Level Menu</a></li>
-                        <li><a href="#">Demo Link</a></li>
-                        <li><a href="#">Get in Touch</a></li>
-                        <li><a href="#">Learn About Us</a></li>
-                    </ul>
-                    <!-- // Submenu [lvl-2] -->
-                </li>
-                <li><a href="#">nested menu</a></li>
-            </ul>
-            <!-- // Submenu [lvl-1] -->
-        </li>
-        <li><a href="#">Menu Item</a></li>
-        <li><a href="#">Another Link</a></li>
-        <li><a href="#">Developers Guide</a>
-            <!-- Submenu [lvl-1] -->
-            <ul>
-                <li><a href="#">the 1st Level Menu</a></li>
-                <li><a href="#">Demo Link</a></li>
-                <li><a href="#">Get in Touch</a></li>
-                <li><a href="#">Learn About Us</a>
-                    <!-- Submenu [lvl-2] -->
-                    <ul>
-                        <li><a href="#">the 2nd Level Menu</a></li>
-                        <li><a href="#">Demo Link</a></li>
-                        <li><a href="#">Get in Touch</a>
-                            <!-- Submenu [lvl-3] -->
-                            <ul>
-                                <li><a href="#">the 3rd Level Menu</a></li>
-                                <li><a href="#">Demo Link</a></li>
-                                <li><a href="#">Get in Touch</a></li>
-                                <li><a href="#">Learn About Us</a></li>
-                            </ul>
-                            <!-- Submenu [lvl-3] -->
-                        </li>
-                        <li><a href="#">Learn About Us</a></li>
-                    </ul>
-                    <!-- // Submenu [lvl-2] -->
-                </li>
-            </ul>
-            <!-- // Submenu [lvl-1] -->
-        </li>
-    </ul>
-</nav>
-<!-- // Main Menu -->
+<nav class="px-navigation hidden-md-down" data-id="main-menu" data-mobile="custom" data-effect="fade" data-hover="true">…</nav>
+<button class="btn primary menu-toggle hidden-lg-up fas fa-bars" data-id="main-menu" aria-label="Menu"></button>
 ```
 
-```css
-<!-- Main Menu -->
-<nav class="px-navigation px-vertical bg-white mb-20 border-1 border-alpha-10" data-arrow="far fa-angle-down">
-    <!-- Title -->
-    <h4 class="fs-14 pdy-10 pdx-20 bg-alpha-05">Vertical Nested Menu</h4>
-    <!--  -->
-    <ul class="reset-list fs-15 pdx-20">
-        <li><a href="#">Responsive Menu</a></li>
-        <li><a href="#">Phenix Themes</a>
-            <!-- Submenu [lvl-1] -->
-            <ul>
-                <li><a href="#">submenu item</a></li>
-                <li><a href="#">Unlimited levels</a>
-                    <!-- Submenu [lvl-2] -->
-                    <ul>
-                        <li><a href="#">the 3rd Level Menu</a></li>
-                        <li><a href="#">Demo Link</a></li>
-                        <li><a href="#">Get in Touch</a></li>
-                        <li><a href="#">Learn About Us</a></li>
-                    </ul>
-                    <!-- // Submenu [lvl-2] -->
-                </li>
-                <li><a href="#">nested menu</a></li>
-            </ul>
-            <!-- // Submenu [lvl-1] -->
-        </li>
-        <li><a href="#">Menu Item</a></li>
-        <li><a href="#">Another Link</a></li>
-        <li><a href="#">Developers Guide</a>
-            <!-- Submenu [lvl-1] -->
-            <ul>
-                <li><a href="#">the 1st Level Menu</a></li>
-                <li><a href="#">Demo Link</a></li>
-                <li><a href="#">Get in Touch</a></li>
-                <li><a href="#">Learn About Us</a>
-                    <!-- Submenu [lvl-2] -->
-                    <ul>
-                        <li><a href="#">the 2nd Level Menu</a></li>
-                        <li><a href="#">Demo Link</a></li>
-                        <li><a href="#">Get in Touch</a>
-                            <!-- Submenu [lvl-3] -->
-                            <ul>
-                                <li><a href="#">the 3rd Level Menu</a></li>
-                                <li><a href="#">Demo Link</a></li>
-                                <li><a href="#">Get in Touch</a></li>
-                                <li><a href="#">Learn About Us</a></li>
-                            </ul>
-                            <!-- Submenu [lvl-3] -->
-                        </li>
-                        <li><a href="#">Learn About Us</a></li>
-                    </ul>
-                    <!-- // Submenu [lvl-2] -->
-                </li>
-            </ul>
-            <!-- // Submenu [lvl-1] -->
-        </li>
-    </ul>
-</nav>
-<!-- // Main Menu -->
-```
+## Vertical menu
 
-## Responsive Menu
-
-in the examples below we will use the same menu with different style as vertical multi-level menu by using `.px-vertical` class-name added to the `.px-navigation` wrapper and of course using the css utilities to modify and customize the general design.
-
-[Test Toggle Menu \[custom\]](#)
+Add `.px-vertical` and drop the `flexbox` from the list. In hover mode, submenus open to the side instead of below; in click mode they open in place, which suits sidebars.
 
 ```html
-<!-- Custom Responsive Menu -->
-<nav id="${menu_id}" class="px-custom-menu">
-    <!-- Menu Wrapper -->
-    <div class="menu-wrapper">${menu.clone}</div>
-    <!-- Close Trigger -->
-    <a href="#${menu_id}" class="menu-toggle"></a>
+<nav class="px-navigation px-vertical bg-white border-1 border-solid border-alpha-10" data-arrow="fas fa-angle-down">
+    <ul class="reset-list">…</ul>
 </nav>
-<!-- // Custom Responsive Menu -->
 ```
 
-## Mega Menu
+## Mega menu
 
-in the example below you can find the code to build a dropdown Mega-Menu.
-
--   [Mega Menu](#)
-    
-    #### Quick Links
-    
-    -   [Megamenu Link](#)
-    -   [Contact US](#)
-    -   [Another Link](#)
-    -   [Phenix Themes](#)
-    -   [Phenix Design](#)
-    
-    -   002-01122974539
-    -   mail@example.com
-    
-    [![](http://via.placeholder.com/300x400)](#)
-    
-    #### Another Links
-    
-    -   [Megamenu Link](#)
-    -   [Contact US](#)
-    -   [Phenix Design](#)
-    
-    #### Another Links
-    
-    -   [Another Link](#)
-    -   [Phenix Themes](#)
-    -   [Phenix Design](#)
-    
-    [![](http://via.placeholder.com/300x190)](#) [![](http://via.placeholder.com/300x190)](#)
-    
--   [Menu Item](#)
--   [Another Link](#)
--   [Multilevel Dropdown](#)
-    -   [submenu item](#)
-    -   [checkboxes list](#)
-        -    Checkbox Example
-        -    Checkbox Example
-        -    Checkbox Example
-    -   [nested menu](#)
-    -   [Unlimited levels](#)
-        -   [the 2nd Level Menu](#)
-        -   [Demo Link](#)
-        -   [Get in Touch](#)
-            -   [the 3rd Level Menu](#)
-            -   [Demo Link](#)
-            -   [Get in Touch](#)
-            -   [Learn About Us](#)
-        -   [Learn About Us](#)
--   [Developers Guide](#)
+Put a `<div class="megamenu">` inside an `li` instead of a `ul`. Its `li` becomes `position: static`, so in hover mode the panel spans the full width of the navigation (give the `nav` `position-rv`). Lists inside get the `megalist` class. Lay out the content with the grid.
 
 ```html
-<!-- Main Menu -->
-<nav class="px-navigation position-rv hidden-md-down pdx-20 bg-white mb-20" data-arrow="far fa-angle-down" data-id="demo-menu" data-hover="true">
-    <ul class="flexbox reset-list fs-15">
-        <li><a href="#">Mega Menu</a>
-            <!-- Megamenu -->
-            <div class="megamenu fluid pd-20">
-                <!-- Grid -->
-                <div class="row gpx-15">
-                    <!-- Column -->
-                    <div class="col-12 col-md-4 col-lg-3">
-                        <!-- Title -->
-                        <h4 class="fs-14 divider-b">Quick Links</h4>
-                        <!-- Menu -->
-                        <ul class="reset-list">
-                            <li><a href="#">Megamenu Link</a></li>
-                            <li><a href="#">Contact US</a></li>
-                            <li><a href="#">Another Link</a></li>
-                            <li><a href="#">Phenix Themes</a></li>
-                            <li><a href="#">Phenix Design</a></li>
-                        </ul>
-                        <!-- Divider -->
-                        <span class="divider-t pdt-5 mt-10 display-block"></span>
-                        <!-- Contact -->
-                        <ul class="reset-list">
-                            <li class="tx-icon far fa-phone">002-01122974539</li>
-                            <li class="tx-icon far fa-envelope">mail@example.com</li>
-                        </ul>
-                    </div>
-                    <!-- Column -->
-                    <div class="col-12 col-md-4 col-lg-3">
-                        <a href="#"><img src="http://via.placeholder.com/300x400" alt="" class="fluid"></a>
-                    </div>
-                    <!-- Column -->
-                    <div class="col-12 col-md-4 col-lg-3">
-                        <!-- Title -->
-                        <h4 class="fs-14 divider-b">Another Links</h4>
-                        <!-- Menu -->
-                        <ul class="reset-list">
-                            <li><a href="#">Megamenu Link</a></li>
-                            <li><a href="#">Contact US</a></li>
-                            <li><a href="#">Phenix Design</a></li>
-                        </ul>
-                        <!-- Divider -->
-                        <span class="divider-t mt-10 display-block"></span>
-                        <!-- Title -->
-                        <h4 class="fs-14 divider-b">Another Links</h4>
-                        <!-- Menu -->
-                        <ul class="reset-list">
-                            <li><a href="#">Another Link</a></li>
-                            <li><a href="#">Phenix Themes</a></li>
-                            <li><a href="#">Phenix Design</a></li>
-                        </ul>
-                    </div>
-                    <!-- Column -->
-                    <div class="col-12 col-md-4 col-lg-3">
-                        <a href="#"><img src="http://via.placeholder.com/300x190" alt="" class="fluid mb-20"></a>
-                        <a href="#"><img src="http://via.placeholder.com/300x190" alt="" class="fluid mb-10"></a>
-                    </div>
-                    <!-- // Column -->
+<nav class="px-navigation position-rv" data-hover="true">
+    <ul class="flexbox reset-list">
+        <li><a href="#">Products</a>
+            <div class="megamenu pd-20">
+                <div class="row">
+                    <div class="col-4"><ul class="reset-list">…</ul></div>
+                    <div class="col-4"><ul class="reset-list">…</ul></div>
                 </div>
-                <!-- // Grid -->
             </div>
-            <!-- // Megamenu -->
         </li>
-        <li><a href="#">Menu Item</a></li>
-        <li><a href="#">Another Link</a></li>
-        <li><a href="#">Multilevel Dropdown</a>
-            <!-- Submenu [lvl-1] -->
-            <ul>
-                <li><a href="#">submenu item</a></li>
-                <li><a href="#">checkboxes list</a>
-                    <ul>
-                        <li>
-                            <!-- Option Control [checkbox] -->
-                            <label class="option-control small" data-type="checkbox">
-                                <input type="checkbox" name="check-1">
-                                <span class="fas fa-check">Checkbox Example</span>
-                            </label>
-                            <!-- Option Control [checkbox] -->
-                        </li>
-                        <li>
-                            <!-- Option Control [checkbox] -->
-                            <label class="option-control small" data-type="checkbox">
-                                <input type="checkbox" name="check-1">
-                                <span class="fas fa-check">Checkbox Example</span>
-                            </label>
-                            <!-- Option Control [checkbox] -->
-                        </li>
-                        <li>
-                            <!-- Option Control [checkbox] -->
-                            <label class="option-control small" data-type="checkbox">
-                                <input type="checkbox" name="check-1">
-                                <span class="fas fa-check">Checkbox Example</span>
-                            </label>
-                            <!-- Option Control [checkbox] -->
-                        </li>
-                    </ul>
-                </li>
-                <li><a href="#">nested menu</a></li>
-                <li><a href="#">Unlimited levels</a>
-                    <ul>
-                        <li><a href="#">the 2nd Level Menu</a></li>
-                        <li><a href="#">Demo Link</a></li>
-                        <li><a href="#">Get in Touch</a>
-                            <ul>
-                                <li><a href="#">the 3rd Level Menu</a></li>
-                                <li><a href="#">Demo Link</a></li>
-                                <li><a href="#">Get in Touch</a></li>
-                                <li><a href="#">Learn About Us</a></li>
-                            </ul>
-                        </li>
-                        <li><a href="#">Learn About Us</a></li>
-                    </ul>
-                </li>
-            </ul>
-            <!-- // Submenu [lvl-1] -->
-        </li>
-        <li><a href="#">Developers Guide</a></li>
     </ul>
 </nav>
-<!-- // Main Menu -->
 ```
 
-## Classes and Attributes
+In WordPress, a `.pds-megamenu` element with an `id` is moved into the menu item that has the class `mgh-{id}`.
 
-in the next table you can find a list of classes and attributes that related with phenix js menu stylesheet.
+## Options
 
--   [Mega Menu](#)
-    
-    #### Quick Links
-    
-    -   [Megamenu Link](#)
-    -   [Contact US](#)
-    -   [Another Link](#)
-    -   [Phenix Themes](#)
-    -   [Phenix Design](#)
-    
-    -   002-01122974539
-    -   mail@example.com
-    
-    [![](http://via.placeholder.com/300x400)](#)
-    
-    #### Another Links
-    
-    -   [Megamenu Link](#)
-    -   [Contact US](#)
-    -   [Phenix Design](#)
-    
-    #### Another Links
-    
-    -   [Another Link](#)
-    -   [Phenix Themes](#)
-    -   [Phenix Design](#)
-    
-    [![](http://via.placeholder.com/300x190)](#) [![](http://via.placeholder.com/300x190)](#)
-    
--   [Menu Item](#)
--   [Another Link](#)
--   [Multilevel Dropdown](#)
-    -   [submenu item](#)
-    -   [checkboxes list](#)
-        -    Checkbox Example
-        -    Checkbox Example
-        -    Checkbox Example
-    -   [nested menu](#)
-    -   [Unlimited levels](#)
-        -   [the 2nd Level Menu](#)
-        -   [Demo Link](#)
-        -   [Get in Touch](#)
-            -   [the 3rd Level Menu](#)
-            -   [Demo Link](#)
-            -   [Get in Touch](#)
-            -   [Learn About Us](#)
-        -   [Learn About Us](#)
--   [Developers Guide](#)
+Each option can be set in the `menu()` call or as an attribute on the menu; the attribute wins.
 
-| Cheat | Description | Default |
-| --- | --- | --- |
-| `` `.px-navigation` `` | phenix menu style component as menu wrapper. | `none` |
-| `` `.px-vertical` `` | for vertical mode of the menu | `none` |
-| `` `.megamenu` `` | for megamenu wrapper. | `none` |
-| `data-mobile` | the mobile responsive mode as toggle dropdown or custom build menu. | `` `dropdown` `` |
-| `` `data-hover` `` | enable or disable show/hide on hover for desktop. | `` `false` `` |
-| `` `data-effect` `` | show/hide effect \[fade, slide, custom\]. | `` `slide` `` |
-| `` `data-sub-active` `` | the active class name for the first level of the menu. | `` `px-submenu-active` `` |
-| `` `data-arrow` `` | dropdown arrow icon class names | `` `none` `` |
+| Option | Attribute | Default | Description |
+|---|---|---|---|
+| `menu_id` | `data-id` | | id used by the `.menu-toggle` buttons |
+| `mobile` | `data-mobile` | `dropdown` | `dropdown` or `custom` (see above) |
+| `hover` | `data-hover` | off | open submenus on hover on wide screens (any attribute value turns it on) |
+| `effect` | `data-effect` | `slide` (in `dropdown` mode) | `slide`, `fade`, or anything else for no animation |
+| `sub_active` | `data-sub-active` | `px-submenu-active` | class on the `li` of an open submenu |
+| `arrow` | `data-arrow` | | icon classes for the submenu links (use the attribute, see below) |
 
-Note : ( —— ) refer to the same value as the column before.
+## CSS variables
+
+```css
+.px-navigation {
+    --font-size: 0.875rem;
+    --space-in: 0.625rem;        /* side padding of the top items */
+    --height: 2.125rem;          /* height of the top items */
+    --color: var(--gray-color);
+    --color-hvr: var(--primary-color);
+    --background: transparent;
+    --background-hvr: transparent;
+    --font-weight: var(--bold-weight);
+}
+
+.px-navigation .submenu {
+    --height: 1.875rem;
+    --radius: 0.3125rem;
+    --background: var(--component-bg-lvl-1);
+    --space-in: 0.9375rem;
+    --color: var(--component-tx-lvl-1);
+    --box-shadow: 0.1875rem 0.1875rem 0.5rem 0 rgba(0,0,0,0.05);
+}
+```
+
+A top-level item that is hovered or has `px-item-active` or `px-submenu-active` uses the hover colours.
+
+::: warning Known issues
+- The `arrow` option in the `menu()` call throws an error; set the arrow with `data-arrow` instead.
+- In hover mode on a screen narrower than 1100px, submenus can't be opened until the window is resized, and each resize adds another click handler.
+- Each `menu()` call adds another click handler to every `.menu-toggle`, so calling it twice makes the toggle open and close at once.
+:::

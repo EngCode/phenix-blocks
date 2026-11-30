@@ -33,7 +33,7 @@ export default function Edit({ attributes, setAttributes }) {
     return (<>
         {/*====> Settings Toolbar <====*/}
         <BlockControls>
-            <ToolbarGroup key={`${uniqueKey}-toolbar`} label={__("Quick-Settings", "pds-blocks")}>
+            <ToolbarGroup className="pds-ui" key={`${uniqueKey}-toolbar`} label={__("Quick-Settings", "pds-blocks")}>
                 {/*===> Select Control <===*/}
                 <div className='inline-block inline-select tooltip-bottom w-100' data-title={__("Code Type", "pds-blocks")}>
                     <PhenixSelect className="mb-10" name="type" value={attributes.type} onChange={set_value} options={[

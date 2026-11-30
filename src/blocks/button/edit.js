@@ -77,7 +77,7 @@ export default function Edit({ attributes, setAttributes, clientId }) {
     return (<> 
         {/*====> Settings Toolbar <====*/}
         <BlockControls>
-            <ToolbarGroup key={`${uniqueKey}-toolbar`} label={__("Quick Settings", "pds-blocks")}>
+            <ToolbarGroup className="pds-ui" key={`${uniqueKey}-toolbar`} label={__("Quick Settings", "pds-blocks")}>
                 {/*===> Dropdown Button <===*/}
                 {attributes.type.includes('icon') || attributes.type.includes('square') ?
                 <PxDropDown title={__("Button Icon", "pds-blocks")} button={`bg-transparent fs-16 square ${attributes.icon} divider-e border-alpha-25 h-100`} dropList="fs-14 w-min-280">

@@ -41,7 +41,7 @@ export default function Edit(props) {
     return (<>
         {/*====> Settings Toolbar <====*/}
         <BlockControls>
-            <ToolbarGroup key={`${uniqueKey}-toolbar`} label={__("Quick Settings", "pds-blocks")}>
+            <ToolbarGroup className="pds-ui" key={`${uniqueKey}-toolbar`} label={__("Quick Settings", "pds-blocks")}>
                 {/*===> Select Control <===*/}
                 <div className='inline-block inline-select tooltip-bottom w-150' data-title={__("Text Type", "pds-blocks")}>
                     <PhenixSelect name="mode" placeholder={__("Title/Breadcrumb", "pds-blocks")} className={`tx-align-center weight-medium`} value={attributes.mode} onChange={set_value} options={[

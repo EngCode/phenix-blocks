@@ -58,7 +58,7 @@ export default function Edit({ attributes, setAttributes }) {
     return (<>
         {/*====> Settings Toolbar <====*/}
         <BlockControls>
-            <ToolbarGroup key={`${uniqueKey}-toolbar`} label={__("Quick Settings", "pds-blocks")}>
+            <ToolbarGroup className="pds-ui" key={`${uniqueKey}-toolbar`} label={__("Quick Settings", "pds-blocks")}>
                 {/*===> Dropdown Control <===*/}
                 <PxDropDown title={__("Layout Options", "pds-blocks")} button={`bg-transparent fs-16 square fas fa-columns color-success divider-e border-alpha-25 h-100`} dropList="fs-14 w-min-280">
                     <li key="layouts" className='pdt-15 pdx-15 lineheight-150'>

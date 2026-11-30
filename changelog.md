@@ -28,6 +28,7 @@ Phase 3: separate the editor and admin from the Phenix front-end design system.
 - `pds-editor-phenix.css` and `scripts/build-scoped-phenix.mjs` (replaced by `pds-phenix-ui.css`).
 
 ### Fixed
+- Block toolbar controls (selects, dropdowns, option buttons) of all 17 blocks with a toolbar lost their styles once Phenix CSS left the editor shell: the plugin's `ToolbarGroup` now carries `.pds-ui`, like the inspector panels (PB-139).
 - Phenix CSS/JS loaded on every taxonomy screen even with "Admin UI Style" off (operator precedence).
 - Design System → Fonts: saving the page reset the icon font to Font Awesome 7 every time, and Optimization reset the loading screen type to Image: both selects ignored the saved value. They now show it (old icon font names map like `phenix_assets()` does).
 - Data Manager: editing a second metabox in the same page load kept a stale field row, so saving duplicated a field.

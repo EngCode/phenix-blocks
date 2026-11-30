@@ -617,6 +617,8 @@ the GitHub release. CI (`.github/workflows/ci.yml`) runs on every push.
 - **Phase 4 — Modernise blocks:** `PB-110` theme.json presets and native supports,
   `PB-111` renderer parity, `PB-112` Interactivity API, `PB-113` editor smoke tests,
   `PB-123` animations in small sets, `PB-124` mixitup filter, `PB-125` users-query block.
+- **Phase 5 — Dynamic blocks to API-native blocks:** `PB-210` (planning only, decided
+  2026-11-30): what replaces each render-callback block (patterns, core query, Interactivity API).
 - **Fixes:** `PB-135` default options on every init + broken `pds_reset`.
 - **Docs:** `PB-127` audit and new structure (sources of truth: code + the maintainer's WP
   posts; `docs-src` untrusted), `PB-128` block reference, `PB-129` editor and admin,

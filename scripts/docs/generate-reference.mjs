@@ -128,7 +128,7 @@ const hooks = [];
 for (const file of phpFiles) {
     fs.readFileSync(file, 'utf8').split('\n').forEach((line, index) => {
         for (const m of line.matchAll(/\b(apply_filters|do_action)\(\s*['"]([a-z0-9_]+)['"]/g)) {
-            hooks.push({ kind: m[1] === 'do_action' ? 'action' : 'filter', name: m[2], where: `${path.relative(root, file).replace(/\\/g, '/')}:${index + 1}` });
+            hooks.push({ kind: m[1] === 'do_action' ? 'action' : 'filter', name: m[2], where: path.relative(root, file).replace(/\\/g, '/') }); //===> file only: line numbers would make docs:check fail on every unrelated edit <===//
         }
     });
 }

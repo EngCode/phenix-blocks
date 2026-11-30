@@ -64,7 +64,7 @@ const shortJson = (value) => {
 const blocksDir = path.join(root, 'src', 'blocks');
 const blocksPhp = read('src/blocks/blocks.php');
 const renderCallbacks = Object.fromEntries([...blocksPhp.matchAll(/'([a-z-]+)'\s*=>\s*(null|'([a-z_]+)'),/g)].map(m => [m[1], m[3] || null]));
-const blocks = fs.readdirSync(blocksDir).filter(folder => fs.existsSync(path.join(blocksDir, folder, 'block.json'))).map(folder => {
+const blocks = fs.readdirSync(blocksDir).sort().filter(folder => fs.existsSync(path.join(blocksDir, folder, 'block.json'))).map(folder => {
     const json = JSON.parse(fs.readFileSync(path.join(blocksDir, folder, 'block.json'), 'utf8'));
     const edit = fs.existsSync(path.join(blocksDir, folder, 'edit.js')) ? fs.readFileSync(path.join(blocksDir, folder, 'edit.js'), 'utf8') : '';
     const allowed = [...edit.matchAll(/allowedBlocks\s*:\s*\[([^\]]*)\]/g)].flatMap(m => [...m[1].matchAll(/['"]([a-z0-9/-]+)['"]/g)].map(x => x[1]));
@@ -132,7 +132,7 @@ for (const file of phpFiles) {
         }
     });
 }
-const own = hooks.filter(h => /^(pds|phenix|px)_/.test(h.name));
+const own = hooks.filter(h => /^(pds|phenix|px)_/.test(h.name)).sort((a, b) => a.name.localeCompare(b.name) || a.where.localeCompare(b.where)); //===> sorted: the same output on every OS <===//
 writeGenerated('developer/hooks.md', 'Hooks', [
     `The plugin's own actions and filters (${own.length}). WordPress core hooks the plugin only *calls* are left out.`, '',
     '| Hook | Type | Where |', '|---|---|---|',
@@ -167,7 +167,7 @@ const controls = controlFiles.map(file => {
     const usedBy = blockSources.filter(b => b.text.includes(`px-controls/${importPath}'`) || b.text.includes(`px-controls/${importPath}"`)).map(b => `[${b.title}](/blocks/${b.folder})`);
     const base = path.basename(file, '.js');
     const usedByControls = controlFiles.filter(f => f !== file && new RegExp(`['"]\\.{1,2}/(?:[a-z-]+/)?${base}['"]`).test(fs.readFileSync(f, 'utf8')))
-        .map(f => code(path.relative(controlsDir, f).replace(/\\/g, '/')));
+        .map(f => code(path.relative(controlsDir, f).replace(/\\/g, '/'))).sort();
     return { name, relative, props: [...props].sort(), usedBy, usedByControls };
 }).filter(Boolean).sort((a, b) => a.relative.localeCompare(b.relative));
 writeGenerated('developer/controls.md', 'Editor controls', [

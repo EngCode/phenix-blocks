@@ -11,8 +11,8 @@ The plugin's own actions and filters (2). WordPress core hooks the plugin only *
 
 | Hook | Type | Where |
 |---|---|---|
-| `pds_three_utils_url` | filter | `inc/pds-assets.php` |
 | `pds_blocks_active` | action | `pds-blocks.php` |
+| `pds_three_utils_url` | filter | `inc/pds-assets.php` |
 
 <!-- generated:end -->
 

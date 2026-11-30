@@ -1,123 +1,46 @@
 ---
 title: "Sass Selectors"
-status: unverified
+verified: 2026-11-30
 source: https://phenix-projects.test/blog/design-docs/sass-selectors/
 source_modified: 2025-01-07
 ---
 
 # Sass Selectors
 
-::: warning Unverified
-Imported from the original docs post [Sass Selectors](https://phenix-projects.test/blog/design-docs/sass-selectors/) (last modified 2025-01-07). Check it against the current code before relying on it.
-:::
+`src/sass/assets/_selectors.scss` holds placeholder selectors: groups of declarations you add to your own rules with `@extend`. A placeholder writes no CSS until it is extended, and extending it groups your selector with the others that use it, which keeps the output small.
 
-## SASS Variables
+```scss
+@import 'path/to/pds-blocks/src/sass/assets/selectors';
 
-Learn how to work around Phenix Sass variables to build and customize dynamic layout and style which mainly take effect on the [document flow](/design-system/getting-started/rtl-ltr).
-
-## Overview
-
-phenix has only a little collection of variables that help write custom css/sass code that acts dynamically with page flow direction RTL, and LTR these variables exist to support old browsers, and fact that phenix has a version for each you can learn more about that in [Compatibility](/design-system/getting-started/compatibility), [RTL/LTR](/design-system/getting-started/rtl-ltr), [SASS Overview](/design-system/sass/sass-overview) documents
-
-## Page Direction
-
-first, we have the $direction variable which represents the current page direction in phenix.scss the value should be ltr and in phenix-rtl.scss the value should be rtl, in the next code you can learn multiple cases of using that variable
-
-```css
-/*====> Set Current Page Direction [ltr] to any Element <====*/
-.class_name {
-    direction: $direction;
-}
-
-/*====> Check for Current Page Direction <====*/
-@if ($direction == 'ltr') {...}
-```
-
-## Reverse Direction
-
-and another variable $direction-reverse which represents the current page direction reverse value in phenix.scss the value should be rtl and in phenix-rtl.scss the value should be ltr, in the next code you can learn multiple cases of using that variable
-
-```css
-/*====> Set Reversed Page Direction [rtl] to any Element <====*/
-.class_name {
-    direction: $direction-reverse;
-}
-
-/*====> Check for Reversed Page Direction <====*/
-@if ($direction-reverse == 'rtl') {...}
-```
-
-## Direction Start
-
-and we have $direction-start which represents the current page direction start point value in phenix.scss the value should be left and in phenix-rtl.scss the value should be right, in the next code you can learn multiple cases of using that variable
-
-```css
-/*====> Set float as Current Page Direction [ltr] Start Point [left] <====*/
-.class_name {
-    float: $direction-start;
-}
-
-/*====> Set Current Start Point [left] as Property <====*/
-.class_name {
-    #{$direction-start}: 0px;
+.my-badge {
+    @extend %inline-block;
+    @extend %nowrap;
 }
 ```
 
-## Direction End
+(The original post for this page repeated the Sass Variables page; this list is written from the source.)
 
-finally, we have $direction-end which represents the current page direction endpoint value in phenix.scss the value should be right and in phenix-rtl.scss the value should be left, in the next code you can learn multiple cases of using that variable
+| Placeholder | What it sets |
+|---|---|
+| `%reset-space` | no padding or margin |
+| `%reset-list` | no list style, no padding, no vertical margins |
+| `%reset-control` | no border or padding, no focus outline |
+| `%select-reset` | `appearance: none` |
+| `%inline-block` | `display: inline-block; vertical-align: middle` |
+| `%flexbox` | `display: flex; flex-wrap: wrap` |
+| `%clear-after` | an empty block that clears floats (for `::after`) |
+| `%nowrap` | one line, hidden overflow, ellipsis |
+| `%fast-motion` | `transition: all 300ms ease-in-out` |
+| `%smooth-motion` | `transition: all 500ms linear` |
+| `%slow-motion` | `transition: all 1s linear` |
+| `%position-center` | `transform: translate(-50%, -50%)` (centre with `top`/`left: 50%`) |
+| `%position-center-x` | `transform: translateX(-50%)` |
+| `%position-center-y` | `transform: translateY(-50%)` |
+| `%position-default` | `transform: translate(0)` |
+| `%no-select` | the text can't be selected |
+| `%select-arrow` | a gray arrow background at the end, as on selects |
+| `%spinner-loader` | a spinning loader as a centred background image |
+| `%overlay` | `position: relative` and an absolutely placed `::before` layer at `--opacity` (0.75) |
+| `%backface-visibility` | `translateZ(0)` and hidden backface (smoother animations) |
 
-```css
-/*====> Set float as Current Page Direction [ltr] End Point [right] <====*/
-.class_name {
-    float: $direction-end;
-}
-
-/*====> Set Current End Point [right] as Property <====*/
-.class_name {
-    #{$direction-end}: 0px;
-}
-```
-
-## Breakpoints
-
-breakpoints variables help to define the start and the end point of screens size and it used only for creating media query [mixin](/design-system/sass/mixin-functions) which you can learn more about it in [Mixin and Functions](/design-system/sass/mixin-functions) document, and these variables exist in ./sass/assets/mixin/\_breakpoints.scss, where you can modify it.
-
-```css
-/*==== Small Screens Points ====*/
-$xs-end   : 480px; /*===> Max xSmall Screen Width */
-$sm-start : 576px; /*===> Min Small Screen Width */
-$sm-end   : 640px; /*===> Max Small Screen Width */
-
-/*==== Medium Screens Points ====*/
-$md-start : 768px;  /*===> Min Medium Screen Width */
-$md-end   : 1100px; /*===> Max Medium Screen Width */
-
-/*==== Large Screens Points ====*/
-$lg-start : 1200px; /*===> Min Large Screen Width */
-$lg-end   : 1366px; /*===> Max Large Screen Width */
-
-/*==== xLarge Screens Points ====*/
-$xl-start : 1400px; /*===> Min xLarge Screen Width */
-$xl-end   : 2500px; /*===> Max xLarge Screen Width */
-```
-
-## Cheat Sheet
-
-a sheet table of all Sass selectors available in phenix.
-
-| Selector | Description |
-| --- | --- |
-| `$direction` | current page direction \[`ltr`, `rtl`\] |
-| `$direction-reverse` | current page direction reverse \[`ltr`, `rtl`\] |
-| `$direction-start` | current page direction start point \[`right`, `left`\] |
-| `$direction-end` | current page direction endpoint \[`right`, `left`\] |
-| `$xs-end` | max extra small screen width |
-| `$sm-start` | min small screen width |
-| `$sm-end` | max small screen width |
-| `$md-start` | min medium screen width |
-| `$md-end` | max medium screen width |
-| `$lg-start` | min large screen width |
-| `$lg-end` | max large screen width |
-| `$xl-start` | min extra large screen width |
-| `$xl-end` | max extra large screen width |
+`@extend` only works within the same build: a placeholder from Phenix can be extended in your own Sass that imports `_selectors.scss`, not from a separate stylesheet.

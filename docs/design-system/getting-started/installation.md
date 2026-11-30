@@ -1,97 +1,53 @@
 ---
 title: "Installation"
-status: unverified
+verified: 2026-11-30
 source: https://phenix-projects.test/blog/design-docs/installation/
 source_modified: 2025-01-06
 ---
 
 # Installation
 
-::: warning Unverified
-Imported from the original docs post [Installation](https://phenix-projects.test/blog/design-docs/installation/) (last modified 2025-01-06). Check it against the current code before relying on it.
-:::
+The Phenix Design System is a utility-first CSS framework (spacing, sizing, grid, colours …) with a small TypeScript runtime (`window.Phenix`) for components such as menus, popups, sliders and tabs. In this project it ships inside the Phenix Blocks plugin.
 
-## Design System
+## In WordPress
 
-Phenix Design System is lightweight user-interface framework build for simple structure, fast execution, and performance is number One concern in mind it was built for personal use and later published as open-source project for web community benefits.
+Activate the Phenix Blocks plugin. On the front end it loads:
 
-## Introduction
+| Handle | File |
+|---|---|
+| `phenix` | `assets/css/phenix.css` (`phenix-rtl.css` on RTL sites) |
+| `phenix-utils` | `assets/css/phenix-utils.css` (`phenix-utils-rtl.css` on RTL sites) |
+| `phenix` (script) | `assets/js/phenix.js`, in the footer |
 
-Start building responsive, mobile-first web applications with Phenix Design System (Phenix DS). Similar to popular frameworks like Bootstrap and Material CSS, Phenix DS offers a lightweight user-interface framework designed for simplicity, fast execution, and optimal performance. Initially developed for personal use, Phenix DS has now been published as an open-source project for the benefit of the web community.
+Plus the text and icon fonts chosen under Design System → Fonts. The block editor canvas gets the same CSS, so blocks look the same while editing. Admin screens never load `phenix.css`.
 
-## Where to Start
+## Outside WordPress
 
-To get started with Phenix DS and understand its design patterns, it’s essential to familiarize yourself with the utility class names for [spacing](/design-system/utilities/spacing), [sizing](/design-system/utilities/sizing), [colors](/design-system/utilities/colors), and [backgrounds](/design-system/utilities/backgrounds). These utility classes allow you to customize and modify any component used in the documentation examples and builds.
-
-## Quick Setup
-
-If you want to quickly install and start using Phenix DS, you can include the compiled CSS and JavaScript files in your HTML document. Below are the CDN links for the compiled files:
-
-## CDN CSS
-
-the next piece of code will load [Phenix D.S](/design-system/) Stylesheet “LTR” version from npm CDN Links you can copy it and place it into your document `<head>` tag.
-
-```html
-<!-- Phenix CSS LTR -->
-<link href="https://cdn.jsdelivr.net/npm/phenix-ui/dist/css/phenix.css" rel="stylesheet" />
-```
-
-## Right-to-Left (RTL)
-
-if your document language is right-to-left you can use [Phenix D.S](/design-system/) Stylesheet “RTL” version from npm CDN Links you can copy it and place it into your document `<head>` tag.
-
-```html
-<!-- Phenix CSS RTL -->
-<link href="https://cdn.jsdelivr.net/npm/phenix-ui/dist/css/phenix-rtl.css" rel="stylesheet" />
-```
-
-## Starter template
-
-when you put the CSS, and JS together your document code should look like the one below it is the most basic structure for a Responsive & SEO Friendly WebApp.
+Copy `assets/css/`, `assets/js/phenix.js` and `assets/lib/` (loaded on demand, for example Splide for sliders) from the plugin, keeping the folder layout, and link them:
 
 ```html
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
-    <head>
-        <!-- Essential Meta Tags -->
-        <meta name="language" content="en">
-        <meta http-equiv="x-ua-compatible" content="text/html" charset="utf-8">
-        <meta name="robots" content="index, follow" />
-        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-        <meta name="description" content="The Description of This Page Goes Here" />
-        <meta name="keywords" content="keywords,goes,here" />
-        <meta name="copyright" content="the app copyrights goes here">
-        <!-- Title and Favicon -->
-        <title>Phenix Design System v1 [Tornado UI v3]</title>
-        <link rel="shortcut icon" type="image/png"  href="img/fevicon.png">
-        <!-- Required CSS Files -->
-        <link href="https://cdn.jsdelivr.net/npm/phenix-ui/dist/css/phenix.css" rel="stylesheet" />
-    </head>
-    <body>
-        <!-- Your Code Start from Here -->
-        
-        <!-- Required JS Files -->
-        <script src="https://cdn.jsdelivr.net/npm/phenix-ui/dist/js/phenix.js"></script>
-    </body>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Page title</title>
+    <link rel="stylesheet" href="assets/css/phenix.css">
+    <link rel="stylesheet" href="assets/css/phenix-utils.css">
+</head>
+<body>
+    <!-- content -->
+    <script src="assets/js/phenix.js"></script>
+</body>
 </html>
 ```
 
-## SASS Modules
+For an RTL page use `dir="rtl"` and the `-rtl` stylesheets. Load your fonts and an icon font yourself, and set `--primary-font` / `--secondary-font` (see [CSS Customize](/design-system/getting-started/css-customize)).
 
-after installing Phenix-UI from npm you can import sass modules into your project sass with **@import** `'./node_modules/phenix-sass/*'*` which will import the “name” module into your project.
+`phenix.js` sets up its components on `DOMContentLoaded` (menus, popups, sliders, tabs, media, animations and the other `init()` steps), so the markup in these docs works without extra script. Libraries in `assets/lib/` are found next to the `phenix.js` script.
 
-## Typescript Modules
+The `phenix-ui` package on npm and its CDN links are an older, separate release of the framework; they don't match this code.
 
-you can import and use the TypeScript modules into your project typescript by import Phenix from `'./node_modules/phenix-ts'` which will import Phenix plugins for you to use in your project, or you can use it as a JavaScript module by importing Phenix from `“./node_modules/phenix-js”` inside your script file or even with HTML script in the example below, for more information about how to use P.D.S TypeScript/JavaScript click here.
+## Where to start
 
-```html
-<script type="module">
-    import Phenix from  "./node_modules/phenix-js" || "CDN URL";
-</script>
-```
-
-## Download Framework
-
-you can download Phenix directly as source code or compiled files to use it or include it with your favorite package managers like npm, RubyGems etc.
-
-[UI/UX Framework](https://github.com/EngCode/phenix-ui) [WordPress Plugin](https://github.com/EngCode/phenix-blocks)
+Learn the class names for [spacing](/design-system/utilities/spacing), [sizing](/design-system/utilities/sizing), the [grid](/design-system/grid/flexbox-grid) and the [breakpoints](/design-system/getting-started/responsive) first: most layouts need only those.

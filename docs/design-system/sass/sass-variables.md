@@ -1,121 +1,56 @@
 ---
 title: "Sass Variables"
-status: unverified
+verified: 2026-11-30
 source: https://phenix-projects.test/blog/design-docs/sass-variables/
 source_modified: 2025-01-06
 ---
 
 # Sass Variables
 
-::: warning Unverified
-Imported from the original docs post [Sass Variables](https://phenix-projects.test/blog/design-docs/sass-variables/) (last modified 2025-01-06). Check it against the current code before relying on it.
-:::
+Phenix has few Sass variables: most design values are CSS variables (see [CSS Customize](/design-system/getting-started/css-customize)). The Sass variables are about the writing direction and the breakpoints.
 
-Learn how to work around Phenix Sass variables to build and customize dynamic layout and style which mainly take effect on the [document flow](/design-system/getting-started/rtl-ltr).
+## Direction
 
-## Overview
+Each entry file sets four variables; the RTL files swap them. Use them instead of `left` / `right` so one source builds both directions.
 
-phenix has only a little collection of variables that help write custom css/sass code that acts dynamically with page flow direction RTL, and LTR these variables exist to support old browsers, and fact that phenix has a version for each you can learn more about that in [Compatibility](/design-system/getting-started/compatibility), [RTL/LTR](/design-system/getting-started/rtl-ltr), [SASS Overview](/design-system/sass/sass-overview) documents
+| Variable | LTR | RTL |
+|---|---|---|
+| `$direction` | `ltr` | `rtl` |
+| `$direction-reverse` | `rtl` | `ltr` |
+| `$direction-start` | `left` | `right` |
+| `$direction-end` | `right` | `left` |
 
-## Page Direction
-
-first, we have the $direction variable which represents the current page direction in phenix.scss the value should be ltr and in phenix-rtl.scss the value should be rtl, in the next code you can learn multiple cases of using that variable
-
-```css
-/*====> Set Current Page Direction [ltr] to any Element <====*/
-.class_name {
-    direction: $direction;
-}
-
-/*====> Check for Current Page Direction <====*/
-@if ($direction == 'ltr') {...}
-```
-
-## Reverse Direction
-
-and another variable $direction-reverse which represents the current page direction reverse value in phenix.scss the value should be rtl and in phenix-rtl.scss the value should be ltr, in the next code you can learn multiple cases of using that variable
-
-```css
-/*====> Set Reversed Page Direction [rtl] to any Element <====*/
-.class_name {
-    direction: $direction-reverse;
-}
-
-/*====> Check for Reversed Page Direction <====*/
-@if ($direction-reverse == 'rtl') {...}
-```
-
-## Direction Start
-
-and we have $direction-start which represents the current page direction start point value in phenix.scss the value should be left and in phenix-rtl.scss the value should be right, in the next code you can learn multiple cases of using that variable
-
-```css
-/*====> Set float as Current Page Direction [ltr] Start Point [left] <====*/
-.class_name {
+```scss
+.my-label {
     float: $direction-start;
+    margin-#{$direction-end}: REM(10);
+    text-align: $direction-start;
 }
 
-/*====> Set Current Start Point [left] as Property <====*/
-.class_name {
-    #{$direction-start}: 0px;
-}
-```
-
-## Direction End
-
-finally, we have $direction-end which represents the current page direction endpoint value in phenix.scss the value should be right and in phenix-rtl.scss the value should be left, in the next code you can learn multiple cases of using that variable
-
-```css
-/*====> Set float as Current Page Direction [ltr] End Point [right] <====*/
-.class_name {
-    float: $direction-end;
-}
-
-/*====> Set Current End Point [right] as Property <====*/
-.class_name {
-    #{$direction-end}: 0px;
+@if ($direction == 'rtl') {
+    .my-arrow {transform: scaleX(-1);}
 }
 ```
 
 ## Breakpoints
 
-breakpoints variables help to define the start and the end point of screens size and it used only for creating media query [mixin](/design-system/sass/mixin-functions) which you can learn more about it in [Mixin and Functions](/design-system/sass/mixin-functions) document, and these variables exist in ./sass/assets/mixin/\_breakpoints.scss, where you can modify it.
+Defined in `assets/mixin/_breakpoints.scss` and used by the [breakpoint mixins](/design-system/sass/mixin-functions#breakpoints):
 
-```css
-/*==== Small Screens Points ====*/
-$xs-end   : 480px; /*===> Max xSmall Screen Width */
-$sm-start : 576px; /*===> Min Small Screen Width */
-$sm-end   : 640px; /*===> Max Small Screen Width */
+| Variable | Value |
+|---|---|
+| `$xs-end` | 499px |
+| `$sm-start` / `$sm-end` | 500px / 767px |
+| `$md-start` / `$md-end` | 768px / 1199px |
+| `$lg-start` / `$lg-end` | 1200px / 1399px |
+| `$xl-start` / `$xl-end` | 1400px / 2560px |
 
-/*==== Medium Screens Points ====*/
-$md-start : 768px;  /*===> Min Medium Screen Width */
-$md-end   : 1100px; /*===> Max Medium Screen Width */
+## Build switches
 
-/*==== Large Screens Points ====*/
-$lg-start : 1200px; /*===> Min Large Screen Width */
-$lg-end   : 1366px; /*===> Max Large Screen Width */
+These `!default` variables let the admin build reuse the Phenix partials. Leave them alone for front-end builds.
 
-/*==== xLarge Screens Points ====*/
-$xl-start : 1400px; /*===> Min xLarge Screen Width */
-$xl-end   : 2500px; /*===> Max xLarge Screen Width */
-```
-
-## Cheat Sheet
-
-a sheet table of all Sass selectors available in phenix.
-
-| Selector | Description |
-| --- | --- |
-| `$direction` | current page direction \[ltr, rtl\] |
-| `$direction-reverse` | current page direction reverse \[ltr, rtl\] |
-| `$direction-start` | current page direction start point \[right, left\] |
-| `$direction-end` | current page direction endpoint \[right, left\] |
-| `$xs-end` | max extra small screen width |
-| `$sm-start` | min small screen width |
-| `$``sm-end` | max small screen width |
-| `$``md-start` | min medium screen width |
-| `$``md-end` | max medium screen width |
-| `$``lg-start` | min large screen width |
-| `$``lg-end` | max large screen width |
-| `$``xl-start` | min extra large screen width |
-| `$``xl-end` | max extra large screen width |
+| Variable | Default | Used for |
+|---|---|---|
+| `$px-root` | `:root` | the selector the theme and colour variables are written to (the admin build uses `:where(:root)`, so a theme's values win) |
+| `$px-root-props` | `true` | write non-variable properties such as `interpolate-size` on the root |
+| `$px-reset-page` | `true` | page-level reset rules (`html`, `body`, `:root`, view transitions) |
+| `$px-reset-classes` | `true` | the reset helper classes (`.reset-list`, `.reset-button` …) |

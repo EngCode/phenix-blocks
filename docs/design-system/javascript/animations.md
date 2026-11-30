@@ -1,108 +1,92 @@
 ---
 title: "Animations"
-status: unverified
+verified: 2026-11-30
 source: https://phenix-projects.test/blog/design-docs/animations/
 source_modified: 2025-01-07
 ---
 
 # Animations
 
-::: warning Unverified
-Imported from the original docs post [Animations](https://phenix-projects.test/blog/design-docs/animations/) (last modified 2025-01-07). Check it against the current code before relying on it.
-:::
-
-## View-Port Trigger
-
-learn how to create animation effects for your elements when they appear on the screen or in any case you want a nice animation in it for entering and exiting effects.
-
-## How it Works
-
-phenix uses a simple functionality to monitor the targeted elements and when they appear in the screen view it adds to it a css animation-name, duration, delay and a class name of .view-active if you need to add your animation scenario to make it show animated, here are some tips on some options :
-
--   **flow:** is to select between the element view starting from the top or the bottom of the screen.
--   **into:** is to animate the element view after its actual position by adding offset number by pixels
--   **offset:** is to animate before the element’s actual position by adding offset number by pixels
--   **lazyloading**: if you enable the **`lazyloading`** option make sure to give each animated elements group a data-attribute of `data-lazy-group="1"` for the delay to work correctly;
--   **!important:** you can’t use `offset` and `into` with each other, you can only increase or decrease the target position.
-
-## Basic Usage
-
-to create animated elements when they enter the viewpoint of the screen you can create these effects by using Phenix(‘.view-status’).animations(options) after that, you can use data attributes to define the animation name, duration, delay for each targeted element.
+`.animations()` plays a CSS animation on an element when it scrolls into view. The animations are the animate.css set, shipped in `assets/css/animations/` and loaded on demand.
 
 ```html
-<!-- Animated Element -->
-<div class="any-element"
-    data-animation="fadeIn"
-    data-delay="500"
-    data-duration="1000"
-    data-offset="0"
->...</div>
+<div data-animation="fadeInUp" data-duration="800" data-delay="200">…</div>
 ```
-
-## Animations List
-
-Phenix uses a third-party collection of preset animations from [Animate.css Library by Daniel Eden](https://animate.style/) that loaded when you activate the javascript animations and you can find all the animations listed in the library Documentation for further information about its features,
-
-and you can make the directional animations dynamically change depending on the document page direction by activating the directionFix: true in the Javascript options then you can use the terms Start, End instead of Left/Right in your element animation name attribute.
-
-| Directional Ex. | Description | Result in \[LTR\] | Result in \[RTL\] |
-| --- | --- | --- | --- |
-| fadeInStart | show with opacity and slide to the page direction to start | fadeInLeft | fadeInRight |
-| fadeOutStart | hide with opacity and slide to the page direction to start | `fadeOutLeft` | fadeOutRight |
-| fadeInEnd | show with opacity and sliding to the page direction end | `fadeInRight` | fadeInLeft |
-| fadeOutEnd | hide with opacity and slide to the page direction end | `fadeOutRight` | fadeOutLeft |
-
-## on Demand
-
-as mentioned above the animations() uses a third-party animations library in its core with the option to animate CSS you can define a specific set of animations to load from the library if you do not need the complete library and it can be defined with the js option when you initialize the plugin and give it a value or array of set names:
 
 ```js
-//====> Loading Animations only without Watching Any Element <====//
-Phenix(document).animations({
-    animateCSS: [
-        "fading",
-        "sliding",
-        "flippers",
-        "attentions",
-        "lightspeed",
-        "rotating",
-        "zooming",
-        "back",
-        "bouncing",
-        "specials",
-        "utilities"
-    ],
-});
+Phenix('[data-animation]').animations();
 ```
 
-| Animations Sets | Description |
-| --- | --- |
-| `fading` | Load Fading in and out animation set from `animate.css` |
-| `sliding` | Load Slide in and out animation set from `animate.css` |
-| `flippers` | Load Flapping in and out animation set from `animate.css` |
-| `attentions` | Load Attention Seekers animations set from `animate.css` |
-| `lightspeed` | Load Lightspeed animations set from `animate.css` |
-| `rotating` | Load Rotating animations set from `animate.css` |
-| `zooming` | Load Zooming animations set from `animate.css` |
-| `specials` | Load Specials animations set from `animate.css` |
-| `back` | Load Back In/Out animations set from `animate.css` |
-| `bouncing` | Load Bouncing animations set from `animate.css` |
-| `utilities` | Load animate.css set of classes for animations utilities. |
-| `all or true` | Load all animations set from `animate.css` |
+In WordPress (and on any page with `phenix.js`), every `[data-animation]`, `.px-animate` and `[data-lazy-group]` element is set up on page load, and all the animation sheets are loaded. The blocks' Animations option writes these attributes.
 
-## Options Table
+## How it works
 
-in the table and the code below, you will find the plugin options and an example of its syntax.
+- The element is hidden (`visibility-hidden`) and gets the `animated` class and the `--animation-name`, `--animation-duration` and `--animation-delay` variables.
+- When at least 10% of it is in view, it becomes visible and gets `view-active` and the animation class (for example `fadeInUp`). It plays once.
+- Names with `Start` or `End` are turned into `Left` / `Right` for the page direction: `fadeInStart` is `fadeInLeft` in LTR and `fadeInRight` in RTL.
+- Inside a slider, animated elements play when their slide becomes active or visible.
 
-| Option | Description | Default | Data Type |
-| --- | --- | --- | --- |
-| `**animation**` | CSS Animation Name | none | string |
-| `**duration**` | Animation Duration by `ms` | none | number |
-| `**delay**` | Animation Delay by `ms` | none | number |
-| `**lazyloading**` | Animate Element after Another | false | Boolean |
-| `**animateCSS**` | Loading Animate.css Library | true | Boolean |
-| `**directionFix**` | Logical Directions Resolver to read Start, End instead of Left/Right. | true | Boolean |
-| `**flow**` | Scroll Flow `[start, end]` | none | string |
-| `**into**` | Increase Target Position By \[number\] | none | number |
-| `**offset**` | Decrease Target Position By \[number\] | none | number |
-| `**lazygroup**` | Define the group for each lazyloading group | true | string |
+## Animation names
+
+The default is `fadeIn`. Each set is a separate stylesheet, loaded with `utilities.css` (the `.animated` helpers):
+
+| Set | Animations |
+|---|---|
+| `fading` | `fadeIn`, `fadeInUp`, `fadeInDown`, `fadeInLeft`, `fadeInRight`, the `Big`, `Short` and `Blur` versions, the corner versions (`fadeInTopLeft` …), and the matching `fadeOut*` |
+| `sliding` | `slideInUp`, `slideInDown`, `slideInLeft`, `slideInRight` |
+| `zooming` | `zoomIn`, `zoomInUp/Down/Left/Right`, `zoomOut*`, `bgZoomIn`, `bgZoomOut`, `bgZoomInOut` |
+| `bouncing` | `bounceIn`, `bounceInUp/Down/Left/Right`, `bounceOut*` |
+| `back` | `backInUp/Down/Left/Right`, `backOut*` |
+| `flippers` | `flip`, `flipInX`, `flipInY`, `flipOutX`, `flipOutY` |
+| `rotating` | `rotateIn`, `rotateInDownLeft` …, `rotateOut*` |
+| `lightspeed` | `lightSpeedInLeft`, `lightSpeedInRight`, `lightSpeedOut*` |
+| `attentions` | `bounce`, `flash`, `pulse`, `rubberBand`, `shake`, `shakeX`, `shakeY`, `headShake`, `swing`, `tada`, `wobble`, `jello`, `heartBeat` |
+| `specials` | `hinge`, `jackInTheBox`, `rollIn`, `rollOut` |
+
+`all.css` has every set. Choose what to load with `animateCSS`: `'all'` (default), one set name, or an array of set names:
+
+```js
+Phenix('.hero [data-animation]').animations({animateCSS: ['fading', 'zooming']});
+```
+
+`utilities.css` adds helper classes for elements with `.animated`: `infinite`, `repeat-1/2/3`, `delay-1s` … `delay-5s`, `fast`, `faster`, `slow`, `slower`.
+
+## Staggered groups
+
+`data-lazy-group="1"` on a wrapper delays its animated children one after another as they come into view: each gets `--animation-delay` of its order × `data-stagger` (default 100ms).
+
+```html
+<div class="row" data-lazy-group="1" data-stagger="150">
+    <div class="col-4" data-animation="fadeInUp">…</div>
+    <div class="col-4" data-animation="fadeInUp">…</div>
+    <div class="col-4" data-animation="fadeInUp">…</div>
+</div>
+```
+
+The wrapper itself is animated too (with `fadeIn` if it has no `data-animation`).
+
+## Exit animations
+
+`data-exit="fadeOut"` plays an exit animation when the element leaves the view by scrolling past it, and the entrance plays again when it comes back.
+
+## Scroll-driven
+
+`data-scrollDriven="true"` ties the animation to the scroll position instead of playing it once: the element gets `scroll-progress` and an `--animation-progress` variable from 0 to 1. `data-drivenEnd` sets where progress reaches 1: `center` (default), `top`, `bottom` or a percentage of the viewport height. With `data-exit`, `--exit-progress` runs from 0 to 1 as the element leaves.
+
+## Options
+
+Each option can be set in the `animations()` call or as an attribute on the element; the attribute wins.
+
+| Option | Attribute | Default | Description |
+|---|---|---|---|
+| `animation` | `data-animation` | `fadeIn` | animation name |
+| `duration` | `data-duration` | `700` | ms |
+| `delay` | `data-delay` | `0` | ms |
+| `offset` | `data-offset` | `0` | start earlier or later, in px of viewport margin |
+| `into` | `data-into` | `0` | px added to the top margin of the watched area |
+| `lazygroup` | `data-lazy-group` | off | stagger the animated children |
+| `stagger` | `data-stagger` | `100` | ms between children in a group |
+| `exit` | `data-exit` | | exit animation name |
+| `scrollDriven` | `data-scrollDriven` | off | progress follows the scroll |
+| `drivenEnd` | `data-drivenEnd` | `center` | where scroll progress completes |
+| `animateCSS` | | `all` | which animation sets to load |

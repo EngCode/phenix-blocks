@@ -1,6 +1,6 @@
 ---
 title: "Responsive"
-status: unverified
+verified: 2026-11-30
 source: https://phenix-projects.test/blog/design-docs/responsive/
 source_modified: 2025-01-06
 ---
@@ -22,98 +22,32 @@ Breakpoints, from `src/sass/assets/mixin/_breakpoints.scss`. Responsive classes 
 
 <!-- generated:end -->
 
-::: warning Unverified
-Imported from the original docs post [Responsive](https://phenix-projects.test/blog/design-docs/responsive/) (last modified 2025-01-06). Check it against the current code before relying on it.
-:::
+## How it works
 
-## Responsive Breakpoints
+- **Mobile first.** A class without an infix applies to every screen; a class with an infix applies from that breakpoint's start width up. Combine them to change a value as the screen grows: `col-12 col-md-6 col-lg-4`.
+- **Where the infix goes** differs between groups of classes (`mt-md-20`, `hidden-md-up`, `h1-md`, `ratio-md-16x9`); each utility page's table shows the pattern.
+- **Not every group has every breakpoint.** For example spacing and typography have no `sm` classes. The tables list the breakpoints each group has.
+- **Hiding by size** uses both directions: `.hidden-md-up` hides from 768px up, `.hidden-md-down` hides below 1200px (the end of the medium range). See [Display & Visibility](/design-system/utilities/display-visibility).
 
-Breakpoints are customizable widths that determine how your responsive layout and components behave across device screens or viewport sizes in Phenix Design System.
-
-## Core concepts
-
--   **Breakpoints are the building blocks of responsive design.** Use them to control when your layout can be adapted to a particular viewport or device size.
--   **Use media queries to architect your CSS by breakpoint.** Media queries are a feature of CSS that allows you to conditionally apply styles based on a set of browser and operating system parameters. We most commonly use `min-width` in our media queries.
--   **Mobile-first, responsive design is the goal.** Phenix’s CSS aims to apply the bare minimum of styles to make a layout work at the smallest breakpoint, and then layers on styles to adjust that design for larger devices. This optimizes your CSS, improves rendering time, and provides a great experience for your visitors.
-
-## Available breakpoints
-
-Phenix includes ten default breakpoints, for building responsive layouts and components. two breakpoints for each set of screen size’s start point of the set and the end point of set and These breakpoints can be customized from Sass files
-
-| Breakpoint | Class infix | Start point | Endpoint |
-| --- | --- | --- | --- |
-| xSmall | xs | 0px | 480px |
-| Small | sm | 576px | 700px |
-| Medium | md | 768px | 1100px |
-| Large | lg | 1200px | 1366px |
-| xLarge | xl | 1400px | 2560px |
-
-## Extra Small Screens
-
-```css
-/*====> Extra Small [0 => infinite] Screens Media Query <====*/
-@include xSmall() {
-    /*===> Set CSS for Extra Small Screens and Up //*/
-};
-
-/*====> Extra Small [480 => 0]px Screens Media Query <====*/
-@include xSmall('down') {
-    /*===> Set CSS for Extra Small Screens and Down //*/
-};
+```html
+<div class="row">
+    <div class="col-12 col-md-6 col-xl-3 mb-20 mb-lg-30">…</div>
+</div>
 ```
 
-## Small Screens
+## Media queries in your own CSS
+
+In Sass, use the [breakpoint mixins](/design-system/sass/mixin-functions#breakpoints) (`small()`, `medium()`, `large()`, `xlarge()`, with `'down'` for the max-width form). In plain CSS, use the same widths:
 
 ```css
-/*====> Small [576 => infinite] Screens Media Query <====*/
-@include small() {
-    /*===> Set CSS for small screens and Up //*/
-};
-
-/*====> Small [700 => 0]px Screens Media Query <====*/
-@include small('down') {
-    /*===> Set CSS for small screens and Down //*/
-};
+@media (min-width: 768px)  { /* md and up */ }
+@media (min-width: 1200px) { /* lg and up */ }
+@media (max-width: 1199px) { /* below lg */ }
 ```
 
-## Medium Screens
+## Other widths to know
 
-```css
-/*====> Medium [768 => infinite] Screens Media Query <====*/
-@include medium() {
-    /*===> Set CSS for medium screens and Up //*/
-};
-
-/*====> Medium [1100 => 0] Screens Media Query <====*/
-@include medium('down') {
-    /*===> Set CSS for medium screens and Down //*/
-};
-```
-
-## Large Screens
-
-```css
-/*====> Large [1200 => infinite] Screens Media Query <====*/
-@include large() {
-    /*===> Set CSS for large screens and Up //*/
-};
-
-/*====> Large [1366 => 0]px Screens Media Query <====*/
-@include large('down') {
-    /*===> Set CSS for large screens and Down //*/
-};
-```
-
-## xLarge Screens
-
-```css
-/*====> xLarge [1400 => infinite] Screens Media Query <====*/
-@include xlarge() {
-    /*===> Set CSS for large screens and Up //*/
-};
-
-/*====> xLarge [1400 => 0]px Screens Media Query <====*/
-@include xlarge('down') {
-    /*===> Set CSS for large screens and Down //*/
-};
-```
+- The [containers](/design-system/grid/containers) switch their padding at 1450px.
+- The [slider](/design-system/js-components/carousel-slider)'s `data-sm` … `data-xl` use their own widths (570, 768, 1170, 1400px).
+- Navigation hover menus work from 1200px; below 1100px they use clicks.
+- The root font size can change per breakpoint through `--rem-xs` … `--rem-xl` ([Default Reset](/design-system/content/default-reset#responsive-rem)).

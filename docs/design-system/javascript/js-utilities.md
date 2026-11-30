@@ -1,196 +1,74 @@
 ---
 title: "JS Utilities"
-status: unverified
+verified: 2026-11-30
 source: https://phenix-projects.test/blog/design-docs/js-utilities/
 source_modified: 2025-01-07
 ---
 
 # JS Utilities
 
-::: warning Unverified
-Imported from the original docs post [JS Utilities](https://phenix-projects.test/blog/design-docs/js-utilities/) (last modified 2025-01-07). Check it against the current code before relying on it.
-:::
+## utilities()
 
-## Helpers & Utilities
-
-phenix provides a collection of functions that fixes and improve some stuff like .form-control placeholder show/hide effect or form controls group styling with .px-form and activating the Masonry Grid mechanism with .px-masonry or creating viewport animations with .view-status and much more, by default phenix activates all utilities and you can use the function below to re-activate in case you have/need to.
+`Phenix(document).utilities()` runs a set of page helpers. It runs on every page at start-up; call it again after adding markup that needs them.
 
 ```js
-/*====> Activate |or| Re-Activate Phenix Utilites <====*/
-Phenix(document).utilities(type);
+Phenix(document).utilities();                   // everything
+Phenix(document).utilities({type: 'form, other'}); // only some groups
 ```
 
-| Types | Description |
-| --- | --- |
-| `**form**` | to activate the form controls utilities. |
-| `**other**` | to activate other utilities like item remover and animated number counter. |
-| `**text**` | to activate text effects like colored words and gradients. |
-| `**icons**` | to generate icons for ul/ol |
-| `**copyrights**` | to activate copyright protection methods. |
-| `**seo**` | to activate SEO optimization helper. |
-| `**grid**` | to activate masonry grid system |
-| `**all**` | to activate everything |
+| Group | What it does |
+|---|---|
+| `form` | clears a field's placeholder while it has focus; the [form repeater](#form-repeater); `.px-rating` controls. (The `.px-form` wrapper is broken, see [Form Controls](/design-system/forms/form-controls).) |
+| `other` | the `.remove-item` [remove button](/design-system/components/alerts#dismissible-alerts); `.px-counter` [counters](/design-system/javascript/ui-effects#animated-counter); the `+`/`−` buttons of `.px-counter-input` number fields (`.increase-btn`, `.decrease-btn`, with `min`, `max` and `data-step`); gives the first content element the id `to-top-hook` |
+| `icons` | copies `data-icon` of an `.icons-list` to its items ([Lists](/design-system/content/list-components#icon-lists)) |
+| `seo` | adds a hidden `<h1>` with the page title if the page has none; gives images without `width` their parent's width and images without `alt` their file name; gives links and buttons without `title` / `aria-label` their text; builds the [table of content](/design-system/js-components/table-of-content) |
+| `libraries` | loads a library from `assets/lib/` only when its markup is on the page (not in the admin or editor): `.px-masonry` (Masonry grid), `.typed-list` (typewriter text from the list items), `.px-marquee` / `.px-marquee-reverse` (scrolling marquee, `data-speed`, `data-hover="false"` to keep moving on hover), `.pds-range-slider` (noUiSlider range with `data-min` / `data-max` and `.range-min` / `.range-max` inputs) |
+| `copyrights` | turns off right-click and text selection. Not part of the default run: only when asked for by name |
 
-## Lazy-Loader
+`type` is a string checked with "contains", so `'form, other'` runs both; with no `type` (or `'all'`) every group runs except `copyrights`.
 
-Lazy loading is the practice of delaying the load or initialization of resources or objects until they’re actually needed to improve performance and save system resources. For example, if a web page has an image you can display a placeholder and lazy load the full image only when the user arrives at its location.
+### Form repeater
 
-and in Phenix, there is a Prototype to Activate lazy-loading on all images, videos, audio, iframe, and any of Phenix’s media features of it with a simple function.
-
-```js
-//====> Active LazyLoading for [images, video, audio, iframes] <====//
-Phenix(document).lazyLoading();
+```html
+<div class="px-form-repeater" data-fields-key="links">
+    <div class="px-repeater-items">
+        <div class="px-form-repeater-fields flexbox" data-item-key="0">
+            <input name="label" class="form-control col">
+            <input name="url" class="form-control col">
+        </div>
+    </div>
+    <button type="button" class="px-repeater-add btn square primary fas fa-plus"></button>
+</div>
 ```
 
-## CSS/JS Importer
+The add button copies the first row with empty values; field names become `links[0][label]`, `links[1][label]` …; each new row gets a remove button.
 
-a method to load CSS and JS Libraries lazily, and to run a script after it has been loaded, and you can load the file locally by setting isIntegrated to true and in the path put the file name only, and make sure the file is in the dist/lib/ folder.
+## Other helpers
 
-```js
-/*====> CSS/JS Importer <====*/
-Phenix(document).import(id:string, tag:string, source:string, callback:any, isIntegrated:boolean);
+| Helper | Page |
+|---|---|
+| `lazyLoading()`, `import()`, `copyText()`, `toREM()`, `toBoolean()`, `viewport()`, `direction()`, `height()`, `getCSS()` | [DOM Manipulation](/design-system/javascript/dom-manipulation) |
+| `inView()` | below |
+| `mediaQuery()` | below |
 
-/*====> Example <====*/
-Phenix(document).import("custom-css", "link", "https://path-to-file", ()=>{}, false);
-```
+### inView(options)
 
-## Copy to Clipboard
-
-the copyText(string) method can copy text into the clipboard of the user and you can use it like the example below.
+Calls `callback(element)` when the **first** selected element comes into view (at least 10% visible), then stops watching unless `persistent` is `true`. It uses `IntersectionObserver`.
 
 ```js
-//====> On Click Event Listner <====//
-let liveEvent = Phenix('.target-name').on('click', event => {
-    const text = "text to copy";
-    Phenix(document).copyText(text);
+Phenix('#stats').inView({
+    callback: element => Phenix(element).addClass('is-visible'),
 });
 ```
 
-## Media Query
+Options: `callback`, `offset` (px, extends the watched area above the screen), `into`, `flow` (`start`, `end`), `persistent`, and `feature` (a name, so the same element can have one watcher per feature).
 
-phenix media query is a js alternative for the CSS Media Query which let you execute a js callback depending on the screen size `mediaQuery(breakpoint, callback(), mobile_first);` the method is designed with presets of breakpoints like the Responsive Breakpoints and you can also create a custom breakpoint by defining a number instead of a preset name.
+### mediaQuery(breakpoint, callback, mobileFirst)
 
-[xSmall](#tab-1) [Small](#tab-2) [Medium](#tab-3) [Large](#tab-4) [xLarge](#tab-5)
-
-```js
-/*====> Extra Small [480 => 0]px Screens Media Query <====*/
-Phenix(document).mediaQuery('xsmall', callback => { /*-- Your Code --*/ });
-
-/*====> Extra Small [0 => infinite] Screens Media Query <====*/
-Phenix(document).mediaQuery('xsmall', callback => {/*-- Your Code --*/}, true);
-```
+Runs `callback` now and on every resize while the window matches: with `mobileFirst` `true`, from the breakpoint up; otherwise up to it. `breakpoint` is `'xsmall'`, `'small'`, `'medium'`, `'large'`, `'xlarge'` or a width in px.
 
 ```js
-/*====> Small [576 => infinite] Screens Media Query <====*/
-Phenix(document).mediaQuery('small', callback => { /*-- Your Code --*/ });
-
-/*====> Small [700 => 0]px Screens Media Query <====*/
-Phenix(document).mediaQuery('small', callback => {/*-- Your Code --*/}, true);
+Phenix(document).mediaQuery('medium', () => { /* 775px and up */ }, true);
 ```
 
-```js
-/*====> Medium [768 => infinite] Screens Media Query <====*/
-Phenix(document).mediaQuery('medium', callback => { /*-- Your Code --*/ });
-
-/*====> Medium [1100 => 0] Screens Media Query <====*/
-Phenix(document).mediaQuery('medium', callback => {/*-- Your Code --*/}, true);
-```
-
-```js
-/*====> Large [1200 => infinite] Screens Media Query <====*/
-Phenix(document).mediaQuery('large', callback => { /*-- Your Code --*/ });
-
-/*====> Large [1366 => 0]px Screens Media Query <====*/
-Phenix(document).mediaQuery('large', callback => {/*-- Your Code --*/}, true);
-```
-
-```js
-/*====> xLarge [1400 => infinite] Screens Media Query <====*/
-Phenix(document).mediaQuery('xlarge', callback => { /*-- Your Code --*/ });
-
-/*====> xLarge [2560 => 0]px Screens Media Query <====*/
-Phenix(document).mediaQuery('xlarge', callback => {/*-- Your Code --*/}, true);
-```
-
-| Option | Description | Default | Data Type |
-| --- | --- | --- | --- |
-| Breakpoint | the screen width number by pixels or a string preset | none | string or number |
-| callback | the function to call when the breakpoint is reached. | none | function |
-| mobile-first | enable or disable min-width query instead of max-width. | false | Boolean |
-
-## Get Height
-
-with .height the function you can get the exact/true height of any element including padding even if the element is hidden and will return the value of the HTML Element height with pixels number.
-
-```js
-//====> Get Element True Height <====//
-let height = Phenix(element).height();
-```
-
-## Get Direction
-
-with Phenix .direction() you can get information about the current Document\[page\] flow direction like if its rtl or ltr, what is the start point left or right etc, and you can learn how to use them in the example below.
-
-```js
-//====> Check for Page Direction <====//
-let cureent_direction = Phenix(document).direction();
-
-if (cureent_direction == "rtl") {....};
-
-//====> Check for Page Direction Start Point <====//
-let start_point = Phenix(document).direction('start');
-
-if (start_point == "right") {....};
-
-//====> Check for Page Direction End Point <====//
-let end_point = Phenix(document).direction('end');
-
-if (end_point == "right") {....};
-```
-
-## View-port Checker
-
-with Phenix viewport Checker .inView({options}) you can check if the element is currently displayed in the view point of the user screen and it return true or false, and you can check with specific and different cases with multiple options like :
-
--   **flow:** if you want to check if the element in the view from the top or the bottom
--   **into:** check the element view after it shows by adding offset number by pixels
--   **offset :** check before the element shows by adding offset number by pixels
--   **!important :** you can’t use `offset` and `into` with each other you can only increase or decrease the target position.
-
-```js
-//====> Check if the element in View-Point <====//
-let viewCheck = Phenix(element).inView();
-
-if(viewCheck) {...};
-```
-
-```js
-//====> Check if the element in View-Point with Options <====//
-let viewCheck = Phenix(element).inView({
-     flow : 'start', //===> values : start, end
-     into : 30,      //===> Increase Target Position By [number]
-     offset : 10     //===> Decrease Target Position By [number]
-});
-
-if(viewCheck) {...};
-```
-
-## View-port Dimensions
-
-with Phenix .viewport(property) you can get the current view-port/screen width and height, it will return an object with width , height keys which hold a value for each with pixels, and you can use it for creating a media query for js code etc.
-
-```js
-//====> Get View-Port Width/Height <====//
-let screen_size = Phenix(document).viewport();
-
-//====> if the screen width is more then 1280px do something <====//
-if (screen_size["width"] > 1280) {...}
-```
-
-```js
-//====> Get View-Port Width <====//
-let screen_width = Phenix(document).viewport('width');
-
-//====> Get View-Port Height <====//
-let screen_height = Phenix(document).viewport('height');
-```
+The named breakpoints here (500, 775, 1205, 1405px) are a few px off the CSS ones (500, 768, 1200, 1400px); pass a number to match the CSS exactly. The callback runs on every resize event, so keep it cheap or use `window.matchMedia()` instead.

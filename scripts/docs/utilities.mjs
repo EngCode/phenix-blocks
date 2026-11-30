@@ -117,6 +117,19 @@ const nameTable = (classes, prefixes) => {
     return ['| Group | Class | Names |', '|---|---|---|', ...rows].join('\n');
 };
 
+//===> CSS variables set on :root (outside media queries) in the built LTR CSS, in source order <===//
+const rootVarTable = (root) => {
+    const vars = new Map();
+    for (const file of ['phenix.css', 'phenix-utils.css']) {
+        postcss.parse(fs.readFileSync(path.join(root, 'assets', 'css', file), 'utf8')).walkRules(rule => {
+            if (rule.parent?.type !== 'root' || !rule.selectors.includes(':root')) return;
+            rule.walkDecls(/^--/, d => { if (!vars.has(d.prop)) vars.set(d.prop, d.value.trim()); });
+        });
+    }
+    const rows = [...vars].filter(([name]) => name !== '--current-rem').map(([name, value]) => `| ${code(name)} | ${code(cell(value))} |`);
+    return ['| Variable | Default |', '|---|---|', ...rows].join('\n');
+};
+
 export const utilityPages = (root) => {
     const classes = readClasses(root);
     const bpSource = fs.readFileSync(path.join(root, 'src', 'sass', 'assets', 'mixin', '_breakpoints.scss'), 'utf8');
@@ -184,6 +197,10 @@ export const utilityPages = (root) => {
         {
             page: 'design-system/utilities/backgrounds.md', title: 'Backgrounds',
             generated: stemTable(classes, s => /^(bg-alpha|bg-revert|bg-parallax|bg-clip-text|bg-animated-[a-z-]+|bgp-[a-z]+|bgs|bgr(-[a-z])?|bgh|bgw|overlay-[a-z]+|bg-grade(-\d+n)?)$/.test(s)),
+        },
+        {
+            page: 'design-system/getting-started/css-customize.md', title: 'CSS Customize',
+            generated: ['Every CSS variable Phenix sets on `:root`, with its default in the LTR build:', '', rootVarTable(root)].join('\n'),
         },
         {
             page: 'design-system/content/typography.md', title: 'Typography',

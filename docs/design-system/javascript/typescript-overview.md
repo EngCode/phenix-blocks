@@ -1,66 +1,71 @@
 ---
 title: "Typescript Overview"
-status: unverified
+verified: 2026-11-30
 source: https://phenix-projects.test/blog/design-docs/typescript-overview/
 source_modified: 2025-01-07
 ---
 
-# Typescript Overview
+# TypeScript Overview
 
-::: warning Unverified
-Imported from the original docs post [Typescript Overview](https://phenix-projects.test/blog/design-docs/typescript-overview/) (last modified 2025-01-07). Check it against the current code before relying on it.
-:::
+The Phenix runtime is written in TypeScript in `src/scripts/` and built by webpack into one UMD file, `assets/js/phenix.js`, which exposes the global `window.Phenix`.
 
-## Phenix Query
+## Phenix()
 
-Learn how to work around Phenix Query JS/TypeScript source code to build fancy and interactive components.
-
-## What is Phenix Query
-
--   **Phenix Query** is JavaScript Objects Query Creator with Prototypes functionality that lets you [traverse](/design-system/javascript/dom-traversing) and [manipulate](/design-system/javascript/dom-manipulation), [event handling](/design-system/javascript/dom-events) HTML Elements and create interactive components like [slideshow](/design-system/js-components/carousel-slider), [tabbing panels](/design-system/js-components/tabs-panels), etc. kind of like [jQuery](https://jquery.com/) but with Typescript and Plain JS . (ES-Next)
--   **Phenix is an** Elements Selector you can use to select HTML elements with CSS Selectors or JS Object and play with it, and it will always return itself which is an object  of HTML Elements. (array)
--   **Phenix** has its collection of plugins and modules to create an amazing user interface, it almost has everything you will ever need to build a creative web app.
--   **Phenix JavaScript** can be used individually without the CSS/SASS files as a completely self-independent JavaScript Library.
--   **Phenix JavaScript** can be merged and work side by side with any other JavaScript framework like `vue, react, angular`, etc.
-
-## Typescript Modules
-
-you can import and use the TypeScript modules into your project typescript by import Phenix from ‘./node\_modules/phenix-ts’ which will import Phenix plugins for you to use it in your project,
-
-or you can use it as a JavaScript module by import Phenix from “./node\_modules/phenix-js”
-
-inside your script file or even with HTML script in the example below, for more information about how to use [P.D.S TypeScript/JavaScript click here](/design-system/)
-
-```html
-<script type="module">
-    import Phenix from  "./node_modules/phenix-js" || "CDN URL";
-</script>
-```
-
-## Build TypeScript
-
-phenix uses webpack to compile the typescript files to valid JavaScript files and you can run the build script by command linenpm run phenix-ts and it will watch any changes you make to the typescripts files and compile it instantly to js files,
-
-```html
-💼-your-project[phenix]
-    📂-src
-        📁-...
-        📁-scripts
-    📂-dist
-        📁-...
-        📁-js
-```
-
-## Custom Scripts
-
-in the typescript directory phenix/src/typescript you will find a custom-scripts.ts file for your design script you can use and extend the phenix query object and its modules there.
+`Phenix(selector)` selects elements and returns a `PhenixElements` object: an array of elements with the Phenix methods on it.
 
 ```js
-💼-your-project[phenix]
-    📂-src/scripts
-        📄index.ts || Phenix Query
-        📄custom-scripts.ts⠀|| Custom Script
-        📁-components
-        📁-features
-        📁-integration
+Phenix('.card').addClass('is-ready');          // CSS selector
+Phenix(document.body).css({'padding-top': '0'}); // one element
+Phenix([elementA, elementB]).fadeIn();           // an array of elements
+Phenix(document).ready(() => { /* … */ });       // the document (for page-level helpers)
 ```
+
+- `null` and `undefined` items are dropped.
+- A `NodeList` is not unpacked: spread it first, `Phenix([...nodeList])`.
+- Most methods return the same `PhenixElements`, so calls can be chained. The DOM-walking methods (`ancestor`, `siblings`, `next`, `prev`, `child`) and `insert` return plain elements or arrays instead; see [DOM Traversing](/design-system/javascript/dom-traversing).
+- Page-level helpers such as `viewport()`, `direction()`, `import()` and `toREM()` are called on `Phenix(document)`.
+
+## Source folders
+
+| Folder / file | Contents |
+|---|---|
+| `index.ts` | `Phenix()`, `PhenixElements` and the core methods (classes, DOM walking, `css`, `insert`, `on`, `lazyLoading`, `mediaQuery`, `import` …) |
+| `features/` | animations, collapse, counter, effects (fade/slide), get-info, notifications, scroll spy, smooth scroll, sticky, validation, viewport |
+| `components/` | dropdown, media, menu, popup, progress, rating, select, tabs, timer, uploader |
+| `integration/` | slider (Splide), utilities, WordPress start-up, WooCommerce |
+| `custom-scripts.ts` | an empty `ready()` hook for site-specific code |
+
+The WooCommerce script (`assets/js/woocommerce.js`) is a separate build that uses the global `Phenix` instead of bundling its own copy.
+
+## Start-up
+
+On `DOMContentLoaded`, on pages that are not admin or editor screens, `phenix.js` runs `Phenix(document).init()`, which sets up the components (menus, popups, sliders, tabs, dropdowns, media, progress, timers, accordions, animations …) and `utilities()`. Admin screens run only tabs, dropdowns and utilities. The component pages say which selectors are set up for you.
+
+## Adding methods
+
+```js
+// one method
+Phenix.extend('highlight', function () {
+    this.forEach(el => el.classList.add('bg-offwhite-warning'));
+    return this;
+});
+Phenix('.note').highlight();
+
+// a named plugin, registered once
+Phenix.register('my-plugin', (PhenixElements, px) => {
+    PhenixElements.prototype.shout = function () { /* … */ return this; };
+});
+```
+
+`Phenix.register()` warns and does nothing if the name is already registered. Registered plugins are listed in `Phenix.plugins` (a `Map`).
+
+## Building
+
+```bash
+npm run ts        # watch
+npm run build:ts  # once
+```
+
+The code is compiled to ES2017. See [Build Tools](/design-system/getting-started/build-tools).
+
+The original post described importing `phenix-ts` / `phenix-js` from `node_modules`; those packages are not part of this project.

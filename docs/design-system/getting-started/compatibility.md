@@ -1,46 +1,28 @@
 ---
 title: "Compatibility"
-status: unverified
+verified: 2026-11-30
 source: https://phenix-projects.test/blog/design-docs/compatibility/
 source_modified: 2025-01-06
 ---
 
 # Compatibility
 
-::: warning Unverified
-Imported from the original docs post [Compatibility](https://phenix-projects.test/blog/design-docs/compatibility/) (last modified 2025-01-06). Check it against the current code before relying on it.
-:::
+Phenix targets the current versions of the major browsers (Chrome, Edge, Firefox, Safari, and their mobile versions). The plugin itself needs WordPress 7.0+ and PHP 8.0+.
 
-Learn about the browsers and devices, from modern to old, that are supported by Phenix CSS properties and JavaScript Behavior
+## CSS
 
-## Overview
+The CSS is compiled by Dart Sass without autoprefixer or a browser list, so it is written as is. It uses modern features, among them:
 
-Phenix supports the latest, stable releases of all major browsers and platforms. Alternative browsers that use the latest version of WebKit, Blink, or Gecko, whether directly or via the platform’s web view API, are not explicitly supported. However, Phenix should (in most cases) display and function correctly in these browsers. More specific support information is provided below.
+- `:has()` (dropdown and navigation rules),
+- `@property` (animated gradient angles and colours),
+- `text-wrap: pretty` on headings and paragraphs,
+- `@view-transition` for page-to-page transitions,
+- `interpolate-size: allow-keywords` (animating to `auto` sizes).
 
-## Desktop Browsers
+In browsers without one of these, that one effect is skipped (no transition, normal wrapping …); layout and the utilities still work.
 
-in the next table you can know the supported desktop Windows, Mac, and Linux browsers versions up to the newer versions of those browsers, also you can know the current usage statistics of all web browsers from here
+## JavaScript
 
-<table class="has-fixed-layout"><tbody><tr><td><img loading="lazy" decoding="async" width="32" height="32" class="wp-image-1301" style="width: 32px;" src="https://phenix-projects.test/wp-content/uploads/2025/01/Explorer.svg" alt="Explorer"> <strong>Edge v84+</strong></td><td><img loading="lazy" decoding="async" width="32" height="33" class="wp-image-1302" style="width: 32px;" src="https://phenix-projects.test/wp-content/uploads/2025/01/Firefox.svg" alt="Firefox"> <strong>Firefox v63+</strong></td><td><img loading="lazy" decoding="async" width="32" height="32" class="wp-image-1303" style="width: 32px;" src="https://phenix-projects.test/wp-content/uploads/2025/01/Google-Chrome.svg" alt="Google Chrome"> <strong>Chrome v84+</strong></td><td><img loading="lazy" decoding="async" width="32" height="32" class="wp-image-1305" style="width: 32px;" src="https://phenix-projects.test/wp-content/uploads/2025/01/Safari.svg" alt="Safari"> <strong>Safari v12+</strong></td><td><img loading="lazy" decoding="async" width="32" height="32" class="wp-image-1304" style="width: 32px;" src="https://phenix-projects.test/wp-content/uploads/2025/01/Opera.svg" alt="Opera"> <strong>Opera v73+</strong></td></tr></tbody></table>
+The runtime is written in TypeScript and compiled to ES2017 (`async`/`await`, arrow functions, classes) by webpack. It uses `IntersectionObserver` (lazy loading, animations, scroll spy), `requestAnimationFrame`, `queueMicrotask` and `history.pushState`. No polyfills are bundled; browsers released since 2020 support all of them.
 
-## Mobile Browsers
-
-in the next table you can know the supported Smart Devices Android, and IOS browsers versions up to the newer versions of those browsers, you can know the current usage statistics of all web browsers from here
-
-<table class="has-fixed-layout"><tbody><tr><td><img loading="lazy" decoding="async" width="32" height="32" class="wp-image-1307" style="width: 32px;" src="https://phenix-projects.test/wp-content/uploads/2025/01/android-webview-png.avif" alt="Android Webview"> <strong>Android v6+</strong></td><td><img loading="lazy" decoding="async" width="32" height="33" class="wp-image-1302" style="width: 32px;" src="https://phenix-projects.test/wp-content/uploads/2025/01/Firefox.svg" alt="Firefox"> <strong>Firefox v63+</strong></td><td><img loading="lazy" decoding="async" width="32" height="32" class="wp-image-1303" style="width: 32px;" src="https://phenix-projects.test/wp-content/uploads/2025/01/Google-Chrome.svg" alt="Google Chrome"> <strong>Chrome v84+</strong></td><td><img loading="lazy" decoding="async" width="32" height="32" class="wp-image-1305" style="width: 32px;" src="https://phenix-projects.test/wp-content/uploads/2025/01/Safari.svg" alt="Safari"> <strong>Safari v12+</strong></td><td><img loading="lazy" decoding="async" width="32" height="32" class="wp-image-1304" style="width: 32px;" src="https://phenix-projects.test/wp-content/uploads/2025/01/Opera.svg" alt="Opera"> <strong>Opera v64+</strong></td></tr></tbody></table>
-
-## Typescript/JavaScript
-
-the source code of phenix JavaScript plugins and modules writing with Typescript and compiled as ES2015+ Common JavaScript which means it may contain some features that don’t work on any browser that doesn’t support ES2015. You can change that in the source code phenix/src/scripts/tsconfig.json then you can compile phenix modules for older versions.
-
-```js
-[
-    "last 5 major versions",
-    "not dead",
-    "Safari >= 12",
-    "iOS >= 12",
-    "Chrome >= 60",
-    "Firefox >= 60",
-    ">= 0.5%"
-]
-```
+The original post listed browser versions as images; those images are not part of these docs.

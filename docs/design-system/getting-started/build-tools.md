@@ -1,116 +1,29 @@
 ---
 title: "Build Tools"
-status: unverified
+verified: 2026-11-30
 source: https://phenix-projects.test/blog/design-docs/build-tools/
 source_modified: 2025-01-06
 ---
 
 # Build Tools
 
-::: warning Unverified
-Imported from the original docs post [Build Tools](https://phenix-projects.test/blog/design-docs/build-tools/) (last modified 2025-01-06). Check it against the current code before relying on it.
-:::
+The plugin builds its CSS and JS with npm scripts. You need Node.js 20 or newer; run `npm install` once in the plugin folder.
 
-## Phenix Build Tools
+| Command | What it does | Output |
+|---|---|---|
+| `npm run watch` | Sass, TypeScript, the WooCommerce script and the blocks, all in watch mode (not the animations) | |
+| `npm run build` | one full build: TypeScript, WooCommerce script, Sass, animations, blocks | everything below |
+| `npm run sass` / `build:sass` | Sass with Dart Sass, compressed, with source maps | `assets/css/*.css` |
+| `npm run ts` / `build:ts` | the Phenix runtime (`src/scripts/index.ts`) with webpack | `assets/js/phenix.js` |
+| `npm run ext` / `build:ext` | the WooCommerce script, which uses the global `Phenix` instead of bundling it | `assets/js/woocommerce.js` |
+| `npm run animate` / `build:animate` | animation sheets from `src/animations` | `assets/css/animations/*.css` |
+| `npm run blocks` / `blocks:build` | the blocks with `@wordpress/scripts` (and the blocks manifest) | `assets/js/blocks/` |
+| `npm run icons` | rebuilds the icon lists from the icon fonts | `assets/json/` |
 
-Phenix uses npm scripts for its build system. Our package.json includes convenient methods for working with the framework, and compiling code.
+The watch commands are the plain names; the `build:*` commands build once.
 
-## Install Node-JS
+- Never edit `assets/css/` or `assets/js/` by hand: they are rebuilt from `src/`.
+- The built files are committed, so the plugin works from a ZIP without a build.
+- `npm run build:sass` also runs `check:admin-css`, which fails if an admin stylesheet has a selector outside the plugin's scope.
 
-after you [download the source code](/design-system/getting-started/installation) and before using the Phenix build system you will need to Install the latest stable [NodeJS](https://nodejs.org/en/download/) version then you can install dependencies by running the command line npm install inside your phenix directory in the same path as the package.json file.
-
-```html
-💼-your-project[phenix]
-    📂-dist
-    📂-src
-    📄package.json
-    📄etc...
-```
-
-## Build Sass
-
-phenix uses node-sass to build the CSS files which uses Libsass which is made with C/C++ to compile sass files to valid CSS files you can run the build script by command line npm run phenix-sass and it will watch any changes you make to the sass files and compile them instantly to CSS files,
-
-```html
-💼-your-project[phenix]
-    📂-src
-        📁-sass
-        📁-...
-    📂-dist
-        📁-css
-        📁-...
-```
-
-## Sass Main Files
-
-in the sass directory phenix/src/sass you will find two main files for including/excluding any module and customizing RTL/LTR options like fonts, the file named phenix.scss is for LTR version options, and the phenix-rtl.scss is for RTL version,
-
-```html
-💼-your-project[phenix]
-    📂-src/sass
-        📄phenix.scss || LTR Options
-        📄phenix-rtl.scss⠀|| RTL Options
-        📄_customize.scss
-        📁-assets
-        📁-grid
-        📁-integration
-        📁-utilities
-```
-
-## Custom Theme
-
-after setting up your choices in phenix.scss, phenix-rtl.scss you will find one more file named \_customize.scss you can customize the design options and [CSS variables](/design-system/getting-started/css-customize) to your brand theme in it and it’s ready for your custom CSS.
-
-```html
-💼-your-project[phenix]
-    📂-src/sass
-        📄phenix.scss
-        📄phenix-rtl.scss
-        📄_customize.scss⠀|| Custom CSS
-        📁-assets
-        📁-grid
-        📁-integration
-        📁-utilities
-```
-
-## Build TypeScript
-
-phenix uses webpack to compile the typescript files to valid JavaScript files and you can run the build script by command line npm run phenix-ts and it will watch any changes you make to the typescripts files and compile it instantly to JS files,
-
-```html
-💼-your-project[phenix]
-    📂-src
-        📁-...
-        📁-scripts
-    📂-dist
-        📁-...
-        📁-js
-```
-
-## Custom Scripts
-
-in the typescript directory phenix/src/typescript you will find a custom-scripts.ts file for your design script you can use and extend the phenix query object and its modules there.
-
-```html
-💼-your-project[phenix]
-    📂-src/scripts
-        📄index.ts || Phenix Query
-        📄custom-scripts.ts⠀|| Custom Script
-        📁-components
-        📁-features
-        📁-integration
-```
-
-## Build CSS/JavaScript
-
-to build and compile both the SASS/CSS and typescript/JavaScript you can use the command line `npm run phenix-start`and it will watch both `sass` and `typescript` files for any changes and instantly compile them.
-
-```html
-💼-your-project[phenix]
-    📂-src
-        📁-sass
-        📁-scripts
-    📂-dist
-        📁-css
-        📁-js
-```
+See [Sass Overview](/design-system/sass/sass-overview) for the Sass entry files and [TypeScript Overview](/design-system/javascript/typescript-overview) for the scripts.

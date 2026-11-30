@@ -1,0 +1,57 @@
+# Builds the docs (docs/, VitePress) and publishes them to GitHub Pages.
+# - Runs on pushes to v2.0.0-alpha and main that touch the docs or the code the reference pages are generated from.
+#   This file exists only on the v2 line, so v1.5-stable never runs it.
+# - Needs Settings → Pages → Source: "GitHub Actions" in the repository.
+name: Docs
+
+on:
+  push:
+    branches: [v2.0.0-alpha, main]
+    paths:
+      - 'docs/**'
+      - 'scripts/docs/**'
+      - 'src/blocks/**/block.json'
+      - 'src/blocks/blocks.php'
+      - 'admin/pds-admin.php'
+      - 'assets/json/default-options.json'
+      - 'changelog.md'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/docs.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Build docs (reference pages are generated from the code first)
+        run: npm run docs:build
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs/.vitepress/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

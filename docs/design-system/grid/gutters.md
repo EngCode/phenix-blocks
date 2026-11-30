@@ -12,9 +12,9 @@ source_modified: 2025-01-07
 
 | Class | Values | Breakpoints | Sets |
 |---|---|---|---|
-| `.gp-{value}` | 0, 10, 15, 20, 25, 30, 35, 40, 45, 50 | `sm` `md` `lg` `xl`: `.gp-{bp}-{value}` | margin-left, margin-right; columns inside: margin-bottom, padding-left, padding-right |
-| `.gpx-{value}` | 0, 10, 15, 20, 25, 30, 35, 40, 45, 50 | `sm` `md` `lg` `xl`: `.gpx-{bp}-{value}` | margin-left, margin-right; columns inside: padding-left, padding-right |
-| `.gpy-{value}` | 0, 10, 15, 20, 25, 30, 35, 40, 45, 50 | `sm` `md` `lg` `xl`: `.gpy-{bp}-{value}` | columns inside: margin-bottom |
+| `.gp-{value}` | 0, 10, 15, 20, 25, 30, 35, 40, 45, 50 | `sm` `md` `lg` `xl`: `.gp-{bp}-{value}` | margin-left, margin-right; children: margin-bottom, padding-left, padding-right |
+| `.gpx-{value}` | 0, 10, 15, 20, 25, 30, 35, 40, 45, 50 | `sm` `md` `lg` `xl`: `.gpx-{bp}-{value}` | margin-left, margin-right; children: padding-left, padding-right |
+| `.gpy-{value}` | 0, 10, 15, 20, 25, 30, 35, 40, 45, 50 | `sm` `md` `lg` `xl`: `.gpy-{bp}-{value}` | children: margin-bottom |
 
 <!-- generated:end -->
 

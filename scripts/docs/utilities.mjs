@@ -35,7 +35,8 @@ const readClasses = (root) => {
 //===> mt-md-15 → {stem: mt, bp: md, value: 15, shape: mt-{bp}-{value}}; hidden-md-up → {stem: hidden-up, shape: hidden-{bp}-up} <===//
 const splitClass = (name) => {
     let bp = '', rest = name, shape = name;
-    const b = name.match(/^(.+?)-(sm|md|lg|xl)(?=-|$)(.*)$/);
+    //===> bx-shadow-tw-sm and radius-sm … are sizes, not breakpoints <===//
+    const b = /^(bx-shadow-tw|radius-)/.test(name) ? null : name.match(/^(.+?)-(sm|md|lg|xl)(?=-|$)(.*)$/);
     if (b) { rest = b[1] + b[3]; bp = b[2]; shape = `${b[1]}-{bp}${b[3]}`; }
     const v = rest.match(/^(.+?)-(-?\d+(?:vh|vw)?|auto|fix|none|full|n)$/);
     if (v) shape = shape.replace(new RegExp(`-${v[2]}$`), '-{value}');
@@ -63,7 +64,7 @@ const propertiesOf = (classes, names) => {
     const props = (list) => [...new Set(list.flatMap(r => r.decls.map(d => d.prop)))];
     const ownProps = props(own.filter(r => !r.media).length ? own.filter(r => !r.media) : own);
     const childProps = props(children);
-    return [ownProps.join(', '), childProps.length ? `columns inside: ${childProps.join(', ')}` : ''].filter(Boolean).join('; ');
+    return [ownProps.join(', '), childProps.length ? `children: ${childProps.join(', ')}` : ''].filter(Boolean).join('; ');
 };
 
 //===> One row per class shape: pattern, values, breakpoints, properties <===//
@@ -170,11 +171,15 @@ export const utilityPages = (root) => {
         },
         {
             page: 'design-system/utilities/display-visibility.md', title: 'Display & Visibility',
-            generated: stemTable(classes, s => /^(display-(block|flex|grid|none|inline)|inline-block|inline-flex|hidden|hidden-up|hidden-down|visible|flexbox|overflow(-x|-y)?(-hidden)?|opacity)$/.test(s)),
+            generated: stemTable(classes, s => /^(display-(block|flex|grid|none|inline)|visibility-(visible|hidden|collapse)|inline-block|inline-flex|hidden|hidden-up|hidden-down|visible|flexbox|overflow(-x|-y)?(-hidden)?|opacity)$/.test(s)),
+        },
+        {
+            page: 'design-system/utilities/other-utilities.md', title: 'Other Utilities',
+            generated: stemTable(classes, s => /^(ltr|rtl|float-(start|end)|clear-(after|fix)|position-[a-z]+|pos-[a-z-]+|z-index(-[a-z]+)?|overlay-[a-z]+|bx-shadow-[a-z0-9-]+|transition-[a-z]+|tx-icon|mouse-[a-z-]+|px-group(-v)?)$/.test(s)),
         },
         {
             page: 'design-system/utilities/borders.md', title: 'Borders',
-            generated: stemTable(classes, s => /^(border(-(top|bottom|start|end))?(-custom)?|border-alpha|border-(solid|dashed|dotted|reset|revert)|radius(-[a-z]+)?|divider-[a-z]+|no-border)$/.test(s)),
+            generated: stemTable(classes, s => /^(border(-(top|bottom|start|end))?(-custom)?|border-alpha|border-(solid|dashed|dotted|reset|revert)|radius|radius-[a-z0-9-]+|divider-[a-z]+|no-border)$/.test(s)),
         },
         {
             page: 'design-system/utilities/backgrounds.md', title: 'Backgrounds',

@@ -16,7 +16,7 @@ source_modified: 2025-01-07
 | `.col-{value}` | 1–12 (every 1), auto | `sm` `md` `lg` `xl`: `.col-{bp}-{value}` | width, max-width |
 | `.col-adaptive` | — | `sm` `md` `lg` `xl`: `.col-{bp}-adaptive` | flex-grow, max-width |
 | `.order-{value}` | 0–24 (every 1) | `sm` `md` `lg` `xl`: `.order-{bp}-{value}` | order |
-| `.row-cols-{value}` | 1–12 (every 1) | `sm` `md` `lg` `xl`: `.row-cols-{bp}-{value}` | columns inside: width |
+| `.row-cols-{value}` | 1–12 (every 1) | `sm` `md` `lg` `xl`: `.row-cols-{bp}-{value}` | children: width |
 
 <!-- generated:end -->
 

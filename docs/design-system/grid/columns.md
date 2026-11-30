@@ -36,7 +36,7 @@ source_modified: 2025-01-07
 | `.flow-nowrap` | — | `sm` `md` `lg` `xl`: `.flow-{bp}-nowrap` | flex-wrap |
 | `.flow-reverse` | — | `sm` `md` `lg` `xl`: `.flow-{bp}-reverse` | flex-flow, flex-wrap |
 | `.flow-wrap` | — | `sm` `md` `lg` `xl`: `.flow-{bp}-wrap` | flex-wrap |
-| `.row` | — | — | display, flex-wrap, margin-left, margin-right; columns inside: padding-left, padding-right, -ms-flex-negative, flex-shrink |
+| `.row` | — | — | display, flex-wrap, margin-left, margin-right; children: padding-left, padding-right, -ms-flex-negative, flex-shrink |
 
 <!-- generated:end -->
 

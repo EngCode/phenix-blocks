@@ -1,21 +1,17 @@
 ---
 title: "Groups Layout"
-status: unverified
+verified: 2026-11-30
 source: https://phenix-projects.test/blog/design-docs/groups-layout/
 source_modified: 2025-01-10
 ---
 
 # Groups Layout
 
-::: warning Unverified
-Imported from the original docs post [Groups Layout](https://phenix-projects.test/blog/design-docs/groups-layout/) (last modified 2025-01-10). Check it against the current code before relying on it.
-:::
-
-Documentation and examples on how to group a series of elements together to build a panel of [buttons](/design-system/) and [form-controls](/design-system/) on a single line or stack them in a vertical column.
+Documentation and examples on how to group a series of elements together to build a panel of [buttons](/design-system/components/buttons) and [form controls](/design-system/forms/form-controls) on a single line or stack them in a vertical column.
 
 ## Overview
 
-in this documentation we will use `.px-group` **opt-in** style class name and `.radius-{size}` to group a [form-controls](/design-system/) with each other attached like on panel or [buttons](/design-system/) to create a tabs panel and extend with our modifiers classes and [CSS Variables](/design-system/) to make different style out of it
+in this documentation we will use `.px-group` **opt-in** style class name and `.radius-{size}` to group a [form controls](/design-system/forms/form-controls) with each other attached like on panel or [buttons](/design-system/components/buttons) to create a tabs panel and extend with our modifiers classes and [CSS Variables](/design-system/) to make different style out of it
 
 ## Buttons Group
 
@@ -78,13 +74,8 @@ in the next example we will use `.px-group` and `.px-group-v` to make the group 
 <!-- // Controllers Group -->
 ```
 
-## Classes List
 
-in the table below you can learn all class name available to extend and customize groups.
+## Classes
 
-| Cheat | Description | Markup |
-| --- | --- | --- |
-| `` `.px-group` `` |  | `<any>` |
-| ``` `` `.px-group-v` `` ``` |  | `<any>` |
-
-Note : ( —— ) refer to the same value as the column before.
+- `.px-group`: puts its children next to each other with no gap and rounds only the outer corners (use it with a `.radius-*` class).
+- `.px-group-v`: with `.px-group`, stacks the children vertically.

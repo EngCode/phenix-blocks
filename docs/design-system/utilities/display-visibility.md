@@ -1,6 +1,6 @@
 ---
 title: "Display & Visibility"
-status: unverified
+verified: 2026-11-30
 source: https://phenix-projects.test/blog/design-docs/display-visibility/
 source_modified: 2025-01-10
 ---
@@ -28,42 +28,32 @@ source_modified: 2025-01-10
 | `.overflow-x-hidden` | — | — | overflow-x |
 | `.overflow-y-{value}` | auto | — | overflow-y |
 | `.overflow-y-hidden` | — | — | overflow-y |
+| `.visibility-collapse` | — | `sm` `md` `lg` `xl`: `.visibility-{bp}-collapse` | visibility |
+| `.visibility-hidden` | — | `sm` `md` `lg` `xl`: `.visibility-{bp}-hidden` | visibility |
+| `.visibility-visible` | — | `sm` `md` `lg` `xl`: `.visibility-{bp}-visible` | visibility |
 
 <!-- generated:end -->
 
-::: warning Unverified
-Imported from the original docs post [Display & Visibility](https://phenix-projects.test/blog/design-docs/display-visibility/) (last modified 2025-01-10). Check it against the current code before relying on it.
-:::
+## Display
 
-Learn the available Utilities to control the display and the visibility of elements
+- `.display-block`, `.display-flex`, `.display-grid`, `.inline-block`, `.inline-flex`, with breakpoint versions (`.display-md-flex`, `.inline-block-md`).
+- `.flexbox` is `display: flex` with wrapping, the base of the [flexbox grid](/design-system/grid/columns).
+- `.hidden` hides an element everywhere.
 
-## Display [](https://getbootstrap.com/docs/5.0/utilities/spacing/#margin-and-padding)Utilities
+## Hiding by screen size
 
-in the table below you can find a list of shorthand `display` properties class names to show/hide or in specific display type.
+- `.hidden-{breakpoint}-up` hides from that breakpoint and wider: `.hidden-md-up` hides from 768px up.
+- `.hidden-{breakpoint}-down` hides up to the end of that breakpoint: `.hidden-md-down` hides below 1200px.
 
-| Cheat | Description | Markup |
-| --- | --- | --- |
-| `` `.inline-block` `` | adding `display: inline-block` to the element | `<any>` |
-| `.display-block` | adding `display: block` to the element | `<any>` |
-| `.display-flex` | adding `display: flex` to the element | `<any>` |
-| `.display-grid` | adding `display: grid` to the element | `<any>` |
-| .display-`` `{breakpoint}` ``\-\* | add display # from a specific screen breakpoint and up. | `<any>` |
-| `.hidden` | hide the element. | `<any>` |
-| `` `.hidden-{breakpoint}-up` `` | hide the element from the responsive breakpoint and up | `<any>` |
-| `` `.hidden-{breakpoint}-down` `` | hide the element from the responsive breakpoint and down | `<any>` |
+The breakpoint widths are on the [Responsive](/design-system/getting-started/responsive) page.
 
-Note : ( —— ) refer to the same value as the column before.
+```html
+<nav class="hidden-md-down">desktop menu</nav>
+<button class="hidden-lg-up">menu button</button>
+```
 
-## Visibility [](https://getbootstrap.com/docs/5.0/utilities/spacing/#margin-and-padding)Utilities
+## Visibility, opacity and overflow
 
-in the table below you can find a list of shorthand `` `visibility` `` properties class names to show/hide on the `` `visual` `` level without affecting its position and space.
-
-| Cheat | Description | Markup |
-| --- | --- | --- |
-| `` `.visually-hidden` `` | making the element visually hidden for screen readers. | `<any>` |
-| `.visibility-hidden` | adding `visibility: hidden` to the element | `<any>` |
-| `.visibility-visible` | adding `visibility: visible` to the element | `<any>` |
-| `.visibility-collapse` | adding `visibility: collapse` to the element | `<any>` |
-| `.visibility-{breakpoint}-*` | add `visibility` # from a specific screen breakpoint and up. | `<any>` |
-
-Note : ( —— ) refer to the same value as the column before.
+- `.visibility-visible`, `.visibility-hidden`, `.visibility-collapse` (also per breakpoint) hide an element but keep its space.
+- `.opacity-{0, 10, 15, 20, 25, 50, 75, 90}` sets the opacity in percent.
+- `.overflow-hidden`, `.overflow-auto`, and the `-x` / `-y` versions control scrolling.

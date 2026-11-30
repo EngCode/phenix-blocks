@@ -1,6 +1,6 @@
 ---
 title: "Colors"
-status: unverified
+verified: 2026-11-30
 source: https://phenix-projects.test/blog/design-docs/colors/
 source_modified: 2025-01-10
 ---
@@ -20,54 +20,16 @@ source_modified: 2025-01-10
 
 <!-- generated:end -->
 
-::: warning Unverified
-Imported from the original docs post [Colors](https://phenix-projects.test/blog/design-docs/colors/) (last modified 2025-01-10). Check it against the current code before relying on it.
-:::
+## How the classes work
 
-## Coloring
+- `.color-{name}` sets the text colour; `.bg-{name}` the background; `.border-{name}` the border colour.
+- The theme colours (`primary`, `secondary`, `success`, `danger`, `warning`, `info`, `dark`, `gray`, `white`) come from CSS variables such as `--primary-color`. A theme sets them, so the classes follow the site's palette. See [CSS Customize](/design-system/getting-started/css-customize).
+- Brand colours (`facebook`, `twitter`, `youtube` …) are fixed values.
+- `inherit` and `transparent` reset the colour.
 
-Learn how to color your elements text with the coloring utilities to modify and design your elements easily with shorthand classes
+```html
+<p class="color-primary">Primary text</p>
+<div class="bg-offwhite-primary color-dark pd-20">Light primary box</div>
+```
 
-## Colors Customize
-
-you can customize the colors from the [CSS Customization](/design-system/) document with css variables.
-
-## Assets Colors
-
-in the table below you can find a list of shorthand for the most common `color`s as class names to set a color for any element text.
-
-| Classname | Description | Markup |
-| --- | --- | --- |
-| `.color-inherit` | set a color of Example for any text. | `<any>` |
-| `.color-transparent` | set a color of Example for any text. | `<any>` |
-| `.color-primary` | set a color of Example for any text. | `<any>` |
-| `.color-secondary` | set a color of Example for any text. | `<any>` |
-| `.color-success` | set a color of Example for any text. | `<any>` |
-| `.color-danger` | set a color of Example for any text. | `<any>` |
-| `.color-warning` | set a color of Example for any text. | `<any>` |
-| `.color-info` | set a color of Example for any text. | `<any>` |
-| `.color-gray` | set a color of Example for any text. | `<any>` |
-| `.color-dark` | set a color of Example for any text. | `<any>` |
-| `.color-white` | set a color of Example for any text. | `<any>` |
-
-Note : ( —— ) refer to the same value as the column before.
-
-## Brands Colors
-
-in the table below you can find a list of shorthand `color` property most common colors as class names to set a color for any element text.
-
-| Classname | Description | Markup |
-| --- | --- | --- |
-| `.color-facebook` | set a color of Example for any text. | `<any>` |
-| `.color-twitter` | set a color of Example for any text. | `<any>` |
-| `.color-youtube` | set a color of Example for any text. | `<any>` |
-| `.color-instagram` | set a color of Example for any text. | `<any>` |
-| `.color-snapchat` | set a color of Example for any text. | `<any>` |
-| `.color-whatsapp` | set a color of Example for any text. | `<any>` |
-| `.color-pinterest` | set a color of Example for any text. | `<any>` |
-| `.color-linkedin` | set a color of Example for any text. | `<any>` |
-| `.color-behance` | set a color of Example for any text. | `<any>` |
-| `.color-dribbble` | set a color of Example for any text. | `<any>` |
-| `.color-flicker` | set a color of Example for any text. | `<any>` |
-
-Note : ( —— ) refer to the same value as the column before.
+Gradients, background images and transparency are on the [Backgrounds](/design-system/utilities/backgrounds) page.

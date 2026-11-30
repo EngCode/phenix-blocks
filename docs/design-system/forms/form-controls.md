@@ -131,6 +131,8 @@ Classes on a wrapper that change all the controls inside:
 
 ::: warning Known issue
 A starting `value` shows one star too many (`value="3"` lights four).
+
+Tracked as PB-168.
 :::
 
 ## CSS variables
@@ -154,4 +156,6 @@ A starting `value` shows one star too many (`value="3"` lights four).
 
 ::: warning Known issue
 The old docs describe a `.px-form` (or `.form-ui`) wrapper that adds `.form-control` to every control inside it, with `data-size` for the size. The script for it currently fails (its selector is invalid), so the controls stay unstyled and the rest of `utilities()` stops on that page. Add `.form-control` to each control instead.
+
+Tracked as PB-150.
 :::

@@ -51,6 +51,8 @@ Every size also has breakpoint versions with the breakpoint at the end: `.small-
 
 ::: warning Known issue
 The breakpoint sizes are written to the CSS from the widest breakpoint down (xl, lg, md, sm). Because all of them apply from their width up, a smaller breakpoint class wins over a larger one on wide screens: `small-md large-lg` stays small at 1200px and wider. Use only one breakpoint size class per button until this is fixed.
+
+Tracked as PB-152.
 :::
 
 ## Outline

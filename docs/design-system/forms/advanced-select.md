@@ -66,7 +66,7 @@ The events fire on both the wrapper and the original select. `event.detail` hold
 | `opened` | the list opens |
 | `closed` | the list closes |
 
-The old docs also listed `typing` and `focus`; the code creates them but never fires them.
+The old docs also listed `typing` and `focus`; the code creates them but never fires them (tracked as PB-174).
 
 ```js
 document.querySelector('select[name="country"]').addEventListener('change', event => {

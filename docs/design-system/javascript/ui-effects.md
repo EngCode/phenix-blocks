@@ -101,4 +101,6 @@ Phenix('.counter').counter({lazyloading: true});
 
 ::: warning Known issue
 `reverse` (count down) does not work: the count stays at the start value and the interval never stops.
+
+Tracked as PB-157.
 :::

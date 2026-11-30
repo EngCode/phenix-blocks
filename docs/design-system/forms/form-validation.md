@@ -82,4 +82,6 @@ For custom checks, use the browser's constraint validation API: `input.validity`
 - `data-pos="before"` doesn't move the message: it is always written after the field.
 - Inside a `.control-icon` wrapper the message is written inside the wrapper, right after the input.
 - Each submit adds another set of input listeners to the fields.
+
+Tracked as PB-157.
 :::

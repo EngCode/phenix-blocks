@@ -102,4 +102,6 @@ Each option can be set in the `popup()` call or as an attribute on the modal. He
 ::: warning Known issues
 - `backdrop: false` in the `popup()` call has no effect; use `data-backdrop="false"`.
 - `data-hash="0"` and `data-onload="0"` (or `"false"`) still turn the option on; leave the attribute out instead.
+
+Tracked as PB-156.
 :::

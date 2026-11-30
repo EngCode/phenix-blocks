@@ -21,4 +21,6 @@ Phenix has CSS-only tooltips: a small dark label that fades in above or below an
 
 ::: warning Matches any "tooltip" class
 The base rule targets `[class*="tooltip"]`: any element whose class contains the word "tooltip" (for example a third-party `my-tooltip-box`) gets `position: relative` and an empty hidden `::after`.
+
+Tracked as PB-169.
 :::

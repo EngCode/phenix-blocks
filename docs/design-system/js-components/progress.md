@@ -66,7 +66,7 @@ bar.setAttribute('data-value', 80);
 Phenix(bar).progress();
 ```
 
-The circle type does not update after its first count.
+The circle type does not update after its first count (tracked as PB-172).
 
 ## Lazy loading
 

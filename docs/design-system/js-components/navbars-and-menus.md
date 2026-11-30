@@ -129,4 +129,6 @@ A top-level item that is hovered or has `px-item-active` or `px-submenu-active` 
 - The `arrow` option in the `menu()` call throws an error; set the arrow with `data-arrow` instead.
 - In hover mode on a screen narrower than 1100px, submenus can't be opened until the window is resized, and each resize adds another click handler.
 - Each `menu()` call adds another click handler to every `.menu-toggle`, so calling it twice makes the toggle open and close at once.
+
+Tracked as PB-165.
 :::

@@ -31,6 +31,8 @@ Links are found by `href` or `data-target`; links whose target is not on the pag
 
 ::: warning Known issue
 In WordPress the scroll spy runs before the automatic list is filled, so the generated links are not spied. Call `Phenix('#table-of-content-list').scrollSpy()` after the page has loaded to turn it on.
+
+Tracked as PB-166.
 :::
 
 ### Options

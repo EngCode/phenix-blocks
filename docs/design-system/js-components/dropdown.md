@@ -81,4 +81,6 @@ Each option can be set in the `dropdown()` call or as an attribute on the wrappe
 
 ::: warning Known issue
 Closing the other open dropdowns looks for a `.px-toggle` element in their wrappers, so a custom `toggle` selector should still keep the `px-toggle` class on the button.
+
+Tracked as PB-170.
 :::

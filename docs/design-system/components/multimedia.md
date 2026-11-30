@@ -39,7 +39,7 @@ Keep in mind:
 
 ### `data-size`
 
-`data-size` sets the ratio from an attribute. On an element with no ratio class, `data-size="16x9"` adds the `ratio-16x9` class and `data-size="none"` adds `ratio-none`. A percentage such as `data-size="75%"` only works when the element already has a ratio class (for example `class="px-media ratio"`); it then sets `--ratio-size: 75%`.
+`data-size` sets the ratio from an attribute. On an element with no ratio class, `data-size="16x9"` adds the `ratio-16x9` class and `data-size="none"` adds `ratio-none`. A percentage such as `data-size="75%"` only works when the element already has a ratio class (for example `class="px-media ratio"`); it then sets `--ratio-size: 75%` (the percentage-only case is tracked as PB-171).
 
 ## Media types
 

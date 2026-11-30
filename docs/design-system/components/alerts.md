@@ -53,7 +53,7 @@ An element with the `.remove-item` class removes its target when clicked. The ta
 | `sibling` | every sibling that matches the selector |
 | `global` | the first element on the page that matches the selector |
 
-Use a `<button>` with `data-target`. A link with `href="#"` or `href="javascript:void(0);"` and no `data-target` does not work, because the `href` is then used as the selector.
+Use a `<button>` with `data-target`. A link with `href="#"` or `href="javascript:void(0);"` and no `data-target` does not work, because the `href` is then used as the selector (tracked as PB-167).
 
 ```html
 <div class="alert-box pdy-15 pdx-20 radius-sm bg-offwhite-warning mb-15 flexbox align-between align-center-y">

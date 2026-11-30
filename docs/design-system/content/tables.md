@@ -63,4 +63,4 @@ Wrap a wide table in `.table-responsive`: the table gets a fixed width and the w
 }
 ```
 
-`--table-background`, `--table-head-bg` and `--table-radius` are also declared but not used by any rule.
+`--table-background`, `--table-head-bg` and `--table-radius` are also declared but not used by any rule (tracked as PB-176).

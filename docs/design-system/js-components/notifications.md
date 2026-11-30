@@ -39,7 +39,7 @@ Phenix('.save-button').on('click', () => {
 
 Without `position`, messages stack at the bottom start of the screen.
 
-`position` is `"Y, X"` (a string or an array). The X part works: `start`, `center` or `end`. The Y part (`top`, `center`, `bottom`) currently has no effect: a message with a position is always centred vertically.
+`position` is `"Y, X"` (a string or an array). The X part works: `start`, `center` or `end`. The Y part (`top`, `center`, `bottom`) currently has no effect: a message with a position is always centred vertically (tracked as PB-155).
 
 ```js
 Phenix(document).notifications({message: 'Saved', position: 'center, end'});

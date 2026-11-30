@@ -62,4 +62,6 @@ The character code must exist in the selected icon font. The separator only sets
 
 ::: warning Known issue
 With UI Icons selected as the icon font, `--icons-font` is set to `"UI Icons Rounded"` / `"UI Icons Straight"`, but the font itself is named `uicons-rounded` / `uicons-straight`, so a font icon separator does not show. Font Awesome works.
+
+Tracked as PB-153.
 :::

@@ -56,4 +56,6 @@ Dynamic (rendered in PHP by `px_logical_block_render`): the inner blocks, or not
 
 ::: warning Known issue
 Choosing **All** after another value saves an empty condition, and the block then shows its content to nobody. Until this is fixed, remove the block's condition by deleting and re-adding the block, or keep Users Only / Visitors Only.
+
+Tracked as PB-147.
 :::

@@ -62,4 +62,6 @@ Each option can be set in the `timer()` call or as an attribute; the attribute w
 
 ::: warning Not implemented
 The old docs described a `stopwatch` type (`data-type="stopwatch"` counting down a duration such as `00:01:50`). The code reads `type` but never uses it: every timer counts down to `data-date` + `data-time`, and without a date it shows invalid numbers.
+
+Tracked as PB-157.
 :::

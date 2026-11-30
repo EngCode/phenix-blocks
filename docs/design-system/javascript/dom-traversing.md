@@ -42,4 +42,6 @@ For most cases the native `element.closest(selector)`, `element.nextElementSibli
 - `next(selector, true)` (all following siblings) always returns an empty array.
 - `child(selector)` throws an error; use `child()` or `element.querySelectorAll(':scope > selector')`.
 - `next('all')` and `prev('all')` from the old docs treat `'all'` as a selector and find nothing.
+
+Tracked as PB-154.
 :::

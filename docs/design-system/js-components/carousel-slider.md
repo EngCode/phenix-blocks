@@ -127,4 +127,6 @@ The `breakpoints` option (JS only) takes Splide breakpoints, keyed by min-width.
 - The `autoplay` option in the `slider()` call works backwards: `autoplay: true` turns autoplay off and `autoplay: false` leaves it on. Use the attribute.
 - `data-rewind="false"` and `data-intersection="false"` still turn those options on; leave the attribute out instead.
 - Dragging is always on.
+
+Tracked as PB-151, PB-156 and PB-176.
 :::

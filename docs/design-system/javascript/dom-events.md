@@ -35,4 +35,6 @@ Phenix(document).on('click', event => {
 
 ::: warning Known issue
 Live mode doesn't pick up elements added after the call (it only loops over the original selection), and the interval is computed with `timer | 300` (a bitwise OR), not as a default value. Use a listener on a parent, as above, instead.
+
+Tracked as PB-154.
 :::

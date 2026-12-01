@@ -63,6 +63,30 @@ if (!function_exists("colsRender")) :
     }
 endif;
 
+//====> Helper Functions [Template Part Slug] <====//
+if (!function_exists('pds_blocks_template_slug')) :
+    /**
+     * Template part path from a block attribute: letters, numbers, "-", "_" and "/" only, so it can't leave template-parts/
+     * @since Phenix Blocks 2.0.0
+     * @return string
+    */
+    function pds_blocks_template_slug($slug) {
+        return trim(preg_replace('#/+#', '/', preg_replace('#[^A-Za-z0-9_/-]#', '', (string) $slug)), '/');
+    }
+endif;
+
+//====> Helper Functions [HTML Attribute Name] <====//
+if (!function_exists('pds_blocks_attr_name')) :
+    /**
+     * Attribute name from a block option key (letters, numbers, "-" and "_")
+     * @since Phenix Blocks 2.0.0
+     * @return string
+    */
+    function pds_blocks_attr_name($name) {
+        return preg_replace('/[^A-Za-z0-9_-]/', '', (string) $name);
+    }
+endif;
+
 //====> Helper Functions [Block Options Renderer] <====//
 if (!function_exists("pds_blocks_options_render")) :
     function pds_blocks_options_render($block_attributes, $slider_attrs, $grid_classes) {
@@ -78,7 +102,7 @@ if (!function_exists("pds_blocks_options_render")) :
         foreach ($block_attributes as $option_name => $option_value) {
             //===> Exclude Options <===//
             $excluded = ["id", "preview", "query", "template_part"];
-            if ($option_name === "id") { $slider_attrs .= 'id="'.$option_value.'"'; }
+            if ($option_name === "id" && is_scalar($option_value) && $option_value !== '') { $slider_attrs .= ' id="'.esc_attr($option_value).'"'; }
             if (in_array($option_name, $excluded) || !isset($block_attributes[$option_name])) { continue; }
 
             //===> if its a Normal Values that should be string <===//
@@ -109,8 +133,8 @@ if (!function_exists("pds_blocks_options_render")) :
                         //===> if not-related option return void <===//
                         if (in_array($sub_option, ["align", "nowrap", "masonry"])) { continue; }
                         //===> add data attributes <===//
-                        if (strpos($sub_option, "[object") === false && $sub_value !== "") {
-                            $slider_attrs .= 'data-'.$sub_option.'="'.$sub_value.'"';
+                        if (strpos($sub_option, "[object") === false && $sub_value !== "" && is_scalar($sub_value)) {
+                            $slider_attrs .= ' data-'.pds_blocks_attr_name($sub_option).'="'.esc_attr($sub_value).'"';
                         }
                     }
 
@@ -119,7 +143,7 @@ if (!function_exists("pds_blocks_options_render")) :
                         //===> Slider Mode <===//
                         if (isset($block_attributes['flexbox']['slider']) && $block_attributes['flexbox']['slider'] === true) {
                             $dataAttr = 'data-' . ($sub_option === "cols" ? "items" : str_replace('cols-', '', $sub_option));
-                            $slider_attrs .= ' '.$dataAttr.'="'.$sub_value.'"';
+                            $slider_attrs .= ' '.pds_blocks_attr_name($dataAttr).'="'.esc_attr($sub_value).'"';
                             //===> if is Slider and is Fade or one Slide per view disable flexbox <===//
                             if (isset($block_attributes['slider']['type']) && $block_attributes['slider']['type'] === 'fade') {
                                 $grid_classes = str_replace('row', '', $grid_classes);
@@ -153,8 +177,8 @@ if (!function_exists("pds_blocks_options_render")) :
             };
         }
 
-        //===> Return Rendered Values <===//
-        return array("slider_attrs"=>$slider_attrs, "grid_classes"=>$grid_classes);
+        //===> Return Rendered Values (attributes escaped here; grid_classes is ready for class="") <===//
+        return array("slider_attrs"=>$slider_attrs, "grid_classes"=>esc_attr(trim(preg_replace('/\s+/', ' ', $grid_classes))));
     }
 endif;
 

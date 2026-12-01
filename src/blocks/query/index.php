@@ -16,6 +16,7 @@ function px_query_render($block_attributes, $content) {
     $slider_attrs = ""; 
     $grid_classes = "";
     $query = $block_attributes['query'];
+    $template_part = pds_blocks_template_slug($block_attributes['template_part'] ?? '');
 
     //===> Generate Taxonomies Query <===//
     if (isset($query['taxonomies-types']) && count($query['taxonomies-types']) > 0) {
@@ -139,20 +140,20 @@ function px_query_render($block_attributes, $content) {
     }
 
     //===> Convert Query Informations into JSON String <===//
-    $query_json = json_encode($query);
+    $query_json = wp_json_encode($query);
 
     //==== Start Query =====//
     if (isset($the_query) && $the_query->have_posts() || have_posts()) {
         //===> Grid Wrapper <===//
-        if ($block_attributes['isFlexbox'] || isset($block_attributes['flexbox']['slider']) && $block_attributes['flexbox']['slider']) {
-            echo '<div class="'.$grid_classes.'" '.$slider_attrs. ' data-query="'. $query_json .'" data-page="'.$query['paged'].'" data-template="'.$block_attributes["template_part"].'">';
+        if (!empty($block_attributes['isFlexbox']) || isset($block_attributes['flexbox']['slider']) && $block_attributes['flexbox']['slider']) {
+            echo '<div class="'.$grid_classes.'" '.$slider_attrs. ' data-query="'. esc_attr($query_json) .'" data-page="'.absint($query['paged']).'" data-template="'.esc_attr($template_part).'">';
         }
 
         //===> Custom Loop <===//
         if (isset($query['post_type']) && !empty($query['post_type']) && $the_query->have_posts()) {
             while ($the_query->have_posts()):
                 //=== Template Part ===//
-                get_template_part("template-parts/".$block_attributes["template_part"], null, $the_query->the_post());
+                get_template_part("template-parts/".$template_part, null, $the_query->the_post());
             endwhile;
         } 
         //===> Native Loop <===//
@@ -160,12 +161,12 @@ function px_query_render($block_attributes, $content) {
             //===> Start Loop <===//
             while (have_posts()):
                 //=== Template Part ===//
-                get_template_part("template-parts/".$block_attributes["template_part"], null, the_post());
+                get_template_part("template-parts/".$template_part, null, the_post());
             endwhile;
         };
 
         //===> End Grid Wrapper <===//
-        if ($block_attributes['isFlexbox'] || isset($block_attributes['flexbox']['slider']) && $block_attributes['flexbox']['slider']) {
+        if (!empty($block_attributes['isFlexbox']) || isset($block_attributes['flexbox']['slider']) && $block_attributes['flexbox']['slider']) {
             echo '</div>';
         }
 

@@ -5,6 +5,16 @@ All notable changes to Phenix Blocks will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.5.13] — 2026-12-01
+
+Security release for the 1.5 line, taken from the 2.0 work. No new requirements.
+
+### Security
+- Dynamic blocks (Query, Taxonomies, Users Query, Navigation, Page Head) wrote their attributes (HTML ID, extra classes, slider and menu settings, the Navigation tag name) into the page without escaping, so a Contributor could save a block that adds event handlers or a `<script>` tag (stored XSS). Every attribute value is now escaped, the Navigation tag must be `nav`, `div`, `main` or `aside`, and attributes are separated by spaces. The template-part names of Query, Taxonomies, Users Query and Theme Part are limited to letters, numbers, `-`, `_` and `/`, so `../` can no longer load other PHP files (v2 e888adb9, PB-232).
+
+### Fixed
+- Taxonomies no longer prints part of its markup when the taxonomy is missing or has no terms, and Navigation no longer lists empty items when its taxonomy doesn't exist.
+
 ## [1.5.12] — 2026-12-01
 
 Security and bug-fix release for the 1.5 line, taken from the 2.0 work. No new requirements.

@@ -57,7 +57,7 @@ function px_head_render($block_attributes, $content) {
         };
     }    
 ?>
-<div class="<?php echo $class_names; ?> pds-page-head">
+<div class="<?php echo esc_attr(trim(preg_replace('/\s+/', ' ', $class_names))); ?> pds-page-head">
     <?php if (strpos($block_attributes['mode'], 'title') !== false) : ?>
     <!-- Page Title -->
     <h1 class="color-inherit">
@@ -84,14 +84,14 @@ function px_head_render($block_attributes, $content) {
             <?php
                 //===> Create Home Page <===//
                 if (is_rtl()) :
-                    echo '<li class="far fa-home tx-icon"><a href="'.get_option('home').'">'.__('الرئيسية', 'pds-blocks').'</a></li>';
+                    echo '<li class="far fa-home tx-icon"><a href="'.esc_url(get_option('home')).'">'.__('الرئيسية', 'pds-blocks').'</a></li>';
                 else :
-                    echo '<li class="far fa-home tx-icon"><a href="'.get_option('home').'">'.__('Home', 'pds-blocks').'</a></li>';
+                    echo '<li class="far fa-home tx-icon"><a href="'.esc_url(get_option('home')).'">'.__('Home', 'pds-blocks').'</a></li>';
                 endif;
                 //===> Get Post Type or Taxonomy Title <===//
                 if (is_category() || is_archive() || is_single()) {
                     if (is_single()) {
-                        echo '<li><a href="'.get_post_type_archive_link(get_post_type()).'">'.get_post_type_object(get_post_type())->labels->name.'</a></li>';
+                        echo '<li><a href="'.esc_url(get_post_type_archive_link(get_post_type())).'">'.esc_html(get_post_type_object(get_post_type())->labels->name).'</a></li>';
                     } else {
                         echo '<li>'.get_the_archive_title('', false ).'</li>';
                     }
@@ -104,14 +104,14 @@ function px_head_render($block_attributes, $content) {
                         if (get_post_type(get_the_ID()) === 'product') {
                             $categories = get_the_terms(get_the_ID(), 'product_cat');
                             if (!empty($categories)) {
-                                echo '<li><a href="'.get_category_link($categories[0]->term_id).'">'.$categories[0]->name.'</a></li>';
+                                echo '<li><a href="'.esc_url(get_category_link($categories[0]->term_id)).'">'.esc_html($categories[0]->name).'</a></li>';
                             }
                         }
                         //===> or if the post type is not product get post category <===//
                         else {
                             $categories = get_the_category();
                             if (!empty($categories)) {
-                                echo '<li><a href="'.get_category_link($categories[0]->term_id).'">'.$categories[0]->name.'</a></li>';
+                                echo '<li><a href="'.esc_url(get_category_link($categories[0]->term_id)).'">'.esc_html($categories[0]->name).'</a></li>';
                             }
                         }
                     }

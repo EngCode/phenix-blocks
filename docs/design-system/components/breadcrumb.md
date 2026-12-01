@@ -60,8 +60,4 @@ Set `--divider-icon` on your own class. `custom-angle` and `custom-arrows` here 
 
 The character code must exist in the selected icon font. The separator only sets `font-family`, so set the weight yourself when the font needs one (Font Awesome solid icons are weight 900).
 
-::: warning Known issue
-With UI Icons selected as the icon font, `--icons-font` is set to `"UI Icons Rounded"` / `"UI Icons Straight"`, but the font itself is named `uicons-rounded` / `uicons-straight`, so a font icon separator does not show. Font Awesome works.
-
-Tracked as PB-153.
-:::
+`--icons-font` holds the CSS font family of the selected icon font: `"Font Awesome 6 Free"` for example, or `"uicons-rounded"` / `"uicons-straight"` for UI Icons.

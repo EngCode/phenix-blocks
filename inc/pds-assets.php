@@ -208,9 +208,10 @@ if (!function_exists('phenix_assets')) :
                 $final_files['icons_name'] = str_replace("fontawesome", "Font Awesome", $final_files['icons_name']);
                 $final_files['icons_name'] = ucwords($final_files['icons_name']);
             } else if ($icons_font === "ui-icons-straight") {
-                $final_files['icons_name'] = "UI Icons Straight";
+                //===> The CSS font family name, used by var(--icons-font) <===//
+                $final_files['icons_name'] = "uicons-straight";
             } else if ($icons_font === "ui-icons-rounded") {
-                $final_files['icons_name'] = "UI Icons Rounded";
+                $final_files['icons_name'] = "uicons-rounded";
             } else {
                 $final_files['icons_name'] = ucwords($final_files['icons_name']);
             }

@@ -37,6 +37,8 @@ Phase 3: separate the editor and admin from the Phenix front-end design system.
 - `src/sass/admin/_admin-pages.scss` (unused).
 
 ### Fixed
+- With UI Icons as the icon font, `--icons-font` is now the CSS font family (`uicons-rounded` / `uicons-straight`) instead of the display name, so the breadcrumb's font icon separator and the form list icons show (PB-153).
+- `img.ratio-16x14` had `aspect-ratio: 716 / 14`; it is now `16 / 14` (PB-159).
 - `pds_add_api()` uses `read_prem` for reading (PB-212); before, reading used `write_prem` and `read_prem` was ignored. Without `read_prem`, `write_prem` is still used. The plugin's `/options` endpoint can now be read by users who can edit posts, so the block editor's data selects, icon picker and Query / Taxonomies / Users / Theme Part blocks load their lists for editors and authors (they got 403 before); the Google Fonts API key is only returned to admins.
 - Contact Form 7 `tax-{taxonomy}` selects are filled with the taxonomy's terms (PB-213); before, they were detected and left empty. `taxonomy-{taxonomy}` still works. Dynamic names must start with their prefix, a missing post type or taxonomy leaves the field as it is, and `pds-country` no longer fails when the countries list is empty.
 - Data Manager → Import: posts were passed to `wp_insert_post()` and meta to `update_post_meta()` without `wp_slash()`, so WordPress removed every backslash. JSON escapes in block attributes turned into text (`u003cli` instead of `<li`), which made the blocks invalid in the editor, and backslashes in titles and meta were lost. Imported posts are now byte-identical to the export. Text blocks already damaged are repaired when opened (PB-204); other blocks need a re-import (PB-211).

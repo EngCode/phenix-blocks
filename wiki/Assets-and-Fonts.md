@@ -82,7 +82,7 @@ Icon font rules (ask the maintainer before changing them):
 - Every icon font puts its family, weight and glyph on `::before`, so text inside the element keeps the text font.
 - The plugin's own admin and editor UI always uses Font Awesome 6 Free (`font-awesome-solid`), whatever the site uses.
 - The icon picker lists are generated: `npm run icons` reads each font's CSS and woff2. It keeps only the classes whose glyph exists in that weight, and one name per glyph. Never edit `assets/json/fa*-*.json` or `ui-icons.json` by hand.
-- For UI Icons, `--icons-font` is set to the display name (`UI Icons Rounded`), but the CSS font family is `uicons-rounded`. Anything that uses `var(--icons-font)` as a font family (the breadcrumb separator, for example) breaks (PB-153).
+- `--icons-font` must be the CSS font family, because the breadcrumb separator and the form list icons use `var(--icons-font)` as a font family. Font Awesome values map to `Font Awesome <n> Free`; UI Icons map to `uicons-rounded` / `uicons-straight`.
 
 ## Other loaders in the same file
 

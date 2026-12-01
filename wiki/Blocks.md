@@ -1,0 +1,87 @@
+# Blocks
+
+All 19 blocks are in `src/blocks/<folder>/` and use the `phenix/` namespace. The folder name and the block name don't always match: `grid-row` is `phenix/row`, `grid-column` is `phenix/column`. The full list, with each block's attributes, is on the docs site's block pages (generated from `block.json`).
+
+## Anatomy
+
+```
+src/blocks/<folder>/
+├── block.json     metadata and attributes (the source of truth)
+├── index.js       registerBlockType(metadata, { icon, edit, save, deprecated })
+├── edit.js        editor UI: toolbar (BlockControls), sidebar (InspectorControls), preview
+├── save.js        optional: save() in its own file (Text)
+├── deprecated.js  optional: older saved markup (Text)
+├── preview.jpg    inserter preview
+└── index.php      dynamic blocks only: the render callback, nothing else
+```
+
+`block.json` rules:
+
+- `"apiVersion": 3` and `"category": "phenix-blocks"`. The category is added by the `block_categories_all` filter in `src/blocks/blocks.php`.
+- `"editorScript": "file:./index.js"`. WordPress registers the handle `phenix-<name>-editor-script` with the dependencies from the built `index.asset.php`.
+- `supports.renaming` and `__experimentalMetadata` let users rename blocks in List View. Don't rename blocks by changing the List View DOM.
+- Attributes are grouped into objects (see [Renderer](Renderer)): `typography`, `style`, `responsive`, `flexbox`, `slider`, `setting`, `query`. Scalars are `id`, `className`, `tagName`, `content` and `preview`.
+
+## Registration
+
+There is one registration path, in `src/blocks/blocks.php`:
+
+1. **`pds_blocks_list()`** maps each folder to its render callback, or to `null` for static blocks.
+2. **`pds_blocks_register()`** runs on `init`. It:
+   - registers the shared editor scripts `pds-blocks-logic` (`pds-helpers.js`) and `pds-blocks-data` (`pds-data-list.js`);
+   - loads `assets/js/blocks/blocks-manifest.php` with `wp_register_block_metadata_collection()`, so WordPress reads all metadata from one PHP file instead of 19 JSON files;
+   - calls `register_block_type()` on each built folder `assets/js/blocks/<folder>`, with the render callback;
+   - makes every block's editor script depend on the two shared scripts, so `window.PhenixBlocks` exists before a block registers (`pds_blocks_add_editor_deps()`).
+3. **`phenix_blocks()`** enqueues the two shared scripts on `enqueue_block_editor_assets`.
+4. **The render callbacks.** At the bottom of `blocks.php`, every folder with a render callback gets its `index.php` included with `require_once`.
+
+Blocks are always registered. There is no per-block on/off option; users hide blocks under **Preferences → Blocks**. Don't add `wp_enqueue_script()` or `register_block_type()` calls anywhere else.
+
+## Static and dynamic blocks
+
+| Static | Dynamic |
+|---|---|
+| Container, Row, Column, Group, Button, Text, Text List Item, Icon Element, Media Element, Logo, Popup | Query, Taxonomies, Users Query, Navigation, Page Head, Theme Part, Logic Content, Custom Code |
+| `save()` writes the HTML into the post. It uses `PhenixBlocks.OptionsRenderer({ attributes, blockProps, isSave: true })` | `save()` returns `null`. The PHP callback in `index.php` renders on each request, most of them using `pds_blocks_options_render()` |
+| Changing `save()` makes saved blocks invalid unless you add a deprecation | Markup can change freely. The editor shows the result with `ServerSideRender` |
+
+Logic Content is a mix of both. `save()` stores its inner blocks (`<InnerBlocks.Content />`), and the PHP callback only decides whether to show them: to everyone, to logged-in users only, or to visitors only. Unknown conditions hide the content.
+
+Rules for render callbacks:
+
+- **Return a string; never echo.** Most callbacks wrap their output in `ob_start()` / `ob_get_clean()`. Every early `return` must close the buffer first.
+- **Escape every value that comes from an attribute.** `pds_blocks_options_render()` returns escaped values: write `grid_classes` straight into `class="…"`, and append `slider_attrs` as it is. Everything else needs `esc_attr()`, `esc_url()` or `esc_html()`. Attributes come from post content, which Contributors can write. See [Security](Security).
+- **Template parts.** A slug from an attribute (`template_part`, `part_name`) goes through `pds_blocks_template_slug()` before `get_template_part('template-parts/' . $slug)`.
+
+The Media Element block is static, but its images get `width`, `height`, `srcset` and `loading` from WordPress:
+
+- `pds_media_element_image_class()` adds the `wp-image-{id}` class on `render_block_phenix/media-element`.
+- `wp_filter_content_tags()` does the rest.
+- `pds_media_attachment_id()` finds the attachment from the image URL, including its `-WxH` and `-scaled` copies.
+
+## Changing a static block's markup
+
+WordPress compares each saved block with what `save()` produces now. If they differ, the editor shows "This block contains unexpected or invalid content". Before you change `save()` or the renderer's output for static blocks:
+
+1. Keep the old `save()` as a **deprecation**: `{ attributes, save, migrate? }` in `deprecated.js`, newest first.
+2. If the old markup can't be rebuilt from the attributes, read the content back from the saved HTML. The Text block does this: an attribute with `source: 'html'` and a selector.
+3. Use `migrate` to move old attribute shapes to new ones.
+4. Test against real content. Parse every saved block of that type with `wp.blocks.parse` in the editor and count the invalid blocks before and after; see [Testing](Testing).
+
+The Text block (`src/blocks/text/`) is the example:
+
+- `utils.js` holds the shared helpers: the list types, the tag for each type, and converting between list items and content.
+- `save.js` exports `makeSave()`, so the current save and the deprecations share one implementation.
+- `deprecated.js` has two entries. Lists saved with RichText `multiline` are read back from the HTML, and a headline saved as `<p>` becomes a paragraph again.
+
+## Adding a block
+
+1. **Folder.** Copy a similar block into `src/blocks/<folder>/`: Text or Group for a static block, Custom Code for a small dynamic one.
+2. **`block.json`.** Set `name` (`phenix/<slug>`), `title`, `description`, `category`, the grouped attributes, `apiVersion: 3`, `supports` and `editorScript`.
+3. **`edit.js`.** Build it from `px-controls` and the option sets; see [Editor Controls](Editor-Controls). Put the main options in the toolbar and the rest in the sidebar.
+4. **`index.js`.** Write `save` with `OptionsRenderer`, or `save: () => null` for a dynamic block.
+5. **Dynamic blocks only.** Add `index.php` with the render callback only, following the rules above.
+6. **Register.** Add `'<folder>' => '<callback>'` (or `null`) to `pds_blocks_list()`.
+7. **Build.** Add `preview.jpg`, then run `npm run blocks:build` (this also rebuilds the manifest).
+8. **Docs.** Run `npm run docs:ref` and write the usage notes on the new block page. `docs:check` fails without them.
+9. **Test.** Use the editor (iframe canvas), the Site Editor and RTL; see [Testing](Testing).

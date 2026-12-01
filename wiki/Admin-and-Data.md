@@ -1,0 +1,94 @@
+# Admin and Data
+
+## Admin menu
+
+`pds_admin_menu()` (`admin/pds-admin.php`, on `admin_menu` priority 99) adds two screens:
+- **Design System** (`?page=pds-admin`, `admin/main.php`): the Design Fonts and Optimization tabs.
+- **Design System → Data Manager** (`?page=pds-data-collection`, `admin/data-collection.php`).
+
+Both need `manage_options`. The same function also changes the core admin menu:
+- **Comments** moves under **Users**.
+- **Core Updates** moves under **Settings**.
+- A WooCommerce submenu item is removed.
+
+The screens are built with `pds_add_admin_page()`. Each tab's content is a panel file in `admin/panels/`. A page whose slug starts with `pds-` gets the plugin's admin UI: `pds-phenix-ui.css`, `pds-admin.css`, `phenix.js` and `admin/scripts.js`. The Data Manager also gets `admin/data-collection.js`.
+
+## Options
+
+`get_pds_options_list()` is the master list. Each entry is `array(name, settings group, api)`:
+
+```php
+array('pds_icon_font', 'pds-admin', true),   // name, register_setting() group, readable/writable through /options
+```
+
+- **Registration.** `create_pds_options()` calls `register_setting($group, $name)` for every entry on `admin_init`. It is about 40 calls, and it is debt (PB-198).
+- **Defaults.** The defaults live in `assets/json/default-options.json`. `pds_blocks_default_values()` adds them with `add_option()`, which never overwrites a stored value. It runs once per plugin version: the stored version is in `pds_defaults_version`, and activation forces a run. It also adds the `pds_loading` defaults and rescans the theme parts.
+- **Missing values.** A plugin option that was never stored reads its bundled default through the `default_option_{name}` filter (`pds_default_option_fallback()`). The JSON is parsed only when that happens.
+- **Resetting an option.** Set `pds_reset` to an option name through the REST endpoint. `pds_apply_reset()` restores that option's bundled default and sets `pds_reset` back to `off`.
+- **Theme parts.** `pds_update_theme_parts()` rescans the active theme's `template-parts/` into the `theme_parts` option:
+  - at most every 5 minutes on admin screens;
+  - on theme switch;
+  - on a version change.
+
+  It only runs when the theme declares `phenix_support()`.
+
+**Adding an option:**
+1. Add it to `get_pds_options_list()`.
+2. Add a control to the panel in `admin/panels/`; `pds_toggle_controls()` gives a switch.
+3. Add the default to `default-options.json`.
+4. Read it with `get_option('name')` and a strict comparison (`=== 'on'`).
+5. Run `npm run docs:ref`: the options page is generated, and `docs:check` fails until it is current.
+
+Switches save `'on'`; unchecked saves nothing, so test `=== 'on'`.
+
+## The options REST endpoint
+
+`/wp-json/pds-blocks/v2/options`, registered with `pds_add_api()` in `admin/pds-admin.php`:
+
+| Method | Permission | Does |
+|---|---|---|
+| GET | `edit_posts` | Returns every option with `api = true`. `pds_gfonts_api_key` is left out for users without `manage_options` |
+| POST / PUT / PATCH | `manage_options` and a valid `X-WP-Nonce` | Saves the parameters whose names are API options; other names are skipped and returned in `skipped` |
+
+The editor reads it to fill selects (theme parts, template options, menu locations, patterns, countries, the icon font). The Data Manager reads it, changes one list, and posts it back.
+
+## Data Manager data
+
+Each Data Manager list is a single option holding an array of objects. They are all autoloaded (PB-199 is to check the size of patterns).
+
+| Option | Item shape (main keys) | Registered by |
+|---|---|---|
+| `pds_types` | `enable`, `name`, `label`, `label-singular`, `singular`, `rewrite`, `template` (a pattern slug), `menu_icon`, `menu_position`, `taxonomies`, `hierarchical`, `disable-editor` | `pds_cpt_create()` for enabled items. A `post` item with `"name": "post"` replaces the core Posts menu |
+| `pds_taxonomies` | `enable`, `name`, `label`, `label_singular`, `singular`, `post_types`, `hierarchical` | `pds_tax_create()` |
+| `menu_locations` | `title`, `name` | `register_nav_menu()`. The old `{ name: title }` shape is converted on load |
+| `pds_metabox` | `name`, `label`, `datatype` (post types or taxonomies), `post_types` / `taxonomies`, `position`, `fields`. Each field has `name`, `label` and `type` (text-like inputs, `textarea`, `select`, `multi-select`, `option-checkbox`, `option-radio`, `option-switch`, `media-file`, `repeater` with `sub_fields`), plus `options` for choice fields | `pds_metabox_create()`: meta boxes on post screens and fields on term screens, saved as post/term meta |
+| `block_patterns` | `title`, `name`, `category`, `width`, `content` | `pds_add_pattern()`; the categories come from `pds_patterns_cats()` |
+| `users_roles` | a copy of `$wp_roles->roles` | `pds_users_roles_register()` on `init` |
+| `countries_list` | keyed by lower-case code: `name`, `code`, `dial_code`, `capital`, `flag`, `flag_1x1` | `pds_countries_register()` on activation |
+| `theme_parts` | the `template-parts/` tree | `pds_update_theme_parts()` |
+| `templates_meta` | per template part: the `features` and `options` that part declares | read by the Query, Taxonomies, Users Query and Theme Part blocks to build their **Template Options** panel |
+
+The meta-box save handler checks `edit_post` and a nonce per box. Labels of Data Manager post types and taxonomies are registered with Polylang (`pll_register_string`) when it is active.
+
+The key names are inconsistent:
+- The bundled default `post` type uses `label_singular`, but `pds_cpt_create()` and the Data Manager form use `label-singular`.
+- The Polylang registration reads `label_singular`.
+- The taxonomy loop registers `$post_type` labels instead of the taxonomy's.
+
+These are cleanup items (PB-176).
+
+## Import, export and Remove All Posts
+
+`inc/import-export.php`, called from `admin/data-collection.js` through `admin-ajax.php` with the REST nonce (`_ajax_nonce`):
+
+| Action | Capability | Does |
+|---|---|---|
+| `pds_posts_exporter` | `export` | Exports the posts of a type, with chosen meta, as JSON |
+| `pds_import_posts` | `import` | Creates posts from that JSON. The title, content and meta are passed through `wp_slash()`, so imports are byte-identical to the export (PB-211) |
+| `pds_posts_remover` | `manage_options` | Trashes (or, with **Delete permanently**, deletes) every post of a type. The post type is validated first |
+
+The options themselves are exported and imported as JSON in the browser (`pds-options.json`), through the REST endpoint.
+
+## Public PHP helpers
+
+The helpers in `admin/modules/` are the same ones the Data Manager uses. Theme developers call them directly: `pds_cpt_create()`, `pds_tax_create()`, `pds_metabox_create()`, `pds_add_pattern()`, `pds_add_api()`, `pds_add_admin_page()`, `pds_toggle_controls()`. Their arguments are documented on the docs site under **Developer**.

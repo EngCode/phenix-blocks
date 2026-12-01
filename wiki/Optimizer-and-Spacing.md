@@ -1,0 +1,61 @@
+# Optimizer and Spacing
+
+## `PDS_Optimizer` (`inc/pds-optimizer.php`)
+
+`PDS_Optimizer::init()` runs when the file loads. Each group is a private static method that checks its option and adds its hooks:
+
+| Method | Runs | Option |
+|---|---|---|
+| `head_optimizer` | front end | `head_cleaner`: RSD/WLW links, comments feed, emoji, oEmbed discovery, `wp-embed`, duotone SVG |
+| `scripts_optimizer` | front end | `jquery_remove`: jQuery and jQuery Migrate. `wpc7_cleaner`: the CF7 script |
+| `styles_optimizer` | front end | `newsletter_css`, `wpc7_cleaner`; also always dequeues `wp-reset-editor-styles` |
+| `comments_optimizer` | front end | **always**: the Recent Comments widget CSS (`comments_css` is ignored, PB-231) |
+| `adminbar_optimizer` | front end | **always**: the admin-bar bump CSS |
+| `cf7_optimizer` | front end | `wpc7_cleaner`: unwraps fields, no autop, no enum validation for selects/checkboxes |
+| `navigation_optimizer` | front end | **always**: strips `id` attributes from menus and menu items |
+| `gutenberg_optimizer` | front end (hooked on `wp_enqueue_scripts`) | `blocks_optimizer`: core block library and block styles |
+| `layout_optimizer` | everywhere | `pds_remove_layout_support` (on unless set to something else): removes the core layout and elements `render_block` filters |
+| `image_metadata_optimizer` | everywhere | **always**: on upload, cleans the image title and copies it to alt, caption and description |
+| `thumbnail_optimizer` | everywhere | `pds_image_sizes`, `pds_enable_thumbnails_sizes`, `pds_keep_original_images`, and the v1 size repair (below) |
+| `cdn_optimizer` | everywhere | **always**: `crossorigin` / `referrerpolicy` on assets from `cdn.`, `fonts.` and Cloudflare URLs |
+| `image_alt_optimizer` | everywhere | **always**: images in `the_content` without `alt` get the post title (`pds_seo_image_alt` is unused) |
+| `archive_optimizer` | everywhere | **always**: archive titles without the "Category:" prefix |
+| `excerpt_optimizer` | everywhere | `excerpt_length` (default 175); no `wpautop` on excerpts; `...` as the "more" text |
+| `svg_optimizer` | everywhere | **always**: SVG uploads through `PDS_SVG_Sanitizer` (see [Security](Security)) |
+
+PB-197 is to give every group an option and safer defaults. The user-facing description is on the docs site: **Editor & admin → Optimization Settings**.
+
+### Image sizes
+
+- **`allowed_image_sizes()`** returns the sizes to generate. That is the saved `pds_image_sizes` list. Until the list is saved, it is `medium`, `large` and the theme and plugin sizes, without core's `1536x1536` and `2048x2048`.
+- **`filter_image_sizes()`** limits `intermediate_image_sizes_advanced` to that list, unless **Generate all image sizes** is on.
+- **`pds_keep_original_images`** turns `big_image_size_threshold` off.
+- **`migrate_image_sizes()`** runs on every `init`; it reads four autoloaded options. v1 set the four core sizes to 0, so when all four are 0, it restores them (150, 300, 768, 1024), adds `pds_keep_original_images = on` and sets `pds_image_sizes_migrated`. Because it checks every time, a site that ran 1.x again is repaired too.
+
+## `PDS_Spacing_Collector` (`inc/pds-spacing-collector.php`)
+
+The renderers write a class for any spacing value, such as `pdt-md-17` or `mt--20`. The Sass only has the scale (0–100 in steps of 5). The collector fills the gap at render time:
+
+1. **`collect()`** runs on `render_block` for every `phenix/*` block. It walks the attribute groups and finds keys that match `^(pdt|pdb|pds|pde|mt|mb|ms|me)(-(sm|md|lg|xl))?$` with a numeric value off the scale. It skips negative padding.
+2. **`add()`** stores one rule per class. The class name is built exactly as the renderers build it: `pd`/`m`, then the side letter, then `-<breakpoint>`, then `-<value>`.
+3. **`output()`** prints the rules that haven't been printed yet, as `<style class="pds-custom-spacing">`. It runs on `wp_head` (priority 20) and again on `wp_footer` (priority 5), which catches blocks rendered after the head, such as template parts. Values are converted to rem, sides use logical properties (`padding-inline-start` …), and breakpoint rules go in `min-width` media queries.
+
+Keep the breakpoint widths in `$breakpoints` (500, 768, 1200 and 1400px) the same as `src/sass/assets/mixin/_breakpoints.scss`.
+
+Limits:
+- **Front end only.** It doesn't run in the admin, so the editor shows custom values only after you view the page.
+- **Positions and gaps aren't collected** (PB-230).
+- **`walk_blocks()`** walks parsed blocks without rendering, for tools and tests.
+
+## Page loader
+
+The page loader code is in `inc/pds-assets.php`, and its markup in `inc/loading.php`.
+
+- **`pds_loader_enabled()`**: `pds_loading_enable === 'on'`, and not the admin, AJAX, JSON/REST, a feed, an embed, the Customizer preview or the editor (`pds_is_editor_context()`).
+- **`pds_loader_migrate()`** (`plugins_loaded`, once): sets `pds_loading_enable` to `on` if the site has `pds_loading` settings, which v1 sites always have.
+- **`pds_loader_template()`** (`wp_body_open`): prints the theme's `template-parts/loading.php` when **Custom Loading** is on, or `inc/loading.php` otherwise. Then `pds_loader_failsafe()` prints the inline CSS and a small script.
+- **`pds_loader_failsafe()`**:
+  - The CSS fades the overlay out after 2.5s even without JavaScript.
+  - The script adds `pds-loaded` to `<html>` on `DOMContentLoaded` and `pageshow`.
+  - Reduced motion turns the animation off.
+- **`pds_body_class()`** adds `pds-loader` while the loader is on.

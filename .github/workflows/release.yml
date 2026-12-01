@@ -34,7 +34,7 @@ jobs:
           git archive HEAD | tar -x -C dist/pds-blocks
           cd dist/pds-blocks
           # Dev-only files. src/blocks stays: the plugin loads PHP and editor helpers from it at runtime.
-          rm -rf .github .gitignore .gitattributes .npmrc .vscode dev.code-workspace docs docs-src info scripts \
+          rm -rf .github .gitignore .gitattributes .npmrc .vscode dev.code-workspace docs docs-src info scripts wiki \
                  node_modules package.json package-lock.json webpack.config.js typescript.webpack.js \
                  typescript.webpack.ext.js AGENTS.md README-Front-End.md src/scripts src/sass src/animations
           find . -name '*.php' -print0 | xargs -0 -n1 php -l > /dev/null

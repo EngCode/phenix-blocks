@@ -201,6 +201,23 @@ if (check) {
         const notes = page.includes(HAND) ? page.slice(page.indexOf(HAND) + HAND.length).trim() : '';
         if (!notes) problems.push(`no usage notes: docs/blocks/${block.folder}.md`);
     }
+    //====> Wiki pages (wiki/): links point to existing pages, and repository paths in backticks exist <====//
+    const wikiDir = path.join(root, 'wiki');
+    const wikiPages = fs.existsSync(wikiDir) ? fs.readdirSync(wikiDir).filter(name => name.endsWith('.md')) : [];
+    const wikiNames = new Set(wikiPages.map(name => name.replace(/\.md$/, '')));
+    const repoPath = /^(admin|inc|src|assets|docs|wiki|scripts|languages|\.github)\/[^\s*<>{}]*$|^(pds-blocks\.php|changelog\.md|AGENTS\.md|package\.json|webpack\.config\.js|typescript\.webpack(\.ext)?\.js|readme\.txt)$/;
+    for (const name of wikiPages) {
+        const text = fs.readFileSync(path.join(wikiDir, name), 'utf8').replace(/```[\s\S]*?```/g, '');
+        for (const [, target] of text.matchAll(/\]\(([A-Za-z][\w-]*)(?:#[\w-]*)?\)/g)) {
+            if (!wikiNames.has(target)) problems.push(`wiki/${name}: link to a missing page "${target}"`);
+        }
+        for (const [, code] of text.matchAll(/`([^`\n]+)`/g)) {
+            const candidate = code.replace(/:\d+$/, '').replace(/\/$/, '');
+            if (!repoPath.test(candidate) || /[<>]|\.\.\./.test(candidate)) continue;
+            if (!fs.existsSync(path.join(root, candidate))) problems.push(`wiki/${name}: \`${code}\` does not exist`);
+        }
+    }
+
     if (problems.length) { console.error(`docs:check — ${problems.length} problem(s):\n  ${problems.join('\n  ')}`); process.exit(1); }
     console.log(`docs:check — OK: ${blocks.length} blocks, ${options.length} options, ${own.length} hooks, ${controls.length} controls, ${utilities.length} utility tables documented and up to date`);
 } else {

@@ -1,0 +1,93 @@
+# Assets and Fonts
+
+Everything about loading CSS, JavaScript and fonts is in `inc/pds-assets.php`. The table of what loads where is on [Architecture](Architecture#what-loads-where).
+
+## Framework assets
+
+`phenix_core()` runs on `wp_enqueue_scripts` (front end) and on `enqueue_block_assets` (editor shell and canvas):
+
+- **Stylesheets.** It registers `phenix` and `phenix-utils`, using the `-rtl` builds when `is_rtl()`. It enqueues them everywhere except the editor shell (`pds_is_editor_shell()`).
+- **Script.** It enqueues `phenix` (`assets/js/phenix.js`) and attaches `PDS_WP_KEY` to it with `wp_localize_script`.
+
+`PDS_WP_KEY` (`pds_wp_key_data()`):
+
+| Key | Value | Who gets it |
+|---|---|---|
+| `site` | `site_url()` | everyone |
+| `assetsBasePath` | the plugin's `assets/` URL; `phenix.js` loads libraries, animations and JSON from here | everyone |
+| `threeUtils` | `apply_filters('pds_three_utils_url', '')`: the 3D add-on's script; when it is empty the 3D viewer is off | everyone |
+| `root` | `rest_url('pds-blocks/v2/')` | administrators and users who can `edit_others_posts` |
+| `json` | the `assets/json` URL | the same |
+| `nonce` | `wp_create_nonce('wp_rest')` | the same |
+
+## Libraries loaded on demand
+
+`assets/lib/` holds Splide (sliders), Masonry, Marquee, Typewriter, MixItUp and the range slider. `phenix.js` loads each one with `Phenix(document).import()` only when the page has an element that needs it, for example `.px-slider` or `.px-masonry`. The animation stylesheets in `assets/css/animations/` load the same way. The front-end integration calls `animations()` on every page, so `all.css` and `utilities.css` always load there (PB-123 is to load smaller sets).
+
+## Deferring
+
+`pds_defer_scripts()` adds `defer` to `phenix` and to every enqueued script that depends on it. Scripts that use `window.Phenix` should declare `phenix` as a dependency, so they are deferred too and run after the core.
+
+## Text fonts
+
+`phenix_assets()` reads `pds_fonts`:
+
+- Each font has a `primary`, `secondary` and `style` value, plus an `_rtl` version of each.
+- The RTL values apply when `is_rtl()`.
+- A missing `style` falls back to `primary`.
+
+For each font:
+
+1. If it is one of the bundled fonts (the `$custom_fonts` list, files in `assets/webfonts/<name>.css`), that file loads.
+2. Otherwise, if **Enable Google Fonts** (`pds_gfonts`) is on, the Google Fonts CSS URL loads, with weights 100 to 900.
+3. Otherwise, nothing loads, and the name falls back to the system font in CSS.
+
+`pds_optimized_asset()` enqueues the files. It loads the secondary and style fonts only when they differ from the primary, and adds the CSS variables inline:
+
+```css
+body, :root {
+  --primary-font: Somar Sans, Bio Sans;
+  --secondary-font: Bio Sans, Somar Sans;
+  --style-font: Space Mono, Somar Sans;
+  --icons-font: "Font Awesome 6 Free";
+}
+```
+
+Font names are taken from the slug: dashes become spaces and words are capitalised. A bundled font's `@font-face` must use that name.
+
+**Adding a bundled font:**
+
+1. Put the woff2 files and a `<slug>.css` in `assets/webfonts/`.
+2. Add the slug to `$custom_fonts` in `phenix_assets()`.
+3. Add it to the font list in `admin/panels/fonts-settings.php`.
+4. Check its licence first (PB-207).
+
+`wp_resource_hints` adds `preconnect` and `dns-prefetch` for the Google Fonts hosts while Google Fonts are enabled. The Google Fonts list on the settings screen uses an API key that is hard-coded as a fallback (PB-201).
+
+## Icon fonts
+
+`pds_icon_font` picks one of the following:
+- `fontawesome-5-free`, `fontawesome-6-free` or `fontawesome-7-free`
+- `ui-icons-rounded` or `ui-icons-straight`
+- `none`
+
+`phenix_assets()`:
+
+- **Migrates old values.** `fontawesome-5`/`-6` and every `*-pro` value map to `-free`; `ui-icons` maps to `ui-icons-straight`.
+- **Falls back.** An empty value becomes `fontawesome-7-free`. New sites get `fontawesome-6` from the bundled defaults, and that maps to Font Awesome 6 Free.
+- **Loads the font.** It loads `assets/webfonts/<value>.css` and sets `--icons-font`.
+
+Icon font rules (ask the maintainer before changing them):
+
+- Every icon font puts its family, weight and glyph on `::before`, so text inside the element keeps the text font.
+- The plugin's own admin and editor UI always uses Font Awesome 6 Free (`font-awesome-solid`), whatever the site uses.
+- The icon picker lists are generated: `npm run icons` reads each font's CSS and woff2. It keeps only the classes whose glyph exists in that weight, and one name per glyph. Never edit `assets/json/fa*-*.json` or `ui-icons.json` by hand.
+- For UI Icons, `--icons-font` is set to the display name (`UI Icons Rounded`), but the CSS font family is `uicons-rounded`. Anything that uses `var(--icons-font)` as a font family (the breadcrumb separator, for example) breaks (PB-153).
+
+## Other loaders in the same file
+
+- **Page loader.** `pds_loader_enabled()`, `pds_loader_migrate()`, `pds_loader_failsafe()` (inline CSS and a small script) and `pds_loader_template()` on `wp_body_open`. See [Optimizer and Spacing](Optimizer-and-Spacing#page-loader).
+- **Lightbox markup.** `inc/lightbox.php`, printed in the footer on every front-end page.
+- **Media library.** `wp_enqueue_media()` loads on the plugin's admin pages and on post and term screens, for the uploaders.
+- **Custom-field screens.** `pds_metabox_screen_assets()` loads the admin UI on post and term screens when Data Manager meta boxes exist.
+- **3D models.** The `.gltf` and `.glb` upload MIME types are added, with a fix for their detection.

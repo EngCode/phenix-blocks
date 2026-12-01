@@ -1,0 +1,76 @@
+# Editor Controls
+
+The blocks' editor UI is built from the React controls in `src/blocks/px-controls/`. Each block's `edit.js` imports them directly: the folder has no `index.js`, and webpack doesn't build it as a block. The props of every control, and the blocks that use it, are listed on the generated docs page **Developer → Editor controls**.
+
+## Shared editor globals
+
+Two scripts load before every block's editor script (see [Blocks](Blocks)):
+
+| Script | Global | What it holds |
+|---|---|---|
+| `src/blocks/pds-helpers.js` (`pds-blocks-logic`) | `window.PhenixBlocks` | `OptionsRenderer` (see [Renderer](Renderer)), the setters `setObject`, `set_value`, `set_flexbox` and `valueHandler`, `componentsBuilder` / `viewScript` (run Phenix components inside the canvas), `blockAccessibility`, `checkPalette` |
+| `src/blocks/pds-data-list.js` (`pds-blocks-data`) | `window.PhenixBlocks.dataLists` | The option lists: button and lightbox types, tags, container sizes, media options, query options, the colour palette, animations, effects, component sizes, size ranges, styles (z-index, positions, radius, display, support options, backgrounds, borders) and typography |
+
+The option sets read their lists from `PhenixBlocks.dataLists`. To add a choice to a select (a new radius size, say), add it to the list there, and check that the class exists in the CSS.
+
+## How a value reaches an attribute
+
+Controls hand a DOM element or a plain value to a setter. The setter writes it into the right attribute group:
+
+```js
+//===> In edit.js <===//
+const set_style = (target, screen) => PhenixBlocks.setObject(target, screen, 'style', false, attributes, setAttributes);
+const set_value = target => PhenixBlocks.set_value(target, attributes, setAttributes);
+
+<PaddingSet attributes={attributes} attrSetter={setAttributes} screen="-md" mainSetter={target => set_style(target, "")} />
+```
+
+- **`valueHandler(target)`** reads a control's value:
+  - a checkbox or radio gives its value, or `true` when the value is `"boolean"`;
+  - a multiple select gives an array, read from its wrapper's `data-value`;
+  - anything else gives `.value`.
+- **`setObject(target, screen, attr, name, …)`** writes `attributes[attr][name + (screen ? '-' + screen : '')]`. Names that start with `animation-` go into `attributes[attr].animation`.
+- **`set_flexbox`** does the same for `attributes.flexbox`, and maps `align-*` names to `align-<screen>`.
+- The responsive sets build the breakpoint into the name themselves (`pdt-md`, `gpx-lg`), so the key ends in the breakpoint. The [Renderer](Renderer) then writes it as a class (`pdt-md-20`).
+
+## Basic controls
+
+| Control | File | Notes |
+|---|---|---|
+| `PhenixInput`, `PhenixNumber`, `PhenixTextarea` | `input.js`, `number.js`, `textarea.js` | Phenix form controls. The input saves on blur |
+| `PhenixSelect` | `select.js` | Uses the advanced select from `phenix.js` (search, multiple values) |
+| `SelectFromData` | `select-data.js` | Loads its options from the REST API or the plugin's `/options` endpoint: post types, taxonomies, terms, menus, users, theme parts |
+| `OptionControl` | `switch.js` | Switch, checkbox, radio and button-checkbox |
+| `PxDropDown` | `dropdown.js` | The toolbar drop-downs |
+| `ScreensTabs` | `tabs.js` | Tabs that render one panel per breakpoint (`sm`, `md`, `lg`, `xl`) |
+| `PhenixIcons` | `icons.js` | The icon picker. It loads the per-weight list from `assets/json/` for the site's icon font (`icons-files.js` maps fonts to files) |
+| `PhenixColors`, `PhenixBackground` | `colors/text.js`, `colors/background.js` | Palette, theme colours, gradients, images and videos |
+| `FlexAlignment` | `alignment.js` | The flexbox alignment grid |
+| `SuggestionsUrl` | `dynamic-url.js` | Link suggestions |
+| `TemplateMeta` | `templates-meta.js`, `sets/template-meta.js` | Options a theme template part declares (see [Admin and Data](Admin-and-Data)) |
+
+## Option sets (`sets/`)
+
+Grouped panels built from the basic controls: `padding`, `margin`, `position`, `border`, `styles`, `typography`, `sizes`, `flexbox`, `grid`, `responsive`, `animations`, `effects`, `slider`, `template-meta`.
+
+- They take `attributes`, a setter (`mainSetter`), an optional `screen` and an `options` string that picks which parts to show (`options="size, align"`).
+- `sets/slider-swiper.js` and `GridSet` are not used by any block (cleanup: PB-176).
+- What each set does for users is on the docs site under **Editor → Block options**.
+
+## Styling the controls
+
+Inspector panels and the plugin's toolbar groups carry the `.pds-ui` class. Phenix component styles reach the editor shell only through `pds-phenix-ui.css`, which is scoped to `.pds-ui`; `phenix.css` is not loaded there. A control rendered outside a `.pds-ui` wrapper is unstyled. Wrap new panels:
+
+```jsx
+<PanelBody className="pds-ui" title={__("General Options", "pds-blocks")}>…</PanelBody>
+<ToolbarGroup className="pds-ui">…</ToolbarGroup>
+```
+
+Phase 3 of the v2 plan moves the basic controls to `@wordpress/components` (PB-105, PB-106, PB-107). The advanced select stays Phenix-based.
+
+## Writing a control
+
+1. Put it in `src/blocks/px-controls/` as a function component with a default export.
+2. Call `onChange` with the DOM element (so `valueHandler` can read the name and value) or with a plain value, and let the block's setter write the attribute.
+3. Use Phenix classes for the look, and render it inside a `.pds-ui` panel.
+4. Run `npm run docs:ref`. The **Editor controls** page lists the new control, and `docs:check` fails until it is there.

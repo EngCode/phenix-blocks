@@ -16,7 +16,7 @@ The layout drop-down then has screen tabs with:
 |---|---|
 | **Flexbox Alignment** | the alignment classes (`align-center-x`, `align-between` …), per screen |
 | **Self Align** (on a column) | `align-self-start`, `-center`, `-end`, per screen |
-| **Gap-X Space**, **Gap-Y Space** (0–50 in steps of 5) | `gpx-20`, `gpy-md-30` … on the inner wrapper |
+| **Gap-X Space**, **Gap-Y Space** (0–50 in steps of 5) | `gpx-20`, `gpy-md-30` … on the inner wrapper. There is no CSS for 5 (`gpx-5`): use 0 or 10 and up (PB-230) |
 | **Gap Y fix** | `gpy-fix` |
 | **Reverse**, **Stacked**, **Nowrap** | `flow-reverse`, `flow-columns`, `flow-nowrap`, per screen |
 | **Equal Cols.** | the children share the width; **Columns Number** sets how many per row (`row-cols-3` …) |

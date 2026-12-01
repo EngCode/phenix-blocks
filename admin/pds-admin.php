@@ -265,9 +265,9 @@
 					return is_array($param);
 				},
 			]),
-            //===> Reading Permission <===//
+            //===> Reading Permission (the block editor reads it) <===//
             "read_prem"  => function () {
-                return is_user_logged_in();
+                return current_user_can('edit_posts');
             },
             //===> Editing Permission <===//
             "write_prem" => function () {
@@ -292,6 +292,9 @@
                         $core_blocks[$option_name] = get_option($option_name);
                     }
 
+                    //===> The Google Fonts key is for admins only <===//
+                    if ($option_name === 'pds_gfonts_api_key' && !current_user_can('manage_options')) { continue; }
+
                     //===> Options with API Enabled <===// 
                     if ($option_api) {
                         $current_options[$option_name] = get_option($option_name);
@@ -310,21 +313,25 @@
                 $params = $request->get_params();
 
                 //===> Set Response Data <===//
-                $response['data'] = $params;
+                $response = array();
                 $response['response'] = 'Success Data has been Set.';
 
+                //===> Only the Plugin's Own Options (with API enabled) can be Saved <===//
+                $allowed = array();
+                foreach (get_pds_options_list() as $option) {
+                    if (!empty($option[2])) { $allowed[] = $option[0]; }
+                }
+
                 //===> Update Options <===//
-                foreach ($response['data'] as $option => $value) {
-                    //===> for Core Blocks Options <===//
-                    if ($option == "pds_core") {
-                        foreach ($option as $block => $value) {
-                            update_option($block, $value);
-                        }
-                    }
-                    //===> for Other Options <===//
-                    else {
+                $response['data'] = array();
+                $response['skipped'] = array();
+                foreach ($params as $option => $value) {
+                    if (in_array($option, $allowed, true)) {
                         update_option($option, $value);
-                    } 
+                        $response['data'][$option] = $value;
+                    } else {
+                        $response['skipped'][] = $option;
+                    }
                 }
 
                 //===> Return Success <===//

@@ -24,8 +24,10 @@ if (!function_exists('pds_add_api')) :
           **** write_prem
         <===*/
 
-        //=> write_prem : is_user_logged_in, {Only logged in users can access this endpoint}.
-        //=> write_prem : __return_true, {Everyone can access this endpoint}.
+        //=> read_prem  : who can read (GET); falls back to write_prem when it's not set.
+        //=> write_prem : who can write (POST/PUT/PATCH).
+        //=> Example: is_user_logged_in (logged-in users), __return_true (everyone).
+        $read_prem = isset($options['read_prem']) ? $options['read_prem'] : $options['write_prem'];
 
         //===> Register Options <===//
         register_rest_route('pds-blocks/v2', $options['api_slug'], array(
@@ -34,7 +36,7 @@ if (!function_exists('pds_add_api')) :
                 'methods'  => WP_REST_Server::READABLE,
                 'callback' => $options['get_method'],
                 //====> Set Access Permission <====//
-                'permission_callback' => $options['write_prem'],
+                'permission_callback' => $read_prem,
                 
             ),
             //===> [Creating] Mode <===//

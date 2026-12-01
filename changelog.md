@@ -5,6 +5,17 @@ All notable changes to Phenix Blocks will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.5.12] — 2026-12-01
+
+Security and bug-fix release for the 1.5 line, taken from the 2.0 work. No new requirements.
+
+### Security
+- The `/options` REST endpoint saved every parameter as an option, so any option of the site (such as `siteurl` or `default_role`) could be changed through it. It still needed an admin with a valid nonce, but now only the plugin's own options (the API-enabled entries of `get_pds_options_list()`) are saved; other names are skipped and listed in the response (PB-214).
+
+### Fixed
+- `pds_add_api()` uses `read_prem` for reading (PB-212); before, reading used `write_prem` and `read_prem` was ignored. Without `read_prem`, `write_prem` is still used. The `/options` endpoint can now be read by users who can edit posts, so the editor's data selects, icon picker and Query / Taxonomies / Users / Theme Part blocks load their lists for editors and authors (they got 403 before); the Google Fonts API key is only returned to admins.
+- Contact Form 7 `tax-{taxonomy}` selects are filled with the taxonomy's terms (PB-213); before, they were detected and left empty. `taxonomy-{taxonomy}` still works. Dynamic names must start with their prefix, a missing post type or taxonomy leaves the field as it is, and `pds-country` no longer fails when the countries list is empty.
+
 ## [1.5.11] — 2026-12-01
 
 Bug-fix release for the 1.5 line, taken from the 2.0 work. No new requirements.

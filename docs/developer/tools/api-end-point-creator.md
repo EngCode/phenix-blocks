@@ -15,8 +15,8 @@ pds_add_api(array(
     'api_props'  => array(),             // "args" of the write routes (validation, sanitising)
     'get_method' => 'my_data_get',       // GET
     'set_method' => 'my_data_set',       // POST, PUT, PATCH
-    'read_prem'  => '__return_true',     // see the note below
-    'write_prem' => 'my_data_can_write', // permission for every method
+    'read_prem'  => '__return_true',     // permission for GET
+    'write_prem' => 'my_data_can_write', // permission for POST, PUT, PATCH
 ));
 ```
 
@@ -26,14 +26,10 @@ pds_add_api(array(
 | `api_props` | the `args` of the POST/PUT/PATCH routes |
 | `get_method` | callback for GET (`WP_REST_Server::READABLE`) |
 | `set_method` | callback for POST, PUT and PATCH |
-| `write_prem` | `permission_callback` of **all** routes, reading included |
-| `read_prem` | accepted, but not used |
+| `read_prem` | `permission_callback` of the GET route; when it's left out, `write_prem` is used |
+| `write_prem` | `permission_callback` of the POST, PUT and PATCH routes |
 
-::: warning Known issue
-Reading uses `write_prem`, not `read_prem`, so a public read endpoint needs a separate `register_rest_route()` call. Make `write_prem` check a capability and the REST nonce (`X-WP-Nonce`), as the plugin's own `/options` route does.
-
-Tracked as PB-212.
-:::
+Make `write_prem` check a capability and the REST nonce (`X-WP-Nonce`), as the plugin's own `/options` route does. Before 2.0.0-alpha.2 (and 1.5.12), `read_prem` was ignored and reading used `write_prem`.
 
 ## Example
 
@@ -63,8 +59,7 @@ await wp.apiFetch({ path: '/pds-blocks/v2/my-data', method: 'POST', data: { valu
 
 `/wp-json/pds-blocks/v2/options` is built with `pds_add_api()` in `admin/pds-admin.php`:
 
-- **GET** returns every option of the [options list](/developer/options) that is marked for the API.
-- **POST** saves each parameter of the request as an option.
-- Both need `manage_options` and a valid REST nonce.
+- **GET** returns every option of the [options list](/developer/options) that is marked for the API. It needs `edit_posts` (the block editor reads it, so editors and authors can); `pds_gfonts_api_key` is left out for users without `manage_options`.
+- **POST** saves the request's parameters that are options of that list; any other name is skipped and listed in the response's `skipped` array. It needs `manage_options` and a valid REST nonce.
 
 The editor controls and the Design System / Data Manager pages read and save their settings through it.

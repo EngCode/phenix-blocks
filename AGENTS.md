@@ -374,8 +374,10 @@ Phenix-styled control exists.
   `assets/json/default-options.json` (once per request). There is no CDN option; all
   Phenix assets load from the plugin. Only country flag images still come from the
   `pdb-assets` repo on jsDelivr (they are not bundled).
-- **REST:** `/wp-json/pds-blocks/v2/options` is registered with `pds_add_api()`; writes
-  require `manage_options` and a valid `X-WP-Nonce`.
+- **REST:** `/wp-json/pds-blocks/v2/options` is registered with `pds_add_api()`; reads
+  need `edit_posts` (the editor uses it; the Google Fonts key is admin-only); writes need
+  `manage_options` and a valid `X-WP-Nonce` and only save the API-enabled options of
+  `get_pds_options_list()`.
 - **Data Manager:** `admin/data-collection.php` includes the panels for post types,
   taxonomies, menu locations, meta boxes, block patterns and import/export.
 - **Public helper APIs:** `pds_add_api()`, `pds_add_admin_page()`,

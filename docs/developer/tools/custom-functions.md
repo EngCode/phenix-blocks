@@ -50,17 +50,15 @@ With Contact Form 7 active, a select (or checkbox/radio) field gets its options 
 
 | Field name | Options |
 |---|---|
-| `cpt-{post_type}` | the titles of every post of that type, such as `cpt-services` |
+| `cpt-{post_type}` | the titles of every published post of that type, such as `cpt-services` |
 | `cpt-current` | the posts of the current post's type |
+| `tax-{taxonomy}` | the names of every term of that taxonomy, empty ones included, such as `tax-category` (`taxonomy-{taxonomy}` works too) |
 | `pds-country` | every country from the [countries list](./countries-list-api) (value: code, label: name) |
 
 ```
 [select cpt-services "Choose a service"]
+[select tax-category]
 [select pds-country]
 ```
 
-::: warning Known issue
-A `tax-{taxonomy}` field is detected but never filled: the code then looks for `taxonomy-` names and reads a term `label` that doesn't exist. Taxonomy selects don't work yet.
-
-Tracked as PB-213.
-:::
+The name must start with the prefix. Options written in the tag (such as `"Choose a service"`) come first. A name whose post type or taxonomy doesn't exist is left as it is. Taxonomy selects work from 2.0.0-alpha.2 and 1.5.12.

@@ -248,69 +248,51 @@ endif;
 
 //===> Add Dynamic Options to CF7 Dropdowns <===//
 if (!function_exists('pds_cf7_dd_options')):
-    function pds_cf7_dd_options($form_control, $unused ) {
-        //===> Check if its Post Type or Taxonomy Field <===//
-        $cpt_cpt = str_contains($form_control['name'], "cpt-");
-        $tax_cpt = str_contains($form_control['name'], "tax-");
-        $custom_ops = str_contains($form_control['name'], "pds-");
+    /**
+     * Fill CF7 select/checkbox/radio fields named cpt-{type}, cpt-current, tax-{taxonomy} or pds-country.
+     * @since Phenix Blocks 1.0
+     * @return array
+    */
+    function pds_cf7_dd_options($form_control, $unused) {
+        $name = (string) $form_control['name'];
+        $values = null;
+        $labels = array();
 
-        //===> Check if the name matches custom or dynamic options <===//
-        if ($cpt_cpt ||  $tax_cpt || $custom_ops) {
-            //===> Add a Post Type Options <===//
-            if (str_contains($form_control['name'], "cpt-")) {
-                //===> Get the Current Post Type Within a Post <===//
-                $post_type = str_replace("cpt-", "", $form_control['name']);
-    
-                //===> Get Current Post Type <===//
-                if ($form_control['name'] === "cpt-current") {
-                    if (isset($post) && $post->ID) {
-                        $post_type = get_post_type($post->ID);
-                    } else {
-                        $post_type = get_post_type();
-                    }
-                }
-    
-                /*==== Query Data =====*/
-                $the_query = new WP_Query(array('post_type' => $post_type, 'posts_per_page' => -1));
-                //==== Start Query =====//
-                if ($the_query->have_posts()) :
-                    //===> Get the First Post <===//
-                    while ($the_query->have_posts()): $the_query->the_post();
-                        $form_control['raw_values'][] = get_the_title();
-                        $form_control['labels'][] = get_the_title();
-                    endwhile;
-                    //==== RESET Query =====//
-                    wp_reset_postdata();
-                endif;
-            }
-    
-            //===> Add the Options to the "pickup-location" <===//
-            else if (str_contains($form_control['name'], "taxonomy-")) {
-                //===> Add the Locations to the Options <===//
-                $taxonomies_terms = get_categories(array('taxonomy' => str_replace("taxonomy-", "", $form_control['name']), 'hide_empty' => false));
-    
-                if (!empty($taxonomies_terms)) {
-                    //===> Loop Through Categories <===//
-                    foreach ($taxonomies_terms as $term) :
-                        $form_control['labels'][] = $term->label;
-                        $form_control['raw_values'][] = $term->name;
-                    endforeach;
-                }
-            }
-    
-            //===> Create Countries Select <===//
-            else if ($form_control['name'] === "pds-country") {
-                //====> Get Countries JSON <====//
-                $countries_list = get_option("countries_list");
-    
-                //====> Loop through the JSON Object <====//
-                foreach ($countries_list as $country) {
-                    $form_control['raw_values'][] = $country['code'];
-                    $form_control['labels'][] = $country['name'];
-                }
-            }
-    
-            //===> Pass the Options to CF7 <===//
+        //===> Post Type Options <===//
+        if (strpos($name, 'cpt-') === 0) {
+            $post_type = $name === 'cpt-current' ? get_post_type() : substr($name, 4);
+            if (!$post_type || !post_type_exists($post_type)) { return $form_control; }
+
+            $values = get_posts(array('post_type' => $post_type, 'posts_per_page' => -1, 'fields' => 'ids'));
+            $values = array_map('get_the_title', $values);
+            $labels = $values;
+        }
+
+        //===> Taxonomy Options (taxonomy- is the old prefix) <===//
+        else if (strpos($name, 'tax-') === 0 || strpos($name, 'taxonomy-') === 0) {
+            $taxonomy = substr($name, strpos($name, '-') + 1);
+            if (!taxonomy_exists($taxonomy)) { return $form_control; }
+
+            $terms = get_terms(array('taxonomy' => $taxonomy, 'hide_empty' => false));
+            if (is_wp_error($terms)) { return $form_control; }
+
+            $values = wp_list_pluck($terms, 'name');
+            $labels = $values;
+        }
+
+        //===> Countries Options <===//
+        else if ($name === 'pds-country') {
+            $countries_list = get_option('countries_list');
+            if (empty($countries_list) || !is_array($countries_list)) { return $form_control; }
+
+            $values = array_values(wp_list_pluck($countries_list, 'code'));
+            $labels = array_values(wp_list_pluck($countries_list, 'name'));
+        }
+
+        //===> Pass the Options to CF7 <===//
+        if ($values !== null && class_exists('WPCF7_Pipes')) {
+            $form_control['raw_values'] = array_merge((array) $form_control['raw_values'], $values);
+            $form_control['labels'] = array_merge((array) $form_control['labels'], $labels);
             $pipes = new WPCF7_Pipes($form_control['raw_values']);
             $form_control['values'] = $pipes->collect_befores();
             $form_control['pipes'] = $pipes;

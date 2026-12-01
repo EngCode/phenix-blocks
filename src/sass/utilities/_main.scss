@@ -149,8 +149,8 @@
     }
 }
 
-/*=== Tooltips ===*/
-[class*="tooltip"] {
+/*=== Tooltips: only the tooltip classes, not every class that contains "tooltip" ===*/
+.tooltip, .tooltip-top, .tooltip-bottom {
     position: relative;
     --title-content: attr(data-title);
     &::after {

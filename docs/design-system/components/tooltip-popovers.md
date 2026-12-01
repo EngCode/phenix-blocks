@@ -19,8 +19,4 @@ Phenix has CSS-only tooltips: a small dark label that fades in above or below an
 - The label is drawn in the element's `::after`, so it can't be used on elements that already use `::after` (for example the [breadcrumb](/design-system/components/breadcrumb) items) or on elements that can't have one, such as `<img>` and `<input>`.
 - The label doesn't wrap lines, uses the secondary font at 12px, and is white on 75% black.
 
-::: warning Matches any "tooltip" class
-The base rule targets `[class*="tooltip"]`: any element whose class contains the word "tooltip" (for example a third-party `my-tooltip-box`) gets `position: relative` and an empty hidden `::after`.
-
-Tracked as PB-169.
-:::
+- Only `.tooltip`, `.tooltip-top` and `.tooltip-bottom` get `position: relative` and the label. Other classes that contain the word, such as a third-party `my-tooltip-box`, are left alone.

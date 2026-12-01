@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `img.ratio-16x14` had `aspect-ratio: 716 / 14`; it is now `16 / 14`. (v2 a1cd04b0, PB-159)
 - Button breakpoint sizes are written smallest first (sm, md, lg, xl), so the widest matching one wins: `small-md large-lg` is now large from 1200px. (v2 54abb716, PB-152)
 - Rating: a starting `value` lights that many stars; `value="3"` lit four. (v2 54abb716, PB-168)
+- Tooltips: the base rule targets `.tooltip`, `.tooltip-top` and `.tooltip-bottom` only; `[class*="tooltip"]` also hit other plugins' classes. (v2 fc3191fe, PB-169)
 - Editor: the slider preview uses `row-cols-lg-*` / `row-cols-xl-*` for the large and xLarge slide counts. (v2 54abb716, PB-148)
 
 ## [1.5.14] — 2026-12-01

@@ -558,8 +558,8 @@ window.PhenixBlocks = {
                     //===> Contain the Slides in One Line <====//
                     row.classList.add('flow-nowrap');
                     if (element.getAttribute('data-md')) row.classList.add(`row-cols-md-${element.getAttribute('data-md')}`);
-                    if (element.getAttribute('data-lg')) row.classList.add(`row-cols-md-${element.getAttribute('data-lg')}`);
-                    if (element.getAttribute('data-xl')) row.classList.add(`row-cols-md-${element.getAttribute('data-xl')}`);
+                    if (element.getAttribute('data-lg')) row.classList.add(`row-cols-lg-${element.getAttribute('data-lg')}`);
+                    if (element.getAttribute('data-xl')) row.classList.add(`row-cols-xl-${element.getAttribute('data-xl')}`);
                 }
 
                 slider_cols_fixer(element);

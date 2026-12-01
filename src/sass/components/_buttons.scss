@@ -104,14 +104,10 @@
     /*===== Button Sizes  ===*/
     @include make_button_sizes();
 
-    /*==== xLarge Screen ====*/
-    @include xlarge(){
-        @include make_button_sizes('-xl');
-    };
-
-    /*==== Large Screen ====*/
-    @include large(){
-        @include make_button_sizes('-lg');
+    /*==== Breakpoint Sizes: smallest first, so the widest matching breakpoint wins (min-width queries) ====*/
+    /*==== Small Screen ====*/
+    @include small(){
+        @include make_button_sizes('-sm');
     };
 
     /*==== Medium Screen ====*/
@@ -119,9 +115,14 @@
         @include make_button_sizes('-md');
     };
 
-    /*==== Medium Screen ====*/
-    @include small(){
-        @include make_button_sizes('-sm');
+    /*==== Large Screen ====*/
+    @include large(){
+        @include make_button_sizes('-lg');
+    };
+
+    /*==== xLarge Screen ====*/
+    @include xlarge(){
+        @include make_button_sizes('-xl');
     };
 
     /*===== Icons for Button ===*/

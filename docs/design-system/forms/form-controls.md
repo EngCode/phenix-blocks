@@ -129,11 +129,7 @@ Classes on a wrapper that change all the controls inside:
 </div>
 ```
 
-::: warning Known issue
-A starting `value` shows one star too many (`value="3"` lights four).
-
-Tracked as PB-168.
-:::
+A starting `value` lights that many stars (`value="3"` lights three).
 
 ## CSS variables
 

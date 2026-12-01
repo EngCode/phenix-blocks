@@ -531,8 +531,8 @@ Before saying a change is done:
 ## 14. Documentation sources
 
 - `docs/` — the docs (VitePress, published to GitHub Pages by `.github/workflows/docs.yml` from
-  `v2.0.0-alpha` and `main`). Pages marked `status: unverified` were imported from the maintainer's
-  posts and still have to be checked against the code. Generated parts sit between
+  `v2.0.0-alpha` and `main`). Every page has been checked against the code (`verified:` date in its front matter);
+  `docs:check` fails on a page still marked `status: unverified`. Generated parts sit between
   `<!-- generated:start -->` and `<!-- generated:end -->`; never edit them by hand, run
   `npm run docs:ref`. Everything below `<!-- hand-written … -->` is written by people.
 - **Rule:** a change that adds or alters a block, option, hook or editor control updates its

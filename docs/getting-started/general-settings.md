@@ -1,49 +1,45 @@
 ---
 title: "General Settings"
-status: unverified
+verified: 2026-12-01
 source: https://phenix-projects.test/blog/blocks-docs/general-settings/
 source_modified: 2025-01-10
 ---
 
 # General Settings
 
-::: warning Unverified
-Imported from the original docs post [General Settings](https://phenix-projects.test/blog/blocks-docs/general-settings/) (last modified 2025-01-10). Check it against the current code before relying on it.
-:::
+The plugin's settings are under **Design System** in the dashboard menu, in two tabs: **Design Fonts** and **Optimization**. The content tools (post types, taxonomies, meta boxes, patterns, import/export) are under **Design System → Data Manager**, described in [Editor → Data Manager](/editor/data-manager/custom-post-types).
 
-the First thing you want to do after you installed a new theme is probably, change the main settings of the design system and in this page, we will explain Phenix Blocks General Settings and to change this from the Dashboard Menu Go to Phenix Blocks
-
-![General Settings](/images/2025/01/01-png.avif)
+![Design System](/images/2025/01/01-png.avif)
 
 ## Design Fonts
 
-from this tab you can change the theme Primary and Secondary fonts for Both LTR languages and RTL languages each with its own font if needed, and you can select a Google Font from the list,
+- **Primary Font** (headings), **Secondary Font** (body text) and **Style Font** (special cases), each with its own choice for RTL languages. The lists have the fonts bundled with the plugin and, with **Enable Google Fonts** on, the Google Fonts catalogue; the long lists can be searched.
+- **Icons Font**: Font Awesome 5, 6 or 7 (free), UI Icons Rounded or Straight, or none. Front-end icons use this font; the editor's own interface always uses Font Awesome.
 
-and you can switch between Font-Awesome icons version for all font-icons used across the theme elements. alongside the Admin Dashboard Style to disable if you do not like it.
+The choices set the `--primary-font`, `--secondary-font`, `--style-font` and `--icons-font` variables (see [CSS Customize](/design-system/getting-started/css-customize)).
 
-![General Settings](/images/2025/01/design-fonts-png.avif)
+![Design Fonts](/images/2025/01/design-fonts-png.avif)
 
-## Phenix Blocks
+## Optimization
 
-in this tab you can Enable or Disable any of the Editor blocks, which you as user won’t need to but you might need it if you’re a developer to test out your stuff.
+- **Core Optimization:** Remove jQuery, Header Optimizer, GB Blocks Optimizer (core block styles), Remove Core Layout Styles, Clean Comments CSS.
+- **Plugins Optimization:** Contact Form 7, Newsletter CSS, and Enable WooCommerce with WooCommerce JS / CSS (WooCommerce options work only when WooCommerce is active).
+- **Updates:** "Include pre-releases (alpha, beta)" and **Check for updates now**. Updates come from the plugin's GitHub releases.
+- **Loading Screen:** **Enable Loading Screen**, then an image or your own code, text, size, background and a progress bar, with a live preview. See [Page Loader](/design-system/helpers/page-loader).
+- **Other Options:** post excerpt length.
+- **Image Sizes:** which sizes are generated on upload, **Generate all image sizes**, and **Keep large originals as uploaded**.
 
-![General Settings](/images/2025/01/blocks-list-png.avif)
+![Optimization](/images/2025/01/optimization-png.avif)
 
-## Optimizations
+The v1 "Phenix Blocks" tab (turning blocks on or off) and the "Admin UI Style" option are gone in v2: hide blocks in the editor with **Preferences → Blocks**.
 
-in this tab you can Enable or Disable the Performance method that comes with Phenix Blocks, if you are using some other plugin to do the same and more,
+## Menus
 
-and you can customize the loading screen of your website, with replacing the loading image, or inserting your own spinner code.
+Themes made with Phenix come with menus for their menu locations. Edit them under **Appearance → Menus**:
 
-![General Settings](/images/2025/01/optimization-png.avif)
+1. Select the menu to edit, or create one.
+2. Add pages, posts or custom links.
+3. Drag the items to sort or nest them; click an item to edit it.
+4. Choose the menu's location (each location is described by the theme). More locations can be added in [Data Manager → Menu Locations](/editor/data-manager/custom-menu-locations).
 
-## Classic Menus
-
-most of the Theme comes with pre-built content and dynamic Menu’s for it, in order to Customize your menu items and links you can do this by going to Appearance ⇒ Menusand from there you can edit your current menus in your new theme follow these instructions on the next image:
-
-1.  Select the Menu to Edit or Create a New one
-2.  Select a New Link to add to the Menu.
-3.  Drag/Drop to Sort your menu items or click on the item to edit it.
-4.  Select Where this Menu should show usually each Menu Location is described.
-
-![General Settings](/images/2025/01/05-menus-png.avif)
+![Menus](/images/2025/01/05-menus-png.avif)

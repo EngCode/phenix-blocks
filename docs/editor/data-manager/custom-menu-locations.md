@@ -1,18 +1,14 @@
 ---
 title: "Custom Menu Locations"
-status: unverified
+verified: 2026-12-01
 source: https://phenix-projects.test/blog/blocks-docs/custom-menu-locations/
 source_modified: 2025-01-10
 ---
 
 # Custom Menu Locations
 
-::: warning Unverified
-Imported from the original docs post [Custom Menu Locations](https://phenix-projects.test/blog/blocks-docs/custom-menu-locations/) (last modified 2025-01-10). Check it against the current code before relying on it.
-:::
+**Data Manager → Menu Locations** adds menu locations to the theme (`register_nav_menus()`), for classic menus and the [Navigation block](/blocks/navigation).
 
-## Menu Locations
+Each location has a **Location Name** (the key, such as `footer-links`) and a **Location Title** (shown under Appearance → Menus). Assign a menu to it there, then pick the location in the Navigation block.
 
-in the Menu Locations tab of the Data Collection tools you can create new menu locations for the Classic Dynamic Menu’s and the PDS Menu Block to create new dynamic responsive menus.
-
-![Custom Menu Locations](/images/2025/01/mensx-png.avif)
+![Menu locations](/images/2025/01/mensx-png.avif)

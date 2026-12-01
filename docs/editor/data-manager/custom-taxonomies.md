@@ -1,20 +1,27 @@
 ---
 title: "Custom Taxonomies"
-status: unverified
+verified: 2026-12-01
 source: https://phenix-projects.test/blog/blocks-docs/custom-taxonomies/
 source_modified: 2025-01-10
 ---
 
 # Custom Taxonomies
 
-::: warning Unverified
-Imported from the original docs post [Custom Taxonomies](https://phenix-projects.test/blog/blocks-docs/custom-taxonomies/) (last modified 2025-01-10). Check it against the current code before relying on it.
-:::
+**Data Manager → Taxonomies** creates ways to group content: categories for a post type, countries, business sectors, service types …
 
-in the Taxonomies tab you can create and edit any Type of Categorizing Data Types, like categories for the blog, or any other kind of categories like countries or Business sectors, Service types etc.,
+![Taxonomies](/images/2025/01/taxonomies.avif)
 
-![Custom Taxonomies](/images/2025/01/taxonomies.avif)
+| Field | What it sets |
+|---|---|
+| **Name** | the taxonomy key (lower case, no spaces) |
+| **Label** / **singular Label** | the plural and singular names |
+| **Singular** | the singular key |
+| **Post Types** | the content types it applies to |
+| **Is Hierarchical ?** | parent/child terms like categories; off for tags |
+| **Enable once added ?** | register it right away |
 
-when you create, a new Taxonomy do not forget to edit the post-types that assigned to it, to also add the Taxonomy in the Post-Types.
+Also tick the new taxonomy under **Taxonomies** in the post type, so the editor shows it for that type.
 
-![Custom Taxonomies](/images/2025/01/taxonomies-add-png.avif)
+![Add a taxonomy](/images/2025/01/taxonomies-add-png.avif)
+
+Taxonomies can be exported and imported as JSON. For developers: `pds_tax_create()`.

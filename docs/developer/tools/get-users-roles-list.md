@@ -1,30 +1,22 @@
 ---
 title: "Get Users Roles"
-status: unverified
+verified: 2026-12-01
 source: https://phenix-projects.test/blog/blocks-docs/get-users-roles-list/
 source_modified: 2025-01-10
 ---
 
-# Get Users Roles
+# Users Roles List
 
-::: warning Unverified
-Imported from the original docs post [Get Users Roles](https://phenix-projects.test/blog/blocks-docs/get-users-roles-list/) (last modified 2025-01-10). Check it against the current code before relying on it.
-:::
-
-## Get Users Roles List
-
-a shortcut function to get the registered user’s rules, if you’re running a membership system in your theme.
+The plugin copies the site's user roles into the `users_roles` option, so themes and editor controls can list them without loading `WP_Roles`. `pds_users_roles_register()` refreshes it on every `init` (WordPress writes the option only when the roles changed).
 
 ```php
-<?php
-//===> Get List of the Registered Rules <===//
-$users_roles = get_option("pds_users");
+$roles = get_option('users_roles');
 
-//===> Output Example <===//
-array {
-  ["administrator"] => array {
-    ["name"]=>string
-    ["capabilities"]=>array
-  }
+foreach ($roles as $slug => $role) {
+    echo esc_html($slug . ': ' . translate_user_role($role['name']));
 }
 ```
+
+Each entry is keyed by the role slug (`administrator`, `editor`, `author` …) and holds the role's `name` and its `capabilities` array, as in `$wp_roles->roles`. The option is also returned by the [options endpoint](./api-end-point-creator#the-plugin-s-own-endpoint).
+
+The original post named the option `pds_users`; the option is `users_roles`.

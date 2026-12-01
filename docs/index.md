@@ -28,5 +28,5 @@ features:
 ---
 
 ::: info About these docs
-These docs are being rebuilt for v2 (task PB-127). Pages marked **Unverified** were imported from the original docs posts and still have to be checked against the code. [Pages to write](/todo) lists the topics that only existed as titles.
+These docs were rebuilt for v2 and checked against the code (task PB-127). Reference parts are generated from the code by `npm run docs:ref`; the date at the top of each page says when it was last checked. [Pages to write](/todo) lists the topics that only existed as titles.
 :::

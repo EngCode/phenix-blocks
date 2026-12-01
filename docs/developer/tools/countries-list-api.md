@@ -1,40 +1,41 @@
 ---
 title: "Countries API"
-status: unverified
+verified: 2026-12-01
 source: https://phenix-projects.test/blog/blocks-docs/countries-list-api/
 source_modified: 2025-01-10
 ---
 
-# Countries API
+# Countries List
 
-::: warning Unverified
-Imported from the original docs post [Countries API](https://phenix-projects.test/blog/blocks-docs/countries-list-api/) (last modified 2025-01-10). Check it against the current code before relying on it.
-:::
+The plugin keeps a list of countries, with their dial codes, capitals and flag images, in the `countries_list` option, for themes and forms.
 
-## Countries List API
+- `pds_countries_register()` builds the list from the bundled `assets/json/countries.json` and `countries-phones.json`. It runs when the plugin is activated, and only if the option is empty.
+- Flag images are not bundled: their URLs point to the `pdb-assets` repository on jsDelivr.
+- The option is also returned by the [options endpoint](./api-end-point-creator#the-plugin-s-own-endpoint).
 
-Phenix Blocks comes with a countries api with their flags and information’s for Developers to use in Theme Development and you can use it like this:
-
-```
-<?php
-//===> Register the Countries in Options (One Time Only) <====//
-if (!get_option("countries_list") && function_exist("pds_countries_register")) {
+```php
+//===> Build the list if it's missing (for example on a site where the plugin was activated before) <===//
+if (!get_option('countries_list') && function_exists('pds_countries_register')) {
     pds_countries_register();
 }
 
-//===> Get Countires List <===//
-$countris_list = get_option("countries_list");
-
-//===> Output Example <====//
-array(
-    ["CountryCode"] => array {
-        ["iso"]  => boolean
-        ["name"] => string
-        ["code"] => string
-        ["dial_code"] => string
-        ["capital"] => string
-        ["flag"] => string(URL)
-        ["flag_1x1"] => string(URL)
-    }
-);
+$countries = get_option('countries_list');
+echo esc_html($countries['eg']['name']);      // Egypt
+echo esc_html($countries['eg']['dial_code']); // +20
 ```
+
+Each entry is keyed by the lower-case country code:
+
+| Key | Value |
+|---|---|
+| `iso` | from `countries.json` |
+| `name` | country name |
+| `code` | ISO 3166-1 alpha-2 code |
+| `dial_code` | phone prefix, such as `+20` (empty if unknown) |
+| `capital` | capital city (the country name if unknown) |
+| `flag` | 4×3 flag image URL |
+| `flag_1x1` | square flag image URL |
+
+## In Contact Form 7
+
+A Contact Form 7 select named `pds-country` gets every country as an option. See [Custom Functions](./custom-functions#contact-form-7-dynamic-selects).

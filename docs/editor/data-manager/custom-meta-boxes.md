@@ -1,20 +1,22 @@
 ---
 title: "Custom Meta-Fields"
-status: unverified
+verified: 2026-12-01
 source: https://phenix-projects.test/blog/blocks-docs/custom-meta-boxes/
 source_modified: 2025-01-10
 ---
 
-# Custom Meta-Fields
+# Custom Meta Fields
 
-::: warning Unverified
-Imported from the original docs post [Custom Meta-Fields](https://phenix-projects.test/blog/blocks-docs/custom-meta-boxes/) (last modified 2025-01-10). Check it against the current code before relying on it.
-:::
+**Data Manager → Meta Boxes** adds custom fields to posts or taxonomy terms: an icon for each category, features for a service, a price, a date …
 
-## Custom Meta-Boxes
+![Meta fields](/images/2025/01/metafields-png.avif)
 
-in Custom Meta-boxes Tool, you can create custom dynamic properties for your content type, like adding a custom Media field in a Categories to upload icons, or to create Features for services etc., which can be used in filtering this content type and search through it with these custom properties.
+A meta box is a group of fields:
 
-![Custom Meta-Fields](/images/2025/01/metafields-png.avif)
+- **Group Title** and **Group Name/Key**.
+- **Data Location**: **Post Type** (the fields show in the post editor) or **Taxonomy** (on the term add/edit screens), and the types or taxonomies it applies to.
+- **Fields**, each with a **Name** (the meta key), a **Label** and a **Data Type**: Text, Date, Time, Email, Numbers, Textarea, Select, Multi-Select, Media File, Radio button, Checkbox or Switch button. Code can also create a repeater field.
 
-![Custom Meta-Fields](/images/2025/01/metafields-add-png.avif)
+![Add a meta box](/images/2025/01/metafields-add-png.avif)
+
+The values are stored as normal post or term meta under the field name, so they can be read with `get_post_meta()` / `get_term_meta()`, shown by Query blocks and theme parts, and used for filtering. Meta boxes can be exported and imported as JSON. For developers: `pds_metabox_create()`.

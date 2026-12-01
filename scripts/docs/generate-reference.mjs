@@ -185,6 +185,15 @@ for (const page of utilities) writeGenerated(page.page, page.title, page.generat
 
 //====> Block pages need hand-written usage notes (--check) <====//
 if (check) {
+    //====> Every page has been checked against the code (PB-127): none may be marked unverified again <====//
+    const pages = (dir) => fs.readdirSync(dir, {withFileTypes: true}).flatMap(entry => {
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) return entry.name.startsWith('.') ? [] : pages(full);
+        return entry.name.endsWith('.md') ? [full] : [];
+    });
+    for (const file of pages(docs).sort()) {
+        if (/^status: unverified$/m.test(fs.readFileSync(file, 'utf8'))) problems.push(`unverified page: ${path.relative(root, file).replace(/\\/g, '/')}`);
+    }
     for (const block of blocks) {
         const file = path.join(docs, 'blocks', `${block.folder}.md`);
         if (!fs.existsSync(file)) continue;

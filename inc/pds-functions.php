@@ -24,7 +24,7 @@ if (!defined('ABSPATH')) : die('You are not allowed to call this page directly.'
 /*====> Pagination <====*/
 if (!function_exists('pagination')) :
 	/**
-	 * WP Filters.
+	 * Print pagination buttons for a WP_Query with paginate_links()
 	 * @since Phenix WP 1.0
 	 * @return void
 	 * 
@@ -98,6 +98,7 @@ endif;
 //===> Get Patterns <===//
 if (!function_exists('pds_get_patterns')) :
 	/**
+	 * Every registered block pattern, as arrays
 	 * @since Phenix WP 1.0
 	 * @return void
 	*/
@@ -198,6 +199,7 @@ endif;
 //===> Get Templates Parts Select <===//
 if (!function_exists('pds_get_theme_parts_select')) :
 	/**
+	 * Template parts of the active theme as select options
 	 * @since Phenix WP 1.0
 	 * @return void
 	*/
@@ -228,6 +230,11 @@ endif;
 
 //===> Get Post Views <===//
 if (!function_exists('get_post_views')) :
+	/**
+	 * The post_views_count meta of a post ("0" when it is not set yet)
+	 * @since Phenix Blocks 1.0
+	 * @return string
+	*/
 	function get_post_views($post_id) {
 		//===> Define Counter <====//
 		$count_key = 'post_views_count';

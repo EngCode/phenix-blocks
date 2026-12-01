@@ -8,6 +8,11 @@
 if (!defined('ABSPATH')) : die('You are not allowed to call this page directly.'); endif;
 
 //==== Block Render ====//
+/**
+ * Query block: posts of a custom or the main query, each rendered with a theme template part
+ * @since Phenix Blocks 1.0
+ * @return string
+*/
 function px_query_render($block_attributes, $content) {
     //===> Start Collecting Data <===//
     $markup = '';ob_start();

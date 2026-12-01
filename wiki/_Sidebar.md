@@ -23,4 +23,8 @@
 - [Security](Security)
 - [WooCommerce](WooCommerce)
 
+**Reference**
+- [PHP Reference](PHP-Reference)
+- [JS Reference](JS-Reference)
+
 [Docs site](https://engcode.github.io/phenix-blocks/)

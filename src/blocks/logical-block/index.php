@@ -8,6 +8,11 @@
 if (!defined('ABSPATH')) : die('You are not allowed to call this page directly.'); endif;
 
 //==== Block Render ====//
+/**
+ * Logic Content block: the inner blocks for everyone, logged-in users only or visitors only
+ * @since Phenix Blocks 1.0
+ * @return string
+*/
 function px_logical_block_render($block_attributes, $content) {
     //===> No condition, or "All" (saved as an empty value): show to everyone <===//
     $visibility = $block_attributes['logic']['visibility'] ?? '';

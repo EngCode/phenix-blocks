@@ -17,6 +17,11 @@ if (!function_exists('pds_metabox_create')) :
 
     //===> Create Fields <===//
     if (!function_exists('pds_metabox_fields_create')) :
+        /**
+         * Custom-field markup of one meta box group for a post or a term, with every value escaped
+         * @since Phenix Blocks 1.0
+         * @return string
+        */
         function pds_metabox_fields_create($metabox_group, $term) {
             //===> Output <===//
             $output = '';
@@ -264,6 +269,11 @@ if (!function_exists('pds_metabox_create')) :
     endif;
 
     //===> Create Metaboxes <===//
+    /**
+     * Add meta boxes (post screens) and term fields (taxonomy screens) for a list of field groups, with their save handlers
+     * @since Phenix Blocks 1.0
+     * @return void
+    */
     function pds_metabox_create ($metaboxes) {
         //===> for Each Metabox as Group <===//
         foreach($metaboxes as $metabox_group) {

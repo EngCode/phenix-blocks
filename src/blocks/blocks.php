@@ -24,6 +24,11 @@ add_filter( 'block_categories_all', function($categories, $post) {
 
 //====> Helper Functions [Check for Objects] <====//
 if (!function_exists("PxToREM")) :
+    /**
+     * Pixels to rem (16px base)
+     * @since Phenix Blocks 1.0
+     * @return string
+    */
     function PxToREM($size, $base = 16) {
         return ((int) $size / $base) . "rem";
     }
@@ -31,6 +36,11 @@ endif;
 
 //====> Helper Functions [Check for Objects] <====//
 if (!function_exists("isObjectVal")) :
+    /**
+     * True for objects and non-empty arrays (attribute groups)
+     * @since Phenix Blocks 1.0
+     * @return bool
+    */
     function isObjectVal($option_value) {
         return is_object($option_value) || is_array($option_value) && count($option_value) > 0;
     }
@@ -38,6 +48,11 @@ endif;
 
 //====> Helper Functions [Check for Boolean] <====//
 if (!function_exists("isBooleanVal")) :
+    /**
+     * True for booleans
+     * @since Phenix Blocks 1.0
+     * @return bool
+    */
     function isBooleanVal($option_value) {
         return is_bool($option_value);
     }
@@ -45,6 +60,11 @@ endif;
 
 //====> Helper Functions [Check for Strings] <====//
 if (!function_exists("isNormalValue")) :
+    /**
+     * True for strings and numbers
+     * @since Phenix Blocks 1.0
+     * @return bool
+    */
     function isNormalValue($option_value) {
         return is_string($option_value) || is_numeric($option_value);
     }
@@ -52,6 +72,11 @@ endif;
 
 //====> Helper Functions [Columns Renderer] <====//
 if (!function_exists("colsRender")) :
+    /**
+     * Column size suffix: -auto for 0, nothing for 13, -N otherwise
+     * @since Phenix Blocks 1.0
+     * @return string
+    */
     function colsRender($size) {
         if (intval($size) === 0) {
             return "-auto";
@@ -89,6 +114,11 @@ endif;
 
 //====> Helper Functions [Block Options Renderer] <====//
 if (!function_exists("pds_blocks_options_render")) :
+    /**
+     * Block attributes to classes and data attributes for dynamic blocks; both returned values are escaped
+     * @since Phenix Blocks 1.0
+     * @return array
+    */
     function pds_blocks_options_render($block_attributes, $slider_attrs, $grid_classes) {
         //===> PHP 8.2 Fixes <===//
         $block_attributes = (array) $block_attributes;
@@ -184,6 +214,11 @@ endif;
 
 //====> Blocks List [folder => render callback] <====//
 if (!function_exists('pds_blocks_list')) :
+    /**
+     * Every block folder and its render callback (null for static blocks)
+     * @since Phenix Blocks 1.0
+     * @return array
+    */
     function pds_blocks_list() {
         return array(
             'container'      => null,
@@ -211,6 +246,11 @@ endif;
 
 //====> Shared Editor Scripts <====//
 if (!function_exists('pds_blocks_register_editor_helpers')) :
+    /**
+     * Register the shared editor scripts pds-helpers.js and pds-data-list.js
+     * @since Phenix Blocks 1.0
+     * @return void
+    */
     function pds_blocks_register_editor_helpers() {
         $version = PDS_BLOCKS_VERSION;
         $helpers_uri = plugin_dir_url(__FILE__);
@@ -223,6 +263,11 @@ endif;
 
 //====> Make a Block Editor Script Load After the Helpers <====//
 if (!function_exists('pds_blocks_add_editor_deps')) :
+    /**
+     * Make a block editor script depend on the shared helper scripts
+     * @since Phenix Blocks 1.0
+     * @return void
+    */
     function pds_blocks_add_editor_deps($block_type) {
         $scripts = wp_scripts();
 
@@ -236,6 +281,11 @@ endif;
 
 //====> Register Enabled Blocks from the Built block.json <====//
 if (!function_exists('pds_blocks_register')) :
+    /**
+     * Register every block from its built block.json, using the metadata manifest
+     * @since Phenix Blocks 1.0
+     * @return void
+    */
     function pds_blocks_register() {
         $build_path = PDS_BLOCKS_PATH.'assets/js/blocks';
         $manifest = $build_path.'/blocks-manifest.php';
@@ -261,6 +311,11 @@ endif;
 
 //=====> Enqueue Phenix Blocks Editor Helpers <=====//
 if (!function_exists('phenix_blocks')) :
+    /**
+     * Enqueue the shared editor helper scripts in the block editor
+     * @since Phenix Blocks 1.0
+     * @return void
+    */
     function phenix_blocks() {
         wp_enqueue_script('pds-blocks-logic');
         wp_enqueue_script('pds-blocks-data');

@@ -8,6 +8,11 @@
 if (!defined('ABSPATH')) : die('You are not allowed to call this page directly.'); endif;
 
 //==== Block Render ====//
+/**
+ * Taxonomies block: terms of a taxonomy, each rendered with a theme template part
+ * @since Phenix Blocks 1.0
+ * @return string
+*/
 function pds_taxonomies_render($block_attributes, $content) {
     //===> Start Collecting Data <===//
     $markup = ''; ob_start();

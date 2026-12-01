@@ -9,7 +9,7 @@
     //====> Default Options Data <====//
     if (!function_exists('pds_get_default_options')) :
         /**
-         * Register Default Options for Phenix Blocks
+         * The bundled default options (assets/json/default-options.json), read once per request
          * @since Phenix Blocks 1.0
          * @return void
         */

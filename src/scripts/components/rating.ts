@@ -6,7 +6,7 @@
 /*====> Phenix Object <====*/
 import Phenix, { PhenixElements } from "..";
 
-/*====> Uploader [un-tested] <====*/
+/*====> Rating <====*/
 PhenixElements.prototype.rating = function (options?:{
     type?:string,   //===> standard, advanced
     src?:string,    //===> Media Source [URL]

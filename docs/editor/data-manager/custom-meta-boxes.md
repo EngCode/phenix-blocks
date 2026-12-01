@@ -20,3 +20,7 @@ A meta box is a group of fields:
 ![Add a meta box](/images/2025/01/metafields-add-png.avif)
 
 The values are stored as normal post or term meta under the field name, so they can be read with `get_post_meta()` / `get_term_meta()`, shown by Query blocks and theme parts, and used for filtering. Meta boxes can be exported and imported as JSON. For developers: `pds_metabox_create()`.
+
+::: warning Known issue
+The **Radio button** and **Checkbox** types show a plain text box, and **Multi-Select** lets you choose only one value. Tracked as PB-234.
+:::

@@ -7,7 +7,7 @@ source_modified: 2025-01-10
 
 # Custom Functions
 
-PHP helpers in `inc/pds-functions.php` that themes can call. Each is wrapped in `function_exists()`, so a theme can replace it by defining a function with the same name first.
+PHP helpers in `inc/pds-functions.php` that themes can call. Each is wrapped in `function_exists()`, so code that loads before the plugin (a must-use plugin) can replace it; see [Theme Scripts and Overrides](./theme-scripts#replacing-a-plugin-function).
 
 ## pagination()
 

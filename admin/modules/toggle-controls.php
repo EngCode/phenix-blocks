@@ -10,7 +10,7 @@ if (!defined('ABSPATH')) : die('You are not allowed to call this page directly.'
 //====> Default Options <====//
 if (!function_exists('pds_toggle_controls')) :
     /**
-     * Register Default Options for Phenix Blocks
+     * Print on/off switches (Phenix option controls) for a settings form
      * @since Phenix Blocks 1.0
      * @return void
     */

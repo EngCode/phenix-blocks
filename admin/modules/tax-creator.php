@@ -10,7 +10,7 @@ if (!defined('ABSPATH')) : die('You are not allowed to call this page directly.'
 //====> Posts Type [Creation] <====//
 if (!function_exists('pds_tax_create')) :
     /**
-     * Register new Custom Post Types
+     * Register a taxonomy on init from a Data Manager entry (name, label, post_types, hierarchical …)
      * @since Phenix Blocks 1.0
      * @return void
     */

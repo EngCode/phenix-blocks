@@ -8,6 +8,11 @@
 if (!defined('ABSPATH')) : die('You are not allowed to call this page directly.'); endif;
 
 //==== Block Render ====//
+/**
+ * Navigation block: a WordPress menu, a taxonomy list or a posts list, with every attribute escaped
+ * @since Phenix Blocks 1.0
+ * @return string
+*/
 function px_navigation_render($block_attributes, $content) {
     //===> Start Collecting Data <===//
     $markup = ''; ob_start();

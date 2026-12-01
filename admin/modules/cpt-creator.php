@@ -10,7 +10,7 @@ if (!defined('ABSPATH')) : die('You are not allowed to call this page directly.'
 //====> Posts Type [Creation] <====//
 if (!function_exists('pds_cpt_create')) :
     /**
-     * Register new Custom Post Types
+     * Register a post type on init from a Data Manager entry (name, label, rewrite, template, taxonomies …)
      * @since Phenix Blocks 1.0
      * @return void
     */

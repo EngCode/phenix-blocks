@@ -63,6 +63,11 @@ if (!function_exists('phenix_core')) :
 	*/
 
     //=====> Phenix Assets [Head] <=====//
+    /**
+     * Register and enqueue phenix.css, phenix-utils.css (not in the editor shell) and phenix.js with PDS_WP_KEY
+     * @since Phenix Blocks 1.0
+     * @return void
+    */
     function phenix_core () {
         //====> define props <====//
         $version = PDS_BLOCKS_VERSION;
@@ -102,7 +107,7 @@ endif;
 //=====> Phenix Assets <=====//
 if (!function_exists('phenix_assets')) :
 	/**
-	 * Setup Phenix Design Fonts and Third-Party
+	 * Font files and names for the chosen text and icon fonts (bundled, Google Fonts or none), with old icon font names migrated
 	 * @since Phenix WP 1.0
 	 * @return void
 	*/
@@ -218,6 +223,11 @@ if (!function_exists('phenix_assets')) :
         return $final_files;
     }
 
+    /**
+     * Enqueue the text and icon fonts and print the font CSS variables (only the icon font in the editor shell)
+     * @since Phenix Blocks 1.0
+     * @return void
+    */
     function pds_optimized_asset () {
         //====> Get the Assets Files <====//
         $version = PDS_BLOCKS_VERSION;
@@ -328,7 +338,7 @@ endif;
 //=====> Phenix Admin CSS <=====//
 if (!function_exists('pds_admin_style') && is_admin()) :
     /**
-     * Setup WP Phenix Design Assets
+     * Editor shell and plugin admin pages: admin.css, the .pds-ui admin UI, the admin icon font and the admin page scripts
      * @since Phenix Blocks 1.0
      * @return void
     */
@@ -408,6 +418,11 @@ if (!function_exists('pds_body_class')) :
 	*/
     add_filter('body_class', 'pds_body_class');
     
+    /**
+     * Add pds-loader to the body classes while the page loader is on
+     * @since Phenix Blocks 1.0
+     * @return array
+    */
     function pds_body_class( $classes ) {
         if (pds_loader_enabled()) { $classes[] = 'pds-loader'; }
         return $classes;
@@ -464,6 +479,11 @@ if (!function_exists('pds_loader_failsafe')) :
 endif;
 
 if (!function_exists('pds_loader_template')) :
+	/**
+	 * Print the page loader (theme template part or the plugin markup) at the start of the body
+	 * @since Phenix Blocks 1.0
+	 * @return void
+	*/
 	function pds_loader_template() {
         if (!pds_loader_enabled()) return;
         $theme_loading = (array) get_option("pds_loading");
@@ -482,6 +502,11 @@ endif;
 
 //===> Lightbox Template <===//
 if (!function_exists('pds_lightbox_template')) :
+	/**
+	 * Print the shared lightbox markup in the footer
+	 * @since Phenix Blocks 1.0
+	 * @return void
+	*/
 	function pds_lightbox_template() {
 		require_once(dirname(__FILE__) . '/lightbox.php');
 	}
@@ -529,6 +554,11 @@ add_filter('wp_check_filetype_and_ext', 'fix_gltf_mime_type_detection', 10, 4);
 //===> Custom field screens (Data Manager meta boxes on post and term screens) <===//
 //===> phenix.js (uploader, selects, repeater) + Phenix components scoped to .pds-ui; the fields keep their native look from pds-admin.css <===//
 if (!function_exists('pds_metabox_screen_assets')) :
+	/**
+	 * Post and term screens with Data Manager custom fields: the .pds-ui admin UI and phenix.js
+	 * @since Phenix Blocks 1.0
+	 * @return void
+	*/
 	function pds_metabox_screen_assets($hook) {
 		if (!in_array($hook, array('post.php', 'post-new.php', 'edit-tags.php', 'term.php'), true)) return;
 		$metaboxes = get_option('pds_metabox');

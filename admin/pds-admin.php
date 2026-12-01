@@ -10,7 +10,7 @@
     //=====> Phenix Blocks Admin <=====//
     if (!function_exists('pds_admin_menu')) :
         /**
-         * Create Admin Pages for Phenix Blocks
+         * Add the Design System and Data Manager admin pages, and move Comments and Core Updates in the admin menu
          * @since Phenix Blocks 1.0
          * @return void
         */
@@ -75,6 +75,11 @@
      *** option_page,
      *** show_in_rest
     <===*/
+    /**
+     * The plugin options: array(name, settings group, readable/writable through the /options endpoint)
+     * @since Phenix Blocks 1.0
+     * @return array
+    */
     function get_pds_options_list() {
         //===> .... <===//
         $pds_options = array(
@@ -131,6 +136,11 @@
     }
 
     //====> Create Options <====//
+    /**
+     * Register every plugin option with register_setting()
+     * @since Phenix Blocks 1.0
+     * @return void
+    */
     function create_pds_options() {
         //===> Grape Options List <===//
         $pds_options_list = get_pds_options_list();
@@ -147,7 +157,7 @@
     //====> Phenix Admin [General Settings] <====//
     if (!function_exists('pds_admin_page')) :
         /**
-         * Create Admin Pages for Phenix Blocks
+         * Design System screen (admin/main.php)
          * @since Phenix Blocks 1.0
          * @return void
         */
@@ -166,6 +176,11 @@
         */
 
         //===> Data Collection <===//
+        /**
+         * Data Manager screen (admin/data-collection.php)
+         * @since Phenix Blocks 1.0
+         * @return void
+        */
         function pds_data_collection () {
             include(dirname(__FILE__) . '/data-collection.php');
         };
@@ -348,6 +363,11 @@
 
     //====> Setup Users Roles <====//
     if (!function_exists('pds_users_roles_register')) :
+        /**
+         * Copy the site roles into the users_roles option (WordPress writes it only when they changed)
+         * @since Phenix Blocks 1.0
+         * @return void
+        */
         function pds_users_roles_register() {
             //===> Get Current Roles <===//
             global $wp_roles;
@@ -362,6 +382,11 @@
 
     //====> Setup Countries <====//
     if (!function_exists('pds_countries_register')) :
+        /**
+         * Build the countries_list option from the bundled countries JSON files (on activation, when it is empty)
+         * @since Phenix Blocks 1.0
+         * @return void
+        */
         function pds_countries_register() {
             //===> Bundled JSON + Flags Location <===//
             $json_path = PDS_BLOCKS_PATH.'assets/json/';

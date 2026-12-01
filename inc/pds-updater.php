@@ -27,6 +27,11 @@ if (!class_exists('PDS_Updater')) :
          * @return string
          */
         public static function basename() { return plugin_basename(PDS_BLOCKS_PATH . 'pds-blocks.php'); }
+        /**
+         * The installed plugin folder name
+         * @since Phenix Blocks 1.0
+         * @return string
+        */
         public static function slug() { return dirname(self::basename()); }
 
         /**

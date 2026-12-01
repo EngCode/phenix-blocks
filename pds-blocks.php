@@ -24,6 +24,11 @@ if (!defined('PDS_BLOCKS_URL')) define('PDS_BLOCKS_URL', plugin_dir_url(__FILE__
 if (!defined('PDS_BLOCKS_PATH')) define('PDS_BLOCKS_PATH', plugin_dir_path(__FILE__));
 
 //===> Activation <===//
+/**
+ * Activation: runs the pds_blocks_active action (defaults, countries)
+ * @since Phenix Blocks 1.0
+ * @return void
+*/
 function pds_blocks_activate() {
 	if (!current_user_can('activate_plugins')) return;
 	do_action('pds_blocks_active');
@@ -34,7 +39,7 @@ register_activation_hook(__FILE__, 'pds_blocks_activate');
 //====> Languages Path <====//
 if (!function_exists('pds_textdomain')) {
 	/**
-	 * Multilangauge Plugins Textdomain
+	 * Load the pds-blocks translations
 	 * @since Phenix WP 1.0
 	 * @return void
 	*/
@@ -85,6 +90,11 @@ endif;
 
 //===> Blocks Patterns Categories <===//
 if (!function_exists('pds_patterns_cats')) :
+	/**
+	 * Register the Phenix block pattern categories
+	 * @since Phenix Blocks 1.0
+	 * @return void
+	*/
 	function pds_patterns_cats () {
 		//===> Blocks Patterns Categories <===//
 		$pattern_categories = array(
@@ -110,6 +120,11 @@ endif;
 
 //===> Is Editor Context <===//
 if (!function_exists('pds_is_editor_context')) :
+	/**
+	 * True for block-renderer and template REST requests and iframe previews (the editor), false on the front end
+	 * @since Phenix Blocks 1.0
+	 * @return bool
+	*/
 	function pds_is_editor_context() {
 		//====> Inside REST request (covers Gutenberg and Site Editor) <====//
 		if (defined('REST_REQUEST') && REST_REQUEST) {

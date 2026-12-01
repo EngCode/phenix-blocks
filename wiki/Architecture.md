@@ -83,7 +83,7 @@ How the code tells these places apart:
 
 ## Conventions that shape the code
 
-- Global functions are wrapped in `if (!function_exists(...))`, so a theme can replace one by defining it first.
+- Global functions are wrapped in `if (!function_exists(...))`, so code that loads before the plugin (a must-use plugin) can replace one. A theme's `functions.php` loads too late.
 - Class names use the `PDS_` prefix. Functions use the `pds_`, `phenix_` or `px_` prefix (older code).
 - Hooks are added at the bottom of the function or file they belong to.
 - Built files in `assets/` are committed, so the plugin works from a ZIP. Never edit them by hand; see [Build and Release](Build-and-Release).

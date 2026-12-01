@@ -17,3 +17,35 @@ The plugin's own actions and filters (2). WordPress core hooks the plugin only *
 <!-- generated:end -->
 
 <!-- hand-written: usage notes go below this line -->
+
+## `pds_blocks_active`
+
+Runs when the plugin is activated, after the `activate_plugins` check. The plugin uses it to add the default options and to build the countries list. Hook into it from code that has to set something up once on activation.
+
+```php
+add_action('pds_blocks_active', function () {
+    add_option('my_theme_flag', 'on');
+});
+```
+
+## `pds_three_utils_url`
+
+The Media Element block's 3D viewer (a `.glb` or `.gltf` model as the background or media) needs a `three-utils.js` script that the plugin doesn't ship. A 3D add-on returns that script's URL from this filter. It reaches the browser as `PDS_WP_KEY.threeUtils`. When the URL is empty, the viewer does nothing and makes no requests.
+
+```php
+add_filter('pds_three_utils_url', function ($url) {
+    return plugins_url('assets/three-utils.js', __FILE__);
+});
+```
+
+## WordPress hooks the plugin uses
+
+The plugin also hooks into WordPress itself, and a theme can unhook those callbacks. Some examples:
+- `render_block` (the spacing collector);
+- `render_block_phenix/media-element` (image `srcset`);
+- `wp_body_open` (the page loader);
+- `wp_footer` (the lightbox);
+- `script_loader_tag` (deferring `phenix`);
+- `wpcf7_form_tag` (Contact Form 7 dynamic selects).
+
+For example, `remove_action('wp_footer', 'pds_lightbox_template')` removes the lightbox markup. The full map is in the [internals wiki](https://github.com/EngCode/phenix-blocks/wiki/Architecture).

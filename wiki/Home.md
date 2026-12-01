@@ -26,5 +26,7 @@ These pages are written in the repository's `wiki/` folder and copied to the Git
 | [WooCommerce](WooCommerce) | The integration and when it loads |
 | [Testing](Testing) | The checks to run before a change is done, block validation, editor and RTL checks |
 | [Contributing](Contributing) | Branches, releases, the v1 port rule, commit and docs rules, coding style |
+| [PHP Reference](PHP-Reference) | Every PHP function and method with its description (generated) |
+| [JS Reference](JS-Reference) | `PhenixElements` methods, `window.PhenixBlocks`, the data lists and `window.PdsAdmin` (generated) |
 
 The short rules for agents are in `AGENTS.md`. The private plans and history are in `info-private/`, which is not in the repository.

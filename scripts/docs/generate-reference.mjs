@@ -18,6 +18,7 @@ import path from 'node:path';
 import { execSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { utilityPages } from './utilities.mjs';
+import { phpReference, jsReference } from './code-reference.mjs';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const docs = path.join(root, 'docs');
@@ -184,6 +185,12 @@ writeGenerated('developer/controls.md', 'Editor controls', [
 const utilities = utilityPages(root);
 for (const page of utilities) writeGenerated(page.page, page.title, page.generated);
 
+//====> Code reference for the wiki (wiki/PHP-Reference.md, wiki/JS-Reference.md) <====//
+const php = phpReference(root);
+const js = jsReference(root);
+writeGenerated('../wiki/PHP-Reference.md', 'PHP Reference', php.body);
+writeGenerated('../wiki/JS-Reference.md', 'JS Reference', js.body);
+
 //====> Block pages need hand-written usage notes (--check) <====//
 if (check) {
     //====> Every page has been checked against the code (PB-127): none may be marked unverified again <====//
@@ -226,7 +233,7 @@ if (check) {
     }
 
     if (problems.length) { console.error(`docs:check — ${problems.length} problem(s):\n  ${problems.join('\n  ')}`); process.exit(1); }
-    console.log(`docs:check — OK: ${blocks.length} blocks, ${options.length} options, ${own.length} hooks, ${controls.length} controls, ${utilities.length} utility tables documented and up to date`);
+    console.log(`docs:check — OK: ${blocks.length} blocks, ${options.length} options, ${own.length} hooks, ${controls.length} controls, ${utilities.length} utility tables documented and up to date; wiki reference: ${php.total} PHP functions (${php.missing} without a description), ${js.total} JS methods`);
 } else {
-    console.log(`docs:ref — ${blocks.length} blocks, ${options.length} options, ${own.length} hooks, ${controls.length} controls, ${utilities.length} utility tables; pages created ${stats.created}, updated ${stats.updated}`);
+    console.log(`docs:ref — ${blocks.length} blocks, ${options.length} options, ${own.length} hooks, ${controls.length} controls, ${utilities.length} utility tables, ${php.total} PHP functions (${php.missing} without a description), ${js.total} JS methods; pages created ${stats.created}, updated ${stats.updated}`);
 }

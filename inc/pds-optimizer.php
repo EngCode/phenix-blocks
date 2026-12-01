@@ -248,6 +248,11 @@ if (!class_exists('PDS_Optimizer')) :
             add_filter('script_loader_tag', [__CLASS__, 'cdn_cookies_style'], 10, 3);
         }
 
+        /**
+         * style_loader_tag / script_loader_tag: crossorigin and referrerpolicy for assets from CDN and font hosts
+         * @since Phenix Blocks 1.0
+         * @return string
+        */
         public static function cdn_cookies_style($tag, $handle, $src) {
             if (strpos($src, 'cdn.') !== false || strpos($src, 'fonts.') !== false || strpos($src, 'cloudflare.com')) {
                 if (strpos($tag, ' media=') === false) {

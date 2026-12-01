@@ -7,6 +7,11 @@
 if (!defined('ABSPATH')) : die('You are not allowed to call this page directly.'); endif;
 
 //==== Block Render ====//
+/**
+ * Custom Code block: the saved HTML, CSS, JavaScript or shortcode output
+ * @since Phenix Blocks 1.0
+ * @return string
+*/
 function px_custom_code_render($block_attributes, $content) {
     //===> Start Collecting Data <===//
     $markup = '';ob_start();

@@ -10,7 +10,7 @@ if (!defined('ABSPATH')) : die('You are not allowed to call this page directly.'
 //===> Add Pattern Method <===//
 if (!function_exists('pds_add_pattern')) :
     /**
-     * Phenix Blocks.
+     * Register a block pattern as phenix/{name} on init
      * @since Phenix WP 1.0
      * @return void
     */ 

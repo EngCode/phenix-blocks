@@ -7,6 +7,11 @@
 if (!defined('ABSPATH')) : die('You are not allowed to call this page directly.'); endif;
 
 //==== Block Render ====//
+/**
+ * Theme Part block: one theme template part, with the block attributes as its arguments
+ * @since Phenix Blocks 1.0
+ * @return string
+*/
 function px_theme_part_render($block_attributes, $content) {
     //===> Start Collecting Data <===//
     $markup = '';ob_start();

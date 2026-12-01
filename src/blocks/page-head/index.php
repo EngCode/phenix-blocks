@@ -8,6 +8,11 @@
 if (!defined('ABSPATH')) : die('You are not allowed to call this page directly.'); endif;
 
 //==== Block Render ====//
+/**
+ * Page Head block: the page title and the breadcrumb
+ * @since Phenix Blocks 1.0
+ * @return string
+*/
 function px_head_render($block_attributes, $content) {
     //===> Start Collecting Data <===//
     $markup = ''; ob_start();

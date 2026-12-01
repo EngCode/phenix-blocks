@@ -66,7 +66,8 @@ if (!function_exists('pds_import_posts')) :
             ];
 
             //====> Insert the post into WordPress and get the post ID <====//
-			$post_id = wp_insert_post($post_args);
+			//===> wp_insert_post() unslashes its input: slash it so JSON escapes in block attributes survive <===//
+			$post_id = wp_insert_post(wp_slash($post_args));
 
             //====> Add custom meta fields <====//
             if (!is_wp_error($post_id)) {
@@ -75,7 +76,7 @@ if (!function_exists('pds_import_posts')) :
                 if (is_array($post_data['meta'])) {
 					//===> Add Meta Data <====//
                     foreach ($post_data['meta'] as $key => $value) {
-                        update_post_meta($post_id, $key, $value);
+                        update_post_meta($post_id, $key, wp_slash($value));
                     }
                 }
             }

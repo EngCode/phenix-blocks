@@ -67,4 +67,4 @@ Fixed in 2.0.0-alpha.2 / 1.5.13 (PB-232): Query, Taxonomies, Users Query, Naviga
 - **No external calls with user data.** The updater sends only a generic User-Agent.
 - **Removing a security measure** (a nonce, a capability check, escaping) is a maintainer decision.
 
-The open security tasks are PB-201 (Google Fonts API key hard-coded in the plugin) and the audit listed in `AGENTS.md`.
+The open security task is PB-201 (Google Fonts API key hard-coded in the plugin). PB-232 and PB-233 came from reading the code for these pages; a full security audit has not been done yet.

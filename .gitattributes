@@ -1,6 +1,5 @@
 # Exclude directories from GitHub releases
 /docs export-ignore
-/docs-src export-ignore
 /.github export-ignore
 /.gitattributes export-ignore
 

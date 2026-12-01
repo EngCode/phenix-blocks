@@ -9,5 +9,4 @@ _pdb-assets/
 dev.code-workspace
 docs/.vitepress/dist
 docs/.vitepress/cache
-docs-src
 info-private

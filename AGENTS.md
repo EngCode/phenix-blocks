@@ -123,7 +123,7 @@ Finished work is in `changelog.md` and `info-private/history.md`.
 |---|---|
 | Licence | `LICENSE` is the Phenix Themes premium licence; headers say GPL. Blocks WordPress.org |
 | Old changelog heading | `[2.0.0] — 2025-06-17` sorts above 2.0.0-alpha.x; rename it to the 1.5.x version it was |
-| Unconfirmed drops | Nav menu ID stripping, unused options, Font Awesome 5. See `info-private/v2-feature-audit.md` |
+| Unconfirmed drops | Nav menu ID stripping, unused options, Font Awesome 5. See the Axiom note "v2 feature audit: open decisions and recommendations" |
 | Country flag images | Still loaded from the `pdb-assets` repo on jsDelivr |
 | Loader re-show on leave | Removed (it got stuck); could return for same-site link clicks only |
 | Admin UI icons | Keep Font Awesome or switch to `@wordpress/icons` (about 230 KB less in the editor) |
@@ -158,7 +158,7 @@ Finished work is in `changelog.md` and `info-private/history.md`.
 
 v2 work happens on `v2.0.0-alpha` and is pushed to `main` too. v1 fixes go to `v1.x`. Releases: bump the version, update the changelog, push the tag `v<version>`. `wiki/Build-and-Release.md` has the steps.
 
-- **Phase 3 — Separate Phenix from the backend.** CSS is done. Left: `PB-105` basic px-controls, `PB-106` colour and icon pickers, `PB-107` option sets (the select stays Phenix-based).
+- **Phase 3 — Separate Phenix from the backend.** Done. The editor shell and admin screens take the Phenix components they need from the scoped `pds-phenix-ui.css`, plus `phenix.js` where a screen needs it. The px-controls stay Phenix-based: rebuilding them on `@wordpress/components` (PB-105 to PB-107) was dropped by the maintainer on 2026-12-01.
 - **Phase 4 — Modernise blocks:**
   - `PB-110` theme.json presets
   - `PB-111` renderer parity
@@ -168,19 +168,14 @@ v2 work happens on `v2.0.0-alpha` and is pushed to `main` too. v1 fixes go to `v
   - `PB-124` mixitup
   - `PB-125` users-query
 - **Phase 5 — Dynamic blocks to API-native blocks:** `PB-210` (planning only).
-- **Docs:** `PB-129` (only the theme how-tos are left: they need a decision on whether they belong in the plugin docs or the theme docs), `PB-130` (the developer guide and wiki; the guide pages, wiki and reference are written).
+- **Docs:** `PB-130` (the developer guide and wiki; the guide pages, wiki and reference are written). Theme how-tos (installing a theme, demo data, logo, menus, translating) belong to the theme's own docs, not this plugin's.
 - **Features:**
   - `PB-205` video block
   - `PB-206` audio player
   - `PB-179` … `PB-196` (new blocks and options)
 - **v1:** `PB-209` (optional 1.6.0).
 
-```powershell
-$axiom = "$HOME/.config/opencode/skills/axiom-tasks/scripts/axiom.mjs"
-node $axiom issues --project PB
-node $axiom start PB-105
-node $axiom done PB-105 --note "What changed, commits, how it was verified."
-```
+Tasks are read and updated through the Axiom Core Local API (the `axiom-core` agent skill): list the PB tasks, set a task to `in_progress` when you start, and to `done` with a note on what changed, the commits and how it was verified.
 
 ## 7. Ask the maintainer first
 

@@ -32,14 +32,7 @@ A change that adds or alters a block, option, hook or editor control updates its
 
 ## Tasks (Axiom)
 
-The work queue lives in Axiom, under project **Phenix Blocks (PB)**:
-
-```powershell
-$axiom = "$HOME/.config/opencode/skills/axiom-tasks/scripts/axiom.mjs"
-node $axiom issues --project PB
-node $axiom start PB-105
-node $axiom done PB-105 --note "What changed, commits, how it was verified."
-```
+The work queue lives in Axiom Core, under project **Phenix Blocks (PB)**. Agents use its Local API (the `axiom-core` agent skill): set a task to `in_progress` when work starts, and to `done` with a note on what changed, the commits and how it was verified.
 
 A bug found while working on something else gets its own task, and a "Known issue" box on its docs page until it is fixed.
 

@@ -5,7 +5,7 @@ Version: 2.0.0-alpha.2
 Author: Abdullah.Ramadan
 Author URI:https://phenixthemes.com/en/abdullah-ramadan
 Requires at least: 7.0
-Tested up to: 6.7.1
+Tested up to: 7.0
 Requires PHP: 8.0
 Stable tag: 2.0.0-alpha.2
 License: GPLv2 or later

@@ -66,7 +66,7 @@ Inspector panels and the plugin's toolbar groups carry the `.pds-ui` class. Phen
 <ToolbarGroup className="pds-ui">…</ToolbarGroup>
 ```
 
-Phase 3 of the v2 plan moves the basic controls to `@wordpress/components` (PB-105, PB-106, PB-107). The advanced select stays Phenix-based.
+The controls stay Phenix-based on purpose. The editor shell gets the Phenix components it needs from the scoped `pds-phenix-ui.css`, so the controls don't need rebuilding on `@wordpress/components`. That plan (PB-105 to PB-107) was dropped in December 2026.
 
 ## Writing a control
 

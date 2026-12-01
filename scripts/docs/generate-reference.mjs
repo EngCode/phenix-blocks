@@ -124,7 +124,7 @@ writeGenerated('developer/options.md', 'Options', [
 const phpFiles = [];
 const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).forEach(entry => {
     const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) { if (!['node_modules', 'assets', 'docs', 'docs-src', 'info-private'].includes(entry.name)) walk(full); }
+    if (entry.isDirectory()) { if (!['node_modules', 'assets', 'docs', 'info-private'].includes(entry.name)) walk(full); }
     else if (entry.name.endsWith('.php')) phpFiles.push(full);
 });
 ['admin', 'inc', 'src'].forEach(dir => walk(path.join(root, dir)));

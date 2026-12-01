@@ -9,27 +9,18 @@ if (!defined('ABSPATH')) : die('You are not allowed to call this page directly.'
 
 //==== Block Render ====//
 function px_logical_block_render($block_attributes, $content) {
-    //===> Start Collecting Data <===//
-    $markup = '';ob_start();
-
-    //===> Check if Block Attributes are Set <===//
-    if (!isset($block_attributes['logic']) || !isset($block_attributes['logic']['visibility'])) {
-        return $content; // Return content if no logic is set
-    }
+    //===> No condition, or "All" (saved as an empty value): show to everyone <===//
+    $visibility = isset($block_attributes['logic']['visibility']) ? $block_attributes['logic']['visibility'] : '';
+    if ($visibility === '' || $visibility === null) return $content;
 
     //===> Users Only Logic <===//
-    if ($block_attributes['logic']['visibility'] === "users-only" && is_user_logged_in()) {
-        echo $content;
-    }
-    //===> Visitors Only Logic <===//
-    elseif ($block_attributes['logic']['visibility'] === "visitors-only" && !is_user_logged_in()) {
-        echo $content;
-    }
+    if ($visibility === 'users-only') return is_user_logged_in() ? $content : '';
 
-    //===> Stop Collecting Data <===//
-    $blockOutput = ob_get_clean();
-    $markup  .= $blockOutput;
-    return "{$markup}";
+    //===> Visitors Only Logic <===//
+    if ($visibility === 'visitors-only') return !is_user_logged_in() ? $content : '';
+
+    //===> Unknown condition: hide, so content meant to be restricted is never shown by mistake <===//
+    return '';
 }
 
 //===> Register Phenix Block <===//

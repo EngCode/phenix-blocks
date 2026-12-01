@@ -19,7 +19,7 @@ Node 20 or newer, then `npm install`. `.npmrc` sets `engine-strict=false`; don't
 | `icons` | `scripts/build-icon-json.mjs`: the icon picker lists from the font CSS and woff2 files (`-- --check` only reports) | `assets/json/fa*-*.json`, `ui-icons.json` |
 | `docs:ref` | `scripts/docs/generate-reference.mjs`: rewrites the generated parts of the docs | `docs/blocks/*.md`, `docs/developer/*.md`, utility tables |
 | `docs:check` | The same in check mode: fails if a block, option, hook or control has no page, a generated part is stale, a block page has no usage notes, or a page is still `status: unverified` | — |
-| `docs:dev` / `docs:build` / `docs:preview` | VitePress | `docs/.vitepress/dist` (not committed) |
+| `docs:dev` / `docs:build` / `docs:preview` | VitePress | the `dist` folder under `docs/.vitepress` (not committed) |
 
 `webpack.config.js` builds every folder in `src/blocks/` that has an `index.js`, except `px-controls`. To add a block you only create its folder; see [Blocks](Blocks).
 
@@ -44,7 +44,7 @@ CI runs on pushes to `main`, `v1.x` and `v2*`, and on pull requests:
 
 ## Docs site (`.github/workflows/docs.yml`)
 
-On pushes to `v2.0.0-alpha` and `main`, the workflow runs `npm run docs:build` and deploys `docs/.vitepress/dist` to GitHub Pages. The Pages environment only accepts deploys from `main`, so the run from `v2.0.0-alpha` is cancelled; push to both branches. The site lives at `https://engcode.github.io/phenix-blocks/`.
+On pushes to `v2.0.0-alpha` and `main`, the workflow runs `npm run docs:build` and deploys the built site to GitHub Pages. The Pages environment only accepts deploys from `main`, so the run from `v2.0.0-alpha` is cancelled; push to both branches. The site lives at `https://engcode.github.io/phenix-blocks/`.
 
 ## Wiki (`.github/workflows/wiki.yml`)
 

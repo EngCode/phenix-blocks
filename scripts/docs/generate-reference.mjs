@@ -15,6 +15,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { execSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { utilityPages } from './utilities.mjs';
 
@@ -206,6 +207,12 @@ if (check) {
     const wikiPages = fs.existsSync(wikiDir) ? fs.readdirSync(wikiDir).filter(name => name.endsWith('.md')) : [];
     const wikiNames = new Set(wikiPages.map(name => name.replace(/\.md$/, '')));
     const repoPath = /^(admin|inc|src|assets|docs|wiki|scripts|languages|\.github)\/[^\s*<>{}]*$|^(pds-blocks\.php|changelog\.md|AGENTS\.md|package\.json|webpack\.config\.js|typescript\.webpack(\.ext)?\.js|readme\.txt)$/;
+    //===> Tracked files and their folders (so a local-only file, such as a build folder, doesn't count) <===//
+    const tracked = new Set();
+    for (const file of execSync('git ls-files', {cwd: root, encoding: 'utf8'}).split('\n').filter(Boolean)) {
+        const parts = file.split('/');
+        for (let i = 1; i <= parts.length; i++) tracked.add(parts.slice(0, i).join('/'));
+    }
     for (const name of wikiPages) {
         const text = fs.readFileSync(path.join(wikiDir, name), 'utf8').replace(/```[\s\S]*?```/g, '');
         for (const [, target] of text.matchAll(/\]\(([A-Za-z][\w-]*)(?:#[\w-]*)?\)/g)) {
@@ -214,7 +221,7 @@ if (check) {
         for (const [, code] of text.matchAll(/`([^`\n]+)`/g)) {
             const candidate = code.replace(/:\d+$/, '').replace(/\/$/, '');
             if (!repoPath.test(candidate) || /[<>]|\.\.\./.test(candidate)) continue;
-            if (!fs.existsSync(path.join(root, candidate))) problems.push(`wiki/${name}: \`${code}\` does not exist`);
+            if (!tracked.has(candidate)) problems.push(`wiki/${name}: \`${code}\` is not a file or folder in the repository`);
         }
     }
 

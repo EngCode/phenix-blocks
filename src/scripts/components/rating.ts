@@ -33,7 +33,7 @@ PhenixElements.prototype.rating = function (options?:{
         //====> Loop Through Rating Elements <====//
         ratingElements.forEach((rateElement, index) => {
             //===> Activate From Current Value <===//
-            if (parseInt(input.value) >= index) rateElement.classList.add('active');
+            if (parseInt(input.value) > index) rateElement.classList.add('active');
 
             //===> Activated Stars as Elements <===//
             const activated = rateElement.parentNode.querySelectorAll(`${rating_name}.active`);

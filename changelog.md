@@ -10,6 +10,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 - With UI Icons as the icon font, `--icons-font` is now the CSS font family (`uicons-rounded` / `uicons-straight`) instead of the display name, so the breadcrumb's font icon separator and the form list icons show. (v2 a1cd04b0, PB-153)
 - `img.ratio-16x14` had `aspect-ratio: 716 / 14`; it is now `16 / 14`. (v2 a1cd04b0, PB-159)
+- Button breakpoint sizes are written smallest first (sm, md, lg, xl), so the widest matching one wins: `small-md large-lg` is now large from 1200px. (v2 54abb716, PB-152)
+- Rating: a starting `value` lights that many stars; `value="3"` lit four. (v2 54abb716, PB-168)
+- Editor: the slider preview uses `row-cols-lg-*` / `row-cols-xl-*` for the large and xLarge slide counts. (v2 54abb716, PB-148)
 
 ## [1.5.14] — 2026-12-01
 

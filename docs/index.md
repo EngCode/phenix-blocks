@@ -28,5 +28,5 @@ features:
 ---
 
 ::: info About these docs
-These docs were rebuilt for v2 and checked against the code (task PB-127). Reference parts are generated from the code by `npm run docs:ref`; the date at the top of each page says when it was last checked. [Pages to write](/todo) lists the topics that only existed as titles.
+These docs were rebuilt for v2 and checked against the code (task PB-127). Reference parts are generated from the code by `npm run docs:ref`; the date at the top of each page says when it was last checked. [Title-only posts](/todo) shows where each topic that only existed as a title is covered now.
 :::

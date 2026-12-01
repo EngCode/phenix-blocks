@@ -29,6 +29,8 @@ The choices set the `--primary-font`, `--secondary-font`, `--style-font` and `--
 - **Other Options:** post excerpt length.
 - **Image Sizes:** which sizes are generated on upload, **Generate all image sizes**, and **Keep large originals as uploaded**.
 
+What each switch does, its default and when to turn it off: [Optimization Settings](/editor/optimization).
+
 ![Optimization](/images/2025/01/optimization-png.avif)
 
 The v1 "Phenix Blocks" tab (turning blocks on or off) and the "Admin UI Style" option are gone in v2: hide blocks in the editor with **Preferences → Blocks**.

@@ -1,32 +1,31 @@
 ---
-title: Pages to write
+title: Title-only posts
 ---
 
-# Pages to write
+# Title-only posts
 
-These original docs posts exist only as titles (no text). They are listed here instead of getting an empty page.
+These original docs posts existed only as titles (no text). This page shows where each one is covered now.
 
 ## Still to write
 
-| Page | Original section | Original post | Code it would document |
-|---|---|---|---|
-| Border Radius | blocks-docs / Blocks Options | [border-radius](https://phenix-projects.test/blog/blocks-docs/border-radius/) | block option sets (PB-129) |
-| Layout Options | blocks-docs / Blocks Options | [layout-options](https://phenix-projects.test/blog/blocks-docs/layout-options/) | block option sets (PB-129) |
-| Responsive Display | blocks-docs / Blocks Options | [responsive-display](https://phenix-projects.test/blog/blocks-docs/responsive-display/) | block option sets (PB-129) |
-| Responsive Margin | blocks-docs / Blocks Options | [responsive-margin](https://phenix-projects.test/blog/blocks-docs/responsive-margin/) | block option sets (PB-129) |
-| Responsive Padding | blocks-docs / Blocks Options | [responsive-padding](https://phenix-projects.test/blog/blocks-docs/responsive-padding/) | block option sets (PB-129) |
-| Responsive Position | blocks-docs / Blocks Options | [responsive-position](https://phenix-projects.test/blog/blocks-docs/responsive-position/) | block option sets (PB-129) |
-| Styles Options | blocks-docs / Blocks Options | [styles-options](https://phenix-projects.test/blog/blocks-docs/styles-options/) | block option sets (PB-129) |
-| Styles Support | blocks-docs / Blocks Options | [styles-support](https://phenix-projects.test/blog/blocks-docs/styles-support/) | block option sets (PB-129) |
-| Files Upload | design-docs / Forms | [files-upload](https://phenix-projects.test/blog/design-docs/files-upload/) | `uploader()`, `src/scripts/components/uploader.ts`, `src/sass/form/_uploader.scss` |
-| Hover Effects | design-docs / Utilities | [hover-effects](https://phenix-projects.test/blog/design-docs/hover-effects/) | `src/sass/utilities/_hovers.scss` (`pds-hvr-*` classes) |
-| Icons Libraries | design-docs / Helpers | [icons-libraries](https://phenix-projects.test/blog/design-docs/icons-libraries/) | icon fonts in `assets/webfonts/`, Design System → Fonts |
-| Performance Optimize | design-docs / Helpers | [performance-optimize](https://phenix-projects.test/blog/design-docs/performance-optimize/) | `PDS_Optimizer` (Design System → Optimization) |
+None: every title-only post now has a page or is covered on another one.
 
 ## Covered on another page
 
 | Original post | Now covered on |
 |---|---|
+| [border-radius](https://phenix-projects.test/blog/blocks-docs/border-radius/) | [Style Options: radius](/editor/block-options/style-options#radius) |
+| [layout-options](https://phenix-projects.test/blog/blocks-docs/layout-options/) | [Layout Options](/editor/block-options/layout-options) |
+| [responsive-display](https://phenix-projects.test/blog/blocks-docs/responsive-display/) | [Style Options: responsive display](/editor/block-options/style-options#responsive-display) |
+| [responsive-margin](https://phenix-projects.test/blog/blocks-docs/responsive-margin/) | [Padding and Margin](/editor/block-options/spacing-options) |
+| [responsive-padding](https://phenix-projects.test/blog/blocks-docs/responsive-padding/) | [Padding and Margin](/editor/block-options/spacing-options) |
+| [responsive-position](https://phenix-projects.test/blog/blocks-docs/responsive-position/) | [Position Options](/editor/block-options/position-options) |
+| [styles-options](https://phenix-projects.test/blog/blocks-docs/styles-options/) | [Style Options](/editor/block-options/style-options) |
+| [styles-support](https://phenix-projects.test/blog/blocks-docs/styles-support/) | [Style Options: style properties](/editor/block-options/style-options#style-properties) |
+| [files-upload](https://phenix-projects.test/blog/design-docs/files-upload/) | [Files Upload](/design-system/forms/files-upload) |
+| [hover-effects](https://phenix-projects.test/blog/design-docs/hover-effects/) | [Hover Effects and Shadows](/design-system/utilities/hover-effects) |
+| [icons-libraries](https://phenix-projects.test/blog/design-docs/icons-libraries/) | [Icon Fonts](/design-system/helpers/icons-libraries) |
+| [performance-optimize](https://phenix-projects.test/blog/design-docs/performance-optimize/) | [Optimization Settings](/editor/optimization) |
 | [element-remover](https://phenix-projects.test/blog/design-docs/element-remover/) | [Alerts: dismissible alerts](/design-system/components/alerts#dismissible-alerts) (`.remove-item`) |
 | [form-repeater](https://phenix-projects.test/blog/design-docs/form-repeater/) | [JS Utilities: form repeater](/design-system/javascript/js-utilities#form-repeater) |
 | [range-slider](https://phenix-projects.test/blog/design-docs/range-slider/) | [JS Utilities](/design-system/javascript/js-utilities) (`.pds-range-slider`, libraries group) |

@@ -32,7 +32,11 @@ A change that adds or alters a block, option, hook or editor control updates its
 
 ## Tasks (Axiom)
 
-The work queue lives in Axiom Core, under project **Phenix Blocks (PB)**. Agents use its Local API (the `axiom-core` agent skill): set a task to `in_progress` when work starts, and to `done` with a note on what changed, the commits and how it was verified.
+The work queue lives in Axiom Core, under project **Phenix Blocks (PB)**. Agents use its Local API (the `axiom-core` agent skill): set a task to `in_progress` when work starts, and add a note on what changed, the commits and how it was verified.
+
+A finished fix the maintainer has to test goes to the custom status **Testing QA**, not `done`; only the maintainer closes it. The agent that moves it there adds a QA note linked to the task (title `QA PB-xxx : how to test`, tag `qa`) with three parts: **What changed** (with the v2 and v1 commits), **How to test** (numbered steps naming the exact screen, block, class or markup, a few minutes at most) and **Expected** (what should be seen, and how it looked before).
+
+v1 ports wait under "Unreleased" on `v1.x` until the maintainer asks for a release.
 
 A bug found while working on something else gets its own task, and a "Known issue" box on its docs page until it is fixed.
 

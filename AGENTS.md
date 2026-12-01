@@ -112,6 +112,7 @@ Before saying a change is done (details in `wiki/Testing.md`):
 - [ ] Render real content before and after a renderer or dynamic-block change, and compare.
 - [ ] No generated file edited by hand.
 - [ ] Update the Axiom task with what changed, the commits and how it was verified.
+- [ ] A fix the maintainer must test goes to the **Testing QA** status, not done, with a QA note (see §6).
 
 ## 5. Open debt, decisions and gotchas
 
@@ -175,7 +176,14 @@ v2 work happens on `v2.0.0-alpha` and is pushed to `main` too. v1 fixes go to `v
   - `PB-179` … `PB-196` (new blocks and options)
 - **v1:** `PB-209` (optional 1.6.0).
 
-Tasks are read and updated through the Axiom Core Local API (the `axiom-core` agent skill): list the PB tasks, set a task to `in_progress` when you start, and to `done` with a note on what changed, the commits and how it was verified.
+Tasks are read and updated through the Axiom Core Local API (the `axiom-core` agent skill): list the PB tasks, set a task to `in_progress` when you start, and add a note on what changed, the commits and how it was verified.
+
+**Testing QA.** A finished fix or feature that the maintainer has to test is not set to `done`. Move it to the custom status **Testing QA** (`status: in_progress` plus the `workflowStatusId` of "Testing QA" from `GET /v1/workflow-statuses`); only the maintainer moves it to done. In the same step, add a QA note linked to the task (`POST /v1/notes` with `taskId`, title `QA PB-xxx : how to test`, tag `qa`) with:
+- **What changed**, in one or two lines, with the v2 and v1 commits;
+- **How to test**: numbered steps with the exact screen, block, class or markup to use, short enough to do in a few minutes;
+- **Expected**: what the maintainer should see, and what it looked like before.
+
+v1 ports stay under "Unreleased" on `v1.x` until the maintainer asks for a release; don't tag a 1.x patch for each fix.
 
 ## 7. Ask the maintainer first
 

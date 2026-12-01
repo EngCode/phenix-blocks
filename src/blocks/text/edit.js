@@ -2,6 +2,61 @@
 import {__} from '@wordpress/i18n';
 import {PanelBody, ToolbarGroup} from '@wordpress/components';
 import {RichText, BlockControls, InspectorControls, useBlockProps, useInnerBlocksProps,__experimentalLinkControlSearchInput as LinkControlSearchInput} from '@wordpress/block-editor';
+import {createBlock} from '@wordpress/blocks';
+import {useDispatch, useSelect} from '@wordpress/data';
+import {useEffect, useRef, useState} from '@wordpress/element';
+import {LIST_TYPES, tagForType, savedTag, itemsFromContent, contentFromItems, textFromItems} from './utils';
+
+//====> List Items Editor: One Rich Text per <li> (RichText "multiline" is Gone from WordPress) <====//
+function ListItems({ tagName, content, onChange, blockProps, placeholder }) {
+    //===> Items [an Empty List Shows One Empty Item] <===//
+    const items = itemsFromContent(content);
+    if (!items.length) items.push('');
+    const refs = useRef([]);
+    const [focusIndex, setFocusIndex] = useState(null);
+
+    //===> Move the Caret to the End of the Item to Focus <===//
+    useEffect(() => {
+        if (focusIndex === null) return;
+        const element = refs.current[focusIndex];
+        if (element) {
+            element.focus();
+            const selection = element.ownerDocument.defaultView.getSelection(), range = element.ownerDocument.createRange();
+            range.selectNodeContents(element);
+            range.collapse(false);
+            selection.removeAllRanges();
+            selection.addRange(range);
+        }
+        setFocusIndex(null);
+    }, [focusIndex, content]);
+
+    //===> Save the Items [and Focus One] <===//
+    const update = (next, focus) => {
+        onChange(contentFromItems(next));
+        if (focus !== undefined) setFocusIndex(focus);
+    };
+
+    //===> Enter: New Item After; Backspace on an Empty Item: Remove It [Shift+Enter Keeps a Line Break] <===//
+    const onKeyDown = index => event => {
+        if (event.key === 'Enter' && !event.shiftKey) {
+            event.preventDefault();
+            const next = [...items];
+            next.splice(index + 1, 0, '');
+            update(next, index + 1);
+        } else if (event.key === 'Backspace' && items[index] === '' && items.length > 1) {
+            event.preventDefault();
+            const next = [...items];
+            next.splice(index, 1);
+            update(next, Math.max(0, index - 1));
+        }
+    };
+
+    //===> Render <===//
+    const Tag = tagName;
+    return (<Tag {...blockProps}>
+        {items.map((item, index) => <RichText key={index} identifier={`content-${index}`} ref={element => (refs.current[index] = element)} tagName="li" value={item} onKeyDown={onKeyDown(index)} placeholder={index === 0 ? placeholder : ''} onChange={value => { const next = [...items]; next[index] = value; update(next); }} />)}
+    </Tag>);
+}
 
 //====> Phenix Modules <====//
 import PreviewImage from './preview.jpg';
@@ -40,21 +95,40 @@ export default function Edit({ attributes, setAttributes, clientId }) {
     const set_icon = value => PhenixBlocks.setObject(`${value.type} ${value.value}`, "", "style", "icon", attributes, setAttributes);
     const set_typography = (target, screen) => PhenixBlocks.setObject(target, screen, "typography", false, attributes, setAttributes);
 
+    //===> Type Switch: Reset the Tag and Carry the Text Over [Text <-> List <-> Custom List] <===//
+    const innerBlocks = useSelect(select => select('core/block-editor').getBlocks(clientId), [clientId]);
+    const { replaceInnerBlocks } = useDispatch('core/block-editor');
+    const set_type = target => {
+        const type = (target instanceof HTMLElement ? PhenixBlocks.valueHandler(target) : target) || 'paragraph';
+        const from = attributes.type || 'paragraph';
+        if (type === from) return;
+
+        //===> The Current Text as Items <===//
+        const content = attributes.content || '';
+        const items = from === 'list-custom' ? innerBlocks.map(block => block.attributes.content || '')
+            : LIST_TYPES.includes(from) ? itemsFromContent(content)
+            : content ? [content] : [];
+
+        //===> New Attributes <===//
+        const next = { type, tagName: tagForType(type, from === 'headline' ? attributes.tagName : '') };
+        if (type === 'list-custom') {
+            replaceInnerBlocks(clientId, (items.length ? items : ['']).map(item => createBlock('phenix/text-list-item', { content: item })));
+            next.content = '';
+        } else {
+            if (from === 'list-custom') replaceInnerBlocks(clientId, []);
+            next.content = LIST_TYPES.includes(type) ? contentFromItems(items)
+                : (LIST_TYPES.includes(from) || from === 'list-custom') ? textFromItems(items)
+                : content;
+        }
+        setAttributes(next);
+    };
+
     //===> Get Block Properties <===//
     const renderProps = OptionsRenderer({attributes: attributes, blockProps: useBlockProps()});
     const blockProps = renderProps.blockProps;
     const innerBlocksProps = useInnerBlocksProps(blockProps, {allowedBlocks: ['phenix/text-list-item']});
     const uniqueKey = blockProps.id;
-    const getTagName = () => {
-        //===> Headline <===//
-        if (attributes.type === 'headline') return attributes.tagName.includes('h') ? attributes.tagName : 'h2';
-        //===> Span <===//
-        else if (attributes.type === 'span') return 'span'; 
-        //===> Paragraph <===//
-        else if (attributes.tagName === '' || attributes.type === 'paragraph') return 'p'; 
-        //===> Default <===//
-        else return attributes.tagName;
-    }
+    const getTagName = () => savedTag(attributes);
 
     //===> Tag Name <===//
     const TagName = getTagName();
@@ -79,7 +153,7 @@ export default function Edit({ attributes, setAttributes, clientId }) {
             <ToolbarGroup key={`${uniqueKey}-toolbar`} label={__("Quick Settings", "pds-blocks")}>
                 {/*===> Select Control <===*/}
                 <div className='inline-block inline-select tooltip-bottom w-150' data-title={__("Text Type", "pds-blocks")}>
-                    <PhenixSelect name="type" placeholder={__("Paragraph", "pds-blocks")} className={`tx-align-center weight-medium`} value={attributes.type} onChange={set_value} options={PhenixBlocks.dataLists.textElements.types} />
+                    <PhenixSelect name="type" placeholder={__("Paragraph", "pds-blocks")} className={`tx-align-center weight-medium`} value={attributes.type} onChange={set_type} options={PhenixBlocks.dataLists.textElements.types} />
                 </div>
                 {/*===> Select Control <===*/}
                 {attributes.type === "headline" ?
@@ -241,14 +315,10 @@ export default function Edit({ attributes, setAttributes, clientId }) {
 
         {/*====> Edit Layout <====*/}
         {attributes.preview ?  <img src={PreviewImage} alt="" className='fluid' /> :
-            <>{attributes.type === "list" ?
-                <RichText {...cleanProps} key={`${uniqueKey}`} multiline="li" tagName={"ul"} value={attributes.content} onChange={set_content} placeholder={__("Enter Content", "pds-blocks")} />
-            : attributes.type === "list-numbers" ?
-                <RichText {...cleanProps} key={`${uniqueKey}`} multiline="li" tagName={"ol"} value={attributes.content} />
+            <>{LIST_TYPES.includes(attributes.type) ?
+                <ListItems key={`${uniqueKey}`} blockProps={cleanProps} tagName={attributes.type === "list-numbers" ? "ol" : "ul"} content={attributes.content} onChange={set_content} placeholder={__("Enter Content", "pds-blocks")} />
             : attributes.type === "list-custom" ?
-                <div key={`${uniqueKey}`} {...blockProps}>
-                    <ul {...innerBlocksProps}></ul>
-                </div>
+                <ul key={`${uniqueKey}`} {...innerBlocksProps}></ul>
             : 
                 <RichText {...cleanProps} key={`${uniqueKey}`} tagName={TagName} value={attributes.content} onReplace={() => {}} splitting={""} onKeyDown={blockAccessibility} onChange={set_content} placeholder={__("Enter Content", "pds-blocks")} />
             }</>

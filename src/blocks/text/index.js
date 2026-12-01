@@ -2,7 +2,7 @@
  * ===> 01 - Block Data
  * ===> 02 - WordPress Modules
  * ===> 03 - Register Block
- * ===> 03 - Block Save Mode [Output]
+ * ===> 04 - Block Save Mode [Output]: ./save.js, older markup: ./deprecated.js
 */
 
 //===> Modules <===//
@@ -10,10 +10,8 @@ import Edit from './edit';
 import {__} from '@wordpress/i18n';
 import metadata from './block.json';
 import {registerBlockType} from '@wordpress/blocks';
-import {RichText, useBlockProps, InnerBlocks} from '@wordpress/block-editor';
-
-//====> Attributes Renderers <====//
-const OptionsRenderer = window.PhenixBlocks.OptionsRenderer;
+import save from './save';
+import deprecated from './deprecated';
 
 //===> Register Block <===//
 registerBlockType(metadata, {
@@ -22,60 +20,9 @@ registerBlockType(metadata, {
     /**===> @see ./edit.js <===*/
     edit : Edit,
 
-    /**===> Block Output <===*/
-    save : ({ attributes }) => {
-        //===> Get Block Properties <===//
-        const renderProps = OptionsRenderer({attributes: attributes, blockProps: useBlockProps.save(), isSave: true});
-        const blockProps = renderProps.blockProps;
-        const TagName = attributes.type === 'headline' && !attributes.tagName.includes('h') ? 'h2' : attributes.type === "span" ? "span" : attributes.tagName;
+    /**===> Block Output: @see ./save.js <===*/
+    save,
 
-        //===> Layout Options <===//
-        blockProps.className += `${renderProps.container.className}`;
-        if (attributes.type === "list-custom") blockProps.className += " reset-list";
-
-        //===> Render <===//
-        const RenderElement = () => {
-            //===> Wrapped in Link
-            if (attributes.style.isLink) {
-                //===> Link Properties <===//
-                let linkProps = {};
-
-                //===> Remove Target & Rel <===//
-                if(blockProps['target']) {
-                    blockProps['target'] = null;
-                    linkProps.target = blockProps['target'];
-                } else if(blockProps['rel']) {
-                    blockProps['rel'] = null;
-                    linkProps.rel = !blockProps['target'] ? blockProps['rel'] : "noopener";
-                }
-
-                if (attributes.style.url) blockProps.className.replace(attributes.style.url, "");
-
-                //===> Add Links Classes <===//
-                blockProps.className += ` display-block color-inherit tx-link-wrapper`;
-
-                //===> Render <===//
-                return <a {...linkProps} {...blockProps} href={attributes.style.url || "#none"}>
-                    <RichText.Content tagName={TagName} value={attributes.content} />
-                </a>;
-            } else {
-                return <RichText.Content {...blockProps} tagName={TagName} value={attributes.content} />;
-            }
-        }
-
-        //===> Render <===//
-        return (<>
-            {attributes.type === "list" ?
-                <RichText.Content {...blockProps} multiline="li" tagName={"ul"} value={attributes.content} />
-            : attributes.type === "list-numbers" ?
-                <RichText.Content {...blockProps} multiline="li" tagName={"ol"} value={attributes.content} />
-            : attributes.type === "list-custom" ?
-                <ul {...blockProps}>
-                    <InnerBlocks.Content />
-                </ul>
-            : 
-                RenderElement()
-            }
-        </>);
-    }
+    /**===> Older Saved Markup: @see ./deprecated.js <===*/
+    deprecated,
 });

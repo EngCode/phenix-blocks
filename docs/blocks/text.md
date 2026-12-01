@@ -53,10 +53,13 @@ Headlines, paragraphs, inline text and lists, with the full typography and colou
 
 - **Toolbar:** **Text Type** (Headline, Paragraph, Span, List Bullets, List Numbers, List Custom), **HTML Tag** for headlines (H1–H6), **Convert to Link** with URL Options, **Add Icon** / **Text Icon** (an icon before the text), and the shared option sets.
 - **Sidebar:** General Options (HTML ID) and the Style set.
-- **Lists:** the list types hold [List Item](./text-list-item) blocks as their children.
+- **Lists:** List Bullets and List Numbers are edited item by item in the block: **Enter** adds an item, **Backspace** in an empty item removes it, **Shift+Enter** adds a line break inside an item. List Custom holds [List Item](./text-list-item) blocks as its children (each item has its own options).
+- **Changing the type** carries the text over and resets the tag: a headline switched to Paragraph becomes a `<p>` again; text turned into a list becomes its first item; a list turned into text keeps its items on separate lines (`<br>`); switching to or from List Custom converts the items to or from List Item blocks.
 
 The shared option sets (Sizes, Style, Typography, Animation, Padding, Margin, Position, Border, Effects) are described in [Blocks → Common options](/blocks/#common-options).
 
 ## Output
 
 A static block. Headlines without a valid heading tag fall back to `<h2>`; "Span" renders a `<span>`; "List Custom" adds `reset-list` (no bullets). With Convert to Link on, the text is wrapped in a link.
+
+Blocks saved by older versions open without errors: list content saved with the old editor, and text whose content attribute was damaged by an import (`u003c` instead of `<`), are repaired from the saved markup the first time the post is opened in the editor. The oldest headlines that were saved as `<p>` open as paragraphs, so their tag doesn't change.

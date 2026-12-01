@@ -5,6 +5,12 @@ All notable changes to Phenix Blocks will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+- With UI Icons as the icon font, `--icons-font` is now the CSS font family (`uicons-rounded` / `uicons-straight`) instead of the display name, so the breadcrumb's font icon separator and the form list icons show. (v2 a1cd04b0, PB-153)
+- `img.ratio-16x14` had `aspect-ratio: 716 / 14`; it is now `16 / 14`. (v2 a1cd04b0, PB-159)
+
 ## [1.5.14] — 2026-12-01
 
 Security release for the 1.5 line, taken from the 2.0 work. No new requirements.

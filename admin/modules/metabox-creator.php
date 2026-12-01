@@ -46,7 +46,7 @@ if (!function_exists('pds_metabox_create')) :
                 );
 
                 //===> Create Field Label <===//
-                $label_html = '<label class="fs-14 mb-5">' . $metabox["label"] . '</label>';
+                $label_html = '<label class="fs-14 mb-5">' . esc_html($metabox["label"]) . '</label>';
                 $input_classes = "form-control radius-sm fs-13 mb-20 tx-nowrap";
                 $textarea_classes = "form-control radius-sm fs-13 mb-20";
                 $field_html = '';
@@ -54,7 +54,7 @@ if (!function_exists('pds_metabox_create')) :
                 //===> for Textarea Type <===//
                 if ($type_checkpoints["isTextarea"]) {
                     $field_html = $label_html;
-                    $field_html .= '<textarea name="'.$metabox["name"].'" class="'.$textarea_classes.'">'.$current_value.'</textarea>';
+                    $field_html .= '<textarea name="'.esc_attr($metabox["name"]).'" class="'.$textarea_classes.'">'.esc_textarea((string) $current_value).'</textarea>';
                 }
 
                 //===> for Media Uploader Type <===//
@@ -67,18 +67,18 @@ if (!function_exists('pds_metabox_create')) :
                     // if (strpos($file_type['type'], 'video') !== false) {$file_type = 'video';}
                     // if (strpos($file_type['type'], 'audio') !== false) {$file_type = 'audio';}
                     //===> Generate Output <===//
-                    $field_html =  '<label class="fs-14 mb-5">'.$metabox["label"].'</label>';
+                    $field_html =  '<label class="fs-14 mb-5">'.esc_html($metabox["label"]).'</label>';
                     $field_html .= '<div class="col-auto px-custom-uploader flexbox flow-nowrap align-between border-1 border-solid border-alpha-10 bg-white radius-sm pds-15 align-center-y mb-20">';
-                        $field_html .=  '<span class="input-value tx-nowrap">'.$file_name.'</span>';
+                        $field_html .=  '<span class="input-value tx-nowrap">'.esc_html($file_name).'</span>';
                         $field_html .=  '<button type="button" class="uploader-btn btn gray small radius-sm radius-end" onClick="PxWpUploader(event)">'.__("Replace", "pds-blocks").'</button>';
-                        $field_html .=  '<input type="hidden" name="'.$metabox["name"].'" class="uploader-input" value="'.$current_value.'" />';
+                        $field_html .=  '<input type="hidden" name="'.esc_attr($metabox["name"]).'" class="uploader-input" value="'.esc_attr((string) $current_value).'" />';
                     $field_html .= '</div>';
                 }
 
                 //===> for Repeater Type <===//
                 else if ($type_checkpoints["isRepeater"]) {
                     $field_html = $label_html;
-                    $field_html .= '<div class="px-form-repeater" data-fields-key="'.$metabox["name"].'">';
+                    $field_html .= '<div class="px-form-repeater" data-fields-key="'.esc_attr($metabox["name"]).'">';
                     $field_html .= '<div class="px-repeater-items pdx-15 pdt-15 border-1 border-solid border-alpha-10 radius-sm">';
 
                     //===> Get existing repeater data <===//
@@ -95,20 +95,20 @@ if (!function_exists('pds_metabox_create')) :
                             $sub_value = isset($repeater_data[0][$sub_field["name"]]) ? esc_attr($repeater_data[0][$sub_field["name"]]) : '';
                             
                             $field_html .= '<div class="px-repeater-sub-field flex-1 mx-5">';
-                            $field_html .= '<label class="fs-12 mb-5 weight-bold">'.$sub_field["label"].'</label>';
+                            $field_html .= '<label class="fs-12 mb-5 weight-bold">'.esc_html($sub_field["label"]).'</label>';
                             
                             //===> Handle different sub-field types <===//
                             if ($sub_field["type"] === "select" && isset($sub_field["options"])) {
-                                $field_html .= '<select name="'.$sub_field["name"].'" class="form-control radius-sm fs-12">';
+                                $field_html .= '<select name="'.esc_attr($sub_field["name"]).'" class="form-control radius-sm fs-12">';
                                 foreach ($sub_field["options"] as $option_value => $option_label) {
                                     $selected = ($sub_value === $option_value) ? 'selected="selected"' : '';
-                                    $field_html .= '<option value="'.$option_value.'" '.$selected.'>'.$option_label.'</option>';
+                                    $field_html .= '<option value="'.esc_attr($option_value).'" '.$selected.'>'.esc_html($option_label).'</option>';
                                 }
                                 $field_html .= '</select>';
                             } else if ($sub_field["type"] === "textarea") {
-                                $field_html .= '<textarea name="'.$sub_field["name"].'" class="form-control radius-sm fs-12" rows="2">'.$sub_value.'</textarea>';
+                                $field_html .= '<textarea name="'.esc_attr($sub_field["name"]).'" class="form-control radius-sm fs-12" rows="2">'.$sub_value.'</textarea>';
                             } else {
-                                $field_html .= '<input type="'.$sub_field["type"].'" name="'.$sub_field["name"].'" value="'.$sub_value.'" class="form-control radius-sm fs-12" />';
+                                $field_html .= '<input type="'.esc_attr($sub_field["type"]).'" name="'.esc_attr($sub_field["name"]).'" value="'.$sub_value.'" class="form-control radius-sm fs-12" />';
                             }
                             $field_html .= '</div>';
                         }
@@ -131,20 +131,20 @@ if (!function_exists('pds_metabox_create')) :
                                     $sub_field_name = $metabox["name"].'['.$i.']['.$sub_field["name"].']';
                                     
                                     $field_html .= '<div class="px-repeater-sub-field flex-1 mx-5">';
-                                    $field_html .= '<label class="fs-12 mb-5 weight-bold">'.$sub_field["label"].'</label>';
+                                    $field_html .= '<label class="fs-12 mb-5 weight-bold">'.esc_html($sub_field["label"]).'</label>';
                                     
                                     //===> Handle different sub-field types <===//
                                     if ($sub_field["type"] === "select" && isset($sub_field["options"])) {
-                                        $field_html .= '<select name="'.$sub_field_name.'" class="form-control radius-sm fs-12">';
+                                        $field_html .= '<select name="'.esc_attr($sub_field_name).'" class="form-control radius-sm fs-12">';
                                         foreach ($sub_field["options"] as $option_value => $option_label) {
                                             $selected = ($sub_value === $option_value) ? 'selected="selected"' : '';
-                                            $field_html .= '<option value="'.$option_value.'" '.$selected.'>'.$option_label.'</option>';
+                                            $field_html .= '<option value="'.esc_attr($option_value).'" '.$selected.'>'.esc_html($option_label).'</option>';
                                         }
                                         $field_html .= '</select>';
                                     } else if ($sub_field["type"] === "textarea") {
-                                        $field_html .= '<textarea name="'.$sub_field_name.'" class="form-control radius-sm fs-12" rows="2">'.$sub_value.'</textarea>';
+                                        $field_html .= '<textarea name="'.esc_attr($sub_field_name).'" class="form-control radius-sm fs-12" rows="2">'.$sub_value.'</textarea>';
                                     } else {
-                                        $field_html .= '<input type="'.$sub_field["type"].'" name="'.$sub_field_name.'" value="'.$sub_value.'" class="form-control radius-sm fs-12" />';
+                                        $field_html .= '<input type="'.esc_attr($sub_field["type"]).'" name="'.esc_attr($sub_field_name).'" value="'.$sub_value.'" class="form-control radius-sm fs-12" />';
                                     }
                                     $field_html .= '</div>';
                                 }
@@ -171,7 +171,7 @@ if (!function_exists('pds_metabox_create')) :
                 //===> for Select Type <===//
                 else if ($type_checkpoints["isSelect"]) {
                     $field_html = $label_html;
-                    $field_html .= '<select name="'.$metabox["name"].'" class="'.$input_classes.'">';
+                    $field_html .= '<select name="'.esc_attr($metabox["name"]).'" class="'.$input_classes.'">';
                     
                     //===> Handle dynamic options <===//
                     $options = array();
@@ -210,7 +210,7 @@ if (!function_exists('pds_metabox_create')) :
                     //===> Generate select options <===//
                     foreach ($options as $option_value => $option_label) {
                         $selected = ($current_value == $option_value) ? 'selected="selected"' : '';
-                        $field_html .= '<option value="'.$option_value.'" '.$selected.'>'.$option_label.'</option>';
+                        $field_html .= '<option value="'.esc_attr($option_value).'" '.$selected.'>'.esc_html($option_label).'</option>';
                     }
                     
                     $field_html .= '</select>';
@@ -220,23 +220,46 @@ if (!function_exists('pds_metabox_create')) :
                 else if ($type_checkpoints["isSwitch"]) {
                     $checked = ($current_value === 'yes' || $current_value === true) ? 'checked' : '';
                     $field_html .= '<label class="small option-control flexbox flow-reverse align-center-y align-between fs-14 weight-medium" data-type="switch">';
-                    $field_html .= '<input type="checkbox" name="'.$metabox["name"].'" value="yes" '.$checked.' class="'.$input_classes.'" /><span class="switch"></span>';
-                    $field_html .= '<span>'.$metabox["label"].'</span>';
+                    $field_html .= '<input type="checkbox" name="'.esc_attr($metabox["name"]).'" value="yes" '.$checked.' class="'.$input_classes.'" /><span class="switch"></span>';
+                    $field_html .= '<span>'.esc_html($metabox["label"]).'</span>';
                     $field_html .= '</label>';
                 }
 
                 //===> for Input Field Type <===//
                 else {
                     $field_html = $label_html;
-                    $field_html .= '<input type="'.$metabox["type"].'" name="'.$metabox["name"].'" value="'.$current_value.'" class="'.$input_classes.'" />';
+                    $field_html .= '<input type="'.esc_attr($metabox["type"]).'" name="'.esc_attr($metabox["name"]).'" value="'.esc_attr(is_scalar($current_value) ? (string) $current_value : '').'" class="'.$input_classes.'" />';
                 }
 
                 //===> Return Final HTML <===//
-                $output .= '<div class="col col-12 '.$metabox["type"].'-field">'.$field_html.'</div>';
+                $output .= '<div class="col col-12 '.esc_attr($metabox["type"]).'-field">'.$field_html.'</div>';
             }
 
             return $output;
         };
+    endif;
+
+    //===> Clean a Field Value Before Saving (post and term meta) <===//
+    if (!function_exists('pds_metabox_clean_value')) :
+        /**
+         * Sanitise a posted custom-field value by its field type
+         * @since Phenix Blocks 2.0.0
+         * @return mixed
+        */
+        function pds_metabox_clean_value($type, $raw_value) {
+            if (is_array($raw_value)) return array_map('sanitize_text_field', $raw_value);
+            switch ($type) {
+                case "textarea":
+                case "editor":   return sanitize_textarea_field($raw_value);
+                case "number":   return is_numeric($raw_value) ? $raw_value : 0;
+                case "url":      return esc_url_raw($raw_value);
+                case "email":    return sanitize_email($raw_value);
+                case "color":    return sanitize_hex_color($raw_value);
+                case "checkbox":
+                case "switch":   return $raw_value === "on" ? "on" : "";
+                default:         return sanitize_text_field($raw_value);
+            }
+        }
     endif;
 
     //===> Create Metaboxes <===//
@@ -311,33 +334,8 @@ if (!function_exists('pds_metabox_create')) :
                         } 
                         //===> Handle regular fields <===//
                         elseif (isset($_POST[$metabox["name"]])) {
-                            $raw_value = $_POST[$metabox["name"]];
                             //===> Sanitize by field type <===//
-                            switch ($metabox["type"] ?? "text") {
-                                case "textarea":
-                                case "editor":
-                                    $clean_value = sanitize_textarea_field($raw_value);
-                                    break;
-                                case "number":
-                                    $clean_value = is_numeric($raw_value) ? $raw_value : 0;
-                                    break;
-                                case "url":
-                                    $clean_value = esc_url_raw($raw_value);
-                                    break;
-                                case "email":
-                                    $clean_value = sanitize_email($raw_value);
-                                    break;
-                                case "color":
-                                    $clean_value = sanitize_hex_color($raw_value);
-                                    break;
-                                case "checkbox":
-                                case "switch":
-                                    $clean_value = $raw_value === "on" ? "on" : "";
-                                    break;
-                                default:
-                                    $clean_value = sanitize_text_field($raw_value);
-                                    break;
-                            }
+                            $clean_value = pds_metabox_clean_value($metabox["type"] ?? "text", $_POST[$metabox["name"]]);
                             update_post_meta($post_id, $metabox["name"], $clean_value);
                         }
                     }
@@ -412,7 +410,7 @@ if (!function_exists('pds_metabox_create')) :
                             } else {
                                 //===> Handle regular fields <===//
                                 if (isset($_POST[$metabox["name"]])) {
-                                    update_term_meta($term_id, $metabox["name"], $_POST[$metabox["name"]]);
+                                    update_term_meta($term_id, $metabox["name"], pds_metabox_clean_value($metabox["type"] ?? "text", $_POST[$metabox["name"]]));
                                 }
                             }
                         }
@@ -466,7 +464,7 @@ if (!function_exists('pds_metabox_create')) :
                             } else {
                                 //===> Handle regular fields <===//
                                 if (isset($_POST[$metabox["name"]])) {
-                                    update_term_meta($term_id, $metabox["name"], $_POST[$metabox["name"]]);
+                                    update_term_meta($term_id, $metabox["name"], pds_metabox_clean_value($metabox["type"] ?? "text", $_POST[$metabox["name"]]));
                                 } else {
                                     // For checkbox/switch fields that aren't checked, delete the meta
                                     if ($metabox["type"] === "option-switch" || $metabox["type"] === "option-checkbox") {

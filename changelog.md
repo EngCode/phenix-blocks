@@ -5,6 +5,13 @@ All notable changes to Phenix Blocks will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.5.14] — 2026-12-01
+
+Security release for the 1.5 line, taken from the 2.0 work. No new requirements.
+
+### Security
+- The Data Manager custom fields printed saved values, labels and options into the post and term edit screens without escaping, so a Contributor could store a field value that runs script when an editor or administrator opens the post. Every value is now escaped, and term fields are sanitised by field type like post fields (they were saved as sent). (v2 5164fed9, PB-233)
+
 ## [1.5.13] — 2026-12-01
 
 Security release for the 1.5 line, taken from the 2.0 work. No new requirements.

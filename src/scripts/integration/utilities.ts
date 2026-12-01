@@ -34,12 +34,12 @@ PhenixElements.prototype.utilities = function (options?:{
         //===> Form Controls Group <===//
         Phenix('.form-ui, .px-form').forEach((form:HTMLElement) => {
             //===> Get the Controls Size <====//
-            let size = form.getAttribute('data-size') || '';
+            let size = (form.getAttribute('data-size') || '').trim();
     
             //===> for Each Form <====//
-            form.querySelectorAll('input:not([type="submit"]):not([type="button"]):not([type="radio"):not([type="checkbox"]), select, textarea').forEach(controler => {
+            form.querySelectorAll('input:not([type="submit"]):not([type="button"]):not([type="radio"]):not([type="checkbox"]):not([type="hidden"]), select, textarea').forEach(controler => {
                 //====> if has no such class names or type <====//
-                if (!controler.matches('.btn') && !controler.matches('.form-control')) controler.classList.add('form-control', size);
+                if (!controler.matches('.btn') && !controler.matches('.form-control')) controler.classList.add('form-control', ...(size ? size.split(/\s+/) : []));
             });
         });
 

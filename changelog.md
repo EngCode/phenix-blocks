@@ -5,7 +5,18 @@ All notable changes to Phenix Blocks will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.5.10] — Unreleased
+## [1.5.11] — 2026-12-01
+
+Bug-fix release for the 1.5 line, taken from the 2.0 work. No new requirements.
+
+### Fixed
+- Data Manager → Import removed every backslash from imported posts and meta (WordPress unslashes `wp_insert_post()` input), which broke block attributes (`u003cli` instead of `<li`) and made blocks invalid in the editor. Imports are now byte-identical to the export.
+- Text block: List Bullets / List Numbers no longer use RichText `multiline` (no longer supported by WordPress); lists are edited item by item, and List Numbers saves what you type. Changing the type resets the tag (a headline switched to Paragraph is a `<p>` again) and carries the text over. Text blocks damaged by the import bug, and the oldest headlines saved as `<p>`, open without "invalid content" (repaired from the saved markup).
+- Logic Content block: choosing **All** after another value hid the content from everyone; it now shows to everyone.
+- `.px-form` / `.form-ui` wrappers: an invalid selector stopped the page utilities script on any page with one; the controls now get `.form-control` and the rest of the script runs.
+- Timer: the `stopwatch` type (`data-type="stopwatch"`) works again; it counts up to `data-time` and then shows the message.
+
+## [1.5.10] — 2026-11-30
 
 Security release for the 1.5 line. Taken from the 2.0 work.
 

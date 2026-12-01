@@ -37,28 +37,27 @@ function pds_taxonomies_render($block_attributes, $content) {
         $block_attributes['query']["parent"] = 0;
     }
 
+    //===> Check if the Taxonomy Exists <===//
+    if (!isset($block_attributes['query']['taxonomy']) || !taxonomy_exists($block_attributes['query']['taxonomy'])) { ob_end_clean(); return ''; }
+
     //===> Create New Query <===//
     $categories = get_terms($block_attributes['query']);
-    if (empty($categories)) {return;}
+    if (empty($categories) || is_wp_error($categories)) { ob_end_clean(); return ''; }
+    $template_part = pds_blocks_template_slug($block_attributes['template_part'] ?? '');
 
     //===> Grid Wrapper <===//
-    if ($block_attributes['isFlexbox'] || isset($block_attributes['flexbox']['slider']) && $block_attributes['flexbox']['slider']) { echo '<div class="'.$grid_classes.'" '.$slider_attrs.'>'; }
-
-    //===> Check if the Taxonomy Exists <===//
-    if (!taxonomy_exists($block_attributes['query']['taxonomy'])) {
-        return;
-    }
+    if (!empty($block_attributes['isFlexbox']) || isset($block_attributes['flexbox']['slider']) && $block_attributes['flexbox']['slider']) { echo '<div class="'.$grid_classes.'" '.$slider_attrs.'>'; }
 
     //===> Loop Through Categories <===//
     foreach ($categories as $category) :
         //===> Set Extra ID <===//
         $category->cat_ID = $category->term_id;
         //===> Get Template Part <===//
-        get_template_part("template-parts/".$block_attributes["template_part"], null, $category);
+        get_template_part("template-parts/".$template_part, null, $category);
     endforeach;
 
     //===> End Grid Wrapper <===//
-    if ($block_attributes['isFlexbox'] || isset($block_attributes['flexbox']['slider'])) { echo '</div>'; }
+    if (!empty($block_attributes['isFlexbox']) || isset($block_attributes['flexbox']['slider']) && $block_attributes['flexbox']['slider']) { echo '</div>'; }
 
     //===> Stop Collecting Data <===//
     $blockOutput = ob_get_clean();

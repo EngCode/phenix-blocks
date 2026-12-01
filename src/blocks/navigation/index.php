@@ -27,11 +27,11 @@ function px_navigation_render($block_attributes, $content) {
         //===> if its a Normal Values that should be string <===//
         elseif (isNormalValue($option_value)) {
             //===> Menu ID <===//
-            if ($option_name === "menu_id") { $menu_id = "data-id='{$option_value}'"; }
+            if ($option_name === "menu_id") { $menu_id = 'data-id="'.esc_attr($option_value).'"'; }
             //===> Wrapper Classes <===//
             elseif ($option_name === "className") { $classNames .= " {$option_value}"; }
             //===> Dropdown icon <===//
-            elseif ($option_name === "arrow_icon") { $arrow_icon = "data-arrow='{$option_value}'"; }
+            elseif ($option_name === "arrow_icon") { $arrow_icon = 'data-arrow="'.esc_attr($option_value).'"'; }
             //===> Direction <===//
             elseif ($option_name === "direction") { 
                 if ($block_attributes['direction'] == 'px-vertical') { $classNames .= ' '.$option_value; } 
@@ -40,21 +40,21 @@ function px_navigation_render($block_attributes, $content) {
              //===> Icons Mode <===//
              elseif ($option_name === "items_icon" && $block_attributes['items_icon_op'] === true) {
                  $classNames .= " icons-list";
-                 $menu_attrs = " data-icon='{$option_value}'";
+                 $menu_attrs = ' data-icon="'.esc_attr($option_value).'"';
             };
             //===> Responsive Mode <===//
             if ($block_attributes['responsive'] === true) {
                 //===> Mode <===//
-                if ($option_name === "mobile_mode") { $mobile_mode = "data-mobile='{$option_value}'"; }
+                if ($option_name === "mobile_mode") { $mobile_mode = 'data-mobile="'.esc_attr($option_value).'"'; }
                 //===> Effect <===//
-                elseif ($option_name === "effect") { $effect_type = "data-effect='{$option_value}'"; };
+                elseif ($option_name === "effect") { $effect_type = 'data-effect="'.esc_attr($option_value).'"'; };
             }
         }
 
         //===> for Boolean Options <===//
         elseif (isBooleanVal($option_value) && $block_attributes[$option_name]) {
             //===> Dropdown Hover <===//
-            if ($option_name === "hover") { $hover_mode = "data-hover='{$option_value}'"; }
+            if ($option_name === "hover") { $hover_mode = 'data-hover="'.esc_attr($option_value).'"'; }
             elseif ($option_name === "responsive") { $classNames = $classNames . " hidden-md-down"; }
         }
 
@@ -124,12 +124,17 @@ function px_navigation_render($block_attributes, $content) {
         };
     }
 
+    //===> Wrapper Tag: only the tags the editor offers <===//
+    $tag_name = isset($block_attributes['tagName']) && in_array($block_attributes['tagName'], array('nav', 'div', 'main', 'aside'), true) ? $block_attributes['tagName'] : 'nav';
+    $list_id = esc_attr($block_attributes['menu_id'] ?? '');
+    $menuClasses = esc_attr(trim($menuClasses));
+
     //===> Start Navigation Wrapper <===//
-    echo "<{$block_attributes['tagName']} class='{$classNames} {$text_align}' style='{$nav_style}' {$menu_attrs} {$menu_id} {$mobile_mode} {$effect_type} {$hover_mode} {$arrow_icon}>";
+    echo '<'.$tag_name.' class="'.esc_attr(trim("{$classNames} {$text_align}")).'" style="'.esc_attr($nav_style).'" '."{$menu_attrs} {$menu_id} {$mobile_mode} {$effect_type} {$hover_mode} {$arrow_icon}>";
         //===> Get Taxonomies Menu <===//
         if ($block_attributes['menu_type'] === "taxonomies") {
             //===> Create Menu <===//
-            echo '<ul class="'.$menuClasses.'" id="'.$block_attributes['menu_id'].'">';
+            echo '<ul class="'.$menuClasses.'" id="'.$list_id.'">';
                 //===> Get Categories List <===//
                 $categories = get_terms(array(
                     "parent" => 0,
@@ -138,16 +143,17 @@ function px_navigation_render($block_attributes, $content) {
                     'number'     => $block_attributes['items_count'],
                     'post_type'  => $block_attributes['post_type'],
                 ));
+                if (is_wp_error($categories)) { $categories = array(); }
 
                 //===> Create Categories <===//
                 foreach ($categories as $category) :
                     //===> Add Badge <===//
                     if ($block_attributes["count_badge"]) {
-                        $count_badge = ' <span class="posts-count float-end">'.$category->count.'</span>';
+                        $count_badge = ' <span class="posts-count float-end">'.absint($category->count).'</span>';
                     };
 
                     //===> Create Item <===//
-                    echo '<li><a href="'.get_category_link($category->term_id).'">'.$category->name.$count_badge.'</a>';
+                    echo '<li><a href="'.esc_url(get_category_link($category->term_id)).'">'.esc_html($category->name).$count_badge.'</a>';
 
                     //===> Check for Sub Terms as Dropdown Menu <===//
                     if ($block_attributes["withTerms"]) {
@@ -160,10 +166,10 @@ function px_navigation_render($block_attributes, $content) {
                             'post_type'  => $block_attributes['post_type'],
                         ));
     
-                        if (!empty($child_categories)) {
+                        if (!empty($child_categories) && !is_wp_error($child_categories)) {
                             echo '<ul>';
                             foreach ($child_categories as $child_category) {
-                                echo '<li><a href="'.get_category_link($child_category->term_id).'">'.$child_category->name.'</a></li>';
+                                echo '<li><a href="'.esc_url(get_category_link($child_category->term_id)).'">'.esc_html($child_category->name).'</a></li>';
                             }
                             echo '</ul>';
                         }
@@ -186,17 +192,17 @@ function px_navigation_render($block_attributes, $content) {
             ));
             
             //===> Create Menu <===//
-            echo '<ul class="'.$menuClasses.'" id="'.$block_attributes['menu_id'].'">';
+            echo '<ul class="'.$menuClasses.'" id="'.$list_id.'">';
                 //==== Start Query =====//
                 if ($menu_query->have_posts()) :
                     //==== Loop Start ====//
                     foreach ($menu_query->posts as $post) {
                         //===> Add Badge <===//
                         if ($block_attributes["count_badge"]) {
-                            $count_badge = '<span class="posts-count float-end">'.get_post_views($post->ID).'</span>';
+                            $count_badge = '<span class="posts-count float-end">'.absint(get_post_views($post->ID)).'</span>';
                         };
                         //===> Create Item <===//
-                        echo '<li><a href="'.get_permalink($post->ID).'">'.get_the_title($post->ID).$count_badge.'</a></li>';
+                        echo '<li><a href="'.esc_url(get_permalink($post->ID)).'">'.esc_html(get_the_title($post->ID)).$count_badge.'</a></li>';
                     }
                     //=== Reset Query Data ===//
                     wp_reset_postdata();
@@ -214,7 +220,7 @@ function px_navigation_render($block_attributes, $content) {
                 'container_class' => false,
             ));
         }
-    echo "</{$block_attributes['tagName']}>";
+    echo '</'.$tag_name.'>';
     //===> End Navigation Wrapper <===//
 
     //===> Stop Collecting Data <===//

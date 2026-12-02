@@ -23,7 +23,8 @@ if (function_exists('pds_tax_create')) {
 |---|---|---|
 | `name` | — | Required. The taxonomy key and its rewrite slug |
 | `label` | — | Required |
-| `singular` | the `name` | `singular_name` label |
+| `singular` | the `name` | `singular_name` label when there is no `label-singular` |
+| `label-singular` | none | `singular_name` label, such as "Service Type" (`label_singular` is read too) |
 | `post_types` | `array()` | Post types it is registered for |
 | `hierarchical` | `true` | |
 

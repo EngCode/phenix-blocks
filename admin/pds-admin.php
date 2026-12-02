@@ -312,7 +312,7 @@
             //===> Register Strings for Translation <===//
             if (function_exists('pll_register_string')) {
                 pll_register_string("pds-blocks", $post_type["label"]);
-                pll_register_string("pds-blocks", $post_type["label_singular"]);
+                if (pds_data_label_singular($post_type)) pll_register_string("pds-blocks", pds_data_label_singular($post_type));
 
                 if (isset($post_type["rewrite"])) {
                     pll_register_string("pds-blocks", $post_type["rewrite"]);
@@ -337,8 +337,8 @@
             if(isset($taxonomy['enable']) && $taxonomy['enable'] == true) { pds_tax_create($taxonomy); }
             //===> Register String for Translation <===//
             if (function_exists('pll_register_string')) {
-                pll_register_string("pds-blocks", $post_type["label"]);
-                pll_register_string("pds-blocks", $post_type["label_singular"]);
+                pll_register_string("pds-blocks", $taxonomy["label"]);
+                if (pds_data_label_singular($taxonomy)) pll_register_string("pds-blocks", pds_data_label_singular($taxonomy));
             }
         }
     endif;

@@ -27,7 +27,8 @@ if (function_exists('pds_cpt_create')) {
 |---|---|---|
 | `name` | — | Required. The post type key |
 | `label` | — | Required. Used as `name` and `menu_name` |
-| `singular` | the `name` | `singular_name` label |
+| `singular` | the `name` | `singular_name` label when there is no `label-singular` |
+| `label-singular` | none | `singular_name` label, such as "Service" (`label_singular` is read too) |
 | `rewrite` | the `name` | Archive and single URL slug |
 | `template` | none | A pattern slug. New posts open with `core/pattern` of that slug |
 | `menu_icon` | `category` | The `dashicons-` prefix is added |

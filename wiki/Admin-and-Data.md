@@ -59,7 +59,7 @@ Each Data Manager list is a single option holding an array of objects. They are 
 | Option | Item shape (main keys) | Registered by |
 |---|---|---|
 | `pds_types` | `enable`, `name`, `label`, `label-singular`, `singular`, `rewrite`, `template` (a pattern slug), `menu_icon`, `menu_position`, `taxonomies`, `hierarchical`, `disable-editor` | `pds_cpt_create()` for enabled items. A `post` item with `"name": "post"` replaces the core Posts menu |
-| `pds_taxonomies` | `enable`, `name`, `label`, `label_singular`, `singular`, `post_types`, `hierarchical` | `pds_tax_create()` |
+| `pds_taxonomies` | `enable`, `name`, `label`, `label-singular`, `singular`, `post_types`, `hierarchical` | `pds_tax_create()` |
 | `menu_locations` | `title`, `name` | `register_nav_menu()`. The old `{ name: title }` shape is converted on load |
 | `pds_metabox` | `name`, `label`, `datatype` (post types or taxonomies), `post_types` / `taxonomies`, `position`, `fields`. Each field has `name`, `label` and `type` (text-like inputs, `textarea`, `select`, `multi-select`, `option-checkbox`, `option-radio`, `option-switch`, `media-file`, `repeater` with `sub_fields`), plus `options` for choice fields | `pds_metabox_create()`: meta boxes on post screens and fields on term screens, saved as post/term meta |
 | `block_patterns` | `title`, `name`, `category`, `width`, `content` | `pds_add_pattern()`; the categories come from `pds_patterns_cats()` |
@@ -70,12 +70,7 @@ Each Data Manager list is a single option holding an array of objects. They are 
 
 The meta-box save handler checks `edit_post` and a nonce per box. Labels of Data Manager post types and taxonomies are registered with Polylang (`pll_register_string`) when it is active.
 
-The key names are inconsistent:
-- The bundled default `post` type uses `label_singular`, but `pds_cpt_create()` and the Data Manager form use `label-singular`.
-- The Polylang registration reads `label_singular`.
-- The taxonomy loop registers `$post_type` labels instead of the taxonomy's.
-
-These are cleanup items (PB-176).
+The singular label is saved as `label-singular` by the Data Manager form; the bundled default `post` type and older items use `label_singular`. Read it with `pds_data_label_singular($item)`, which accepts both. It is the type's or taxonomy's `singular_name` (the `singular` slug when it is empty) and is registered with Polylang.
 
 ## Import, export and Remove All Posts
 

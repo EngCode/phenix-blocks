@@ -4,7 +4,7 @@
  * on attribute sets and compares the result with the stored output:
  *
  *   tests/renderer/cases.json         every distinct attribute set of the saved-block fixtures, with the output
- *                                     save() gets today. A change in output fails until the file is updated.
+ *                                     save() and the editor get today. A change in output fails until the file is updated.
  *   tests/renderer/known-issues.json  hand-written cases whose "expected" is the correct output. They fail today
  *                                     and are reported as known; one that starts to pass is reported as fixed.
  *
@@ -21,7 +21,7 @@ const update = process.argv.includes('--update');
 const casesFile = 'tests/renderer/cases.json', issuesFile = 'tests/renderer/known-issues.json';
 
 //===> Load the Renderer: the editor helpers file, with the two browser globals it needs <===//
-const sandbox = { window: {}, document: {} };
+const sandbox = { window: {}, document: { querySelector: () => null } };
 sandbox.Phenix = () => ({ toREM: (size, base = 16) => `${parseFloat(size.toString()) / base}rem` });
 vm.createContext(sandbox);
 vm.runInContext(readFileSync('src/blocks/pds-helpers.js', 'utf8'), sandbox, { filename: 'pds-helpers.js' });
@@ -84,7 +84,17 @@ if (update) {
             const signature = name + JSON.stringify(attributes);
             if (seen.has(signature)) continue;
             seen.add(signature);
+            //===> The save() call and the editor call (isSave false: editor-only styles, no slider data) <===//
             const test = { block: name, source: file, attributes };
+            cases.push({ ...test, expected: render(test) });
+            const edit = { ...test, options: { isSave: false } };
+            cases.push({ ...edit, expected: render(edit) });
+        }
+    }
+    //===> Hand-written inputs for the branches the fixtures don't reach (tests/renderer/extra-inputs.json) <===//
+    for (const input of JSON.parse(readFileSync('tests/renderer/extra-inputs.json', 'utf8'))) {
+        for (const options of [{}, { isSave: false }]) {
+            const test = { block: input.block, source: 'extra-inputs.json', attributes: input.attributes, ...(options.isSave === false ? { options } : {}) };
             cases.push({ ...test, expected: render(test) });
         }
     }

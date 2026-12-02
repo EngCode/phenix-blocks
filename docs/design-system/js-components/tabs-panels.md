@@ -1,6 +1,6 @@
 ---
 title: "Tabs & Panels"
-verified: 2026-11-30
+verified: 2026-12-02
 source: https://phenix-projects.test/blog/design-docs/tabs-panels/
 source_modified: 2025-01-10
 ---
@@ -37,7 +37,7 @@ In WordPress the plugin already runs `Phenix('.px-tabs').tabs()` on every page.
 - On load, the panel and the button at position `active` (0 = the first) get the `active` class; the other panels get `hidden`.
 - A click fades in the panel (with the panel's `data-display` value, default `block`) and hides the other active panel. The clicked button gets `active` and its siblings lose it.
 - Buttons get `role="button"` and `tabindex="0"`.
-- If the page URL has the `#id` of a panel, that panel is opened when the page loads.
+- If the page URL has the `#id` of a panel, that panel (and its button) is opened when the page loads, with or without `data-hash`. Only panels of the same wrapper are checked.
 
 ## Style
 
@@ -51,7 +51,7 @@ Navigation items get a pointer cursor and a colour transition. The active item i
 
 ## Events
 
-`tab-showed` and `tab-hidden` fire on the panels.
+`tab-showed` (once per change) and `tab-hidden` fire on the panels.
 
 ```js
 Phenix('#tab-2').on('tab-showed', event => {
@@ -64,7 +64,7 @@ Phenix('#tab-2').on('tab-showed', event => {
 | Option | Attribute (on the wrapper) | Default | Description |
 |---|---|---|---|
 | `active` | `data-active` | `0` | position of the tab opened on load |
-| `navigation` | | `.tabs-navigation` | selector of the navigation inside the wrapper |
+| `navigation` | `data-navigation` | `.tabs-navigation` | selector of the navigation inside the wrapper |
 | `hash_url` | `data-hash` | off | also write the panel's `#id` to the URL when a tab is clicked |
 
 Panel attribute: `data-display` sets the `display` value of a shown panel (for example `flex`).

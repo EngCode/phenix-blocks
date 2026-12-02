@@ -1,6 +1,6 @@
 ---
 title: "Carousel Slider"
-verified: 2026-11-30
+verified: 2026-12-02
 source: https://phenix-projects.test/blog/design-docs/carousel-slider/
 source_modified: 2025-01-10
 ---
@@ -49,7 +49,7 @@ These widths are the slider's own; they differ from the CSS breakpoints (500, 76
 - `data-type`: `loop` (default, infinite), `slide` (stops at the ends, then rewinds) or `fade` (one slide, cross-fade).
 - `data-speed`: the transition in ms (default 700). `data-duration`: the autoplay interval in ms (default 6000).
 - `data-direction`: `ltr`, `rtl` (default: the page direction) or `ttb` for a vertical slider. A vertical slider's height is the first slide's height × the slides per view.
-- `data-center="1"` keeps the active slide in the centre; `data-focus` sets Splide's `focus` yourself.
+- `data-center="1"` keeps the active slide in the centre (`0` or `false` doesn't); `data-focus` sets Splide's `focus` yourself.
 - `data-start`: the index of the first slide shown.
 - `data-padding`: space on the sides that shows part of the next slides (a Splide `padding` value).
 
@@ -108,7 +108,7 @@ Each option can be set in the `slider()` call or as an attribute; the attribute 
 | `data-direction` | page direction | `ltr`, `rtl`, `ttb` |
 | `data-center` / `data-focus` | `0` | active slide position |
 | `data-start` | `0` | first slide |
-| `data-rewind` | on for `slide` and `fade` | go back to the start at the end |
+| `data-rewind` | on for `slide` and `fade` | go back to the start at the end; `false` or `0` turns it off |
 | `data-padding` | | side padding (Splide) |
 | `data-controls` | off | `1` or classes for the arrows row |
 | `data-arrow` | `btn primary small square` | classes of the arrow buttons |
@@ -123,9 +123,8 @@ Each option can be set in the `slider()` call or as an attribute; the attribute 
 
 The `breakpoints` option (JS only) takes Splide breakpoints, keyed by min-width.
 
-::: warning Known issues
-- `data-rewind="false"` and `data-intersection="false"` still turn those options on; leave the attribute out instead.
-- Dragging is always on.
+::: warning Known issue
+Dragging is always on.
 
-Tracked as PB-156 and PB-176.
+Tracked as PB-176.
 :::

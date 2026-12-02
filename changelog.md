@@ -37,6 +37,7 @@ Phase 3: separate the editor and admin from the Phenix front-end design system.
 - `src/sass/admin/_admin-pages.scss` (unused).
 
 ### Fixed
+- Option checks in popup, tabs and slider (PB-156): `data-hash`, `data-onload`, `data-backdrop`, `data-rewind`, `data-intersection` and `data-center` set to `0` or `false` now turn the option off, and `popup({backdrop: false})` works. The Popup block's **Open from URL hash** (`data-hash_url`) now works. Tabs: `data-navigation` is read, a URL `#id` opens only a panel of the same wrapper and marks its `li` active, `tab-showed` fires once, and a click on an icon inside a tab button opens the tab.
 - `utilities()` (PB-158): the groups can be given as a string (`utilities('form, other')`) as well as `{type: …}`. Before, a string ran every group, so admin screens and the editor canvas also ran the `seo` and `other` groups (hidden `<h1>`, link titles, `.remove-item` handlers); now admin screens run `form, other` and the editor canvas runs `form` only.
 - Custom Code (PB-149): the **Code Type** select (toolbar and sidebar) offers **Shortcode**, which the renderer already supported.
 - Table of content (PB-166): the scroll spy runs after `#table-of-content-list` is filled, so the generated links get `px-active` as their sections scroll into view; `h3` and `h4` items are nested under the `h2` before them; heading text is added as text, not HTML.

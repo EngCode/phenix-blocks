@@ -1,6 +1,6 @@
 ---
 title: "Popup Modals"
-verified: 2026-11-30
+verified: 2026-12-02
 source: https://phenix-projects.test/blog/design-docs/popup-modals/
 source_modified: 2025-01-10
 ---
@@ -93,15 +93,9 @@ Each option can be set in the `popup()` call or as an attribute on the modal. He
 | Option | Attribute | Default | Description |
 |---|---|---|---|
 | `type` | `data-type` | `modal` | `modal` or `lightbox` |
-| `hash_url` | `data-hash` | off | open when the URL hash is the modal's id |
+| `hash_url` | `data-hash` (the Popup block writes `data-hash_url`) | off | open when the URL hash is the modal's id |
 | `onload` | `data-onload` | off | open when the page has loaded |
 | `showon` | `data-showon` | | selector; open when it comes into view |
 | `timeout` | `data-timeout` | `0` | delay in ms for `hash_url` and `onload` |
-| `backdrop` | `data-backdrop` | on | `data-backdrop="false"` removes the backdrop button |
+| `backdrop` | `data-backdrop` | on | `data-backdrop="false"` or `"0"`, or `backdrop: false`, removes the backdrop button |
 
-::: warning Known issues
-- `backdrop: false` in the `popup()` call has no effect; use `data-backdrop="false"`.
-- `data-hash="0"` and `data-onload="0"` (or `"false"`) still turn the option on; leave the attribute out instead.
-
-Tracked as PB-156.
-:::

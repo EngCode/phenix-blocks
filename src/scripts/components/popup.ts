@@ -34,12 +34,12 @@ PhenixElements.prototype.popup = function (options?:{
             timeout  = options?.timeout || parseInt(popup.getAttribute('data-timeout')),
             showon   = options?.showon || popup.getAttribute('data-showon'),
             onload   = options?.onload || popup.getAttribute('data-onload'),
-            hash_url = options?.hash_url || popup.getAttribute('data-hash'),
-            backdrop = options?.backdrop || popup.getAttribute('data-backdrop') || true,
+            hash_url = options?.hash_url || popup.getAttribute('data-hash') || popup.getAttribute('data-hash_url'),
+            backdrop = options?.backdrop ?? popup.getAttribute('data-backdrop') ?? true,
             modal_id = popup.getAttribute('id');
 
         /*=====> Backdrop Trigger <=====*/
-        if (backdrop && !popup.querySelector('.backdrop-btn') && backdrop !== 'false') {
+        if (Phenix(document).toBoolean(backdrop) && !popup.querySelector('.backdrop-btn')) {
             Phenix(popup).insert('append', `<button type="button" class="reset-button backdrop-btn modal-close position-fx fluid h-100vh pos-start-0 pos-top-0 bg-alpha-75" title="Close Window"></button>`);
             backdrop = popup.querySelector('.backdrop-btn');
         }
@@ -197,7 +197,7 @@ PhenixElements.prototype.popup = function (options?:{
 
         //=====> Open by URL <=====//
         if (hash_url) {
-            if (hash_url !== '0' || 'false') window.addEventListener('load', () => {
+            if (Phenix(document).toBoolean(hash_url)) window.addEventListener('load', () => {
                 setTimeout(() => {
                     if (window.location.hash.substr(1) == modal_id) show_modal();
                 }, timeout)
@@ -206,7 +206,7 @@ PhenixElements.prototype.popup = function (options?:{
 
         //=====> Open on Load <=====//
         if (onload) {
-            if (onload !== '0' || 'false') window.addEventListener('load', () => setTimeout(show_modal, timeout));
+            if (Phenix(document).toBoolean(onload)) window.addEventListener('load', () => setTimeout(show_modal, timeout));
         }
         
         //=====> Open When Scroll <=====//

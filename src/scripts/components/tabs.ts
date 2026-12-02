@@ -21,18 +21,19 @@ PhenixElements.prototype.tabs = function (options?:{
     this.forEach(tabs => {
         //====> Options Data <====//
         let active =  parseInt(tabs.getAttribute('data-active')) || options?.active || 0,
-            navigation = options?.navigation || '.tabs-navigation',
+            navigation = options?.navigation || tabs.getAttribute('data-navigation') || '.tabs-navigation',
             hash_url = options?.hash_url || Phenix(document).toBoolean(tabs.getAttribute('data-hash')),
             panels  = tabs.querySelectorAll('.tab-panel'),
-            buttons = tabs.querySelector(navigation).querySelectorAll('[data-tab], [href^="#"]'),
-            isHashed = window.location.hash && hash_url && hash_url !== '0' || hash_url !== 'false';
+            buttons = tabs.querySelector(navigation)?.querySelectorAll('[data-tab], [href^="#"]'),
+            //===> A URL #id opens its panel on load (whatever data-hash says); data-hash also writes the #id on click <===//
+            isHashed = window.location.hash.length > 1;
 
         //====> Create Custom Event <====//
         const showed = new Event('tab-showed'),
               hidden = new Event('tab-hidden');
 
         //====> Check if the Panels and Buttons are Available <====//
-        if(panels.length === 0 || buttons.length === 0) return console.log('Phenix Tabs: No panels or buttons found');
+        if(panels.length === 0 || !buttons?.length) return console.log('Phenix Tabs: No panels or buttons found');
 
         //====> Hide All Tabs <====//
         panels.forEach((panel, index) => {
@@ -61,8 +62,8 @@ PhenixElements.prototype.tabs = function (options?:{
                 //====> Prevent Default Behaver <====//
                 clicked.preventDefault();
 
-                //====> Get the Panel ID <====//
-                let button = clicked.target,
+                //====> Get the Panel ID (a click on an icon inside the button counts as the button) <====//
+                let button = clicked.target.closest('[data-tab], [href^="#"]') || clicked.target,
                     tab_id = button.getAttribute('data-tab');
 
                 //====> if panel id is not set and the button has an href <====//
@@ -92,9 +93,6 @@ PhenixElements.prototype.tabs = function (options?:{
                 if (TabElement) {
                     //====> Active the Tab <====//
                     Phenix(TabElement).fadeIn(700, 0, TabDisplay).addClass('active').removeClass('hidden').siblings('.tab-panel')?.forEach(panel => {
-                        //====> Fire Event <====//
-                        document.querySelector(`#${tab_id}`).dispatchEvent(showed);
-    
                         //====> if the sibling is active <====//
                         if (panel.classList.contains('active')) {
                             //===> Deactivate the Panel <===//
@@ -104,6 +102,9 @@ PhenixElements.prototype.tabs = function (options?:{
                             panel.dispatchEvent(hidden);
                         }
                     });
+
+                    //====> Fire Event (once) <====//
+                    TabElement.dispatchEvent(showed);
                 }
             });
         });
@@ -114,8 +115,8 @@ PhenixElements.prototype.tabs = function (options?:{
                 //====> Get the Panel ID <====//
                 let tab_id = window.location.hash.substr(1);
 
-                //====> Active the Panel and Get its Siblings <====//
-                if(tab_id && document.querySelector(`#${tab_id}`)) {
+                //====> Only a Panel of this Wrapper <====//
+                if(tab_id && Array.from(panels).some((panel:HTMLElement) => panel.id === tab_id)) {
                     //====> Active the Panel <====//
                     Phenix(`#${tab_id}`).fadeIn().addClass('active').removeClass('hidden').siblings('.tab-panel')?.forEach(panel => {
                         //====> Check if it is active <====//
@@ -132,7 +133,7 @@ PhenixElements.prototype.tabs = function (options?:{
                         let target = button;
 
                         //====> if the button is inside a list <====//
-                        if (button.hasAttribute('href') && button.parentNode.tagName === "li") target = button.parentNode;
+                        if (button.hasAttribute('href') && button.parentNode.tagName === "LI") target = button.parentNode;
 
                         //====> Active the Button <====//
                         Phenix(target).addClass('active').siblings()?.forEach(sibling => sibling.classList.remove('active'));

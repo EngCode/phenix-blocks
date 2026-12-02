@@ -116,6 +116,7 @@
             array('newsletter_css', 'pds-admin', true),
             array('jquery_remove', 'pds-admin', true),
             array('blocks_optimizer', 'pds-admin', true),
+            array('pds_remove_layout_support', 'pds-admin', true),
             array('pds_loading', 'pds-admin', true),
             array('pds_loading_enable', 'pds-admin', true),
             array('excerpt_length', 'pds-admin', true),

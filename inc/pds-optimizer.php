@@ -178,6 +178,9 @@ if (!class_exists('PDS_Optimizer')) :
 
         //=====> Layout Support Optimizer <=====//
         private static function layout_optimizer() {
+            //===> On unless the site turned it off (keeps the old behaviour by default) <===//
+            if (!self::is_on('pds_remove_layout_support')) return;
+
             remove_filter('render_block', 'wp_render_layout_support_flag', 10, 2);
             remove_filter('render_block', 'gutenberg_render_layout_support_flag', 10, 2);
             remove_filter('render_block', 'wp_render_elements_support', 10, 2);

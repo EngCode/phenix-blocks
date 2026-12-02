@@ -32,6 +32,11 @@
                     "title" => 'GB Blocks Optimizer',
                 ),
                 array(
+                    "name"  => 'pds_remove_layout_support',
+                    "title" => __('Remove Core Layout Styles', 'pds-blocks'),
+                    "value" => PDS_Optimizer::is_on('pds_remove_layout_support'),
+                ),
+                array(
                     "name"  => 'pds_remove_adminbar_spacing',
                     "title" => __('Remove Admin Bar Top Spacing', 'pds-blocks'),
                     "value" => PDS_Optimizer::is_on('pds_remove_adminbar_spacing'),

@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Optimization → "Remove Core Layout Styles" (`pds_remove_layout_support`): turn it off to keep WordPress core layout support on rendered blocks. It stays on until a site turns it off, so nothing changes by default
+
 ### Changed
 - The loading screen is opt-in: new "Enable Loading Screen" switch (`pds_loading_enable`). Sites that already had a loading setting keep it on; new installs start with it off. It never prints in admin, AJAX/REST requests, feeds, embeds, the Customizer preview or the editor. The overlay is CSS-first and fades out by itself after 2.5s even if no script runs, so it can't get stuck (it used to stay on after downloads, `mailto:` links and back navigation). The default loading image no longer points at a development URL
 - Media Element images from the media library get `width`, `height`, `srcset` and `sizes` from WordPress (and `loading="lazy"` below the fold), by tagging them with the `wp-image-{id}` class. The old filter that gave every attachment image its full-size dimensions is removed.

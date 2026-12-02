@@ -55,7 +55,7 @@ These widths are the slider's own; they differ from the CSS breakpoints (500, 76
 
 ### Autoplay
 
-Autoplay is **on** by default. To turn it off, add `data-autoplay="false"` or the `data-autoplay-off` class. The attribute turns autoplay off whatever its value, so `data-autoplay="1"` also turns it off. The blocks write `data-autoplay="false"` when autoplay is unticked.
+Autoplay is **on** by default. `data-autoplay="false"`, `"0"` or an empty value turns it off, and `data-autoplay="true"` or `"1"` keeps it on. The `data-autoplay-off` class also turns it off. In the `slider()` call, `autoplay: false` turns it off; the attribute wins over the option. The blocks write `data-autoplay="false"` (Row) or an empty value (Query, Taxonomies, Users Query) when autoplay is unticked. In the editor preview, sliders never autoplay.
 
 `data-pause-hover="1"` pauses autoplay while the mouse is over the slider.
 
@@ -103,7 +103,7 @@ Each option can be set in the `slider()` call or as an attribute; the attribute 
 | `data-steps` (`steps`) | `1` | slides moved at once |
 | `data-speed` | `700` | transition in ms |
 | `data-duration` | `6000` | autoplay interval in ms |
-| `data-autoplay` | on | any value turns autoplay off |
+| `data-autoplay` | on | `false`, `0` or empty turns autoplay off |
 | `data-pause-hover` (`pauseOnHover`) | off | pause autoplay on hover |
 | `data-direction` | page direction | `ltr`, `rtl`, `ttb` |
 | `data-center` / `data-focus` | `0` | active slide position |
@@ -124,9 +124,8 @@ Each option can be set in the `slider()` call or as an attribute; the attribute 
 The `breakpoints` option (JS only) takes Splide breakpoints, keyed by min-width.
 
 ::: warning Known issues
-- The `autoplay` option in the `slider()` call works backwards: `autoplay: true` turns autoplay off and `autoplay: false` leaves it on. Use the attribute.
 - `data-rewind="false"` and `data-intersection="false"` still turn those options on; leave the attribute out instead.
 - Dragging is always on.
 
-Tracked as PB-151, PB-156 and PB-176.
+Tracked as PB-156 and PB-176.
 :::

@@ -141,7 +141,11 @@ PhenixElements.prototype.slider = function (options?:{
                 steps = parseInt(inline('data-steps')) || options?.steps || 1,
                 speed = parseInt(inline('data-speed')) || options?.speed || 700,
                 duration = parseInt(inline('data-duration')) || options?.duration || 6000,
-                autoplay:any = inline('data-autoplay') || options?.autoplay || currentClasses.contains("data-autoplay-off") ? false : true,
+                //===> Autoplay: on by default; data-autoplay="false" / "0" / "" or the data-autoplay-off class turn it off <===//
+                autoplay_attr = inline('data-autoplay'),
+                autoplay:boolean = currentClasses.contains("data-autoplay-off") ? false
+                    : autoplay_attr !== null ? !["", "false", "0", "off", "no"].includes(autoplay_attr.trim().toLowerCase())
+                    : options?.autoplay ?? true,
                 start  = parseInt(inline('data-start')) || options?.start,
                 rewind = inline('data-rewind') || options?.rewind,
                 direction = inline('data-direction') || options?.direction || Phenix(document).direction(),
@@ -180,7 +184,7 @@ PhenixElements.prototype.slider = function (options?:{
             //====> Rewind Sliding and Fading <=====//
             if (!rewind && type === "fade" || type === "slide") rewind = true;
             //====> Center Mode <====//
-            if (!focus) focus = inline('data-center') || options?.autoplay || currentClasses.contains("data-center-on") ? "center" : 0;
+            if (!focus) focus = inline('data-center') || options?.center || currentClasses.contains("data-center-on") ? "center" : 0;
 
             //====> Inline Responsive <====//
             inline('data-sm') ? breakpoints[570] = {
@@ -217,7 +221,6 @@ PhenixElements.prototype.slider = function (options?:{
             if (typeof(pagination) === "string") {
                 pagination !== "1" ? pagination_class = pagination : null;
             }
-            console.log("Checking new opsx");
             //====> Slider to Splide <====//
             let slider_options:any = {
                 type : type,
@@ -226,7 +229,7 @@ PhenixElements.prototype.slider = function (options?:{
                 interval: duration,
                 perPage: items,
                 perMove: steps,
-                autoplay: typeof autoplay === "string" ? parseInt(autoplay) : autoplay,
+                autoplay: autoplay,
                 pauseOnHover: false,
                 mediaQuery: 'min',
                 direction: direction,

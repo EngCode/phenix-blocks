@@ -46,26 +46,25 @@ PhenixElements.prototype.progress = function (options?:{
                     let circle_path = bar.querySelector('.circle-progress');
                     let circle_text = bar.querySelector('.circle-text');
 
-                    //====> Check if is Counting <====//
-                    if (circle_text.classList.contains('is-counting')) return;
-                    
-                    //====> Create Temp Value <====//
-                    let current_value = 0;
+                    //====> Stop a Running Count and Continue from the Shown Value <====//
+                    clearInterval(circle_text.pxCountTimer);
+                    let current_value = parseInt(circle_text.textContent) || 0,
+                        target_value = Math.round(value);
                     circle_path.setAttribute('stroke-dashoffset', `${circleSize*((value/100)-1)}px`);
+                    circle_text.classList.add('is-counting');
+                    circle_text.classList.remove('done-counting');
 
-                    //====> Animate the Counting <====//
-                    let CountUpTimer = setInterval(() => {
+                    //====> Animate the Counting [up or down] <====//
+                    circle_text.pxCountTimer = setInterval(() => {
                         //====> Set Progress <====//
-                        if (current_value < value) {
-                            current_value += 1;
-                            circle_text.classList.add('is-counting');
+                        if (current_value !== target_value) {
+                            current_value += current_value < target_value ? 1 : -1;
                             circle_text.textContent = `${current_value}%`;
                         }
-                        //===> if Already Done <===//
-                        if (current_value === value || circle_text.classList.contains('done-counting')) {
-                            //====> Clear When Done <====//
+                        //===> Clear When Done <===//
+                        if (current_value === target_value) {
                             circle_text.classList.add('done-counting');
-                            clearInterval(CountUpTimer);
+                            clearInterval(circle_text.pxCountTimer);
                         }
                     }, 50);
                 }
@@ -82,7 +81,7 @@ PhenixElements.prototype.progress = function (options?:{
             }
 
             //====> Set Progress <====//
-            if (lazy && lazy !== 'false') {
+            if (Phenix(document).toBoolean(lazy)) {
                 //====> Add Loading State <====//
                 progress.classList.add('px-is-loading');
                 progress.style.setProperty('--progress-value', '0');
@@ -116,7 +115,7 @@ PhenixElements.prototype.progress = function (options?:{
             //====> Create the bar if not existed <====// 
             if (!progressBar) {
                 //====> Add Progress Bar <====//
-                Phenix(progress).insert('append', `<span class="px-progress-bar display-block transition-fast overflow-hidden position-rv" data-value="${value}" ${label ? `data-label="${label}"`: null} style="width:0;height:100%"></span>`);
+                Phenix(progress).insert('append', `<span class="px-progress-bar display-block transition-fast overflow-hidden position-rv" data-value="${value}" style="width:0;height:100%"></span>`);
                 progressBar = progress.querySelector('.px-progress-bar'); 
             }
 

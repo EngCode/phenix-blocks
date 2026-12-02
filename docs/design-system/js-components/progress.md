@@ -1,6 +1,6 @@
 ---
 title: "Progress"
-verified: 2026-11-30
+verified: 2026-12-02
 source: https://phenix-projects.test/blog/design-docs/progress/
 source_modified: 2025-01-10
 ---
@@ -58,7 +58,7 @@ An open arc (a gauge) fills to the value. `data-size` is the stroke width (defau
 
 ## Updating the value
 
-Change `data-value` and call `progress()` again on the element: the bar and the radial meter move to the new value.
+Change `data-value` and call `progress()` again on the element: the bar, the radial meter and the circle move to the new value (the circle counts up or down from the number it shows).
 
 ```js
 const bar = document.querySelector('#upload-progress');
@@ -66,11 +66,10 @@ bar.setAttribute('data-value', 80);
 Phenix(bar).progress();
 ```
 
-The circle type does not update after its first count (tracked as PB-172).
 
 ## Lazy loading
 
-With `data-lazy` (or the `lazyloading` option) the progress starts only when the element is within 100px of the viewport. Any `data-lazy` value turns it on except `false`: to turn it off for one element in WordPress, use `data-lazy="false"` (`data-lazy="0"` still lazy-loads).
+With `data-lazy` (or the `lazyloading` option) the progress starts only when the element is within 100px of the viewport. `data-lazy="false"` or `"0"` turns it off for one element (in WordPress the plugin turns it on for all of them).
 
 ## Options
 

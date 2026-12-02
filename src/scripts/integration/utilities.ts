@@ -149,7 +149,11 @@ PhenixElements.prototype.utilities = function (options?:{
                 relation = trigger.getAttribute('data-relation');
 
             //=== Remove Target in Ancestors (the parent without a target) ===//
-            if (!relation || relation === 'ancestor') Phenix(trigger).ancestor(target).remove();
+            if (!relation || relation === 'ancestor') {
+                //===> ancestor() returns one element, a list, or nothing <===//
+                const found:any = Phenix(trigger).ancestor(target);
+                if (found) (Array.isArray(found) ? found : [found]).forEach(item => item.remove());
+            }
             //=== Remove Target in Siblings ===//
             else if (relation === 'sibling') {
                 Phenix(trigger).siblings(target).forEach(sibling => sibling .remove());

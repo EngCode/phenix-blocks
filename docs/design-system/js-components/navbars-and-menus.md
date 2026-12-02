@@ -40,7 +40,7 @@ In WordPress the plugin already runs `Phenix('.px-navigation').menu()` on every 
 
 - Every `ul` and `.megamenu` directly inside an `li` becomes a submenu: it gets the `submenu` class and is hidden, and its `li` gets `submenu-item`. Any number of levels works.
 - **Click mode** (default): a click on a submenu's link opens or closes it with the effect, and closes the open submenus next to it. The open `li` gets `px-submenu-active` (or your `sub_active` class); a closed one gets `px-submenu-deactivate`. The link itself is not followed.
-- **Hover mode** (`data-hover`): on screens 1200px and wider, submenus are shown by CSS on hover, as dropdown panels (level 3+ opens to the side). It needs the `.px-navigation` class. On screens narrower than 1100px it falls back to click mode, but only after the window is resized (see the known issues).
+- **Hover mode** (`data-hover`): on screens 1200px and wider, submenus are shown by CSS on hover, as dropdown panels (level 3+ opens to the side). It needs the `.px-navigation` class. On screens narrower than 1100px it falls back to click mode (also when the window is narrowed later). Submenu links get the `submenu-toggle` class.
 - `data-arrow` adds icon classes and `arrow-icon` to each submenu's link, for a dropdown arrow at the end of the link.
 
 ## Mobile menu
@@ -48,7 +48,7 @@ In WordPress the plugin already runs `Phenix('.px-navigation').menu()` on every 
 `.menu-toggle` buttons open and close the menu. The button names the menu with `data-id` (or `href="#id"`); the menu gets the `px-menu-active` class.
 
 - **`data-mobile="dropdown"`** (default): `data-id` becomes the menu's `id` (if it has none), and the toggle slides or fades the menu itself. Show the menu on small screens with your own classes, as it is hidden with `hidden-md-down` in the example.
-- **`data-mobile="custom"`**: a copy of the menu is added before `</body>` as `<nav id="{data-id}" class="px-custom-menu">`: a centred, 300px wide panel (`--width`) over a dark backdrop. A click on the backdrop closes it. Submenus in the copy always slide. Use `data-effect="fade"` with this mode: without an effect the panel never shows.
+- **`data-mobile="custom"`**: a copy of the menu is added before `</body>` as `<nav id="{data-id}" class="px-custom-menu">`: a centred, 300px wide panel (`--width`) over a dark backdrop. A click on the backdrop closes it. Submenus in the copy always slide. `data-effect="fade"` fades the panel in; without an effect it shows at once.
 
 ```html
 <nav class="px-navigation hidden-md-down" data-id="main-menu" data-mobile="custom" data-effect="fade" data-hover="true">…</nav>
@@ -97,7 +97,7 @@ Each option can be set in the `menu()` call or as an attribute on the menu; the 
 | `hover` | `data-hover` | off | open submenus on hover on wide screens (any attribute value turns it on) |
 | `effect` | `data-effect` | `slide` (in `dropdown` mode) | `slide`, `fade`, or anything else for no animation |
 | `sub_active` | `data-sub-active` | `px-submenu-active` | class on the `li` of an open submenu |
-| `arrow` | `data-arrow` | | icon classes for the submenu links (use the attribute, see below) |
+| `arrow` | `data-arrow` | | icon classes for the submenu links |
 
 ## CSS variables
 
@@ -125,10 +125,4 @@ Each option can be set in the `menu()` call or as an attribute on the menu; the 
 
 A top-level item that is hovered or has `px-item-active` or `px-submenu-active` uses the hover colours.
 
-::: warning Known issues
-- The `arrow` option in the `menu()` call throws an error; set the arrow with `data-arrow` instead.
-- In hover mode on a screen narrower than 1100px, submenus can't be opened until the window is resized, and each resize adds another click handler.
-- Each `menu()` call adds another click handler to every `.menu-toggle`, so calling it twice makes the toggle open and close at once.
-
-Tracked as PB-165.
-:::
+Each `.menu-toggle` gets one click handler, however many times `menu()` runs.

@@ -35,7 +35,7 @@ PhenixElements.prototype.menu = function (options?:{
             hover = inline('data-hover') || options?.hover || false,
             sub_active = inline('data-sub-active') || options?.sub_active || 'px-submenu-active',
             effect = inline('data-effect') || options?.effect,
-            arrow  = inline('data-arrow') || options?.arrow?.split(" "),
+            arrow  = inline('data-arrow') || options?.arrow,
             responsive = inline('data-mobile') || options?.mobile || 'dropdown';
 
         //====> Dropdown Submenus <====//
@@ -77,14 +77,22 @@ PhenixElements.prototype.menu = function (options?:{
             }
         });
 
-        //====> Marking Triggers <====//
-        Phenix(dropdowns).addClass('submenu-toggle');
-
         //====> Get Triggers <====//
         submenus.forEach(submenu => dropdowns.push(...Phenix(submenu).siblings('a')));
 
+        //====> Marking Triggers <====//
+        Phenix(dropdowns).addClass('submenu-toggle');
+
         //====> Submenus Handler <====//
-        let submenus_handle = (elements:any) => Phenix(elements).on('click', click => {
+        let submenus_handle = (elements:any) => Phenix(Array.from(elements).filter((link:any) => {
+            //===> One handler per link, however many times menu() runs <===//
+            if (link.pxSubmenuToggle) return false;
+            link.pxSubmenuToggle = true;
+            return true;
+        })).on('click', click => {
+            //===> Hover Menus: on wide screens the submenus open on hover, the link works as a link <===//
+            if (hover && Phenix(document).viewport('width') >= 1100) return;
+
             //===> Disable Default Behavior <===//
             click.preventDefault();
 
@@ -109,12 +117,17 @@ PhenixElements.prototype.menu = function (options?:{
             });
         });
 
-        /*====> Active Submenus <====*/
-        if(!hover) submenus_handle(dropdowns);
+        /*====> Active Submenus (bound once; hover menus use them below 1100px) <====*/
+        let submenus_bound = false;
+        const bind_submenus = () => {
+            if (submenus_bound) return;
+            submenus_bound = true;
+            submenus_handle(dropdowns);
+        };
 
-        /*====> Media Query Check <====*/
-        else if (hover && Phenix(document).viewport('width') < 1100) window.addEventListener('resize', resized => {
-            if (Phenix(document).viewport('width') < 1100) submenus_handle(dropdowns);
+        if (!hover || Phenix(document).viewport('width') < 1100) bind_submenus();
+        else window.addEventListener('resize', () => {
+            if (Phenix(document).viewport('width') < 1100) bind_submenus();
         });
 
         /*====> Responsive Toggle <====*/
@@ -146,20 +159,27 @@ PhenixElements.prototype.menu = function (options?:{
     });
     
 
-    /*====> Toggle Button <====*/
-    Phenix(`.menu-toggle`).on('click', click => {
+    /*====> Toggle Button (one handler per button, however many times menu() runs) <====*/
+    const toggles = Array.from(document.querySelectorAll('.menu-toggle')).filter((toggle:any) => {
+        if (toggle.pxMenuToggle) return false;
+        toggle.pxMenuToggle = true;
+        return true;
+    });
+
+    if (toggles.length) Phenix(toggles).on('click', click => {
         //===> Disable Default Behavior <===//
         click.preventDefault();
         if (Phenix(click.target).ancestor('.block-editor-block-list__block')) return;
 
         //===> Dropdown Data <===//
-        let trigger = click.target,
+        let trigger = click.target.closest('.menu-toggle') || click.target,
             target  = trigger.getAttribute('data-id');
 
         //===> Define Target <====//
         if (target) target = `#${target}`;
         else target = trigger.getAttribute('href');
-        target = document.querySelector(target);
+        target = target && target.length > 1 && target.startsWith('#') ? document.querySelector(target) : null;
+        if (!target) return;
 
         //===> Toggle Menu <====//
         target.classList.toggle('px-menu-active');

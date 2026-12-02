@@ -13,11 +13,11 @@ declare var initMarqueeSlider:any;
 declare var noUiSlider:any;
 
 /*====> Phenix Utilities <====*/
-PhenixElements.prototype.utilities = function (options?:{
+PhenixElements.prototype.utilities = function (options?:string|{
     type?:string, //====> Utilities Types
 }) {
-    //====> Default Type <====//
-    let type = options?.type || 'all';
+    //====> Default Type (the groups can be given as a string or as {type}) <====//
+    let type = (typeof options === 'string' ? options : options?.type) || 'all';
 
     //===> Form Utils <====//
     if (type.includes("form") || type === "all") {

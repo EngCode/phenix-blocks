@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Fixed
+- `utilities()` (PB-158): the groups can be given as a string (`utilities('form, other')`) as well as `{type: …}`. Before, a string ran every group, so admin screens and the editor canvas also ran the `seo` and `other` groups (hidden `<h1>`, link titles, `.remove-item` handlers); now admin screens run `form, other` and the editor canvas runs `form` only.
 - Custom Code (PB-149): the **Code Type** select (toolbar and sidebar) offers **Shortcode**, which the renderer already supported.
 - Table of content (PB-166): the scroll spy runs after `#table-of-content-list` is filled, so the generated links get `px-active` as their sections scroll into view; `h3` and `h4` items are nested under the `h2` before them; heading text is added as text, not HTML.
 - Navigation `menu()` (PB-165): the `arrow` option no longer throws; submenu trigger links get `submenu-toggle`; a hover menu below 1100px opens its submenus on click; calling `menu()` again no longer adds a second click handler; a `.menu-toggle` with an `href` of `#` or a missing target does nothing instead of throwing. `.px-navigation` lists use `display: flex`. `.remove-item` with the default ancestor relation removes every match.

@@ -45,15 +45,16 @@ Use the solid theme backgrounds with a text colour that contrasts with them.
 
 ## Dismissible alerts
 
-An element with the `.remove-item` class removes its target when clicked. The target is the selector in `data-target`; without `data-target` it falls back to the `href`, and without both it removes the element's parent. `data-relation` says where to look for the target:
+An element with the `.remove-item` class removes its target when clicked. The target is the selector in `data-target`; without `data-target` it uses an `href` that is an `#id`, and without both it removes the element's parent. An `href` of `#` or `javascript:…` is ignored, so a close link works too. `data-relation` says where to look for the target:
 
 | `data-relation` | Removes |
 |---|---|
 | `ancestor` (default) | the closest ancestor that matches the selector |
 | `sibling` | every sibling that matches the selector |
 | `global` | the first element on the page that matches the selector |
+| `closest` | the element itself if it matches, or its nearest ancestor that does |
 
-Use a `<button>` with `data-target`. A link with `href="#"` or `href="javascript:void(0);"` and no `data-target` does not work, because the `href` is then used as the selector (tracked as PB-167).
+A `<button>` with `data-target` is the clearest markup.
 
 ```html
 <div class="alert-box pdy-15 pdx-20 radius-sm bg-offwhite-warning mb-15 flexbox align-between align-center-y">

@@ -125,7 +125,6 @@
             array('pds_enable_thumbnails_sizes', 'pds-admin', true),
             array('pds_image_sizes', 'pds-admin', true),
             array('pds_keep_original_images', 'pds-admin', true),
-            array('pds_seo_image_dimensions', 'pds-admin', true),
             array('pds_remove_adminbar_spacing', 'pds-admin', true),
             array('pds_image_metadata', 'pds-admin', true),
             array('pds_remove_menu_ids', 'pds-admin', true),

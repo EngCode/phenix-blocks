@@ -294,18 +294,6 @@ if (!class_exists('PDS_Optimizer')) :
             });
         }
 
-        //=====> Image Dimension Optimizer (SEO) <=====//
-        public static function image_dimensions_optimizer($attr, $attachment, $size) {
-            if (empty($attr['width']) || empty($attr['height'])) {
-                $metadata = wp_get_attachment_metadata($attachment->ID);
-                if (!empty($metadata['width']) && !empty($metadata['height'])) {
-                    $attr['width']  = $metadata['width'];
-                    $attr['height'] = $metadata['height'];
-                }
-            }
-            return $attr;
-        }
-
         //=====> Archive Title Optimizer <=====//
         private static function archive_optimizer() {
             //===> No "Category:" / "Archives:" prefix on term and post type archives (other titles are left to WordPress and other filters) <===//
@@ -344,5 +332,4 @@ if (!class_exists('PDS_Optimizer')) :
 
     //====> Initialize <====//
     PDS_Optimizer::init();
-    add_filter('wp_get_attachment_image_attributes', ['PDS_Optimizer', 'image_dimensions_optimizer'], 10, 3);
 endif;

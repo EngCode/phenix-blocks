@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Excerpts use the **Post Excerpt Length** setting (default 175 words). Before, the setting was ignored and excerpts had WordPress's 55 words.
 
 ### Fixed
+- **Security: Google Fonts API key removed** (PB-201): the plugin no longer carries a hard-coded Google Fonts API key. The font lists use a bundled list of the Google Fonts families (`assets/json/google-fonts.json`, `npm run fonts:google`), so the settings screen makes no request to Google. A site with its own key in `pds_gfonts_api_key` still gets the live list.
 - Custom spacing (PB-256): a custom value no longer overrides the responsive values of the same side (`pdt-12` with `pdt-md-20` kept 12 on every screen). When a side has a custom value, all its breakpoint classes are printed with it in order, on the front end and in the editor.
 - Optimizer (PB-197): menu ID stripping has a switch, **Remove Menu IDs** (`pds_remove_menu_ids`), on by default so nothing changes.
 - Admin performance (PB-198): the plugin's settings are registered only on `options.php`, where its forms save, instead of on every admin request.

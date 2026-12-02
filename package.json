@@ -10,6 +10,7 @@
   },
   "main": "/assets/css/phenix.css",
   "scripts": {
+    "fonts:google": "node scripts/build-google-fonts.mjs",
     "watch": "concurrently --kill-others \"npm run sass\" \"npm run ts\" \"npm run ext\" \"npm run blocks\"",
     "sass": "sass --watch src/sass:assets/css --style=compressed --source-map --poll",
     "ts": "webpack --config typescript.webpack.js --watch",

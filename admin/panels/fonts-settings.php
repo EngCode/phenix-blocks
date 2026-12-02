@@ -34,33 +34,33 @@
 
     //===> Get Google Fonts <===//
     if (get_option("pds_gfonts") === "on") {
-        //===> Check Cache <===//
-        $cached_fonts = get_transient('pds_google_fonts_list');
-        
-        if (false !== $cached_fonts && is_array($cached_fonts)) {
-            //===> Use Cached Fonts <===//
-            $fonts_list = array_merge($fonts_list, $cached_fonts);
-        } else {
-            //===> Get Google Fonts API Key <===//
-            $api_key = get_option('pds_gfonts_api_key') ?: 'AIzaSyC3GNi2OCpFOJnJfeJZvzHjISPg__fqlUI';
-            //===> Fetch from Google Fonts API <===//
-            $json_data = wp_remote_get("https://www.googleapis.com/webfonts/v1/webfonts?key=" . urlencode($api_key));
-            
-            if (!is_wp_error($json_data)) {
-                $json_array = json_decode(wp_remote_retrieve_body($json_data));
-                //===> Convert to Array and Cache <===//
+        $google_fonts = null;
+        $api_key = (string) get_option('pds_gfonts_api_key');
+
+        //===> With the site's own API key: the live list, cached for 7 days <===//
+        if ($api_key) {
+            $cached_fonts = get_transient('pds_google_fonts_list');
+            if (is_array($cached_fonts)) {
+                $google_fonts = $cached_fonts;
+            } else {
+                $json_data = wp_remote_get("https://www.googleapis.com/webfonts/v1/webfonts?key=" . urlencode($api_key));
+                $json_array = is_wp_error($json_data) ? null : json_decode(wp_remote_retrieve_body($json_data));
                 if ($json_array && isset($json_array->items)) {
                     $google_fonts = array();
-                    foreach ($json_array->items as $key => $value) {
-                        $google_fonts[$value->family] = $value->family;
-                    }
-                    //===> Cache for 7 Days <===//
+                    foreach ($json_array->items as $value) { $google_fonts[$value->family] = $value->family; }
                     set_transient('pds_google_fonts_list', $google_fonts, 7 * DAY_IN_SECONDS);
-                    //===> Merge with Local Fonts <===//
-                    $fonts_list = array_merge($fonts_list, $google_fonts);
                 }
             }
         }
+
+        //===> No key, or the API failed: the bundled list (npm run fonts:google), with no request <===//
+        if (!$google_fonts) {
+            $bundled = json_decode((string) file_get_contents(PDS_BLOCKS_PATH . 'assets/json/google-fonts.json'), true);
+            $google_fonts = is_array($bundled) ? array_combine($bundled, $bundled) : array();
+        }
+
+        //===> Merge with Local Fonts <===//
+        $fonts_list = array_merge($fonts_list, $google_fonts);
     }
 ?>
 <!-- Grid -->
@@ -176,7 +176,7 @@
         <!-- Form Control -->
         <div class="control-icon fas fa-star-half-alt mb-15">
             <select name="pds_icon_font" value="<?php echo esc_attr(get_option("pds_icon_font"));?>" class="px-select form-control radius-sm fs-13" data-placeholder="<?php echo esc_html__('Icons Font' ,'phenix'); ?>">
-                <?php 
+                <?php
                     //===> Saved font is selected; old names map like phenix_assets() does; anything else shows the default (fontawesome-7-free) <===//
                     $current_icon_font = (string) get_option("pds_icon_font");
                     $legacy_icon_fonts = array('fontawesome-5' => 'fontawesome-5-free', 'fontawesome-6' => 'fontawesome-6-free', 'fontawesome-5-pro' => 'fontawesome-5-free', 'fontawesome-6-pro' => 'fontawesome-6-free', 'fontawesome-7-pro' => 'fontawesome-7-free', 'ui-icons' => 'ui-icons-straight');

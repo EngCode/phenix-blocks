@@ -30,14 +30,14 @@ PhenixElements.prototype.counter = function (options?:{
             symbol   = element.getAttribute('data-symbol') || options?.symbol || '',
             delay    = parseInt(element.getAttribute('data-delay')) || options?.delay  || 0,
             steps    = parseInt(element.getAttribute('data-steps')) || options?.steps  || 10,
-            reverse  = element.getAttribute('data-reverse') || options?.reverse || false,
+            reverse  = Phenix(document).toBoolean(element.getAttribute('data-reverse')) || options?.reverse || false,
             lazyloading = element.getAttribute('data-lazy') || options?.lazyloading,
             counting = element.classList.contains('counting');
 
         //====> Counter Data <===//
         let input = (element.nodeName.toLowerCase() === 'input') ? true : false,
             count = 0,
-            increment = Math.ceil(value / (duration / steps)),
+            increment = Math.max(1, Math.ceil(value / (duration / steps))),
             interval = null,
             decimal_regex = /\B(?=(\d{3})+(?!\d))/g;
 
@@ -55,7 +55,10 @@ PhenixElements.prototype.counter = function (options?:{
             if (!counting) element.classList.add('counting');
 
             //===> if [Count Down] is Activated => Decrease the Count Otherwise Increase the Count <===//
-            count += (reverse ? -Math.min(increment, Math.abs(value - count)) : Math.min(increment, Math.abs(value - count)));
+            //===> Count Up to [value] or Down to 0 <===//
+            const target = reverse ? 0 : value,
+                  step = Math.min(increment, Math.abs(target - count));
+            count += reverse ? -step : step;
             // if (reverse && count > 0) count -= increment;
             // else if (count < value) count += increment;
 

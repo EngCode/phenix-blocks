@@ -86,8 +86,15 @@ PhenixElements.prototype.timer = function (options?:{
                 days    : element.querySelector('.days')    || Phenix(element).insert('append', `<span data-label="days" class="days">00</span>`)
             };
 
-            //====> Convert Date <====//
-            if(date.split("-")[0].length < 4) date = date.split(/\D/).reverse().join('-');
+            //====> Convert Date to YYYY-MM-DD: YYYY-MM-DD, DD-MM-YYYY, or MM-DD-YYYY when the middle part is over 12; any separator <====//
+            let parts = date.split(/\D+/).filter(Boolean);
+            if (parts.length === 3) {
+                if (parts[0].length < 4) parts = parseInt(parts[1]) > 12 ? [parts[2], parts[0], parts[1]] : [parts[2], parts[1], parts[0]];
+                date = parts.map(part => part.padStart(2, '0')).join('-');
+            }
+
+            //====> Pad the Time [9:5 => 09:05] <====//
+            time = time.split(':').map(part => part.trim().padStart(2, '0')).concat(['00']).slice(0, Math.max(2, time.split(':').length)).join(':');
 
             //====> Fire Starting Event <====//
             setTimeout(() => element.dispatchEvent(start_event), 200);

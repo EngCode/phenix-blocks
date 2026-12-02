@@ -32,66 +32,66 @@ PhenixElements.prototype.validation = function (options?:{
             patterns  = options?.patterns,
             pageDir   = Phenix(document).direction();
 
+        //===> The Message Goes Next to the Field, or Next to its .control-icon Wrapper <===//
+        const anchorOf = (input) => input.parentNode?.classList?.contains('control-icon') ? input.parentNode : input;
+        const findMessage = (input, position) => position === 'before' ? Phenix(anchorOf(input)).prev('.px-validation') : Phenix(anchorOf(input)).next('.px-validation');
+
         //===> Error Handler <===//
         const errorHandler = (input, message, position) => {
-            //===> Input Data <====//
-            let inputWrapper = input.parentNode,
-                hasWrapper = inputWrapper.classList.contains(".control-icon"),
-                optionControl = inputWrapper.classList.contains(".option-control");
-
             //===> Set Error <===//
             input.classList.add('error');
             input.classList.remove('success');
 
             //===> Check for Error Message <===//
-            let hasError = position === 'before' ? Phenix(hasWrapper ? inputWrapper : input).prev('.px-validation') : Phenix(hasWrapper ? inputWrapper : input).next('.px-validation');
+            let hasError = findMessage(input, position);
+            const add_item = (list, text) => { const item = document.createElement('li'); item.textContent = text; list.appendChild(item); };
 
             //====> if already has errors <====//
             if (hasError) {
                 //===> get the errors list <===//
                 let errors_list = hasError.querySelector('.errors-list');
 
-                //====> if it has error list <====//
+                //====> if it has error list: add the message once <====//
                 if(errors_list) {
-                    //===> Create a new Message <===//
-                    if (errors_list.querySelector('li:last-child').textContent !== message) errors_list.append(`${message}`);
+                    if (errors_list.querySelector('li:last-child')?.textContent !== message) add_item(errors_list, message);
                 //====> Create an Error List <====//
                 } else if (hasError.textContent !== message) {
-                    //===> get previous message <===//
                     let original = hasError.textContent;
-
-                    //===> Create the List <===//
-                    hasError.innerHTML = `<ul class="errors-list reset-list">
-                        <li>${original}</li>
-                        ${original !== message ? `<li>${message}</li>`: ''}
-                    </ul>`;
+                    errors_list = document.createElement('ul');
+                    errors_list.className = 'errors-list reset-list';
+                    add_item(errors_list, original);
+                    add_item(errors_list, message);
+                    hasError.replaceChildren(errors_list);
                 }
             }
 
-            //===> Create Error Message <===//
-            else Phenix(hasWrapper ? inputWrapper : input).insert('after', `<div class="px-validation color-danger">${message}</div>`);
+            //===> Create Error Message (as text) before or after the field <===//
+            else {
+                const box = document.createElement('div');
+                box.className = 'px-validation color-danger';
+                box.textContent = message;
+                anchorOf(input).insertAdjacentElement(position === 'before' ? 'beforebegin' : 'afterend', box);
+            }
         };
-
         //====> Reset Method <====//
         const reset_status = (input, position) => {
              //===> Remove Error <===//
              input.setCustomValidity('');
              input.classList.remove('error', 'success');
              //===> Delete Error Message <===//
-             if (position === 'after') {
-                 Phenix(input).next('.px-validation')?.remove();
-             } else {
-                 Phenix(input).prev('.px-validation')?.remove();
-             }
+             findMessage(input, position)?.remove();
         };
 
         //===> Control Validation <===//
         let valid_control = (input, submit?) => {
+            //===> Already Set Up: only Validate (no second set of listeners) <===//
+            if (input.pxValidate) return input.pxValidate(submit);
+
             //===> Get Error Message Position <===//
             let position = input.getAttribute('data-pos') || "after";
 
             //====> Validation Handler <====//
-            let validate = () => {
+            let validate = (submit?) => {
                 let hasError = false;
                 let message = input.getAttribute('data-message');
                 //===> Set Error <===//
@@ -109,7 +109,7 @@ PhenixElements.prototype.validation = function (options?:{
                 //====> .Value Check. <====//
                 else if (input.validity.valueMissing) {
                     hasError = true;
-                    if (!message) message = pageDir == 'ltr' ? "This field is required!" : "هذا الحقل مطلوب يرجي وضع قيمة";
+                    if (!message) message = defaults?.valueMissing || (pageDir == 'ltr' ? "This field is required!" : "هذا الحقل مطلوب يرجي وضع قيمة");
                     input.setCustomValidity(message);
                     errorHandler(input, message, position);
                 }
@@ -121,7 +121,7 @@ PhenixElements.prototype.validation = function (options?:{
                     if (!message && input.getAttribute('type') === "email") {
                         message = pageDir == 'ltr' ? "Please enter a valid E-Mail!" : "من فضلك ادخل عنوان بريد صحيح.";
                     } else if (!message) {
-                        message = input.getAttribute('data-message') || defaults?.typeMismatch || pageDir == 'ltr' ? "Please correct your value." : "لقد ادخلت قيمة خاطئه يرجي التصحيح.";
+                        message = defaults?.typeMismatch || (pageDir == 'ltr' ? "Please correct your value." : "لقد ادخلت قيمة خاطئه يرجي التصحيح.");
                     }
 
                     input.setCustomValidity(message);
@@ -141,7 +141,7 @@ PhenixElements.prototype.validation = function (options?:{
                 //====> .Too-Long Check. <====//
                 else if (input.validity.tooLong || input.validity.rangeOverflow) {
                     hasError = true;
-                    if (!message) message = defaults?.tooLong || pageDir == 'ltr' ? "You have exceeded the maximum number." : "لقد تخطيت الحد الاقصي يرجي تصحيح القيمة.";
+                    if (!message) message = defaults?.tooLong || (pageDir == 'ltr' ? "You have exceeded the maximum number." : "لقد تخطيت الحد الاقصي يرجي تصحيح القيمة.");
                     input.setCustomValidity(message);
                     errorHandler(input, message, position);
                 }
@@ -149,7 +149,7 @@ PhenixElements.prototype.validation = function (options?:{
                 //====> .Too-Short Check. <====//
                 else if (input.validity.tooShort || input.validity.rangeUnderflow || input.validity.stepMismatch) {
                     hasError = true;
-                    if (!message) message = pageDir == 'ltr' ? "Your value is less than the minimum." : "لقد ادخلت قيمة اقل من الحد الادني يرجي التصحيح.";
+                    if (!message) message = defaults?.tooShort || (pageDir == 'ltr' ? "Your value is less than the minimum." : "لقد ادخلت قيمة اقل من الحد الادني يرجي التصحيح.");
                     input.setCustomValidity(message);
                     errorHandler(input, message, position);
                 }
@@ -159,11 +159,7 @@ PhenixElements.prototype.validation = function (options?:{
                     //===> Remove Error <===//
                     input.classList.remove('error');
                     //===> Delete Error Message <===//
-                    if (position === 'after') {
-                        Phenix(input).next('.px-validation')?.remove();
-                    } else {
-                        Phenix(input).prev('.px-validation')?.remove();
-                    }
+                    findMessage(input, position)?.remove();
                 }
 
                 //===> Do not Submit <===//
@@ -188,7 +184,8 @@ PhenixElements.prototype.validation = function (options?:{
             input.addEventListener("invalid", invalid => validate());
 
             //====> Init <====//
-            validate();
+            input.pxValidate = validate;
+            return validate(submit);
         }
 
         //===> Active on Form Submit <===//
@@ -209,7 +206,7 @@ PhenixElements.prototype.validation = function (options?:{
         if (patterns && patterns.length > 0) patterns.forEach(pattern => {
             //====> Get the Pattern Data <====//
             let inputs    = element.tagName == 'FORM' ? element.querySelectorAll(`[name="${pattern.name}"]`) : [element],
-                regEx:any = pattern.pattern,
+                regEx:any = typeof pattern.pattern === 'string' ? new RegExp(pattern.pattern) : pattern.pattern,
                 message   = pattern.message,
                 position  = pattern.position || 'after';
 
@@ -223,11 +220,7 @@ PhenixElements.prototype.validation = function (options?:{
                         input.classList.add('success');
                         input.classList.remove('error');
                         //===> Delete Error Message <===//
-                        if (position === 'after') {
-                            Phenix(input).next('.px-validation')?.remove();
-                        } else {
-                            Phenix(input).prev('.px-validation')?.remove();
-                        }
+                        findMessage(input, position)?.remove();
                     } else {
                         errorHandler(input, message, position);
                     }

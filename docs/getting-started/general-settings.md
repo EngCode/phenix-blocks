@@ -13,7 +13,7 @@ The plugin's settings are under **Design System** in the dashboard menu, in two 
 
 ## Design Fonts
 
-- **Primary Font** (headings), **Secondary Font** (body text) and **Style Font** (special cases), each with its own choice for RTL languages. The lists have the fonts bundled with the plugin and, with **Enable Google Fonts** on, the Google Fonts catalogue; the long lists can be searched.
+- **Primary Font** (headings), **Secondary Font** (body text) and **Style Font** (special cases), each with its own choice for RTL languages. The lists have the fonts bundled with the plugin and, with **Enable Google Fonts** on, the Google Fonts catalogue; the long lists can be searched. The catalogue ships with the plugin, so the screen sends no request to Google; a site that sets its own Google Fonts API key (the `pds_gfonts_api_key` option) gets the live list instead.
 - **Icons Font**: Font Awesome 5, 6 or 7 (free), UI Icons Rounded or Straight, or none. Front-end icons use this font; the editor's own interface always uses Font Awesome.
 
 The choices set the `--primary-font`, `--secondary-font`, `--style-font` and `--icons-font` variables (see [CSS Customize](/design-system/getting-started/css-customize)).

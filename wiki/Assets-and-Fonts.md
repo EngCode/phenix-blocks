@@ -62,7 +62,7 @@ Font names are taken from the slug: dashes become spaces and words are capitalis
 3. Add it to the font list in `admin/panels/fonts-settings.php`.
 4. Check its licence first (PB-207).
 
-`wp_resource_hints` adds `preconnect` and `dns-prefetch` for the Google Fonts hosts while Google Fonts are enabled. The Google Fonts list on the settings screen uses an API key that is hard-coded as a fallback (PB-201).
+`wp_resource_hints` adds `preconnect` and `dns-prefetch` for the Google Fonts hosts while Google Fonts are enabled. The Google Fonts list on the settings screen comes from `assets/json/google-fonts.json`, built by `npm run fonts:google` from the public fonts.google.com metadata (no key, no request from the site). When the `pds_gfonts_api_key` option holds the site's own key, the live Google Fonts API list is used instead, cached for 7 days in the `pds_google_fonts_list` transient; if that request fails, the bundled list is shown. Refresh the bundled list before a release.
 
 ## Icon fonts
 

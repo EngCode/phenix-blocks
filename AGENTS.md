@@ -141,7 +141,6 @@ Finished work is in `changelog.md` and `info-private/history.md`.
 | Optimizer | Archive titles have no option | PB-197 |
 | Custom fields | Radio, Checkbox and Multi-Select types render as plain inputs | PB-234 |
 | Front-end JS | Option checks, menus, popups, slider autoplay, … (each has a docs "Known issue" box) | PB-148 … PB-175 |
-| Security | Google Fonts API key hard-coded | PB-201 |
 | Build output | Committed `*.js.map` files differ between machines after every build | not tracked |
 | Query block | Rendered from the CLI (`do_blocks()`), part of the markup is printed | not tracked |
 

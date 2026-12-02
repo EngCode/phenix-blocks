@@ -1,6 +1,6 @@
 ---
 title: "Time Counter"
-verified: 2026-11-30
+verified: 2026-12-02
 source: https://phenix-projects.test/blog/design-docs/time-counter/
 source_modified: 2025-01-10
 ---
@@ -36,8 +36,8 @@ When the time is up, the element's content is replaced with `<p class="timer-mes
 
 ## Date and time
 
-- `data-date`: `YYYY-MM-DD`. `DD-MM-YYYY` also works (it is reversed into `YYYY-MM-DD`). `MM-DD-YYYY` and dates with `/` are **not** understood and give an invalid date.
-- `data-time`: `hh:mm` or `hh:mm:ss`, 24-hour, in the visitor's local time zone. Default `00:00`.
+- `data-date`: `YYYY-MM-DD`. `DD-MM-YYYY` also works, and `MM-DD-YYYY` when the day is over 12 (`12-25-2027`); a date like `03-04-2027` is read as 3 April. Any separator works (`2027/10/15`).
+- `data-time`: `hh:mm` or `hh:mm:ss`, 24-hour, in the visitor's local time zone (`9:5` is read as `09:05`). Default `00:00`.
 
 ## Stopwatch
 

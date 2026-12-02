@@ -1,6 +1,6 @@
 ---
 title: "UI Effects"
-verified: 2026-11-30
+verified: 2026-12-02
 source: https://phenix-projects.test/blog/design-docs/ui-effects/
 source_modified: 2025-01-07
 ---
@@ -98,9 +98,5 @@ Phenix('.counter').counter({lazyloading: true});
 | `decimal` | `data-decimal` | `0` | decimal places |
 | `symbol` | `data-symbol` | | text after the number |
 | `lazyloading` | `data-lazy` | off | start when in view |
+| `reverse` | `data-reverse` | off | count down from the value to 0 (`data-reverse="1"`) |
 
-::: warning Known issue
-`reverse` (count down) does not work: the count stays at the start value and the interval never stops.
-
-Tracked as PB-157.
-:::

@@ -1,6 +1,6 @@
 ---
 title: "Form Validation"
-verified: 2026-11-30
+verified: 2026-12-02
 source: https://phenix-projects.test/blog/design-docs/form-validation/
 source_modified: 2025-01-10
 ---
@@ -49,7 +49,9 @@ The checks run in this order, with these built-in messages (in Arabic on RTL pag
 | too long or above `max` | You have exceeded the maximum number. |
 | too short, below `min` or off `step` | Your value is less than the minimum. |
 
-`data-message` on a field replaces the message for all its problems. `data-pos="before"` is meant to put the message before the field.
+`data-message` on a field replaces the message for all its problems. `data-pos="before"` puts the message before the field. Inside a `.control-icon` wrapper the message goes before or after the wrapper. Messages are written as text.
+
+The `defaults` option replaces the default messages for a whole form: `validation({defaults: {valueMissing: '…', typeMismatch: '…', tooLong: '…', tooShort: '…'}})`. `data-message` on a field still wins.
 
 ```html
 <form id="contact" class="px-form-validation">
@@ -71,17 +73,9 @@ Phenix('#signup').validation({
 });
 ```
 
-`pattern` must be a `RegExp` (as above), not a string.
+`pattern` is a `RegExp` (as above) or a string (`'^[0-9]+$'`).
 
 ## Browser validation API
 
 For custom checks, use the browser's constraint validation API: `input.validity`, `input.checkValidity()`, `input.reportValidity()` and `input.setCustomValidity('message')`. See [MDN: Client-side form validation](https://developer.mozilla.org/en-US/docs/Learn/Forms/Form_validation).
 
-::: warning Known issues
-- The `defaults` option (custom default messages) has no effect; use `data-message` on the fields.
-- `data-pos="before"` doesn't move the message: it is always written after the field.
-- Inside a `.control-icon` wrapper the message is written inside the wrapper, right after the input.
-- Each submit adds another set of input listeners to the fields.
-
-Tracked as PB-157.
-:::

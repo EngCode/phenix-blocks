@@ -9,6 +9,9 @@
  * Defaults: the URL of `npm run test:server` (WordPress Playground, logged in) and tests/fixtures/blocks/.
  * The browser is the installed Chrome (playwright-core, channel "chrome"); set PX_CHROME to use another binary.
  * Exit code 1 when any block is invalid.
+ *
+ * --recover rewrites each file with its invalid Phenix blocks rebuilt from their attributes, the same as
+ * "Attempt recovery" in the editor, so the fixtures match the current save() output. Read the diff before committing.
  */
 import { chromium } from 'playwright-core';
 import { readFileSync, readdirSync, statSync, existsSync, writeFileSync } from 'node:fs';
@@ -16,12 +19,13 @@ import { join, relative } from 'node:path';
 
 //===> Arguments <===//
 const args = process.argv.slice(2);
-let url = 'http://127.0.0.1:9400', baselineFile = null, writeBaseline = false;
+let url = 'http://127.0.0.1:9400', baselineFile = null, writeBaseline = false, recover = false;
 const inputs = [];
 for (let i = 0; i < args.length; i++) {
     if (args[i] === '--url') url = args[++i];
     else if (args[i] === '--baseline') baselineFile = args[++i];
     else if (args[i] === '--write-baseline') writeBaseline = true;
+    else if (args[i] === '--recover') recover = true;
     else inputs.push(args[i]);
 }
 
@@ -77,6 +81,23 @@ for (const file of files) {
 
     total += result.count;
     const name = relative(process.cwd(), file).replaceAll('\\', '/');
+
+    //===> Recover: rebuild the invalid Phenix blocks from their attributes and save the file <===//
+    if (recover && result.found.length) {
+        const fixed = await page.evaluate(content => {
+            const rebuild = blocks => blocks.map(block => {
+                const inner = rebuild(block.innerBlocks || []);
+                if (block.name?.startsWith('phenix/') && !block.isValid) return wp.blocks.createBlock(block.name, block.attributes, inner);
+                block.innerBlocks = inner;
+                return block;
+            });
+            return wp.blocks.serialize(rebuild(wp.blocks.parse(content)));
+        }, content);
+        writeFileSync(file, fixed);
+        console.log(`fixed ${name}: ${result.found.length} Phenix blocks rebuilt`);
+        counts[name] = 0;
+        continue;
+    }
     counts[name] = result.found.length;
     const known = baseline[name] || 0;
     if (!result.found.length) { console.log(`ok    ${name} (${result.count} Phenix blocks)`); continue; }

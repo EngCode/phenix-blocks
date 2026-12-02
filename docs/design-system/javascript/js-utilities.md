@@ -1,6 +1,6 @@
 ---
 title: "JS Utilities"
-verified: 2026-11-30
+verified: 2026-12-02
 source: https://phenix-projects.test/blog/design-docs/js-utilities/
 source_modified: 2025-01-07
 ---
@@ -14,6 +14,7 @@ source_modified: 2025-01-07
 ```js
 Phenix(document).utilities();                   // everything
 Phenix(document).utilities({type: 'form, other'}); // only some groups
+Phenix(document).utilities('form, other');         // the same, as a string
 ```
 
 | Group | What it does |
@@ -25,7 +26,7 @@ Phenix(document).utilities({type: 'form, other'}); // only some groups
 | `libraries` | loads a library from `assets/lib/` only when its markup is on the page (not in the admin or editor): `.px-masonry` (Masonry grid), `.typed-list` (typewriter text from the list items), `.px-marquee` / `.px-marquee-reverse` (scrolling marquee, `data-speed`, `data-hover="false"` to keep moving on hover), `.pds-range-slider` (noUiSlider range with `data-min` / `data-max` and `.range-min` / `.range-max` inputs) |
 | `copyrights` | turns off right-click and text selection. Not part of the default run: only when asked for by name |
 
-`type` is a string checked with "contains", so `'form, other'` runs both; with no `type` (or `'all'`) every group runs except `copyrights`.
+`type` is a string checked with "contains", so `'form, other'` runs both; with no `type` (or `'all'`) every group runs except `copyrights`. In WordPress, admin screens run `'form, other'` and the editor canvas runs `'form'`.
 
 ### Form repeater
 

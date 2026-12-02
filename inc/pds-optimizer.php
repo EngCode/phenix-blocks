@@ -82,7 +82,8 @@ if (!class_exists('PDS_Optimizer')) :
         //=====> Scripts Optimizer <=====//
         private static function scripts_optimizer() {
             add_action('wp_enqueue_scripts', function() {
-                if (get_option('jquery_remove') === "on") {
+                //===> WooCommerce needs jQuery, so it stays while WooCommerce is active <===//
+                if (get_option('jquery_remove') === "on" && !class_exists('WooCommerce')) {
                     wp_deregister_script('jquery');
                     wp_deregister_script('jquery-core');
                     wp_deregister_script('jquery-migrate');
@@ -134,13 +135,18 @@ if (!class_exists('PDS_Optimizer')) :
         private static function cf7_optimizer() {
             if (get_option('wpc7_cleaner') !== "on") return;
 
-            add_filter('wpcf7_form_elements', function($content) {
-                return preg_replace('/<(span).*?class="\s*(?:.*\s)?wpcf7-form-control-wrap(?:\s[^"]+)?\s*"[^\>]*>(.*)<\/\1>/i', '\2', $content);
-            });
+            //===> Only when Contact Form 7 is active (its constant is defined once all plugins are loaded) <===//
+            add_action('plugins_loaded', function() {
+                if (!defined('WPCF7_VERSION')) return;
 
-            add_filter('wpcf7_autop_or_not', '__return_false');
-            remove_action('wpcf7_swv_create_schema', 'wpcf7_swv_add_select_enum_rules', 20, 2);
-            remove_action('wpcf7_swv_create_schema', 'wpcf7_swv_add_checkbox_enum_rules', 20, 2);
+                add_filter('wpcf7_form_elements', function($content) {
+                    return preg_replace('/<(span).*?class="\s*(?:.*\s)?wpcf7-form-control-wrap(?:\s[^"]+)?\s*"[^\>]*>(.*)<\/\1>/i', '\2', $content);
+                });
+
+                add_filter('wpcf7_autop_or_not', '__return_false');
+                remove_action('wpcf7_swv_create_schema', 'wpcf7_swv_add_select_enum_rules', 20, 2);
+                remove_action('wpcf7_swv_create_schema', 'wpcf7_swv_add_checkbox_enum_rules', 20, 2);
+            });
         }
 
         //=====> Navigation Menu Optimizer <=====//
@@ -266,17 +272,9 @@ if (!class_exists('PDS_Optimizer')) :
 
         //=====> Archive Title Optimizer <=====//
         private static function archive_optimizer() {
-            add_filter('get_the_archive_title', function($title) {
-                if (is_category()) {
-                    $title = single_cat_title('', false);
-                } elseif (is_tag()) {
-                    $title = single_tag_title('', false);
-                } elseif (is_post_type_archive()) {
-                    $title = post_type_archive_title('', false);
-                } elseif (is_tax()) {
-                    $title = single_term_title('', false);
-                }
-                return $title;
+            //===> No "Category:" / "Archives:" prefix on term and post type archives (other titles are left to WordPress and other filters) <===//
+            add_filter('get_the_archive_title_prefix', function($prefix) {
+                return (is_category() || is_tag() || is_post_type_archive() || is_tax()) ? '' : $prefix;
             });
         }
 

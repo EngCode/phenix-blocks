@@ -1,6 +1,6 @@
 ---
 title: "DOM Traversing"
-verified: 2026-11-30
+verified: 2026-12-02
 source: https://phenix-projects.test/blog/design-docs/dom-traversing/
 source_modified: 2025-01-07
 ---
@@ -22,10 +22,12 @@ Phenix(card).addClass('is-active');
 | `siblings(selector)` | the siblings that match, or `null` |
 | `next()` | the next sibling |
 | `next(selector)` | the first following sibling that matches |
+| `next(selector, true)` | every following sibling that matches (always an array) |
 | `prev()` | the previous sibling |
 | `prev(selector)` | the first preceding sibling that matches |
 | `prev(selector, true)` | every preceding sibling that matches (always an array) |
 | `child()` | the direct children |
+| `child(selector)` | the direct children that match |
 
 When the result is a single element it is returned on its own; when there are several, as an array. `ancestor()` and `child()` return `undefined` when nothing matches.
 
@@ -38,10 +40,3 @@ const nextTab = Phenix('.tab.active').next('.tab');
 
 For most cases the native `element.closest(selector)`, `element.nextElementSibling` and `element.children` do the same job.
 
-::: warning Known issues
-- `next(selector, true)` (all following siblings) always returns an empty array.
-- `child(selector)` throws an error; use `child()` or `element.querySelectorAll(':scope > selector')`.
-- `next('all')` and `prev('all')` from the old docs treat `'all'` as a selector and find nothing.
-
-Tracked as PB-154.
-:::

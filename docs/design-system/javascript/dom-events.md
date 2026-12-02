@@ -1,6 +1,6 @@
 ---
 title: "DOM Events"
-verified: 2026-11-30
+verified: 2026-12-02
 source: https://phenix-projects.test/blog/design-docs/dom-events/
 source_modified: 2025-01-07
 ---
@@ -31,10 +31,5 @@ Phenix(document).on('click', event => {
 
 ## Live mode
 
-`on(event, callback, true, ms)` returns `{elements, timeLoop}` and re-attaches the listener to the same selected elements every few milliseconds. Stop it with `clearInterval(result.timeLoop)`.
+`on(event, callback, true, ms)` returns `{elements, timeLoop}`. Every `ms` milliseconds (default 300) it attaches the listener to the elements the selector matches at that moment, so elements added later get it too; each element gets the listener once. It needs a selector string (`Phenix('.btn').on(…, true)`); with elements it keeps to those elements. Stop it with `clearInterval(result.timeLoop)`.
 
-::: warning Known issue
-Live mode doesn't pick up elements added after the call (it only loops over the original selection), and the interval is computed with `timer | 300` (a bitwise OR), not as a default value. Use a listener on a parent, as above, instead.
-
-Tracked as PB-154.
-:::

@@ -1,6 +1,6 @@
 ---
 title: "Typescript Overview"
-verified: 2026-11-30
+verified: 2026-12-02
 source: https://phenix-projects.test/blog/design-docs/typescript-overview/
 source_modified: 2025-01-07
 ---
@@ -21,7 +21,7 @@ Phenix(document).ready(() => { /* … */ });       // the document (for page-lev
 ```
 
 - `null` and `undefined` items are dropped.
-- A `NodeList` is not unpacked: spread it first, `Phenix([...nodeList])`.
+- A `NodeList` or `HTMLCollection` is unpacked: `Phenix(document.querySelectorAll('li'))` selects each item. An empty string, `null` or `undefined` selects nothing.
 - Most methods return the same `PhenixElements`, so calls can be chained. The DOM-walking methods (`ancestor`, `siblings`, `next`, `prev`, `child`) and `insert` return plain elements or arrays instead; see [DOM Traversing](/design-system/javascript/dom-traversing).
 - Page-level helpers such as `viewport()`, `direction()`, `import()` and `toREM()` are called on `Phenix(document)`.
 

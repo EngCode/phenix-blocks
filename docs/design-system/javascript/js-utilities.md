@@ -54,7 +54,7 @@ The add button copies the first row with empty values; field names become `links
 
 ### inView(options)
 
-Calls `callback(element)` when the **first** selected element comes into view (at least 10% visible), then stops watching unless `persistent` is `true`. It uses `IntersectionObserver`.
+Calls `callback(element)` when each selected element comes into view (at least 10% visible), then stops watching unless `persistent` is `true`. It uses `IntersectionObserver`.
 
 ```js
 Phenix('#stats').inView({

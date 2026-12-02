@@ -19,64 +19,66 @@ PhenixElements.prototype.inView = function (options?:{
     if (!this[0]) return false;
 
     //====> Define Data <====//
-    const element = this[0];
     const flow = flowOn || options?.flow;
     const feature = options?.feature || 'default';
     const persistent = options?.persistent || false;
 
-    //====> Initialize observer storage if not exists <====//
-    if (!element._phenixObservers) {
-        element._phenixObservers = {};
-    }
-
-    //====> Clean up existing observer for this feature <====//
-    if (element._phenixObservers[feature]) {
-        element._phenixObservers[feature].disconnect();
-        delete element._phenixObservers[feature];
-    }
-
-    //====> Configure observer options <====//
-    const observerOptions = { 
-        threshold: 0.1,
-        rootMargin: options?.offset ? `${options.offset}px 0px 0px 0px` : '0px'
-    };
-
-    //====> Create observer <====//
-    const observer = new IntersectionObserver(entries => {
-        //====> Get Entry <====//
-        const entry = entries[0];
-        
-        //====> Check if the Element is Visible <====//
-        let isVisible = entry.isIntersecting;
-
-        //====> Calculate Start Flow <====//
-        if (flow === 'start') {
-            isVisible = entry.boundingClientRect.top < window.innerHeight;
+    //====> Watch Every Element <====//
+    this.forEach((element:any) => {
+        //====> Initialize observer storage if not exists <====//
+        if (!element._phenixObservers) {
+            element._phenixObservers = {};
         }
-        //====> Calculate End Flow <====//
-        else if (flow === 'end') {
-            isVisible = entry.boundingClientRect.bottom > 0;
+
+        //====> Clean up existing observer for this feature <====//
+        if (element._phenixObservers[feature]) {
+            element._phenixObservers[feature].disconnect();
+            delete element._phenixObservers[feature];
         }
-        //====> Calculate Inset Flow <====//
-        else if (options?.into && isVisible) {
-            isVisible = entry.boundingClientRect.bottom > options.into;
-        }
-        
-        //====> Execute callback if visible <====//
-        if (isVisible && options?.callback) {
-            options.callback(element);
+
+        //====> Configure observer options <====//
+        const observerOptions = { 
+            threshold: 0.1,
+            rootMargin: options?.offset ? `${options.offset}px 0px 0px 0px` : '0px'
+        };
+
+        //====> Create observer <====//
+        const observer = new IntersectionObserver(entries => {
+            //====> Get Entry <====//
+            const entry = entries[0];
             
-            //===> If not persistent, unobserve <====//
-            if (!persistent) {
-                observer.unobserve(element);
-                delete element._phenixObservers[feature];
-            }
-        }
-    }, observerOptions);
+            //====> Check if the Element is Visible <====//
+            let isVisible = entry.isIntersecting;
 
-    //====> Store and start observer <====//
-    element._phenixObservers[feature] = observer;
-    observer.observe(element);
+            //====> Calculate Start Flow <====//
+            if (flow === 'start') {
+                isVisible = entry.boundingClientRect.top < window.innerHeight;
+            }
+            //====> Calculate End Flow <====//
+            else if (flow === 'end') {
+                isVisible = entry.boundingClientRect.bottom > 0;
+            }
+            //====> Calculate Inset Flow <====//
+            else if (options?.into && isVisible) {
+                isVisible = entry.boundingClientRect.bottom > options.into;
+            }
+            
+            //====> Execute callback if visible <====//
+            if (isVisible && options?.callback) {
+                options.callback(element);
+                
+                //===> If not persistent, unobserve <====//
+                if (!persistent) {
+                    observer.unobserve(element);
+                    delete element._phenixObservers[feature];
+                }
+            }
+        }, observerOptions);
+
+        //====> Store and start observer <====//
+        element._phenixObservers[feature] = observer;
+        observer.observe(element);
+    });
 
     //====> Allow method chaining <====//
     return this;

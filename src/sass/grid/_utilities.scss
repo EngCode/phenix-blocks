@@ -75,7 +75,7 @@
 
 /*==== Gutters Mixin ====*/
 @mixin make_gap($infix:'') {
-    $space_range : 0, 10, 15, 20, 25, 30, 35, 40, 45, 50;
+    $space_range : 0, 10, 15, 20, 25, 30, 35, 40, 45, 50, 60, 70; //===> the editor steps by 10 up to 70; 15-45 kept for existing markup
 
     @each $size in $space_range {
         .gp#{$infix}-#{$size}  {@include grid_gap(#{REM($size)})}

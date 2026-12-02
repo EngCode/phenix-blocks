@@ -357,8 +357,9 @@ Phenix-styled control exists.
 - **Optimizer:** `PDS_Optimizer::init()` groups head/script/style/comment/admin-bar/CF7/
   Gutenberg/layout/image/thumbnail/CDN/SEO/archive/excerpt/SVG optimisations behind
   options.
-- **Spacing collector:** `PDS_Spacing_Collector::generate()` runs on `save_post` and stores
-  flat CSS in `_pds_custom_spacing`; `output()` prints it in `wp_head` for singular views.
+- **Spacing collector:** `PDS_Spacing_Collector::collect()` runs on `render_block` for every
+  `phenix/*` block (padding, margin and position values off the scale) and `output()` prints the
+  CSS in `wp_head` and `wp_footer`. The editor builds the same CSS in `PhenixBlocks.customSpacing()`.
 
 ---
 
@@ -536,8 +537,6 @@ enqueues/includes and legacy file cleanup (`PB-97`, `PB-101`) are complete.
 - `src/blocks/_new_block/` is auto-discovered by `webpack.config.js` and built into
   `assets/js/blocks/_new_block/`. It is not enqueued, but do not mistake it for a real
   block.
-- `PDS_Spacing_Collector::output()` only runs on singular views; archives with custom
-  spacing may not receive the generated CSS.
 - `pds_admin_style()` calls `get_current_screen()` without a null check.
 - `pds_block_editor_icons()` enqueues the same `font-awesome-solid` handle as
   `pds_admin_style()`; WordPress deduplicates, but the duplication is noise.

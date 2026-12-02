@@ -12,20 +12,23 @@
  *
  * --recover rewrites each file with its invalid Phenix blocks rebuilt from their attributes, the same as
  * "Attempt recovery" in the editor, so the fixtures match the current save() output. Read the diff before committing.
+ * --dedupe removes every block whose name, options and inner blocks already appeared earlier (text, links and media
+ * are ignored), and deletes a file left with no Phenix block, so each fixture block tests something new.
  */
 import { chromium } from 'playwright-core';
-import { readFileSync, readdirSync, statSync, existsSync, writeFileSync } from 'node:fs';
+import { readFileSync, readdirSync, statSync, existsSync, writeFileSync, unlinkSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
 //===> Arguments <===//
 const args = process.argv.slice(2);
-let url = 'http://127.0.0.1:9400', baselineFile = null, writeBaseline = false, recover = false;
+let url = 'http://127.0.0.1:9400', baselineFile = null, writeBaseline = false, recover = false, dedupe = false;
 const inputs = [];
 for (let i = 0; i < args.length; i++) {
     if (args[i] === '--url') url = args[++i];
     else if (args[i] === '--baseline') baselineFile = args[++i];
     else if (args[i] === '--write-baseline') writeBaseline = true;
     else if (args[i] === '--recover') recover = true;
+    else if (args[i] === '--dedupe') dedupe = true;
     else inputs.push(args[i]);
 }
 
@@ -96,6 +99,33 @@ for (const file of files) {
         writeFileSync(file, fixed);
         console.log(`fixed ${name}: ${result.found.length} Phenix blocks rebuilt`);
         counts[name] = 0;
+        continue;
+    }
+
+    //===> Dedupe: drop blocks whose name, options and inner blocks already appeared (in this or an earlier file) <===//
+    if (dedupe) {
+        const out = await page.evaluate(content => {
+            const seen = (window.pxSeen ||= new Set());
+            //===> Text, links, media and IDs don't change the markup's shape, so they are left out of the signature <===//
+            const skip = /^(content|text|label|title|alt|src|url|href|link|id|mediaId|media_id|ref|caption|placeholder)$/i;
+            const clean = value => Array.isArray(value) ? value.map(clean)
+                : value && typeof value === 'object' ? Object.fromEntries(Object.keys(value).sort().filter(key => !skip.test(key)).map(key => [key, clean(value[key])]))
+                : typeof value === 'string' && /^(https?:|\/|#|mailto:|tel:)/.test(value) ? '' : value;
+            const sign = block => block.name + JSON.stringify(clean(block.attributes)) + '[' + (block.innerBlocks || []).map(sign).join(',') + ']';
+            let removed = 0;
+            const prune = blocks => blocks.filter(block => {
+                const signature = sign(block);
+                if (seen.has(signature)) { removed++; return false; }
+                seen.add(signature);
+                block.innerBlocks = prune(block.innerBlocks || []);
+                return true;
+            });
+            const blocks = prune(wp.blocks.parse(content));
+            return { removed, html: wp.blocks.serialize(blocks), left: (function count(list) { return list.reduce((n, b) => n + (b.name?.startsWith('phenix/') ? 1 : 0) + count(b.innerBlocks || []), 0); })(blocks) };
+        }, content);
+        if (!out.left) { unlinkSync(file); console.log(`drop  ${name}: nothing new`); continue; }
+        writeFileSync(file, out.html);
+        console.log(`dedup ${name}: ${result.count} → ${out.left} Phenix blocks (${out.removed} blocks removed)`);
         continue;
     }
     counts[name] = result.found.length;

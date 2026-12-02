@@ -30,6 +30,16 @@ The only automated editor test is the saved-block check below (PB-263); the rest
 - **Permissions.** Create temporary users (contributor, author, editor, subscriber), call the endpoint or screen as each one, then delete the users. On a multisite, use `wpmu_create_user()` and `add_user_to_blog()`.
 - **Options.** Test both a fresh value and the bundled default (delete the option and reload).
 
+## Site checks in WordPress
+
+`npm run test:site` runs against the same `npm run test:server` site (WordPress Playground on SQLite, `WP_DEBUG` on, blueprint `tests/blueprint.json`). CI runs it after the saved-block check, in the **WordPress checks (Playground)** job. Script: `scripts/tests/site-checks.mjs`.
+
+- **Activation and options.** `GET /pds-blocks/v2/options` as the administrator returns the bundled defaults (`assets/json/default-options.json`) and never `pds_gfonts_api_key`; a visitor gets 401.
+- **Rendering.** Each fixture is published as a page and opened as a visitor: it must answer 200, print no PHP error, warning, notice or deprecation, and leave no `<!-- wp:phenix/` comment unrendered. This covers the dynamic blocks (query, taxonomies, navigation, logo, page head, theme part, custom code) through their PHP render callbacks.
+- **Spacing collector.** A group with `pdt: 12`, `pdt-md: 20` and `mb: 7` must get CSS for all three in `<style class="pds-custom-spacing">`, the responsive scale value included (PB-256).
+
+Because Playground runs WordPress on SQLite, the same run shows the plugin works on SQLite sites such as WordPress Studio.
+
 ## Renderer golden tests
 
 `npm run test:renderer` runs the JavaScript `OptionsRenderer` in Node (no WordPress, no browser, under a second) and compares its output with stored results. CI runs it in the **Build and checks** job.

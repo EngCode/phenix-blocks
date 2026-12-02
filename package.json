@@ -32,6 +32,7 @@
     "fonts:google": "node scripts/build-google-fonts.mjs",
     "test:server": "npx --yes @wp-playground/cli@3.1.67 server --mount-dir . /wordpress/wp-content/plugins/pds-blocks --login --port 9400 --blueprint tests/blueprint.json",
     "test:renderer": "node scripts/tests/renderer-golden.mjs",
+    "test:site": "node scripts/tests/site-checks.mjs",
     "test:blocks": "node scripts/tests/validate-blocks.mjs --baseline tests/fixtures/blocks-baseline.json"
   },
   "devDependencies": {

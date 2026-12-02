@@ -67,7 +67,7 @@ jobs:
           fi
 
   blocks:
-    name: Saved blocks still validate
+    name: WordPress checks (Playground)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -87,3 +87,5 @@ jobs:
           grep -q 'Ready!' playground.log
       - name: Validate the fixture content in the block editor
         run: npm run test:blocks
+      - name: Options endpoint, front-end rendering with WP_DEBUG, spacing collector
+        run: npm run test:site

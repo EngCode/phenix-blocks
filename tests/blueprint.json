@@ -1,4 +1,1 @@
-{
-  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
-  "steps": [{ "step": "activatePlugin", "pluginPath": "pds-blocks/pds-blocks.php" }]
-}
+{ "$schema": "https://playground.wordpress.net/blueprint-schema.json", "steps": [{ "step": "defineWpConfigConsts", "consts": { "WP_DEBUG": true, "WP_DEBUG_DISPLAY": true } }, { "step": "activatePlugin", "pluginPath": "pds-blocks/pds-blocks.php" }] }

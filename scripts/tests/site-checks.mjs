@@ -1,0 +1,75 @@
+/**
+ * Site checks (PB-265): the plugin running in WordPress, through the front end and the REST API.
+ * Needs a site with the plugin active, an administrator logged in and WP_DEBUG on: `npm run test:server`.
+ *
+ *   node scripts/tests/site-checks.mjs [--url http://127.0.0.1:9400]
+ *
+ * 1. Activation: the /pds-blocks/v2/options endpoint answers with the bundled defaults, and refuses visitors.
+ * 2. Rendering: each saved-block fixture is published as a page and opened as a visitor. The page must answer 200,
+ *    show no PHP error, notice or deprecation, and keep no unrendered Phenix block comment.
+ * 3. Spacing collector: values off the spacing scale get their CSS, and the responsive values of the same side too.
+ * Exit code 1 when any check fails.
+ */
+import { chromium, request } from 'playwright-core';
+import { readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+
+const args = process.argv.slice(2);
+const url = (args[args.indexOf('--url') + 1] && args.includes('--url') ? args[args.indexOf('--url') + 1] : 'http://127.0.0.1:9400').replace(/\/$/, '');
+const phpProblems = /<b>(Fatal error|Warning|Notice|Deprecated|Parse error)<\/b>:|(Fatal error|Warning|Notice|Deprecated): .* in \/wordpress\//;
+let failures = 0;
+const pass = text => console.log(`ok    ${text}`);
+const fail = text => { failures++; console.log(`FAIL  ${text}`); };
+
+//===> Open the Editor as the Administrator (wp.apiFetch carries the REST nonce) <===//
+const browser = await chromium.launch(process.env.PX_CHROME ? { executablePath: process.env.PX_CHROME } : { channel: 'chrome' });
+const page = await browser.newPage();
+await page.goto(`${url}/wp-admin/post-new.php`, { waitUntil: 'domcontentloaded', timeout: 120000 });
+await page.waitForFunction(() => window.wp?.apiFetch && window.wp?.blocks?.getBlockType?.('phenix/group'), null, { timeout: 120000 });
+const api = (path, options = {}) => page.evaluate(([path, options]) => wp.apiFetch({ path, ...options }).then(data => ({ data })).catch(error => ({ error: error.message || error.code || String(error) })), [path, options]);
+const visitor = await request.newContext({ baseURL: url });
+
+//===> 1. Activation Defaults and the Options Endpoint <===//
+const defaults = JSON.parse(readFileSync('assets/json/default-options.json', 'utf8'));
+const options = await api('/pds-blocks/v2/options');
+if (options.error) fail(`GET /pds-blocks/v2/options as administrator: ${options.error}`);
+else {
+    const missing = Object.keys(defaults).filter(key => !(key in options.data));
+    missing.length > 5 ? fail(`options endpoint: ${missing.length} of ${Object.keys(defaults).length} default options missing (${missing.slice(0, 5).join(', ')} …)`)
+        : pass(`options endpoint: ${Object.keys(options.data).length} options, defaults in place${missing.length ? ` (not served: ${missing.join(', ')})` : ''}`);
+    options.data.pds_gfonts_api_key ? fail('options endpoint: serves pds_gfonts_api_key') : null;
+}
+const anonymous = await visitor.get('/?rest_route=/pds-blocks/v2/options');
+[401, 403].includes(anonymous.status()) ? pass(`options endpoint refuses visitors (${anonymous.status()})`) : fail(`options endpoint answered ${anonymous.status()} to a visitor`);
+
+//===> Publish a Page and Read it as a Visitor <===//
+const publish = async (title, content) => {
+    const created = await api('/wp/v2/pages', { method: 'POST', data: { title, content, status: 'publish' } });
+    if (created.error) return { error: created.error };
+    const response = await visitor.get(`/?page_id=${created.data.id}`);
+    return { status: response.status(), html: await response.text() };
+};
+
+//===> 2. Every Fixture Renders on the Front End <===//
+for (const file of readdirSync('tests/fixtures/blocks').filter(name => name.endsWith('.html')).sort()) {
+    const result = await publish(file, readFileSync(join('tests/fixtures/blocks', file), 'utf8'));
+    if (result.error) { fail(`${file}: could not publish (${result.error})`); continue; }
+    const problem = result.html.match(phpProblems);
+    if (result.status !== 200) fail(`${file}: front end answered ${result.status}`);
+    else if (problem) fail(`${file}: PHP ${problem[1] || problem[2]}: ${result.html.slice(problem.index, problem.index + 240).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ')}`);
+    else if (result.html.includes('<!-- wp:phenix/')) fail(`${file}: a Phenix block comment was printed instead of rendered`);
+    else pass(`${file}: renders (${Math.round(result.html.length / 1024)} KB)`);
+}
+
+//===> 3. Spacing Collector: an off-scale value prints its CSS and keeps the responsive value of the same side <===//
+const spacing = await publish('Spacing collector', '<!-- wp:phenix/group {"style":{"pdt":"12","pdt-md":"20","mb":"7"}} -->\n<div class="wp-block-phenix-group pdt-12 pdt-md-20 mb-7"></div>\n<!-- /wp:phenix/group -->');
+const css = (spacing.html || '').match(/<style class="pds-custom-spacing">([\s\S]*?)<\/style>/)?.[1] || '';
+const needed = ['.pdt-12{', '.pdt-md-20{', '.mb-7{'].filter(rule => !css.replace(/\s+/g, '').includes(rule));
+spacing.error ? fail(`spacing collector: could not publish (${spacing.error})`)
+    : needed.length ? fail(`spacing collector: no CSS for ${needed.join(', ')}${css ? '' : ' (no pds-custom-spacing style at all)'}`)
+    : pass('spacing collector: pdt-12, pdt-md-20 (same side) and mb-7 have CSS');
+
+await visitor.dispose();
+await browser.close();
+console.log(`\n${failures ? `${failures} failed` : 'all checks passed'}`);
+process.exit(failures ? 1 : 0);

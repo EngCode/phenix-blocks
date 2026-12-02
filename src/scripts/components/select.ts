@@ -350,9 +350,9 @@ PhenixElements.prototype.select = function (options?:{
 
                 //====> Search <====//
                 new_select[0].querySelectorAll('.px-select-search').forEach(input => {
-                    input.addEventListener('input', typing => {
+                    input.addEventListener('input', typed => {
                         //====> Get Search Value <====//
-                        let search_value = typing.target.value.toLowerCase();
+                        let search_value = typed.target.value.toLowerCase();
     
                         //====> Hide All Group Titles <====//
                         options_list[0].querySelectorAll('.px-select-group').forEach(headline => headline.classList.add('hidden'));
@@ -369,18 +369,31 @@ PhenixElements.prototype.select = function (options?:{
                             //====> if matched show it <====//
                             if (option_value.includes(search_value) || option_label.includes(search_value)) option.classList.remove('hidden');
                         });
+
+                        //====> Fire Event <====//
+                        events_data.value = new_select[0].getAttribute('data-value');
+                        new_select[0].dispatchEvent(typing);
+                        select.dispatchEvent(typing);
                     });
                 });
             }
 
-            //====> Set Event Data <====//
-            events_data = {
+            //====> Set Event Data [on the same object the events carry as detail] <====//
+            Object.assign(events_data, {
                 select  : new_select[0],
                 original: select,
                 list    : options_list[0],
                 search  : new_select[0].querySelector('.px-select-search'),
                 value   : new_select[0].getAttribute('data-value'),
-            };
+            });
+
+            //====> Fire focus when the Control Gets Focus [not when focus moves inside it] <====//
+            new_select[0].addEventListener('focusin', (focused:FocusEvent) => {
+                if (new_select[0].contains(focused.relatedTarget as Node)) return;
+                events_data.value = new_select[0].getAttribute('data-value');
+                new_select[0].dispatchEvent(focus);
+                select.dispatchEvent(focus);
+            });
 
             //====> Show Options <====//
             new_select[0].querySelector('.px-select-toggle')?.addEventListener('click', clicked => {

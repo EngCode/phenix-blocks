@@ -1,6 +1,6 @@
 ---
 title: "Advanced Select"
-verified: 2026-11-30
+verified: 2026-12-02
 source: https://phenix-projects.test/blog/design-docs/advanced-select/
 source_modified: 2025-01-10
 ---
@@ -65,8 +65,8 @@ The events fire on both the wrapper and the original select. `event.detail` hold
 | `change` | a value is chosen or a tag removed |
 | `opened` | the list opens |
 | `closed` | the list closes |
-
-The old docs also listed `typing` and `focus`; the code creates them but never fires them (tracked as PB-174).
+| `typing` | the search text changes (after the list is filtered) |
+| `focus` | the control gets focus (not when focus moves inside it) |
 
 ```js
 document.querySelector('select[name="country"]').addEventListener('change', event => {

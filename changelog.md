@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
+- Image sizes: only the sizes checked under Optimization → **Image Sizes** are generated on upload (medium, large and the theme's sizes by default), with **Generate all image sizes** and **Keep large originals as uploaded** switches. Before, every request reset the core sizes to 0, so uploads got no medium/large copies and no `srcset`. The zeroed core sizes are restored (150, 300, 768, 1024) on the first request, and originals are still kept as uploaded on sites that had that behaviour.
 - The icon font stylesheet loads on every screen (`media="all"`). Before, it was limited to screens 2500px wide, so icons that relied on it were missing on normal screens.
 - Excerpts use the **Post Excerpt Length** setting (default 175 words). Before, the setting was ignored and excerpts had WordPress's 55 words.
 

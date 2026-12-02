@@ -34,18 +34,19 @@
     ],
 
     "objects": [
-        { "option": "flexbox", "subIncludes": "cols", "to": "handler", "handler": "flexboxColumns" },
+        { "option": "flexbox", "subIncludes": "cols", "to": "handler", "handler": "flexboxColumns", "pattern": "^cols(-(sm|md|lg|xl))?$", "schema": "number" },
         { "option": "slider", "to": "handler", "handler": "slider" },
 
-        { "valueKind": "structured", "sub": "background", "hasValue": true, "to": "handler", "handler": "background" },
-        { "valueKind": "structured", "sub": "overly_bg", "hasValue": true, "to": "handler", "handler": "overlayBackground" },
-        { "valueKind": "structured", "sub": "border-color", "hasValue": true, "to": "color", "css": "borderColor" },
-        { "valueKind": "structured", "sub": "icon-color", "hasValue": true, "to": "color", "css": "--icon-color", "addClassOnce": "pds-icon-color" },
-        { "valueKind": "structured", "sub": "animation", "to": "handler", "handler": "animation" },
-        { "valueKind": "structured", "sub": "support", "to": "handler", "handler": "support" },
-        { "valueKind": "structured", "sub": "hasIcon", "to": "class", "class": "tx-icon" },
-        { "valueKind": "structured", "sub": "display", "to": "classes" },
+        { "valueKind": "structured", "sub": "background", "hasValue": true, "to": "handler", "handler": "background", "schema": { "type": "object", "properties": { "type": { "type": "string" }, "value": { "type": "string" }, "rotate": { "type": ["string", "null"] }, "cover": { "type": "string" } } } },
+        { "valueKind": "structured", "sub": "overly_bg", "hasValue": true, "to": "handler", "handler": "overlayBackground", "schema": { "type": "object", "properties": { "type": { "type": "string" }, "value": { "type": "string" } } } },
+        { "valueKind": "structured", "sub": "border-color", "hasValue": true, "to": "color", "css": "borderColor", "schema": { "type": "object", "properties": { "value": { "type": "string" } } } },
+        { "valueKind": "structured", "sub": "icon-color", "hasValue": true, "to": "color", "css": "--icon-color", "addClassOnce": "pds-icon-color", "schema": { "type": "object", "properties": { "value": { "type": "string" } } } },
+        { "valueKind": "structured", "sub": "animation", "to": "handler", "handler": "animation", "schema": { "type": ["object", "array"] } },
+        { "valueKind": "structured", "sub": "support", "to": "handler", "handler": "support", "schema": { "type": "array", "items": { "type": "string" } } },
+        { "valueKind": "structured", "sub": "hasIcon", "to": "class", "class": "tx-icon", "schema": { "type": "boolean" } },
+        { "valueKind": "structured", "sub": "display", "to": "classes", "schema": { "type": ["array", "string"], "items": { "type": "string" } } },
         { "valueKind": "structured", "isArray": true, "to": "classes" },
+        { "valueKind": "structured", "sub": "background_hvr", "to": "none", "$comment": "Navigation hover background: rendered by the navigation block itself.", "schema": { "type": "object", "properties": { "type": { "type": "string" }, "value": { "type": "string" }, "rotate": { "type": ["string", "null"] } } } },
         { "valueKind": "structured", "to": "none" },
 
         { "sub": ["dimensions", "url"], "to": "skip" },
@@ -55,23 +56,30 @@
         { "option": "setting", "to": "handler", "handler": "mediaSetting" },
         { "sub": "icon", "typeEquals": "list", "to": "attr", "attr": "data-icon", "addClass": "icons-list" },
         { "sub": "icon", "typeEquals": "font", "to": "classes" },
-        { "subPrefix": ["pos-"], "to": "prefixed-class", "scale": "position", "collector": true },
-        { "subPrefix": ["mt", "mb", "ms", "me"], "to": "prefixed-class", "scale": "spacing", "collector": true },
-        { "subPrefix": ["pdt", "pds", "pde", "pdb"], "to": "prefixed-class", "scale": "spacing", "collector": true, "skipBelow": -1 },
-        { "subIncludes": "gpx", "to": "prefixed-container-class" },
-        { "subIncludes": "gpy", "subExcludes": ["fix"], "to": "prefixed-container-class" },
-        { "subIncludes": "border-", "subExcludes": ["border-style", "bound-"], "to": "handler", "handler": "borderWidth" },
+        { "subPrefix": ["pos-"], "to": "prefixed-class", "scale": "position", "collector": true, "pattern": "^pos-(top|bottom|start|end)(-(sm|md|lg|xl))?$", "schema": "number" },
+        { "subPrefix": ["mt", "mb", "ms", "me"], "to": "prefixed-class", "scale": "spacing", "collector": true, "pattern": "^(mt|mb|ms|me)(-(sm|md|lg|xl))?$", "schema": "number" },
+        { "subPrefix": ["pdt", "pds", "pde", "pdb"], "to": "prefixed-class", "scale": "spacing", "collector": true, "skipBelow": -1, "pattern": "^(pdt|pdb|pds|pde)(-(sm|md|lg|xl))?$", "schema": "number" },
+        { "subIncludes": "gpx", "to": "prefixed-container-class", "pattern": "^gpx(-fix)?(-(sm|md|lg|xl))?$", "schema": "number" },
+        { "subIncludes": "gpy", "subExcludes": ["fix"], "to": "prefixed-container-class", "pattern": "^gpy(-(sm|md|lg|xl))?$", "schema": "number" },
+        { "subIncludes": "border-", "subExcludes": ["border-style", "bound-"], "to": "handler", "handler": "borderWidth", "pattern": "^border-(top|bottom|start|end)(-(sm|md|lg|xl))?$", "schema": "number" },
         { "option": "flexbox", "to": "container-classes" },
-        { "option": "responsive", "flag": "isColumn", "subIncludes": "size-", "to": "column-size", "replace": ["size", "col"] },
-        { "sub": "marquee-speed", "to": "attr", "attr": "data-speed" },
+        { "option": "responsive", "flag": "isColumn", "subIncludes": "size-", "to": "column-size", "replace": ["size", "col"], "pattern": "^size(-(sm|md|lg|xl))?$", "schema": "number" },
+        { "sub": "marquee-speed", "to": "attr", "attr": "data-speed", "schema": "number" },
         { "option": "typography", "sub": "color", "valueIncludes": "var", "to": "css", "css": "color" },
-        { "option": "style", "sub": "overly_opacity", "to": "css", "css": "--opacity", "suffix": "%" },
+        { "option": "style", "sub": "overly_opacity", "to": "css", "css": "--opacity", "suffix": "%", "schema": "number" },
         { "to": "handler", "handler": "fallback" }
     ],
 
     "after": [
         { "option": "setting", "to": "handler", "handler": "mediaSetting", "$comment": "Runs a second time after the rule above: known issue, the ratio class is added twice (PB-111)." }
     ],
+
+    "schema": {
+        "$comment": "For the attribute schema (PB-267, assets/json/block-schemas.json). A rule's \"schema\" types its sub-key (\"sub\") or the sub-keys matching its \"pattern\"; \"number\" is a number or a numeric string. Option sets are the object attributes the renderer reads; any other sub-key of them is a class name, a flag or a list (\"other\"). Other object attributes are only typed as objects.",
+        "optionSets": ["style", "typography", "responsive", "flexbox", "slider", "setting"],
+        "number": { "type": ["string", "number"], "pattern": "^(-?\\d+(\\.\\d+)?)?$" },
+        "other": { "type": ["string", "number", "boolean", "array"] }
+    },
 
     "colors": {
         "buttonBackgrounds": ["bg-primary", "bg-secondary", "bg-gray", "bg-dark", "bg-white", "bg-success", "bg-danger", "bg-warning", "bg-info"]

@@ -44,6 +44,17 @@ const renderProps = PhenixBlocks.OptionsRenderer({
 
 The rules keep today's output exactly, known issues included: `npm run test:renderer` checks 672 cases (save and editor), so a change to the map that changes any class fails until `tests/renderer/cases.json` is updated on purpose.
 
+### The attribute schema
+
+`assets/json/block-schemas.json` is a JSON Schema (draft-07) for the 90 object attributes that `block.json` only types as `object` (PB-267). `npm run docs:ref` builds it from the map (`scripts/docs/block-schemas.mjs`), and `npm run docs:check` fails when it is out of date or rejects an attribute of the saved-block fixtures.
+
+- `definitions` has one entry per option set the renderer reads (`schema.optionSets` in the map: `style`, `typography`, `responsive`, `flexbox`, `slider`, `setting`). A rule's `schema` types its `sub`-key, or every sub-key matching its `pattern`; `"number"` means a number or a numeric string (an empty string is allowed). Rules with a `flag` are left out, because they only apply to one kind of block.
+- Any other sub-key of an option set may be a string, number, boolean or list (the class names the fallback rule prints), so values sites already have are not rejected.
+- `blocks` lists each Phenix block's object attributes: a `$ref` to a definition, or `{ "type": "object" }` for the rest (`query`, `part_options`, `metadata` …).
+- It is kept outside `block.json` (decision D5): WordPress checks `block.json` schemas when it renders dynamic blocks, and a mistake there would drop saved values.
+
+On 2 December 2026 the schema accepted all 52,244 Phenix blocks saved on the local network. A new rule in the map with a `schema` should be checked the same way before release.
+
 What the rules do today:
 
 **Scalars (string or number)**

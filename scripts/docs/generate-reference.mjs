@@ -19,6 +19,7 @@ import { execSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { utilityPages } from './utilities.mjs';
 import { phpReference, jsReference } from './code-reference.mjs';
+import { buildBlockSchemas, validateBlocks, schemaFile } from './block-schemas.mjs';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const docs = path.join(root, 'docs');
@@ -191,6 +192,20 @@ const js = jsReference(root);
 writeGenerated('../wiki/PHP-Reference.md', 'PHP Reference', php.body);
 writeGenerated('../wiki/JS-Reference.md', 'JS Reference', js.body);
 
+//====> Block attribute schema (assets/json/block-schemas.json, PB-267) <====//
+const schemas = buildBlockSchemas(root);
+if (check) {
+    const current = fs.existsSync(path.join(root, schemaFile)) ? fs.readFileSync(path.join(root, schemaFile), 'utf8').replace(/\r\n/g, '\n') : '';
+    if (current !== schemas.json) problems.push(`out of date: ${schemaFile} (run npm run docs:ref)`);
+    //===> The schema must accept the saved content of the fixtures <===//
+    const fixtures = path.join(root, 'tests/fixtures/blocks');
+    for (const name of fs.existsSync(fixtures) ? fs.readdirSync(fixtures).filter(file => file.endsWith('.html')) : []) {
+        validateBlocks(schemas.schema, fs.readFileSync(path.join(fixtures, name), 'utf8')).slice(0, 3).forEach(error => problems.push(`schema rejects tests/fixtures/blocks/${name}: ${error}`));
+    }
+} else {
+    fs.writeFileSync(path.join(root, schemaFile), schemas.json);
+}
+
 //====> Block pages need hand-written usage notes (--check) <====//
 if (check) {
     //====> Every page has been checked against the code (PB-127): none may be marked unverified again <====//
@@ -233,7 +248,7 @@ if (check) {
     }
 
     if (problems.length) { console.error(`docs:check — ${problems.length} problem(s):\n  ${problems.join('\n  ')}`); process.exit(1); }
-    console.log(`docs:check — OK: ${blocks.length} blocks, ${options.length} options, ${own.length} hooks, ${controls.length} controls, ${utilities.length} utility tables documented and up to date; wiki reference: ${php.total} PHP functions (${php.missing} without a description), ${js.total} JS methods`);
+    console.log(`docs:check — OK: ${blocks.length} blocks, ${options.length} options, ${own.length} hooks, ${controls.length} controls, ${utilities.length} utility tables documented and up to date, ${schemas.count} object attributes in the block schema; wiki reference: ${php.total} PHP functions (${php.missing} without a description), ${js.total} JS methods`);
 } else {
-    console.log(`docs:ref — ${blocks.length} blocks, ${options.length} options, ${own.length} hooks, ${controls.length} controls, ${utilities.length} utility tables, ${php.total} PHP functions (${php.missing} without a description), ${js.total} JS methods; pages created ${stats.created}, updated ${stats.updated}`);
+    console.log(`docs:ref — ${blocks.length} blocks, ${options.length} options, ${own.length} hooks, ${controls.length} controls, ${utilities.length} utility tables, ${schemas.count} object attributes in the block schema, ${php.total} PHP functions (${php.missing} without a description), ${js.total} JS methods; pages created ${stats.created}, updated ${stats.updated}`);
 }

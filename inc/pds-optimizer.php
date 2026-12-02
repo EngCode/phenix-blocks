@@ -284,7 +284,10 @@ if (!class_exists('PDS_Optimizer')) :
         //=====> Excerpt Optimizer <=====//
         private static function excerpt_optimizer() {
             remove_filter('the_excerpt', 'wpautop');
-            add_filter('excerpt_length', function($length) { return $length; }, get_option("excerpt_length") ? get_option("excerpt_length") : 175);
+            add_filter('excerpt_length', function($length) {
+                $option_length = absint(get_option('excerpt_length'));
+                return $option_length > 0 ? $option_length : 175;
+            }, 999);
             add_filter('excerpt_more', function() { return '...'; });
         }
 

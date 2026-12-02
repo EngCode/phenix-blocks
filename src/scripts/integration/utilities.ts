@@ -141,20 +141,23 @@ PhenixElements.prototype.utilities = function (options?:{
             //====> Prevent Default Behavior <====//
             click.preventDefault();
             //====> Remover Data <====//
-            let trigger = click.target,
-                target  = trigger.getAttribute('data-target') || trigger.getAttribute('href') || false,
+            //===> The .remove-item element even when an icon inside it was clicked <===//
+            let trigger = click.target.closest('.remove-item') || click.target,
+                href = trigger.getAttribute('href') || '',
+                //===> An href is a selector only when it is an #id ("#" and "javascript:…" are ignored) <===//
+                target  = trigger.getAttribute('data-target') || (href.length > 1 && href.startsWith('#') ? href : false),
                 relation = trigger.getAttribute('data-relation');
-    
-            //=== Remove Target in Ancestors ===//
+
+            //=== Remove Target in Ancestors (the parent without a target) ===//
             if (!relation || relation === 'ancestor') Phenix(trigger).ancestor(target).remove();
             //=== Remove Target in Siblings ===//
             else if (relation === 'sibling') {
                 Phenix(trigger).siblings(target).forEach(sibling => sibling .remove());
             }
             //=== Remove Target as Global ===//
-            else if (relation === 'global' || 'none') document.querySelector(target).remove();
-            //=== Remove the Closest Target ===//
-            else if (relation === 'closest' || 'related') trigger.closest(target).remove();
+            else if (relation === 'global' || relation === 'none') { if (target) document.querySelector(target)?.remove(); }
+            //=== Remove the Closest Target (the element itself or its nearest ancestor) ===//
+            else if (relation === 'closest' || relation === 'related') { if (target) trigger.closest(target)?.remove(); }
         });
 
         //====> Create Animated Count Up <====//

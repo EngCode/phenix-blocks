@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Fixed
+- Dropdown (PB-170): a custom `toggle` selector works next to other dropdowns (opening one no longer throws or closes it at once); repositioning on scroll runs only while the dropdown is open, instead of a 300 ms timer per dropdown on every page; a wrapper without a toggle or target is skipped instead of stopping the others.
 - Advanced select (PB-174): the `typing` and `focus` events fire, and every event's `detail` holds `select`, `original`, `list`, `search` and `value` (it was an empty object).
 - Progress (PB-172): calling `progress()` again moves a circle to the new value (it counts up or down); `data-lazy="0"` turns lazy loading off; the bar markup no longer gets a stray `null` attribute.
 - Collapse and accordion (PB-173): `data-related="false"` or `"0"` turns related mode off; UI Icons (`fi-plus`, `fi-angle-down` …) swap like Font Awesome; closing another panel gives its button its own icon back (before, it got the clicked button's icon); a button without an icon no longer gets a `null` class.

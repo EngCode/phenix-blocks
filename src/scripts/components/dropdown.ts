@@ -50,6 +50,12 @@ PhenixElements.prototype.dropdown = function (options?:{
             //====> Catch the Target <====//
             dropdown_target = dropdown_wrapper.querySelector(target);
 
+        //====> Skip Wrappers without a Toggle or a Target <====//
+        if (!dropdown_target || !dropdown_wrapper.querySelector(toggle)) return;
+
+        //====> Remember the Toggle Selector, so Other Dropdowns can Close this One <====//
+        dropdown_wrapper.pxToggle = toggle;
+
         //===> Dynamic Position <===//
         let change_position = () => {
             if(position[0] === 'top' || position[0] === 'bottom') Phenix(dropdown_target).dynamicPosition();
@@ -65,11 +71,11 @@ PhenixElements.prototype.dropdown = function (options?:{
                 if (dropdown_target !== dropdown) {
                     //====> Get the Effect Type <====//
                     let dropdown_wrapper = Phenix(dropdown).ancestor('[data-effect]'),
-                        current_effect   = dropdown_wrapper.getAttribute('data-effect');
+                        current_effect   = dropdown_wrapper?.getAttribute('data-effect');
     
-                    //====> De-Activate Triggers <====//
+                    //====> De-Activate Triggers [with that dropdown's own toggle selector] <====//
                     dropdown.classList.remove(active);
-                    dropdown_wrapper.querySelector('.px-toggle').classList.remove(active);
+                    dropdown_wrapper?.querySelector(dropdown_wrapper.pxToggle || '.px-toggle')?.classList.remove(active);
     
                     Phenix(dropdown).siblings(active)?.forEach((sibling:HTMLElement) => {
                         sibling.classList.remove(active);
@@ -129,7 +135,11 @@ PhenixElements.prototype.dropdown = function (options?:{
         window.addEventListener('click', (blank) => {
             //====> Clicked Target <====//
             let exclude_final = `${target} *:not([href^="#"]):not(${exclude})`,
-                clicked:any = blank.target;
+                clicked:any = blank.target,
+                clicked_wrapper:any = clicked.closest?.('[data-effect]');
+
+            //====> A Click on any Dropdown's Toggle is Handled by that Dropdown <====//
+            if (clicked_wrapper?.pxToggle && clicked.closest(clicked_wrapper.pxToggle)) return;
 
             //====> if the target is not the current element or any of its children <====//
             if (!clicked.matches(target) && !clicked.matches(toggle) && !clicked.matches(`${toggle} *`) && !clicked.matches(exclude_final)) {
@@ -145,22 +155,21 @@ PhenixElements.prototype.dropdown = function (options?:{
 
         //====> Define Targets <====//
         let the_target = Phenix(dropdown_target),
-            isScrolling = false
+            scroll_timer = null;
 
         //====> Style Utilites <====//
         the_target.addClass("position-ab").addClass("z-index-dropdown").addClass("hidden");
         the_target.addClass(`pos-${position[1] !== "center" ? `${position[1]}-0` : `${position[1]}-x`}`);
         position[0] === "top" ? the_target.addClass('pos-before-y') : the_target.addClass('pos-after-y');
 
-        //====> Change Position on Scroll <====//
-        window.addEventListener('scroll', scrolling => isScrolling = true, {passive: true});
-
-        setInterval(() => {
-            if (isScrolling) {
-                isScrolling = false;
+        //====> Change Position on Scroll: only while open, at most every 300ms <====//
+        window.addEventListener('scroll', () => {
+            if (scroll_timer || !dropdown_target.classList.contains(active)) return;
+            scroll_timer = setTimeout(() => {
+                scroll_timer = null;
                 change_position();
-            }
-        }, 300);
+            }, 300);
+        }, {passive: true});
 
         //===> Finished Mounting <===//
         dropdown_wrapper.classList.add('px-mounted');

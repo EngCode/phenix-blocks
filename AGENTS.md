@@ -137,7 +137,6 @@ Finished work is in `changelog.md` and `info-private/history.md`.
 | Area | Issue | Task |
 |---|---|---|
 | Renderer | JS and PHP renderers differ (see `wiki/Renderer.md`) | PB-111 |
-| Editor QA | Only saved-block validation is automated (`npm run test:blocks`, PB-263) | PB-113 |
 | Optimizer | Archive titles have no option | PB-197 |
 | Custom fields | Radio, Checkbox and Multi-Select types render as plain inputs | PB-234 |
 | Front-end JS | Option checks, menus, popups, slider autoplay, … (each has a docs "Known issue" box) | PB-148 … PB-175 |
@@ -161,7 +160,6 @@ v2 work happens on `v2.0.0-alpha` and is pushed to `main` too. v1 fixes go to `v
   - `PB-110` theme.json presets
   - `PB-111` renderer parity
   - `PB-112` Interactivity API
-  - `PB-113` editor tests
   - `PB-123` animation sets
   - `PB-124` mixitup
   - `PB-125` users-query

@@ -1,6 +1,6 @@
 # Testing
 
-The only automated editor test is the saved-block check below (PB-263); the rest of the editor is tested by hand (PB-113). A change is done when the checks below pass for the parts it touches.
+The editor is tested automatically by the saved-block check (PB-263) and the editor smoke tests (PB-113); controls and the look of each option are still tested by hand. A change is done when the checks below pass for the parts it touches.
 
 ## Every change
 
@@ -39,6 +39,16 @@ The only automated editor test is the saved-block check below (PB-263); the rest
 - **Spacing collector.** A group with `pdt: 12`, `pdt-md: 20` and `mb: 7` must get CSS for all three in `<style class="pds-custom-spacing">`, the responsive scale value included (PB-256).
 
 Because Playground runs WordPress on SQLite, the same run shows the plugin works on SQLite sites such as WordPress Studio.
+
+## Editor smoke tests
+
+`npm run test:editor` (PB-113) opens a new post on the `npm run test:server` site and goes through every Phenix block. CI runs it after the site checks, in the **WordPress checks (Playground)** job. Script: `scripts/tests/editor-smoke.mjs`; pass block names (`phenix/button …`) to test only those.
+
+- **Insert.** The block appears in the iframe canvas with no "This block has encountered an error", no block warning and no script error, in the editor or in the canvas.
+- **Edit.** It sets top padding 12 (an extra class for blocks with no `style` attribute). A static block must show `pdt-12` in the canvas, which tests `OptionsRenderer` in the editor. A dynamic block must reload its server-side preview without an error: their editors don't print the style classes.
+- **Save and reopen.** The post is saved, opened again, and every block must come back valid, in order, with its padding kept. The draft is then deleted.
+
+It does not click through the controls in the sidebar, and it does not check how an option looks. Those stay manual.
 
 ## Renderer golden tests
 

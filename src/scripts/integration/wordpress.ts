@@ -284,7 +284,8 @@ if (Phenix) Phenix(document).on("DOMContentLoaded", (loaded) => {
 
     //====> S.E.O : Fixes <====//
     fixSEO = () => {
-        //====> Schema Meta Data Set <====//
+        //====> Schema Meta Data Set (the editor canvas can run this before its body exists) <====//
+        if (!document.body) return;
         if(!document.body.getAttribute('itemscope')) document.body.setAttribute('itemscope', "");
         if(!document.body.getAttribute('itemtype')) document.body.setAttribute('itemtype', "https://schema.org/WebPage");
 

@@ -154,7 +154,7 @@ Every named PHP function and class method of the plugin, read from the source by
 
 | Function | Description |
 |---|---|
-| `PDS_Spacing_Collector::add($property, $direction, $value, $breakpoint = '')` | Register a Custom Spacing Rule ($property: padding, margin or position) |
+| `PDS_Spacing_Collector::add($property, $direction, $value, $breakpoint = '', $force = false)` | Register a Custom Spacing Rule ($property: padding, margin or position) |
 | `PDS_Spacing_Collector::collect($block_content, $block)` | Collect from a Block While it Renders |
 | `PDS_Spacing_Collector::output()` | Print the Collected CSS (head, then footer for late blocks) |
 | `PDS_Spacing_Collector::walk_blocks($blocks)` | Walk Blocks Recursively (used by tools/tests) |

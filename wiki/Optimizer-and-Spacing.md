@@ -47,7 +47,7 @@ Keep the breakpoint widths in `$breakpoints` (500, 768, 1200 and 1400px) the sam
 Limits:
 - **Front end only.** `output()` doesn't run in the admin; the editor uses `PhenixBlocks.customSpacing()` instead.
 - **Gaps aren't collected.** The gap controls step by 10 up to 70, and every step has a `gp*` class.
-- **Order.** The collector's rules print after `phenix-utils.css`, so a custom base value (`mt-17`) also wins over a scale value at a breakpoint on the same element (`mt-md-20`).
+- **Order.** The collector's rules print after `phenix-utils.css` with the same specificity, so a custom base value (`pdt-12`) alone would win over a scale value at a breakpoint on the same element (`pdt-md-20`). So when a side of a block (padding-top, margin-start …) has any custom value, `extract_spacing()` adds every breakpoint class of that side, scale ones too, and `output()` prints them again with each new rule (`$companions`), so the base and breakpoint rules keep their order in each sheet. `customSpacing()` does the same in the editor (PB-256).
 - **`walk_blocks()`** walks parsed blocks without rendering, for tools and tests.
 
 ## Page loader

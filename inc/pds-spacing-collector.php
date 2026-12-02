@@ -22,6 +22,9 @@ class PDS_Spacing_Collector {
     //===> Classes already printed on this page <===//
     private static $printed = [];
 
+    //===> Class => the other breakpoint classes of the same side on the same block <===//
+    private static $companions = [];
+
     //===> Breakpoints Map (same as src/sass/assets/mixin/_breakpoints.scss) <===//
     private static $breakpoints = [
         'sm' => '500px',
@@ -35,10 +38,9 @@ class PDS_Spacing_Collector {
     private static $positions_range = [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50];
 
     //=====> Register a Custom Spacing Rule ($property: padding, margin or position) <=====//
-    public static function add($property, $direction, $value, $breakpoint = '') {
-        //===> Skip if in predefined range <===//
-        $range = $property === 'position' ? self::$positions_range : self::$utilities_range;
-        if (in_array((int)$value, $range, true)) {
+    public static function add($property, $direction, $value, $breakpoint = '', $force = false) {
+        //===> Skip if in predefined range (unless printed again to keep the breakpoint order) <===//
+        if (!$force && self::on_scale($property, $value)) {
             return null;
         }
 
@@ -57,6 +59,12 @@ class PDS_Spacing_Collector {
         }
 
         return $class;
+    }
+
+    //=====> Whether a value has a class in phenix-utils.css <=====//
+    private static function on_scale($property, $value) {
+        $range = $property === 'position' ? self::$positions_range : self::$utilities_range;
+        return in_array((int) $value, $range, true);
     }
 
     //=====> Build CSS Class Name (matches OptionsRenderer: pdt-md-17, mt--20, pos-top-md--12) <=====//
@@ -89,8 +97,13 @@ class PDS_Spacing_Collector {
 
         $pending = array_diff_key(self::$rules, self::$printed);
         if (empty($pending)) return;
-
         self::$printed += $pending;
+
+        //===> Print the companions again, even if printed before, so the breakpoints keep their order in this sheet <===//
+        foreach (array_keys($pending) as $class) {
+            foreach (self::$companions[$class] ?? [] as $companion) { $pending[$companion] = self::$rules[$companion]; }
+        }
+
         echo '<style class="pds-custom-spacing">' . wp_strip_all_tags(self::build_css($pending)) . '</style>';
     }
 
@@ -116,7 +129,8 @@ class PDS_Spacing_Collector {
             'pos-start' => ['position', 'start'], 'pos-end' => ['position', 'end'],
         ];
 
-        //===> Walk Attribute Groups <===//
+        //===> Walk Attribute Groups: collect the values of each side (e.g. padding-top) with their breakpoints <===//
+        $sides = [];
         foreach ($attrs as $group_values) {
             if (!is_array($group_values)) continue;
 
@@ -129,7 +143,21 @@ class PDS_Spacing_Collector {
                 //===> Padding can't be negative; margins can <===//
                 if ($property === 'padding' && $value < 0) continue;
 
-                self::add($property, $direction, $value, $match[2] ?? '');
+                $sides[$match[1]][] = [$property, $direction, $value, $match[2] ?? ''];
+            }
+        }
+
+        //===> A side with a custom value prints all its breakpoint classes, scale ones too:
+        // the custom sheet loads after phenix-utils.css, so pdt-12 alone would override pdt-md-20 <===//
+        foreach ($sides as $values) {
+            $custom = false;
+            foreach ($values as $item) { if (!self::on_scale($item[0], $item[2])) $custom = true; }
+            if (!$custom) continue;
+
+            $classes = [];
+            foreach ($values as $item) { $classes[] = self::add($item[0], $item[1], $item[2], $item[3], true); }
+            foreach ($classes as $class) {
+                self::$companions[$class] = array_values(array_unique(array_merge(self::$companions[$class] ?? [], array_diff($classes, [$class]))));
             }
         }
     }

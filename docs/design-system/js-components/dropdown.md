@@ -1,6 +1,6 @@
 ---
 title: "Dropdown"
-verified: 2026-11-30
+verified: 2026-12-02
 source: https://phenix-projects.test/blog/design-docs/dropdown/
 source_modified: 2025-01-10
 ---
@@ -31,14 +31,14 @@ In WordPress the plugin already runs `Phenix('.px-dropdown').dropdown()` on ever
 - The wrapper gets `position-rv`; the target gets `position-ab`, `z-index-dropdown`, `hidden` and the position classes (see below).
 - A click on the toggle toggles the `px-active` class on the toggle and the target and shows or hides the target with the effect. Opening one dropdown closes the other open ones.
 - A click anywhere outside the toggle and the target closes it. Clicks inside the target keep it open, except on links whose `href` starts with `#`.
-- The toggle gets `role="button"` and `tabindex="0"`. A wrapper is set up once (it gets `px-mounted`).
+- The toggle gets `role="button"` and `tabindex="0"`. A wrapper is set up once (it gets `px-mounted`); a wrapper without a toggle or a target is skipped.
 - `.px-dropdown-list` has a light default style: items get `8px 15px` padding (unless they have a `pd*` class) and a divider line between them, and links inherit the text colour.
 
 ## Position
 
 `data-position="Y, X"` (or the `position` option):
 
-- **Y:** `bottom` (below the toggle, default) or `top` (above it). When the list is open, Phenix moves it above or below by itself, depending on the space left in the viewport, and checks again while the page scrolls.
+- **Y:** `bottom` (below the toggle, default) or `top` (above it). When the list is open, Phenix moves it above or below by itself, depending on the space left in the viewport, and checks again while the page scrolls (only while it is open).
 - **X:** `start` (default), `center` or `end`: the list is aligned with the toggle's start, centre or end.
 
 ```html
@@ -79,8 +79,3 @@ Each option can be set in the `dropdown()` call or as an attribute on the wrappe
 | `effect.delay` | `data-delay` | `0` | ms |
 | `effect.display` | `data-display` | `block` | `display` value when shown |
 
-::: warning Known issue
-Closing the other open dropdowns looks for a `.px-toggle` element in their wrappers, so a custom `toggle` selector should still keep the `px-toggle` class on the button.
-
-Tracked as PB-170.
-:::

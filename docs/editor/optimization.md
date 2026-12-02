@@ -11,7 +11,7 @@ These settings are under **Design System → Optimization**. Each switch is a pl
 ## Core optimization
 
 ### Remove jQuery
-`jquery_remove`, on by default. Removes jQuery and jQuery Migrate from front-end pages; Phenix does not need jQuery.
+`jquery_remove`, on by default. Removes jQuery and jQuery Migrate from front-end pages; Phenix does not need jQuery. While WooCommerce is active, jQuery is kept (WooCommerce needs it) and the screen says so.
 
 Turn it off if a plugin or the theme needs jQuery on the front end, for example a slider or a form plugin. Its scripts would fail with `jQuery is not defined`.
 
@@ -51,7 +51,7 @@ Turn it off if you rely on core blocks' layout settings: Group/Row/Stack layouts
 ## Plugins optimization
 
 ### Contact Form 7
-`wpc7_cleaner`, on by default. On the front end:
+`wpc7_cleaner`, on by default. When Contact Form 7 is active, on the front end:
 - removes Contact Form 7's own script and stylesheet
 - removes the `<span class="wpcf7-form-control-wrap">` around each field
 - stops CF7 adding `<p>` and `<br>` tags
@@ -118,5 +118,5 @@ These run whatever the settings:
 - **Menus**: `id` attributes are removed from menu items and menus.
 - **Uploads**: SVG uploads are allowed for administrators only, and each file is sanitised.
 - **Comments widget**: the inline CSS of the Recent Comments widget is removed.
-- **Archives**: archive titles are the plain term or post type name, without "Category:" or "Archives:".
+- **Archives**: category, tag, taxonomy and post type archive titles have no "Category:" / "Archives:" prefix (the `get_the_archive_title_prefix` filter); date and author archives keep theirs.
 - **External assets**: stylesheets and scripts loaded from CDN or font hosts get `crossorigin` and `referrerpolicy` attributes.

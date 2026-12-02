@@ -44,6 +44,10 @@
                     "value" => PDS_Optimizer::is_on('pds_missing_image_alt'),
                 ),
             ));
+
+            if (class_exists('WooCommerce')) {
+                echo '<p class="fs-12 color-gray mt-5">' . esc_html__("WooCommerce is active, so Remove jQuery has no effect: WooCommerce needs jQuery.", "pds-blocks") . '</p>';
+            }
         ?>
 
         <h3 class="fs-16 mb-10 mt-30"><?php echo esc_html__("Plugins Optimization", "pds-blocks");?></h3>

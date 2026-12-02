@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Fixed
+- Slider dragging (PB-176): `data-drag="false"` (or `0`, or `drag: false`) turns dragging off; it was always on. Sliders without the attribute are unchanged.
 - Data Manager labels (PB-176): the **singular Label** of a post type or taxonomy is used as its `singular_name` (before, the singular key was used and the field did nothing); Polylang registration reads the key the form saves (it read `label_singular` and warned for Data Manager items), and registers each taxonomy's own labels instead of the last post type's.
 
 ## [1.5.15] — 2026-12-02

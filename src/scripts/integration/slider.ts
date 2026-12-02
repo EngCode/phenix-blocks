@@ -161,7 +161,9 @@ PhenixElements.prototype.slider = function (options?:{
                 wheel = inline('data-wheel') || options?.wheel || false,
                 controls = inline('data-controls') || options?.controls,
                 pagination = inline('data-pagination') || options?.pagination,
-                drag = inline('data-drag') || options?.drag || (!controls || !pagination ? false : true),
+                //===> Dragging: on unless data-drag / the option turns it off <===//
+                drag_attr = inline('data-drag'),
+                drag = drag_attr !== null ? !!Phenix(document).toBoolean(drag_attr) : options?.drag ?? true,
 
                 //===> Features & Modes <===//
                 sync = inline('data-sync') || options?.sync,
@@ -247,7 +249,7 @@ PhenixElements.prototype.slider = function (options?:{
                 // rewindSpeed: 1000,
                 // rewindByDrag: true,
                 
-                drag: true,
+                drag: drag,
                 noDrag: 'a, button, .clickable, .btn',
                 dragMinThreshold: {
                     mouse: 4,

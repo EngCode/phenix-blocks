@@ -457,25 +457,34 @@ window.PhenixBlocks = {
               matcher = /^(pd|m)([tbse])(?:-(sm|md|lg|xl))?-(-?\d+)$|^pos-(top|bottom|start|end)(?:-(sm|md|lg|xl))?-(-?\d+)$/;
         let added = false;
 
-        //===> Build a Rule for each Custom Class <===//
+        //===> Read the Spacing Classes, grouped by CSS property (e.g. padding-top) <===//
+        const groups = {};
         classNames.split(/\s+/).forEach(name => {
             const match = name.match(matcher);
-            if (!match || rules[name]) return;
+            if (!match) return;
 
-            //===> Read the Class <===//
             const isPosition = match[5] !== undefined,
                   value = parseInt(isPosition ? match[7] : match[4]),
                   screen = (isPosition ? match[6] : match[3]) || "",
                   side = sides[isPosition ? match[5] : dirs[match[2]]],
                   onScale = value >= 0 && value % 5 === 0 && value <= (isPosition ? 50 : 100);
 
-            //===> Skip Scale Values and Negative Padding <===//
-            if (onScale || (match[1] === 'pd' && value < 0)) return;
+            //===> Skip Negative Padding <===//
+            if (match[1] === 'pd' && value < 0) return;
 
-            //===> CSS Property <===//
             const property = isPosition ? (side.startsWith('inline') ? `inset-${side}` : side) : `${match[1] === 'pd' ? 'padding' : 'margin'}-${side}`;
-            rules[name] = {screen, css: `.${name}{${property}:${value / 16}rem}`};
-            added = true;
+            (groups[property] = groups[property] || []).push({name, screen, onScale, css: `.${name}{${property}:${value / 16}rem}`});
+        });
+
+        //===> A property with a custom value prints all its breakpoint classes, scale ones too:
+        // this sheet loads after the utilities, so pdt-12 alone would override pdt-md-20 <===//
+        Object.values(groups).forEach(items => {
+            if (items.every(item => item.onScale)) return;
+            items.forEach(item => {
+                if (rules[item.name]) return;
+                rules[item.name] = {screen: item.screen, css: item.css};
+                added = true;
+            });
         });
 
         if (!added) return;

@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Excerpts use the **Post Excerpt Length** setting (default 175 words). Before, the setting was ignored and excerpts had WordPress's 55 words.
 
 ### Fixed
+- Custom spacing (PB-256): a custom value no longer overrides the responsive values of the same side (`pdt-12` with `pdt-md-20` kept 12 on every screen). When a side has a custom value, all its breakpoint classes are printed with it in order, on the front end and in the editor.
 - Optimizer (PB-197): menu ID stripping has a switch, **Remove Menu IDs** (`pds_remove_menu_ids`), on by default so nothing changes.
 - Admin performance (PB-198): the plugin's settings are registered only on `options.php`, where its forms save, instead of on every admin request.
 - Optimizer (PB-197): Remove jQuery is skipped while WooCommerce is active (WooCommerce needs jQuery; the Optimization screen says so); the Contact Form 7 cleaner hooks in only when CF7 is active; archive titles drop their prefix through `get_the_archive_title_prefix` instead of replacing the whole title, so other title filters keep working.

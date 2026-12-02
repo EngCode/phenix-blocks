@@ -153,11 +153,11 @@ if (PhenixElements) PhenixElements.prototype.init = function (scripts?:[]) {
     //====> Build Timer's <====//
     Phenix('.px-timer').timer({type: "countdown"});
 
+    //===> .Others. (fills the table of content before the scroll spy reads it) <===//
+    Phenix(document).utilities();
+
     //===> .Scrollspy. <===//
     Phenix(".scrollspy-menu").scrollSpy();
-
-    //===> .Others. <===//
-    Phenix(document).utilities();
 }
 
 /*====> D.O.M is Ready ? <====*/

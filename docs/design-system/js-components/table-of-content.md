@@ -1,6 +1,6 @@
 ---
 title: "Table of Content"
-verified: 2026-11-30
+verified: 2026-12-02
 source: https://phenix-projects.test/blog/design-docs/table-of-content/
 source_modified: 2025-01-10
 ---
@@ -17,7 +17,7 @@ Add an empty list with the id `table-of-content-list` to a page whose content is
 <ul id="table-of-content-list" class="scrollspy-menu reset-list"></ul>
 ```
 
-On page load, Phenix (`utilities()`, the "seo" group) fills it with one `<li><a href="#section-N">` per `h2`, `h3` and `h4` in `.entry-content`, and gives each heading the id `section-N`. All headings are added at the same level; the list is not nested.
+On page load, Phenix (`utilities()`, the "seo" group) fills it with one `<li><a href="#section-N">` per `h2`, `h3` and `h4` in `.entry-content`, and gives each heading the id `section-N`. Each `h3` and `h4` is nested in a `ul.table-of-content-menu` inside the item of the `h2` before it; a sub-heading with no `h2` before it goes in the main list. The heading text is added as text, so markup in a heading is not run.
 
 ## Scroll spy
 
@@ -27,13 +27,7 @@ On page load, Phenix (`utilities()`, the "seo" group) fills it with one `<li><a 
 Phenix('.scrollspy-menu').scrollSpy();
 ```
 
-Links are found by `href` or `data-target`; links whose target is not on the page are skipped. In WordPress the plugin runs `Phenix('.scrollspy-menu').scrollSpy()` on page load.
-
-::: warning Known issue
-In WordPress the scroll spy runs before the automatic list is filled, so the generated links are not spied. Call `Phenix('#table-of-content-list').scrollSpy()` after the page has loaded to turn it on.
-
-Tracked as PB-166.
-:::
+Links are found by `href` or `data-target`; links whose target is not on the page are skipped. In WordPress the plugin runs `Phenix('.scrollspy-menu').scrollSpy()` on page load, after the automatic list is filled, so the generated links are spied.
 
 ### Options
 

@@ -147,7 +147,9 @@ PhenixElements.prototype.slider = function (options?:{
                     : autoplay_attr !== null ? !["", "false", "0", "off", "no"].includes(autoplay_attr.trim().toLowerCase())
                     : options?.autoplay ?? true,
                 start  = parseInt(inline('data-start')) || options?.start,
-                rewind = inline('data-rewind') || options?.rewind,
+                //===> Rewind: on for slide and fade unless data-rewind / the option turns it off <===//
+                rewind_attr = inline('data-rewind'),
+                rewind = rewind_attr !== null ? !!Phenix(document).toBoolean(rewind_attr) : options?.rewind ?? (type === "fade" || type === "slide"),
                 direction = inline('data-direction') || options?.direction || Phenix(document).direction(),
                 breakpoints = options?.breakpoints || {},
 
@@ -181,10 +183,8 @@ PhenixElements.prototype.slider = function (options?:{
                 fixedHeight = inline('data-fixedHeight') || options?.fixedHeight,
                 heightRatio = inline('data-heightRatio') || options?.heightRatio;
 
-            //====> Rewind Sliding and Fading <=====//
-            if (!rewind && type === "fade" || type === "slide") rewind = true;
             //====> Center Mode <====//
-            if (!focus) focus = inline('data-center') || options?.center || currentClasses.contains("data-center-on") ? "center" : 0;
+            if (!focus) focus = Phenix(document).toBoolean(inline('data-center')) || options?.center || currentClasses.contains("data-center-on") ? "center" : 0;
 
             //====> Inline Responsive <====//
             inline('data-sm') ? breakpoints[570] = {
@@ -293,8 +293,7 @@ PhenixElements.prototype.slider = function (options?:{
             if (direction == 'ttb') slider_options.height = verticalFix(items, direction, slider_list);
             if (direction == 'ttb') slider_options.autoHeight = true;
             if (pauseOnHover) slider_options.pauseOnHover = pauseOnHover;
-            if (intersection) intersection !== 'false' || '0' ? intersection = true : null;
-            if (rewind) rewind !== 'false' || '0' ? slider_options.rewind = true : slider_options.rewind = false;
+            if (intersection) intersection = !!Phenix(document).toBoolean(intersection);
             if (isNavigation) slider_options.isNavigation = true;
 
             //====> Return Options <====//

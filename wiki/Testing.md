@@ -38,14 +38,14 @@ The only automated editor test is the saved-block check below (PB-263); the rest
 |---|---|
 | WordPress with the plugin, logged in, port 9400 | `npm run test:server` (WordPress Playground through `npx`, blueprint `tests/blueprint.json`; needs Node 24.18+) |
 | The check | `scripts/tests/validate-blocks.mjs` |
-| Saved content (one post per file) | `tests/fixtures/blocks/` |
+| Saved content (one post per file): the home pages of three real sites (wethaq, bold-brand, cocoanut with WooCommerce) and one docs page | `tests/fixtures/blocks/` |
 | Invalid blocks already known per file | `tests/fixtures/blocks-baseline.json` |
 | Refresh the fixtures from a local site | `scripts/tests/export-fixtures.php` |
 
 Playground is not a dev dependency, because it needs Node 24.18+ and the build only needs Node 20; CI runs this job on Node 24. To run it locally, start `npm run test:server` in one terminal and run `npm run test:blocks` in another. The check opens `post-new.php` in the installed Chrome (`playwright-core`; set `PX_CHROME` to use another binary), runs `wp.blocks.parse()` on every fixture, and prints each Phenix block with `isValid === false` and the reason the editor gives. Use `--url` for another site, or pass files or folders to check other content.
 
-- **The baseline.** The fixtures come from the docs and demo site, and some of its old posts are already invalid (older renderer class order, media `alt` added to `save()` without a deprecation, the old `pos-*-custom` markup). Those are listed per file in the baseline, and only new invalid blocks fail. When a deprecation fixes some of them, rewrite the baseline with `node scripts/tests/validate-blocks.mjs --baseline tests/fixtures/blocks-baseline.json --write-baseline`, and commit it: the count must only go down.
-- **New fixtures.** `WP_HOST=phenix-projects.test php scripts/tests/export-fixtures.php <path to wp-load.php> <site id> [max posts]` picks posts so that every Phenix block appears at least once and rewrites `tests/fixtures/blocks/`. Use the docs and demo site only: the fixtures are committed and must not hold client text.
+- **The baseline.** Some fixture blocks were saved by older versions and are already invalid (media `alt` added to `save()` without a deprecation, older renderer class order, the old `pos-*-custom` markup). Those are listed per file in the baseline, and only new invalid blocks fail. When a deprecation fixes some of them, rewrite the baseline with `node scripts/tests/validate-blocks.mjs --baseline tests/fixtures/blocks-baseline.json --write-baseline`, and commit it: the count must only go down.
+- **New fixtures.** `WP_HOST=phenix-projects.test php scripts/tests/export-fixtures.php <path to wp-load.php> <site id> [post id]` writes a site's front page (`<site>-home.html`), or the given post, to `tests/fixtures/blocks/`. Prefer full, real pages over small docs examples. The fixtures are committed to a public repository: check them for personal data (phone numbers, emails) and replace it before committing.
 - **A change to a static block's `save()`.** Run the check before and after. A new failure needs a deprecation, or a fixture change explained in the commit.
 
 For a wider check across the whole network, collect every saved instance of the block from the database and pass the files to the same script. The Text block work (PB-204) did this on 15,003 saved blocks: 767 were invalid before and 127 after. The 127 come from older renderer output.

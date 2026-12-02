@@ -5,7 +5,7 @@ All notable changes to Phenix Blocks will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.5.15] — 2026-12-02
 
 ### Fixed
 - Optimization switches (PB-231): the Clean Comments CSS switch did nothing and is removed (the Recent Comments widget CSS is still removed); new switches, on by default so nothing changes, for groups that always ran: Remove Admin Bar Top Spacing (`pds_remove_adminbar_spacing`), Image Title, Alt and Caption from File Name (`pds_image_metadata`) and Post Title as Missing Image Alt (`pds_missing_image_alt`). The unused options `comments_css`, `adminbar_css`, `adminbar_disable`, `wpc7_rm_styles`, `wpc7_rm_scripts`, `pds_seo_image_alt` and `pds_seo_link_titles` are no longer registered.

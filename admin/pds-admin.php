@@ -113,11 +113,6 @@
             array('pds_cdn', 'pds-admin', true),
             array('head_cleaner', 'pds-admin', true),
             array('wpc7_cleaner', 'pds-admin', true),
-            array('wpc7_rm_styles', 'pds-admin', true),
-            array('wpc7_rm_scripts', 'pds-admin', true),
-            array('adminbar_css', 'pds-admin', true),
-            array('adminbar_disable', 'pds-admin', true),
-            array('comments_css', 'pds-admin', true),
             array('newsletter_css', 'pds-admin', true),
             array('jquery_remove', 'pds-admin', true),
             array('blocks_optimizer', 'pds-admin', true),
@@ -129,8 +124,9 @@
             array('pds_gfonts_api_key', 'pds-admin', true),
             array('pds_enable_thumbnails_sizes', 'pds-admin', true),
             array('pds_seo_image_dimensions', 'pds-admin', true),
-            array('pds_seo_image_alt', 'pds-admin', true),
-            array('pds_seo_link_titles', 'pds-admin', true),
+            array('pds_remove_adminbar_spacing', 'pds-admin', true),
+            array('pds_image_metadata', 'pds-admin', true),
+            array('pds_missing_image_alt', 'pds-admin', true),
             array('pds_update_prerelease', 'pds-admin', true),
 
             //===> Phenix Blocks <===//

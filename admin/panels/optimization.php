@@ -31,9 +31,20 @@
                     "title" => 'GB Blocks Optimizer',
                 ),
                 array(
-                    "name"  => 'comments_css',
-                    "title" => 'Clean Comments CSS',
-                )
+                    "name"  => 'pds_remove_adminbar_spacing',
+                    "title" => __('Remove Admin Bar Top Spacing', 'pds-blocks'),
+                    "value" => PDS_Optimizer::is_on('pds_remove_adminbar_spacing'),
+                ),
+                array(
+                    "name"  => 'pds_image_metadata',
+                    "title" => __('Image Title, Alt and Caption from File Name', 'pds-blocks'),
+                    "value" => PDS_Optimizer::is_on('pds_image_metadata'),
+                ),
+                array(
+                    "name"  => 'pds_missing_image_alt',
+                    "title" => __('Post Title as Missing Image Alt', 'pds-blocks'),
+                    "value" => PDS_Optimizer::is_on('pds_missing_image_alt'),
+                ),
             ));
         ?>
 

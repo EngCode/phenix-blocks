@@ -123,6 +123,7 @@
             array('pds_keep_original_images', 'pds-admin', true),
             array('pds_remove_adminbar_spacing', 'pds-admin', true),
             array('pds_image_metadata', 'pds-admin', true),
+            array('pds_remove_menu_ids', 'pds-admin', true),
             array('pds_missing_image_alt', 'pds-admin', true),
             array('pds_update_prerelease', 'pds-admin', true),
         );

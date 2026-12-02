@@ -151,6 +151,9 @@ if (!class_exists('PDS_Optimizer')) :
 
         //=====> Navigation Menu Optimizer <=====//
         private static function navigation_optimizer() {
+            //===> Menus repeated on a page would print the same IDs; on unless the site turned it off <===//
+            if (!self::is_on('pds_remove_menu_ids')) return;
+
             add_filter('nav_menu_item_id', function() { return ""; }, 10, 3);
             add_filter('wp_nav_menu', function($menu) {
                 return preg_replace('/id="(.*)"/U', '', $menu);

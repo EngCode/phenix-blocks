@@ -22,7 +22,7 @@ The choices set the `--primary-font`, `--secondary-font`, `--style-font` and `--
 
 ## Optimization
 
-- **Core Optimization:** Remove jQuery, Header Optimizer, GB Blocks Optimizer (core block styles), Remove Core Layout Styles, Remove Admin Bar Top Spacing, Image Title, Alt and Caption from File Name, Post Title as Missing Image Alt.
+- **Core Optimization:** Remove jQuery, Header Optimizer, GB Blocks Optimizer (core block styles), Remove Core Layout Styles, Remove Admin Bar Top Spacing, Remove Menu IDs, Image Title, Alt and Caption from File Name, Post Title as Missing Image Alt.
 - **Plugins Optimization:** Contact Form 7, Newsletter CSS, and Enable WooCommerce with WooCommerce JS / CSS (WooCommerce options work only when WooCommerce is active).
 - **Updates:** "Include pre-releases (alpha, beta)" and **Check for updates now**. Updates come from the plugin's GitHub releases.
 - **Loading Screen:** **Enable Loading Screen**, then an image or your own code, text, size, background and a progress bar, with a live preview. See [Page Loader](/design-system/helpers/page-loader).

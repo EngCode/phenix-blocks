@@ -124,7 +124,7 @@ Finished work is in `changelog.md` and `info-private/history.md`.
 |---|---|
 | Licence | `LICENSE` is the Phenix Themes premium licence; headers say GPL. Blocks WordPress.org |
 | Old changelog heading | `[2.0.0] — 2025-06-17` sorts above 2.0.0-alpha.x; rename it to the 1.5.x version it was |
-| Unconfirmed drops | Nav menu ID stripping, unused options, Font Awesome 5. See the Axiom note "v2 feature audit: open decisions and recommendations" |
+| Unconfirmed drops | Unused options, Font Awesome 5. (Menu ID stripping stays, with a switch: owner, 2026-12-02.) See the Axiom note "v2 feature audit: open decisions and recommendations" |
 | Country flag images | Still loaded from the `pdb-assets` repo on jsDelivr |
 | Loader re-show on leave | Removed (it got stuck); could return for same-site link clicks only |
 | Admin UI icons | Keep Font Awesome or switch to `@wordpress/icons` (about 230 KB less in the editor) |
@@ -137,7 +137,7 @@ Finished work is in `changelog.md` and `info-private/history.md`.
 |---|---|---|
 | Renderer | JS and PHP renderers differ (see `wiki/Renderer.md`) | PB-111 |
 | Editor QA | No automated editor tests | PB-113 |
-| Optimizer | Menu ID stripping and archive titles have no option; safer defaults | PB-197 |
+| Optimizer | Archive titles have no option | PB-197 |
 | Custom fields | Radio, Checkbox and Multi-Select types render as plain inputs | PB-234 |
 | Front-end JS | Option checks, menus, popups, slider autoplay, … (each has a docs "Known issue" box) | PB-148 … PB-175 |
 | Security | Google Fonts API key hard-coded | PB-201 |

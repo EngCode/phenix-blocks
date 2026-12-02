@@ -42,6 +42,9 @@ Turn it off if you rely on core blocks' layout settings: Group/Row/Stack layouts
 ### Remove Admin Bar Top Spacing
 `pds_remove_adminbar_spacing`, on by default. Removes the CSS WordPress adds to push the page down for the admin bar (`html { margin-top: 32px }`); the theme handles that space. Turn it off if the admin bar covers your header.
 
+### Remove Menu IDs
+`pds_remove_menu_ids`, on by default. Removes the `id` attributes from menus and menu items, so a menu shown twice on a page (header and footer, desktop and mobile) doesn't repeat IDs, and the markup stays smaller. Turn it off if your CSS or scripts target menu item IDs (`#menu-item-42`); the `menu-item-42` classes stay either way.
+
 ### Image Title, Alt and Caption from File Name
 `pds_image_metadata`, on by default. When an image is uploaded, its title is cleaned up ("my-photo_2" → "My Photo 2") and copied to its alt text, caption and description. Turn it off to keep WordPress's defaults (the file name as title, empty alt and caption).
 
@@ -115,7 +118,6 @@ v1 set the four core sizes (thumbnail, medium, medium_large, large) to 0. v2 res
 
 These run whatever the settings:
 
-- **Menus**: `id` attributes are removed from menu items and menus.
 - **Uploads**: SVG uploads are allowed for administrators only, and each file is sanitised.
 - **Comments widget**: the inline CSS of the Recent Comments widget is removed.
 - **Archives**: category, tag, taxonomy and post type archive titles have no "Category:" / "Archives:" prefix (the `get_the_archive_title_prefix` filter); date and author archives keep theirs.

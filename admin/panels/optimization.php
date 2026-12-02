@@ -34,6 +34,11 @@
                     "value" => PDS_Optimizer::is_on('pds_remove_adminbar_spacing'),
                 ),
                 array(
+                    "name"  => 'pds_remove_menu_ids',
+                    "title" => __('Remove Menu IDs', 'pds-blocks'),
+                    "value" => PDS_Optimizer::is_on('pds_remove_menu_ids'),
+                ),
+                array(
                     "name"  => 'pds_image_metadata',
                     "title" => __('Image Title, Alt and Caption from File Name', 'pds-blocks'),
                     "value" => PDS_Optimizer::is_on('pds_image_metadata'),

@@ -39,6 +39,7 @@ Phase 3: separate the editor and admin from the Phenix front-end design system.
 - `src/sass/admin/_admin-pages.scss` (unused).
 
 ### Fixed
+- Optimizer (PB-197): menu ID stripping has a switch, **Remove Menu IDs** (`pds_remove_menu_ids`), on by default so nothing changes.
 - Admin performance (PB-198): the plugin's ~40 settings are registered only on `options.php`, where its forms save, instead of on every admin request.
 - Optimizer (PB-197): Remove jQuery is skipped while WooCommerce is active (WooCommerce needs jQuery; the Optimization screen says so); the Contact Form 7 cleaner hooks in only when CF7 is active; archive titles drop their prefix through `get_the_archive_title_prefix` instead of replacing the whole title, so other title filters keep working.
 - Slider dragging (PB-176): `data-drag="false"` (or `0`, or `drag: false`) turns dragging off; it was always on. Sliders without the attribute are unchanged.

@@ -12,7 +12,7 @@
 | `comments_optimizer` | front end | **always**: the Recent Comments widget CSS |
 | `adminbar_optimizer` | front end | `pds_remove_adminbar_spacing` (on by default): the admin-bar bump CSS |
 | `cf7_optimizer` | front end | `wpc7_cleaner`, and only when `WPCF7_VERSION` is defined (checked on `plugins_loaded`): unwraps fields, no autop, no enum validation for selects/checkboxes |
-| `navigation_optimizer` | front end | **always**: strips `id` attributes from menus and menu items |
+| `navigation_optimizer` | front end | `pds_remove_menu_ids` (on by default): strips `id` attributes from menus and menu items |
 | `gutenberg_optimizer` | front end (hooked on `wp_enqueue_scripts`) | `blocks_optimizer`: core block library and block styles |
 | `layout_optimizer` | everywhere | `pds_remove_layout_support` (on unless set to something else): removes the core layout and elements `render_block` filters |
 | `image_metadata_optimizer` | everywhere | `pds_image_metadata` (on by default): on upload, cleans the image title and copies it to alt, caption and description |
@@ -23,7 +23,7 @@
 | `excerpt_optimizer` | everywhere | `excerpt_length` (default 175); no `wpautop` on excerpts; `...` as the "more" text |
 | `svg_optimizer` | everywhere | **always**: SVG uploads through `PDS_SVG_Sanitizer` (see [Security](Security)) |
 
-"On by default" switches use `PDS_Optimizer::is_on()` (`get_option($name, 'on') === 'on'`); an unchecked switch saves `''`. Give a new switch a new option name: options that were registered but missing from the form were saved as `''` on every save, so an old name would start out off (this is why `adminbar_css`, `comments_css` and `pds_seo_image_alt` were dropped rather than reused). Menu ID stripping and archive titles still have no switch, and defaults are unchanged (PB-197). The user-facing description is on the docs site: **Editor & admin → Optimization Settings**.
+"On by default" switches use `PDS_Optimizer::is_on()` (`get_option($name, 'on') === 'on'`); an unchecked switch saves `''`. Give a new switch a new option name: options that were registered but missing from the form were saved as `''` on every save, so an old name would start out off (this is why `adminbar_css`, `comments_css` and `pds_seo_image_alt` were dropped rather than reused). Archive titles still have no switch, and defaults are unchanged (PB-197). The user-facing description is on the docs site: **Editor & admin → Optimization Settings**.
 
 ### Image sizes
 

@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Fixed
+- Advanced select (PB-174): the `typing` and `focus` events fire, and every event's `detail` holds `select`, `original`, `list`, `search` and `value` (it was an empty object).
 - Progress (PB-172): calling `progress()` again moves a circle to the new value (it counts up or down); `data-lazy="0"` turns lazy loading off; the bar markup no longer gets a stray `null` attribute.
 - Collapse and accordion (PB-173): `data-related="false"` or `"0"` turns related mode off; UI Icons (`fi-plus`, `fi-angle-down` …) swap like Font Awesome; closing another panel gives its button its own icon back (before, it got the clicked button's icon); a button without an icon no longer gets a `null` class.
 - DOM helpers (PB-154): `next(selector, true)` returns every following match (it was always empty, which broke the rating hover); `child(selector)` no longer throws; live `on(…, true)` attaches to elements added later and defaults to 300 ms; `Phenix()` unpacks a `NodeList` / `HTMLCollection` and an empty string selects nothing; `inView()` watches every selected element, not only the first.

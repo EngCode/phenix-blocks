@@ -65,6 +65,7 @@ source_modified: 2025-01-10
 - Add `.border-solid`, `.border-dashed` or `.border-dotted` for the style, and a colour (`.border-primary`, `.border-alpha-15` …): see [Colors](/design-system/utilities/colors).
 - `.divider-t`, `-b`, `-s`, `-e`, `-x`, `-y` add a 1px line on those sides.
 - `.border-reset` removes the border.
+- `.border-top-custom` (and `-bottom`, `-start`, `-end`) read their width from `--border-top`, `--border-top-md`, `-lg`, `-xl`, which the block editor's Border option writes. These variables don't inherit into child elements, and a side with no value has no border.
 
 ## Radius
 

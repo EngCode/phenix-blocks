@@ -45,3 +45,22 @@
     initial-value: rgba(255,255,255, 0);
     inherits: false;
 }
+
+/*==== A Block's Own Values: don't inherit into child blocks (PB-258) ====*/
+// No initial value ('*' syntax), so var(--border-top-md, var(--border-top)) still falls back.
+// Component and theme variables (--radius, --height, --color ...) keep inheriting.
+@each $name in ('border', 'pos') {
+    @each $side in ('top', 'bottom', 'start', 'end') {
+        @each $screen in ('', '-md', '-lg', '-xl') {
+            @property --#{$name}-#{$side}#{$screen} {
+                syntax: '*';
+                inherits: false;
+            }
+        }
+    }
+}
+
+@property --overlay-bg {
+    syntax: '*';
+    inherits: false;
+}

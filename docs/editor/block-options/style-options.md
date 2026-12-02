@@ -68,6 +68,7 @@ See [Display and visibility](/design-system/utilities/display-visibility).
 - **Width**, per side (top, start, end, bottom) and per screen, with the same bound and reset buttons as padding.
   - Each width is written as a CSS variable (`--border-top: …`) together with a class (`border-top-custom`).
   - A block with no style set gets `border-solid`.
+  - Sides without a width have no border. The width variables apply to the block itself only: child blocks don't inherit them.
 - **Style**: solid, dashed or dotted.
 - **Colour**: comes from the border colour classes.
 

@@ -67,7 +67,7 @@ source_modified: 2025-01-10
 
 - **Direction:** `.ltr` and `.rtl` force the text direction.
 - **Float:** `.float-start`, `.float-end`, and `.clear-after` / `.clear-fix` to clear floats.
-- **Position:** `.position-rv` (relative), `.position-ab` (absolute), `.position-fx` (fixed), `.position-st` (sticky), with breakpoint versions (`.position-ab-md`). Offsets: `.pos-{top|bottom|start|end}-{0–50}`, `.pos-center`, `.pos-center-x`, `.pos-center-y`, and `.pos-before-*` / `.pos-after-*` to place an element just outside its parent.
+- **Position:** `.position-rv` (relative), `.position-ab` (absolute), `.position-fx` (fixed), `.position-st` (sticky), with breakpoint versions (`.position-ab-md`). Offsets: `.pos-{top|bottom|start|end}-{0–50}`, `.pos-center`, `.pos-center-x`, `.pos-center-y`, and `.pos-before-*` / `.pos-after-*` to place an element just outside its parent. `.pos-top-custom` (and `-bottom`, `-start`, `-end`) read `--pos-top`, `--pos-top-md` …; older blocks saved them, new ones get `.pos-top-17`-style classes. The variables don't inherit into child elements.
 - **Layers:** `.z-index-{1–10}`, and `.z-index-header`, `-dropdown`, `-modal` for the component levels.
 - **Overlay:** `.overlay-dark`, `.overlay-light`, `.overlay-custom` add a layer over the element's background; the children stay above it.
 - **Shadows:** `.bx-shadow-dp-{1–5}` (material-style depths), `.bx-shadow-gls-dp-{1–3}`, and `.bx-shadow-tw` with sizes `-sm` … `-2xl`.

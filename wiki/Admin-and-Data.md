@@ -21,7 +21,7 @@ The screens are built with `pds_add_admin_page()`. Each tab's content is a panel
 array('pds_icon_font', 'pds-admin', true),   // name, register_setting() group, readable/writable through /options
 ```
 
-- **Registration.** `create_pds_options()` calls `register_setting($group, $name)` for every entry on `admin_init`. It is about 40 calls, and it is debt (PB-198).
+- **Registration.** `create_pds_options()` calls `register_setting($group, $name)` for every entry on `admin_init`, but only on `options.php`, where the plugin's settings forms post. Other admin screens skip it; `get_option()` and the `/options` endpoint don't need it. An option missing from the list can't be saved by a form.
 - **Defaults.** The defaults live in `assets/json/default-options.json`. `pds_blocks_default_values()` adds them with `add_option()`, which never overwrites a stored value. It runs once per plugin version: the stored version is in `pds_defaults_version`, and activation forces a run. It also adds the `pds_loading` defaults and rescans the theme parts.
 - **Missing values.** A plugin option that was never stored reads its bundled default through the `default_option_{name}` filter (`pds_default_option_fallback()`). The JSON is parsed only when that happens.
 - **Resetting an option.** Set `pds_reset` to an option name through the REST endpoint. `pds_apply_reset()` restores that option's bundled default and sets `pds_reset` back to `off`.

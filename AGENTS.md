@@ -139,9 +139,7 @@ Finished work is in `changelog.md` and `info-private/history.md`.
 | Editor QA | No automated editor tests | PB-113 |
 | Optimizer | Menu ID stripping and archive titles have no option; safer defaults | PB-197 |
 | Custom fields | Radio, Checkbox and Multi-Select types render as plain inputs | PB-234 |
-| Cleanup | Unused options, files and controls; Data Manager key names | PB-176 |
 | Front-end JS | Option checks, menus, popups, slider autoplay, … (each has a docs "Known issue" box) | PB-148 … PB-175 |
-| Performance | About 40 `register_setting()` calls on every `admin_init` | PB-198 |
 | Security | Google Fonts API key hard-coded | PB-201 |
 | Build output | Committed `*.js.map` files differ between machines after every build | not tracked |
 | Query block | Rendered from the CLI (`do_blocks()`), part of the markup is printed | not tracked |

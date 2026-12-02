@@ -133,11 +133,15 @@
 
     //====> Create Options <====//
     /**
-     * Register every plugin option with register_setting()
+     * Register every plugin option with register_setting(), only on options.php (where the plugin's settings forms are saved)
      * @since Phenix Blocks 1.0
      * @return void
     */
     function create_pds_options() {
+        //===> The settings are only needed to save the forms; the /options endpoint and get_option() don't use them <===//
+        global $pagenow;
+        if ($pagenow !== 'options.php') return;
+
         //===> Grape Options List <===//
         $pds_options_list = get_pds_options_list();
 

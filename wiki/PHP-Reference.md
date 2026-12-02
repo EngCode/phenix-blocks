@@ -78,7 +78,7 @@ Every named PHP function and class method of the plugin, read from the source by
 |---|---|
 | `pds_admin_menu()` | Add the Design System and Data Manager admin pages, and move Comments and Core Updates in the admin menu |
 | `get_pds_options_list()` | The plugin options: array(name, settings group, readable/writable through the /options endpoint) |
-| `create_pds_options()` | Register every plugin option with register_setting() |
+| `create_pds_options()` | Register every plugin option with register_setting(), only on options.php (where the plugin's settings forms are saved) |
 | `pds_admin_page()` | Design System screen (admin/main.php) |
 | `pds_data_collection()` | Data Manager screen (admin/data-collection.php) |
 | `pds_users_roles_register()` | Copy the site roles into the users_roles option (WordPress writes it only when they changed) |

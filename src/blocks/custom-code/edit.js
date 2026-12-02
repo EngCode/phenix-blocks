@@ -40,6 +40,7 @@ export default function Edit({ attributes, setAttributes }) {
                         { label: __('HTML', "pds-blocks"), value: 'html' },
                         { label: __('CSS', "pds-blocks"),  value: 'css' },
                         { label: __('JS', "pds-blocks"),  value: 'javascript' },
+                        { label: __('Shortcode', "pds-blocks"), value: 'shortcode' },
                     ]} />
                 </div>
                 {/*===> Option Control <===*/}
@@ -61,6 +62,7 @@ export default function Edit({ attributes, setAttributes }) {
                     { label: __('HTML', "pds-blocks"), value: 'html' },
                     { label: __('CSS', "pds-blocks"),  value: 'css' },
                     { label: __('JS', "pds-blocks"),  value: 'javascript' },
+                    { label: __('Shortcode', "pds-blocks"), value: 'shortcode' },
                 ]} />
             </PanelBody>
         </InspectorControls>

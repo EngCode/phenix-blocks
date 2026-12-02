@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Fixed
+- Custom Code (PB-149): the **Code Type** select (toolbar and sidebar) offers **Shortcode**, which the renderer already supported.
 - Table of content (PB-166): the scroll spy runs after `#table-of-content-list` is filled, so the generated links get `px-active` as their sections scroll into view; `h3` and `h4` items are nested under the `h2` before them; heading text is added as text, not HTML.
 - Navigation `menu()` (PB-165): the `arrow` option no longer throws; submenu trigger links get `submenu-toggle`; a hover menu below 1100px opens its submenus on click; calling `menu()` again no longer adds a second click handler; a `.menu-toggle` with an `href` of `#` or a missing target does nothing instead of throwing. `.px-navigation` lists use `display: flex`. `.remove-item` with the default ancestor relation removes every match.
 - `.remove-item`: an `href` of `#` or `javascript:…` is no longer used as the selector, so a close link removes its parent; `data-relation="closest"` works; clicking an icon inside the button works. (v2 90d808d3, PB-167)

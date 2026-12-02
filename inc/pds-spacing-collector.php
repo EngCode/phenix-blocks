@@ -1,7 +1,8 @@
 <?php
 /*=====> Phenix Custom Spacing Collector <=====//
- * Generates flat CSS classes for custom padding/margin values
- * (values outside the 0-100 / step 5 utility scale).
+ * Generates flat CSS classes for custom padding, margin and position values
+ * (values outside the 0-100 / step 5 spacing scale and the 0-50 / step 5 position scale).
+ * The block editor builds the same rules in the canvas (PhenixBlocks.customSpacing in src/blocks/pds-helpers.js).
  * Version: 2.0.0
  */
 
@@ -29,13 +30,15 @@ class PDS_Spacing_Collector {
         'xl' => '1400px',
     ];
 
-    //===> Predefined Range <===//
+    //===> Predefined Ranges (values with classes in phenix-utils.css) <===//
     private static $utilities_range = [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90, 95, 100];
+    private static $positions_range = [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50];
 
-    //=====> Register a Custom Spacing Rule <=====//
+    //=====> Register a Custom Spacing Rule ($property: padding, margin or position) <=====//
     public static function add($property, $direction, $value, $breakpoint = '') {
         //===> Skip if in predefined range <===//
-        if (in_array((int)$value, self::$utilities_range, true)) {
+        $range = $property === 'position' ? self::$positions_range : self::$utilities_range;
+        if (in_array((int)$value, $range, true)) {
             return null;
         }
 
@@ -56,19 +59,20 @@ class PDS_Spacing_Collector {
         return $class;
     }
 
-    //=====> Build CSS Class Name (matches OptionsRenderer: pdt-md-17, mt-md-17, mt--20) <=====//
+    //=====> Build CSS Class Name (matches OptionsRenderer: pdt-md-17, mt--20, pos-top-md--12) <=====//
     private static function build_class($property, $direction, $value, $breakpoint) {
-        //===> Prefix <===//
-        $prefix = $property === 'padding' ? 'pd' : 'm';
-
         //===> Direction <===//
         $dirs = ['top' => 't', 'bottom' => 'b', 'start' => 's', 'end' => 'e'];
-        $dir = $dirs[$direction] ?? 't';
+        if (!isset($dirs[$direction])) $direction = 'top';
+
+        //===> Prefix (pdt, mt, pos-top) <===//
+        if ($property === 'position') { $prefix = "pos-{$direction}"; }
+        else { $prefix = ($property === 'padding' ? 'pd' : 'm') . $dirs[$direction]; }
 
         //===> Breakpoint Suffix <===//
         $suffix = $breakpoint ? "-{$breakpoint}" : "";
 
-        return $prefix . $dir . $suffix . '-' . (int) $value;
+        return $prefix . $suffix . '-' . (int) $value;
     }
 
     //=====> Collect from a Block While it Renders <=====//
@@ -108,6 +112,8 @@ class PDS_Spacing_Collector {
             'pds' => ['padding', 'start'], 'pde' => ['padding', 'end'],
             'mt' => ['margin', 'top'], 'mb' => ['margin', 'bottom'],
             'ms' => ['margin', 'start'], 'me' => ['margin', 'end'],
+            'pos-top' => ['position', 'top'], 'pos-bottom' => ['position', 'bottom'],
+            'pos-start' => ['position', 'start'], 'pos-end' => ['position', 'end'],
         ];
 
         //===> Walk Attribute Groups <===//
@@ -115,8 +121,8 @@ class PDS_Spacing_Collector {
             if (!is_array($group_values)) continue;
 
             foreach ($group_values as $key => $value) {
-                //===> Key must be exactly prefix or prefix-breakpoint (e.g. "mt", "pdt-md") <===//
-                if (!is_numeric($value) || !preg_match('/^(pdt|pdb|pds|pde|mt|mb|ms|me)(?:-(sm|md|lg|xl))?$/', (string) $key, $match)) continue;
+                //===> Key must be exactly prefix or prefix-breakpoint (e.g. "mt", "pdt-md", "pos-top-lg") <===//
+                if (!is_numeric($value) || !preg_match('/^(pdt|pdb|pds|pde|mt|mb|ms|me|pos-top|pos-bottom|pos-start|pos-end)(?:-(sm|md|lg|xl))?$/', (string) $key, $match)) continue;
 
                 [$property, $direction] = $prefixes[$match[1]];
 
@@ -133,14 +139,19 @@ class PDS_Spacing_Collector {
         $base = [];
         $responsive = [];
 
-        //===> Direction => CSS property suffix <===//
+        //===> Direction => CSS side (positions: top, bottom, inset-inline-start, inset-inline-end) <===//
         $sides = ['top' => 'top', 'bottom' => 'bottom', 'start' => 'inline-start', 'end' => 'inline-end'];
 
         foreach ($rules as $rule) {
             //===> Convert to REM <===//
             $rem = ($rule['value'] / 16) . 'rem';
             $side = $sides[$rule['direction']] ?? 'top';
-            $css = ".{$rule['class']}{{$rule['property']}-{$side}:{$rem}}\n";
+            if ($rule['property'] === 'position') {
+                $css_property = strpos($side, 'inline') === 0 ? "inset-{$side}" : $side;
+            } else {
+                $css_property = "{$rule['property']}-{$side}";
+            }
+            $css = ".{$rule['class']}{{$css_property}:{$rem}}\n";
 
             if (empty($rule['breakpoint'])) {
                 $base[] = $css;

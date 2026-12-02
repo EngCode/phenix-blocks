@@ -49,4 +49,4 @@ Margin and padding classes are built as `{property}{side}-{size}`, with an optio
 
 ## Values outside the scale
 
-Values the scale doesn't have (for example 17px, or a negative margin) set in the block editor are written as extra classes such as `pdt-md-17` or `mt--20`. The plugin's spacing collector prints the CSS for them on the front end only, for the blocks on the page.
+Values the scale doesn't have (for example 17px, or a negative margin) set in the block editor are written as extra classes such as `pdt-md-17` or `mt--20`. The plugin's spacing collector prints the CSS for them on the front end, for the blocks on the page, and the editor writes the same CSS into its canvas. Position values off their 0–50 scale (`pos-top-17`, `pos-start--10`) are handled the same way.

@@ -137,7 +137,6 @@ Finished work is in `changelog.md` and `info-private/history.md`.
 |---|---|---|
 | Renderer | JS and PHP renderers differ (see `wiki/Renderer.md`) | PB-111 |
 | Editor QA | No automated editor tests | PB-113 |
-| Spacing | Positions off the 0–50 scale and gaps of 5 have no CSS | PB-230 |
 | Optimizer | Clean Comments CSS switch has no effect; some groups have no option | PB-231, PB-197 |
 | Custom fields | Radio, Checkbox and Multi-Select types render as plain inputs | PB-234 |
 | Cleanup | Unused options, files and controls; Data Manager key names | PB-176 |
@@ -150,7 +149,7 @@ Finished work is in `changelog.md` and `info-private/history.md`.
 ### Gotchas
 
 - **3D viewer.** The Media Element 3D viewer needs a `three-utils.js` from a 3D add-on (`pds_three_utils_url` filter). Without it, the viewer does nothing.
-- **Custom spacing in the editor.** Custom spacing CSS is printed on the front end only; the editor doesn't show it.
+- **Custom spacing in the editor.** The collector prints on the front end only; the editor builds the same CSS in `PhenixBlocks.customSpacing()` (`src/blocks/pds-helpers.js`). Change both together.
 - **Old option values.** Block and core-block on/off options (`*_block`, `pds_core_*`) and `pds_admin_style` were removed in v2. Their stored values stay unused.
 - **Image sizes after a rollback.** Running 1.x on a site zeroes the core image sizes; v2 repairs them on the next request.
 - **Updates for old v1 sites.** Sites on 1.3–1.5.8 have no updater. They need one manual install of a current 1.5.x.

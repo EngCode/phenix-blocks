@@ -50,7 +50,7 @@ The mixins are `xSmall()`, `small()`, `medium()`, `large()` and `xlarge()`. Each
 
 - **Padding and margin** (`utilities/_padding.scss`, `_margin.scss`): `$space_range` is 0–100 in steps of 5, built per breakpoint by `make_padding()` and `make_margin()`.
 - **Positions:** 0–50 in steps of 5.
-- **Gutters** (`grid/_utilities.scss`): 0 and 10–50 in steps of 5. There is no `gpx-5` or `gpy-5`, but the editor's gap controls offer 5 (PB-230).
+- **Gutters** (`grid/_utilities.scss`): 0, 10–50 in steps of 5, 60 and 70. The editor's gap controls step by 10 up to 70; 15–45 stay for existing markup. There is no `gpx-5` or `gpy-5`.
 
 Values off the scale are not CSS classes: the spacing collector writes them at render time (see [Optimizer and Spacing](Optimizer-and-Spacing)). Don't add `.pdt-custom`-style rules. Changing the scale is a maintainer decision.
 

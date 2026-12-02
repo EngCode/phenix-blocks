@@ -77,7 +77,7 @@ export default class TypographySet extends Component {
                 {/*===> Margin for List Items <===*/}
                 {attributes.type?.includes('list-') || attributes.type === "list" ? <>
                 <div className='col col-6'>
-                    <PhenixNumber label={__("Gap-Y Space", "pds-blocks")} name={`gpy${screenPoint}`} onChange={mainSetter} value={attributes.typography[`gpy${screenPoint}`] || 0} min={0} max={50} steps={5} />
+                    <PhenixNumber label={__("Gap-Y Space", "pds-blocks")} name={`gpy${screenPoint}`} onChange={mainSetter} value={attributes.typography[`gpy${screenPoint}`] || 0} min={0} max={70} steps={10} />
                 </div>
                 </> :null}
                 {/*===> Other Options <===*/}

@@ -72,13 +72,14 @@ Called on a selection: `Phenix(selector).method(…)`. The options of the public
 | `validation` | `src/scripts/features/validation.ts` | Validation |
 | `viewport` | `src/scripts/features/viewport.ts` | Get Viewport Dimensions |
 
-## `window.PhenixBlocks` (10)
+## `window.PhenixBlocks` (11)
 
 Editor helpers from `src/blocks/pds-helpers.js`, loaded before every block editor script.
 
 | Key | Description |
 |---|---|
 | `OptionsRenderer` | Options Renderer |
+| `customSpacing` | Custom Spacing: CSS for padding, margin and position values off the scale (same rules as PDS_Spacing_Collector) |
 | `valueHandler` | Normal Values Handler |
 | `setObject` | Responsive Values Handler |
 | `set_value` | Regular Values |

@@ -34,17 +34,20 @@ PB-197 is to give every group an option and safer defaults. The user-facing desc
 
 ## `PDS_Spacing_Collector` (`inc/pds-spacing-collector.php`)
 
-The renderers write a class for any spacing value, such as `pdt-md-17` or `mt--20`. The Sass only has the scale (0–100 in steps of 5). The collector fills the gap at render time:
+The renderers write a class for any spacing or position value, such as `pdt-md-17`, `mt--20` or `pos-top--12`. The Sass only has the scales (0–100 in steps of 5 for padding and margin, 0–50 in steps of 5 for positions). The collector fills the gap at render time:
 
-1. **`collect()`** runs on `render_block` for every `phenix/*` block. It walks the attribute groups and finds keys that match `^(pdt|pdb|pds|pde|mt|mb|ms|me)(-(sm|md|lg|xl))?$` with a numeric value off the scale. It skips negative padding.
-2. **`add()`** stores one rule per class. The class name is built exactly as the renderers build it: `pd`/`m`, then the side letter, then `-<breakpoint>`, then `-<value>`.
-3. **`output()`** prints the rules that haven't been printed yet, as `<style class="pds-custom-spacing">`. It runs on `wp_head` (priority 20) and again on `wp_footer` (priority 5), which catches blocks rendered after the head, such as template parts. Values are converted to rem, sides use logical properties (`padding-inline-start` …), and breakpoint rules go in `min-width` media queries.
+1. **`collect()`** runs on `render_block` for every `phenix/*` block. It walks the attribute groups and finds keys that match `^(pdt|pdb|pds|pde|mt|mb|ms|me|pos-top|pos-bottom|pos-start|pos-end)(-(sm|md|lg|xl))?$` with a numeric value off the scale. It skips negative padding.
+2. **`add($property, $direction, $value, $breakpoint)`** stores one rule per class (`$property` is `padding`, `margin` or `position`). The class name is built exactly as the renderers build it: `pd`/`m` plus the side letter, or `pos-` plus the side, then `-<breakpoint>`, then `-<value>`.
+3. **`output()`** prints the rules that haven't been printed yet, as `<style class="pds-custom-spacing">`. It runs on `wp_head` (priority 20) and again on `wp_footer` (priority 5), which catches blocks rendered after the head, such as template parts. Values are converted to rem, sides use logical properties (`padding-inline-start`, `inset-inline-start` …), and breakpoint rules go in `min-width` media queries.
+
+**In the editor**, `OptionsRenderer` (`src/blocks/pds-helpers.js`) passes each block's classes to `PhenixBlocks.customSpacing()`, which builds the same rules and writes them into `<style id="pds-custom-spacing-editor">` in the canvas iframe (`iframe[name="editor-canvas"]`, or the page when there is no iframe). Keep its class pattern, scales and breakpoints in step with the collector.
 
 Keep the breakpoint widths in `$breakpoints` (500, 768, 1200 and 1400px) the same as `src/sass/assets/mixin/_breakpoints.scss`.
 
 Limits:
-- **Front end only.** It doesn't run in the admin, so the editor shows custom values only after you view the page.
-- **Positions and gaps aren't collected** (PB-230).
+- **Front end only.** `output()` doesn't run in the admin; the editor uses `PhenixBlocks.customSpacing()` instead.
+- **Gaps aren't collected.** The gap controls step by 10 up to 70, and every step has a `gp*` class.
+- **Order.** The collector's rules print after `phenix-utils.css`, so a custom base value (`mt-17`) also wins over a scale value at a breakpoint on the same element (`mt-md-20`).
 - **`walk_blocks()`** walks parsed blocks without rendering, for tools and tests.
 
 ## Page loader

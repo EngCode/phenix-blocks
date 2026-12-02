@@ -12,9 +12,9 @@ source_modified: 2025-01-07
 
 | Class | Values | Breakpoints | Sets |
 |---|---|---|---|
-| `.gp-{value}` | 0, 10, 15, 20, 25, 30, 35, 40, 45, 50 | `sm` `md` `lg` `xl`: `.gp-{bp}-{value}` | margin-left, margin-right; children: margin-bottom, padding-left, padding-right |
-| `.gpx-{value}` | 0, 10, 15, 20, 25, 30, 35, 40, 45, 50 | `sm` `md` `lg` `xl`: `.gpx-{bp}-{value}` | margin-left, margin-right; children: padding-left, padding-right |
-| `.gpy-{value}` | 0, 10, 15, 20, 25, 30, 35, 40, 45, 50 | `sm` `md` `lg` `xl`: `.gpy-{bp}-{value}` | children: margin-bottom |
+| `.gp-{value}` | 0, 10, 15, 20, 25, 30, 35, 40, 45, 50, 60, 70 | `sm` `md` `lg` `xl`: `.gp-{bp}-{value}` | margin-left, margin-right; children: margin-bottom, padding-left, padding-right |
+| `.gpx-{value}` | 0, 10, 15, 20, 25, 30, 35, 40, 45, 50, 60, 70 | `sm` `md` `lg` `xl`: `.gpx-{bp}-{value}` | margin-left, margin-right; children: padding-left, padding-right |
+| `.gpy-{value}` | 0, 10, 15, 20, 25, 30, 35, 40, 45, 50, 60, 70 | `sm` `md` `lg` `xl`: `.gpy-{bp}-{value}` | children: margin-bottom |
 
 <!-- generated:end -->
 
@@ -25,7 +25,7 @@ Gutters are the padding between your columns, used to responsively space and ali
 ## How it Works
 
 -   **Gutters are the gaps between column content, created by horizontal `padding`.** We set `padding-right` and `padding-left` on each column, and use negative `margin` to offset that at the start and end of each row to align content.
--   **Gutters are responsive and customizable.** [Gutter classes are available](/design-system/grid/gutters) across all breakpoints, on their own scale: 0, 10, 15, 20 … 50 (the table above). This is not the 0–100 spacing scale. Change horizontal gutters with `.gpx-*` classes, vertical gutters with, or all gutters with `.gp-*` classes. `.gp-0` is also available to remove gutters.
+-   **Gutters are responsive and customizable.** [Gutter classes are available](/design-system/grid/gutters) across all breakpoints, on their own scale: 0, 10, 15, 20 … 50, 60, 70 (the table above). This is not the 0–100 spacing scale. Change horizontal gutters with `.gpx-*` classes, vertical gutters with, or all gutters with `.gp-*` classes. `.gp-0` is also available to remove gutters.
 -   **Gutters start at `1.875rem` (`30px`) wide.** This allows us to match our grid to the [padding and margin spacers](/design-system/utilities/spacing) scale.
 -   **Gutters can be responsively adjusted.** Use breakpoint-specific gutter classes to modify horizontal gutters, vertical gutters, and all gutters.
 

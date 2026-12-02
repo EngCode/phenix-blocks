@@ -46,7 +46,7 @@ It walks the attributes:
 
 | Sub-key | Output |
 |---|---|
-| `pdt`, `pds`, `pde`, `pdb`, `mt`, `ms`, `me`, `mb` (+ `-md` …) | `pdt-20`, `mt-md--15` … (values off the scale get CSS from the spacing collector on the front end) |
+| `pdt`, `pds`, `pde`, `pdb`, `mt`, `ms`, `me`, `mb` (+ `-md` …) | `pdt-20`, `mt-md--15` … (values off the scale get CSS from the spacing collector) |
 | `pos-top` … | `pos-top-20` … |
 | `gpx`, `gpy` (+ breakpoint) | on the container: `gpx-20` |
 | `border-top` … widths | the `--border-top` variable (in rem) plus `border-top-custom`, and `border-solid` if no style is set |
@@ -87,4 +87,4 @@ Keep this list current when you fix one of them.
 
 ## Where custom values get their CSS
 
-Phenix has classes for the spacing scale only: 0–100 in steps of 5 for padding and margin, and 0–50 for positions. The renderer writes the class for any value, such as `pdt-17`. `PDS_Spacing_Collector` (see [Optimizer and Spacing](Optimizer-and-Spacing)) collects the padding and margin values off the scale while blocks render, and prints their CSS. Positions off the scale have no CSS (PB-230). The collector runs on the front end only, so the editor doesn't show custom values.
+Phenix has classes for the spacing scale only: 0–100 in steps of 5 for padding and margin, and 0–50 for positions. The renderer writes the class for any value, such as `pdt-17`. `PDS_Spacing_Collector` (see [Optimizer and Spacing](Optimizer-and-Spacing)) collects the padding, margin and position values off the scale while blocks render, and prints their CSS on the front end. In the editor, `OptionsRenderer` passes the classes to `PhenixBlocks.customSpacing()`, which writes the same CSS into the canvas.

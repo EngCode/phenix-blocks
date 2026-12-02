@@ -435,8 +435,65 @@ window.PhenixBlocks = {
             blockProps.style[`${option_name}`] = option_value;
         });
 
+        //===> Custom Spacing CSS in the Editor Canvas <===//
+        if (!isSave) PhenixBlocks.customSpacing(`${blockProps.className || ""} ${container.className}`);
+
         //===> Render Component <===//
         return {blockProps, container};
+    },
+
+    //===> Custom Spacing: CSS for padding, margin and position values off the scale (same rules as PDS_Spacing_Collector) <===//
+    customSpacing : (classNames) => {
+        //===> Find the Canvas Document <===//
+        const canvas = document.querySelector('iframe[name="editor-canvas"]'),
+              doc = canvas?.contentDocument || document;
+        if (!doc?.head || !classNames) return;
+
+        //===> Rules Printed in this Document <===//
+        const rules = doc.pdsCustomSpacing || (doc.pdsCustomSpacing = {}),
+              screens = {sm: 500, md: 768, lg: 1200, xl: 1400},
+              sides = {top: 'top', bottom: 'bottom', start: 'inline-start', end: 'inline-end'},
+              dirs = {t: 'top', b: 'bottom', s: 'start', e: 'end'},
+              matcher = /^(pd|m)([tbse])(?:-(sm|md|lg|xl))?-(-?\d+)$|^pos-(top|bottom|start|end)(?:-(sm|md|lg|xl))?-(-?\d+)$/;
+        let added = false;
+
+        //===> Build a Rule for each Custom Class <===//
+        classNames.split(/\s+/).forEach(name => {
+            const match = name.match(matcher);
+            if (!match || rules[name]) return;
+
+            //===> Read the Class <===//
+            const isPosition = match[5] !== undefined,
+                  value = parseInt(isPosition ? match[7] : match[4]),
+                  screen = (isPosition ? match[6] : match[3]) || "",
+                  side = sides[isPosition ? match[5] : dirs[match[2]]],
+                  onScale = value >= 0 && value % 5 === 0 && value <= (isPosition ? 50 : 100);
+
+            //===> Skip Scale Values and Negative Padding <===//
+            if (onScale || (match[1] === 'pd' && value < 0)) return;
+
+            //===> CSS Property <===//
+            const property = isPosition ? (side.startsWith('inline') ? `inset-${side}` : side) : `${match[1] === 'pd' ? 'padding' : 'margin'}-${side}`;
+            rules[name] = {screen, css: `.${name}{${property}:${value / 16}rem}`};
+            added = true;
+        });
+
+        if (!added) return;
+
+        //===> Print the Rules (base first, then screens small to large) <===//
+        let style = doc.getElementById('pds-custom-spacing-editor');
+        if (!style) {
+            style = doc.createElement('style');
+            style.id = 'pds-custom-spacing-editor';
+            doc.head.appendChild(style);
+        }
+
+        const list = Object.values(rules);
+        style.textContent = list.filter(rule => !rule.screen).map(rule => rule.css).join('\n') + '\n'
+            + Object.entries(screens).map(([screen, width]) => {
+                const css = list.filter(rule => rule.screen === screen).map(rule => rule.css).join('\n');
+                return css ? `@media (min-width: ${width}px) {\n${css}\n}` : '';
+            }).join('\n');
     },
 
     //===> Normal Values Handler <===//

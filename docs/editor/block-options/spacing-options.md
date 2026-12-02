@@ -18,8 +18,6 @@ If **Padding** or **Margin** is in a block's **Style Properties** list (see [Sty
 - Padding goes from 0 to 2500 pixels and margin from −2500 to 2500. Start and End follow the writing direction, so they swap in RTL.
 - Values on the [spacing scale](/design-system/utilities/spacing) (0–100 in steps of 5) use the classes in `phenix-utils.css`. For any other value, such as `pdt-17` or `mt--20`, the plugin's spacing collector writes the CSS the page needs. It prints it in the page `<head>`, or in the footer for blocks rendered after the head.
 
-::: info
-The spacing collector only runs on the front end. In the editor, a value outside the scale has no effect; you only see it when you view the page.
-:::
+In the editor, the block library writes the same CSS into the canvas as you type, so custom values show without saving or reloading.
 
 Related: [Spacing utilities](/design-system/utilities/spacing).

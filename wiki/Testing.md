@@ -69,6 +69,22 @@ Playground is not a dev dependency, because it needs Node 24.18+ and the build o
 - **A change to a static block's `save()`.** Run the check before and after. A new failure needs a deprecation, or a fixture change explained in the commit.
 
 For a wider check across the whole network, collect every saved instance of the block from the database and pass the files to the same script. The Text block work (PB-204) did this on 15,003 saved blocks: 767 were invalid before and 127 after. The 127 come from older renderer output.
+
+## Block tools for agents and scripts
+
+`scripts/blocks-cli.mjs` (PB-268) writes and checks block markup without opening the editor by hand. Both commands use the test site of `npm run test:server` (or `--url`), and `--json` prints one JSON object for an agent to read. The exit code is 0 when everything is valid, 1 when something is not, and 2 when the command could not run.
+
+- `npm run blocks:validate -- <files or folders>` checks saved markup in two steps: the attributes of each Phenix block against the attribute schema (`assets/json/block-schemas.json`, see [Renderer](Renderer)), then WordPress's own validation in the editor, with the reason for each invalid block. `--offline` runs the schema step only, with no site.
+- `npm run blocks:serialize -- <blocks.json | -> [--out file.html]` turns a block tree into saved markup through each block's own `save()`, so the result opens without "invalid content". The input is one block or a list of `{ "name", "attributes", "innerBlocks" }`; `"innerHTML"` sets the content of a text block. The attributes are checked against the schema first, an unknown block name stops the command, and the markup is parsed again to confirm every block is valid.
+
+```json
+[{ "name": "phenix/group", "attributes": { "style": { "pdt": 12 } }, "innerBlocks": [
+    { "name": "phenix/text", "attributes": { "tagName": "h2" }, "innerHTML": "Hello" }
+] }]
+```
+
+Use them to write a pattern or a test page: serialize the tree, then validate the file before committing it.
+
 ## PHP checks against WordPress
 
 Run small scripts against the local site with the PHP CLI:

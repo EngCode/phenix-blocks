@@ -420,17 +420,18 @@ export class PhenixElements extends Array<HTMLElement | Record <string, any>> {
     /*====> Media Query <====*/
     mediaQuery(breakpoint:any, fn_callback?:any, mobile_first?:boolean) {
         /*==== Breakpoints Points ====*/
+        //==== The Same Widths as the CSS Breakpoints [500, 768, 1200, 1400] ====//
         let xsmall_end = 499, /*===> Max xSmall breakpoint Width */
             small_start= 500, /*===> Min Small breakpoint Width */
-            small_end = 774,  /*===> Max Small breakpoint Width */
+            small_end = 767,  /*===> Max Small breakpoint Width */
             /*==== Medium Points ====*/
-            medium_start = 775,  /*===> Min Medium breakpoint Width */
-            medium_end = 1204,   /*===> Max Medium breakpoint Width */
+            medium_start = 768,  /*===> Min Medium breakpoint Width */
+            medium_end = 1199,   /*===> Max Medium breakpoint Width */
             /*==== Large Points ====*/
-            large_start = 1205, /*===> Min Large breakpoint Width */
-            large_end = 1404,   /*===> Max Large breakpoint Width */
+            large_start = 1200, /*===> Min Large breakpoint Width */
+            large_end = 1399,   /*===> Max Large breakpoint Width */
             /*==== xLarge Points ====*/
-            xlarge_start = 1405, /*===> Min xLarge breakpoint Width */
+            xlarge_start = 1400, /*===> Min xLarge breakpoint Width */
             xlarge_end = 2565;   /*===> Max xLarge breakpoint Width */
 
         /*==== Activator ====*/
@@ -613,8 +614,8 @@ export class PhenixElements extends Array<HTMLElement | Record <string, any>> {
         //====> When Loaded Run Callback <====//
         element.addEventListener("load", callback);
 
-        //====> When Error Re-Load <====//
-        element.addEventListener("error", event => element.setAttribute("src", trueUrl));
+        //====> When it Fails, Say so Once [setting the same src again does not reload a script] <====//
+        element.addEventListener("error", () => console.warn(`Phenix: could not load ${trueUrl}`), {once: true});
     };
 
     /*====> Convert Pixels to REM <====*/
@@ -648,9 +649,16 @@ export class PhenixElements extends Array<HTMLElement | Record <string, any>> {
                 document.body.appendChild(audio_player);
             }
 
+            //===> Remember the Trigger Selectors; One Delegated Listener for All of them <===//
+            const win:any = window;
+            if (!win.pxAudioTriggers) win.pxAudioTriggers = new Set();
+            win.pxAudioTriggers.add(typeof trigger === 'string' ? trigger : 'button[data-audio]');
+            if (win.pxAudioTriggerBound) return;
+            win.pxAudioTriggerBound = true;
+
             //===> Global Event Delegation <===//
             Phenix(document).on("click", (event) => {
-                let button = event.target.closest("button[data-audio]");
+                let button = event.target.closest?.(Array.from(win.pxAudioTriggers).join(', '));
                 if (!button) return;
                 
                 event.preventDefault();
@@ -705,7 +713,7 @@ export class PhenixElements extends Array<HTMLElement | Record <string, any>> {
                         }
                     });
                 }
-            }, true);
+            });
         };
     };
 

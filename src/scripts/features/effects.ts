@@ -24,10 +24,14 @@ PhenixElements.prototype.slideUp = function (duration?, delay?) {
 
             //====> Animation Data <====//
             const fullHeight = element.scrollHeight;
-            const initialStyles = Phenix(element).getCSS();
+            const initialStyles = getComputedStyle(element);
+            //====> Read the Padding Once [the computed style is live], and Keep the Inline Padding to Restore it <====//
+            const paddingTop = parseFloat(initialStyles.paddingTop) || 0,
+                  paddingBottom = parseFloat(initialStyles.paddingBottom) || 0,
+                  inlineTop = element.style.paddingTop,
+                  inlineBottom = element.style.paddingBottom;
             const timespeed = duration || 300;
             const startTime = performance.now();
-            const endHeight = 0;
 
             //====> requestAnimationFrame Animation <====//
             function animateSlideUp(currentTime: number) {
@@ -37,15 +41,15 @@ PhenixElements.prototype.slideUp = function (duration?, delay?) {
                 // Set the element's style based on the animation progress
                 Phenix(element).css({
                     height: `${fullHeight * (1 - progress)}px`,
-                    paddingTop: `${parseFloat(initialStyles.paddingTop) * (1 - progress)}px`,
-                    paddingBottom: `${parseFloat(initialStyles.paddingBottom) * (1 - progress)}px`
+                    "padding-top": `${paddingTop * (1 - progress)}px`,
+                    "padding-bottom": `${paddingBottom * (1 - progress)}px`
                 });
 
                 if (progress < 1) {
                     requestAnimationFrame(animateSlideUp); // Continue the animation
                 } else {
                     // After Animation : Hide the Element
-                    Phenix(element).css({ "display": 'none', "height": "", "paddingTop": "", "paddingBottom": "", "overflow": "" });
+                    Phenix(element).css({ "display": 'none', "height": "", "padding-top": inlineTop, "padding-bottom": inlineBottom, "overflow": "" });
                 }
             }
 
@@ -64,18 +68,19 @@ PhenixElements.prototype.slideDown = function (duration?, delay?, display?) {
     this.forEach((element: HTMLElement) => {
         //====> if the target is Hidden <====//
         if (getComputedStyle(element).display === 'none') {
-            //====> Show the Element and Set Initial Styles <====//
-            Phenix(element).css({
-                "overflow": 'hidden',
-                "display": display || 'block',
-                "height": "0px", // Start height for sliding effect
-                "paddingTop": "0px",
-                "paddingBottom": "0px"
-            });
+            //====> Show the Element and Measure its Full Height and Padding [keep the inline padding to restore it] <====//
+            const inlineTop = element.style.paddingTop,
+                  inlineBottom = element.style.paddingBottom;
+            Phenix(element).css({ "overflow": 'hidden', "display": display || 'block' });
+            const fullHeight = element.scrollHeight,
+                  initialStyles = getComputedStyle(element),
+                  paddingTop = parseFloat(initialStyles.paddingTop) || 0,
+                  paddingBottom = parseFloat(initialStyles.paddingBottom) || 0;
+
+            //====> Start from Zero <====//
+            Phenix(element).css({ "height": "0px", "padding-top": "0px", "padding-bottom": "0px" });
 
             //====> Animation Data <====//
-            const fullHeight = element.scrollHeight;
-            const initialStyles = Phenix(element).getCSS();
             const timespeed = duration || 300;
             const startTime = performance.now();
 
@@ -87,15 +92,15 @@ PhenixElements.prototype.slideDown = function (duration?, delay?, display?) {
                 // Set the element's style based on the animation progress
                 Phenix(element).css({
                     height: `${progress * fullHeight}px`,
-                    paddingTop: `${parseFloat(initialStyles.paddingTop) * progress}px`,
-                    paddingBottom: `${parseFloat(initialStyles.paddingBottom) * progress}px`
+                    "padding-top": `${paddingTop * progress}px`,
+                    "padding-bottom": `${paddingBottom * progress}px`
                 });
 
                 if (progress < 1) {
                     requestAnimationFrame(animateSlideDown); // Continue the animation
                 } else {
                     // Clear overflow and reset properties after animation completes
-                    Phenix(element).css({ "height": "", "paddingTop": "", "paddingBottom": "", "overflow": "" });
+                    Phenix(element).css({ "height": "", "padding-top": inlineTop, "padding-bottom": inlineBottom, "overflow": "" });
                 }
             }
 

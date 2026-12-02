@@ -37,6 +37,7 @@ Phase 3: separate the editor and admin from the Phenix front-end design system.
 - `src/sass/admin/_admin-pages.scss` (unused).
 
 ### Fixed
+- Custom fields (PB-234): **Radio button** fields show one radio per option (Yes / No without options), **Checkbox** fields one checkbox per option (saved as an array) or a single checkbox saved as `yes`, and **Multi-Select** allows several values (saved as an array). Before, radio and checkbox showed a text box and multi-select kept one value. An unchecked switch or checkbox, or a radio / multi-select with nothing chosen, now clears the saved value; before, an unchecked switch on a post kept `yes`. New helpers `pds_metabox_field_options()` and `pds_metabox_clears_when_empty()`.
 - With UI Icons as the icon font, `--icons-font` is now the CSS font family (`uicons-rounded` / `uicons-straight`) instead of the display name, so the breadcrumb's font icon separator and the form list icons show (PB-153).
 - `img.ratio-16x14` had `aspect-ratio: 716 / 14`; it is now `16 / 14` (PB-159).
 - Button breakpoint sizes are written smallest first (sm, md, lg, xl), so the widest matching one wins: `small-md large-lg` is now large from 1200px. Before, the smaller breakpoint class won on wide screens (PB-152).

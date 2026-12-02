@@ -21,6 +21,8 @@ A meta box is a group of fields:
 
 The values are stored as normal post or term meta under the field name, so they can be read with `get_post_meta()` / `get_term_meta()`, shown by Query blocks and theme parts, and used for filtering. Meta boxes can be exported and imported as JSON. For developers: `pds_metabox_create()`.
 
-::: warning Known issue
-The **Radio button** and **Checkbox** types show a plain text box, and **Multi-Select** lets you choose only one value. Tracked as PB-234.
-:::
+The Data Manager has no place to enter a field's choices, so a field made here shows:
+
+- **Checkbox**: one checkbox with the field's label, saved as `yes` (nothing when unchecked).
+- **Radio button**: **Yes** and **No**, saved as `yes` or `no`.
+- **Select** and **Multi-Select**: an empty list. Their choices, and the choices of radio and checkbox fields, are set in code (see `pds_metabox_create()`). **Multi-Select** saves an array of the chosen values.

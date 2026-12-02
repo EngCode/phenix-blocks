@@ -45,13 +45,14 @@ Call it before the `add_meta_boxes` / `save_post` hooks run, for example from `f
 | any input type: `text`, `date`, `time`, `email`, `number`, `url`, `color` … | `<input type="…">` | text, sanitised by type (email, URL, number, colour, or plain text) |
 | `textarea` | `<textarea>` | text, `sanitize_textarea_field()` |
 | `select` | a select. `options` is an array `value => label`, or `post_type:type1,type2` for the published posts of those types (value: post ID) | the chosen value |
+| `multi-select` | a select that allows several values, with the same `options` | an array of the chosen values, or nothing when none is chosen |
+| `option-radio` | one radio button per option (**Yes** / **No** when the field has no `options`) | the chosen value, or nothing |
+| `option-checkbox` | one checkbox per option; without `options`, a single checkbox with the field's label | an array of the checked values; `yes` for the single checkbox; nothing when none is checked |
 | `option-switch` | a switch | `yes`, or nothing when it is off |
 | `media-file` | a **Replace** button that opens the media library | the file URL |
 | `repeater` | rows of `sub_fields` (text, textarea or select), with add and remove buttons | an array of rows; every value is passed through `sanitize_text_field()` |
 
-::: warning Known issue
-`option-checkbox` and `option-radio` show a plain text box, and `multi-select` works like `select` (one value). The Data Manager offers all three. Tracked as PB-234.
-:::
+An unchecked switch or checkbox, and a radio or multi-select with nothing chosen, deletes the field's meta when the post or term is saved.
 
 The values are stored as ordinary meta under each field's `name`:
 

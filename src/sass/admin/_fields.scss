@@ -30,6 +30,18 @@
     }
     textarea.form-control {min-height: 80px; padding: var(--pds-space-2);}
 
+    //===> Radio buttons and checkboxes (one row per option) <===//
+    .pds-choices {display: flex; flex-direction: column; gap: var(--pds-space-1);}
+    label.pds-choice {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--pds-space-1);
+        margin: 0;
+        font-weight: 400;
+        cursor: pointer;
+        input {margin: 0;}
+    }
+
     //===> Media uploader row <===//
     .px-custom-uploader {
         display: flex;

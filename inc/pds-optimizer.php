@@ -107,7 +107,13 @@ if (!class_exists('PDS_Optimizer')) :
             }, 999);
         }
 
-        //=====> Comments CSS Optimizer <=====//
+        //=====> Switches that are on unless the site turned them off (keeps the v1 behaviour by default) <=====//
+        //===> Use a new option name for a new switch: options registered earlier but missing from the form were saved as '' <===//
+        public static function is_on($option) {
+            return get_option($option, 'on') === 'on';
+        }
+
+        //=====> Comments CSS Optimizer (always on: the inline Recent Comments widget style) <=====//
         private static function comments_optimizer() {
             add_action('widgets_init', function() {
                 global $wp_widget_factory;
@@ -117,6 +123,8 @@ if (!class_exists('PDS_Optimizer')) :
 
         //=====> Admin Bar CSS Optimizer <=====//
         private static function adminbar_optimizer() {
+            if (!self::is_on('pds_remove_adminbar_spacing')) return;
+
             add_action('get_header', function() {
                 remove_action('wp_head', '_admin_bar_bump_cb');
             });
@@ -161,8 +169,7 @@ if (!class_exists('PDS_Optimizer')) :
 
         //=====> Layout Support Optimizer <=====//
         private static function layout_optimizer() {
-            //===> On unless the site turned it off (keeps the v1 behaviour by default) <===//
-            if (get_option('pds_remove_layout_support', 'on') !== 'on') return;
+            if (!self::is_on('pds_remove_layout_support')) return;
 
             remove_filter('render_block', 'wp_render_layout_support_flag', 10, 2);
             remove_filter('render_block', 'gutenberg_render_layout_support_flag', 10, 2);
@@ -172,6 +179,8 @@ if (!class_exists('PDS_Optimizer')) :
 
         //=====> Image Metadata Optimizer <=====//
         private static function image_metadata_optimizer() {
+            if (!self::is_on('pds_image_metadata')) return;
+
             add_action('add_attachment', function($post_ID) {
                 if (!wp_attachment_is_image($post_ID)) return;
 
@@ -266,6 +275,8 @@ if (!class_exists('PDS_Optimizer')) :
 
         //=====> Image Alt Optimizer <=====//
         private static function image_alt_optimizer() {
+            if (!self::is_on('pds_missing_image_alt')) return;
+
             add_filter('the_content', function($content) {
                 preg_match_all('/<img[^>]+src=["\']([^"\']+)["\'][^>]*>/i', $content, $matches);
                 if (empty($matches[0])) return $content;

@@ -9,21 +9,21 @@
 | `head_optimizer` | front end | `head_cleaner`: RSD/WLW links, comments feed, emoji, oEmbed discovery, `wp-embed`, duotone SVG |
 | `scripts_optimizer` | front end | `jquery_remove`: jQuery and jQuery Migrate. `wpc7_cleaner`: the CF7 script |
 | `styles_optimizer` | front end | `newsletter_css`, `wpc7_cleaner`; also always dequeues `wp-reset-editor-styles` |
-| `comments_optimizer` | front end | **always**: the Recent Comments widget CSS (`comments_css` is ignored, PB-231) |
-| `adminbar_optimizer` | front end | **always**: the admin-bar bump CSS |
+| `comments_optimizer` | front end | **always**: the Recent Comments widget CSS |
+| `adminbar_optimizer` | front end | `pds_remove_adminbar_spacing` (on by default): the admin-bar bump CSS |
 | `cf7_optimizer` | front end | `wpc7_cleaner`: unwraps fields, no autop, no enum validation for selects/checkboxes |
 | `navigation_optimizer` | front end | **always**: strips `id` attributes from menus and menu items |
 | `gutenberg_optimizer` | front end (hooked on `wp_enqueue_scripts`) | `blocks_optimizer`: core block library and block styles |
 | `layout_optimizer` | everywhere | `pds_remove_layout_support` (on unless set to something else): removes the core layout and elements `render_block` filters |
-| `image_metadata_optimizer` | everywhere | **always**: on upload, cleans the image title and copies it to alt, caption and description |
+| `image_metadata_optimizer` | everywhere | `pds_image_metadata` (on by default): on upload, cleans the image title and copies it to alt, caption and description |
 | `thumbnail_optimizer` | everywhere | `pds_image_sizes`, `pds_enable_thumbnails_sizes`, `pds_keep_original_images`, and the v1 size repair (below) |
 | `cdn_optimizer` | everywhere | **always**: `crossorigin` / `referrerpolicy` on assets from `cdn.`, `fonts.` and Cloudflare URLs |
-| `image_alt_optimizer` | everywhere | **always**: images in `the_content` without `alt` get the post title (`pds_seo_image_alt` is unused) |
+| `image_alt_optimizer` | everywhere | `pds_missing_image_alt` (on by default): images in `the_content` without `alt` get the post title |
 | `archive_optimizer` | everywhere | **always**: archive titles without the "Category:" prefix |
 | `excerpt_optimizer` | everywhere | `excerpt_length` (default 175); no `wpautop` on excerpts; `...` as the "more" text |
 | `svg_optimizer` | everywhere | **always**: SVG uploads through `PDS_SVG_Sanitizer` (see [Security](Security)) |
 
-PB-197 is to give every group an option and safer defaults. The user-facing description is on the docs site: **Editor & admin → Optimization Settings**.
+"On by default" switches use `PDS_Optimizer::is_on()` (`get_option($name, 'on') === 'on'`); an unchecked switch saves `''`. Give a new switch a new option name: options that were registered but missing from the form were saved as `''` on every save, so an old name would start out off (this is why `adminbar_css`, `comments_css` and `pds_seo_image_alt` were dropped rather than reused). PB-197 covers the groups still without an option (menus, archive titles) and safer defaults. The user-facing description is on the docs site: **Editor & admin → Optimization Settings**.
 
 ### Image sizes
 

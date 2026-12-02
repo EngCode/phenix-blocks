@@ -137,7 +137,7 @@ Finished work is in `changelog.md` and `info-private/history.md`.
 |---|---|---|
 | Renderer | JS and PHP renderers differ (see `wiki/Renderer.md`) | PB-111 |
 | Editor QA | No automated editor tests | PB-113 |
-| Optimizer | Clean Comments CSS switch has no effect; some groups have no option | PB-231, PB-197 |
+| Optimizer | Menu ID stripping and archive titles have no option; safer defaults | PB-197 |
 | Custom fields | Radio, Checkbox and Multi-Select types render as plain inputs | PB-234 |
 | Cleanup | Unused options, files and controls; Data Manager key names | PB-176 |
 | Front-end JS | Option checks, menus, popups, slider autoplay, … (each has a docs "Known issue" box) | PB-148 … PB-175 |

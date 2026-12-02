@@ -39,12 +39,14 @@ Turn it off if you use core blocks (Columns, Cover, Gallery …) and they show u
 
 Turn it off if you rely on core blocks' layout settings: Group/Row/Stack layouts, block gap, content width.
 
-### Clean Comments CSS
-`comments_css`. Meant to remove the inline CSS of the Recent Comments widget.
+### Remove Admin Bar Top Spacing
+`pds_remove_adminbar_spacing`, on by default. Removes the CSS WordPress adds to push the page down for the admin bar (`html { margin-top: 32px }`); the theme handles that space. Turn it off if the admin bar covers your header.
 
-::: warning Known issue
-The switch has no effect: that CSS is always removed, whatever the setting. Tracked as PB-231.
-:::
+### Image Title, Alt and Caption from File Name
+`pds_image_metadata`, on by default. When an image is uploaded, its title is cleaned up ("my-photo_2" → "My Photo 2") and copied to its alt text, caption and description. Turn it off to keep WordPress's defaults (the file name as title, empty alt and caption).
+
+### Post Title as Missing Image Alt
+`pds_missing_image_alt`, on by default. Images in post content that have no `alt` attribute get the post title as their alt text. Turn it off if you write your own alt text and prefer images without it to stay empty.
 
 ## Plugins optimization
 
@@ -114,10 +116,7 @@ v1 set the four core sizes (thumbnail, medium, medium_large, large) to 0. v2 res
 These run whatever the settings:
 
 - **Menus**: `id` attributes are removed from menu items and menus.
-- **Uploads**:
-  - An uploaded image's title is cleaned up ("my-photo_2" → "My Photo 2") and copied to its alt text, caption and description.
-  - SVG uploads are allowed for administrators only, and each file is sanitised.
-- **Content**: images in post content that have no `alt` get the post title as their alt.
+- **Uploads**: SVG uploads are allowed for administrators only, and each file is sanitised.
+- **Comments widget**: the inline CSS of the Recent Comments widget is removed.
 - **Archives**: archive titles are the plain term or post type name, without "Category:" or "Archives:".
-- **Admin bar**: the CSS that pushes the page down for the admin bar is removed; the theme handles it.
 - **External assets**: stylesheets and scripts loaded from CDN or font hosts get `crossorigin` and `referrerpolicy` attributes.

@@ -224,7 +224,7 @@ if (!function_exists('phenix_assets')) :
 
         //===> Load Icons Font <===//
         if (!empty($assets_files['icons_font']) && $assets_files['icons_font'] !== false) {
-            wp_enqueue_style('fontawesome', $assets_files['icons_font'], false, $version, 'screen and (min-width: 2500px)');
+            wp_enqueue_style('fontawesome', $assets_files['icons_font'], false, $version, 'all');
         }
 
         //===> Set Font Css Settings <===//

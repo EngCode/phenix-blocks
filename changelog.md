@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
+- The icon font stylesheet loads on every screen (`media="all"`). Before, it was limited to screens 2500px wide, so icons that relied on it were missing on normal screens.
 - Excerpts use the **Post Excerpt Length** setting (default 175 words). Before, the setting was ignored and excerpts had WordPress's 55 words.
 
 ### Fixed

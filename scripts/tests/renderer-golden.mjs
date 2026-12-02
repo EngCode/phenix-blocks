@@ -21,7 +21,7 @@ const update = process.argv.includes('--update');
 const casesFile = 'tests/renderer/cases.json', issuesFile = 'tests/renderer/known-issues.json';
 
 //===> Load the Renderer: the editor helpers file, with the two browser globals it needs <===//
-const sandbox = { window: {}, document: { querySelector: () => null } };
+const sandbox = { window: { pdsOptionsMap: JSON.parse(readFileSync('src/blocks/options-map.json', 'utf8')) }, document: { querySelector: () => null } };
 sandbox.Phenix = () => ({ toREM: (size, base = 16) => `${parseFloat(size.toString()) / base}rem` });
 vm.createContext(sandbox);
 vm.runInContext(readFileSync('src/blocks/pds-helpers.js', 'utf8'), sandbox, { filename: 'pds-helpers.js' });

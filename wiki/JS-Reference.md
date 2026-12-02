@@ -78,7 +78,7 @@ Editor helpers from `src/blocks/pds-helpers.js`, loaded before every block edito
 
 | Key | Description |
 |---|---|
-| `OptionsRenderer` | Options Renderer |
+| `OptionsRenderer` | Options Renderer: block attributes to classes, data-* attributes and styles, by the rules of src/blocks/options-map.json |
 | `customSpacing` | Custom Spacing: CSS for padding, margin and position values off the scale (same rules as PDS_Spacing_Collector) |
 | `valueHandler` | Normal Values Handler |
 | `setObject` | Responsive Values Handler |

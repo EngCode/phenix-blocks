@@ -7,429 +7,213 @@
 
 //====> Create Window Object <====//
 window.PhenixBlocks = {
-    //====> Options Renderer <====//
+    //====> Options Renderer: block attributes to classes, data-* attributes and styles, by the rules of src/blocks/options-map.json <====//
     OptionsRenderer : (options) => {
         //===> Define Options <===//
         const {attributes, blockProps, isSave, hasColors, isColumn, isGrid} = options;
-        const utilities_sizes = [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90, 95, 100];
-        const positions_sizes = [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50];
-    
-        //===> Rendering Checkers <===//
-        const container = {className: ""}, 
+        const map = window.pdsOptionsMap;
+        const flags = {isColumn, isGrid, isSave, hasColors};
+
+        //===> Rendering Helpers <===//
+        const container = {className: ""},
               CustomCSS = {},
-              isMargin  = ['mt', 'mb', 'ms', 'me'],
-              isPadding = ['pdt', 'pds', 'pde', 'pdb'],
-              isObjectVal = (option_value) => {return typeof option_value === 'object'},
-              isBooleanVal = (option_value) => {return typeof option_value === 'boolean'},
-              isNormalValue = (option_value) => {return typeof option_value === 'string' || typeof option_value === 'number' || typeof option_value === 'array'},
-              colSizeHandler = (size) => parseInt(size) === 0 ? `-auto` : parseInt(size) > 12 ? "" : `-${size}`;
+              isScalar = (value) => typeof value === 'string' || typeof value === 'number',
+              //===> Class lists: only the first comma becomes a space (known issue, PB-111) <===//
+              classes = (value) => value.toString().replace(',', ' ').trim(),
+              addClass = (name) => { blockProps.className += ` ${name}`; },
+              addContainer = (name) => { container.className += ` ${name}`; },
+              colSizeHandler = (size) => parseInt(size) === 0 ? `-auto` : parseInt(size) > 12 ? "" : `-${size}`,
+              asList = (value) => Array.isArray(value) ? value : [value];
+
+        //===> Does a Rule Match this Attribute (top level) or Sub-key (objects) <===//
+        const matches = (rule, name, sub, value) => {
+            if (rule.name !== undefined && rule.name !== name) return false;
+            if (rule.flag && !flags[rule.flag]) return false;
+            if (rule.option !== undefined && rule.option !== name) return false;
+            if (rule.sub !== undefined && !asList(rule.sub).includes(sub)) return false;
+            if (rule.subPartOf !== undefined && !rule.subPartOf.includes(sub)) return false;
+            if (rule.subPrefix && !rule.subPrefix.some(prefix => sub.startsWith(prefix))) return false;
+            if (rule.subIncludes && !sub.includes(rule.subIncludes)) return false;
+            if (rule.subExcludes && rule.subExcludes.some(part => sub.includes(part))) return false;
+            if (rule.valueKind === 'structured' && isScalar(value)) return false;
+            if (rule.isArray && !Array.isArray(value)) return false;
+            if (rule.hasValue && !value.value) return false;
+            if (rule.valueEquals !== undefined && value !== rule.valueEquals) return false;
+            if (rule.valueIncludes !== undefined && !value.includes(rule.valueIncludes)) return false;
+            if (rule.typeEquals !== undefined && attributes.type !== rule.typeEquals) return false;
+            return true;
+        };
+
+        //===> Special Cases: each returns "stop" to skip the rules that run after it <===//
+        const handlers = {
+            //===> Button Icon: classes when the button type is an icon or a square <===//
+            buttonIcon : (option) => {
+                if (attributes.type.includes('icon') || attributes.type.includes('square')) addClass(classes(attributes[option]));
+            },
+            //===> Button Type: fallback for old types <===//
+            buttonType : (option, sub, value) => addClass(value.replace('normal', 'btn').trim()),
+            //===> Lightbox <===//
+            lightbox : () => {
+                addClass('px-lightbox');
+                if (attributes.lightbox_type) blockProps['data-media'] = attributes.lightbox_type;
+            },
+            //===> Equal Columns, or the Slider Items per Screen <===//
+            flexboxColumns : (option, sub, value) => {
+                if (attributes.flexbox.slider) container[`data-${sub === "cols" ? "items" : sub.replace('cols-', '')}`] = value;
+                else if (attributes.flexbox.equals) addContainer(sub.replace('cols', 'row-cols') + colSizeHandler(value));
+            },
+            //===> Slider Options: data-* in save() only; autoplay is on by default, so only "off" is written <===//
+            slider : (option, sub, value) => {
+                if (!isSave || !attributes.flexbox.slider) return 'stop';
+                if (sub === "autoplay" && value) return 'stop';
+                container[`data-${sub}`] = `${value}`;
+            },
+            //===> Background: image, 3D viewer, video, a colour class or a custom colour/gradient <===//
+            background : (option, sub, value) => {
+                const type = attributes.style.background.type;
+                blockProps['data-src'] = null;
+                blockProps.style?.backgroundImage ? blockProps.style.backgroundImage = null : null;
+                if (!blockProps.style) blockProps.style = {};
+
+                if (type === 'image' || type === '3d-viewer') {
+                    addClass('px-media');
+                    blockProps["data-src"] = value.value;
+                    if (type === '3d-viewer') blockProps["data-type"] = type;
+                    //===> The image shows in the editor only; the front end loads it lazily <===//
+                    if (!isSave && type != '3d-viewer') blockProps.style.backgroundImage = `url("${value.value}")`;
+                }
+                else if (type === 'video') {
+                    addClass('px-media pds-video-bg');
+                    Object.assign(blockProps, {"data-src": value.value, "data-loop": "1", "data-type": "embed", "data-embed": "video", "data-muted": "1", "data-autoplay": "1"});
+                    if (value.cover) blockProps["data-cover"] = value.cover;
+                }
+                else {
+                    //===> Buttons take the colour name: bg-primary becomes "primary", bg-white "light" <===//
+                    const isButtonColor = map.colors.buttonBackgrounds.includes(value.value);
+                    if (hasColors && isButtonColor) addClass(value.value.includes('bg-white') ? `light` : value.value.replace('bg-', ''));
+                    else if (value.value.includes('var(') && !value.value.includes('--gradient')) CustomCSS.backgroundColor = value.value;
+                    else if (value.value.includes('var(') && value.value.includes('--gradient')) CustomCSS.backgroundImage = value.value;
+                    else addClass(value.value);
+                }
+                if (value.rotate) addClass(value.rotate);
+            },
+            //===> Overlay Background <===//
+            overlayBackground : (option, sub, value) => {
+                const type = attributes.style.overly_bg.type;
+                if (type === 'video') return 'stop';
+                CustomCSS['--overlay-bg'] = type === 'image' ? `url("${value.value}")` : value.value;
+            },
+            //===> Animations <===//
+            animation : (option, sub, value) => {
+                Object.entries(value).forEach(([key, item]) => {
+                    if (key === "name") blockProps[`data-animation`] = item;
+                    else if (key === "group") blockProps[`data-lazy-group`] = "true";
+                    else if (key === "reverse") blockProps[`data-flow`] = item;
+                    else blockProps[`data-${key}`] = item;
+                });
+            },
+            //===> Style Support: enable-* only switch editor panels; enable-border also resets the border <===//
+            support : (option, sub, value) => {
+                value.forEach(property => {
+                    if (property === "enable-border") addClass('border-reset');
+                    if (!property.includes('enable-')) addClass(property);
+                });
+            },
+            //===> Media Settings: *size* becomes a ratio class, the rest data-* <===//
+            mediaSetting : (option, sub, value) => {
+                if (sub.includes('size') && value !== "custom") addClass(`${sub.replaceAll('size', 'ratio')}-${value}`);
+                else blockProps[`data-${sub}`] = value;
+            },
+            //===> Border Widths: a CSS variable in rem, the side's -custom class and border-solid when no style is set <===//
+            borderWidth : (option, sub, value) => {
+                CustomCSS[`--${sub}`] = `${Phenix(document).toREM(value)}`;
+                const customClass = `${sub.replace('-md', '').replace('-lg', '').replace('-xl', '')}-custom`,
+                      defaultClass = `${!attributes.style['border-style'] ? 'border-solid' : ''}`;
+                if (!blockProps.className.includes(customClass)) addClass(customClass);
+                if (!blockProps.className.includes(defaultClass)) addClass(defaultClass);
+            },
+            //===> Anything else: the value as classes, on the container for grid layouts <===//
+            fallback : (option, sub, value) => {
+                if (map.skip.fallbackValues.includes(value)) return 'stop';
+                if (/(www|http:|https:)+[^\s]+[\w]/.test(value)) return 'stop';
+                if (option === "style" && sub === "icon" && !attributes.style?.hasIcon) return 'stop';
+                (isColumn && attributes.isFlexbox || isGrid) ? addContainer(classes(value)) : addClass(classes(value));
+            },
+        };
+
+        //===> Apply a Rule <===//
+        const apply = (rule, option, sub, value) => {
+            switch (rule.to) {
+                case 'skip': return 'stop';
+                case 'none': return;
+                case 'handler': return handlers[rule.handler](option, sub, value);
+                case 'attr': blockProps[rule.attr] = rule.value ?? value; if (rule.addClass) addClass(rule.addClass); return;
+                case 'class': addClass(rule.class); return;
+                case 'classes': addClass(classes(value)); return;
+                case 'container-class': addContainer(rule.class); return;
+                case 'container-classes': addContainer(classes(value)); return;
+                case 'prefixed-class':
+                    if (rule.skipBelow !== undefined && parseInt(value) < rule.skipBelow) return 'stop';
+                    //===> Values off the scale get their CSS from the spacing collector <===//
+                    addClass(`${sub}-${value}`); return;
+                case 'prefixed-container-class': addContainer(`${sub}-${value}`); return;
+                case 'column-size': addClass(`${rule.replace ? sub.replace(...rule.replace) : rule.prefix}${colSizeHandler(value)}`); return;
+                case 'css': CustomCSS[rule.css] = `${value}${rule.suffix || ''}`; return;
+                case 'color':
+                    if (value.value.includes('var(')) CustomCSS[rule.css] = value.value;
+                    else addClass(value.value);
+                    if (rule.addClassOnce && !blockProps.className.includes(rule.addClassOnce)) addClass(rule.addClassOnce);
+                    return;
+            }
+        };
 
         //===> Rendering Options <===//
         Object.entries(attributes).forEach(([option_name, option_value]) => {
-            //===> Exclude Options <===//
-            const excluded = ["tagName", "className", "align", "metadata", "content", "lightbox_type", "url", "label"];
-            if (excluded.some(opt => opt === option_name) || option_name.startsWith('name-')) return;
-    
-            //===> if its a Normal Values that should be string <===//
-            if (isNormalValue(option_value) && attributes[option_name]) {
-                //====> Invalid Values Check <====//
-                if (attributes[option_name] === "null" || attributes[option_name] === "on" || attributes[option_name] === "undefined") return;
+            //===> Excluded Options <===//
+            if (map.skip.attributes.includes(option_name) || map.skip.attributePrefixes.some(prefix => option_name.startsWith(prefix))) return;
+            if (!option_value) return;
 
-                //===> HTML ID <===//
-                if (option_name === "id") {
-                    blockProps['id'] = attributes[option_name];
-                }
-    
-                //===> Columns Size <===//
-                else if (isColumn && option_name === "size") {
-                    blockProps.className += ` col${colSizeHandler(option_value)}`;
-                }
-    
-                //===> Data Modal <===//
-                else if (option_name === "data_modal") {
-                    blockProps['data-modal'] = attributes[option_name];
-                }
-    
-                //===> Menu Data ID <===//
-                else if (option_name === "data_id") {
-                    blockProps.className += ` menu-toggle`;
-                    blockProps['data-id'] = attributes[option_name];
-                }
-    
-                //===> for Icons <===//
-                else if (option_name === "icon" && attributes[option_name]) {
-                    //===> Check if the type is an icon or square <===//
-                    if (attributes.type.includes('icon') || attributes.type.includes('square')) {
-                        blockProps.className += ` ${attributes[option_name].toString().replace(',', ' ').trim()}`;
-                    }
-                }
-    
-                //===> Fallback for Old Types <===//
-                else if (option_name === "type") {
-                    blockProps.className += ` ${attributes[option_name].replace('normal', 'btn').trim()}`;
-                }
-    
-                //===> Other Options <===//
-                else if (attributes[option_name]) {
-                    container.className += ` ${attributes[option_name].toString().replace(',', ' ').trim()}`;
-                };
-            }
-    
-            //===> for Boolean Options <===//
-            else if (isBooleanVal(option_value) && attributes[option_name]) {
-                //===> Flexbox <===//
-                if (option_name === "isFlexbox" && option_value === true) {
-                    container.className += ` flexbox`;
-                }
-                //===> for Link Options <===//
-                else if (option_name === "isLink" || option_name === "inNewTab") {
-                    //===> New Tab Link <===//
-                    if (option_name === "inNewTab") {blockProps['target'] = "_blank";} 
-                    //===> Noopener Link <===//
-                    else {blockProps['rel'] = "noopener";}
-                }
-                //===> for icon End <===//
-                else if (option_name === "iconEnd" && option_value) {
-                    blockProps.className += ' btn-icon-end';
-                }
-                //===> for icon Label <===//
-                else if (option_name === "iconLabel" && option_value) {
-                    blockProps.className += ' labeled';
-                }
-                //===> for Lightbox Options <===//
-                else if (option_name === "isLightBox" && option_value) {
-                    //===> Lightbox Class <===//
-                    blockProps.className += ' px-lightbox';
-                    //===> Lightbox Media Type <===//
-                    if (attributes.lightbox_type) blockProps['data-media'] = attributes.lightbox_type;
-                };
+            //===> Strings and Numbers <===//
+            if (isScalar(option_value)) {
+                if (map.skip.values.includes(option_value)) return;
+                const rule = map.values.find(rule => matches(rule, option_name, '', option_value));
+                if (rule) apply(rule, option_name, option_name, option_value);
             }
 
-            //===> if its {options-set} => [style, typography, responsive, flexbox/slider] <===//
-            else if (isObjectVal(option_value) && attributes[option_name]) {
-                //===> Flexbox Props <===//
-                if(!isGrid && option_name === "flexbox" && attributes.isFlexbox === false) return;
+            //===> Booleans (true only) <===//
+            else if (typeof option_value === 'boolean') {
+                const rule = map.booleans.find(rule => rule.name === option_name);
+                if (rule) apply(rule, option_name, option_name, option_value);
+            }
 
-                //===> loop on the Object Options <===//
+            //===> Option Sets: style, typography, responsive, flexbox, slider, setting … each sub-key on its own <===//
+            else if (typeof option_value === 'object') {
+                if (!isGrid && option_name === "flexbox" && attributes.isFlexbox === false) return;
+
                 Object.entries(option_value).forEach(([sub_option, sub_value]) => {
-                    //===> Check if the attribute is Set <===//
-                    if (!(sub_option in attributes[option_name]) || attributes[option_name][sub_option] == null || attributes[option_name][sub_option] === '') return;
+                    if (sub_value == null || sub_value === '') return;
+                    //===> Slider mode ignores the row layout options <===//
+                    if (attributes.flexbox?.slider === true && map.skip.sliderModeSubKeys.some(key => sub_option.includes(key))) return;
 
-                    //===> Slider Mode Checker <===//
-                    if (attributes.flexbox?.slider === true) {
-                        //===> if not-related option return void <===//
-                        if (["align", "nowrap", "masonry"].some(option => sub_option.includes(option))) return;
-                    };
+                    const rule = map.objects.find(rule => matches(rule, option_name, sub_option, sub_value));
+                    if (apply(rule, option_name, sub_option, sub_value) === 'stop') return;
 
-                    //===> Flexbox Equals Columns <===//
-                    if (option_name === "flexbox" && sub_option.includes("cols")) {
-                        //===> Slider Mode <===//
-                        if(attributes.flexbox.slider) {
-                            let dataAttr = `data-${sub_option === "cols" ? "items" : sub_option.replace('cols-', '')}`;
-                            container[dataAttr] = sub_value;
-                        }
-                        //===> Equals Mode <===//
-                        else if (attributes.flexbox.equals) {
-                            //===> add Classes <===//
-                            container.className += ` ${sub_option.replace('cols', 'row-cols') + colSizeHandler(sub_value)}`;
-                        }
-                    }
-
-                    //===> Slider Options <===//
-                    else if (option_name === "slider") {
-                        //===> Check if its save mode <===//
-                        if (!isSave || !attributes.flexbox.slider) return;
-                        //===> Autoplay <===//
-                        //===> Autoplay is on by default: only "off" is written (data-autoplay="false") <===//
-                        if (sub_option === "autoplay" && sub_value) {
-                            return;
-                        }
-                        //===> Set Options <===//
-                        else if (attributes.flexbox.slider) {
-                            container[`data-${sub_option}`] = `${sub_value}`;
-                        }
-                    }
-
-                    //===> if its a Object Value <===//
-                    else if (!isNormalValue(sub_value)) {
-                        //===> Background Specials <===//
-                        if (sub_option === "background" && sub_value.value) {
-                            //===> Adjust Primary Colors for Buttons <===//
-                            let isPrimary = false,
-                                colorsList = ["bg-primary", "bg-secondary", "bg-gray", "bg-dark", "bg-white", "bg-success", "bg-danger", "bg-warning", "bg-info"];
-
-                            //===> Clear Props <===//
-                            blockProps['data-src'] = null;
-                            blockProps.style?.backgroundImage ? blockProps.style.backgroundImage = null : null;
-                            if (!blockProps.style) blockProps.style = {};
-
-                            //===> Image Background <===//
-                            if (attributes.style.background.type === 'image' || attributes.style.background.type === '3d-viewer') {
-                                //===> Set Props <===//
-                                blockProps.className += ` px-media`;
-                                blockProps["data-src"] = sub_value.value;
-                                //===> Set 3D Type for Background <===//
-                                if(attributes.style.background.type === '3d-viewer') blockProps["data-type"] = attributes.style.background.type;
-                                //===> Set Background in Editor only <===//
-                                if(!isSave && attributes.style.background.type != '3d-viewer') blockProps.style.backgroundImage = `url("${sub_value.value}")`;
-                            }
-                            //===> Video Background <===//
-                            else if (attributes.style.background.type === 'video') {
-                                blockProps.className += ` px-media pds-video-bg`;
-                                blockProps["data-src"]      = sub_value.value;
-                                blockProps["data-loop"]     = "1";
-                                blockProps["data-type"]     = "embed";
-                                blockProps["data-embed"]    = "video";
-                                blockProps["data-muted"]    = "1";
-                                blockProps["data-autoplay"] = "1";
-                                if (sub_value.cover) blockProps["data-cover"] = sub_value.cover;
-                            }
-                            //===> Name Background <===//
-                            else {
-                                //===> Check Correct Colors for Buttons <===//
-                                colorsList.forEach(color => sub_value.value === color ? isPrimary = true : null);
-
-                                //===> Set the Background for Buttons <===//
-                                if (hasColors && isPrimary) {
-                                    blockProps.className += sub_value.value.includes('bg-white') ? ` light` : ` ${sub_value.value.replace('bg-', '')}`;
-                                }  
-                                //===> Set the Background for Other Elements <===//
-                                else {
-                                    //===> Custom Colors <===//
-                                    if (sub_value.value.includes('var(') && !sub_value.value.includes('--gradient')) {CustomCSS.backgroundColor = sub_value.value;}
-
-                                    //===> Custom Gradient <===//
-                                    else if (sub_value.value.includes('var(') && sub_value.value.includes('--gradient')) {CustomCSS.backgroundImage = sub_value.value;}
-
-                                    //===> Normal <===//
-                                    else {blockProps.className += ` ${sub_value.value}`;}
-                                }
-                            }
-                            //===> Background Rotation <===//
-                            if (sub_value.rotate) blockProps.className += ` ${sub_value.rotate}`;
-                        }
-
-                        //===> Overlay Background <===//
-                        else if (sub_option === "overly_bg" && sub_value.value) {
-                            //===> Video Background <===//
-                            if (attributes.style.overly_bg.type === 'video') return;
-                            //===> Image Background <===//
-                            else if (attributes.style.overly_bg.type === 'image') {CustomCSS['--overlay-bg'] = `url("${sub_value.value}")`;}
-                            //===> Name Background <===//
-                            else {CustomCSS['--overlay-bg'] = sub_value.value;}
-                        }
-
-                        //===> Border Color <===//
-                        else if (sub_option === "border-color" && sub_value.value) {
-                            if (sub_value.value.includes('var(')) CustomCSS['borderColor'] = sub_value.value;
-                            else {blockProps.className += ` ${sub_value.value}`;}
-                        }
-
-                        //===> Icon Color <===//
-                        else if (sub_option === "icon-color" && sub_value.value) {
-                            //===> 
-                            if (sub_value.value.includes('var(')) CustomCSS['--icon-color'] = sub_value.value;
-                            else {blockProps.className += ` ${sub_value.value}`;}
-                            //===> Coloring Class <===//
-                            if (!blockProps.className.includes('pds-icon-color')) blockProps.className += ` pds-icon-color`;
-                        }
-
-                        //===> Animations Specials <===//
-                        else if (sub_option === "animation") {
-                            Object.entries(sub_value).forEach(([key, value]) => {
-                                //===> Animation Name <===//
-                                if (key === "name") { blockProps[`data-animation`] = value; } 
-                                //===> Animation Group <===//
-                                else if (key === "group") {blockProps[`data-lazy-group`] = "true";} 
-                                //===> Animation Flow <===//
-                                else if (key === "reverse") {blockProps[`data-flow`] = value;}
-                                //===> Animation Other Options <===//
-                                else {blockProps[`data-${key}`] = value;}
-                            });
-                        }
-
-                        //===> Styles Support <===//
-                        else if (sub_option === "support") {
-                            sub_value.forEach(property => {
-                                //===> Enable Border <===//
-                                if (property === "enable-border") blockProps.className += ` border-reset`;
-                                //===> Enable Other Options <===//
-                                !property.includes('enable-') ? blockProps.className += ` ${property}` : null;
-                            });
-                        }
-
-                        //===> for Link Options <===//
-                        else if (isSave && option_name === "isLink" || isSave && option_name === "inNewTab") {
-                            //===> Open in New Tab <===//
-                            if (option_name === "inNewTab") {blockProps['target'] = "_blank";}
-                            //===> No Target Fallback <===//
-                            else {blockProps['rel'] = "noopener";}
-                        }
-
-                        //===> Has Icon <===//
-                        else if (sub_option === "hasIcon") { blockProps.className += ` tx-icon`; }
-
-                        //===> Display Support <===//
-                        else if (sub_option === "display") { blockProps.className += ` ${sub_value.toString().replace(',', ' ').trim()}`; }
-                        
-                        //===> for Array Values <===//
-                        else if (Array.isArray(sub_value)) { 
-                            blockProps.className += ` ${sub_value.toString().replace(',', ' ').trim()}`; 
-                        }
-                    }
-
-                    //===> for Normal strings and Arrays <===//
-                    else if (isNormalValue(sub_value)) {
-                        //===> Exclude Options <===//
-                        const excluded = ["dimensions", "url"];
-                        const findAndExcluded = ["bound-"];
-
-                        if (excluded.some(opt => opt === sub_option)) return;
-                        if (findAndExcluded.some(opt => opt.includes(sub_option))) return;
-
-                        //===> Postion Sticky <===//
-                        if (sub_option === "position" && sub_value === "sticky-absolute") { blockProps["data-sticky"] = `${sub_value}`; }
-
-                        //===> Media Settings <===//
-                        else if (option_name === "setting") {
-                            //===> Ratio Size <===//
-                            if (sub_option.includes('size') && sub_value !== "custom") {
-                                blockProps.className += ` ${sub_option.replaceAll('size', 'ratio')}-${sub_value}`;
-                            } else {
-                                blockProps[`data-${sub_option}`] = sub_value;
-                            }
-                        }
-
-                        //===> Icon List <====//
-                        else if (sub_option === "icon" && attributes.type === "list") {
-                            blockProps['data-icon'] = sub_value;
-                            blockProps.className += ` icons-list`;
-                        }
-
-                        //===> Icon List <====//
-                        else if (sub_option === "icon" && attributes.type === "font") {
-                            blockProps.className += ` ${sub_value.toString().replace(',', ' ').trim()}`;
-                        }
-
-                        //===> Positions Values <===//
-                        else if (sub_option.startsWith("pos-")) {
-                            //===> Custom Positions <===//
-                            if (!positions_sizes.includes(parseInt(sub_value))) {
-                                //===> Add the ClassName <===//
-                                blockProps.className += ` ${sub_option}-${sub_value}`;
-                            }
-                            //===> Name Positions <===//
-                            else { blockProps.className += ` ${sub_option}-${sub_value}`; }
-                        }
-
-                        //===> Margin Values <===//
-                        else if (isMargin.some(css => sub_option.startsWith(css))) {
-                            //===> Custom Value <===//
-                            if (!utilities_sizes.includes(parseInt(sub_value))) {
-                                //===> Add the ClassName <===//
-                                blockProps.className += ` ${sub_option}-${sub_value}`;
-                            }
-                            //===> Name Value <===//
-                            else { blockProps.className += ` ${sub_option}-${sub_value}`; }
-                        }
-
-                        //===> Padding Values <===//
-                        else if (isPadding.some(css => sub_option.startsWith(css))) {
-                            //===> Invalid Values Check <===//
-                            if (parseInt(sub_value) < -1) return;
-                            //===> Custom Value <===//
-                            else if (!utilities_sizes.includes(parseInt(sub_value))) {
-                                //===> Add the ClassName <===//
-                                blockProps.className += ` ${sub_option}-${sub_value}`;
-                            }
-                            //===> Name Value <===//
-                            else { blockProps.className += ` ${sub_option}-${sub_value}`; }
-                        }
-
-                        //===> Layout Gap <===//
-                        else if (sub_option.includes('gpx') || sub_option.includes('gpy') && !sub_option.includes('fix')) {
-                            container.className += ` ${sub_option}-${sub_value}`;
-                        }
-
-                        //===> Border Values <===//
-                        else if (sub_option.includes('border-') && !sub_option.includes('border-style') && !sub_option.includes('bound-')) {
-                            //===> Set Custom Border <===//
-                            CustomCSS[`--${sub_option}`] = `${Phenix(document).toREM(sub_value)}`;
-                            //===> Add the ClassName <===//
-                            let classOption = sub_option.replace('-md', '').replace('-lg', '').replace('-xl', ''),
-                                customClass = `${classOption}-custom`,
-                                defaultClass = `${!attributes.style['border-style'] ? 'border-solid' : ''}`;
-                            //===> ... <===//
-                            if (!blockProps.className.includes(customClass)) blockProps.className += ` ${customClass}`;
-                            if (!blockProps.className.includes(defaultClass)) blockProps.className += ` ${defaultClass}`;
-                        }
-    
-                        //===> Flexbox Values <===//
-                        else if (option_name === "flexbox") {container.className += ` ${sub_value.toString().replace(',', ' ').trim()}`;}
-                        
-                        //===> Responsive Columns Sizes <===//
-                        else if (isColumn && option_name === "responsive" && sub_option.includes('size-')) {
-                            blockProps.className += ` ${sub_option.replace("size", "col")}${colSizeHandler(sub_value)}`;
-                        }
-
-                        //===> Marquee Speed <===//
-                        else if (sub_option === "marquee-speed") { blockProps['data-speed'] = sub_value; }
-
-                        //===> Custom Text Colors <===//
-                        else if (option_name === "typography" && sub_option === "color" && sub_value.includes('var')) {CustomCSS.color = sub_value;}
-
-                        //===> Overlay Options <===//
-                        else if (option_name === "style" && sub_option === "overly_opacity") {CustomCSS['--opacity'] = `${sub_value}%`;}
-
-                        //===> Other Values <===//
-                        else {
-                            //====> Invalid Values Check <====//
-                            if (sub_value === "null" || sub_value === "on" || sub_value === "undefined" || sub_value === "true" || sub_value === "false") return;
-
-                            //====> Check URL Classes Fix <====//
-                            const urlPattern = new RegExp(/(www|http:|https:)+[^\s]+[\w]/);
-                            if (urlPattern.test(sub_value)) return;
-
-                            //====> Check if icon is activate <====//
-                            if (option_name === "style" && sub_option === "icon" && !attributes.style?.hasIcon) return;
-
-                            //====> Grid Layouts <===//
-                            if (isColumn && attributes.isFlexbox || isGrid) {
-                                container.className += ` ${sub_value.toString().replace(',', ' ').trim()}`;
-                            }
-                            //====> Class names <====//
-                            else {
-                                blockProps.className += ` ${sub_value.toString().replace(',', ' ').trim()}`;
-                            }
-                        }
-                    };
-
-                    //===> Data Settings <===//
-                    if (option_name === "setting") {
-                        //===> Ratio Size <===//
-                        if (sub_option.includes('size') && sub_value !== "custom") {
-                            blockProps.className += ` ${sub_option.replaceAll('size', 'ratio')}-${sub_value}`;
-                        } else {
-                            blockProps[`data-${sub_option}`] = sub_value;
-                        }
-                    }
+                    map.after.forEach(rule => matches(rule, option_name, sub_option, sub_value) && apply(rule, option_name, sub_option, sub_value));
                 });
-            };
+            }
         });
 
         //===> Activate Slider in Editor <===//
-        if (isSave && attributes.flexbox?.slider || attributes.slider?.preview) container.className += ' px-slider';
-        else { container.className.replace('px-slider', ''); }
-    
+        if (isSave && attributes.flexbox?.slider || attributes.slider?.preview) addContainer('px-slider');
+
         //===> Check the Style Props <===//
         if (!blockProps.style) blockProps.style = {};
-    
+
         //===> Data Attributes Options <===//
         Object.entries(container).forEach(([option_name, option_value]) => {
-            if (option_name === "className") return;
-            else blockProps[option_name] = option_value;
+            if (option_name !== "className") blockProps[option_name] = option_value;
         });
-    
+
         //===> CSS Attributes Options <===//
         Object.entries(CustomCSS).forEach(([option_name, option_value]) => {
             blockProps.style[`${option_name}`] = option_value;

@@ -7,7 +7,7 @@ Block options are saved as attributes, and the renderer turns them into Phenix c
 | Static blocks (editor preview and `save()`) | `window.PhenixBlocks.OptionsRenderer({ attributes, blockProps, isSave, hasColors, isColumn, isGrid })` | `src/blocks/pds-helpers.js` |
 | Dynamic blocks (PHP render callbacks) | `pds_blocks_options_render($block_attributes, $slider_attrs, $grid_classes)` | `src/blocks/blocks.php` |
 
-They are separate code. **A change to how an attribute is rendered must be made in both**, or the editor and the front end disagree. Parity is tracked in PB-111. Changing the matching rules is an architectural decision: ask the maintainer first.
+The JavaScript renderer reads its rules from **`src/blocks/options-map.json`** (PB-266). The PHP renderer is frozen: bug fixes only, no new options, until the dynamic blocks move to native blocks (PB-111, PB-210). A new option is added to the map, and only reaches dynamic blocks if it is also added to the PHP code. Changing the matching rules is an architectural decision: ask the maintainer first.
 
 Navigation and Page Head have their own loops in their `index.php` instead of the PHP renderer.
 
@@ -25,7 +25,26 @@ const renderProps = PhenixBlocks.OptionsRenderer({
 // renderProps.container.className: the layout classes for the inner wrapper
 ```
 
-It walks the attributes:
+### The options map
+
+`src/blocks/options-map.json` is printed into the editor as `window.pdsOptionsMap`, before `pds-helpers.js` (`pds_blocks_register_editor_helpers()` in `src/blocks/blocks.php`). `OptionsRenderer` loops over the attributes and, for each one, uses the first rule that matches:
+
+| Section | Applies to | Example rule |
+|---|---|---|
+| `skip` | attribute names and values that never render | `tagName`, `name-*`, the values `null`, `on`, `undefined` |
+| `values` | top-level strings and numbers | `{ "name": "data_modal", "to": "attr", "attr": "data-modal" }` |
+| `booleans` | top-level `true` values | `{ "name": "iconEnd", "to": "class", "class": "btn-icon-end" }` |
+| `objects` | each sub-key of `style`, `typography`, `responsive`, `flexbox`, `slider`, `setting` … | `{ "subPrefix": ["mt", "mb", "ms", "me"], "to": "prefixed-class", "scale": "spacing", "collector": true }` |
+| `after` | rules that run after the `objects` match unless it stopped | the media `setting` rule (it runs twice today: a known issue) |
+
+- **Matching:** `name` and `option` (the attribute), `sub` (one key or a list), `subPrefix`, `subIncludes`, `subExcludes`, `subPartOf`, `valueKind: "structured"` (objects, arrays and booleans), `isArray`, `hasValue` (`value.value` is set), `valueEquals`, `valueIncludes`, `typeEquals` (the block's `type` attribute) and `flag` (`isColumn`, `isGrid`, `isSave`, `hasColors`).
+- **Output (`to`):** `attr` (with `value` or the option's value, and `addClass`), `class`, `classes` (the value as class names), `container-class`, `container-classes`, `prefixed-class` (`<sub-key>-<value>`, with `skipBelow`), `prefixed-container-class`, `column-size`, `css` (with `suffix`), `color` (a class, or the CSS property for `var(…)` values), `skip` (stop, and skip the `after` rules), `none`, and `handler`.
+- **Handlers** are the cases a rule can't describe, written in `OptionsRenderer`: `buttonIcon`, `buttonType`, `lightbox`, `flexboxColumns`, `slider`, `background`, `overlayBackground`, `animation`, `support`, `mediaSetting`, `borderWidth`, `fallback` (the value as classes, on the container for grid layouts).
+- `scale` and `collector` mark the rules whose values off the scale get CSS from the spacing collector; the schema (PB-267) reads them too.
+
+The rules keep today's output exactly, known issues included: `npm run test:renderer` checks 672 cases (save and editor), so a change to the map that changes any class fails until `tests/renderer/cases.json` is updated on purpose.
+
+What the rules do today:
 
 **Scalars (string or number)**
 - `id` becomes the element `id`.

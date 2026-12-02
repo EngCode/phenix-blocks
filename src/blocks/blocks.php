@@ -257,6 +257,12 @@ if (!function_exists('pds_blocks_register_editor_helpers')) :
         $dependencies = array('wp-blocks', 'wp-element', 'wp-editor', 'wp-edit-site', 'wp-plugins');
 
         wp_register_script('pds-blocks-logic', $helpers_uri.'pds-helpers.js', $dependencies, $version, true);
+
+        //===> The Options Map the Renderer reads (options-map.json, PB-266) <===//
+        $options_map = json_decode((string) file_get_contents(__DIR__ . '/options-map.json'), true);
+        if (is_array($options_map)) {
+            wp_add_inline_script('pds-blocks-logic', 'window.pdsOptionsMap = ' . wp_json_encode($options_map) . ';', 'before');
+        }
         wp_register_script('pds-blocks-data', $helpers_uri.'pds-data-list.js', $dependencies, $version, true);
     }
 endif;

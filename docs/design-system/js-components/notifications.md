@@ -1,6 +1,6 @@
 ---
 title: "Notifications"
-verified: 2026-11-30
+verified: 2026-12-02
 source: https://phenix-projects.test/blog/design-docs/notifications/
 source_modified: 2025-01-10
 ---
@@ -39,13 +39,13 @@ Phenix('.save-button').on('click', () => {
 
 Without `position`, messages stack at the bottom start of the screen.
 
-`position` is `"Y, X"` (a string or an array). The X part works: `start`, `center` or `end`. The Y part (`top`, `center`, `bottom`) currently has no effect: a message with a position is always centred vertically (tracked as PB-155).
+`position` is `"Y, X"` (a string or an array): Y is `top`, `center` or `bottom`, X is `start`, `center` or `end` (`start` is the right side in RTL). A missing or unknown part falls back to `bottom` / `start`.
 
 ```js
 Phenix(document).notifications({message: 'Saved', position: 'center, end'});
 ```
 
-The notifications area is built once, by the first call: if the first call has no `position`, later calls with a position still use the bottom-start layout.
+Each position gets its own `.px-notifications` area (with `data-position="Y-X"`), created by the first message shown there; messages in the same position stack in the order they were shown.
 
 ## Options
 

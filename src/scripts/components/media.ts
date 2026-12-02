@@ -98,17 +98,18 @@ PhenixElements.prototype.multimedia = function (options?:{
             player_autoplay = element.getAttribute('data-autoplay') || options?.autoplay || 'hover';
 
         //====> Set Media Size <====//
-        if (ratio && ratio != null || undefined) {
-            //====> Predefined Ratio's <====//
-            if (!element.classList.toString().includes('ratio')) element.classList.add(`ratio-${ratio}`);
+        if (ratio) {
+            let size = `${ratio}`.trim(),
+                has_ratio = element.classList.toString().includes('ratio');
 
-            //====> Otherwise <====//
-            else {
-                //====> Convert To Number <====//
-                let ratio_convert = parseInt(ratio);
-                //====> Set Height w/ Padding Bottom <====//
-                ratio_convert > 0 ? element.style.setProperty('--ratio-size', `${ratio_convert}%`) : null;
+            //====> A Percentage [75% or 75]: the .ratio Class with that Height <====//
+            if (/^\d+(\.\d+)?%?$/.test(size) && parseFloat(size) > 0) {
+                if (!has_ratio) element.classList.add('ratio');
+                element.style.setProperty('--ratio-size', `${parseFloat(size)}%`);
             }
+
+            //====> Predefined Ratio's [16x9, none …] <====//
+            else if (!has_ratio) element.classList.add(`ratio-${size}`);
         }
 
         //====> if has Valid Source <====//
@@ -342,6 +343,6 @@ PhenixElements.prototype.multimedia = function (options?:{
         }
 
         //====> None-Valid Source <====//
-        else element.style.backgroundImage = 'https://placehold.co/1280x650?text=Source+URL+Not+Supported+or+404';
+        else element.style.backgroundImage = `url("${Phenix(document).getURL().phenixJS.replace('js/', 'img/')}placeholder-16x9.svg")`;
     });
 }

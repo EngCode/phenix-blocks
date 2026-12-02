@@ -1,6 +1,6 @@
 ---
 title: "Multimedia"
-verified: 2026-11-30
+verified: 2026-12-02
 source: https://phenix-projects.test/blog/design-docs/multimedia/
 source_modified: 2025-01-10
 ---
@@ -39,7 +39,9 @@ Keep in mind:
 
 ### `data-size`
 
-`data-size` sets the ratio from an attribute. On an element with no ratio class, `data-size="16x9"` adds the `ratio-16x9` class and `data-size="none"` adds `ratio-none`. A percentage such as `data-size="75%"` only works when the element already has a ratio class (for example `class="px-media ratio"`); it then sets `--ratio-size: 75%` (the percentage-only case is tracked as PB-171).
+`data-size` sets the ratio from an attribute. On an element with no ratio class, `data-size="16x9"` adds the `ratio-16x9` class and `data-size="none"` adds `ratio-none`. A percentage such as `data-size="75%"` (or `75`) gives the element the `ratio` class, if it has no ratio class yet, and sets `--ratio-size: 75%`.
+
+An element with neither `data-src` nor `data-gradient` shows the plugin's placeholder image (`assets/img/placeholder-16x9.svg`) as its background.
 
 ## Media types
 
@@ -102,7 +104,7 @@ Each option can be set in the `multimedia()` call or as the `data-*` attribute; 
 |---|---|---|---|
 | `type` | `data-type` | `background` | `background`, `image`, `gradient`, `mixed-bg`, `iframe`, `embed`, `3d-viewer` |
 | `src` | `data-src` | | media URL |
-| `size` | `data-size` | | a ratio such as `16x9`, `none`, or a percentage (see above) |
+| `size` | `data-size` | | a ratio such as `16x9`, `none`, or a percentage such as `75%` (see above) |
 | `alt` | `data-alt` | page title | alternative text for `image` |
 | `lazyloading` | `data-lazyloading` | `false` | `true`, `false` |
 | `gradient.value` | `data-gradient` | | gradient arguments |

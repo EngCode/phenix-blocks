@@ -179,11 +179,8 @@ export class PhenixElements extends Array<HTMLElement | Record <string, any>> {
                 if (all_target) {
                     //====> Loop Through All Next Siblings <====//
                     while (nextUnit) {
-                        //====> if All has Target & Matches this Unit <====//
-                        if (all_target && nextUnit.matches(all_target)) siblings.push(nextUnit);
-    
-                        //====> if All has no Target get this Unit <====//
-                        if (!all_target) siblings.push(nextUnit);
+                        //====> Every Next Sibling that Matches the Target <====//
+                        if (nextUnit.matches(target)) siblings.push(nextUnit);
     
                         //====> get the next one <====//
                         nextUnit = nextUnit.nextElementSibling;
@@ -267,14 +264,11 @@ export class PhenixElements extends Array<HTMLElement | Record <string, any>> {
 
         //====> Loop Through Phenix Elements <====//
         this.forEach((element:any) => {
-            //====> All Children <====//
-            let all_childs = element.children;
-    
-            //====> if No target [Return All Direct Children] <====//
-            if (!target) childs = all_childs;
-    
-            //====> if Target is Matched Return it <====//
-            if (target) all_childs.forEach(element => element.matches(target) ? childs.push(element) : '');
+            //====> All Children [an HTMLCollection has no forEach] <====//
+            let all_childs = Array.from(element.children) as HTMLElement[];
+
+            //====> All Direct Children, or the Ones that Match the Target <====//
+            all_childs.forEach(child => !target || child.matches(target) ? childs.push(child) : '');
         });
 
         //====> Return Children <====//
@@ -373,10 +367,12 @@ export class PhenixElements extends Array<HTMLElement | Record <string, any>> {
             //====> Return Phenix Elements <====//
             return this;
 
-        //====> Live Event <====//
-        } else if (live && this.length > 0) {
-            //====> Create Time Loop & Attach Event <====//
-            let timerLoop = setInterval(() => this.forEach((element:HTMLElement) => element.addEventListener(event, callback)), timer | 300);
+        //====> Live Event: every [timer] ms, attach the event to the elements the selector matches now [new ones included] <====//
+        } else if (live && (this.length > 0 || this.selector)) {
+            //====> The same callback is only attached once per element <====//
+            const attach = () => (this.selector ? document.querySelectorAll(this.selector) : this).forEach((element:HTMLElement) => element.addEventListener(event, callback));
+            attach();
+            let timerLoop = setInterval(attach, timer || 300);
 
             //====> Return the Elements & Time Loop <====//
             return {
@@ -719,6 +715,9 @@ export class PhenixElements extends Array<HTMLElement | Record <string, any>> {
         return value === true || value === 'true' || value === '1' ? true : value === false || value === 'false' || value === '0' ? false : typeof value === 'string' ? value : false;
     };
 
+    /*====> The Selector a Query was Made From (used by live events) <====*/
+    declare selector?:string;
+
     /*====> Define Information <====*/
     height; getCSS; direction; getURL;
     inView; viewport; copyrights;
@@ -749,14 +748,19 @@ const Phenix = (selector?:any) => {
     if (typeof(selector) === 'string' && selector.length > 0) {
         //====> Select as Phenix Elements <====//
         const selected = document.querySelectorAll(selector);
-        //====> Create Elements Query <====//
-        return new PhenixElements(...selected);
+        //====> Create Elements Query [keep the selector for live events] <====//
+        const query:any = new PhenixElements(...selected);
+        query.selector = selector;
+        return query;
     }
 
-    /*====> if its Elements Passed it <====*/
-    else if (selector !== null && typeof(selector) !== 'undefined' || 'number') {
-        //====> if Not Array Make it one <====//
-        const elements = Array.isArray(selector) ? selector : [selector];
+    /*====> if its Elements Passed it [an empty string selects nothing] <====*/
+    else {
+        //====> Unpack a NodeList / HTMLCollection, Wrap a Single Element <====//
+        const elements = selector === '' ? []
+            : Array.isArray(selector) ? selector
+            : (selector instanceof NodeList || selector instanceof HTMLCollection) ? Array.from(selector)
+            : [selector];
         //====> Filter Undefined/Nulled Items <====//
         const filteredElements = elements.filter((element) => element !== null && element !== undefined);
         //====> and Create Elements Query <====//

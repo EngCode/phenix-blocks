@@ -15,8 +15,60 @@ if (!function_exists('pds_metabox_create')) :
      * @return void
     */
 
+    //===> Field Options <===//
+    if (!function_exists('pds_metabox_field_options')) :
+        /**
+         * Options of a select, multi-select, radio or checkbox field: an array value => label, or post_type:type1,type2 for published posts
+         * @since Phenix Blocks 2.0.0
+         * @return array
+        */
+        function pds_metabox_field_options($metabox) {
+            $options = array();
+            if (!isset($metabox["options"])) return $options;
+
+            //===> Static options array <===//
+            if (is_array($metabox["options"]) || is_object($metabox["options"])) return (array) $metabox["options"];
+
+            //===> Dynamic options from post types <===//
+            if (is_string($metabox["options"]) && strpos($metabox["options"], 'post_type:') === 0) {
+                $post_types = array_map('trim', explode(',', str_replace('post_type:', '', $metabox["options"])));
+                $posts = get_posts(array(
+                    'post_type' => $post_types,
+                    'posts_per_page' => -1,
+                    'post_status' => 'publish',
+                    'orderby' => 'title',
+                    'order' => 'ASC'
+                ));
+                $options[''] = '-- Select Item --';
+                foreach ($posts as $post) {
+                    $post_type_label = get_post_type_object($post->post_type)->labels->singular_name;
+                    $options[$post->ID] = $post->post_title . ' (' . $post_type_label . ')';
+                }
+            }
+
+            return $options;
+        }
+    endif;
+
+    //===> Fields Saved as "Nothing" When Left Empty <===//
+    if (!function_exists('pds_metabox_clears_when_empty')) :
+        /**
+         * Field types that send nothing when empty (unchecked, nothing chosen), so their meta is deleted on save
+         * @since Phenix Blocks 2.0.0
+         * @return bool
+        */
+        function pds_metabox_clears_when_empty($type) {
+            return in_array($type, array("option-switch", "option-checkbox", "option-radio", "multi-select"), true);
+        }
+    endif;
+
     //===> Create Fields <===//
     if (!function_exists('pds_metabox_fields_create')) :
+        /**
+         * Custom-field markup of one meta box group for a post or a term, with every value escaped
+         * @since Phenix Blocks 1.0
+         * @return string
+        */
         function pds_metabox_fields_create($metabox_group, $term) {
             //===> Output <===//
             $output = '';
@@ -168,52 +220,56 @@ if (!function_exists('pds_metabox_create')) :
                     $field_html .= '</div>'; // End px-form-repeater
                 }
 
-                //===> for Select Type <===//
+                //===> for Select and Multi-Select Types <===//
                 else if ($type_checkpoints["isSelect"]) {
+                    //===> Multi-Select: name[] and multiple, the saved value is an array <===//
+                    $is_multiple = $metabox["type"] === "multi-select";
+                    $selected_values = $is_multiple ? array_map('strval', (array) ($current_value ?: array())) : array();
+
                     $field_html = $label_html;
-                    $field_html .= '<select name="'.esc_attr($metabox["name"]).'" class="'.$input_classes.'">';
-                    
-                    //===> Handle dynamic options <===//
-                    $options = array();
-                    if (isset($metabox["options"])) {
-                        if (is_array($metabox["options"])) {
-                            //===> Static options array <===//
-                            $options = $metabox["options"];
-                        } else if (is_string($metabox["options"])) {
-                            //===> Dynamic options from post type <===//
-                            if (strpos($metabox["options"], 'post_type:') === 0) {
-                                //===> Extract post types from the string <===//
-                                $post_types_string = str_replace('post_type:', '', $metabox["options"]);
-                                //===> Split by comma and trim whitespace <===//
-                                $post_types = explode(',', $post_types_string);
-                                //===> Ensure post types are valid <===//
-                                $post_types = array_map('trim', $post_types);
-                                //===> Get posts of the specified post types <===//
-                                $posts = get_posts(array(
-                                    'post_type' => $post_types,
-                                    'posts_per_page' => -1,
-                                    'post_status' => 'publish',
-                                    'orderby' => 'title',
-                                    'order' => 'ASC'
-                                ));
-                                //===> Prepare options array <===//
-                                $options[''] = '-- Select Item --';
-                                //===> Loop through posts and create options <===//
-                                foreach ($posts as $post) {
-                                    $post_type_label = get_post_type_object($post->post_type)->labels->singular_name;
-                                    $options[$post->ID] = $post->post_title . ' (' . $post_type_label . ')';
-                                }
-                            }
-                        }
-                    }
-                    
+                    $field_html .= '<select name="'.esc_attr($metabox["name"]).($is_multiple ? '[]" multiple="multiple' : '').'" class="'.$input_classes.'">';
+
                     //===> Generate select options <===//
-                    foreach ($options as $option_value => $option_label) {
-                        $selected = ($current_value == $option_value) ? 'selected="selected"' : '';
-                        $field_html .= '<option value="'.esc_attr($option_value).'" '.$selected.'>'.esc_html($option_label).'</option>';
+                    foreach (pds_metabox_field_options($metabox) as $option_value => $option_label) {
+                        if ($is_multiple && $option_value === '') continue;
+                        $is_selected = $is_multiple ? in_array((string) $option_value, $selected_values, true) : $current_value == $option_value;
+                        $field_html .= '<option value="'.esc_attr($option_value).'" '.($is_selected ? 'selected="selected"' : '').'>'.esc_html($option_label).'</option>';
                     }
-                    
+
                     $field_html .= '</select>';
+                }
+
+                //===> for Radio Buttons: one input per option (Yes / No when the field has no options) <===//
+                else if ($type_checkpoints["isRadio"]) {
+                    $options = pds_metabox_field_options($metabox);
+                    if (empty($options)) $options = array('yes' => __("Yes", "pds-blocks"), 'no' => __("No", "pds-blocks"));
+
+                    $field_html = $label_html.'<div class="pds-choices flexbox flow-columns mb-20">';
+                    foreach ($options as $option_value => $option_label) {
+                        if ($option_value === '') continue;
+                        $checked = ((string) $current_value === (string) $option_value) ? 'checked' : '';
+                        $field_html .= '<label class="pds-choice display-block weight-normal mb-5"><input type="radio" name="'.esc_attr($metabox["name"]).'" value="'.esc_attr($option_value).'" '.$checked.' /> <span>'.esc_html($option_label).'</span></label>';
+                    }
+                    $field_html .= '</div>';
+                }
+
+                //===> for Checkboxes: one per option (saved as an array), or a single yes/no checkbox without options <===//
+                else if ($type_checkpoints["isCheckbox"]) {
+                    $options = pds_metabox_field_options($metabox);
+
+                    if (empty($options)) {
+                        $checked = ($current_value === 'yes' || $current_value === true) ? 'checked' : '';
+                        $field_html = '<label class="pds-choice display-block weight-normal mb-20"><input type="checkbox" name="'.esc_attr($metabox["name"]).'" value="yes" '.$checked.' /> <span>'.esc_html($metabox["label"]).'</span></label>';
+                    } else {
+                        $checked_values = array_map('strval', (array) ($current_value ?: array()));
+                        $field_html = $label_html.'<div class="pds-choices flexbox flow-columns mb-20">';
+                        foreach ($options as $option_value => $option_label) {
+                            if ($option_value === '') continue;
+                            $checked = in_array((string) $option_value, $checked_values, true) ? 'checked' : '';
+                            $field_html .= '<label class="pds-choice display-block weight-normal mb-5"><input type="checkbox" name="'.esc_attr($metabox["name"]).'[]" value="'.esc_attr($option_value).'" '.$checked.' /> <span>'.esc_html($option_label).'</span></label>';
+                        }
+                        $field_html .= '</div>';
+                    }
                 }
 
                 //===> For Swutch Toggles <===//
@@ -263,6 +319,11 @@ if (!function_exists('pds_metabox_create')) :
     endif;
 
     //===> Create Metaboxes <===//
+    /**
+     * Add meta boxes (post screens) and term fields (taxonomy screens) for a list of field groups, with their save handlers
+     * @since Phenix Blocks 1.0
+     * @return void
+    */
     function pds_metabox_create ($metaboxes) {
         //===> for Each Metabox as Group <===//
         foreach($metaboxes as $metabox_group) {
@@ -338,6 +399,10 @@ if (!function_exists('pds_metabox_create')) :
                             $clean_value = pds_metabox_clean_value($metabox["type"] ?? "text", $_POST[$metabox["name"]]);
                             update_post_meta($post_id, $metabox["name"], $clean_value);
                         }
+                        //===> Unchecked switch / checkbox, no radio or multi-select choice <===//
+                        elseif (pds_metabox_clears_when_empty($metabox["type"] ?? "")) {
+                            delete_post_meta($post_id, $metabox["name"]);
+                        }
                     }
                 });
             } 
@@ -411,6 +476,9 @@ if (!function_exists('pds_metabox_create')) :
                                 //===> Handle regular fields <===//
                                 if (isset($_POST[$metabox["name"]])) {
                                     update_term_meta($term_id, $metabox["name"], pds_metabox_clean_value($metabox["type"] ?? "text", $_POST[$metabox["name"]]));
+                                } else if (pds_metabox_clears_when_empty($metabox["type"] ?? "")) {
+                                    //===> Unchecked switch / checkbox, no radio or multi-select choice <===//
+                                    delete_term_meta($term_id, $metabox["name"]);
                                 }
                             }
                         }
@@ -465,11 +533,9 @@ if (!function_exists('pds_metabox_create')) :
                                 //===> Handle regular fields <===//
                                 if (isset($_POST[$metabox["name"]])) {
                                     update_term_meta($term_id, $metabox["name"], pds_metabox_clean_value($metabox["type"] ?? "text", $_POST[$metabox["name"]]));
-                                } else {
-                                    // For checkbox/switch fields that aren't checked, delete the meta
-                                    if ($metabox["type"] === "option-switch" || $metabox["type"] === "option-checkbox") {
-                                        delete_term_meta($term_id, $metabox["name"]);
-                                    }
+                                } else if (pds_metabox_clears_when_empty($metabox["type"] ?? "")) {
+                                    //===> Unchecked switch / checkbox, no radio or multi-select choice <===//
+                                    delete_term_meta($term_id, $metabox["name"]);
                                 }
                             }
                         }

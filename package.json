@@ -29,15 +29,14 @@
     "docs:build": "npm run docs:ref && vitepress build docs",
     "docs:preview": "vitepress preview docs",
     "docs:check": "node scripts/docs/generate-reference.mjs --check",
-    "test:server": "wp-playground-cli server --mount-dir . /wordpress/wp-content/plugins/pds-blocks --login --port 9400 --blueprint tests/blueprint.json",
+    "test:server": "npx --yes @wp-playground/cli@3.1.67 server --mount-dir . /wordpress/wp-content/plugins/pds-blocks --login --port 9400 --blueprint tests/blueprint.json",
     "test:blocks": "node scripts/tests/validate-blocks.mjs --baseline tests/fixtures/blocks-baseline.json"
   },
   "devDependencies": {
     "@wordpress/scripts": "^30.0.0",
-    "@wp-playground/cli": "^3.1.67",
     "concurrently": "^9.0.0",
     "glob": "^11.0.0",
-    "playwright-core": "^1.65.2",
+    "playwright-core": "^1.61.0",
     "sass": "^1.32.12",
     "ts-loader": "^9.5.1",
     "turndown": "^7.2.5",

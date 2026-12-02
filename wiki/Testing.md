@@ -36,13 +36,13 @@ The only automated editor test is the saved-block check below (PB-263); the rest
 
 | Piece | Path |
 |---|---|
-| WordPress with the plugin, logged in, port 9400 | `npm run test:server` (WordPress Playground, blueprint `tests/blueprint.json`) |
+| WordPress with the plugin, logged in, port 9400 | `npm run test:server` (WordPress Playground through `npx`, blueprint `tests/blueprint.json`; needs Node 24.18+) |
 | The check | `scripts/tests/validate-blocks.mjs` |
 | Saved content (one post per file) | `tests/fixtures/blocks/` |
 | Invalid blocks already known per file | `tests/fixtures/blocks-baseline.json` |
 | Refresh the fixtures from a local site | `scripts/tests/export-fixtures.php` |
 
-To run it locally, start `npm run test:server` in one terminal and run `npm run test:blocks` in another. The check opens `post-new.php` in the installed Chrome (`playwright-core`; set `PX_CHROME` to use another binary), runs `wp.blocks.parse()` on every fixture, and prints each Phenix block with `isValid === false` and the reason the editor gives. Use `--url` for another site, or pass files or folders to check other content.
+Playground is not a dev dependency, because it needs Node 24.18+ and the build only needs Node 20; CI runs this job on Node 24. To run it locally, start `npm run test:server` in one terminal and run `npm run test:blocks` in another. The check opens `post-new.php` in the installed Chrome (`playwright-core`; set `PX_CHROME` to use another binary), runs `wp.blocks.parse()` on every fixture, and prints each Phenix block with `isValid === false` and the reason the editor gives. Use `--url` for another site, or pass files or folders to check other content.
 
 - **The baseline.** The fixtures come from the docs and demo site, and some of its old posts are already invalid (older renderer class order, media `alt` added to `save()` without a deprecation, the old `pos-*-custom` markup). Those are listed per file in the baseline, and only new invalid blocks fail. When a deprecation fixes some of them, rewrite the baseline with `node scripts/tests/validate-blocks.mjs --baseline tests/fixtures/blocks-baseline.json --write-baseline`, and commit it: the count must only go down.
 - **New fixtures.** `WP_HOST=phenix-projects.test php scripts/tests/export-fixtures.php <path to wp-load.php> <site id> [max posts]` picks posts so that every Phenix block appears at least once and rewrites `tests/fixtures/blocks/`. Use the docs and demo site only: the fixtures are committed and must not hold client text.

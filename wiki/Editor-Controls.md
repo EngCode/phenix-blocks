@@ -47,14 +47,13 @@ const set_value = target => PhenixBlocks.set_value(target, attributes, setAttrib
 | `PhenixColors`, `PhenixBackground` | `colors/text.js`, `colors/background.js` | Palette, theme colours, gradients, images and videos |
 | `FlexAlignment` | `alignment.js` | The flexbox alignment grid |
 | `SuggestionsUrl` | `dynamic-url.js` | Link suggestions |
-| `TemplateMeta` | `templates-meta.js`, `sets/template-meta.js` | Options a theme template part declares (see [Admin and Data](Admin-and-Data)) |
+| `TemplateMeta` | `sets/template-meta.js` | Options a theme template part declares (see [Admin and Data](Admin-and-Data)) |
 
 ## Option sets (`sets/`)
 
-Grouped panels built from the basic controls: `padding`, `margin`, `position`, `border`, `styles`, `typography`, `sizes`, `flexbox`, `grid`, `responsive`, `animations`, `effects`, `slider`, `template-meta`.
+Grouped panels built from the basic controls: `padding`, `margin`, `position`, `border`, `styles`, `typography`, `sizes`, `flexbox`, `responsive`, `animations`, `effects`, `slider`, `template-meta`.
 
 - They take `attributes`, a setter (`mainSetter`), an optional `screen` and an `options` string that picks which parts to show (`options="size, align"`).
-- `sets/slider-swiper.js` and `GridSet` are not used by any block (cleanup: PB-176).
 - What each set does for users is on the docs site under **Editor → Block options**.
 
 ## Styling the controls

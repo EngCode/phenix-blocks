@@ -38,7 +38,6 @@ PhenixElements.prototype.multimedia = function (options?:{
     type?:string,   //===> background, image, video, embed, iframe, gradient, mixed-bg, audio
     src?:string,    //===> Media Source [URL]
     size?:string,   //===> Aspect Ratio Size [1x1, 4x3, 16x9, 16x10, 21x9, *%]
-    player?:string, //===> Players [phenix, html or standard]
     lazyloading?:boolean, //===> Lazyloading [true, false]
     //===> Gradient Settings <===//
     gradient?:{

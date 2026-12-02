@@ -71,8 +71,6 @@ The `duration` option of the old docs is kept for compatibility but has no effec
 | `into` | `data-into` | `0` |
 | `flow` | | `y` (`x` for horizontal scrolling) |
 
-The `type` option of the old docs is not used.
-
 ## Animated counter
 
 `counter()` counts a number up from 0 to its value.

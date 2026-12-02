@@ -10,7 +10,6 @@ import Phenix, { PhenixElements } from "..";
 
 /*====> Sticky Elements <====*/
 PhenixElements.prototype.sticky = function (options?:{
-    type?:string,   //===> Fixed, Sticky
     offset?:number, //===> Increase Target Position By [number]
     into?:number,   //===> Decrease Target Position By [number]
     flow?:string,   //===> Flow Direction [X, Y]

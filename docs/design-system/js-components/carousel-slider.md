@@ -117,14 +117,9 @@ Each option can be set in the `slider()` call or as an attribute; the attribute 
 | `data-sync` | | selector of the synced (thumbnails) slider |
 | `data-is-navigation` (`isNavigation`) | off | mark a slider as the thumbnails of a synced one |
 | `data-intersection` | off | mount when visible |
+| `data-drag` (`drag`) | on | `false` or `0` turns dragging off (links and buttons inside slides never start a drag) |
 | `data-wheel`, `data-wheelSleep`, `data-releaseWheel` | off | slide with the mouse wheel (Splide) |
 | `data-width`, `data-height`, `data-autoWidth`, `data-autoHeight`, `data-fixedWidth`, `data-fixedHeight`, `data-heightRatio` | | size options passed to Splide |
 | `data-update-after`, `data-waitForTransition` | on | `false` or `0` turns these Splide options off |
 
 The `breakpoints` option (JS only) takes Splide breakpoints, keyed by min-width.
-
-::: warning Known issue
-Dragging is always on.
-
-Tracked as PB-176.
-:::

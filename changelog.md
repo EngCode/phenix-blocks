@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
+- The loading screen is opt-in: new "Enable Loading Screen" switch (`pds_loading_enable`). Sites that already had a loading setting keep it on; new installs start with it off. It never prints in admin, AJAX/REST requests, feeds, embeds, the Customizer preview or the editor. The overlay is CSS-first and fades out by itself after 2.5s even if no script runs, so it can't get stuck (it used to stay on after downloads, `mailto:` links and back navigation). The default loading image no longer points at a development URL
 - Media Element images from the media library get `width`, `height`, `srcset` and `sizes` from WordPress (and `loading="lazy"` below the fold), by tagging them with the `wp-image-{id}` class. The old filter that gave every attachment image its full-size dimensions is removed.
 - Image sizes: only the sizes checked under Optimization → **Image Sizes** are generated on upload (medium, large and the theme's sizes by default), with **Generate all image sizes** and **Keep large originals as uploaded** switches. Before, every request reset the core sizes to 0, so uploads got no medium/large copies and no `srcset`. The zeroed core sizes are restored (150, 300, 768, 1024) on the first request, and originals are still kept as uploaded on sites that had that behaviour.
 - The icon font stylesheet loads on every screen (`media="all"`). Before, it was limited to screens 2500px wide, so icons that relied on it were missing on normal screens.

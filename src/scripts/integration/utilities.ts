@@ -270,26 +270,32 @@ PhenixElements.prototype.utilities = function (options?:{
             content_menu.innerHTML = "";
             //===> for Each Headline <===//
             headlines.forEach((element:HTMLElement, index) => {
-                //====> Get Data <====//
-                let title = element.textContent,
-                    itemHtml = `<li class="tx-nowrap"><a href="#section-${index}" class="smoth-scroller">${title}</a></li>`;
-        
+                //====> Build the Item (the title is set as text, not HTML) <====//
+                let item = document.createElement('li'),
+                    link = document.createElement('a');
+                item.className = 'tx-nowrap';
+                link.className = 'smoth-scroller';
+                link.setAttribute('href', `#section-${index}`);
+                link.textContent = element.textContent;
+                item.appendChild(link);
+
                 //====> Set ID <====//
                 element.setAttribute('id', `section-${index}`);
 
-                //====> Sub-Titles <====//
-                if (element.matches('h3') || element.matches('h4')) {
-                    //===> ... <===//
-                    let last_item = content_menu.querySelector('li:last-child'),
-                        last_list = last_item?.querySelector('ul') || content_menu;
-                    //====> Create new Menu <====//
-                    if (!last_list && last_item) last_list = Phenix(last_item).insert('append', '<ul class="table-of-content-menu pdx-15"></ul>');
-        
-                    //====> Create as Menu Item <====//
-                    Phenix(last_list).insert('append', itemHtml);
+                //====> Sub-Titles go in a list inside the last main title <====//
+                let last_item = content_menu.lastElementChild;
+                if ((element.matches('h3') || element.matches('h4')) && last_item) {
+                    let sub_list = last_item.querySelector(':scope > ul');
+                    //====> Create the Sub-Menu <====//
+                    if (!sub_list) {
+                        sub_list = document.createElement('ul');
+                        sub_list.className = 'table-of-content-menu pdx-15';
+                        last_item.appendChild(sub_list);
+                    }
+                    sub_list.appendChild(item);
                 }
                 //====> Create as Main Title <====//
-                else Phenix(content_menu).insert('append', itemHtml);
+                else content_menu.appendChild(item);
         
                 //====> Assign Last Title <====//
                 last_title = element;

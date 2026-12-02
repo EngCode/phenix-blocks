@@ -60,5 +60,5 @@ Values off the scale are not CSS classes: the spacing collector writes them at r
 - **Names.** Variables are `$lowercase_with_underscore`, mixins `make_*`, partials `_name.scss`.
 - **Comments.** Section headers are `/*==== Name ====*/`, inline comments `//===> What it does <===//`.
 - **Variables to edit.** `_theme.scss` holds the theme variables (colours, radius, shadows, component tokens). `utilities/_colors.scss` writes the colour variables. Both write to `$px-root`.
-- **Unused file.** `utilities/_hovers.scss` is not imported anywhere; the hover effects live in `utilities/_effects.scss` (cleanup: PB-176).
+- **Hover effects** live in `utilities/_effects.scss`.
 - **Animations.** The animation stylesheets have their own source, `src/animations/`, built by `build:animate`.

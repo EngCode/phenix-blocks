@@ -623,10 +623,6 @@ window.PhenixBlocks.dataLists = {
                 { "label": "Shrink-25%", "value": "pds-hvr-scale--25"},
             ],
 
-            "Attention" : [
-                { "label": "Highlight", "value": "pds-hvr-highlight"},
-            ],
-
             "Animate CSS" : [
                 { "label": "Floating", "value": "pds-hvr-floating"},
                 { "label": "Shaking", "value": "pds-hvr-ringing"},

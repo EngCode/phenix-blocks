@@ -30,11 +30,6 @@ The attention animations (`tada` … `rubberBand`) use keyframes from the animat
 <div class="card bg-white bx-shadow-dp-2 pds-hvr-floating">…</div>
 ```
 
-::: warning Known issue
-The editor's hover list also offers **Highlight** (`pds-hvr-highlight`, meant to fade the siblings of the hovered element). Its CSS is commented out, so it does nothing.
-
-Tracked as PB-176 (cleanup).
-:::
 
 ## Always animated
 

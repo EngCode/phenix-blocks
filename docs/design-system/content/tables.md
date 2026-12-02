@@ -62,5 +62,3 @@ Wrap a wide table in `.table-responsive`: the table gets a fixed width and the w
     --table-padding: 0.9375rem;   /* side padding of the cells; vertical padding is derived from it */
 }
 ```
-
-`--table-background`, `--table-head-bg` and `--table-radius` are also declared but not used by any rule (tracked as PB-176).

@@ -30,6 +30,7 @@ Phase 3: separate the editor and admin from the Phenix front-end design system.
 - Editor canvas rules (block outlines, empty-area hints, preview fixes) moved from `admin.css` into the new `pds-editor-canvas.css` (+ RTL), loaded only for the canvas iframe; before they reached the canvas only through WordPress's compatibility copy of editor-shell stylesheets. `admin.css` keeps the editor-shell fixes, and its control rules use the `--pds-*` tokens. The RTL heading font rule now applies to headings inside the canvas only, not to every heading of the editor (PB-104).
 
 ### Removed
+- Dead styles (PB-176): `src/sass/_customize.scss` and `utilities/_hovers.scss` (imported by nothing), the unused `--table-background`, `--table-head-bg` and `--table-radius` variables, and the **Highlight** hover effect, whose CSS had been commented out (saved blocks keep the class, which never had an effect).
 - The Documentation admin page (`admin/pds-dashboard.php`).
 - The "Phenix Blocks" settings tab and the per-block on/off options: all 19 Phenix blocks are always registered; hide blocks in the editor (Preferences → Blocks). Also the unused core-blocks panel and `core-blocks-remover.js` (all commented out), and with it the `extendify_load_library` filter it added. Their option keys are no longer registered, returned by the options REST endpoint or added as defaults; values already stored stay in the database, unused.
 - `pds-editor-phenix.css` and `scripts/build-scoped-phenix.mjs` (replaced by `pds-phenix-ui.css`).

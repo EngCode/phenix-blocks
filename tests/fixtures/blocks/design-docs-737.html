@@ -1,0 +1,193 @@
+<!-- wp:phenix/group {"metadata":{"categories":["phenix","single"],"patternName":"core/block/1118","name":"Document Section"},"style":{"support":["enable-margin"],"mb":50}} -->
+<div class="wp-block-phenix-group mb-50 "><!-- wp:phenix/text {"type":"headline","tagName":"h2","content":"Breadcrumb","typography":{"tx-uppercase":"tx-uppercase","size-md":"h1-md"},"style":{"support":["enable-margin"],"mb":20}} -->
+<h2 class="wp-block-phenix-text headline tx-uppercase h1-md mb-20">Breadcrumb</h2>
+<!-- /wp:phenix/text -->
+
+<!-- wp:phenix/text {"content":"Learn how to build breadcrumb navigator component that Indicate the current page’s location within a navigational hierarchy that automatically adds separators with Phenix CSS Utilities.","style":{"support":["enable-margin"],"mb":"","mt":"","ms":"","me":""}} -->
+<p class="wp-block-phenix-text paragraph">Learn how to build breadcrumb navigator component that Indicate the current page’s location within a navigational hierarchy that automatically adds separators with Phenix CSS Utilities.</p>
+<!-- /wp:phenix/text --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"metadata":{"categories":["phenix","single"],"patternName":"core/block/1118","name":"Document Section"},"style":{"support":["enable-margin"],"mb":50}} -->
+<div class="wp-block-phenix-group mb-50 "><!-- wp:phenix/text {"type":"headline","tagName":"h2","content":"Overview","typography":{"tx-uppercase":"tx-uppercase","size-md":"h1-md"},"style":{"support":["enable-margin"],"mb":20}} -->
+<h2 class="wp-block-phenix-text headline tx-uppercase h1-md mb-20">Overview</h2>
+<!-- /wp:phenix/text -->
+
+<!-- wp:phenix/text {"content":"Use an ordered or unordered list with linked list items to create a minimally styled breadcrumb. Use our utilities to add additional styles as desired, for the basic breadcrumb component the breadcrumb wrapper should have \u003ccode\u003e.px-breadcrumb\u003c/code\u003e class name for the separator style to work.","style":{"support":["enable-margin"],"mb":"","mt":"","ms":"","me":""}} -->
+<p class="wp-block-phenix-text paragraph">Use an ordered or unordered list with linked list items to create a minimally styled breadcrumb. Use our utilities to add additional styles as desired, for the basic breadcrumb component the breadcrumb wrapper should have <code>.px-breadcrumb</code> class name for the separator style to work.</p>
+<!-- /wp:phenix/text -->
+
+<!-- wp:list {"className":"docs-list"} -->
+<ul class="wp-block-list docs-list"><!-- wp:list-item -->
+<li>the breadcrumb separator style only applied under the <code>.px-breadcrumb</code> list.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>you can change the symbol with CSS variable <code>--divider-icon "&gt;"</code> to the <code>.px-breadcrumb</code>.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>if you need yo use a font icon data attribute <code>data-type="font-icon"</code> to the <code>.px-breadcrumb</code>.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"metadata":{"categories":["phenix","single"],"patternName":"core/block/1118","name":"Document Section"},"style":{"support":["enable-margin"],"mb":50}} -->
+<div class="wp-block-phenix-group mb-50 "><!-- wp:phenix/text {"type":"headline","tagName":"h2","content":"Standard Separator","typography":{"tx-uppercase":"tx-uppercase","size-md":"h1-md"},"style":{"support":["enable-margin"],"mb":20}} -->
+<h2 class="wp-block-phenix-text headline tx-uppercase h1-md mb-20">Standard Separator</h2>
+<!-- /wp:phenix/text -->
+
+<!-- wp:phenix/text {"content":"in the example below you can see the default separator with a simple breadcrumb setup with CSS utilities.","style":{"support":["enable-margin"],"mb":"","mt":"","ms":"","me":""}} -->
+<p class="wp-block-phenix-text paragraph">in the example below you can see the default separator with a simple breadcrumb setup with CSS utilities.</p>
+<!-- /wp:phenix/text -->
+
+<!-- wp:phenix/custom-code {"code":"\u003c!\u002d\u002d Breadcrumb \u002d\u002d\u003e\n\u003cul class=\u0022px-breadcrumb reset-list flexbox pdx-20 pdy-10 bg-white border-r-sm mb-15 bx-shadow-dp-1 color-gray\u0022\u003e\n    \u003cli\u003e\u003ca href=\u0022#\u0022\u003eHome\u003c/a\u003e\u003c/li\u003e\n    \u003cli\u003e\u003ca href=\u0022#\u0022\u003eServices\u003c/a\u003e\u003c/li\u003e\n    \u003cli\u003eWeb Design\u003c/li\u003e\n\u003c/ul\u003e\n\u003c!\u002d\u002d // Breadcrumb \u002d\u002d\u003e"} /-->
+
+<!-- wp:code {"className":"border-revert-15 bg-alpha-25 radius-md language-html"} -->
+<pre class="wp-block-code border-revert-15 bg-alpha-25 radius-md language-html"><code>&lt;!-- Breadcrumb -->
+&lt;ul class="px-breadcrumb reset-list flexbox pdx-20 pdy-10 bg-white border-r-sm mb-15 bx-shadow-dp-1 color-gray">
+    &lt;li>&lt;a href="#">Home&lt;/a>&lt;/li>
+    &lt;li>&lt;a href="#">Services&lt;/a>&lt;/li>
+    &lt;li>Web Design&lt;/li>
+&lt;/ul>
+&lt;!-- // Breadcrumb --></code></pre>
+<!-- /wp:code --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"metadata":{"categories":["phenix","single"],"patternName":"core/block/1118","name":"Document Section"},"style":{"support":["enable-margin"],"mb":50}} -->
+<div class="wp-block-phenix-group mb-50 "><!-- wp:phenix/text {"type":"headline","tagName":"h2","content":"Custom Separator","typography":{"tx-uppercase":"tx-uppercase","size-md":"h1-md"},"style":{"support":["enable-margin"],"mb":20}} -->
+<h2 class="wp-block-phenix-text headline tx-uppercase h1-md mb-20">Custom Separator</h2>
+<!-- /wp:phenix/text -->
+
+<!-- wp:phenix/text {"content":"in the example below you can see an example for a custom separator symbol with css.","style":{"support":["enable-margin"],"mb":"","mt":"","ms":"","me":""}} -->
+<p class="wp-block-phenix-text paragraph">in the example below you can see an example for a custom separator symbol with css.</p>
+<!-- /wp:phenix/text -->
+
+<!-- wp:phenix/custom-code {"code":"\u003c!\u002d\u002d Breadcrumb \u002d\u002d\u003e\n\u003cul class=\u0022px-breadcrumb custom-angle reset-list flexbox pdx-20 pdy-10 bg-white border-r-sm mb-15 bx-shadow-dp-1 color-gray\u0022\u003e\n    \u003cli\u003e\u003ca href=\u0022#\u0022\u003eHome\u003c/a\u003e\u003c/li\u003e\n    \u003cli\u003e\u003ca href=\u0022#\u0022\u003eServices\u003c/a\u003e\u003c/li\u003e\n    \u003cli\u003eWeb Design\u003c/li\u003e\n\u003c/ul\u003e\n\u003c!\u002d\u002d // Breadcrumb \u002d\u002d\u003e\n\n\u003c!\u002d\u002d Breadcrumb \u002d\u002d\u003e\n\u003cul class=\u0022px-breadcrumb custom-arrows reset-list flexbox pdx-20 pdy-10 bg-white border-r-sm mb-15 bx-shadow-dp-1 color-gray\u0022\u003e\n    \u003cli\u003e\u003ca href=\u0022#\u0022\u003eHome\u003c/a\u003e\u003c/li\u003e\n    \u003cli\u003e\u003ca href=\u0022#\u0022\u003eServices\u003c/a\u003e\u003c/li\u003e\n    \u003cli\u003eWeb Design\u003c/li\u003e\n\u003c/ul\u003e\n\u003c!\u002d\u002d // Breadcrumb \u002d\u002d\u003e"} /-->
+
+<!-- wp:phenix/group {"metadata":{"name":"Tabs","categories":["elements","phenix","single"],"patternName":"core/block/1385"},"className":"px-tabs"} -->
+<div class="wp-block-phenix-group px-tabs "><!-- wp:phenix/group {"isFlexbox":true,"className":"tabs-navigation documentation"} -->
+<div class="wp-block-phenix-group tabs-navigation documentation  flexbox"><!-- wp:phenix/button {"isLink":true,"label":"HTML","url":"#tab-1","typography":{"tx-uppercase":"tx-uppercase"},"style":{"background":{"type":"color","rotate":null,"value":"bg-gray"},"support":["enable-margin"]},"responsive":{"size":"small"}} -->
+<a class="wp-block-phenix-button btn tx-uppercase gray small  normal" rel="noopener" href="#tab-1">HTML</a>
+<!-- /wp:phenix/button -->
+
+<!-- wp:phenix/button {"isLink":true,"label":"CSS","url":"#tab-2","typography":{"tx-uppercase":"tx-uppercase"},"style":{"background":{"type":"color","rotate":null,"value":"bg-gray"},"support":["enable-margin"]},"responsive":{"size":"small"}} -->
+<a class="wp-block-phenix-button btn tx-uppercase gray small  normal" rel="noopener" href="#tab-2">CSS</a>
+<!-- /wp:phenix/button --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"className":"tabs-panels"} -->
+<div class="wp-block-phenix-group tabs-panels "><!-- wp:phenix/group {"id":"tab-1","className":"tab-panel"} -->
+<div class="wp-block-phenix-group tab-panel " id="tab-1"><!-- wp:code {"className":"language-html"} -->
+<pre class="wp-block-code language-html"><code>&lt;!-- Breadcrumb -->
+&lt;ul class="px-breadcrumb custom-angle reset-list flexbox pdx-20 pdy-10 bg-white border-r-sm mb-15 bx-shadow-dp-1 color-gray">
+    &lt;li>&lt;a href="#">Home&lt;/a>&lt;/li>
+    &lt;li>&lt;a href="#">Services&lt;/a>&lt;/li>
+    &lt;li>Web Design&lt;/li>
+&lt;/ul>
+&lt;!-- // Breadcrumb -->
+
+&lt;!-- Breadcrumb -->
+&lt;ul class="px-breadcrumb custom-arrows reset-list flexbox pdx-20 pdy-10 bg-white border-r-sm mb-15 bx-shadow-dp-1 color-gray">
+    &lt;li>&lt;a href="#">Home&lt;/a>&lt;/li>
+    &lt;li>&lt;a href="#">Services&lt;/a>&lt;/li>
+    &lt;li>Web Design&lt;/li>
+&lt;/ul>
+&lt;!-- // Breadcrumb --></code></pre>
+<!-- /wp:code --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"id":"tab-2","className":"tab-panel"} -->
+<div class="wp-block-phenix-group tab-panel " id="tab-2"><!-- wp:code {"className":"language-css"} -->
+<pre class="wp-block-code language-css"><code>/*===> Custom Angle Arrow Example &lt;===*/
+.px-breadcrumb.custom-angle {--divider-icon : '>';}
+
+/*===> Custom Double Arrow Example &lt;===*/
+.px-breadcrumb.custom-arrows {--divider-icon : '»';}</code></pre>
+<!-- /wp:code --></div>
+<!-- /wp:phenix/group --></div>
+<!-- /wp:phenix/group --></div>
+<!-- /wp:phenix/group --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"metadata":{"categories":["phenix","single"],"patternName":"core/block/1118","name":"Document Section"},"style":{"support":["enable-margin"],"mb":50}} -->
+<div class="wp-block-phenix-group mb-50 "><!-- wp:phenix/text {"type":"headline","tagName":"h2","content":"Font-icon Separator","typography":{"tx-uppercase":"tx-uppercase","size-md":"h1-md"},"style":{"support":["enable-margin"],"mb":20}} -->
+<h2 class="wp-block-phenix-text headline tx-uppercase h1-md mb-20">Font-icon Separator</h2>
+<!-- /wp:phenix/text -->
+
+<!-- wp:phenix/custom-code {"code":"\u003c!\u002d\u002d Breadcrumb \u002d\u002d\u003e\n\u003cul class=\u0022px-breadcrumb reset-list flexbox pdx-20 pdy-10 bg-white border-r-sm mb-15 bx-shadow-dp-1 color-gray custom-icon\u0022 data-type=\u0022font-icon\u0022\u003e\n    \u003cli\u003e\u003ca href=\u0022#\u0022\u003eHome\u003c/a\u003e\u003c/li\u003e\n    \u003cli\u003e\u003ca href=\u0022#\u0022\u003eServices\u003c/a\u003e\u003c/li\u003e\n    \u003cli\u003eWeb Design\u003c/li\u003e\n\u003c/ul\u003e\n\u003c!\u002d\u002d // Breadcrumb \u002d\u002d\u003e"} /-->
+
+<!-- wp:phenix/group {"metadata":{"name":"Tabs","categories":["elements","phenix","single"],"patternName":"core/block/1385"},"className":"px-tabs"} -->
+<div class="wp-block-phenix-group px-tabs "><!-- wp:phenix/group {"isFlexbox":true,"className":"tabs-navigation documentation"} -->
+<div class="wp-block-phenix-group tabs-navigation documentation  flexbox"><!-- wp:phenix/button {"isLink":true,"label":"HTML","url":"#tab-3","typography":{"tx-uppercase":"tx-uppercase"},"style":{"background":{"type":"color","rotate":null,"value":"bg-gray"},"support":["enable-margin"]},"responsive":{"size":"small"}} -->
+<a class="wp-block-phenix-button btn tx-uppercase gray small  normal" rel="noopener" href="#tab-3">HTML</a>
+<!-- /wp:phenix/button -->
+
+<!-- wp:phenix/button {"isLink":true,"label":"CSS","url":"#tab-4","typography":{"tx-uppercase":"tx-uppercase"},"style":{"background":{"type":"color","rotate":null,"value":"bg-gray"},"support":["enable-margin"]},"responsive":{"size":"small"}} -->
+<a class="wp-block-phenix-button btn tx-uppercase gray small  normal" rel="noopener" href="#tab-4">CSS</a>
+<!-- /wp:phenix/button --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"className":"tabs-panels"} -->
+<div class="wp-block-phenix-group tabs-panels "><!-- wp:phenix/group {"id":"tab-3","className":"tab-panel"} -->
+<div class="wp-block-phenix-group tab-panel " id="tab-3"><!-- wp:code {"className":"language-html"} -->
+<pre class="wp-block-code language-html"><code>&lt;!-- Breadcrumb -->
+&lt;ul class="px-breadcrumb reset-list flexbox pdx-20 pdy-10 bg-white border-r-sm mb-15 bx-shadow-dp-1 color-gray custom-icon" data-type="font-icon">
+    &lt;li>&lt;a href="#">Home&lt;/a>&lt;/li>
+    &lt;li>&lt;a href="#">Services&lt;/a>&lt;/li>
+    &lt;li>Web Design&lt;/li>
+&lt;/ul>
+&lt;!-- // Breadcrumb --></code></pre>
+<!-- /wp:code --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"id":"tab-4","className":"tab-panel"} -->
+<div class="wp-block-phenix-group tab-panel " id="tab-4"><!-- wp:code {"className":"language-css"} -->
+<pre class="wp-block-code language-css"><code>/*===> Custom Font-Icon Example &lt;===*/
+.px-breadcrumb.custom-icon {--divider-icon : '\f101';}</code></pre>
+<!-- /wp:code --></div>
+<!-- /wp:phenix/group --></div>
+<!-- /wp:phenix/group --></div>
+<!-- /wp:phenix/group --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"metadata":{"categories":["phenix","single"],"patternName":"core/block/1118","name":"Document Section"},"style":{"support":["enable-margin"],"mb":50}} -->
+<div class="wp-block-phenix-group mb-50 "><!-- wp:phenix/text {"type":"headline","tagName":"h2","content":"Breadcrumb with icons","typography":{"tx-uppercase":"tx-uppercase","size-md":"h1-md"},"style":{"support":["enable-margin"],"mb":20}} -->
+<h2 class="wp-block-phenix-text headline tx-uppercase h1-md mb-20">Breadcrumb with icons</h2>
+<!-- /wp:phenix/text -->
+
+<!-- wp:phenix/custom-code {"code":"\u003c!\u002d\u002d Breadcrumb \u002d\u002d\u003e\n\u003cul class=\u0022px-breadcrumb reset-list flexbox pdx-20 pdy-10 bg-white border-r-sm mb-15 bx-shadow-dp-1 color-gray custom-icon\u0022 data-type=\u0022font-icon\u0022\u003e\n    \u003cli\u003e\u003ca href=\u0022#\u0022 class=\u0022tx-icon far fa-home\u0022\u003eHome\u003c/a\u003e\u003c/li\u003e\n    \u003cli\u003e\u003ca href=\u0022#\u0022 class=\u0022tx-icon far fa-cog\u0022\u003eServices\u003c/a\u003e\u003c/li\u003e\n    \u003cli class=\u0022tx-icon far fa-star\u0022\u003eWeb Design\u003c/li\u003e\n\u003c/ul\u003e\n\u003c!\u002d\u002d // Breadcrumb \u002d\u002d\u003e"} /-->
+
+<!-- wp:phenix/group {"metadata":{"name":"Tabs","categories":["elements","phenix","single"],"patternName":"core/block/1385"},"className":"px-tabs"} -->
+<div class="wp-block-phenix-group px-tabs "><!-- wp:phenix/group {"isFlexbox":true,"className":"tabs-navigation documentation"} -->
+<div class="wp-block-phenix-group tabs-navigation documentation  flexbox"><!-- wp:phenix/button {"isLink":true,"label":"HTML","url":"#tab-5","typography":{"tx-uppercase":"tx-uppercase"},"style":{"background":{"type":"color","rotate":null,"value":"bg-gray"},"support":["enable-margin"]},"responsive":{"size":"small"}} -->
+<a class="wp-block-phenix-button btn tx-uppercase gray small  normal" rel="noopener" href="#tab-5">HTML</a>
+<!-- /wp:phenix/button -->
+
+<!-- wp:phenix/button {"isLink":true,"label":"CSS","url":"#tab-6","typography":{"tx-uppercase":"tx-uppercase"},"style":{"background":{"type":"color","rotate":null,"value":"bg-gray"},"support":["enable-margin"]},"responsive":{"size":"small"}} -->
+<a class="wp-block-phenix-button btn tx-uppercase gray small  normal" rel="noopener" href="#tab-6">CSS</a>
+<!-- /wp:phenix/button --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"className":"tabs-panels"} -->
+<div class="wp-block-phenix-group tabs-panels "><!-- wp:phenix/group {"id":"tab-5","className":"tab-panel"} -->
+<div class="wp-block-phenix-group tab-panel " id="tab-5"><!-- wp:code {"className":"language-html"} -->
+<pre class="wp-block-code language-html"><code>&lt;!-- Breadcrumb -->
+&lt;ul class="px-breadcrumb reset-list flexbox pdx-20 pdy-10 bg-white border-r-sm mb-15 bx-shadow-dp-1 color-gray custom-icon" data-type="font-icon">
+    &lt;li>&lt;a href="#" class="tx-icon far fa-home">Home&lt;/a>&lt;/li>
+    &lt;li>&lt;a href="#" class="tx-icon far fa-cog">Services&lt;/a>&lt;/li>
+    &lt;li class="tx-icon far fa-star">Web Design&lt;/li>
+&lt;/ul>
+&lt;!-- // Breadcrumb --></code></pre>
+<!-- /wp:code --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"id":"tab-6","className":"tab-panel"} -->
+<div class="wp-block-phenix-group tab-panel " id="tab-6"><!-- wp:code {"className":"language-css"} -->
+<pre class="wp-block-code language-css"><code>/*===> Custom Font-Icon Example &lt;===*/
+.px-breadcrumb.custom-icon {--divider-icon : '\f101';}</code></pre>
+<!-- /wp:code --></div>
+<!-- /wp:phenix/group --></div>
+<!-- /wp:phenix/group --></div>
+<!-- /wp:phenix/group --></div>
+<!-- /wp:phenix/group -->

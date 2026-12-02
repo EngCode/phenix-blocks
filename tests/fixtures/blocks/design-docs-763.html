@@ -1,0 +1,329 @@
+<!-- wp:phenix/group {"metadata":{"categories":["phenix","single"],"patternName":"core/block/1118","name":"Document Section"},"style":{"support":["enable-margin"],"mb":50}} -->
+<div class="wp-block-phenix-group mb-50 "><!-- wp:phenix/text {"type":"headline","tagName":"h2","content":"Accordion \u0026amp; Collapse","typography":{"tx-uppercase":"tx-uppercase","size-md":"h1-md"},"style":{"support":["enable-margin"],"mb":20}} -->
+<h2 class="wp-block-phenix-text headline tx-uppercase h1-md mb-20">Accordion &amp; Collapse</h2>
+<!-- /wp:phenix/text -->
+
+<!-- wp:phenix/text {"content":"Learn how to build vertically collapsing accordions components in combination with Phenix Javascript collapse plugin and CSS Utilities.","style":{"support":["enable-margin"],"mb":"","mt":"","ms":"","me":""}} -->
+<p class="wp-block-phenix-text paragraph">Learn how to build vertically collapsing accordions components in combination with Phenix Javascript collapse plugin and CSS Utilities.</p>
+<!-- /wp:phenix/text --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"metadata":{"categories":["phenix","single"],"patternName":"core/block/1118","name":"Document Section"},"style":{"support":["enable-margin"],"mb":50}} -->
+<div class="wp-block-phenix-group mb-50 "><!-- wp:phenix/text {"type":"headline","tagName":"h2","content":"Overview","typography":{"tx-uppercase":"tx-uppercase","size-md":"h1-md"},"style":{"support":["enable-margin"],"mb":20}} -->
+<h2 class="wp-block-phenix-text headline tx-uppercase h1-md mb-20">Overview</h2>
+<!-- /wp:phenix/text -->
+
+<!-- wp:phenix/text {"content":"the accordion can be built with \u003ccode\u003ePhenix('.toggle-button').collapse();\u003c/code\u003e and the css utilities classes for styling, the collapse plugin works simply by defining a toggle button that when the user click on it, will show/hide a panel of content with options for more advanced and wide usage cases, and here is a few points to keep in mind and use it for your own advantage :","style":{"support":["enable-margin"],"mb":"","mt":"","ms":"","me":""}} -->
+<p class="wp-block-phenix-text paragraph">the accordion can be built with <code>Phenix('.toggle-button').collapse();</code> and the css utilities classes for styling, the collapse plugin works simply by defining a toggle button that when the user click on it, will show/hide a panel of content with options for more advanced and wide usage cases, and here is a few points to keep in mind and use it for your own advantage :</p>
+<!-- /wp:phenix/text -->
+
+<!-- wp:list {"className":"docs-list"} -->
+<ul class="wp-block-list docs-list"><!-- wp:list-item -->
+<li>when you click on the toggle button it adds <code><strong>.px-collapse-active</strong></code> class name to its self and its target when its activated.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>the target most have <code>.hidden</code> class name if you want it to be hidden by default.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>If <code><strong>parent</strong></code> is provided, then all collapsible elements under the specified parent will be closed when this collapsible item is shown. (similar to traditional accordion behavior). The attribute has to be set on the <code><strong>target</strong></code> collapsible area.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>the <code><strong>collapse events</strong></code> are fired on both the toggle button and its target.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>the <code><strong>related</strong></code> option allows you to find a target that is related as sibling for the toggle button in the DOM tree</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"metadata":{"categories":["phenix","single"],"patternName":"core/block/1118","name":"Document Section"},"style":{"support":["enable-margin"],"mb":50}} -->
+<div class="wp-block-phenix-group mb-50 "><!-- wp:phenix/text {"type":"headline","tagName":"h2","content":"Phenix Collapse","typography":{"tx-uppercase":"tx-uppercase","size-md":"h1-md"},"style":{"support":["enable-margin"],"mb":20}} -->
+<h2 class="wp-block-phenix-text headline tx-uppercase h1-md mb-20">Phenix Collapse</h2>
+<!-- /wp:phenix/text -->
+
+<!-- wp:phenix/text {"content":"in the code below you can see an example for the basic collapse plugin, showing the syntax and the plugin options, all of the options can be used as \u003ccode\u003edata attributes\u003c/code\u003e instead of js object.","style":{"support":["enable-margin"],"mb":"","mt":"","ms":"","me":""}} -->
+<p class="wp-block-phenix-text paragraph">in the code below you can see an example for the basic collapse plugin, showing the syntax and the plugin options, all of the options can be used as <code>data attributes</code> instead of js object.</p>
+<!-- /wp:phenix/text -->
+
+<!-- wp:table {"hasFixedLayout":false,"className":"mb-15 docs-table"} -->
+<figure class="wp-block-table mb-15 docs-table"><table><thead><tr><th class="has-text-align-left" data-align="left">Option</th><th class="has-text-align-left" data-align="left">Description</th><th class="has-text-align-center" data-align="center">Default</th><th class="has-text-align-center" data-align="center">Data Type</th></tr></thead><tbody><tr><td class="has-text-align-left" data-align="left"><strong>target</strong></td><td class="has-text-align-left" data-align="left">panel target selector to show and hide with the toggle button.</td><td class="has-text-align-center" data-align="center"><code><mark style="background-color:rgba(0, 0, 0, 0)" class="has-inline-color has-cyan-bluish-gray-color">none</mark></code></td><td class="has-text-align-center" data-align="center">selector</td></tr><tr><td class="has-text-align-left" data-align="left"><strong>related</strong></td><td class="has-text-align-left" data-align="left">enable you to target the closest sibling target that matches your selector.</td><td class="has-text-align-center" data-align="center"><code>false</code></td><td class="has-text-align-center" data-align="center">boolean</td></tr><tr><td class="has-text-align-left" data-align="left"><strong>parent</strong></td><td class="has-text-align-left" data-align="left">group wrapper selector to close collapsible elements under the specified parent will be closed when this collapsible item is shown..</td><td class="has-text-align-center" data-align="center"><code><mark style="background-color:rgba(0, 0, 0, 0)" class="has-inline-color has-cyan-bluish-gray-color">none</mark></code></td><td class="has-text-align-center" data-align="center">selector</td></tr><tr><td class="has-text-align-left" data-align="left"><strong>events</strong></td><td class="has-text-align-left" data-align="left">the collapse fires two events <code>"collapse-showed"</code> when the target is shown and <code>"collapse-hidden"</code> when the target has been hidden.</td><td class="has-text-align-center" data-align="center"><code><mark style="background-color:rgba(0, 0, 0, 0)" class="has-inline-color has-cyan-bluish-gray-color">none</mark></code></td><td class="has-text-align-center" data-align="center">JS Event</td></tr></tbody></table><figcaption class="wp-element-caption">Plugin Options Table.</figcaption></figure>
+<!-- /wp:table -->
+
+<!-- wp:phenix/group {"metadata":{"name":"Tabs","categories":["elements","phenix","single"],"patternName":"core/block/1385"},"className":"px-tabs"} -->
+<div class="wp-block-phenix-group px-tabs "><!-- wp:phenix/group {"isFlexbox":true,"className":"tabs-navigation documentation"} -->
+<div class="wp-block-phenix-group tabs-navigation documentation  flexbox"><!-- wp:phenix/button {"isLink":true,"label":"HTML","url":"#tab-1","typography":{"tx-uppercase":""},"style":{"background":{"type":"color","rotate":null,"value":"bg-gray"},"support":["enable-margin"]},"responsive":{"size":"small"}} -->
+<a class="wp-block-phenix-button btn gray small  normal" rel="noopener" href="#tab-1">HTML</a>
+<!-- /wp:phenix/button -->
+
+<!-- wp:phenix/button {"isLink":true,"label":"Javascript","url":"#tab-2","typography":{"tx-uppercase":""},"style":{"background":{"type":"color","rotate":null,"value":"bg-gray"},"support":["enable-margin"]},"responsive":{"size":"small"}} -->
+<a class="wp-block-phenix-button btn gray small  normal" rel="noopener" href="#tab-2">Javascript</a>
+<!-- /wp:phenix/button --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"className":"tabs-panels"} -->
+<div class="wp-block-phenix-group tabs-panels "><!-- wp:phenix/group {"id":"tab-1","className":"tab-panel"} -->
+<div class="wp-block-phenix-group tab-panel " id="tab-1"><!-- wp:code {"className":"language-js"} -->
+<pre class="wp-block-code language-js"><code>&lt;!-- Collapse Button --&gt;
+&lt;button class="button" data-target="#target"&gt;Click Me&lt;/button&gt;
+
+&lt;!-- Collapse Target --&gt;
+&lt;div id="target" class="hidden"&gt;..Hi, i'm a hidden panel..&lt;/div&gt;</code></pre>
+<!-- /wp:code --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"id":"tab-2","className":"tab-panel"} -->
+<div class="wp-block-phenix-group tab-panel " id="tab-2"><!-- wp:code {"className":"language-js"} -->
+<pre class="wp-block-code language-js"><code>//====&gt; Collapse &lt;====//
+Phenix('.button').collapse({
+    target: '#target',  //===&gt; Panel Target Selector
+    parent: false,      //===&gt; Accordion Group Selector
+    related: false;     //===&gt; Panel Target is related to the button as sibling in the DOM Tree
+});</code></pre>
+<!-- /wp:code --></div>
+<!-- /wp:phenix/group --></div>
+<!-- /wp:phenix/group --></div>
+<!-- /wp:phenix/group --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"metadata":{"categories":["phenix","single"],"patternName":"core/block/1118","name":"Document Section"},"style":{"support":["enable-margin"],"mb":50}} -->
+<div class="wp-block-phenix-group mb-50 "><!-- wp:phenix/text {"type":"headline","tagName":"h2","content":"Standard Accordion","typography":{"tx-uppercase":"tx-uppercase","size-md":"h1-md"},"style":{"support":["enable-margin"],"mb":20}} -->
+<h2 class="wp-block-phenix-text headline tx-uppercase h1-md mb-20">Standard Accordion</h2>
+<!-- /wp:phenix/text -->
+
+<!-- wp:paragraph -->
+<p>in the code below you can see an example of accordion built with <a href="http://phenix.localhost/test/utilities/" data-type="URL" data-id="http://phenix.localhost/test/utilities/">PDS Utilities</a> and <code>collapse</code> js method of Phenix Design System.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:phenix/custom-code {"code":"\u003c!\u002d\u002d Accordion Wrapper \u002d\u002d\u003e\n\u003cdiv class=\u0022px-accordion w-max-480\u0022\u003e\n    \u003c!\u002d\u002d Accordion Item \u002d\u002d\u003e\n    \u003cdiv class=\u0022accordion-item mb-15 bg-white border-1 border-r-sm border-alpha-10\u0022\u003e\n        \u003c!\u002d\u002d Heading \u002d\u002d\u003e\n        \u003ch4 class=\u0022fs-15 pdx-20 pdy-10 mb-0 accordion-btn flexbox align-between align-center-y transtion-fast mouse-pointer nocontent\u0022\u003e\n            Accordion Example #1 Item \n            \u003ci class=\u0022far fa-plus lineheight-100 color-gray\u0022\u003e\u003c/i\u003e\n        \u003c/h4\u003e\n        \u003c!\u002d\u002d Content \u002d\u002d\u003e\n        \u003cdiv class=\u0022accordion-content pd-20 hidden divider-t fs-14\u0022\u003e\n            Lorem ipsum is placeholder text commonly used in the graphic, print, and publishing industries for previewing layouts and visual mockups.\n        \u003c/div\u003e\n        \u003c!\u002d\u002d // Content \u002d\u002d\u003e\n    \u003c/div\u003e\n    \u003c!\u002d\u002d // Accordion Item \u002d\u002d\u003e\n\n    \u003c!\u002d\u002d Accordion Item \u002d\u002d\u003e\n    \u003cdiv class=\u0022accordion-item mb-15 bg-white border-1 border-r-sm border-alpha-10\u0022\u003e\n        \u003c!\u002d\u002d Heading \u002d\u002d\u003e\n        \u003ch4 class=\u0022fs-15 pdx-20 pdy-10 mb-0 accordion-btn flexbox align-between align-center-y transtion-fast mouse-pointer nocontent\u0022\u003e\n            Accordion Example #2 Item \n            \u003ci class=\u0022far fa-plus lineheight-100 color-gray\u0022\u003e\u003c/i\u003e\n        \u003c/h4\u003e\n        \u003c!\u002d\u002d Content \u002d\u002d\u003e\n        \u003cdiv class=\u0022accordion-content pd-20 hidden divider-t fs-14\u0022\u003e\n            Lorem ipsum is placeholder text commonly used in the graphic, print, and publishing industries for previewing layouts and visual mockups.\n        \u003c/div\u003e\n        \u003c!\u002d\u002d // Content \u002d\u002d\u003e\n    \u003c/div\u003e\n    \u003c!\u002d\u002d // Accordion Item \u002d\u002d\u003e\n\n    \u003c!\u002d\u002d Accordion Item \u002d\u002d\u003e\n    \u003cdiv class=\u0022accordion-item mb-15 bg-white border-1 border-r-sm border-alpha-10\u0022\u003e\n        \u003c!\u002d\u002d Heading \u002d\u002d\u003e\n        \u003ch4 class=\u0022fs-15 pdx-20 pdy-10 mb-0 accordion-btn flexbox align-between align-center-y transtion-fast mouse-pointer nocontent\u0022\u003e\n            Accordion Example #3 Item \n            \u003ci class=\u0022far fa-plus lineheight-100 color-gray\u0022\u003e\u003c/i\u003e\n        \u003c/h4\u003e\n        \u003c!\u002d\u002d Content \u002d\u002d\u003e\n        \u003cdiv class=\u0022accordion-content pd-20 hidden divider-t fs-14\u0022\u003e\n            Lorem ipsum is placeholder text commonly used in the graphic, print, and publishing industries for previewing layouts and visual mockups.\n        \u003c/div\u003e\n        \u003c!\u002d\u002d // Content \u002d\u002d\u003e\n    \u003c/div\u003e\n    \u003c!\u002d\u002d // Accordion Item \u002d\u002d\u003e\n\u003c/div\u003e\n\u003c!\u002d\u002d // Accordion Wrapper \u002d\u002d\u003e"} /-->
+
+<!-- wp:phenix/group {"metadata":{"name":"Tabs","categories":["elements","phenix","single"],"patternName":"core/block/1385"},"className":"px-tabs"} -->
+<div class="wp-block-phenix-group px-tabs "><!-- wp:phenix/group {"isFlexbox":true,"className":"tabs-navigation documentation"} -->
+<div class="wp-block-phenix-group tabs-navigation documentation  flexbox"><!-- wp:phenix/button {"isLink":true,"label":"HTML","url":"#tab-3","typography":{"tx-uppercase":""},"style":{"background":{"type":"color","rotate":null,"value":"bg-gray"},"support":["enable-margin"]},"responsive":{"size":"small"}} -->
+<a class="wp-block-phenix-button btn gray small  normal" rel="noopener" href="#tab-3">HTML</a>
+<!-- /wp:phenix/button -->
+
+<!-- wp:phenix/button {"isLink":true,"label":"Javascript","url":"#tab-4","typography":{"tx-uppercase":""},"style":{"background":{"type":"color","rotate":null,"value":"bg-gray"},"support":["enable-margin"]},"responsive":{"size":"small"}} -->
+<a class="wp-block-phenix-button btn gray small  normal" rel="noopener" href="#tab-4">Javascript</a>
+<!-- /wp:phenix/button -->
+
+<!-- wp:phenix/button {"isLink":true,"label":"CSS","url":"#tab-5","typography":{"tx-uppercase":""},"style":{"background":{"type":"color","rotate":null,"value":"bg-gray"},"support":["enable-margin"]},"responsive":{"size":"small"}} -->
+<a class="wp-block-phenix-button btn gray small  normal" rel="noopener" href="#tab-5">CSS</a>
+<!-- /wp:phenix/button --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"className":"tabs-panels"} -->
+<div class="wp-block-phenix-group tabs-panels "><!-- wp:phenix/group {"id":"tab-3","className":"tab-panel"} -->
+<div class="wp-block-phenix-group tab-panel " id="tab-3"><!-- wp:code {"className":"language-js"} -->
+<pre class="wp-block-code language-js"><code>&lt;!-- Accordion Wrapper --&gt;
+&lt;div class="px-accordion"&gt;
+    &lt;!-- Accordion Item --&gt;
+    &lt;div class="accordion-item mb-15 bg-white border-1 border-r-sm border-alpha-10"&gt;
+        &lt;!-- Heading --&gt;
+        &lt;h4 class="fs-15 pdx-20 pdy-10 mb-0 accordion-btn flexbox align-between align-center-y transtion-fast mouse-pointer"&gt;
+            Accordion Example #1 Item 
+            &lt;i class="far fa-plus lineheight-100 color-gray"&gt;&lt;/i&gt;
+        &lt;/h4&gt;
+        &lt;!-- Content --&gt;
+        &lt;div class="accordion-content pd-20 hidden divider-t fs-14"&gt;
+            Lorem ipsum is placeholder text commonly used in the graphic, print, and publishing industries for previewing layouts and visual mockups.
+        &lt;/div&gt;
+        &lt;!-- // Content --&gt;
+    &lt;/div&gt;
+    &lt;!-- // Accordion Item --&gt;
+
+    &lt;!-- Accordion Item --&gt;
+    &lt;div class="accordion-item mb-15 bg-white border-1 border-r-sm border-alpha-10"&gt;
+        &lt;!-- Heading --&gt;
+        &lt;h4 class="fs-15 pdx-20 pdy-10 mb-0 accordion-btn flexbox align-between align-center-y transtion-fast mouse-pointer"&gt;
+            Accordion Example #2 Item 
+            &lt;i class="far fa-plus lineheight-100 color-gray"&gt;&lt;/i&gt;
+        &lt;/h4&gt;
+        &lt;!-- Content --&gt;
+        &lt;div class="accordion-content pd-20 hidden divider-t fs-14"&gt;
+            Lorem ipsum is placeholder text commonly used in the graphic, print, and publishing industries for previewing layouts and visual mockups.
+        &lt;/div&gt;
+        &lt;!-- // Content --&gt;
+    &lt;/div&gt;
+    &lt;!-- // Accordion Item --&gt;
+
+    &lt;!-- Accordion Item --&gt;
+    &lt;div class="accordion-item mb-15 bg-white border-1 border-r-sm border-alpha-10"&gt;
+        &lt;!-- Heading --&gt;
+        &lt;h4 class="fs-15 pdx-20 pdy-10 mb-0 accordion-btn flexbox align-between align-center-y transtion-fast mouse-pointer"&gt;
+            Accordion Example #3 Item 
+            &lt;i class="far fa-plus lineheight-100 color-gray"&gt;&lt;/i&gt;
+        &lt;/h4&gt;
+        &lt;!-- Content --&gt;
+        &lt;div class="accordion-content pd-20 hidden divider-t fs-14"&gt;
+            Lorem ipsum is placeholder text commonly used in the graphic, print, and publishing industries for previewing layouts and visual mockups.
+        &lt;/div&gt;
+        &lt;!-- // Content --&gt;
+    &lt;/div&gt;
+    &lt;!-- // Accordion Item --&gt;
+&lt;/div&gt;
+&lt;!-- // Accordion Wrapper --&gt;</code></pre>
+<!-- /wp:code --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"id":"tab-4","className":"tab-panel"} -->
+<div class="wp-block-phenix-group tab-panel " id="tab-4"><!-- wp:code {"className":"language-js"} -->
+<pre class="wp-block-code language-js"><code>//====&gt; Accordion &lt;====//
+Phenix('.accordion-btn').collapse({
+    target  : '.accordion-content',
+    related : true,
+    parent  : '.px-accordion',
+});</code></pre>
+<!-- /wp:code --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"id":"tab-5","className":"tab-panel"} -->
+<div class="wp-block-phenix-group tab-panel " id="tab-5"><!-- wp:code {"className":"language-css"} -->
+<pre class="wp-block-code language-css"><code>/*==== Change Headline Color When its Activated ====*/
+.px-accordion .accordion-btn.px-collapse-active {
+    color: var(--primary-color);
+    background-color: var(--primary-offwhite);
+}</code></pre>
+<!-- /wp:code --></div>
+<!-- /wp:phenix/group --></div>
+<!-- /wp:phenix/group --></div>
+<!-- /wp:phenix/group --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"metadata":{"categories":["phenix","single"],"patternName":"core/block/1118","name":"Document Section"},"style":{"support":["enable-margin"],"mb":50}} -->
+<div class="wp-block-phenix-group mb-50 "><!-- wp:phenix/text {"type":"headline","tagName":"h2","content":"Pr-Activated Panel","typography":{"tx-uppercase":"tx-uppercase","size-md":"h1-md"},"style":{"support":["enable-margin"],"mb":20}} -->
+<h2 class="wp-block-phenix-text headline tx-uppercase h1-md mb-20">Pr-Activated Panel</h2>
+<!-- /wp:phenix/text -->
+
+<!-- wp:paragraph -->
+<p>in the code below we will use a javascript fallback to show a hidden panel by default on initiate by simply targeting a specific element by its order and remove <code>.hidden</code> class from it.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:phenix/custom-code {"code":"\u003c!\u002d\u002d Accordion Wrapper \u002d\u002d\u003e\n\u003cdiv class=\u0022px-accordion activate-1 w-max-480\u0022\u003e\n    \u003c!\u002d\u002d Accordion Item \u002d\u002d\u003e\n    \u003cdiv class=\u0022accordion-item mb-15 bg-white border-1 border-r-sm border-alpha-10\u0022\u003e\n        \u003c!\u002d\u002d Heading \u002d\u002d\u003e\n        \u003ch4 class=\u0022fs-15 pdx-20 pdy-10 mb-0 accordion-btn flexbox align-between align-center-y transtion-fast mouse-pointer nocontent\u0022\u003e\n            Accordion Example #1 Item \n            \u003ci class=\u0022far fa-plus lineheight-100 color-gray\u0022\u003e\u003c/i\u003e\n        \u003c/h4\u003e\n        \u003c!\u002d\u002d Content \u002d\u002d\u003e\n        \u003cdiv class=\u0022accordion-content pd-20 hidden divider-t fs-14\u0022\u003e\n            Lorem ipsum is placeholder text commonly used in the graphic, print, and publishing industries for previewing layouts and visual mockups.\n        \u003c/div\u003e\n        \u003c!\u002d\u002d // Content \u002d\u002d\u003e\n    \u003c/div\u003e\n    \u003c!\u002d\u002d // Accordion Item \u002d\u002d\u003e\n\n    \u003c!\u002d\u002d Accordion Item \u002d\u002d\u003e\n    \u003cdiv class=\u0022accordion-item mb-15 bg-white border-1 border-r-sm border-alpha-10\u0022\u003e\n        \u003c!\u002d\u002d Heading \u002d\u002d\u003e\n        \u003ch4 class=\u0022fs-15 pdx-20 pdy-10 mb-0 accordion-btn flexbox align-between align-center-y transtion-fast mouse-pointer nocontent\u0022\u003e\n            Accordion Example #2 Item \n            \u003ci class=\u0022far fa-plus lineheight-100 color-gray\u0022\u003e\u003c/i\u003e\n        \u003c/h4\u003e\n        \u003c!\u002d\u002d Content \u002d\u002d\u003e\n        \u003cdiv class=\u0022accordion-content pd-20 hidden divider-t fs-14\u0022\u003e\n            Lorem ipsum is placeholder text commonly used in the graphic, print, and publishing industries for previewing layouts and visual mockups.\n        \u003c/div\u003e\n        \u003c!\u002d\u002d // Content \u002d\u002d\u003e\n    \u003c/div\u003e\n    \u003c!\u002d\u002d // Accordion Item \u002d\u002d\u003e\n\n    \u003c!\u002d\u002d Accordion Item \u002d\u002d\u003e\n    \u003cdiv class=\u0022accordion-item mb-15 bg-white border-1 border-r-sm border-alpha-10\u0022\u003e\n        \u003c!\u002d\u002d Heading \u002d\u002d\u003e\n        \u003ch4 class=\u0022fs-15 pdx-20 pdy-10 mb-0 accordion-btn flexbox align-between align-center-y transtion-fast mouse-pointer nocontent\u0022\u003e\n            Accordion Example #3 Item \n            \u003ci class=\u0022far fa-plus lineheight-100 color-gray\u0022\u003e\u003c/i\u003e\n        \u003c/h4\u003e\n        \u003c!\u002d\u002d Content \u002d\u002d\u003e\n        \u003cdiv class=\u0022accordion-content pd-20 hidden divider-t fs-14\u0022\u003e\n            Lorem ipsum is placeholder text commonly used in the graphic, print, and publishing industries for previewing layouts and visual mockups.\n        \u003c/div\u003e\n        \u003c!\u002d\u002d // Content \u002d\u002d\u003e\n    \u003c/div\u003e\n    \u003c!\u002d\u002d // Accordion Item \u002d\u002d\u003e\n\u003c/div\u003e\n\u003c!\u002d\u002d // Accordion Wrapper \u002d\u002d\u003e"} /-->
+
+<!-- wp:phenix/group {"metadata":{"name":"Tabs","categories":["elements","phenix","single"],"patternName":"core/block/1385"},"className":"px-tabs"} -->
+<div class="wp-block-phenix-group px-tabs "><!-- wp:phenix/group {"isFlexbox":true,"className":"tabs-navigation documentation"} -->
+<div class="wp-block-phenix-group tabs-navigation documentation  flexbox"><!-- wp:phenix/button {"isLink":true,"label":"HTML","url":"#tab-6","typography":{"tx-uppercase":""},"style":{"background":{"type":"color","rotate":null,"value":"bg-gray"},"support":["enable-margin"]},"responsive":{"size":"small"}} -->
+<a class="wp-block-phenix-button btn gray small  normal" rel="noopener" href="#tab-6">HTML</a>
+<!-- /wp:phenix/button -->
+
+<!-- wp:phenix/button {"isLink":true,"label":"Javascript","url":"#tab-7","typography":{"tx-uppercase":""},"style":{"background":{"type":"color","rotate":null,"value":"bg-gray"},"support":["enable-margin"]},"responsive":{"size":"small"}} -->
+<a class="wp-block-phenix-button btn gray small  normal" rel="noopener" href="#tab-7">Javascript</a>
+<!-- /wp:phenix/button -->
+
+<!-- wp:phenix/button {"isLink":true,"label":"CSS","url":"#tab-8","typography":{"tx-uppercase":""},"style":{"background":{"type":"color","rotate":null,"value":"bg-gray"},"support":["enable-margin"]},"responsive":{"size":"small"}} -->
+<a class="wp-block-phenix-button btn gray small  normal" rel="noopener" href="#tab-8">CSS</a>
+<!-- /wp:phenix/button --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"className":"tabs-panels"} -->
+<div class="wp-block-phenix-group tabs-panels "><!-- wp:phenix/group {"id":"tab-6","className":"tab-panel"} -->
+<div class="wp-block-phenix-group tab-panel " id="tab-6"><!-- wp:code {"className":"language-js"} -->
+<pre class="wp-block-code language-js"><code>&lt;!-- Accordion Wrapper --&gt;
+&lt;div class="px-accordion"&gt;
+    &lt;!-- Accordion Item --&gt;
+    &lt;div class="accordion-item mb-15 bg-white border-1 border-r-sm border-alpha-10"&gt;
+        &lt;!-- Heading --&gt;
+        &lt;h4 class="fs-15 pdx-20 pdy-10 mb-0 accordion-btn flexbox align-between align-center-y transtion-fast mouse-pointer"&gt;
+            Accordion Example #1 Item 
+            &lt;i class="far fa-plus lineheight-100 color-gray"&gt;&lt;/i&gt;
+        &lt;/h4&gt;
+        &lt;!-- Content --&gt;
+        &lt;div class="accordion-content pd-20 hidden divider-t fs-14"&gt;
+            Lorem ipsum is placeholder text commonly used in the graphic, print, and publishing industries for previewing layouts and visual mockups.
+        &lt;/div&gt;
+        &lt;!-- // Content --&gt;
+    &lt;/div&gt;
+    &lt;!-- // Accordion Item --&gt;
+
+    &lt;!-- Accordion Item --&gt;
+    &lt;div class="accordion-item mb-15 bg-white border-1 border-r-sm border-alpha-10"&gt;
+        &lt;!-- Heading --&gt;
+        &lt;h4 class="fs-15 pdx-20 pdy-10 mb-0 accordion-btn flexbox align-between align-center-y transtion-fast mouse-pointer"&gt;
+            Accordion Example #2 Item 
+            &lt;i class="far fa-plus lineheight-100 color-gray"&gt;&lt;/i&gt;
+        &lt;/h4&gt;
+        &lt;!-- Content --&gt;
+        &lt;div class="accordion-content pd-20 hidden divider-t fs-14"&gt;
+            Lorem ipsum is placeholder text commonly used in the graphic, print, and publishing industries for previewing layouts and visual mockups.
+        &lt;/div&gt;
+        &lt;!-- // Content --&gt;
+    &lt;/div&gt;
+    &lt;!-- // Accordion Item --&gt;
+
+    &lt;!-- Accordion Item --&gt;
+    &lt;div class="accordion-item mb-15 bg-white border-1 border-r-sm border-alpha-10"&gt;
+        &lt;!-- Heading --&gt;
+        &lt;h4 class="fs-15 pdx-20 pdy-10 mb-0 accordion-btn flexbox align-between align-center-y transtion-fast mouse-pointer"&gt;
+            Accordion Example #3 Item 
+            &lt;i class="far fa-plus lineheight-100 color-gray"&gt;&lt;/i&gt;
+        &lt;/h4&gt;
+        &lt;!-- Content --&gt;
+        &lt;div class="accordion-content pd-20 hidden divider-t fs-14"&gt;
+            Lorem ipsum is placeholder text commonly used in the graphic, print, and publishing industries for previewing layouts and visual mockups.
+        &lt;/div&gt;
+        &lt;!-- // Content --&gt;
+    &lt;/div&gt;
+    &lt;!-- // Accordion Item --&gt;
+&lt;/div&gt;
+&lt;!-- // Accordion Wrapper --&gt;</code></pre>
+<!-- /wp:code --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"id":"tab-7","className":"tab-panel"} -->
+<div class="wp-block-phenix-group tab-panel " id="tab-7"><!-- wp:code {"className":"language-js"} -->
+<pre class="wp-block-code language-js"><code>//====&gt; Accordion &lt;====//
+Phenix('.accordion-btn').collapse({
+    target  : '.accordion-content',
+    related : true,
+    parent  : '.px-accordion',
+});
+
+//====&gt; Activate the First Item By Default &lt;====//
+Phenix('.accordion-item:first-of-type .accordion-content').removeClass('hidden').addClass('px-collapse-active');
+Phenix('.accordion-item:first-of-type .accordion-btn').addClass('px-collapse-active');</code></pre>
+<!-- /wp:code --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"id":"tab-8","className":"tab-panel"} -->
+<div class="wp-block-phenix-group tab-panel " id="tab-8"><!-- wp:code {"className":"language-css"} -->
+<pre class="wp-block-code language-css"><code>/*==== Change Headline Color When its Activated ====*/
+.px-accordion .accordion-btn.px-collapse-active {
+    color: var(--primary-color);
+    background-color: var(--primary-offwhite);
+}</code></pre>
+<!-- /wp:code --></div>
+<!-- /wp:phenix/group --></div>
+<!-- /wp:phenix/group --></div>
+<!-- /wp:phenix/group --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"metadata":{"categories":["phenix","single"],"patternName":"core/block/1118","name":"Document Section"},"style":{"support":["enable-margin"],"mb":50}} -->
+<div class="wp-block-phenix-group mb-50 "><!-- wp:phenix/text {"type":"headline","tagName":"h2","content":"Callback Events","typography":{"tx-uppercase":"tx-uppercase","size-md":"h1-md"},"style":{"support":["enable-margin"],"mb":20}} -->
+<h2 class="wp-block-phenix-text headline tx-uppercase h1-md mb-20">Callback Events</h2>
+<!-- /wp:phenix/text -->
+
+<!-- wp:paragraph -->
+<p>the collapse has Two events to help you do stuff when the target is shown or when it hides and you can use it like any javascript event see the example below and keep in mind that the Events are fired on both the toggle <code>button</code> and its <code>target</code>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:phenix/custom-code {"code":"\u003c!\u002d\u002d JS Demo for Posts \u002d\u002d\u003e\n\u003cscript defer=\u0022\u0022\u003e\n    //======\u003e D.O.M is Ready \u003c=======//\n    Phenix(document).ready((event) =\u003e {\n        //====\u003e Collapse \u003c====//\n        Phenix('.collapse-btn').collapse();\n\n        //====\u003e Accordion \u003c====//\n        Phenix('.accordion-btn').collapse({\n            target  : '.accordion-content',\n            related : true,\n            parent  : '.px-accordion',\n        });\n\n        //====\u003e Activate the First Item By Default \u003c====//\n        Phenix('.activate-1 .accordion-item:first-of-type .accordion-content').removeClass('hidden').addClass('px-collapse-active');\n        Phenix('.activate-1 .accordion-item:first-of-type .accordion-btn').addClass('px-collapse-active');\n    });\n\u003c/script\u003e\n\u003c!\u002d\u002d JS Demo for Posts \u002d\u002d\u003e"} /-->
+
+<!-- wp:code {"className":"language-js"} -->
+<pre class="wp-block-code language-js"><code>//====&gt; Build Collapse &lt;====//
+Phenix('.collapse-button').collapse();
+
+//===&gt; Do Something When the Target is shown &lt;===//
+Phenix('.collapse-button').on('collapse-showed', event =&gt; {
+    console.log("Hello There :) the Target is Visible");
+});
+
+//===&gt; Do Something When the Target is Hidden &lt;===//
+Phenix('.collapse-target').on('collapse-hidden', event =&gt; {
+    console.log("Hello There :) the Target is hidden")
+});</code></pre>
+<!-- /wp:code --></div>
+<!-- /wp:phenix/group -->

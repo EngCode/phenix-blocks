@@ -1,6 +1,6 @@
 # Testing
 
-There is no automated editor test suite yet (PB-113). A change is done when the checks below pass for the parts it touches.
+The only automated editor test is the saved-block check below (PB-263); the rest of the editor is tested by hand (PB-113). A change is done when the checks below pass for the parts it touches.
 
 ## Every change
 
@@ -32,15 +32,23 @@ There is no automated editor test suite yet (PB-113). A change is done when the 
 
 ## Block validation on real content
 
-To find out how many saved blocks the editor will reject:
+`npm run test:blocks` checks that saved Phenix content still opens in the editor without "This block contains unexpected or invalid content". CI runs it in the **Saved blocks still validate** job on every push.
 
-1. Collect every saved instance of the block from the database, across the network: the raw block comment and HTML for each one.
-2. Open a page that loads the block editor scripts: an editor screen, or a temporary admin page that enqueues the block scripts.
-3. Run `wp.blocks.parse()` on each saved block and count the blocks with `isValid === false`. Group them by the first difference between the saved and the expected HTML.
-4. Make the change, rebuild, and run it again. The count must not go up. A deprecation should bring it down.
+| Piece | Path |
+|---|---|
+| WordPress with the plugin, logged in, port 9400 | `npm run test:server` (WordPress Playground, blueprint `tests/blueprint.json`) |
+| The check | `scripts/tests/validate-blocks.mjs` |
+| Saved content (one post per file) | `tests/fixtures/blocks/` |
+| Invalid blocks already known per file | `tests/fixtures/blocks-baseline.json` |
+| Refresh the fixtures from a local site | `scripts/tests/export-fixtures.php` |
 
-The Text block work (PB-204) used this check on 15,003 saved blocks: 767 were invalid before and 127 after. The 127 come from older renderer output.
+To run it locally, start `npm run test:server` in one terminal and run `npm run test:blocks` in another. The check opens `post-new.php` in the installed Chrome (`playwright-core`; set `PX_CHROME` to use another binary), runs `wp.blocks.parse()` on every fixture, and prints each Phenix block with `isValid === false` and the reason the editor gives. Use `--url` for another site, or pass files or folders to check other content.
 
+- **The baseline.** The fixtures come from the docs and demo site, and some of its old posts are already invalid (older renderer class order, media `alt` added to `save()` without a deprecation, the old `pos-*-custom` markup). Those are listed per file in the baseline, and only new invalid blocks fail. When a deprecation fixes some of them, rewrite the baseline with `node scripts/tests/validate-blocks.mjs --baseline tests/fixtures/blocks-baseline.json --write-baseline`, and commit it: the count must only go down.
+- **New fixtures.** `WP_HOST=phenix-projects.test php scripts/tests/export-fixtures.php <path to wp-load.php> <site id> [max posts]` picks posts so that every Phenix block appears at least once and rewrites `tests/fixtures/blocks/`. Use the docs and demo site only: the fixtures are committed and must not hold client text.
+- **A change to a static block's `save()`.** Run the check before and after. A new failure needs a deprecation, or a fixture change explained in the commit.
+
+For a wider check across the whole network, collect every saved instance of the block from the database and pass the files to the same script. The Text block work (PB-204) did this on 15,003 saved blocks: 767 were invalid before and 127 after. The 127 come from older renderer output.
 ## PHP checks against WordPress
 
 Run small scripts against the local site with the PHP CLI:

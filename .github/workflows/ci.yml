@@ -63,3 +63,25 @@ jobs:
             echo "::warning::Built files in assets/ differ from the commit. Run npm run build and commit the result."
             git diff --stat -- assets
           fi
+
+  blocks:
+    name: Saved blocks still validate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Start WordPress with the plugin (Playground)
+        run: |
+          npm run test:server > playground.log 2>&1 &
+          for i in $(seq 1 90); do
+            grep -q 'Ready!' playground.log && break
+            sleep 2
+          done
+          cat playground.log
+          grep -q 'Ready!' playground.log
+      - name: Validate the fixture content in the block editor
+        run: npm run test:blocks

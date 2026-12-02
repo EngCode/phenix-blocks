@@ -1,0 +1,296 @@
+<!-- wp:phenix/group {"metadata":{"categories":["phenix","single"],"patternName":"core/block/1118","name":"Document Section"},"style":{"support":["enable-margin"],"mb":50}} -->
+<div class="wp-block-phenix-group mb-50 "><!-- wp:phenix/text {"type":"headline","tagName":"h2","content":"Advanced Select","typography":{"tx-uppercase":"tx-uppercase","size-md":"h1-md"},"style":{"support":["enable-margin"],"mb":20}} -->
+<h2 class="wp-block-phenix-text headline tx-uppercase h1-md mb-20">Advanced Select</h2>
+<!-- /wp:phenix/text -->
+
+<!-- wp:phenix/text {"content":"Learn how to build and use the advanced select controller from phenix design system.","style":{"support":["enable-margin"],"mb":"","mt":"","ms":"","me":""}} -->
+<p class="wp-block-phenix-text paragraph">Learn how to build and use the advanced select controller from phenix design system.</p>
+<!-- /wp:phenix/text --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"metadata":{"categories":["phenix","single"],"patternName":"core/block/1118","name":"Document Section"},"style":{"support":["enable-margin"],"mb":50}} -->
+<div class="wp-block-phenix-group mb-50 "><!-- wp:phenix/text {"type":"headline","tagName":"h2","content":"Overview","typography":{"tx-uppercase":"tx-uppercase","size-md":"h1-md"},"style":{"support":["enable-margin"],"mb":20}} -->
+<h2 class="wp-block-phenix-text headline tx-uppercase h1-md mb-20">Overview</h2>
+<!-- /wp:phenix/text -->
+
+<!-- wp:phenix/text {"content":"because the standard select controller doesn't offer enough features to support a decent user experience in most cases, phenix \u003ccode\u003e.select()\u003c/code\u003e comes to cover that for you in the most simplistic way there is and gives you the freedom that you wish to \u003ccode\u003emanipulate\u003c/code\u003e, \u003ccode\u003eadd\u003c/code\u003e, \u003ccode\u003eremove\u003c/code\u003e data as you need, and here is some tips to keep in mind :","style":{"support":["enable-margin"],"mb":"","mt":"","ms":"","me":""}} -->
+<p class="wp-block-phenix-text paragraph">because the standard select controller doesn't offer enough features to support a decent user experience in most cases, phenix <code>.select()</code> comes to cover that for you in the most simplistic way there is and gives you the freedom that you wish to <code>manipulate</code>, <code>add</code>, <code>remove</code> data as you need, and here is some tips to keep in mind :</p>
+<!-- /wp:phenix/text -->
+
+<!-- wp:list {"className":"docs-list"} -->
+<ul class="wp-block-list docs-list"><!-- wp:list-item -->
+<li>the <strong>original select</strong> is wrapped up with a new div with the same classes and it lives inside that wrapper.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>the <strong>search</strong> is not enabled by default you have to enable it with data-attribute or js options.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>the <strong>new select</strong> can be styled with <code>.form-control</code> and take your style as any other controller.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>the <strong>callback events</strong> always comes with all data and elements inside its <code>detail</code> object.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"metadata":{"categories":["elements","phenix"],"patternName":"core/block/1536","name":"Document Section"},"style":{"support":["enable-margin"],"mb":50}} -->
+<div class="wp-block-phenix-group mb-50 "><!-- wp:phenix/text {"type":"headline","tagName":"h2","content":"Basic Usage","typography":{"tx-uppercase":"tx-uppercase","size-md":"h1-md"},"style":{"support":["enable-margin"],"mb":20}} -->
+<h2 class="wp-block-phenix-text headline tx-uppercase h1-md mb-20">Basic Usage</h2>
+<!-- /wp:phenix/text -->
+
+<!-- wp:paragraph -->
+<p>in the next example you can learn how to install and build the <code>select(options)</code> component from normal html select element, and with the <code>default</code> options you will just get a nice looking select controller.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:phenix/custom-code {"code":"\u003c!\u002d\u002d Grid \u002d\u002d\u003e\n\u003cdiv class=\u0022row\u0022\u003e\n    \u003c!\u002d\u002d Column \u002d\u002d\u003e\n    \u003cdiv class=\u0022col-12 col-md-6 mb-30\u0022\u003e\n        \u003c!\u002d\u002d Form Control \u002d\u002d\u003e\n        \u003cselect name=\u0022px-select\u0022 class=\u0022form-control px-select\u0022 data-placeholder=\u0022Select From Options\u0022\u003e\n            \u003coption value=\u0022option-1\u0022\u003eOption #01\u003c/option\u003e\n            \u003coption value=\u0022option-2\u0022\u003eOption #02\u003c/option\u003e\n            \u003coption value=\u0022option-3\u0022\u003eOption #03\u003c/option\u003e\n            \u003coption value=\u0022option-4\u0022\u003eOption #04\u003c/option\u003e\n            \u003coption value=\u0022option-5\u0022\u003eOption #05\u003c/option\u003e\n        \u003c/select\u003e\n        \u003c!\u002d\u002d // Form Controls \u002d\u002d\u003e\n    \u003c/div\u003e\n    \u003c!\u002d\u002d Column \u002d\u002d\u003e\n    \u003cdiv class=\u0022col-12 col-md-6 mb-30\u0022\u003e\n        \u003c!\u002d\u002d Form Control \u002d\u002d\u003e\n        \u003cselect name=\u0022px-select-2\u0022 class=\u0022form-control px-select\u0022\u003e\n            \u003coptgroup\u003eOptions Set 01\u003c/optgroup\u003e\n            \u003coption value=\u0022option-1\u0022\u003eOption #01\u003c/option\u003e\n            \u003coption value=\u0022option-2\u0022\u003eOption #02\u003c/option\u003e\n            \u003coption value=\u0022option-3\u0022\u003eOption #03\u003c/option\u003e\n            \u003coption value=\u0022option-4\u0022\u003eOption #04\u003c/option\u003e\n            \u003coption value=\u0022option-5\u0022\u003eOption #05\u003c/option\u003e\n            \u003coptgroup\u003eOptions Set 02\u003c/optgroup\u003e\n            \u003coption value=\u0022option-1\u0022\u003eOption #06\u003c/option\u003e\n            \u003coption value=\u0022option-2\u0022\u003eOption #07\u003c/option\u003e\n            \u003coption value=\u0022option-3\u0022\u003eOption #08\u003c/option\u003e\n            \u003coption value=\u0022option-4\u0022\u003eOption #09\u003c/option\u003e\n            \u003coption value=\u0022option-5\u0022\u003eOption #10\u003c/option\u003e\n            \u003coptgroup\u003eOptions Set 03\u003c/optgroup\u003e\n            \u003coption value=\u0022option-1\u0022\u003eOption #11\u003c/option\u003e\n            \u003coption value=\u0022option-2\u0022\u003eOption #12\u003c/option\u003e\n            \u003coption value=\u0022option-3\u0022\u003eOption #10\u003c/option\u003e\n            \u003coption value=\u0022option-4\u0022\u003eOption #14\u003c/option\u003e\n            \u003coption value=\u0022option-5\u0022\u003eOption #15\u003c/option\u003e\n        \u003c/select\u003e\n        \u003c!\u002d\u002d // Form Controls \u002d\u002d\u003e\n    \u003c/div\u003e\n    \u003c!\u002d\u002d // Column \u002d\u002d\u003e\n\u003c/div\u003e\n\u003c!\u002d\u002d // Grid \u002d\u002d\u003e"} /-->
+
+<!-- wp:phenix/group {"metadata":{"name":"Tabs","categories":["elements","phenix","single"],"patternName":"core/block/1385"},"className":"px-tabs"} -->
+<div class="wp-block-phenix-group px-tabs "><!-- wp:phenix/group {"isFlexbox":true,"className":"tabs-navigation documentation"} -->
+<div class="wp-block-phenix-group tabs-navigation documentation  flexbox"><!-- wp:phenix/button {"isLink":true,"label":"HTML","url":"#tab-1","typography":{"tx-uppercase":"tx-uppercase"},"style":{"background":{"type":"color","rotate":null,"value":"bg-gray"},"support":["enable-margin"]},"responsive":{"size":"small"}} -->
+<a class="wp-block-phenix-button btn tx-uppercase gray small  normal" rel="noopener" href="#tab-1">HTML</a>
+<!-- /wp:phenix/button -->
+
+<!-- wp:phenix/button {"isLink":true,"label":"Javascript","url":"#tab-2","typography":{"tx-uppercase":""},"style":{"background":{"type":"color","rotate":null,"value":"bg-gray"},"support":["enable-margin"]},"responsive":{"size":"small"}} -->
+<a class="wp-block-phenix-button btn gray small  normal" rel="noopener" href="#tab-2">Javascript</a>
+<!-- /wp:phenix/button --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"className":"tabs-panels"} -->
+<div class="wp-block-phenix-group tabs-panels "><!-- wp:phenix/group {"id":"tab-1","className":"tab-panel"} -->
+<div class="wp-block-phenix-group tab-panel " id="tab-1"><!-- wp:code {"className":"language-html"} -->
+<pre class="wp-block-code language-html"><code>&lt;!-- Form Control -->
+&lt;select name="px-select" class="form-control px-select" data-options...>
+    &lt;optgroup>Options Set 01&lt;/optgroup>
+    &lt;option value="option-1">Option #01&lt;/option>
+    &lt;option value="option-2">Option #02&lt;/option>
+    &lt;option value="option-3">Option #03&lt;/option>
+    &lt;option value="option-4">Option #04&lt;/option>
+    &lt;option value="option-5">Option #05&lt;/option>
+    ...
+&lt;/select>
+&lt;!-- // Form Controls --></code></pre>
+<!-- /wp:code --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"id":"tab-2","className":"tab-panel"} -->
+<div class="wp-block-phenix-group tab-panel " id="tab-2"><!-- wp:code {"className":"language-js"} -->
+<pre class="wp-block-code language-js"><code>//====> Activate Select &lt;====//
+Phenix('.px-select').select(...options);</code></pre>
+<!-- /wp:code --></div>
+<!-- /wp:phenix/group --></div>
+<!-- /wp:phenix/group --></div>
+<!-- /wp:phenix/group --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"metadata":{"categories":["elements","phenix"],"patternName":"core/block/1536","name":"Document Section"},"style":{"support":["enable-margin"],"mb":50}} -->
+<div class="wp-block-phenix-group mb-50 "><!-- wp:phenix/text {"type":"headline","tagName":"h2","content":"Enable Search","typography":{"tx-uppercase":"tx-uppercase","size-md":"h1-md"},"style":{"support":["enable-margin"],"mb":20}} -->
+<h2 class="wp-block-phenix-text headline tx-uppercase h1-md mb-20">Enable Search</h2>
+<!-- /wp:phenix/text -->
+
+<!-- wp:paragraph -->
+<p>in the next example you can learn how to enable the <code>search</code> through the options list to filter a long list for specific options and choose it which can be useful if you have a lot of data in your select this will make it easy for the user to filter their options and search for what they looking for faster.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:phenix/custom-code {"code":"\u003c!\u002d\u002d Grid \u002d\u002d\u003e\n\u003cdiv class=\u0022row\u0022\u003e\n    \u003c!\u002d\u002d Column \u002d\u002d\u003e\n    \u003cdiv class=\u0022col-12 col-md-6 mb-30\u0022\u003e\n        \u003c!\u002d\u002d Form Control \u002d\u002d\u003e\n        \u003cselect name=\u0022px-select\u0022 class=\u0022form-control px-select\u0022 data-placeholder=\u0022Select From Options\u0022 data-search=\u00221\u0022\u003e\n            \u003coption value=\u0022option-1\u0022\u003eOption #01\u003c/option\u003e\n            \u003coption value=\u0022option-2\u0022\u003eOption #02\u003c/option\u003e\n            \u003coption value=\u0022option-3\u0022\u003eOption #03\u003c/option\u003e\n            \u003coption value=\u0022option-4\u0022\u003eOption #04\u003c/option\u003e\n            \u003coption value=\u0022option-5\u0022\u003eOption #05\u003c/option\u003e\n        \u003c/select\u003e\n        \u003c!\u002d\u002d // Form Controls \u002d\u002d\u003e\n    \u003c/div\u003e\n    \u003c!\u002d\u002d Column \u002d\u002d\u003e\n    \u003cdiv class=\u0022col-12 col-md-6 mb-30\u0022\u003e\n        \u003c!\u002d\u002d Form Control \u002d\u002d\u003e\n        \u003cselect name=\u0022px-select-2\u0022 class=\u0022form-control px-select\u0022 data-placeholder=\u0022Grouped Options\u0022 data-search=\u00221\u0022\u003e\n            \u003coptgroup\u003eOptions Set 01\u003c/optgroup\u003e\n            \u003coption value=\u0022option-1\u0022\u003eOption #01\u003c/option\u003e\n            \u003coption value=\u0022option-2\u0022\u003eOption #02\u003c/option\u003e\n            \u003coption value=\u0022option-3\u0022\u003eOption #03\u003c/option\u003e\n            \u003coption value=\u0022option-4\u0022\u003eOption #04\u003c/option\u003e\n            \u003coption value=\u0022option-5\u0022\u003eOption #05\u003c/option\u003e\n            \u003coptgroup\u003eOptions Set 02\u003c/optgroup\u003e\n            \u003coption value=\u0022option-1\u0022\u003eOption #06\u003c/option\u003e\n            \u003coption value=\u0022option-2\u0022\u003eOption #07\u003c/option\u003e\n            \u003coption value=\u0022option-3\u0022\u003eOption #08\u003c/option\u003e\n            \u003coption value=\u0022option-4\u0022\u003eOption #09\u003c/option\u003e\n            \u003coption value=\u0022option-5\u0022\u003eOption #10\u003c/option\u003e\n            \u003coptgroup\u003eOptions Set 03\u003c/optgroup\u003e\n            \u003coption value=\u0022option-1\u0022\u003eOption #11\u003c/option\u003e\n            \u003coption value=\u0022option-2\u0022\u003eOption #12\u003c/option\u003e\n            \u003coption value=\u0022option-3\u0022\u003eOption #10\u003c/option\u003e\n            \u003coption value=\u0022option-4\u0022\u003eOption #14\u003c/option\u003e\n            \u003coption value=\u0022option-5\u0022\u003eOption #15\u003c/option\u003e\n        \u003c/select\u003e\n        \u003c!\u002d\u002d // Form Controls \u002d\u002d\u003e\n    \u003c/div\u003e\n    \u003c!\u002d\u002d // Column \u002d\u002d\u003e\n\u003c/div\u003e\n\u003c!\u002d\u002d // Grid \u002d\u002d\u003e"} /-->
+
+<!-- wp:phenix/group {"metadata":{"name":"Tabs","categories":["elements","phenix","single"],"patternName":"core/block/1385"},"className":"px-tabs"} -->
+<div class="wp-block-phenix-group px-tabs "><!-- wp:phenix/group {"isFlexbox":true,"className":"tabs-navigation documentation"} -->
+<div class="wp-block-phenix-group tabs-navigation documentation  flexbox"><!-- wp:phenix/button {"isLink":true,"label":"HTML","url":"#tab-3","typography":{"tx-uppercase":"tx-uppercase"},"style":{"background":{"type":"color","rotate":null,"value":"bg-gray"},"support":["enable-margin"]},"responsive":{"size":"small"}} -->
+<a class="wp-block-phenix-button btn tx-uppercase gray small  normal" rel="noopener" href="#tab-3">HTML</a>
+<!-- /wp:phenix/button -->
+
+<!-- wp:phenix/button {"isLink":true,"label":"Javascript","url":"#tab-4","typography":{"tx-uppercase":""},"style":{"background":{"type":"color","rotate":null,"value":"bg-gray"},"support":["enable-margin"]},"responsive":{"size":"small"}} -->
+<a class="wp-block-phenix-button btn gray small  normal" rel="noopener" href="#tab-4">Javascript</a>
+<!-- /wp:phenix/button --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"className":"tabs-panels"} -->
+<div class="wp-block-phenix-group tabs-panels "><!-- wp:phenix/group {"id":"tab-3","className":"tab-panel"} -->
+<div class="wp-block-phenix-group tab-panel " id="tab-3"><!-- wp:code {"className":"language-html"} -->
+<pre class="wp-block-code language-html"><code>&lt;!-- Form Control -->
+&lt;select class="form-control px-select" data-search="1">...&lt;/select>
+&lt;!-- // Form Controls --></code></pre>
+<!-- /wp:code --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"id":"tab-4","className":"tab-panel"} -->
+<div class="wp-block-phenix-group tab-panel " id="tab-4"><!-- wp:code {"className":"language-js"} -->
+<pre class="wp-block-code language-js"><code>//====> Activate Select &lt;====//
+Phenix('.px-select').select({ search: true });</code></pre>
+<!-- /wp:code --></div>
+<!-- /wp:phenix/group --></div>
+<!-- /wp:phenix/group --></div>
+<!-- /wp:phenix/group --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"metadata":{"categories":["elements","phenix"],"patternName":"core/block/1536","name":"Document Section"},"style":{"support":["enable-margin"],"mb":50}} -->
+<div class="wp-block-phenix-group mb-50 "><!-- wp:phenix/text {"type":"headline","tagName":"h2","content":"Disabled, Placeholder","typography":{"tx-uppercase":"tx-uppercase","size-md":"h1-md"},"style":{"support":["enable-margin"],"mb":20}} -->
+<h2 class="wp-block-phenix-text headline tx-uppercase h1-md mb-20">Disabled, Placeholder</h2>
+<!-- /wp:phenix/text -->
+
+<!-- wp:paragraph -->
+<p>in the next example you can see how the disabled options look and act like, and how to set a placeholder for your select with <code>data-placeholder</code> attribute, and if the select element its self has a <code>disabled</code> attribute it will be <strong>disabled</strong> from any interactive actions.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:phenix/custom-code {"code":"\u003c!\u002d\u002d Grid \u002d\u002d\u003e\n\u003cdiv class=\u0022row\u0022\u003e\n    \u003c!\u002d\u002d Column \u002d\u002d\u003e\n    \u003cdiv class=\u0022col-12 col-md-6 mb-30\u0022\u003e\n        \u003c!\u002d\u002d Form Control \u002d\u002d\u003e\n        \u003cselect name=\u0022px-select\u0022 class=\u0022form-control px-select\u0022 data-search=\u00221\u0022 disabled=\u0022\u0022\u003e\n            \u003coption value=\u0022option-1\u0022\u003eOption #01\u003c/option\u003e\n            \u003coption value=\u0022option-2\u0022 disabled=\u0022\u0022\u003eOption #02\u003c/option\u003e\n            \u003coption value=\u0022option-3\u0022\u003eOption #03\u003c/option\u003e\n            \u003coption value=\u0022option-4\u0022 disabled=\u0022\u0022\u003eOption #04\u003c/option\u003e\n            \u003coption value=\u0022option-5\u0022\u003eOption #05\u003c/option\u003e\n        \u003c/select\u003e\n        \u003c!\u002d\u002d // Form Controls \u002d\u002d\u003e\n    \u003c/div\u003e\n    \u003c!\u002d\u002d Column \u002d\u002d\u003e\n    \u003cdiv class=\u0022col-12 col-md-6 mb-30\u0022\u003e\n        \u003c!\u002d\u002d Form Control \u002d\u002d\u003e\n        \u003cselect name=\u0022px-select-2\u0022 class=\u0022form-control px-select\u0022 data-placeholder=\u0022Disabled Options\u0022 data-search=\u00221\u0022\u003e\n            \u003coptgroup\u003eOptions Set 01\u003c/optgroup\u003e\n            \u003coption value=\u0022option-1\u0022\u003eOption #01\u003c/option\u003e\n            \u003coption value=\u0022option-2\u0022\u003eOption #02\u003c/option\u003e\n            \u003coption value=\u0022option-3\u0022 disabled=\u0022\u0022\u003eOption #03\u003c/option\u003e\n            \u003coption value=\u0022option-4\u0022\u003eOption #04\u003c/option\u003e\n            \u003coption value=\u0022option-5\u0022 disabled=\u0022\u0022\u003eOption #05\u003c/option\u003e\n            \u003coptgroup\u003eOptions Set 02\u003c/optgroup\u003e\n            \u003coption value=\u0022option-6\u0022\u003eOption #06\u003c/option\u003e\n            \u003coption value=\u0022option-7\u0022\u003eOption #07\u003c/option\u003e\n            \u003coption value=\u0022option-8\u0022\u003eOption #08\u003c/option\u003e\n            \u003coption value=\u0022option-9\u0022 disabled=\u0022\u0022\u003eOption #09\u003c/option\u003e\n            \u003coption value=\u0022option-10\u0022\u003eOption #10\u003c/option\u003e\n            \u003coptgroup\u003eOptions Set 03\u003c/optgroup\u003e\n            \u003coption value=\u0022option-11\u0022\u003eOption #11\u003c/option\u003e\n            \u003coption value=\u0022option-12\u0022\u003eOption #12\u003c/option\u003e\n            \u003coption value=\u0022option-13\u0022\u003eOption #13\u003c/option\u003e\n            \u003coption value=\u0022option-14\u0022\u003eOption #14\u003c/option\u003e\n            \u003coption value=\u0022option-15\u0022 disabled=\u0022\u0022\u003eOption #15\u003c/option\u003e\n        \u003c/select\u003e\n        \u003c!\u002d\u002d // Form Controls \u002d\u002d\u003e\n    \u003c/div\u003e\n    \u003c!\u002d\u002d // Column \u002d\u002d\u003e\n\u003c/div\u003e\n\u003c!\u002d\u002d // Grid \u002d\u002d\u003e"} /-->
+
+<!-- wp:code {"className":"language-html"} -->
+<pre class="wp-block-code language-html"><code>&lt;!-- Form Control &#91;disabled select] --&gt;
+&lt;select class="form-control px-select" disabled&gt;...&lt;/select&gt;
+
+&lt;!-- Form Control &#91;disabled options] --&gt;
+&lt;select class="form-control px-select"  data-placeholder="With Disabled Options"&gt;
+    &lt;option value=""&gt;...&lt;/option&gt;
+    &lt;option value="" disabled&gt;...&lt;/option&gt;
+    &lt;option value=""&gt;...&lt;/option&gt;
+    &lt;option value="" disabled&gt;...&lt;/option&gt;
+&lt;/select&gt;</code></pre>
+<!-- /wp:code --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"metadata":{"categories":["elements","phenix"],"patternName":"core/block/1536","name":"Document Section"},"style":{"support":["enable-margin"],"mb":50}} -->
+<div class="wp-block-phenix-group mb-50 "><!-- wp:phenix/text {"type":"headline","tagName":"h2","content":"Options Customize","typography":{"tx-uppercase":"tx-uppercase","size-md":"h1-md"},"style":{"support":["enable-margin"],"mb":20}} -->
+<h2 class="wp-block-phenix-text headline tx-uppercase h1-md mb-20">Options Customize</h2>
+<!-- /wp:phenix/text -->
+
+<!-- wp:paragraph -->
+<p>in the next example you will learn how to add <code>images</code> or <code>icons</code>, to your options items like adding flags to a list of countries or add font icon classes to your option, for the image you can set image url to <code>data-image</code> attribute for the <code>&lt;option></code> elements in your original select,</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>and if the <code>&lt;option></code> element has css classes on it it will be transferred to the items so you can use <code>font-icons</code> for the options <code>&lt;li></code> element as classes, you can learn more from the example below.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:phenix/custom-code {"code":"\u003c!\u002d\u002d Grid \u002d\u002d\u003e\n\u003cdiv class=\u0022row\u0022\u003e\n    \u003c!\u002d\u002d Column \u002d\u002d\u003e\n    \u003cdiv class=\u0022col-12 col-md-6 mb-30\u0022\u003e\n        \u003c!\u002d\u002d Form Control \u002d\u002d\u003e\n        \u003cselect name=\u0022px-select\u0022 class=\u0022form-control px-select\u0022 data-search=\u00221\u0022 data-placeholder=\u0022Options with icons\u0022 data-holder-classes=\u0022tx-icon far fa-star\u0022\u003e\n            \u003coption class=\u0022tx-icon far fa-folder\u0022 value=\u0022option-1\u0022\u003eOption #01\u003c/option\u003e\n            \u003coption class=\u0022tx-icon far fa-folder\u0022 value=\u0022option-2\u0022 disabled=\u0022\u0022\u003eOption #02\u003c/option\u003e\n            \u003coption class=\u0022tx-icon far fa-folder\u0022 value=\u0022option-3\u0022\u003eOption #03\u003c/option\u003e\n            \u003coption class=\u0022tx-icon far fa-folder\u0022 value=\u0022option-4\u0022 disabled=\u0022\u0022\u003eOption #04\u003c/option\u003e\n            \u003coption class=\u0022tx-icon far fa-folder\u0022 value=\u0022option-5\u0022\u003eOption #05\u003c/option\u003e\n        \u003c/select\u003e\n        \u003c!\u002d\u002d // Form Controls \u002d\u002d\u003e\n    \u003c/div\u003e\n    \u003c!\u002d\u002d Column \u002d\u002d\u003e\n    \u003cdiv class=\u0022col-12 col-md-6 mb-30\u0022\u003e\n        \u003c!\u002d\u002d Form Control \u002d\u002d\u003e\n        \u003cselect name=\u0022px-select-2\u0022 class=\u0022form-control px-select\u0022 data-placeholder=\u0022Countries List\u0022 data-search=\u00221\u0022 data-holder-classes=\u0022tx-icon far fa-map-marker-alt\u0022\u003e\n            \u003coptgroup\u003eOptions Set 01\u003c/optgroup\u003e\n            \u003coption data-image=\u0022https://flagicons.lipis.dev/flags/4x3/eg.svg\u0022 value=\u0022eg\u0022\u003eEgypt\u003c/option\u003e\n            \u003coption data-image=\u0022https://flagicons.lipis.dev/flags/4x3/ae.svg\u0022 value=\u0022ae\u0022\u003eUnited Arab Emirates\u003c/option\u003e\n            \u003coption data-image=\u0022https://flagicons.lipis.dev/flags/4x3/ai.svg\u0022 value=\u0022ai\u0022\u003eAnguilla\u003c/option\u003e\n            \u003coption data-image=\u0022https://flagicons.lipis.dev/flags/4x3/ar.svg\u0022 value=\u0022ar\u0022\u003eArgentina\u003c/option\u003e\n            \u003coption data-image=\u0022https://flagicons.lipis.dev/flags/4x3/iq.svg\u0022 value=\u0022iq\u0022\u003eIraq\u003c/option\u003e\n        \u003c/select\u003e\n        \u003c!\u002d\u002d // Form Controls \u002d\u002d\u003e\n    \u003c/div\u003e\n    \u003c!\u002d\u002d // Column \u002d\u002d\u003e\n\u003c/div\u003e\n\u003c!\u002d\u002d // Grid \u002d\u002d\u003e"} /-->
+
+<!-- wp:code {"className":"language-html"} -->
+<pre class="wp-block-code language-html"><code>&lt;!-- Form Control &#91;font icons example] -->
+&lt;select class="form-control px-select" data-placeholder="With Disabled Options" data-holder-classes="Placeholder Classes">
+    &lt;option class="tx-icon far fa-folder" value="">...&lt;/option>
+&lt;/select>
+
+&lt;!-- Form Control &#91;images example] -->
+&lt;select class="form-control px-select" data-placeholder="With Disabled Options" data-image="Placeholder Image URL">
+    &lt;option data-image="URL" value="">...&lt;/option>
+&lt;/select></code></pre>
+<!-- /wp:code --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"metadata":{"categories":["elements","phenix"],"patternName":"core/block/1536","name":"Document Section"},"style":{"support":["enable-margin"],"mb":50}} -->
+<div class="wp-block-phenix-group mb-50 "><!-- wp:phenix/text {"type":"headline","tagName":"h2","content":"Multiple Selection","typography":{"tx-uppercase":"tx-uppercase","size-md":"h1-md"},"style":{"support":["enable-margin"],"mb":20}} -->
+<h2 class="wp-block-phenix-text headline tx-uppercase h1-md mb-20">Multiple Selection</h2>
+<!-- /wp:phenix/text -->
+
+<!-- wp:paragraph -->
+<p>in the next example you will learn how to enable <strong>multiple selection</strong> on your select with <code>multiple</code> option or attribute, when the multiple mode is enabled the returned value of the select will always be <strong>array</strong> of values, and you can set a limitation for the selected value with <code>data-max</code> attribute or <code>max</code> option from js.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>and if the <code>&lt;option></code> element has css classes on it it will be transferred to the items so you can use <code>font-icons</code> for the options <code>&lt;li></code> element as classes, you can learn more from the example below.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:phenix/custom-code {"code":"\u003c!\u002d\u002d Grid \u002d\u002d\u003e\n\u003cdiv class=\u0022row\u0022\u003e\n    \u003c!\u002d\u002d Column \u002d\u002d\u003e\n    \u003cdiv class=\u0022col-12 col-md-6 mb-30\u0022\u003e\n        \u003c!\u002d\u002d Form Control \u002d\u002d\u003e\n        \u003cselect name=\u0022px-select\u0022 class=\u0022form-control px-select\u0022 data-search=\u00221\u0022 data-placeholder=\u0022Multiple Options\u0022 multiple=\u0022\u0022\u003e\n            \u003coption class=\u0022tx-icon fab fa-windows\u0022 value=\u0022option-1\u0022\u003eWindows\u003c/option\u003e\n            \u003coption class=\u0022tx-icon fab fa-apple\u0022 value=\u0022option-2\u0022\u003eMac OS\u003c/option\u003e\n            \u003coption class=\u0022tx-icon fab fa-ubuntu\u0022 value=\u0022option-4\u0022 selected=\u0022\u0022\u003eLinux Ubuntu\u003c/option\u003e\n            \u003coption class=\u0022tx-icon fab fa-chrome\u0022 value=\u0022option-3\u0022\u003eChrome OS\u003c/option\u003e\n            \u003coption class=\u0022tx-icon fab fa-android\u0022 value=\u0022option-5\u0022\u003eAndroid\u003c/option\u003e\n            \u003coption class=\u0022tx-icon fab fa-fedora\u0022 value=\u0022option-6\u0022\u003eLinux Fedora\u003c/option\u003e\n        \u003c/select\u003e\n        \u003c!\u002d\u002d // Form Controls \u002d\u002d\u003e\n    \u003c/div\u003e\n    \u003c!\u002d\u002d Column \u002d\u002d\u003e\n    \u003cdiv class=\u0022col-12 col-md-6 mb-30\u0022\u003e\n        \u003c!\u002d\u002d Form Control \u002d\u002d\u003e\n        \u003cselect name=\u0022px-select\u0022 class=\u0022form-control px-select\u0022 data-search=\u00221\u0022 data-placeholder=\u0022Maximum 4\u0022 data-max=\u00224\u0022 multiple=\u0022\u0022\u003e\n            \u003coption class=\u0022tx-icon fab fa-windows\u0022 value=\u0022option-1\u0022\u003eWindows\u003c/option\u003e\n            \u003coption class=\u0022tx-icon fab fa-apple\u0022 value=\u0022option-2\u0022 selected=\u0022\u0022\u003eMac OS\u003c/option\u003e\n            \u003coption class=\u0022tx-icon fab fa-ubuntu\u0022 value=\u0022option-4\u0022 selected=\u0022\u0022\u003eLinux Ubuntu\u003c/option\u003e\n            \u003coption class=\u0022tx-icon fab fa-chrome\u0022 value=\u0022option-3\u0022\u003eChrome OS\u003c/option\u003e\n            \u003coption class=\u0022tx-icon fab fa-android\u0022 value=\u0022option-5\u0022\u003eAndroid\u003c/option\u003e\n            \u003coption class=\u0022tx-icon fab fa-fedora\u0022 value=\u0022option-6\u0022\u003eLinux Fedora\u003c/option\u003e\n        \u003c/select\u003e\n        \u003c!\u002d\u002d // Form Controls \u002d\u002d\u003e\n    \u003c/div\u003e\n    \u003c!\u002d\u002d // Column \u002d\u002d\u003e\n\u003c/div\u003e\n\u003c!\u002d\u002d // Grid \u002d\u002d\u003e"} /-->
+
+<!-- wp:phenix/group {"metadata":{"name":"Tabs","categories":["elements","phenix","single"],"patternName":"core/block/1385"},"className":"px-tabs"} -->
+<div class="wp-block-phenix-group px-tabs "><!-- wp:phenix/group {"isFlexbox":true,"className":"tabs-navigation documentation"} -->
+<div class="wp-block-phenix-group tabs-navigation documentation  flexbox"><!-- wp:phenix/button {"isLink":true,"label":"HTML","url":"#tab-5","typography":{"tx-uppercase":"tx-uppercase"},"style":{"background":{"type":"color","rotate":null,"value":"bg-gray"},"support":["enable-margin"]},"responsive":{"size":"small"}} -->
+<a class="wp-block-phenix-button btn tx-uppercase gray small  normal" rel="noopener" href="#tab-5">HTML</a>
+<!-- /wp:phenix/button -->
+
+<!-- wp:phenix/button {"isLink":true,"label":"Javascript","url":"#tab-6","typography":{"tx-uppercase":""},"style":{"background":{"type":"color","rotate":null,"value":"bg-gray"},"support":["enable-margin"]},"responsive":{"size":"small"}} -->
+<a class="wp-block-phenix-button btn gray small  normal" rel="noopener" href="#tab-6">Javascript</a>
+<!-- /wp:phenix/button --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"className":"tabs-panels"} -->
+<div class="wp-block-phenix-group tabs-panels "><!-- wp:phenix/group {"id":"tab-5","className":"tab-panel"} -->
+<div class="wp-block-phenix-group tab-panel " id="tab-5"><!-- wp:code {"className":"language-html"} -->
+<pre class="wp-block-code language-html"><code>&lt;!-- Form Control -->
+&lt;select class="form-control px-select" data-max="4" multiple>...&lt;/select></code></pre>
+<!-- /wp:code --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"id":"tab-6","className":"tab-panel"} -->
+<div class="wp-block-phenix-group tab-panel " id="tab-6"><!-- wp:code {"className":"language-js"} -->
+<pre class="wp-block-code language-js"><code>//====> Activate Select &lt;====//
+Phenix('.px-select').select({
+   min: 2,
+   max: 4,
+   multiple: true
+});</code></pre>
+<!-- /wp:code --></div>
+<!-- /wp:phenix/group --></div>
+<!-- /wp:phenix/group --></div>
+<!-- /wp:phenix/group --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"metadata":{"categories":["elements","phenix"],"patternName":"core/block/1536","name":"Document Section"},"style":{"support":["enable-margin"],"mb":50}} -->
+<div class="wp-block-phenix-group mb-50 "><!-- wp:phenix/text {"type":"headline","tagName":"h2","content":"Callback Events","typography":{"tx-uppercase":"tx-uppercase","size-md":"h1-md"},"style":{"support":["enable-margin"],"mb":20}} -->
+<h2 class="wp-block-phenix-text headline tx-uppercase h1-md mb-20">Callback Events</h2>
+<!-- /wp:phenix/text -->
+
+<!-- wp:paragraph -->
+<p>the select comes with a set of events to help you do stuff to the select and its elements when ever an event of them Fired on your select element and you can use them as any javascript events or with the <code>.on()</code> of <a href="http://phenix.localhost/test/dom-events/">Phenix Javascript</a>, and you can find a List of all available Events from the example below, and all events return to you the <code>select</code> and its <code>original</code>, <code>list</code>, <code>value</code> with <code>event.detail</code> method.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>and if the <code>&lt;option></code> element has css classes on it it will be transferred to the items so you can use <code>font-icons</code> for the options <code>&lt;li></code> element as classes, you can learn more from the example below.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:phenix/custom-code {"code":"\u003c!\u002d\u002d Grid \u002d\u002d\u003e\n\u003cdiv class=\u0022row\u0022\u003e\n    \u003c!\u002d\u002d Column \u002d\u002d\u003e\n    \u003cdiv class=\u0022col-12 col-md-6 mb-30\u0022\u003e\n        \u003c!\u002d\u002d Form Control \u002d\u002d\u003e\n        \u003cselect name=\u0022px-select\u0022 class=\u0022form-control px-select\u0022 data-search=\u00221\u0022 data-placeholder=\u0022Multiple Options\u0022 multiple=\u0022\u0022\u003e\n            \u003coption class=\u0022tx-icon fab fa-windows\u0022 value=\u0022option-1\u0022\u003eWindows\u003c/option\u003e\n            \u003coption class=\u0022tx-icon fab fa-apple\u0022 value=\u0022option-2\u0022\u003eMac OS\u003c/option\u003e\n            \u003coption class=\u0022tx-icon fab fa-ubuntu\u0022 value=\u0022option-4\u0022 selected=\u0022\u0022\u003eLinux Ubuntu\u003c/option\u003e\n            \u003coption class=\u0022tx-icon fab fa-chrome\u0022 value=\u0022option-3\u0022\u003eChrome OS\u003c/option\u003e\n            \u003coption class=\u0022tx-icon fab fa-android\u0022 value=\u0022option-5\u0022\u003eAndroid\u003c/option\u003e\n            \u003coption class=\u0022tx-icon fab fa-fedora\u0022 value=\u0022option-6\u0022\u003eLinux Fedora\u003c/option\u003e\n        \u003c/select\u003e\n        \u003c!\u002d\u002d // Form Controls \u002d\u002d\u003e\n    \u003c/div\u003e\n    \u003c!\u002d\u002d Column \u002d\u002d\u003e\n    \u003cdiv class=\u0022col-12 col-md-6 mb-30\u0022\u003e\n        \u003c!\u002d\u002d Form Control \u002d\u002d\u003e\n        \u003cselect name=\u0022px-select\u0022 class=\u0022form-control px-select\u0022 data-search=\u00221\u0022 data-placeholder=\u0022Maximum 4\u0022 data-max=\u00224\u0022 multiple=\u0022\u0022\u003e\n            \u003coption class=\u0022tx-icon fab fa-windows\u0022 value=\u0022option-1\u0022\u003eWindows\u003c/option\u003e\n            \u003coption class=\u0022tx-icon fab fa-apple\u0022 value=\u0022option-2\u0022 selected=\u0022\u0022\u003eMac OS\u003c/option\u003e\n            \u003coption class=\u0022tx-icon fab fa-ubuntu\u0022 value=\u0022option-4\u0022 selected=\u0022\u0022\u003eLinux Ubuntu\u003c/option\u003e\n            \u003coption class=\u0022tx-icon fab fa-chrome\u0022 value=\u0022option-3\u0022\u003eChrome OS\u003c/option\u003e\n            \u003coption class=\u0022tx-icon fab fa-android\u0022 value=\u0022option-5\u0022\u003eAndroid\u003c/option\u003e\n            \u003coption class=\u0022tx-icon fab fa-fedora\u0022 value=\u0022option-6\u0022\u003eLinux Fedora\u003c/option\u003e\n        \u003c/select\u003e\n        \u003c!\u002d\u002d // Form Controls \u002d\u002d\u003e\n    \u003c/div\u003e\n    \u003c!\u002d\u002d // Column \u002d\u002d\u003e\n\u003c/div\u003e\n\u003c!\u002d\u002d // Grid \u002d\u002d\u003e"} /-->
+
+<!-- wp:code {"className":"language-js"} -->
+<pre class="wp-block-code language-js"><code>//===&gt; Do Something When the Target value is changed &lt;===//
+Phenix('.px-select').select().on('change', select =&gt; {
+    //... Returned Data ...//
+    select.detail.select    //===&gt; Get the Select Wrapper
+    select.detail.original  //===&gt; Get the Original Select Element
+    select.detail.list      //===&gt; Get the Options List Element
+    select.detail.search    //===&gt; Get the search input element
+    select.detail.value     //===&gt; Get the Current value of the Select
+});
+
+//===&gt; Do Something When the Options is shown &lt;===//
+Phenix('.px-select').on('opened', event =&gt; {
+    console.log("Hello There :) the Options is Visible");
+});
+
+//===&gt; Do Something When the Options is Hidden &lt;===//
+Phenix('.px-select').on('closed', event =&gt; {
+    console.log("Hello There :) the Options is hidden");
+});
+
+//===&gt; Do Something While the user is typing in options search &lt;===//
+Phenix('.px-select').on('typing', event =&gt; { /*...*/ });
+
+//===&gt; Do Something while the user is focusing on the select &lt;===//
+Phenix('.px-select').on('focus', event =&gt; { /*...*/ });</code></pre>
+<!-- /wp:code --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"metadata":{"categories":["elements","phenix"],"patternName":"core/block/1536","name":"Document Section"},"style":{"support":["enable-margin"],"mb":50}} -->
+<div class="wp-block-phenix-group mb-50 "><!-- wp:phenix/text {"type":"headline","tagName":"h2","content":"Options Table","typography":{"tx-uppercase":"tx-uppercase","size-md":"h1-md"},"style":{"support":["enable-margin"],"mb":20}} -->
+<h2 class="wp-block-phenix-text headline tx-uppercase h1-md mb-20">Options Table</h2>
+<!-- /wp:phenix/text -->
+
+<!-- wp:paragraph -->
+<p>in the next table you can find all <code>options</code> available for the select plugin of phenix, and all of the options are available through the <code>data-attributes</code> api.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:table {"hasFixedLayout":false,"className":"mb-20 docs-table is-style-regular"} -->
+<figure class="wp-block-table mb-20 docs-table is-style-regular"><table><thead><tr><th class="has-text-align-left" data-align="left">Options</th><th class="has-text-align-left" data-align="left">Description</th><th class="has-text-align-center" data-align="center">Data Type</th></tr></thead><tbody><tr><td class="has-text-align-left" data-align="left"><code><code>search</code></code></td><td class="has-text-align-left" data-align="left">enable options search and filtering.</td><td class="has-text-align-center" data-align="center"><code>boolean</code></td></tr><tr><td class="has-text-align-left" data-align="left"><code><code><code>multiple</code></code></code></td><td class="has-text-align-left" data-align="left">enable multiple options select.</td><td class="has-text-align-center" data-align="center"><code><code>boolean</code></code></td></tr><tr><td class="has-text-align-left" data-align="left"><code><code><code>placeholder</code></code></code></td><td class="has-text-align-left" data-align="left">add placeholder to your select.</td><td class="has-text-align-center" data-align="center"><code><code><code><code><code>string</code></code></code></code></code></td></tr><tr><td class="has-text-align-left" data-align="left"><code><code><code>searchPlaceholder</code></code></code></td><td class="has-text-align-left" data-align="left">change the placeholder of the search in options.</td><td class="has-text-align-center" data-align="center"><code><code><code><code><code><code><code><code><code><code>string</code></code></code></code></code></code></code></code></code></code></td></tr><tr><td class="has-text-align-left" data-align="left"><code><code>min</code></code></td><td class="has-text-align-left" data-align="left">set minimum number of selection for multiple select. </td><td class="has-text-align-center" data-align="center"><code><code><code><code><code>number</code></code></code></code></code></td></tr><tr><td class="has-text-align-left" data-align="left"><code><code>max</code></code></td><td class="has-text-align-left" data-align="left">set maximum number of selection for multiple select. </td><td class="has-text-align-center" data-align="center"><code><code><code><code><code>number</code></code></code></code></code></td></tr></tbody></table></figure>
+<!-- /wp:table --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"metadata":{"categories":["elements","phenix"],"patternName":"core/block/1536","name":"Document Section"},"style":{"support":["enable-margin"],"mb":50}} -->
+<div class="wp-block-phenix-group mb-50 "><!-- wp:phenix/text {"type":"headline","tagName":"h2","content":"Data Attributes","typography":{"tx-uppercase":"tx-uppercase","size-md":"h1-md"},"style":{"support":["enable-margin"],"mb":20}} -->
+<h2 class="wp-block-phenix-text headline tx-uppercase h1-md mb-20">Data Attributes</h2>
+<!-- /wp:phenix/text -->
+
+<!-- wp:table {"hasFixedLayout":false,"className":"mb-40 docs-table is-style-regular"} -->
+<figure class="wp-block-table mb-40 docs-table is-style-regular"><table><thead><tr><th class="has-text-align-left" data-align="left">Attributes</th><th class="has-text-align-left" data-align="left">Description</th><th class="has-text-align-center" data-align="center">Data Type</th></tr></thead><tbody><tr><td class="has-text-align-left" data-align="left"><code><code>data-search</code></code></td><td class="has-text-align-left" data-align="left">enable options search and filtering.</td><td class="has-text-align-center" data-align="center"><code>boolean</code></td></tr><tr><td class="has-text-align-left" data-align="left"><code><code><code>multiple</code></code></code></td><td class="has-text-align-left" data-align="left">enable multiple options select.</td><td class="has-text-align-center" data-align="center"><code><code>boolean</code></code></td></tr><tr><td class="has-text-align-left" data-align="left"><code>data-placeholder</code></td><td class="has-text-align-left" data-align="left">add placeholder to your select.</td><td class="has-text-align-center" data-align="center"><code><code><code><code><code>string</code></code></code></code></code></td></tr><tr><td class="has-text-align-left" data-align="left"><code><code><code>data-search-placeholder</code></code></code></td><td class="has-text-align-left" data-align="left">change the placeholder of the search in options.</td><td class="has-text-align-center" data-align="center"><code><code><code><code><code><code><code><code><code><code>string</code></code></code></code></code></code></code></code></code></code></td></tr><tr><td class="has-text-align-left" data-align="left"><code><code><code><code>data-min</code></code></code></code></td><td class="has-text-align-left" data-align="left">set minimum number of selection for multiple select. </td><td class="has-text-align-center" data-align="center"><code><code><code><code><code><code><code><code><code><code>number</code></code></code></code></code></code></code></code></code></code></td></tr><tr><td class="has-text-align-left" data-align="left"><code><code>data-max</code></code></td><td class="has-text-align-left" data-align="left">set maximum number of selection for multiple select. </td><td class="has-text-align-center" data-align="center"><code><code><code><code><code>number</code></code></code></code></code></td></tr></tbody></table><figcaption class="wp-element-caption">Note : ( <span class="has-inline-color has-cyan-bluish-gray-color">------</span> ) refer to the same value as the column before.</figcaption></figure>
+<!-- /wp:table --></div>
+<!-- /wp:phenix/group -->

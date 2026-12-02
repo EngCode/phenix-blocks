@@ -1,0 +1,224 @@
+<!-- wp:phenix/group {"metadata":{"categories":["phenix","single"],"patternName":"core/block/1118","name":"Document Section"},"style":{"support":["enable-margin"],"mb":50}} -->
+<div class="wp-block-phenix-group mb-50 "><!-- wp:phenix/text {"type":"headline","tagName":"h2","content":"Cards","typography":{"tx-uppercase":"tx-uppercase","size-md":"h1-md"},"style":{"support":["enable-margin"],"mb":20}} -->
+<h2 class="wp-block-phenix-text headline tx-uppercase h1-md mb-20">Cards</h2>
+<!-- /wp:phenix/text -->
+
+<!-- wp:phenix/text {"content":"Documentation and examples on how to build card components, with our amazing css utilities.","style":{"support":["enable-margin"],"mb":"","mt":"","ms":"","me":""}} -->
+<p class="wp-block-phenix-text paragraph">Documentation and examples on how to build card components, with our amazing css utilities.</p>
+<!-- /wp:phenix/text --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"metadata":{"categories":["phenix","single"],"patternName":"core/block/1118","name":"Document Section"},"style":{"support":["enable-margin"],"mb":50}} -->
+<div class="wp-block-phenix-group mb-50 "><!-- wp:phenix/text {"type":"headline","tagName":"h2","content":"Overview","typography":{"tx-uppercase":"tx-uppercase","size-md":"h1-md"},"style":{"support":["enable-margin"],"mb":20}} -->
+<h2 class="wp-block-phenix-text headline tx-uppercase h1-md mb-20">Overview</h2>
+<!-- /wp:phenix/text -->
+
+<!-- wp:phenix/text {"content":"in this documentation we will purely use our \u003ca href=\u0022http://phenix.localhost/test/category/utilities/\u0022\u003ecss utilities\u003c/a\u003e to build up simple card components that can be used quickly and extend it as desired so there is no a preset or opt-in classes required to style these cards.","style":{"support":["enable-margin"],"mb":"","mt":"","ms":"","me":""}} -->
+<p class="wp-block-phenix-text paragraph">in this documentation we will purely use our <a href="http://phenix.localhost/test/category/utilities/">css utilities</a> to build up simple card components that can be used quickly and extend it as desired so there is no a preset or opt-in classes required to style these cards.</p>
+<!-- /wp:phenix/text --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"metadata":{"categories":["elements","phenix"],"patternName":"core/block/1536","name":"Document Section"},"style":{"support":["enable-margin"],"mb":50}} -->
+<div class="wp-block-phenix-group mb-50 "><!-- wp:phenix/text {"type":"headline","tagName":"h2","content":"Standard Card","typography":{"tx-uppercase":"tx-uppercase","size-md":"h1-md"},"style":{"support":["enable-margin"],"mb":20}} -->
+<h2 class="wp-block-phenix-text headline tx-uppercase h1-md mb-20">Standard Card</h2>
+<!-- /wp:phenix/text -->
+
+<!-- wp:paragraph -->
+<p>in this example we will build a simple card that holds an <code>image</code>, <code>title</code>, <code>description</code> and <code>link</code> for more details</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:phenix/custom-code {"code":"\u003c!\u002d\u002d Grid \u002d\u002d\u003e\n\u003cdiv class=\u0022row\u0022\u003e\n    \u003c!\u002d\u002d Column \u002d\u002d\u003e\n    \u003cdiv class=\u0022col-12 col-md-6 col-lg-4\u0022\u003e\n        \u003c!\u002d\u002d Card Example \u002d\u002d\u003e\n        \u003cdiv class=\u0022card-example bg-white 10 mb-30 w-max-320 radius-md\u0022\u003e\n            \u003c!\u002d\u002d Image \u002d\u002d\u003e\n            \u003cimg src=\u0022https://via.placeholder.com/375x275\u0022 alt=\u0022\u0022 class=\u0022radius-md radius-top\u0022\u003e\n            \u003c!\u002d\u002d Content \u002d\u002d\u003e\n            \u003cdiv class=\u0022pdx-25 pdy-15 fs-15\u0022\u003e\n                \u003ch4 class=\u0022fs-17 strong-weight\u0022\u003eCard Title Goes Here\u003c/h4\u003e\n                \u003cp class=\u0022mb-10\u0022\u003eSome quick example text to build on the card title and make up the bulk of the card's content.\u003c/p\u003e\n                \u003ca href=\u0022#\u0022 class=\u0022display-block tx-align-end\u0022\u003eLearn More\u003c/a\u003e\n            \u003c/div\u003e\n            \u003c!\u002d\u002d // Content \u002d\u002d\u003e\n        \u003c/div\u003e\n        \u003c!\u002d\u002d // Card Example \u002d\u002d\u003e\n    \u003c/div\u003e\n    \u003c!\u002d\u002d Column \u002d\u002d\u003e\n    \u003cdiv class=\u0022col-12 col-md-6 col-lg-4\u0022\u003e\n        \u003c!\u002d\u002d Card Example \u002d\u002d\u003e\n        \u003cdiv class=\u0022card-example radius-md bg-white 10 mb-30 w-max-320\u0022\u003e\n            \u003c!\u002d\u002d Image \u002d\u002d\u003e\n            \u003cimg src=\u0022https://via.placeholder.com/375x275\u0022 alt=\u0022\u0022 class=\u0022radius-md radius-top\u0022\u003e\n            \u003c!\u002d\u002d Content \u002d\u002d\u003e\n            \u003cdiv class=\u0022pdx-25 pdy-15 fs-15\u0022\u003e\n                \u003ch4 class=\u0022fs-17 strong-weight\u0022\u003eCard Title Goes Here\u003c/h4\u003e\n                \u003cp class=\u0022mb-10\u0022\u003eSome quick example text to build on the card title and make up the bulk of the card's content.\u003c/p\u003e\n                \u003ca href=\u0022#\u0022 class=\u0022btn primary small fluid radius-sm\u0022\u003eGo Somewhere\u003c/a\u003e\n            \u003c/div\u003e\n            \u003c!\u002d\u002d // Content \u002d\u002d\u003e\n        \u003c/div\u003e\n        \u003c!\u002d\u002d // Card Example \u002d\u002d\u003e\n    \u003c/div\u003e\n    \u003c!\u002d\u002d Column \u002d\u002d\u003e\n    \u003cdiv class=\u0022col-12 col-md-6 col-lg-4 hidden-sm-down\u0022\u003e\n        \u003c!\u002d\u002d Card Example \u002d\u002d\u003e\n        \u003cdiv class=\u0022card-example radius-md bg-white 10 mb-30 w-max-320\u0022\u003e\n            \u003c!\u002d\u002d Content \u002d\u002d\u003e\n            \u003cdiv class=\u0022pdx-25 pdy-15 fs-15\u0022\u003e\n                \u003ch4 class=\u0022fs-17 strong-weight\u0022\u003eCard Title Goes Here\u003c/h4\u003e\n                \u003cp class=\u0022mb-10\u0022\u003eSome quick example text to build on the card title and make up the bulk of the card's content.\u003c/p\u003e\n                \u003ca href=\u0022#\u0022 class=\u0022btn primary small radius-sm\u0022\u003eGo Somewhere\u003c/a\u003e\n            \u003c/div\u003e\n            \u003c!\u002d\u002d Image \u002d\u002d\u003e\n            \u003cimg src=\u0022https://via.placeholder.com/375x275\u0022 alt=\u0022\u0022 class=\u0022radius-md radius-bottom\u0022\u003e\n        \u003c/div\u003e\n        \u003c!\u002d\u002d // Card Example \u002d\u002d\u003e\n    \u003c/div\u003e\n    \u003c!\u002d\u002d // Column \u002d\u002d\u003e\n\u003c/div\u003e\n\u003c!\u002d\u002d // Grid \u002d\u002d\u003e"} /-->
+
+<!-- wp:phenix/group {"metadata":{"name":"Tabs","categories":["elements","phenix","single"],"patternName":"core/block/1385"},"className":"px-tabs"} -->
+<div class="wp-block-phenix-group px-tabs "><!-- wp:phenix/group {"isFlexbox":true,"className":"tabs-navigation documentation"} -->
+<div class="wp-block-phenix-group tabs-navigation documentation  flexbox"><!-- wp:phenix/button {"isLink":true,"label":"Example 01","url":"#tab-1","typography":{"tx-uppercase":""},"style":{"background":{"type":"color","rotate":null,"value":"bg-gray"},"support":["enable-margin"]},"responsive":{"size":"small"}} -->
+<a class="wp-block-phenix-button btn gray small  normal" rel="noopener" href="#tab-1">Example 01</a>
+<!-- /wp:phenix/button -->
+
+<!-- wp:phenix/button {"isLink":true,"label":"Example 02","url":"#tab-2","typography":{"tx-uppercase":""},"style":{"background":{"type":"color","rotate":null,"value":"bg-gray"},"support":["enable-margin"]},"responsive":{"size":"small"}} -->
+<a class="wp-block-phenix-button btn gray small  normal" rel="noopener" href="#tab-2">Example 02</a>
+<!-- /wp:phenix/button -->
+
+<!-- wp:phenix/button {"isLink":true,"label":"Example 03","url":"#tab-3","typography":{"tx-uppercase":""},"style":{"background":{"type":"color","rotate":null,"value":"bg-gray"},"support":["enable-margin"]},"responsive":{"size":"small"}} -->
+<a class="wp-block-phenix-button btn gray small  normal" rel="noopener" href="#tab-3">Example 03</a>
+<!-- /wp:phenix/button --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"className":"tabs-panels"} -->
+<div class="wp-block-phenix-group tabs-panels "><!-- wp:phenix/group {"id":"tab-1","className":"tab-panel"} -->
+<div class="wp-block-phenix-group tab-panel " id="tab-1"><!-- wp:code {"className":"language-html"} -->
+<pre class="wp-block-code language-html"><code>&lt;!-- Card Example -->
+&lt;div class="card-example bg-white 10 mb-30 w-max-320 radius-md">
+    &lt;!-- Image -->
+    &lt;img src="https://via.placeholder.com/375x275" alt="" class="radius-md radius-top">
+    &lt;!-- Content -->
+    &lt;div class="pdx-25 pdy-15 fs-15">
+        &lt;h4 class="fs-17 strong-weight">Card Title Goes Here&lt;/h4>
+        &lt;p class="mb-10">Some quick example text to build on the card title and make up the bulk of the card's content.&lt;/p>
+        &lt;a href="#" class="display-block tx-align-end">Learn More&lt;/a>
+    &lt;/div>
+    &lt;!-- // Content -->
+&lt;/div>
+&lt;!-- // Card Example --></code></pre>
+<!-- /wp:code --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"id":"tab-2","className":"tab-panel"} -->
+<div class="wp-block-phenix-group tab-panel " id="tab-2"><!-- wp:code {"className":"language-html"} -->
+<pre class="wp-block-code language-html"><code>&lt;!-- Card Example -->
+&lt;div class="card-example radius-md bg-white 10 mb-30 w-max-320">
+    &lt;!-- Image -->
+    &lt;img src="https://via.placeholder.com/375x275" alt="" class="radius-md radius-top">
+    &lt;!-- Content -->
+    &lt;div class="pdx-25 pdy-15 fs-15">
+        &lt;h4 class="fs-17 strong-weight">Card Title Goes Here&lt;/h4>
+        &lt;p class="mb-10">Some quick example text to build on the card title and make up the bulk of the card's content.&lt;/p>
+        &lt;a href="#" class="btn primary small fluid radius-sm">Go Somewhere&lt;/a>
+    &lt;/div>
+    &lt;!-- // Content -->
+&lt;/div>
+&lt;!-- // Card Example --></code></pre>
+<!-- /wp:code --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"id":"tab-3","className":"tab-panel"} -->
+<div class="wp-block-phenix-group tab-panel " id="tab-3"><!-- wp:code {"className":"language-html"} -->
+<pre class="wp-block-code language-html"><code>&lt;!-- Card Example -->
+&lt;div class="card-example radius-md bg-white 10 mb-30 w-max-320">
+    &lt;!-- Content -->
+    &lt;div class="pdx-25 pdy-15 fs-15">
+        &lt;h4 class="fs-17 strong-weight">Card Title Goes Here&lt;/h4>
+        &lt;p class="mb-10">Some quick example text to build on the card title and make up the bulk of the card's content.&lt;/p>
+        &lt;a href="#" class="btn primary small radius-sm">Go Somewhere&lt;/a>
+    &lt;/div>
+    &lt;!-- Image -->
+    &lt;img src="https://via.placeholder.com/375x275" alt="" class="radius-md radius-bottom">
+&lt;/div>
+&lt;!-- // Card Example --></code></pre>
+<!-- /wp:code --></div>
+<!-- /wp:phenix/group --></div>
+<!-- /wp:phenix/group --></div>
+<!-- /wp:phenix/group --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"metadata":{"categories":["elements","phenix"],"patternName":"core/block/1536","name":"Document Section"},"style":{"support":["enable-margin"],"mb":50}} -->
+<div class="wp-block-phenix-group mb-50 "><!-- wp:phenix/text {"type":"headline","tagName":"h2","content":"Card With Head","typography":{"tx-uppercase":"tx-uppercase","size-md":"h1-md"},"style":{"support":["enable-margin"],"mb":20}} -->
+<h2 class="wp-block-phenix-text headline tx-uppercase h1-md mb-20">Card With Head</h2>
+<!-- /wp:phenix/text -->
+
+<!-- wp:paragraph -->
+<p>in this example we will build a simple card that holds a <code>title</code>, <code>description</code> and <code>button</code> for more details</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:phenix/custom-code {"code":"\u003c!\u002d\u002d Grid \u002d\u002d\u003e\n\u003cdiv class=\u0022row\u0022\u003e\n    \u003c!\u002d\u002d Column \u002d\u002d\u003e\n    \u003cdiv class=\u0022col-12 col-md-6 col-lg-4\u0022\u003e\n        \u003c!\u002d\u002d Card Example \u002d\u002d\u003e\n        \u003cdiv class=\u0022card-example radius-md bg-white fs-15 10 mb-30 border-1 border-solid border-gray-light\u0022\u003e\n            \u003c!\u002d\u002d Head \u002d\u002d\u003e\n            \u003ch4 class=\u0022fs-16 strong-weight pdy-10 pdx-25 bg-alpha-05 divider-b mb-0 radius-md radius-top\u0022\u003eCard Title Goes Here\u003c/h4\u003e\n            \u003c!\u002d\u002d Content \u002d\u002d\u003e\n            \u003cdiv class=\u0022pdx-25 pdy-15\u0022\u003e\n                \u003cp class=\u0022mb-10\u0022\u003eSome quick example text to build on the card title and make up the bulk of the card's content.\u003c/p\u003e\n                \u003ca href=\u0022#\u0022 class=\u0022inline-block pdy-5\u0022\u003eLearn More\u003c/a\u003e\n            \u003c/div\u003e\n            \u003c!\u002d\u002d // Content \u002d\u002d\u003e\n        \u003c/div\u003e\n        \u003c!\u002d\u002d // Card Example \u002d\u002d\u003e\n    \u003c/div\u003e\n    \u003c!\u002d\u002d // Column \u002d\u002d\u003e\n\n    \u003c!\u002d\u002d Column \u002d\u002d\u003e\n    \u003cdiv class=\u0022col-12 col-md-6 col-lg-4\u0022\u003e\n        \u003c!\u002d\u002d Card Example \u002d\u002d\u003e\n        \u003cdiv class=\u0022card-example radius-md bg-white fs-15 10 mb-30 border-1 border-solid border-gray-light\u0022\u003e\n            \u003c!\u002d\u002d Head \u002d\u002d\u003e\n            \u003ch4 class=\u0022fs-16 strong-weight pdy-10 pdx-25 bg-alpha-05 divider-b mb-0 radius-md radius-top\u0022\u003eCard Title Goes Here\u003c/h4\u003e\n            \u003c!\u002d\u002d Content \u002d\u002d\u003e\n            \u003cdiv class=\u0022pdx-25 pdy-15\u0022\u003e\n                \u003cp class=\u0022mb-10\u0022\u003eSome quick example text to build on the card title and make up the bulk of the card's content.\u003c/p\u003e\n                \u003c!\u002d\u002d Group \u002d\u002d\u003e\n                \u003cdiv class=\u0022flexbox align-end-x\u0022\u003e\n                    \u003ca href=\u0022#\u0022 class=\u0022inline-block pd-5 me-10 fs-14\u0022\u003eLearn More\u003c/a\u003e\n                    \u003ca href=\u0022#\u0022 class=\u0022btn primary tiny radius-sm\u0022\u003eGo Somewhere\u003c/a\u003e\n                \u003c/div\u003e\n                \u003c!\u002d\u002d // Group \u002d\u002d\u003e\n            \u003c/div\u003e\n            \u003c!\u002d\u002d // Content \u002d\u002d\u003e\n        \u003c/div\u003e\n        \u003c!\u002d\u002d // Card Example \u002d\u002d\u003e\n    \u003c/div\u003e\n    \u003c!\u002d\u002d // Column \u002d\u002d\u003e\n\n    \u003c!\u002d\u002d Column \u002d\u002d\u003e\n    \u003cdiv class=\u0022col-12 col-md-6 col-lg-4 hidden-sm-down\u0022\u003e\n        \u003c!\u002d\u002d Card Example \u002d\u002d\u003e\n        \u003cdiv class=\u0022card-example radius-md bg-primary color-white fs-15 10 mb-30 border-1 border-solid border-gray-light\u0022\u003e\n            \u003c!\u002d\u002d Head \u002d\u002d\u003e\n            \u003ch4 class=\u0022fs-16 strong-weight pdy-10 pdx-25 bg-alpha-05 divider-b mb-0 color-white radius-md radius-top\u0022\u003eCard Title Goes Here\u003c/h4\u003e\n            \u003c!\u002d\u002d Content \u002d\u002d\u003e\n            \u003cdiv class=\u0022pdx-25 pdy-15\u0022\u003e\n                \u003cp class=\u0022mb-10\u0022\u003eSome quick example text to build on the card title and make up the bulk of the card's content.\u003c/p\u003e\n                \u003c!\u002d\u002d Group \u002d\u002d\u003e\n                \u003cdiv class=\u0022flexbox align-end-x\u0022\u003e\n                    \u003ca href=\u0022#\u0022 class=\u0022inline-block pd-5 me-10 fs-14  color-white\u0022\u003eLearn More\u003c/a\u003e\n                    \u003ca href=\u0022#\u0022 class=\u0022btn dark tiny radius-sm\u0022\u003eGo Somewhere\u003c/a\u003e\n                \u003c/div\u003e\n                \u003c!\u002d\u002d // Group \u002d\u002d\u003e\n            \u003c/div\u003e\n            \u003c!\u002d\u002d // Content \u002d\u002d\u003e\n        \u003c/div\u003e\n        \u003c!\u002d\u002d // Card Example \u002d\u002d\u003e\n    \u003c/div\u003e\n    \u003c!\u002d\u002d // Column \u002d\u002d\u003e\n\u003c/div\u003e\n\u003c!\u002d\u002d // Grid \u002d\u002d\u003e"} /-->
+
+<!-- wp:phenix/group {"metadata":{"name":"Tabs","categories":["elements","phenix","single"],"patternName":"core/block/1385"},"className":"px-tabs"} -->
+<div class="wp-block-phenix-group px-tabs "><!-- wp:phenix/group {"isFlexbox":true,"className":"tabs-navigation documentation"} -->
+<div class="wp-block-phenix-group tabs-navigation documentation  flexbox"><!-- wp:phenix/button {"isLink":true,"label":"Example 01","url":"#tab-4","typography":{"tx-uppercase":""},"style":{"background":{"type":"color","rotate":null,"value":"bg-gray"},"support":["enable-margin"]},"responsive":{"size":"small"}} -->
+<a class="wp-block-phenix-button btn gray small  normal" rel="noopener" href="#tab-4">Example 01</a>
+<!-- /wp:phenix/button -->
+
+<!-- wp:phenix/button {"isLink":true,"label":"Example 02","url":"#tab-5","typography":{"tx-uppercase":""},"style":{"background":{"type":"color","rotate":null,"value":"bg-gray"},"support":["enable-margin"]},"responsive":{"size":"small"}} -->
+<a class="wp-block-phenix-button btn gray small  normal" rel="noopener" href="#tab-5">Example 02</a>
+<!-- /wp:phenix/button -->
+
+<!-- wp:phenix/button {"isLink":true,"label":"Example 03","url":"#tab-6","typography":{"tx-uppercase":""},"style":{"background":{"type":"color","rotate":null,"value":"bg-gray"},"support":["enable-margin"]},"responsive":{"size":"small"}} -->
+<a class="wp-block-phenix-button btn gray small  normal" rel="noopener" href="#tab-6">Example 03</a>
+<!-- /wp:phenix/button --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"className":"tabs-panels"} -->
+<div class="wp-block-phenix-group tabs-panels "><!-- wp:phenix/group {"id":"tab-4","className":"tab-panel"} -->
+<div class="wp-block-phenix-group tab-panel " id="tab-4"><!-- wp:code {"className":"language-html"} -->
+<pre class="wp-block-code language-html"><code>&lt;!-- Card Example -->
+&lt;div class="card-example radius-md bg-white fs-15 10 mb-30 border-1 border-solid border-gray-light">
+    &lt;!-- Head -->
+    &lt;h4 class="fs-16 strong-weight pdy-10 pdx-25 bg-alpha-05 divider-b mb-0 radius-md radius-top">Card Title Goes Here&lt;/h4>
+    &lt;!-- Content -->
+    &lt;div class="pdx-25 pdy-15">
+        &lt;p class="mb-10">Some quick example text to build on the card title and make up the bulk of the card's content.&lt;/p>
+        &lt;a href="#" class="inline-block pdy-5">Learn More&lt;/a>
+    &lt;/div>
+    &lt;!-- // Content -->
+&lt;/div>
+&lt;!-- // Card Example --></code></pre>
+<!-- /wp:code --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"id":"tab-5","className":"tab-panel"} -->
+<div class="wp-block-phenix-group tab-panel " id="tab-5"><!-- wp:code {"className":"language-html"} -->
+<pre class="wp-block-code language-html"><code>&lt;!-- Card Example -->
+&lt;div class="card-example radius-md bg-white fs-15 10 mb-30 border-1 border-solid border-gray-light">
+    &lt;!-- Head -->
+    &lt;h4 class="fs-16 strong-weight pdy-10 pdx-25 bg-alpha-05 divider-b mb-0 radius-md radius-top">Card Title Goes Here&lt;/h4>
+    &lt;!-- Content -->
+    &lt;div class="pdx-25 pdy-15">
+        &lt;p class="mb-10">Some quick example text to build on the card title and make up the bulk of the card's content.&lt;/p>
+        &lt;!-- Group -->
+        &lt;div class="flexbox align-end-x">
+            &lt;a href="#" class="inline-block pd-5 me-10 fs-14">Learn More&lt;/a>
+            &lt;a href="#" class="btn primary tiny radius-sm">Go Somewhere&lt;/a>
+        &lt;/div>
+        &lt;!-- // Group -->
+    &lt;/div>
+    &lt;!-- // Content -->
+&lt;/div>
+&lt;!-- // Card Example --></code></pre>
+<!-- /wp:code --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"id":"tab-6","className":"tab-panel"} -->
+<div class="wp-block-phenix-group tab-panel " id="tab-6"><!-- wp:code {"className":"language-html"} -->
+<pre class="wp-block-code language-html"><code>&lt;!-- Card Example -->
+&lt;div class="card-example radius-md bg-primary color-white fs-15 10 mb-30 border-1 border-solid border-gray-light">
+    &lt;!-- Head -->
+    &lt;h4 class="fs-16 strong-weight pdy-10 pdx-25 bg-alpha-05 divider-b mb-0 color-white radius-md radius-top">Card Title Goes Here&lt;/h4>
+    &lt;!-- Content -->
+    &lt;div class="pdx-25 pdy-15">
+        &lt;p class="mb-10">Some quick example text to build on the card title and make up the bulk of the card's content.&lt;/p>
+        &lt;!-- Group -->
+        &lt;div class="flexbox align-end-x">
+            &lt;a href="#" class="inline-block pd-5 me-10 fs-14  color-white">Learn More&lt;/a>
+            &lt;a href="#" class="btn dark tiny radius-sm">Go Somewhere&lt;/a>
+        &lt;/div>
+        &lt;!-- // Group -->
+    &lt;/div>
+    &lt;!-- // Content -->
+&lt;/div>
+&lt;!-- // Card Example --></code></pre>
+<!-- /wp:code --></div>
+<!-- /wp:phenix/group --></div>
+<!-- /wp:phenix/group --></div>
+<!-- /wp:phenix/group --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"metadata":{"categories":["elements","phenix"],"patternName":"core/block/1536","name":"Document Section"},"style":{"support":["enable-margin"],"mb":50}} -->
+<div class="wp-block-phenix-group mb-50 "><!-- wp:phenix/text {"type":"headline","tagName":"h2","content":"Horizontal Card","typography":{"tx-uppercase":"tx-uppercase","size-md":"h1-md"},"style":{"support":["enable-margin"],"mb":20}} -->
+<h2 class="wp-block-phenix-text headline tx-uppercase h1-md mb-20">Horizontal Card</h2>
+<!-- /wp:phenix/text -->
+
+<!-- wp:paragraph -->
+<p>in this example we will build a simple card that holds a <code>title</code>, <code>description</code> and <code>image</code> stacked horizontally with flexbox utilities.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:phenix/custom-code {"code":"\u003c!\u002d\u002d Grid \u002d\u002d\u003e\n\u003cdiv class=\u0022row\u0022\u003e\n    \u003c!\u002d\u002d Column \u002d\u002d\u003e\n    \u003cdiv class=\u0022col-12 col-lg-6\u0022\u003e\n        \u003c!\u002d\u002d Card Example \u002d\u002d\u003e\n        \u003cdiv class=\u0022card-example radius-md overflow-hidden bg-white 10 mb-30 w-max-480\u0022\u003e\n            \u003c!\u002d\u002d Grid \u002d\u002d\u003e\n            \u003cdiv class=\u0022flexbox\u0022\u003e\n                \u003c!\u002d\u002d Image \u002d\u002d\u003e\n                \u003cimg src=\u0022https://via.placeholder.com/375x275\u0022 alt=\u0022\u0022 class=\u0022col-12 col-md-4 radius-md radius-start\u0022\u003e\n                \u003c!\u002d\u002d Content \u002d\u002d\u003e\n                \u003cdiv class=\u0022pdx-25 pdy-15 fs-15 col-12 col-md-8\u0022\u003e\n                    \u003ch4 class=\u0022fs-17 strong-weight\u0022\u003eCard Title Goes Here\u003c/h4\u003e\n                    \u003cp class=\u0022mb-0\u0022\u003eSome quick example text to build on the card title and make up the bulk of the card's content.\u003c/p\u003e\n                \u003c/div\u003e\n                \u003c!\u002d\u002d // Content \u002d\u002d\u003e\n            \u003c/div\u003e\n            \u003c!\u002d\u002d // Grid \u002d\u002d\u003e\n        \u003c/div\u003e\n        \u003c!\u002d\u002d // Card Example \u002d\u002d\u003e\n    \u003c/div\u003e\n    \u003c!\u002d\u002d Column \u002d\u002d\u003e\n    \u003cdiv class=\u0022col-12 col-lg-6\u0022\u003e\n        \u003c!\u002d\u002d Card Example \u002d\u002d\u003e\n        \u003cdiv class=\u0022card-example radius-md overflow-hidden bg-white 10 mb-30 w-max-480\u0022\u003e\n            \u003c!\u002d\u002d Grid \u002d\u002d\u003e\n            \u003cdiv class=\u0022flexbox\u0022\u003e\n                \u003c!\u002d\u002d Content \u002d\u002d\u003e\n                \u003cdiv class=\u0022pdx-25 pdy-15 fs-15 col-12 col-md-8\u0022\u003e\n                    \u003ch4 class=\u0022fs-17 strong-weight\u0022\u003eCard Title Goes Here\u003c/h4\u003e\n                    \u003cp class=\u0022mb-0\u0022\u003eSome quick example text to build on the card title and make up the bulk of the card's content.\u003c/p\u003e\n                \u003c/div\u003e\n                \u003c!\u002d\u002d Image \u002d\u002d\u003e\n                \u003cimg src=\u0022https://via.placeholder.com/375x275\u0022 alt=\u0022\u0022 class=\u0022col-12 col-md-4 radius-md radius-end\u0022\u003e\n            \u003c/div\u003e\n            \u003c!\u002d\u002d // Grid \u002d\u002d\u003e\n        \u003c/div\u003e\n        \u003c!\u002d\u002d // Card Example \u002d\u002d\u003e\n    \u003c/div\u003e\n    \u003c!\u002d\u002d // Column \u002d\u002d\u003e\n\u003c/div\u003e\n\u003c!\u002d\u002d // Grid \u002d\u002d\u003e"} /-->
+
+<!-- wp:code {"className":"language-html"} -->
+<pre class="wp-block-code language-html"><code>&lt;!-- Card Example --&gt;
+&lt;div class="card-example radius-md overflow-hidden bg-white 10 mb-30 w-max-480"&gt;
+    &lt;!-- Grid --&gt;
+    &lt;div class="flexbox"&gt;
+        &lt;!-- Image --&gt;
+        &lt;img src="https://via.placeholder.com/375x275" alt="" class="col-12 col-md-4 radius-md radius-start"&gt;
+        &lt;!-- Content --&gt;
+        &lt;div class="pdx-25 pdy-15 fs-15 col-12 col-md-8"&gt;
+            &lt;h4 class="fs-17 strong-weight"&gt;Card Title Goes Here&lt;/h4&gt;
+            &lt;p class="mb-0"&gt;Some quick example text to build on the card title and make up the bulk of the card's content.&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;!-- // Content --&gt;
+    &lt;/div&gt;
+    &lt;!-- // Grid --&gt;
+&lt;/div&gt;
+&lt;!-- // Card Example --&gt;</code></pre>
+<!-- /wp:code --></div>
+<!-- /wp:phenix/group -->

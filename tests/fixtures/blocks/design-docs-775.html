@@ -1,0 +1,161 @@
+<!-- wp:phenix/group {"metadata":{"categories":["phenix","single"],"patternName":"core/block/1118","name":"Document Section"},"style":{"support":["enable-margin"],"mb":50}} -->
+<div class="wp-block-phenix-group mb-50 "><!-- wp:phenix/text {"type":"headline","tagName":"h2","content":"Tabs \u0026amp; Panels","typography":{"tx-uppercase":"tx-uppercase","size-md":"h1-md"},"style":{"support":["enable-margin"],"mb":20}} -->
+<h2 class="wp-block-phenix-text headline tx-uppercase h1-md mb-20">Tabs &amp; Panels</h2>
+<!-- /wp:phenix/text -->
+
+<!-- wp:phenix/text {"content":"Learn how to build a tabs with hidden panels with phenix javascript tabs plugin and css utilities","style":{"support":["enable-margin"],"mb":"","mt":"","ms":"","me":""}} -->
+<p class="wp-block-phenix-text paragraph">Learn how to build a tabs with hidden panels with phenix javascript tabs plugin and css utilities</p>
+<!-- /wp:phenix/text --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"metadata":{"categories":["phenix","single"],"patternName":"core/block/1118","name":"Document Section"},"style":{"support":["enable-margin"],"mb":50}} -->
+<div class="wp-block-phenix-group mb-50 "><!-- wp:phenix/text {"type":"headline","tagName":"h2","content":"Overview","typography":{"tx-uppercase":"tx-uppercase","size-md":"h1-md"},"style":{"support":["enable-margin"],"mb":20}} -->
+<h2 class="wp-block-phenix-text headline tx-uppercase h1-md mb-20">Overview</h2>
+<!-- /wp:phenix/text -->
+
+<!-- wp:paragraph -->
+<p>Before getting started with Phenix <code>tabs</code> component, be sure to keep in mind a few rules :</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"className":"docs-list"} -->
+<ul class="wp-block-list docs-list"><!-- wp:list-item -->
+<li>the <code>tabs</code> have a specific dynamic HTML structure that most be build in that matter for the best behavior,</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>the <code>navigation</code> and the panels most share an ancestor that you target when you run JS tabs</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>the <code>panels</code> most be wrapped as group to show only one tab at the time</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>the <code>.tabs-navigation</code> have an active status with the <code>primary-color</code> from css no other properties was applied</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>the <code>call-back</code> events are fired on the targeted <code>panel</code> only.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>you can active any tab by <code>URL</code> hash with the <code>ID</code> of the panel and the <code>data-hash</code> attribute.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"metadata":{"categories":["elements","phenix"],"patternName":"core/block/1536","name":"Document Section"},"style":{"support":["enable-margin"],"mb":50}} -->
+<div class="wp-block-phenix-group mb-50 "><!-- wp:phenix/text {"type":"headline","tagName":"h2","content":"Basic Usage","typography":{"tx-uppercase":"tx-uppercase","size-md":"h1-md"},"style":{"support":["enable-margin"],"mb":20}} -->
+<h2 class="wp-block-phenix-text headline tx-uppercase h1-md mb-20">Basic Usage</h2>
+<!-- /wp:phenix/text -->
+
+<!-- wp:paragraph -->
+<p>in the example below you can learn how to build the tabs structure and run its js</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:phenix/custom-code {"code":"\u003c!\u002d\u002d Tabs Wrapper \u002d\u002d\u003e\n\u003cdiv class=\u0022px-tabs\u0022 data-active=\u00220\u0022 data-hash=\u00221\u0022 data-navigation=\u0022.tabs-navigation\u0022\u003e\n    \u003c!\u002d\u002d Tabs Navigation \u002d\u002d\u003e\n    \u003cul class=\u0022tabs-navigation reset-list flexbox\u0022\u003e\n        \u003cli data-tab=\u0022tab-1\u0022 class=\u0022pdy-10 pdx-15 fs-14 bg-offwhite-gray color-gray\u0022\u003eTab #1\u003c/li\u003e\n        \u003cli class=\u0022pdy-10 pdx-15 fs-14 bg-offwhite-gray color-gray\u0022\u003e\u003ca href=\u0022#tab-2\u0022\u003eTab #2\u003c/a\u003e\u003c/li\u003e\n        \u003cli data-tab=\u0022tab-3\u0022 class=\u0022pdy-10 pdx-15 fs-14 bg-offwhite-gray color-gray\u0022\u003eTab #3\u003c/li\u003e\n    \u003c/ul\u003e\n    \u003c!\u002d\u002d Panels Group \u002d\u002d\u003e\n    \u003cdiv class=\u0022tabs-panels\u0022\u003e\n        \u003c!\u002d\u002d Panel \u002d\u002d\u003e\n        \u003cdiv class=\u0022tab-panel bg-white pd-20 mb-30\u0022 id=\u0022tab-1\u0022\u003eThis Tab Number 1 with ID of #tab-1\u003c/div\u003e\n        \u003c!\u002d\u002d Panel \u002d\u002d\u003e\n        \u003cdiv class=\u0022tab-panel bg-white pd-20 mb-30\u0022 id=\u0022tab-2\u0022\u003eThis Tab Number 2 with ID of #tab-2\u003c/div\u003e\n        \u003c!\u002d\u002d Panel \u002d\u002d\u003e\n        \u003cdiv class=\u0022tab-panel bg-white pd-20 mb-30\u0022 id=\u0022tab-3\u0022\u003eThis Tab Number 3 with ID of #tab-3\u003c/div\u003e\n        \u003c!\u002d\u002d // Panel \u002d\u002d\u003e\n    \u003c/div\u003e\n    \u003c!\u002d\u002d // Panels Group \u002d\u002d\u003e\n\u003c/div\u003e\n\u003c!\u002d\u002d // Tabs Wrapper \u002d\u002d\u003e"} /-->
+
+<!-- wp:phenix/group {"metadata":{"name":"Tabs","categories":["elements","phenix","single"],"patternName":"core/block/1385"},"className":"px-tabs"} -->
+<div class="wp-block-phenix-group px-tabs "><!-- wp:phenix/group {"isFlexbox":true,"className":"tabs-navigation documentation"} -->
+<div class="wp-block-phenix-group tabs-navigation documentation  flexbox"><!-- wp:phenix/button {"isLink":true,"label":"HTML","url":"#tab-1","typography":{"tx-uppercase":"tx-uppercase"},"style":{"background":{"type":"color","rotate":null,"value":"bg-gray"},"support":["enable-margin"]},"responsive":{"size":"small"}} -->
+<a class="wp-block-phenix-button btn tx-uppercase gray small  normal" rel="noopener" href="#tab-1">HTML</a>
+<!-- /wp:phenix/button -->
+
+<!-- wp:phenix/button {"isLink":true,"label":"CSS","url":"#tab-2","typography":{"tx-uppercase":"tx-uppercase"},"style":{"background":{"type":"color","rotate":null,"value":"bg-gray"},"support":["enable-margin"]},"responsive":{"size":"small"}} -->
+<a class="wp-block-phenix-button btn tx-uppercase gray small  normal" rel="noopener" href="#tab-2">CSS</a>
+<!-- /wp:phenix/button -->
+
+<!-- wp:phenix/button {"isLink":true,"label":"Javascript","url":"#tab-2","typography":{"tx-uppercase":""},"style":{"background":{"type":"color","rotate":null,"value":"bg-gray"},"support":["enable-margin"]},"responsive":{"size":"small"}} -->
+<a class="wp-block-phenix-button btn gray small  normal" rel="noopener" href="#tab-2">Javascript</a>
+<!-- /wp:phenix/button --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"className":"tabs-panels"} -->
+<div class="wp-block-phenix-group tabs-panels "><!-- wp:phenix/group {"id":"tab-1","className":"tab-panel"} -->
+<div class="wp-block-phenix-group tab-panel " id="tab-1"><!-- wp:code {"className":"language-html"} -->
+<pre class="wp-block-code language-html"><code>&lt;!-- Tabs Wrapper -->
+&lt;div class="px-tabs" data-active="0" data-navigation=".tabs-navigation">
+    &lt;!-- Tabs Navigation -->
+    &lt;ul class="tabs-navigation reset-list flexbox">
+        &lt;li data-tab="tab-1" class="pdy-10 pdx-15 fs-14 bg-offwhite-gray color-gray">Tab #1&lt;/li>
+        &lt;li class="pdy-10 pdx-15 fs-14 bg-offwhite-gray color-gray">&lt;a href="#tab-2">Tab #2&lt;/a>&lt;/li>
+        &lt;li data-tab="tab-3" class="pdy-10 pdx-15 fs-14 bg-offwhite-gray color-gray">Tab #3&lt;/li>
+    &lt;/ul>
+    &lt;!-- Panels Group -->
+    &lt;div class="tabs-panels">
+        &lt;!-- Panel -->
+        &lt;div class="tab-panel bg-white pd-20 mb-30" id="tab-1">This Tab Number 1 with ID of #tab-1&lt;/div>
+        &lt;!-- Panel -->
+        &lt;div class="tab-panel bg-white pd-20 mb-30" id="tab-2">This Tab Number 2 with ID of #tab-2&lt;/div>
+        &lt;!-- Panel -->
+        &lt;div class="tab-panel bg-white pd-20 mb-30" id="tab-3">This Tab Number 3 with ID of #tab-3&lt;/div>
+        &lt;!-- // Panel -->
+    &lt;/div>
+    &lt;!-- // Panels Group -->
+&lt;/div>
+&lt;!-- // Tabs Wrapper --></code></pre>
+<!-- /wp:code --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"id":"tab-2","className":"tab-panel"} -->
+<div class="wp-block-phenix-group tab-panel " id="tab-2"><!-- wp:code {"className":"language-css"} -->
+<pre class="wp-block-code language-css"><code>/*==== Active Mode ====*/
+.tabs-navigation .active {
+    background: #FFFFFF;
+    color: var(--primary-color);
+}</code></pre>
+<!-- /wp:code --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"id":"tab-3","className":"tab-panel"} -->
+<div class="wp-block-phenix-group tab-panel " id="tab-3"><!-- wp:code {"className":"language-css"} -->
+<pre class="wp-block-code language-css"><code>//====> Tabs &lt;====//
+Phenix('.px-tabs').tabs({
+    active: 0,        //===> Show Tab # on Initial
+    hash_url: false,  //===> Show Tab from URL #ID
+    navigation: '.tabs-navigation', //===> Navigation Selector
+});</code></pre>
+<!-- /wp:code --></div>
+<!-- /wp:phenix/group --></div>
+<!-- /wp:phenix/group --></div>
+<!-- /wp:phenix/group --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"metadata":{"categories":["phenix","single"],"patternName":"core/block/1118","name":"Document Section"},"style":{"support":["enable-margin"],"mb":50}} -->
+<div class="wp-block-phenix-group mb-50 "><!-- wp:phenix/text {"type":"headline","tagName":"h2","content":"Callback Events","typography":{"tx-uppercase":"tx-uppercase","size-md":"h1-md"},"style":{"support":["enable-margin"],"mb":20}} -->
+<h2 class="wp-block-phenix-text headline tx-uppercase h1-md mb-20">Callback Events</h2>
+<!-- /wp:phenix/text -->
+
+<!-- wp:phenix/text {"content":"the tabs has Two events to help you do stuff when the target is shown or when it hides and you can use it like any javascript event see the example below and keep in mind that the Events are fired only on th Panel.","style":{"support":["enable-margin"],"mb":"","mt":"","ms":"","me":""}} -->
+<p class="wp-block-phenix-text paragraph">the tabs has Two events to help you do stuff when the target is shown or when it hides and you can use it like any javascript event see the example below and keep in mind that the Events are fired only on th Panel.</p>
+<!-- /wp:phenix/text -->
+
+<!-- wp:code {"className":"language-js"} -->
+<pre class="wp-block-code language-js"><code>//====> Build Tabs &lt;====//
+Phenix('.px-tabs').tabs();
+
+//===> Do Something When the Target is shown &lt;===//
+Phenix('#panel_ID').on('tab-showed', event => {
+    console.log("Hello There :) the Target is Visible");
+});
+
+//===> Do Something When the Target is Hidden &lt;===//
+Phenix('#panel_ID').on('tab-hidden', event => {
+    console.log("Hello There :) the Target is hidden")
+});</code></pre>
+<!-- /wp:code --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"metadata":{"categories":["phenix","single"],"patternName":"core/block/1118","name":"Document Section"},"style":{"support":["enable-margin"],"mb":50}} -->
+<div class="wp-block-phenix-group mb-50 "><!-- wp:phenix/text {"type":"headline","tagName":"h2","content":"Options Table","typography":{"tx-uppercase":"tx-uppercase","size-md":"h1-md"},"style":{"support":["enable-margin"],"mb":20}} -->
+<h2 class="wp-block-phenix-text headline tx-uppercase h1-md mb-20">Options Table</h2>
+<!-- /wp:phenix/text -->
+
+<!-- wp:phenix/text {"content":"in the table below you can find all options for tabs plugin and all of it are work as HTML attributes.","style":{"support":["enable-margin"],"mb":"","mt":"","ms":"","me":""}} -->
+<p class="wp-block-phenix-text paragraph">in the table below you can find all options for tabs plugin and all of it are work as HTML attributes.</p>
+<!-- /wp:phenix/text -->
+
+<!-- wp:table {"hasFixedLayout":false,"className":"mb-40 docs-table is-style-regular"} -->
+<figure class="wp-block-table mb-40 docs-table is-style-regular"><table><thead><tr><th class="has-text-align-left" data-align="left">Cheat</th><th class="has-text-align-left" data-align="left">Description</th><th class="has-text-align-center" data-align="center">Default</th></tr></thead><tbody><tr><td class="has-text-align-left" data-align="left"><code><code>active</code></code></td><td class="has-text-align-left" data-align="left">Show Tab number # on Initial</td><td class="has-text-align-center" data-align="center"><code>0</code></td></tr><tr><td class="has-text-align-left" data-align="left"><code><code><code>hash_url</code></code></code></td><td class="has-text-align-left" data-align="left">Show Tab from URL #ID</td><td class="has-text-align-center" data-align="center"><code>false</code></td></tr><tr><td class="has-text-align-left" data-align="left"><code><code><code>navigation</code></code></code></td><td class="has-text-align-left" data-align="left">Navigation List Selector</td><td class="has-text-align-center" data-align="center"><code><code><code><code><code>.tabs-navigation</code></code></code></code></code></td></tr></tbody></table><figcaption class="wp-element-caption">Note : ( <span class="has-inline-color has-cyan-bluish-gray-color">------</span> ) refer to the same value as the column before.</figcaption></figure>
+<!-- /wp:table --></div>
+<!-- /wp:phenix/group -->

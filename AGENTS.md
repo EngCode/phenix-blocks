@@ -108,6 +108,7 @@ Before saying a change is done (details in `wiki/Testing.md`):
 - [ ] `npx tsc --noEmit -p src/scripts/tsconfig.json` for TypeScript.
 - [ ] Build what changed (`npm run blocks:build` also rebuilds the block manifest).
 - [ ] `npm run docs:check`.
+- [ ] `npm run test:blocks` (with `npm run test:server` running) after a change to a block's `save()`, its attributes or the JS renderer.
 - [ ] Test in the block editor (the canvas is an iframe), on the front end, and in RTL for layout, spacing or icons. Test with WooCommerce active for `inc/woo-*`.
 - [ ] Render real content before and after a renderer or dynamic-block change, and compare.
 - [ ] No generated file edited by hand.
@@ -136,7 +137,7 @@ Finished work is in `changelog.md` and `info-private/history.md`.
 | Area | Issue | Task |
 |---|---|---|
 | Renderer | JS and PHP renderers differ (see `wiki/Renderer.md`) | PB-111 |
-| Editor QA | No automated editor tests | PB-113 |
+| Editor QA | Only saved-block validation is automated (`npm run test:blocks`, PB-263) | PB-113 |
 | Optimizer | Archive titles have no option | PB-197 |
 | Custom fields | Radio, Checkbox and Multi-Select types render as plain inputs | PB-234 |
 | Front-end JS | Option checks, menus, popups, slider autoplay, … (each has a docs "Known issue" box) | PB-148 … PB-175 |

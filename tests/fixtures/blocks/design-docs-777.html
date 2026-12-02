@@ -1,0 +1,385 @@
+<!-- wp:phenix/group {"metadata":{"categories":["phenix","single"],"patternName":"core/block/1118","name":"Document Section"},"style":{"support":["enable-margin"],"mb":50}} -->
+<div class="wp-block-phenix-group mb-50 "><!-- wp:phenix/text {"type":"headline","tagName":"h2","content":"Popup Modals","typography":{"tx-uppercase":"tx-uppercase","size-md":"h1-md"},"style":{"support":["enable-margin"],"mb":20}} -->
+<h2 class="wp-block-phenix-text headline tx-uppercase h1-md mb-20">Popup Modals</h2>
+<!-- /wp:phenix/text -->
+
+<!-- wp:phenix/text {"content":"Learn how to build a popup modal with phenix javascript modals plugin and css utilities","style":{"support":["enable-margin"],"mb":"","mt":"","ms":"","me":""}} -->
+<p class="wp-block-phenix-text paragraph">Learn how to build a popup modal with phenix javascript modals plugin and css utilities</p>
+<!-- /wp:phenix/text --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"metadata":{"categories":["phenix","single"],"patternName":"core/block/1118","name":"Document Section"},"style":{"support":["enable-margin"],"mb":50}} -->
+<div class="wp-block-phenix-group mb-50 "><!-- wp:phenix/text {"type":"headline","tagName":"h2","content":"How it Works","typography":{"tx-uppercase":"tx-uppercase","size-md":"h1-md"},"style":{"support":["enable-margin"],"mb":20}} -->
+<h2 class="wp-block-phenix-text headline tx-uppercase h1-md mb-20">How it Works</h2>
+<!-- /wp:phenix/text -->
+
+<!-- wp:phenix/text {"content":"Before getting started with Phenix popup component, be sure to keep in mind a few rules :","style":{"support":["enable-margin"],"mb":"","mt":"","ms":"","me":""}} -->
+<p class="wp-block-phenix-text paragraph">Before getting started with Phenix popup component, be sure to keep in mind a few rules :</p>
+<!-- /wp:phenix/text -->
+
+<!-- wp:list {"className":"docs-list"} -->
+<ul class="wp-block-list docs-list"><!-- wp:list-item -->
+<li>Modals are built with HTML, CSS, and JavaScript. They’re positioned over everything else in the document and remove scroll from the&nbsp;<code>&lt;body&gt;</code>&nbsp;so that modal content scrolls instead.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Clicking on the modal <code>“backdrop”</code> will automatically close the modal.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Popups only supports one modal window at a time any modal opens it closes any other existing modal.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Modals use&nbsp;<code>position: fixed</code>, which can sometimes be a bit particular about its rendering. Whenever possible, place your modal HTML in a top-level position to avoid potential interference from other elements. You’ll likely run into issues when nesting a&nbsp;<code>modal</code>&nbsp;within another fixed element.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>every thing begins with <code>.px-modal</code> the modal behavior and its triggers of every kind and it most have an id attribute.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><code>.px-modal</code> is <code>flexbox</code> which let you use the <a href="http://phenix.localhost/test/flexbox-grid/" data-type="post" data-id="542">grid system utilities</a> to align or resize your <code>.modal-content</code> </li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"metadata":{"categories":["phenix","single"],"patternName":"core/block/1118","name":"Document Section"},"style":{"support":["enable-margin"],"mb":50}} -->
+<div class="wp-block-phenix-group mb-50 "><!-- wp:phenix/text {"type":"headline","tagName":"h2","content":"Live Demo","typography":{"tx-uppercase":"tx-uppercase","size-md":"h1-md"},"style":{"support":["enable-margin"],"mb":20}} -->
+<h2 class="wp-block-phenix-text headline tx-uppercase h1-md mb-20">Live Demo</h2>
+<!-- /wp:phenix/text -->
+
+<!-- wp:phenix/text {"content":"in the demo below you will find the very basic structure styled with \u003ca href=\u0022http://phenix.localhost/test/utilities/\u0022 data-type=\u0022URL\u0022 data-id=\u0022http://phenix.localhost/test/utilities/\u0022\u003ePDS CSS Utilities\u003c/a\u003e for a popup modal component and the js plugin initial code for basic usage.","style":{"support":["enable-margin"],"mb":"","mt":"","ms":"","me":""}} -->
+<p class="wp-block-phenix-text paragraph">in the demo below you will find the very basic structure styled with <a href="http://phenix.localhost/test/utilities/" data-type="URL" data-id="http://phenix.localhost/test/utilities/">PDS CSS Utilities</a> for a popup modal component and the js plugin initial code for basic usage.</p>
+<!-- /wp:phenix/text -->
+
+<!-- wp:phenix/custom-code {"code":"\u003c!\u002d\u002d Popup Trigger \u002d\u002d\u003e\n\u003cbutton class=\u0022btn primary radius-sm popup-demo mb-20 me-15\u0022 data-modal=\u0022modal-demo\u0022\u003ePopup Demo\u003c/button\u003e\n\n\u003c!\u002d\u002d Modal Component \u002d\u002d\u003e\n\u003cdiv class=\u0022px-modal hidden align-center\u0022 id=\u0022modal-demo\u0022\u003e\n    \u003c!\u002d\u002d Container \u002d\u002d\u003e\n    \u003cdiv class=\u0022modal-content bg-white radius-sm pd-20\u0022\u003e\n        Complete Empty Modal Box\n        \u003c!\u002d\u002d Close Button \u002d\u002d\u003e\n        \u003cbutton class=\u0022modal-close far fa-times btn square ms-15 danger tiny\u0022\u003e\u003c/button\u003e\n    \u003c/div\u003e\n    \u003c!\u002d\u002d Container \u002d\u002d\u003e\n\u003c/div\u003e\n\u003c!\u002d\u002d // Modal Component \u002d\u002d\u003e\n\n\u003c!\u002d\u002d Popup Trigger \u002d\u002d\u003e\n\u003cbutton class=\u0022btn secondary radius-sm popup-demo mb-20 me-15\u0022 data-modal=\u0022modal-demo-2\u0022\u003eBasic Dialog\u003c/button\u003e\n\n\u003c!\u002d\u002d Modal Component \u002d\u002d\u003e\n\u003cdiv class=\u0022px-modal hidden align-center\u0022 id=\u0022modal-demo-2\u0022\u003e\n    \u003c!\u002d\u002d Container \u002d\u002d\u003e\n    \u003cdiv class=\u0022modal-content w-max-480 bg-white radius-sm\u0022\u003e\n        \u003c!\u002d\u002d Headline \u002d\u002d\u003e\n        \u003ch4 class=\u0022fs-15 pdx-20 pdy-10 divider-b\u0022\u003eModal Headline Title\u003c/h4\u003e\n        \u003c!\u002d\u002d Close Button \u002d\u002d\u003e\n        \u003cbutton class=\u0022modal-close far fa-times btn square ms-15 bg-transparent color-danger position-ab position-top-0 position-end-0\u0022\u003e\u003c/button\u003e\n        \u003c!\u002d\u002d Modal Body \u002d\u002d\u003e\n        \u003cdiv class=\u0022pdx-20 pdt-10\u0022\u003e\n            \u003cp class=\u0022fs-14\u0022\u003eIt’s grown to become something of an artform, and there are countless filler text generators sprinkled around the web that provide a modern take on this classic staple of the design industry.\u003c/p\u003e\n        \u003c/div\u003e\n        \u003c!\u002d\u002d Modal Footer \u002d\u002d\u003e\n        \u003cdiv class=\u0022pdx-20 pdy-10 divider-t flexbox align-between\u0022\u003e\n            \u003cbutton class=\u0022modal-close btn primary tiny radius-sm\u0022\u003eAgree!\u003c/button\u003e\n            \u003cbutton class=\u0022modal-close btn danger tiny radius-sm\u0022\u003eClose!\u003c/button\u003e\n        \u003c/div\u003e\n        \u003c!\u002d\u002d // Modal Footer \u002d\u002d\u003e\n    \u003c/div\u003e\n    \u003c!\u002d\u002d Container \u002d\u002d\u003e\n\u003c/div\u003e\n\u003c!\u002d\u002d // Modal Component \u002d\u002d\u003e"} /-->
+
+<!-- wp:phenix/group {"metadata":{"name":"Tabs","categories":["elements","phenix","single"],"patternName":"core/block/1385"},"className":"px-tabs"} -->
+<div class="wp-block-phenix-group px-tabs "><!-- wp:phenix/group {"isFlexbox":true,"className":"tabs-navigation documentation"} -->
+<div class="wp-block-phenix-group tabs-navigation documentation  flexbox"><!-- wp:phenix/button {"isLink":true,"label":"Basic","url":"#tab-1","typography":{"tx-uppercase":""},"style":{"background":{"type":"color","rotate":null,"value":"bg-gray"},"support":["enable-margin"]},"responsive":{"size":"small"}} -->
+<a class="wp-block-phenix-button btn gray small  normal" rel="noopener" href="#tab-1">Basic</a>
+<!-- /wp:phenix/button -->
+
+<!-- wp:phenix/button {"isLink":true,"label":"Example","url":"#tab-2","typography":{"tx-uppercase":""},"style":{"background":{"type":"color","rotate":null,"value":"bg-gray"},"support":["enable-margin"]},"responsive":{"size":"small"}} -->
+<a class="wp-block-phenix-button btn gray small  normal" rel="noopener" href="#tab-2">Example</a>
+<!-- /wp:phenix/button -->
+
+<!-- wp:phenix/button {"isLink":true,"label":"Javascript","url":"#tab-3","typography":{"tx-uppercase":""},"style":{"background":{"type":"color","rotate":null,"value":"bg-gray"},"support":["enable-margin"]},"responsive":{"size":"small"}} -->
+<a class="wp-block-phenix-button btn gray small  normal" rel="noopener" href="#tab-3">Javascript</a>
+<!-- /wp:phenix/button --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"className":"tabs-panels"} -->
+<div class="wp-block-phenix-group tabs-panels "><!-- wp:phenix/group {"id":"tab-1","className":"tab-panel"} -->
+<div class="wp-block-phenix-group tab-panel " id="tab-1"><!-- wp:code {"className":"language-html"} -->
+<pre class="wp-block-code language-html"><code>&lt;!-- Popup Trigger -->
+&lt;button class="btn primary radius-sm popup-demo" data-modal="modal-demo">Popup Demo&lt;/button>
+
+&lt;!-- Modal Component -->
+&lt;div class="px-modal hidden align-center" id="modal-demo">
+    &lt;!-- Container -->
+    &lt;div class="modal-content bg-white radius-sm pd-20">
+        Complete Empty Modal Box
+        &lt;!-- Close Button -->
+        &lt;button class="modal-close far fa-times btn square ms-15 danger tiny">&lt;/button>
+    &lt;/div>
+    &lt;!-- Container -->
+&lt;/div>
+&lt;!-- // Modal Component --></code></pre>
+<!-- /wp:code --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"id":"tab-2","className":"tab-panel"} -->
+<div class="wp-block-phenix-group tab-panel " id="tab-2"><!-- wp:code {"className":"language-html"} -->
+<pre class="wp-block-code language-html"><code>&lt;!-- Popup Trigger -->
+&lt;button class="btn secondary radius-sm popup-demo mb-20 me-15" data-modal="modal-demo-2">Basic Dialog&lt;/button>
+
+&lt;!-- Modal Component -->
+&lt;div class="px-modal hidden align-center" id="modal-demo-2">
+    &lt;!-- Container -->
+    &lt;div class="modal-content w-max-480 bg-white radius-sm">
+        &lt;!-- Headline -->
+        &lt;h4 class="fs-15 pdx-20 pdy-10 divider-b">Modal Headline Title&lt;/h4>
+        &lt;!-- Close Button -->
+        &lt;button class="modal-close far fa-times btn square ms-15 bg-transparent color-danger position-ab position-top-0 position-end-0">&lt;/button>
+        &lt;!-- Modal Body -->
+        &lt;div class="pdx-20 pdt-10">
+            &lt;p class="fs-14">It’s grown to become something of an artform, and there are countless filler text generators sprinkled around the web that provide a modern take on this classic staple of the design industry.&lt;/p>
+        &lt;/div>
+        &lt;!-- Modal Footer -->
+        &lt;div class="pdx-20 pdy-10 divider-t flexbox align-between">
+            &lt;button class="modal-close btn primary tiny radius-sm">Agree!&lt;/button>
+            &lt;button class="modal-close btn danger tiny radius-sm">Close!&lt;/button>
+        &lt;/div>
+        &lt;!-- // Modal Footer -->
+    &lt;/div>
+    &lt;!-- Container -->
+&lt;/div>
+&lt;!-- // Modal Component --></code></pre>
+<!-- /wp:code --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"id":"tab-3","className":"tab-panel"} -->
+<div class="wp-block-phenix-group tab-panel " id="tab-3"><!-- wp:code {"className":"language-js"} -->
+<pre class="wp-block-code language-js"><code>//====> Popups &lt;====//
+Phenix('.px-modal').popup({
+    type : 'modal',    //===> the type of the popup as modal or lightbox
+    hash_url : false,  //===> Show the Modal if called from url
+    backdrop : true,   //===> Enable/Disable Close by Backdrop
+    onload   : false,  //===> Show on Page Load Required for 'timeout';
+    showon   : false,  //===> Show the Modal when the '#target' is in View-Point
+    timeout  : 0,      //===> Delay the Modal from showing work for &#91;showon, onload]
+});</code></pre>
+<!-- /wp:code --></div>
+<!-- /wp:phenix/group --></div>
+<!-- /wp:phenix/group --></div>
+<!-- /wp:phenix/group --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"metadata":{"categories":["phenix","single"],"patternName":"core/block/1118","name":"Document Section"},"style":{"support":["enable-margin"],"mb":50}} -->
+<div class="wp-block-phenix-group mb-50 "><!-- wp:phenix/text {"type":"headline","tagName":"h2","content":"Auto Show-up","typography":{"tx-uppercase":"tx-uppercase","size-md":"h1-md"},"style":{"support":["enable-margin"],"mb":20}} -->
+<h2 class="wp-block-phenix-text headline tx-uppercase h1-md mb-20">Auto Show-up</h2>
+<!-- /wp:phenix/text -->
+
+<!-- wp:phenix/text {"content":"in the next demo you can see an example for making the modal show-up automatically by \u003ccode\u003eurl\u003c/code\u003e or when the document is \u003ccode\u003eloaded\u003c/code\u003e with the option of delaying by using \u003ccode\u003etimeout\u003c/code\u003e option,","style":{"support":["enable-margin"],"mb":"","mt":"","ms":"","me":""}} -->
+<p class="wp-block-phenix-text paragraph">in the next demo you can see an example for making the modal show-up automatically by <code>url</code> or when the document is <code>loaded</code> with the option of delaying by using <code>timeout</code> option,</p>
+<!-- /wp:phenix/text -->
+
+<!-- wp:phenix/text {"content":"when you need the modal to show when the page is loaded use the \u003ccode\u003eonload\u003c/code\u003e option and set the \u003ccode\u003etimeout\u003c/code\u003e before it shows up you can try the example from the code below.","style":{"support":["enable-margin"],"mb":"","mt":"","ms":"","me":""}} -->
+<p class="wp-block-phenix-text paragraph">when you need the modal to show when the page is loaded use the <code>onload</code> option and set the <code>timeout</code> before it shows up you can try the example from the code below.</p>
+<!-- /wp:phenix/text -->
+
+<!-- wp:phenix/custom-code {"code":"\u003c!\u002d\u002d Popup Trigger \u002d\u002d\u003e\n\u003ca href=\u0022#hash-demo\u0022 class=\u0022btn primary radius-sm popup-demo mb-20 me-15\u0022 target=\u0022_blank\u0022 rel=\u0022noopener\u0022\u003eHash Demo\u003c/a\u003e\n\n\u003c!\u002d\u002d Modal Component \u002d\u002d\u003e\n\u003cdiv class=\u0022px-modal hidden align-center\u0022 data-hash=\u00221\u0022 id=\u0022hash-demo\u0022\u003e\n    \u003c!\u002d\u002d Container \u002d\u002d\u003e\n    \u003cdiv class=\u0022modal-content bg-white radius-sm pd-20\u0022\u003e\n        Open By Hash Directly After Page Loading is Complete\n        \u003c!\u002d\u002d Close Button \u002d\u002d\u003e\n        \u003cbutton class=\u0022modal-close far fa-times btn square ms-15 danger tiny\u0022\u003e\u003c/button\u003e\n    \u003c/div\u003e\n    \u003c!\u002d\u002d Container \u002d\u002d\u003e\n\u003c/div\u003e\n\u003c!\u002d\u002d // Modal Component \u002d\u002d\u003e\n\n\u003c!\u002d\u002d Popup Trigger \u002d\u002d\u003e\n\u003ca href=\u0022#hash-demo-timeout\u0022 class=\u0022btn dark radius-sm popup-demo mb-20 me-15\u0022 target=\u0022_blank\u0022 rel=\u0022noopener\u0022\u003eHash with Timer\u003c/a\u003e\n\n\u003c!\u002d\u002d Modal Component \u002d\u002d\u003e\n\u003cdiv class=\u0022px-modal hidden align-center\u0022 data-hash=\u00221\u0022 data-timeout=\u00223000\u0022 id=\u0022hash-demo-timeout\u0022\u003e\n    \u003c!\u002d\u002d Container \u002d\u002d\u003e\n    \u003cdiv class=\u0022modal-content bg-white radius-sm pd-20\u0022\u003e\n        Hash Demo Timeout i will wait for 3 seconds after the document is loaded before i show-up\n        \u003c!\u002d\u002d Close Button \u002d\u002d\u003e\n        \u003cbutton class=\u0022modal-close far fa-times btn square ms-15 danger tiny\u0022\u003e\u003c/button\u003e\n    \u003c/div\u003e\n    \u003c!\u002d\u002d Container \u002d\u002d\u003e\n\u003c/div\u003e\n\u003c!\u002d\u002d // Modal Component \u002d\u002d\u003e"} /-->
+
+<!-- wp:phenix/group {"metadata":{"name":"Tabs","categories":["elements","phenix","single"],"patternName":"core/block/1385"},"className":"px-tabs"} -->
+<div class="wp-block-phenix-group px-tabs "><!-- wp:phenix/group {"isFlexbox":true,"className":"tabs-navigation documentation"} -->
+<div class="wp-block-phenix-group tabs-navigation documentation  flexbox"><!-- wp:phenix/button {"isLink":true,"label":"Example 01","url":"#tab-4","typography":{"tx-uppercase":""},"style":{"background":{"type":"color","rotate":null,"value":"bg-gray"},"support":["enable-margin"]},"responsive":{"size":"small"}} -->
+<a class="wp-block-phenix-button btn gray small  normal" rel="noopener" href="#tab-4">Example 01</a>
+<!-- /wp:phenix/button -->
+
+<!-- wp:phenix/button {"isLink":true,"label":"Example 02","url":"#tab-5","typography":{"tx-uppercase":""},"style":{"background":{"type":"color","rotate":null,"value":"bg-gray"},"support":["enable-margin"]},"responsive":{"size":"small"}} -->
+<a class="wp-block-phenix-button btn gray small  normal" rel="noopener" href="#tab-5">Example 02</a>
+<!-- /wp:phenix/button -->
+
+<!-- wp:phenix/button {"isLink":true,"label":"Example 03","url":"#tab-6","typography":{"tx-uppercase":""},"style":{"background":{"type":"color","rotate":null,"value":"bg-gray"},"support":["enable-margin"]},"responsive":{"size":"small"}} -->
+<a class="wp-block-phenix-button btn gray small  normal" rel="noopener" href="#tab-6">Example 03</a>
+<!-- /wp:phenix/button --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"className":"tabs-panels"} -->
+<div class="wp-block-phenix-group tabs-panels "><!-- wp:phenix/group {"id":"tab-4","className":"tab-panel"} -->
+<div class="wp-block-phenix-group tab-panel " id="tab-4"><!-- wp:code {"className":"language-html"} -->
+<pre class="wp-block-code language-html"><code>&lt;!-- Popup Trigger -->
+&lt;a href="#hash-demo" class="btn primary radius-sm popup-demo mb-20 me-15" target="_blank">Hash Demo&lt;/a>
+
+&lt;!-- Modal Component -->
+&lt;div class="px-modal hidden align-center" data-hash="1" id="hash-demo">
+    &lt;!-- Container -->
+    &lt;div class="modal-content bg-white radius-sm pd-20">
+        Open By Hash Directly After Page Loading is Complete
+        &lt;!-- Close Button -->
+        &lt;button class="modal-close far fa-times btn square ms-15 danger tiny">&lt;/button>
+    &lt;/div>
+    &lt;!-- Container -->
+&lt;/div>
+&lt;!-- // Modal Component --></code></pre>
+<!-- /wp:code --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"id":"tab-5","className":"tab-panel"} -->
+<div class="wp-block-phenix-group tab-panel " id="tab-5"><!-- wp:code {"className":"language-html"} -->
+<pre class="wp-block-code language-html"><code>&lt;!-- Popup Trigger -->
+&lt;a href="#hash-demo-timeout" class="btn primary radius-sm popup-demo mb-20 me-15" target="_blank">Hash with Timer&lt;/a>
+
+&lt;!-- Modal Component -->
+&lt;div class="px-modal hidden align-center" data-hash="1" data-timeout="3000" id="hash-demo-timeout">
+    &lt;!-- Container -->
+    &lt;div class="modal-content bg-white radius-sm pd-20">
+        Hash Demo Timeout i will wait for 3 seconds after the document is loaded before i show-up
+        &lt;!-- Close Button -->
+        &lt;button class="modal-close far fa-times btn square ms-15 danger tiny">&lt;/button>
+    &lt;/div>
+    &lt;!-- Container -->
+&lt;/div>
+&lt;!-- // Modal Component --></code></pre>
+<!-- /wp:code --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"id":"tab-6","className":"tab-panel"} -->
+<div class="wp-block-phenix-group tab-panel " id="tab-6"><!-- wp:code {"className":"language-html"} -->
+<pre class="wp-block-code language-html"><code>&lt;!-- Modal Component -->
+&lt;div class="px-modal hidden align-center" data-onload="1" data-timeout="3000" id="on-load-demo">
+    &lt;!-- Container -->
+    &lt;div class="modal-content bg-white radius-sm pd-20">
+        i will wait for 3 seconds after the document is loaded before i show-up
+        &lt;!-- Close Button -->
+        &lt;button class="modal-close far fa-times btn square ms-15 danger tiny">&lt;/button>
+    &lt;/div>
+    &lt;!-- Container -->
+&lt;/div>
+&lt;!-- // Modal Component --></code></pre>
+<!-- /wp:code --></div>
+<!-- /wp:phenix/group --></div>
+<!-- /wp:phenix/group --></div>
+<!-- /wp:phenix/group --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"metadata":{"categories":["phenix","single"],"patternName":"core/block/1118","name":"Document Section"},"style":{"support":["enable-margin"],"mb":50}} -->
+<div class="wp-block-phenix-group mb-50 "><!-- wp:phenix/text {"type":"headline","tagName":"h2","content":"Popup When Scroll","typography":{"tx-uppercase":"tx-uppercase","size-md":"h1-md"},"style":{"support":["enable-margin"],"mb":20}} -->
+<h2 class="wp-block-phenix-text headline tx-uppercase h1-md mb-20">Popup When Scroll</h2>
+<!-- /wp:phenix/text -->
+
+<!-- wp:phenix/text {"content":"Phenix popup plugin can show the modals when the user reaches specific part of the page with some id or class-name using \u003ccode\u003eshowon\u003c/code\u003e option, and it shows only once in scrolling mode.","style":{"support":["enable-margin"],"mb":"","mt":"","ms":"","me":""}} -->
+<p class="wp-block-phenix-text paragraph">Phenix popup plugin can show the modals when the user reaches specific part of the page with some id or class-name using <code>showon</code> option, and it shows only once in scrolling mode.</p>
+<!-- /wp:phenix/text -->
+
+<!-- wp:phenix/custom-code {"code":"\u003c!\u002d\u002d Modal Component \u002d\u002d\u003e\n\u003cdiv class=\u0022px-modal hidden align-center\u0022 data-showon=\u0022#section-4\u0022 id=\u0022inview-demo\u0022\u003e\n    \u003c!\u002d\u002d Container \u002d\u002d\u003e\n    \u003cdiv class=\u0022modal-content bg-white radius-sm pd-20\u0022\u003e\n        i will show-up when you reach the section of \u003cstrong\u003ePopup When Scroll\u003c/strong\u003e with \u003ccode\u003eshowon\u003c/code\u003e option.\n        \u003c!\u002d\u002d Close Button \u002d\u002d\u003e\n        \u003cbutton class=\u0022modal-close far fa-times btn square ms-15 danger tiny\u0022\u003e\u003c/button\u003e\n    \u003c/div\u003e\n    \u003c!\u002d\u002d Container \u002d\u002d\u003e\n\u003c/div\u003e\n\u003c!\u002d\u002d // Modal Component \u002d\u002d\u003e"} /-->
+
+<!-- wp:code {"className":"language-html"} -->
+<pre class="wp-block-code language-html"><code>&lt;!-- Modal Component --&gt;
+&lt;div class="px-modal hidden align-center" data-showon="#section-4" id="inview-demo"&gt;
+    &lt;!-- Container --&gt;
+    &lt;div class="modal-content bg-white radius-sm pd-20"&gt;
+        i will show-up when you reach the section of &lt;strong&gt;Popup When Scroll&lt;/strong&gt; with &lt;code&gt;showon&lt;/code&gt; option.
+        &lt;!-- Close Button --&gt;
+        &lt;button class="modal-close far fa-times btn square ms-15 danger tiny"&gt;&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;!-- Container --&gt;
+&lt;/div&gt;
+&lt;!-- // Modal Component --&gt;</code></pre>
+<!-- /wp:code --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"metadata":{"categories":["phenix","single"],"patternName":"core/block/1118","name":"Document Section"},"style":{"support":["enable-margin"],"mb":50}} -->
+<div class="wp-block-phenix-group mb-50 "><!-- wp:phenix/text {"type":"headline","tagName":"h2","content":"Media Lightbox","typography":{"tx-uppercase":"tx-uppercase","size-md":"h1-md"},"style":{"support":["enable-margin"],"mb":20}} -->
+<h2 class="wp-block-phenix-text headline tx-uppercase h1-md mb-20">Media Lightbox</h2>
+<!-- /wp:phenix/text -->
+
+<!-- wp:phenix/text {"content":"in the example below we will use the popup modals to create a lightbox for showing media images/videos in full size with the support of showing them as a group in slider lightbox using the \u003ccode\u003ehref\u003c/code\u003e or the \u003ccode\u003edata-src\u003c/code\u003e attribute of the \u003ccode\u003ethumbnail\u003c/code\u003e for the full size image url","style":{"support":["enable-margin"],"mb":"","mt":"","ms":"","me":""}} -->
+<p class="wp-block-phenix-text paragraph">in the example below we will use the popup modals to create a lightbox for showing media images/videos in full size with the support of showing them as a group in slider lightbox using the <code>href</code> or the <code>data-src</code> attribute of the <code>thumbnail</code> for the full size image url</p>
+<!-- /wp:phenix/text -->
+
+<!-- wp:phenix/text {"content":"and by using the attribute \u003ccode\u003edata-group\u003c/code\u003e you can mark a collection of media to show-up in slider inside the lightbox modal along side the \u003ccode\u003edata-media\u003c/code\u003e attribute to define if its \u003ccode\u003evideo\u003c/code\u003e or \u003ccode\u003eembed\u003c/code\u003e or \u003ccode\u003eimage\u003c/code\u003e.","style":{"support":["enable-margin"],"mb":"","mt":"","ms":"","me":""}} -->
+<p class="wp-block-phenix-text paragraph">and by using the attribute <code>data-group</code> you can mark a collection of media to show-up in slider inside the lightbox modal along side the <code>data-media</code> attribute to define if its <code>video</code> or <code>embed</code> or <code>image</code>.</p>
+<!-- /wp:phenix/text -->
+
+<!-- wp:phenix/custom-code {"code":"\u003c!\u002d\u002d Images Lightbox \u002d\u002d\u003e\n\u003cdiv class=\u0022lightbox-triggers mb-30\u0022\u003e\n    \u003c!\u002d\u002d Lighbox Image \u002d\u002d\u003e\n    \u003ca class=\u0022px-lightbox\u0022 href=\u0022https://via.placeholder.com/1024x570.webp?text=Single%20Pecture\u0022\u003e\n        \u003cimg src=\u0022https://via.placeholder.com/250x250.webp?text=Example\u0022 alt=\u0022\u0022 width=\u0022150\u0022 class=\u0022me-15\u0022\u003e\n    \u003c/a\u003e\n    \u003c!\u002d\u002d Lighbox with Group \u002d\u002d\u003e\n    \u003cimg src=\u0022https://via.placeholder.com/250x250.webp?text=Example G1\u0022 alt=\u0022\u0022 width=\u0022150\u0022 class=\u0022px-lightbox me-15\u0022 data-group=\u0022lightbox-group\u0022 data-src=\u0022https://via.placeholder.com/1024x570.webp?text=Pecture%2001%20in%20Group%20of%203\u0022\u003e \n    \u003c!\u002d\u002d LightBox with Group \u002d\u002d\u003e\n    \u003ca class=\u0022px-lightbox\u0022 data-group=\u0022lightbox-group\u0022 href=\u0022https://via.placeholder.com/1024x570.webp?text=Pecture%2002%20in%20Group%20of%203\u0022\u003e\n        \u003cimg src=\u0022https://via.placeholder.com/250x250.webp?text=Example G2\u0022 alt=\u0022\u0022 width=\u0022150\u0022 class=\u0022me-15\u0022\u003e\n    \u003c/a\u003e\n    \u003c!\u002d\u002d Lighbox with Group \u002d\u002d\u003e\n    \u003ca class=\u0022px-lightbox\u0022 data-group=\u0022lightbox-group\u0022 href=\u0022https://via.placeholder.com/1024x570.webp?text=Pecture%2003%20in%20Group%20of%203\u0022\u003e\n        \u003cimg src=\u0022https://via.placeholder.com/250x250.webp?text=Example G3\u0022 alt=\u0022\u0022 width=\u0022150\u0022 class=\u0022me-15\u0022\u003e\n    \u003c/a\u003e\n\n    \u003cdiv class=\u0022pdy-10\u0022\u003e\u003c/div\u003e\n\n    \u003c!\u002d\u002d Lighbox Image \u002d\u002d\u003e\n    \u003ca class=\u0022px-lightbox\u0022 href=\u0022https://via.placeholder.com/1024x570.webp?text=Another%20Single%20Pecture\u0022\u003e\n        \u003cimg src=\u0022https://via.placeholder.com/250x250.webp?text=Example\u0022 alt=\u0022\u0022 width=\u0022150\u0022 class=\u0022me-15\u0022\u003e\n    \u003c/a\u003e\n    \u003c!\u002d\u002d Lighbox Video \u002d\u002d\u003e\n    \u003ca class=\u0022px-lightbox\u0022 data-media=\u0022video\u0022 href=\u0022https://www.w3schools.com/html/mov_bbb.mp4\u0022\u003e\n        \u003cimg src=\u0022https://via.placeholder.com/250x250.webp?text=Video\u0022 alt=\u0022\u0022 width=\u0022150\u0022 class=\u0022me-15\u0022\u003e\n    \u003c/a\u003e\n    \u003c!\u002d\u002d Lighbox Embed \u002d\u002d\u003e\n    \u003ca class=\u0022px-lightbox\u0022 data-media=\u0022embed\u0022 href=\u0022https://youtube.com/watch?v=NpEaa2P7qZI\u0022\u003e\n        \u003cimg src=\u0022https://via.placeholder.com/250x250.webp?text=Embed\u0022 alt=\u0022\u0022 width=\u0022150\u0022 class=\u0022me-15\u0022\u003e\n    \u003c/a\u003e\n\u003c/div\u003e\n\u003c!\u002d\u002d // Images Lightbox \u002d\u002d\u003e\n\n\u003c!\u002d\u002d Lightbox Popup \u002d\u002d\u003e\n\u003cdiv class=\u0022px-modal hidden align-center\u0022 id=\u0022px-lightbox\u0022 data-type=\u0022lightbox\u0022\u003e\n    \u003c!\u002d\u002d Container \u002d\u002d\u003e\n    \u003cdiv class=\u0022modal-content bg-white radius-sm\u0022\u003e\n        \u003c!\u002d\u002d Close Button \u002d\u002d\u003e\n        \u003cbutton class=\u0022modal-close far fa-times btn square ms-15 radius-circle tiny danger position-ab position-top-10 position-end-10\u0022\u003e\u003c/button\u003e\n        \n        \u003c!\u002d\u002d Lightbox Media will be here \u002d\u002d\u003e\n    \u003c/div\u003e\n    \u003c!\u002d\u002d Container \u002d\u002d\u003e\n\u003c/div\u003e\n\u003c!\u002d\u002d // Lightbox Popup \u002d\u002d\u003e"} /-->
+
+<!-- wp:phenix/group {"metadata":{"name":"Tabs","categories":["elements","phenix","single"],"patternName":"core/block/1385"},"className":"px-tabs"} -->
+<div class="wp-block-phenix-group px-tabs "><!-- wp:phenix/group {"isFlexbox":true,"className":"tabs-navigation documentation"} -->
+<div class="wp-block-phenix-group tabs-navigation documentation  flexbox"><!-- wp:phenix/button {"isLink":true,"label":"Thumbnails","url":"#tab-7","typography":{"tx-uppercase":""},"style":{"background":{"type":"color","rotate":null,"value":"bg-gray"},"support":["enable-margin"]},"responsive":{"size":"small"}} -->
+<a class="wp-block-phenix-button btn gray small  normal" rel="noopener" href="#tab-7">Thumbnails</a>
+<!-- /wp:phenix/button -->
+
+<!-- wp:phenix/button {"isLink":true,"label":"Lightbox","url":"#tab-8","typography":{"tx-uppercase":""},"style":{"background":{"type":"color","rotate":null,"value":"bg-gray"},"support":["enable-margin"]},"responsive":{"size":"small"}} -->
+<a class="wp-block-phenix-button btn gray small  normal" rel="noopener" href="#tab-8">Lightbox</a>
+<!-- /wp:phenix/button -->
+
+<!-- wp:phenix/button {"isLink":true,"label":"Javascript","url":"#tab-9","typography":{"tx-uppercase":""},"style":{"background":{"type":"color","rotate":null,"value":"bg-gray"},"support":["enable-margin"]},"responsive":{"size":"small"}} -->
+<a class="wp-block-phenix-button btn gray small  normal" rel="noopener" href="#tab-9">Javascript</a>
+<!-- /wp:phenix/button --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"className":"tabs-panels"} -->
+<div class="wp-block-phenix-group tabs-panels "><!-- wp:phenix/group {"id":"tab-7","className":"tab-panel"} -->
+<div class="wp-block-phenix-group tab-panel " id="tab-7"><!-- wp:code {"className":"language-html"} -->
+<pre class="wp-block-code language-html"><code>&lt;!-- LightBox Image -->
+&lt;a class="px-lightbox" href="media_url">
+    &lt;img src="media_url" alt="" width="150" class="me-15">
+&lt;/a>
+
+&lt;!-- LightBox Group -->
+&lt;img src="media_url" alt="" width="150" class="px-lightbox me-15" data-src="media_url" data-group="lightbox-group">
+&lt;!-- .... -->
+&lt;a href="media_url" class="px-lightbox" data-group="lightbox-group">
+    &lt;img src="media_url" alt="" width="150" class="me-15">
+&lt;/a>
+&lt;!-- // LightBox Group -->
+
+&lt;!-- LightBox Video -->
+&lt;a class="px-lightbox" href="video_url" data-media="video">
+    &lt;img src="media_url" alt="" width="150" class="me-15">
+&lt;/a>
+
+&lt;!-- LightBox Embed -->
+&lt;a class="px-lightbox" href="youtube_url" data-media="embed">
+    &lt;img src="media_url" alt="" width="150" class="me-15">
+&lt;/a></code></pre>
+<!-- /wp:code --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"id":"tab-8","className":"tab-panel"} -->
+<div class="wp-block-phenix-group tab-panel " id="tab-8"><!-- wp:code {"className":"language-html"} -->
+<pre class="wp-block-code language-html"><code>&lt;!-- Lightbox Popup -->
+&lt;div class="px-modal hidden align-center" id="px-lightbox" data-type="lightbox">
+    &lt;!-- Container -->
+    &lt;div class="modal-content bg-white radius-sm">
+        &lt;!-- Close Button -->
+        &lt;button class="modal-close far fa-times btn square ms-15 radius-circle tiny danger position-ab position-top-10 position-end-10">&lt;/button>
+        
+        &lt;!-- Lightbox Media will be here -->
+    &lt;/div>
+    &lt;!-- Container -->
+&lt;/div>
+&lt;!-- // Lightbox Popup --></code></pre>
+<!-- /wp:code --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"id":"tab-9","className":"tab-panel"} -->
+<div class="wp-block-phenix-group tab-panel " id="tab-9"><!-- wp:code {"className":"language-js"} -->
+<pre class="wp-block-code language-js"><code>//====> Popup Lightbox &lt;====//
+Phenix('#px-lightbox').popup({
+    type: 'lightbox'
+});</code></pre>
+<!-- /wp:code --></div>
+<!-- /wp:phenix/group --></div>
+<!-- /wp:phenix/group --></div>
+<!-- /wp:phenix/group --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"metadata":{"categories":["phenix","single"],"patternName":"core/block/1118","name":"Document Section"},"style":{"support":["enable-margin"],"mb":50}} -->
+<div class="wp-block-phenix-group mb-50 "><!-- wp:phenix/text {"type":"headline","tagName":"h2","content":"Callback Events","typography":{"tx-uppercase":"tx-uppercase","size-md":"h1-md"},"style":{"support":["enable-margin"],"mb":20}} -->
+<h2 class="wp-block-phenix-text headline tx-uppercase h1-md mb-20">Callback Events</h2>
+<!-- /wp:phenix/text -->
+
+<!-- wp:phenix/text {"content":"the popup has Two events to help you do stuff when the target is shown or when it hides and you can use it like any javascript event see the example below and keep in mind that the Events are fired on both the toggle button and its target.","style":{"support":["enable-margin"],"mb":"","mt":"","ms":"","me":""}} -->
+<p class="wp-block-phenix-text paragraph">the popup has Two events to help you do stuff when the target is shown or when it hides and you can use it like any javascript event see the example below and keep in mind that the Events are fired on both the toggle button and its target.</p>
+<!-- /wp:phenix/text -->
+
+<!-- wp:code {"className":"language-js"} -->
+<pre class="wp-block-code language-js"><code>//===> Do Something When the Target is shown &lt;===//
+Phenix('.px-modal').on('modal-showed', event => {
+    console.log("Hello There :) the Target is Visible");
+});
+//===> Do Something When the Target is Hidden &lt;===//
+Phenix('.px-modal').on('modal-hidden', event => {
+    console.log("Hello There :) the Target is hidden")
+});</code></pre>
+<!-- /wp:code --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"metadata":{"categories":["phenix","single"],"patternName":"core/block/1118","name":"Document Section"},"style":{"support":["enable-margin"],"mb":50}} -->
+<div class="wp-block-phenix-group mb-50 "><!-- wp:phenix/text {"type":"headline","tagName":"h2","content":"Options Table","typography":{"tx-uppercase":"tx-uppercase","size-md":"h1-md"},"style":{"support":["enable-margin"],"mb":20}} -->
+<h2 class="wp-block-phenix-text headline tx-uppercase h1-md mb-20">Options Table</h2>
+<!-- /wp:phenix/text -->
+
+<!-- wp:phenix/text {"content":"in the table below you can find all the popup plugin options.","style":{"support":["enable-margin"],"mb":"","mt":"","ms":"","me":""}} -->
+<p class="wp-block-phenix-text paragraph">in the table below you can find all the popup plugin options.</p>
+<!-- /wp:phenix/text -->
+
+<!-- wp:code {"className":"language-js"} -->
+<pre class="wp-block-code language-js"><code>//===> Do Something When the Target is shown &lt;===//
+Phenix('.px-modal').on('modal-showed', event => {
+    console.log("Hello There :) the Target is Visible");
+});
+//===> Do Something When the Target is Hidden &lt;===//
+Phenix('.px-modal').on('modal-hidden', event => {
+    console.log("Hello There :) the Target is hidden")
+});</code></pre>
+<!-- /wp:code -->
+
+<!-- wp:table {"hasFixedLayout":false,"className":"mb-40 docs-table is-style-regular"} -->
+<figure class="wp-block-table mb-40 docs-table is-style-regular"><table><thead><tr><th class="has-text-align-left" data-align="left">Cheat</th><th class="has-text-align-left" data-align="left">Description</th><th class="has-text-align-center" data-align="center">Default</th><th class="has-text-align-center" data-align="center">Data Type</th></tr></thead><tbody><tr><td class="has-text-align-left" data-align="left"><code><code>type</code></code></td><td class="has-text-align-left" data-align="left">to define the type of the popup as <code>modal</code> or <code>lightbox</code></td><td class="has-text-align-center" data-align="center"><code>modal</code> </td><td class="has-text-align-center" data-align="center"><code>string</code></td></tr><tr><td class="has-text-align-left" data-align="left"><code><code>hash_url</code></code></td><td class="has-text-align-left" data-align="left">Show the Modal if called from url</td><td class="has-text-align-center" data-align="center"><code><code>false</code></code></td><td class="has-text-align-center" data-align="center"><code>boolean</code></td></tr><tr><td class="has-text-align-left" data-align="left"><code><code><code>backdrop</code></code></code></td><td class="has-text-align-left" data-align="left">Enable/Disable Close by Backdrop</td><td class="has-text-align-center" data-align="center"><code><code>true</code></code></td><td class="has-text-align-center" data-align="center"><code><code>boolean</code></code></td></tr><tr><td class="has-text-align-left" data-align="left"><code><code><code>onload</code></code></code></td><td class="has-text-align-left" data-align="left">Show on Page Load Required for 'timeout';</td><td class="has-text-align-center" data-align="center"><code><code>true</code></code></td><td class="has-text-align-center" data-align="center"><code><code><code><code><code>boolean</code></code></code></code></code></td></tr><tr><td class="has-text-align-left" data-align="left"><code><code><code>showon</code></code></code></td><td class="has-text-align-left" data-align="left">Show the Modal when the '#target' is in View-Point</td><td class="has-text-align-center" data-align="center"><code><code>false</code></code></td><td class="has-text-align-center" data-align="center"><code><code><code><code><code>selector</code></code></code></code></code></td></tr><tr><td class="has-text-align-left" data-align="left"><code><code>timeout</code></code></td><td class="has-text-align-left" data-align="left">Delay the Modal from showing work for [<code>hash_url</code>, <code>onload</code>] only</td><td class="has-text-align-center" data-align="center"><code><code>0</code></code></td><td class="has-text-align-center" data-align="center"><code><code><code><code><code>number</code></code></code></code></code></td></tr><tr><td class="has-text-align-left" data-align="left"><code>data-group</code></td><td class="has-text-align-left" data-align="left">added to thumbnail trigger for showing a group of media inside lightbox modal.</td><td class="has-text-align-center" data-align="center"><code>none</code></td><td class="has-text-align-center" data-align="center"><code>attribute</code></td></tr><tr><td class="has-text-align-left" data-align="left"><code>data-media</code></td><td class="has-text-align-left" data-align="left">added to thumbnail trigger to define the type of media to play if its&nbsp;<code>video</code>&nbsp;or&nbsp;<code>embed</code>&nbsp;or&nbsp;<code>image</code>.</td><td class="has-text-align-center" data-align="center"><code>image</code></td><td class="has-text-align-center" data-align="center"><code>attribute</code></td></tr></tbody></table><figcaption class="wp-element-caption">Note : ( <span class="has-inline-color has-cyan-bluish-gray-color">------</span> ) refer to the same value as the column before.</figcaption></figure>
+<!-- /wp:table --></div>
+<!-- /wp:phenix/group -->

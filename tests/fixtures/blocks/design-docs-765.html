@@ -1,0 +1,297 @@
+<!-- wp:phenix/group {"metadata":{"categories":["phenix","single"],"patternName":"core/block/1118","name":"Document Section"},"style":{"support":["enable-margin"],"mb":50}} -->
+<div class="wp-block-phenix-group mb-50 "><!-- wp:phenix/text {"type":"headline","tagName":"h2","content":"Phenix Dropdown","typography":{"tx-uppercase":"tx-uppercase","size-md":"h1-md"},"style":{"support":["enable-margin"],"mb":20}} -->
+<h2 class="wp-block-phenix-text headline tx-uppercase h1-md mb-20">Phenix Dropdown</h2>
+<!-- /wp:phenix/text -->
+
+<!-- wp:phenix/text {"content":"learn how to build drop-downs buttons with phenix \u003ccode\u003edropdown()\u003c/code\u003e function, to create amazing dropdown buttons components.","style":{"support":["enable-margin"],"mb":"","mt":"","ms":"","me":""}} -->
+<p class="wp-block-phenix-text paragraph">learn how to build drop-downs buttons with phenix <code>dropdown()</code> function, to create amazing dropdown buttons components.</p>
+<!-- /wp:phenix/text --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"metadata":{"categories":["elements","phenix"],"patternName":"core/block/1536","name":"Document Section"},"style":{"support":["enable-margin"],"mb":50}} -->
+<div class="wp-block-phenix-group mb-50 "><!-- wp:phenix/text {"type":"headline","tagName":"h2","content":"Dropdown Overview","typography":{"tx-uppercase":"tx-uppercase","size-md":"h1-md"},"style":{"support":["enable-margin"],"mb":20}} -->
+<h2 class="wp-block-phenix-text headline tx-uppercase h1-md mb-20">Dropdown Overview</h2>
+<!-- /wp:phenix/text -->
+
+<!-- wp:paragraph -->
+<p>the <code>.dropdown(options);</code> function of Phenix query is the best way to build any dropdown buttons it holds the basic simple functionality to show/hide menu or box when click or hover on button toggle</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"mb-15"} -->
+<p class="mb-15">to apply and build a dropdown button you need to assign a main wrapper for the button toggle and its dropdown target like the markup below that is a markup for basic install with no style at all, </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"mb-15"} -->
+<p class="mb-15">and after you build your markup you will need to activate the js plugin on it with <code>Phenix('.px-dropdown').dropdown(options);</code> in the code below you will find an example for the plugin and its options</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>!important </strong>you need only one type of options data-attributes or js options no need to write both</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:phenix/group {"metadata":{"name":"Tabs","categories":["elements","phenix","single"],"patternName":"core/block/1385"},"className":"px-tabs"} -->
+<div class="wp-block-phenix-group px-tabs "><!-- wp:phenix/group {"isFlexbox":true,"className":"tabs-navigation documentation"} -->
+<div class="wp-block-phenix-group tabs-navigation documentation  flexbox"><!-- wp:phenix/button {"isLink":true,"label":"HTML","url":"#tab-1","typography":{"tx-uppercase":""},"style":{"background":{"type":"color","rotate":null,"value":"bg-gray"},"support":["enable-margin"]},"responsive":{"size":"small"}} -->
+<a class="wp-block-phenix-button btn gray small  normal" rel="noopener" href="#tab-1">HTML</a>
+<!-- /wp:phenix/button -->
+
+<!-- wp:phenix/button {"isLink":true,"label":"Javascript","url":"#tab-2","typography":{"tx-uppercase":""},"style":{"background":{"type":"color","rotate":null,"value":"bg-gray"},"support":["enable-margin"]},"responsive":{"size":"small"}} -->
+<a class="wp-block-phenix-button btn gray small  normal" rel="noopener" href="#tab-2">Javascript</a>
+<!-- /wp:phenix/button --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"className":"tabs-panels"} -->
+<div class="wp-block-phenix-group tabs-panels "><!-- wp:phenix/group {"id":"tab-1","className":"tab-panel"} -->
+<div class="wp-block-phenix-group tab-panel " id="tab-1"><!-- wp:code {"className":"language-html"} -->
+<pre class="wp-block-code language-html"><code>&lt;!-- Dropdown Wrapper -->
+&lt;div class="px-dropdown" data-toggle=".px-toggle" data-target=".px-dropdown-list" data-effect="fade">
+    &lt;!-- Toggle Button -->
+    &lt;button class="px-toggle">&lt;/button>
+    &lt;!-- Dropdown Target -->
+    &lt;ul class="px-dropdown-list">
+        &lt;li>...&lt;/li>
+    &lt;/ul>
+    &lt;!-- // Dropdown Target -->
+&lt;/div>
+&lt;!-- // Dropdown Wrapper --></code></pre>
+<!-- /wp:code --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"id":"tab-2","className":"tab-panel"} -->
+<div class="wp-block-phenix-group tab-panel " id="tab-2"><!-- wp:code {"className":"language-js"} -->
+<pre class="wp-block-code language-js"><code>//====> Dropdown Buttons &lt;====//
+Phenix('.px-dropdown').dropdown({
+    toggle : ".px-toggle",        //====> Toggle Button Class Name : px-toggle
+    target : ".px-dropdown-list", //====> Target to Toggle (add/remove) Active Class
+    active : "px-active",         //====> Active Class Name : px-active
+    hover  : false,               //====> Support on Hover Show/Hide
+    position :  "bottom, start",  //====> Dropdown position &#91;Y => top|bottom, X => start|center|end]
+    //====> Show/Hide Toggle Effect &#91;fade, slide]  &lt;====//
+    effect:{
+        type: "fade",      //====> Effect Type &#91;fade, slide]
+        duration : 300,    //====> Animation Speed in Millisecond
+        delay : 0,         //====> Animation Delay
+        display : "block", //====> CSS Display Property
+    },
+});</code></pre>
+<!-- /wp:code --></div>
+<!-- /wp:phenix/group --></div>
+<!-- /wp:phenix/group --></div>
+<!-- /wp:phenix/group --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"metadata":{"categories":["elements","phenix"],"patternName":"core/block/1536","name":"Document Section"},"style":{"support":["enable-margin"],"mb":50}} -->
+<div class="wp-block-phenix-group mb-50 "><!-- wp:phenix/text {"type":"headline","tagName":"h2","content":"Dropdown Button","typography":{"tx-uppercase":"tx-uppercase","size-md":"h1-md"},"style":{"support":["enable-margin"],"mb":20}} -->
+<h2 class="wp-block-phenix-text headline tx-uppercase h1-md mb-20">Dropdown Button</h2>
+<!-- /wp:phenix/text -->
+
+<!-- wp:paragraph -->
+<p>in the example below we will build together a dropdown button with phenix <a href="http://phenix.localhost/test/category/utilities/">Utilities</a>, <a href="http://phenix.localhost/test/buttons/" data-type="post" data-id="686">Buttons </a>and the default initiate of <code>dropdown();</code> function, although the class name <code>.px-dropdown-list</code> has basic style for simple menu.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:phenix/custom-code {"code":"\u003c!\u002d\u002d Dropdown Wrapper \u002d\u002d\u003e\n\u003cdiv class=\u0022px-dropdown mb-15 me-10\u0022\u003e\n    \u003c!\u002d\u002d Toggle Button \u002d\u002d\u003e\n    \u003cbutton class=\u0022px-toggle btn small primary\u0022\u003eDropdown Example \u003ci class=\u0022ms-5 fas fa-plus fs-12\u0022\u003e\u003c/i\u003e\u003c/button\u003e\n    \u003c!\u002d\u002d Dropdown Target \u002d\u002d\u003e\n    \u003cul class=\u0022px-dropdown-list reset-list bg-white fs-14 w-min-200\u0022\u003e\n        \u003cli\u003e\u003ca href=\u0022#\u0022\u003eDropdown Item No. 01\u003c/a\u003e\u003c/li\u003e\n        \u003cli\u003e\u003ca href=\u0022#\u0022\u003eDropdown Item No. 02\u003c/a\u003e\u003c/li\u003e\n        \u003cli\u003e\u003ca href=\u0022#\u0022\u003eDropdown Item No. 03\u003c/a\u003e\u003c/li\u003e\n        \u003cli\u003e\u003ca href=\u0022#\u0022\u003eDropdown Item No. 04\u003c/a\u003e\u003c/li\u003e\n        \u003cli\u003e\u003ca href=\u0022#\u0022\u003eDropdown Item No. 05\u003c/a\u003e\u003c/li\u003e\n    \u003c/ul\u003e\n    \u003c!\u002d\u002d // Dropdown Target \u002d\u002d\u003e\n\u003c/div\u003e\n\u003c!\u002d\u002d // Dropdown Wrapper \u002d\u002d\u003e\n\n\u003c!\u002d\u002d Dropdown Wrapper \u002d\u002d\u003e\n\u003cdiv class=\u0022px-dropdown mb-15\u0022\u003e\n    \u003c!\u002d\u002d Toggle Button \u002d\u002d\u003e\n    \u003cbutton class=\u0022px-toggle btn small secondary w-min-120\u0022\u003eDropdown Example \u003ci class=\u0022ms-5 fas fa-angle-down\u0022\u003e\u003c/i\u003e\u003c/button\u003e\n    \u003c!\u002d\u002d Dropdown Target \u002d\u002d\u003e\n    \u003cul class=\u0022px-dropdown-list reset-list bg-white fs-14 w-min-200\u0022\u003e\n        \u003cli\u003e\u003ca href=\u0022#\u0022\u003eDropdown Item No. 01\u003c/a\u003e\u003c/li\u003e\n        \u003cli\u003e\u003ca href=\u0022#\u0022\u003eDropdown Item No. 02\u003c/a\u003e\u003c/li\u003e\n        \u003cli\u003e\u003ca href=\u0022#\u0022\u003eDropdown Item No. 03\u003c/a\u003e\u003c/li\u003e\n        \u003cli\u003e\u003ca href=\u0022#\u0022\u003eDropdown Item No. 04\u003c/a\u003e\u003c/li\u003e\n        \u003cli\u003e\u003ca href=\u0022#\u0022\u003eDropdown Item No. 05\u003c/a\u003e\u003c/li\u003e\n    \u003c/ul\u003e\n    \u003c!\u002d\u002d // Dropdown Target \u002d\u002d\u003e\n\u003c/div\u003e\n\u003c!\u002d\u002d // Dropdown Wrapper \u002d\u002d\u003e"} /-->
+
+<!-- wp:phenix/group {"metadata":{"name":"Tabs","categories":["elements","phenix","single"],"patternName":"core/block/1385"},"className":"px-tabs"} -->
+<div class="wp-block-phenix-group px-tabs "><!-- wp:phenix/group {"isFlexbox":true,"className":"tabs-navigation documentation"} -->
+<div class="wp-block-phenix-group tabs-navigation documentation  flexbox"><!-- wp:phenix/button {"isLink":true,"label":"HTML","url":"#tab-3","typography":{"tx-uppercase":""},"style":{"background":{"type":"color","rotate":null,"value":"bg-gray"},"support":["enable-margin"]},"responsive":{"size":"small"}} -->
+<a class="wp-block-phenix-button btn gray small  normal" rel="noopener" href="#tab-3">HTML</a>
+<!-- /wp:phenix/button -->
+
+<!-- wp:phenix/button {"isLink":true,"label":"Javascript","url":"#tab-4","typography":{"tx-uppercase":""},"style":{"background":{"type":"color","rotate":null,"value":"bg-gray"},"support":["enable-margin"]},"responsive":{"size":"small"}} -->
+<a class="wp-block-phenix-button btn gray small  normal" rel="noopener" href="#tab-4">Javascript</a>
+<!-- /wp:phenix/button --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"className":"tabs-panels"} -->
+<div class="wp-block-phenix-group tabs-panels "><!-- wp:phenix/group {"id":"tab-3","className":"tab-panel"} -->
+<div class="wp-block-phenix-group tab-panel " id="tab-3"><!-- wp:code {"className":"language-html"} -->
+<pre class="wp-block-code language-html"><code>&lt;!-- Dropdown Wrapper -->
+&lt;div class="px-dropdown mb-15">
+    &lt;!-- Toggle Button -->
+    &lt;button class="px-toggle btn small primary">
+        Dropdown Example &lt;i class="ms-5 fas fa-angle-down">&lt;/i>
+    &lt;/button>
+    &lt;!-- Dropdown Target -->
+    &lt;ul class="px-dropdown-list reset-list bg-white fs-14 w-min-200">
+        &lt;li>&lt;a href="#">Dropdown Item No. 01&lt;/a>&lt;/li>
+        &lt;li>&lt;a href="#">Dropdown Item No. 02&lt;/a>&lt;/li>
+        &lt;li>&lt;a href="#">Dropdown Item No. 03&lt;/a>&lt;/li>
+        &lt;li>&lt;a href="#">Dropdown Item No. 04&lt;/a>&lt;/li>
+        &lt;li>&lt;a href="#">Dropdown Item No. 05&lt;/a>&lt;/li>
+    &lt;/ul>
+    &lt;!-- // Dropdown Target -->
+&lt;/div>
+&lt;!-- // Dropdown Wrapper --></code></pre>
+<!-- /wp:code --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"id":"tab-4","className":"tab-panel"} -->
+<div class="wp-block-phenix-group tab-panel " id="tab-4"><!-- wp:code {"className":"language-js"} -->
+<pre class="wp-block-code language-js"><code>//====> Dropdown Buttons &lt;====//
+Phenix('.px-dropdown').dropdown();</code></pre>
+<!-- /wp:code --></div>
+<!-- /wp:phenix/group --></div>
+<!-- /wp:phenix/group --></div>
+<!-- /wp:phenix/group --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"metadata":{"categories":["elements","phenix"],"patternName":"core/block/1536","name":"Document Section"},"style":{"support":["enable-margin"],"mb":50}} -->
+<div class="wp-block-phenix-group mb-50 "><!-- wp:phenix/text {"type":"headline","tagName":"h2","content":"Hover Dropdown","typography":{"tx-uppercase":"tx-uppercase","size-md":"h1-md"},"style":{"support":["enable-margin"],"mb":20}} -->
+<h2 class="wp-block-phenix-text headline tx-uppercase h1-md mb-20">Hover Dropdown</h2>
+<!-- /wp:phenix/text -->
+
+<!-- wp:paragraph -->
+<p>the hover behavior to show/hide the dropdown only works with phenix css included its better and more effective to use the css instead of js in the mouse hover trigger and you can simply activated by adding <code>[data-hover]</code> to the <code>.px-dropdown</code> component.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:phenix/custom-code {"code":"\u003c!\u002d\u002d Dropdown Wrapper \u002d\u002d\u003e\n\u003cdiv class=\u0022px-dropdown mb-15\u0022 data-hover=\u0022\u0022\u003e\n    \u003c!\u002d\u002d Toggle Button \u002d\u002d\u003e\n    \u003cbutton class=\u0022px-toggle btn small primary\u0022\u003eDropdown Example \u003ci class=\u0022ms-5 fas fa-angle-down\u0022\u003e\u003c/i\u003e\u003c/button\u003e\n    \u003c!\u002d\u002d Dropdown Target \u002d\u002d\u003e\n    \u003cul class=\u0022px-dropdown-list reset-list bg-white fs-14 w-min-200\u0022\u003e\n        \u003cli\u003e\u003ca href=\u0022#\u0022\u003eDropdown Item No. 01\u003c/a\u003e\u003c/li\u003e\n        \u003cli\u003e\u003ca href=\u0022#\u0022\u003eDropdown Item No. 02\u003c/a\u003e\u003c/li\u003e\n        \u003cli\u003e\u003ca href=\u0022#\u0022\u003eDropdown Item No. 03\u003c/a\u003e\u003c/li\u003e\n        \u003cli\u003e\u003ca href=\u0022#\u0022\u003eDropdown Item No. 04\u003c/a\u003e\u003c/li\u003e\n        \u003cli\u003e\u003ca href=\u0022#\u0022\u003eDropdown Item No. 05\u003c/a\u003e\u003c/li\u003e\n    \u003c/ul\u003e\n    \u003c!\u002d\u002d // Dropdown Target \u002d\u002d\u003e\n\u003c/div\u003e\n\u003c!\u002d\u002d // Dropdown Wrapper \u002d\u002d\u003e"} /-->
+
+<!-- wp:code {"className":"language-html"} -->
+<pre class="wp-block-code language-html"><code>&lt;!-- Dropdown Wrapper -->
+&lt;div class="px-dropdown mb-15" data-hover>
+    &lt;!-- Toggle Button -->
+    &lt;button class="px-toggle btn small primary">
+        Dropdown Example &lt;i class="ms-5 fas fa-angle-down">&lt;/i>
+    &lt;/button>
+    &lt;!-- Dropdown Target -->
+    &lt;ul class="px-dropdown-list reset-list bg-white fs-14 w-min-200">
+        &lt;li>&lt;a href="#">Dropdown Item No. 01&lt;/a>&lt;/li>
+        &lt;li>&lt;a href="#">Dropdown Item No. 02&lt;/a>&lt;/li>
+        &lt;li>&lt;a href="#">Dropdown Item No. 03&lt;/a>&lt;/li>
+        &lt;li>&lt;a href="#">Dropdown Item No. 04&lt;/a>&lt;/li>
+        &lt;li>&lt;a href="#">Dropdown Item No. 05&lt;/a>&lt;/li>
+    &lt;/ul>
+    &lt;!-- // Dropdown Target -->
+&lt;/div>
+&lt;!-- // Dropdown Wrapper --></code></pre>
+<!-- /wp:code --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"metadata":{"categories":["elements","phenix"],"patternName":"core/block/1536","name":"Document Section"},"style":{"support":["enable-margin"],"mb":50}} -->
+<div class="wp-block-phenix-group mb-50 "><!-- wp:phenix/text {"type":"headline","tagName":"h2","content":"Dropdown Effects","typography":{"tx-uppercase":"tx-uppercase","size-md":"h1-md"},"style":{"support":["enable-margin"],"mb":20}} -->
+<h2 class="wp-block-phenix-text headline tx-uppercase h1-md mb-20">Dropdown Effects</h2>
+<!-- /wp:phenix/text -->
+
+<!-- wp:paragraph -->
+<p>the dropdown with have two show/hide effects <code>(fade, slide)</code> and you can assign <code>"custom"</code> to the effect attribute or type option and make your own animations using <code>.px-active</code> class name for both the dropdown toggle and list, and sense we are using phenix builtin <a href="http://phenix.localhost/test/ui-effects/" data-type="post" data-id="570">effects</a> functionality we can also assign the same options to the dropdown buttons.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:phenix/custom-code {"code":"\u003c!\u002d\u002d Dropdown Wrapper \u002d\u002d\u003e\n\u003cdiv class=\u0022px-dropdown mb-15 me-10\u0022\u003e\n    \u003c!\u002d\u002d Toggle Button \u002d\u002d\u003e\n    \u003cbutton class=\u0022px-toggle btn small primary\u0022\u003eFading Example \u003ci class=\u0022ms-5 fas fa-plus fs-12\u0022\u003e\u003c/i\u003e\u003c/button\u003e\n    \u003c!\u002d\u002d Dropdown Target \u002d\u002d\u003e\n    \u003cul class=\u0022px-dropdown-list reset-list bg-white fs-14 w-min-200\u0022\u003e\n        \u003cli\u003e\u003ca href=\u0022#\u0022\u003eDropdown Item No. 01\u003c/a\u003e\u003c/li\u003e\n        \u003cli\u003e\u003ca href=\u0022#\u0022\u003eDropdown Item No. 02\u003c/a\u003e\u003c/li\u003e\n        \u003cli\u003e\u003ca href=\u0022#\u0022\u003eDropdown Item No. 03\u003c/a\u003e\u003c/li\u003e\n        \u003cli\u003e\u003ca href=\u0022#\u0022\u003eDropdown Item No. 04\u003c/a\u003e\u003c/li\u003e\n        \u003cli\u003e\u003ca href=\u0022#\u0022\u003eDropdown Item No. 05\u003c/a\u003e\u003c/li\u003e\n    \u003c/ul\u003e\n    \u003c!\u002d\u002d // Dropdown Target \u002d\u002d\u003e\n\u003c/div\u003e\n\u003c!\u002d\u002d // Dropdown Wrapper \u002d\u002d\u003e\n\n\u003c!\u002d\u002d Dropdown Wrapper \u002d\u002d\u003e\n\u003cdiv class=\u0022px-dropdown mb-15\u0022 data-effect=\u0022slide\u0022\u003e\n    \u003c!\u002d\u002d Toggle Button \u002d\u002d\u003e\n    \u003cbutton class=\u0022px-toggle btn small secondary miw-120\u0022\u003eSliding Example \u003ci class=\u0022ms-5 fas fa-angle-down\u0022\u003e\u003c/i\u003e\u003c/button\u003e\n    \u003c!\u002d\u002d Dropdown Target \u002d\u002d\u003e\n    \u003cul class=\u0022px-dropdown-list reset-list bg-white fs-14 w-min-200\u0022\u003e\n        \u003cli\u003e\u003ca href=\u0022#\u0022\u003eDropdown Item No. 01\u003c/a\u003e\u003c/li\u003e\n        \u003cli\u003e\u003ca href=\u0022#\u0022\u003eDropdown Item No. 02\u003c/a\u003e\u003c/li\u003e\n        \u003cli\u003e\u003ca href=\u0022#\u0022\u003eDropdown Item No. 03\u003c/a\u003e\u003c/li\u003e\n        \u003cli\u003e\u003ca href=\u0022#\u0022\u003eDropdown Item No. 04\u003c/a\u003e\u003c/li\u003e\n        \u003cli\u003e\u003ca href=\u0022#\u0022\u003eDropdown Item No. 05\u003c/a\u003e\u003c/li\u003e\n    \u003c/ul\u003e\n    \u003c!\u002d\u002d // Dropdown Target \u002d\u002d\u003e\n\u003c/div\u003e\n\u003c!\u002d\u002d // Dropdown Wrapper \u002d\u002d\u003e"} /-->
+
+<!-- wp:phenix/group {"metadata":{"name":"Tabs","categories":["elements","phenix","single"],"patternName":"core/block/1385"},"className":"px-tabs"} -->
+<div class="wp-block-phenix-group px-tabs "><!-- wp:phenix/group {"isFlexbox":true,"className":"tabs-navigation documentation"} -->
+<div class="wp-block-phenix-group tabs-navigation documentation  flexbox"><!-- wp:phenix/button {"isLink":true,"label":"HTML","url":"#tab-5","typography":{"tx-uppercase":""},"style":{"background":{"type":"color","rotate":null,"value":"bg-gray"},"support":["enable-margin"]},"responsive":{"size":"small"}} -->
+<a class="wp-block-phenix-button btn gray small  normal" rel="noopener" href="#tab-5">HTML</a>
+<!-- /wp:phenix/button -->
+
+<!-- wp:phenix/button {"isLink":true,"label":"Javascript","url":"#tab-6","typography":{"tx-uppercase":""},"style":{"background":{"type":"color","rotate":null,"value":"bg-gray"},"support":["enable-margin"]},"responsive":{"size":"small"}} -->
+<a class="wp-block-phenix-button btn gray small  normal" rel="noopener" href="#tab-6">Javascript</a>
+<!-- /wp:phenix/button --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"className":"tabs-panels"} -->
+<div class="wp-block-phenix-group tabs-panels "><!-- wp:phenix/group {"id":"tab-5","className":"tab-panel"} -->
+<div class="wp-block-phenix-group tab-panel " id="tab-5"><!-- wp:code {"className":"language-html"} -->
+<pre class="wp-block-code language-html"><code>&lt;!-- Dropdown Wrapper -->
+&lt;div class="px-dropdown" data-effect="fade" data-duration="500" data-display="flex" data-delay="delay">
+    &lt;!-- Toggle Button -->
+    &lt;button class="px-toggle">&lt;/button>
+    &lt;!-- Dropdown Target -->
+    &lt;ul class="px-dropdown-list">
+        &lt;li>...&lt;/li>
+    &lt;/ul>
+    &lt;!-- // Dropdown Target -->
+&lt;/div>
+&lt;!-- // Dropdown Wrapper --></code></pre>
+<!-- /wp:code --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"id":"tab-6","className":"tab-panel"} -->
+<div class="wp-block-phenix-group tab-panel " id="tab-6"><!-- wp:code {"className":"language-js"} -->
+<pre class="wp-block-code language-js"><code>//====> Dropdown Example &lt;====//
+Phenix('.px-dropdown').dropdown({
+    //====> Show/Hide Toggle Effect &#91;fade, slide]  &lt;====//
+    effect:{
+        type: "slide",      //====> Effect Type &#91;fade, slide]
+        duration : 300,    //====> Animation Speed in Millisecond
+        delay : 0,         //====> Animation Delay
+        display : "flex", //====> CSS Display Property
+    },
+});</code></pre>
+<!-- /wp:code --></div>
+<!-- /wp:phenix/group --></div>
+<!-- /wp:phenix/group --></div>
+<!-- /wp:phenix/group --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"metadata":{"categories":["elements","phenix"],"patternName":"core/block/1536","name":"Document Section"},"style":{"support":["enable-margin"],"mb":50}} -->
+<div class="wp-block-phenix-group mb-50 "><!-- wp:phenix/text {"type":"headline","tagName":"h2","content":"Dropdown Position","typography":{"tx-uppercase":"tx-uppercase","size-md":"h1-md"},"style":{"support":["enable-margin"],"mb":20}} -->
+<h2 class="wp-block-phenix-text headline tx-uppercase h1-md mb-20">Dropdown Position</h2>
+<!-- /wp:phenix/text -->
+
+<!-- wp:paragraph -->
+<p>phenix dropdown component has a very useful option to change the dropdown target position and it take a string array <code>"Y, X"</code> to identify the position in Y vertically and X horizontally the Y takes one of tow values <code>"top"</code> or <code>"bottom"</code> and the X takes one of three position <code>"start"</code> or <code>"center"</code> or <code>"end"</code> you can see the examples below for live demo.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:phenix/custom-code {"code":"\u003c!\u002d\u002d Dropdown Wrapper \u002d\u002d\u003e\n\u003cdiv class=\u0022px-dropdown mb-15 me-10\u0022 data-position=\u0022bottom, start\u0022\u003e\n    \u003c!\u002d\u002d Toggle Button \u002d\u002d\u003e\n    \u003cbutton class=\u0022px-toggle btn small primary\u0022\u003eBottom, Start \u003ci class=\u0022ms-5 fas fa-angle-down fs-12\u0022\u003e\u003c/i\u003e\u003c/button\u003e\n    \u003c!\u002d\u002d Dropdown Target \u002d\u002d\u003e\n    \u003cul class=\u0022px-dropdown-list reset-list bg-white fs-14 w-min-200\u0022\u003e\n        \u003cli\u003e\u003ca href=\u0022#\u0022\u003eDropdown Item No. 01\u003c/a\u003e\u003c/li\u003e\n        \u003cli\u003e\u003ca href=\u0022#\u0022\u003eDropdown Item No. 02\u003c/a\u003e\u003c/li\u003e\n        \u003cli\u003e\u003ca href=\u0022#\u0022\u003eDropdown Item No. 03\u003c/a\u003e\u003c/li\u003e\n        \u003cli\u003e\u003ca href=\u0022#\u0022\u003eDropdown Item No. 04\u003c/a\u003e\u003c/li\u003e\n        \u003cli\u003e\u003ca href=\u0022#\u0022\u003eDropdown Item No. 05\u003c/a\u003e\u003c/li\u003e\n    \u003c/ul\u003e\n    \u003c!\u002d\u002d // Dropdown Target \u002d\u002d\u003e\n\u003c/div\u003e\n\u003c!\u002d\u002d // Dropdown Wrapper \u002d\u002d\u003e\n\n\u003c!\u002d\u002d Dropdown Wrapper \u002d\u002d\u003e\n\u003cdiv class=\u0022px-dropdown mb-15 me-10\u0022 data-position=\u0022top, start\u0022\u003e\n    \u003c!\u002d\u002d Toggle Button \u002d\u002d\u003e\n    \u003cbutton class=\u0022px-toggle btn small danger\u0022\u003eTop , Start \u003ci class=\u0022ms-5 fas fa-angle-down fs-12\u0022\u003e\u003c/i\u003e\u003c/button\u003e\n    \u003c!\u002d\u002d Dropdown Target \u002d\u002d\u003e\n    \u003cul class=\u0022px-dropdown-list reset-list bg-white fs-14 w-min-200\u0022\u003e\n        \u003cli\u003e\u003ca href=\u0022#\u0022\u003eDropdown Item No. 01\u003c/a\u003e\u003c/li\u003e\n        \u003cli\u003e\u003ca href=\u0022#\u0022\u003eDropdown Item No. 02\u003c/a\u003e\u003c/li\u003e\n        \u003cli\u003e\u003ca href=\u0022#\u0022\u003eDropdown Item No. 03\u003c/a\u003e\u003c/li\u003e\n        \u003cli\u003e\u003ca href=\u0022#\u0022\u003eDropdown Item No. 04\u003c/a\u003e\u003c/li\u003e\n        \u003cli\u003e\u003ca href=\u0022#\u0022\u003eDropdown Item No. 05\u003c/a\u003e\u003c/li\u003e\n    \u003c/ul\u003e\n    \u003c!\u002d\u002d // Dropdown Target \u002d\u002d\u003e\n\u003c/div\u003e\n\u003c!\u002d\u002d // Dropdown Wrapper \u002d\u002d\u003e\n\n\u003c!\u002d\u002d Dropdown Wrapper \u002d\u002d\u003e\n\u003cdiv class=\u0022px-dropdown mb-15 me-10\u0022 data-position=\u0022bottom, end\u0022\u003e\n    \u003c!\u002d\u002d Toggle Button \u002d\u002d\u003e\n    \u003cbutton class=\u0022px-toggle btn small secondary\u0022\u003eBottom, End \u003ci class=\u0022ms-5 fas fa-angle-down fs-12\u0022\u003e\u003c/i\u003e\u003c/button\u003e\n    \u003c!\u002d\u002d Dropdown Target \u002d\u002d\u003e\n    \u003cul class=\u0022px-dropdown-list reset-list bg-white fs-14 w-min-200\u0022\u003e\n        \u003cli\u003e\u003ca href=\u0022#\u0022\u003eDropdown Item No. 01\u003c/a\u003e\u003c/li\u003e\n        \u003cli\u003e\u003ca href=\u0022#\u0022\u003eDropdown Item No. 02\u003c/a\u003e\u003c/li\u003e\n        \u003cli\u003e\u003ca href=\u0022#\u0022\u003eDropdown Item No. 03\u003c/a\u003e\u003c/li\u003e\n        \u003cli\u003e\u003ca href=\u0022#\u0022\u003eDropdown Item No. 04\u003c/a\u003e\u003c/li\u003e\n        \u003cli\u003e\u003ca href=\u0022#\u0022\u003eDropdown Item No. 05\u003c/a\u003e\u003c/li\u003e\n    \u003c/ul\u003e\n    \u003c!\u002d\u002d // Dropdown Target \u002d\u002d\u003e\n\u003c/div\u003e\n\u003c!\u002d\u002d // Dropdown Wrapper \u002d\u002d\u003e\n\n\u003c!\u002d\u002d Dropdown Wrapper \u002d\u002d\u003e\n\u003cdiv class=\u0022px-dropdown mb-15 me-10\u0022 data-position=\u0022top, center\u0022\u003e\n    \u003c!\u002d\u002d Toggle Button \u002d\u002d\u003e\n    \u003cbutton class=\u0022px-toggle btn small info\u0022\u003eTop, Center \u003ci class=\u0022ms-5 fas fa-angle-down fs-12\u0022\u003e\u003c/i\u003e\u003c/button\u003e\n    \u003c!\u002d\u002d Dropdown Target \u002d\u002d\u003e\n    \u003cul class=\u0022px-dropdown-list reset-list bg-white fs-14 w-min-200\u0022\u003e\n        \u003cli\u003e\u003ca href=\u0022#\u0022\u003eDropdown Item No. 01\u003c/a\u003e\u003c/li\u003e\n        \u003cli\u003e\u003ca href=\u0022#\u0022\u003eDropdown Item No. 02\u003c/a\u003e\u003c/li\u003e\n        \u003cli\u003e\u003ca href=\u0022#\u0022\u003eDropdown Item No. 03\u003c/a\u003e\u003c/li\u003e\n        \u003cli\u003e\u003ca href=\u0022#\u0022\u003eDropdown Item No. 04\u003c/a\u003e\u003c/li\u003e\n        \u003cli\u003e\u003ca href=\u0022#\u0022\u003eDropdown Item No. 05\u003c/a\u003e\u003c/li\u003e\n    \u003c/ul\u003e\n    \u003c!\u002d\u002d // Dropdown Target \u002d\u002d\u003e\n\u003c/div\u003e\n\u003c!\u002d\u002d // Dropdown Wrapper \u002d\u002d\u003e\n\n\u003c!\u002d\u002d Dropdown Wrapper \u002d\u002d\u003e\n\u003cdiv class=\u0022px-dropdown mb-15 me-10\u0022 data-position=\u0022bottom, center\u0022\u003e\n    \u003c!\u002d\u002d Toggle Button \u002d\u002d\u003e\n    \u003cbutton class=\u0022px-toggle btn small success\u0022\u003eBottom, Center \u003ci class=\u0022ms-5 fas fa-angle-down fs-12\u0022\u003e\u003c/i\u003e\u003c/button\u003e\n    \u003c!\u002d\u002d Dropdown Target \u002d\u002d\u003e\n    \u003cul class=\u0022px-dropdown-list reset-list bg-white fs-14 w-min-200\u0022\u003e\n        \u003cli\u003e\u003ca href=\u0022#\u0022\u003eDropdown Item No. 01\u003c/a\u003e\u003c/li\u003e\n        \u003cli\u003e\u003ca href=\u0022#\u0022\u003eDropdown Item No. 02\u003c/a\u003e\u003c/li\u003e\n        \u003cli\u003e\u003ca href=\u0022#\u0022\u003eDropdown Item No. 03\u003c/a\u003e\u003c/li\u003e\n        \u003cli\u003e\u003ca href=\u0022#\u0022\u003eDropdown Item No. 04\u003c/a\u003e\u003c/li\u003e\n        \u003cli\u003e\u003ca href=\u0022#\u0022\u003eDropdown Item No. 05\u003c/a\u003e\u003c/li\u003e\n    \u003c/ul\u003e\n    \u003c!\u002d\u002d // Dropdown Target \u002d\u002d\u003e\n\u003c/div\u003e\n\u003c!\u002d\u002d // Dropdown Wrapper \u002d\u002d\u003e"} /-->
+
+<!-- wp:phenix/group {"metadata":{"name":"Tabs","categories":["elements","phenix","single"],"patternName":"core/block/1385"},"className":"px-tabs"} -->
+<div class="wp-block-phenix-group px-tabs "><!-- wp:phenix/group {"isFlexbox":true,"className":"tabs-navigation documentation"} -->
+<div class="wp-block-phenix-group tabs-navigation documentation  flexbox"><!-- wp:phenix/button {"isLink":true,"label":"HTML","url":"#tab-5","typography":{"tx-uppercase":""},"style":{"background":{"type":"color","rotate":null,"value":"bg-gray"},"support":["enable-margin"]},"responsive":{"size":"small"}} -->
+<a class="wp-block-phenix-button btn gray small  normal" rel="noopener" href="#tab-5">HTML</a>
+<!-- /wp:phenix/button -->
+
+<!-- wp:phenix/button {"isLink":true,"label":"Javascript","url":"#tab-6","typography":{"tx-uppercase":""},"style":{"background":{"type":"color","rotate":null,"value":"bg-gray"},"support":["enable-margin"]},"responsive":{"size":"small"}} -->
+<a class="wp-block-phenix-button btn gray small  normal" rel="noopener" href="#tab-6">Javascript</a>
+<!-- /wp:phenix/button --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"className":"tabs-panels"} -->
+<div class="wp-block-phenix-group tabs-panels "><!-- wp:phenix/group {"id":"tab-5","className":"tab-panel"} -->
+<div class="wp-block-phenix-group tab-panel " id="tab-5"><!-- wp:code {"className":"language-html"} -->
+<pre class="wp-block-code language-html"><code>&lt;!-- Dropdown Wrapper -->
+&lt;div class="px-dropdown" data-position="bottom, end">
+    &lt;!-- Toggle Button -->
+    &lt;button class="px-toggle btn small secondary">
+        Bottom, End &lt;i class="ms-5 fas fa-plus fs-12">&lt;/i>
+    &lt;/button>
+    &lt;!-- Dropdown Target -->
+    &lt;ul class="px-dropdown-list reset-list bg-white fs-14 w-min-200">
+        &lt;li>&lt;a href="#">Dropdown Item No. 01&lt;/a>&lt;/li>
+        &lt;li>&lt;a href="#">Dropdown Item No. 02&lt;/a>&lt;/li>
+        &lt;li>&lt;a href="#">Dropdown Item No. 03&lt;/a>&lt;/li>
+        &lt;li>&lt;a href="#">Dropdown Item No. 04&lt;/a>&lt;/li>
+        &lt;li>&lt;a href="#">Dropdown Item No. 05&lt;/a>&lt;/li>
+    &lt;/ul>
+    &lt;!-- // Dropdown Target -->
+&lt;/div>
+&lt;!-- // Dropdown Wrapper --></code></pre>
+<!-- /wp:code --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"id":"tab-6","className":"tab-panel"} -->
+<div class="wp-block-phenix-group tab-panel " id="tab-6"><!-- wp:code {"className":"language-js"} -->
+<pre class="wp-block-code language-js"><code>//====> Dropdown Example &lt;====//
+Phenix('.px-dropdown').dropdown({
+    //====> Dropdown position &#91;Y => top || bottom, X => start || center || end]
+    position :  "bottom, end",
+});</code></pre>
+<!-- /wp:code --></div>
+<!-- /wp:phenix/group --></div>
+<!-- /wp:phenix/group --></div>
+<!-- /wp:phenix/group --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"metadata":{"categories":["elements","phenix"],"patternName":"core/block/1536","name":"Document Section"},"style":{"support":["enable-margin"],"mb":50}} -->
+<div class="wp-block-phenix-group mb-50 "><!-- wp:phenix/text {"type":"headline","tagName":"h2","content":"Options Table","typography":{"tx-uppercase":"tx-uppercase","size-md":"h1-md"},"style":{"support":["enable-margin"],"mb":20}} -->
+<h2 class="wp-block-phenix-text headline tx-uppercase h1-md mb-20">Options Table</h2>
+<!-- /wp:phenix/text -->
+
+<!-- wp:paragraph -->
+<p>in the table below you will find the javascript options for the <code>dropdown()</code> function of phenix.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:table {"hasFixedLayout":false,"className":"mb-30 docs-table"} -->
+<figure class="wp-block-table mb-30 docs-table"><table><thead><tr><th class="has-text-align-left" data-align="left">Option</th><th class="has-text-align-left" data-align="left">Description</th><th class="has-text-align-center" data-align="center">Default</th><th class="has-text-align-center" data-align="center">Data Type</th></tr></thead><tbody><tr><td class="has-text-align-left" data-align="left"><code>target</code></td><td class="has-text-align-left" data-align="left">Target to Toggle Show/Hide (add/remove) Class</td><td class="has-text-align-center" data-align="center"><code>.px-dropdown-list</code></td><td class="has-text-align-center" data-align="center">selector</td></tr><tr><td class="has-text-align-left" data-align="left"><code>toggle</code></td><td class="has-text-align-left" data-align="left">Toggle Button Class Name : px-toggle</td><td class="has-text-align-center" data-align="center"><code>.px-toggle</code></td><td class="has-text-align-center" data-align="center">selector</td></tr><tr><td class="has-text-align-left" data-align="left"><code>active</code></td><td class="has-text-align-left" data-align="left">Active Class Name : px-active</td><td class="has-text-align-center" data-align="center"><code>px-active</code></td><td class="has-text-align-center" data-align="center">string</td></tr><tr><td class="has-text-align-left" data-align="left"><code>exclude</code></td><td class="has-text-align-left" data-align="left"><em>Exclude from on Blank Click only <code>[CSS :not()... Selector]</code></em></td><td class="has-text-align-center" data-align="center"><code>any-links</code></td><td class="has-text-align-center" data-align="center">selectors</td></tr><tr><td class="has-text-align-left" data-align="left"><code>position</code></td><td class="has-text-align-left" data-align="left">the position of the target [top or bottom, start or end]</td><td class="has-text-align-center" data-align="center"><code>bottom, start</code></td><td class="has-text-align-center" data-align="center">string</td></tr><tr><td class="has-text-align-left" data-align="left"><code><code>effect</code></code></td><td class="has-text-align-left" data-align="left">Effect Options</td><td class="has-text-align-center" data-align="center"><code>none</code></td><td class="has-text-align-center" data-align="center">object</td></tr><tr><td class="has-text-align-left" data-align="left"><code>type</code></td><td class="has-text-align-left" data-align="left">Effect Type [fade, slide]</td><td class="has-text-align-center" data-align="center"><code><code>none</code></code></td><td class="has-text-align-center" data-align="center">string</td></tr><tr><td class="has-text-align-left" data-align="left"><code>duration</code></td><td class="has-text-align-left" data-align="left">Animation Speed in Millisecond</td><td class="has-text-align-center" data-align="center"><code>300</code></td><td class="has-text-align-center" data-align="center">number</td></tr><tr><td class="has-text-align-left" data-align="left"><code>delay</code></td><td class="has-text-align-left" data-align="left">Animation Delay in Millisecond</td><td class="has-text-align-center" data-align="center"><code>0</code></td><td class="has-text-align-center" data-align="center">number</td></tr><tr><td class="has-text-align-left" data-align="left"><code>display</code></td><td class="has-text-align-left" data-align="left">CSS Display Property</td><td class="has-text-align-center" data-align="center"><code>block</code></td><td class="has-text-align-center" data-align="center">string</td></tr></tbody></table><figcaption class="wp-element-caption">Drop-down Plugin Options Table.</figcaption></figure>
+<!-- /wp:table --></div>
+<!-- /wp:phenix/group -->

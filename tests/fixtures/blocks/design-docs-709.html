@@ -1,0 +1,489 @@
+<!-- wp:phenix/group {"metadata":{"categories":["phenix","single"],"patternName":"core/block/1118","name":"Document Section"},"style":{"support":["enable-margin"],"mb":50}} -->
+<div class="wp-block-phenix-group mb-50 "><!-- wp:phenix/text {"type":"headline","tagName":"h2","content":"DOM Effects","typography":{"tx-uppercase":"tx-uppercase","size-md":"h1-md"},"style":{"support":["enable-margin"],"mb":20}} -->
+<h2 class="wp-block-phenix-text headline tx-uppercase h1-md mb-20">DOM Effects</h2>
+<!-- /wp:phenix/text -->
+
+<!-- wp:phenix/text {"content":"Learn how to work around with Phenix DOM Effects JS/TypeScript source code to build fancy and interactive components, and create effects for your user interface like the show, hide, smooth scroll, spy-scroll, etc.","style":{"support":["enable-margin"],"mb":"","mt":"","ms":"","me":""}} -->
+<p class="wp-block-phenix-text paragraph">Learn how to work around with Phenix DOM Effects JS/TypeScript source code to build fancy and interactive components, and create effects for your user interface like the show, hide, smooth scroll, spy-scroll, etc.</p>
+<!-- /wp:phenix/text --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"metadata":{"categories":["phenix","single"],"patternName":"core/block/1118","name":"Document Section"},"style":{"support":["enable-margin"],"mb":50}} -->
+<div class="wp-block-phenix-group mb-50 "><!-- wp:phenix/text {"type":"headline","tagName":"h2","content":"Slide Effects","typography":{"tx-uppercase":"tx-uppercase","size-md":"h1-md"},"style":{"support":["enable-margin"],"mb":20}} -->
+<h2 class="wp-block-phenix-text headline tx-uppercase h1-md mb-20">Slide Effects</h2>
+<!-- /wp:phenix/text -->
+
+<!-- wp:phenix/text {"content":"with Phenix slide effects you can show and hide elements with animated sliding effects and there are three functions to do so.","style":{"support":["enable-margin"],"mb":"","mt":"","ms":"","me":""}} -->
+<p class="wp-block-phenix-text paragraph">with Phenix slide effects you can show and hide elements with animated sliding effects and there are three functions to do so.</p>
+<!-- /wp:phenix/text -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><code>slideUp(duration, delay)</code>&nbsp;to hide elements</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><code>slideDown(duration, delay, display)</code>&nbsp;to show elements</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><code>slideToggle(duration, delay, display)</code>&nbsp;to change between show/hide,</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:quote -->
+<blockquote class="wp-block-quote"><!-- wp:paragraph -->
+<p>the slide effects take two main parameters&nbsp;<code>duration</code>&nbsp;for the animation speed by milliseconds, and&nbsp;<code>delay</code>&nbsp;for delaying before the effect animation start, and only the show functionality supports the&nbsp;<code>display</code>&nbsp;the parameter which can make the element show with specific css display values like&nbsp;<code>flex</code>&nbsp;instead of&nbsp;<code>block</code>.</p>
+<!-- /wp:paragraph --></blockquote>
+<!-- /wp:quote -->
+
+<!-- wp:phenix/group {"metadata":{"name":"Tabs","categories":["elements","phenix","single"],"patternName":"core/block/1385"},"className":"px-tabs"} -->
+<div class="wp-block-phenix-group px-tabs "><!-- wp:phenix/group {"isFlexbox":true,"className":"tabs-navigation documentation"} -->
+<div class="wp-block-phenix-group tabs-navigation documentation  flexbox"><!-- wp:phenix/button {"isLink":true,"label":"slideUp","url":"#tab-1","typography":{"tx-uppercase":""},"style":{"background":{"type":"color","rotate":null,"value":"bg-gray"},"support":["enable-margin"]},"responsive":{"size":"small"}} -->
+<a class="wp-block-phenix-button btn gray small  normal" rel="noopener" href="#tab-1">slideUp</a>
+<!-- /wp:phenix/button -->
+
+<!-- wp:phenix/button {"isLink":true,"label":"slideDown","url":"#tab-2","typography":{"tx-uppercase":""},"style":{"background":{"type":"color","rotate":null,"value":"bg-gray"},"support":["enable-margin"]},"responsive":{"size":"small"}} -->
+<a class="wp-block-phenix-button btn gray small  normal" rel="noopener" href="#tab-2">slideDown</a>
+<!-- /wp:phenix/button -->
+
+<!-- wp:phenix/button {"isLink":true,"label":"slideToggle","url":"#tab-3","typography":{"tx-uppercase":""},"style":{"background":{"type":"color","rotate":null,"value":"bg-gray"},"support":["enable-margin"]},"responsive":{"size":"small"}} -->
+<a class="wp-block-phenix-button btn gray small  normal" rel="noopener" href="#tab-3">slideToggle</a>
+<!-- /wp:phenix/button --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"className":"tabs-panels"} -->
+<div class="wp-block-phenix-group tabs-panels "><!-- wp:phenix/group {"id":"tab-1","className":"tab-panel"} -->
+<div class="wp-block-phenix-group tab-panel " id="tab-1"><!-- wp:code {"className":"language-js"} -->
+<pre class="wp-block-code language-js"><code>//====&gt; Hide .targets with Sliding Effect &lt;====//
+Phenix('.targets').slideUp();
+
+//====&gt; Hide .targets with Sliding Effect &lt;====//
+Phenix('.targets').slideUp(700, 0);</code></pre>
+<!-- /wp:code --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"id":"tab-2","className":"tab-panel"} -->
+<div class="wp-block-phenix-group tab-panel " id="tab-2"><!-- wp:code {"className":"language-js"} -->
+<pre class="wp-block-code language-js"><code>//====&gt; Show .targets with Sliding Effect &lt;====//
+Phenix('.targets').slideDown();
+
+//====&gt; Show .targets with Sliding Effect &lt;====//
+Phenix('.targets').slideDown(700, 0, 'inline-block');</code></pre>
+<!-- /wp:code --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"id":"tab-3","className":"tab-panel"} -->
+<div class="wp-block-phenix-group tab-panel " id="tab-3"><!-- wp:code {"className":"language-js"} -->
+<pre class="wp-block-code language-js"><code>//====&gt; Show/Hide .targets with Sliding Effect &lt;====//
+Phenix('.targets').slideToggle();
+
+//====&gt; Show/Hide .targets with Sliding Effect &lt;====//
+Phenix('.targets').slideToggle(700, 0, 'inline-block');</code></pre>
+<!-- /wp:code --></div>
+<!-- /wp:phenix/group --></div>
+<!-- /wp:phenix/group --></div>
+<!-- /wp:phenix/group --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"metadata":{"categories":["phenix","single"],"patternName":"core/block/1118","name":"Document Section"},"style":{"support":["enable-margin"],"mb":50}} -->
+<div class="wp-block-phenix-group mb-50 "><!-- wp:phenix/text {"type":"headline","tagName":"h2","content":"Fade Effects","typography":{"tx-uppercase":"tx-uppercase","size-md":"h1-md"},"style":{"support":["enable-margin"],"mb":20}} -->
+<h2 class="wp-block-phenix-text headline tx-uppercase h1-md mb-20">Fade Effects</h2>
+<!-- /wp:phenix/text -->
+
+<!-- wp:phenix/text {"content":"with Phenix fade effects you can show and hide elements with animated fading effect and there are three functions to do so,","style":{"support":["enable-margin"],"mb":"","mt":"","ms":"","me":""}} -->
+<p class="wp-block-phenix-text paragraph">with Phenix fade effects you can show and hide elements with animated fading effect and there are three functions to do so,</p>
+<!-- /wp:phenix/text -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><code>fadeOut(duration, delay)</code>&nbsp;to hide elements</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><code>fadeIn(duration, delay, display)</code>&nbsp;to show elements</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><code>fadeToggle(duration, delay, display)</code>&nbsp;to change between show/hide,</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>the fade effects take two main parameters&nbsp;<code>duration</code>&nbsp;for the animation speed by milliseconds, and&nbsp;<code>delay</code>&nbsp;for delaying before the effect animation start, and only the show functionality supports the&nbsp;<code>display</code>&nbsp;the parameter which can make the element show with specific css display values like&nbsp;<code>flex</code>&nbsp;instead of&nbsp;<code>block</code>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:phenix/group {"metadata":{"name":"Tabs","categories":["elements","phenix","single"],"patternName":"core/block/1385"},"className":"px-tabs"} -->
+<div class="wp-block-phenix-group px-tabs "><!-- wp:phenix/group {"isFlexbox":true,"className":"tabs-navigation documentation"} -->
+<div class="wp-block-phenix-group tabs-navigation documentation  flexbox"><!-- wp:phenix/button {"isLink":true,"label":"fadeOut","url":"#tab-4","typography":{"tx-uppercase":""},"style":{"background":{"type":"color","rotate":null,"value":"bg-gray"},"support":["enable-margin"]},"responsive":{"size":"small"}} -->
+<a class="wp-block-phenix-button btn gray small  normal" rel="noopener" href="#tab-4">fadeOut</a>
+<!-- /wp:phenix/button -->
+
+<!-- wp:phenix/button {"isLink":true,"label":"fadeIn","url":"#tab-5","typography":{"tx-uppercase":""},"style":{"background":{"type":"color","rotate":null,"value":"bg-gray"},"support":["enable-margin"]},"responsive":{"size":"small"}} -->
+<a class="wp-block-phenix-button btn gray small  normal" rel="noopener" href="#tab-5">fadeIn</a>
+<!-- /wp:phenix/button -->
+
+<!-- wp:phenix/button {"isLink":true,"label":"fadeToggle","url":"#tab-6","typography":{"tx-uppercase":""},"style":{"background":{"type":"color","rotate":null,"value":"bg-gray"},"support":["enable-margin"]},"responsive":{"size":"small"}} -->
+<a class="wp-block-phenix-button btn gray small  normal" rel="noopener" href="#tab-6">fadeToggle</a>
+<!-- /wp:phenix/button --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"className":"tabs-panels"} -->
+<div class="wp-block-phenix-group tabs-panels "><!-- wp:phenix/group {"id":"tab-4","className":"tab-panel"} -->
+<div class="wp-block-phenix-group tab-panel " id="tab-4"><!-- wp:code {"className":"language-js"} -->
+<pre class="wp-block-code language-js"><code>//====&gt; Hide .targets with Fading Effect &lt;====//
+Phenix('.targets').fadeOut();
+
+//====&gt; Hide .targets with Fading Effect &lt;====//
+Phenix('.targets').fadeOut(700, 0);</code></pre>
+<!-- /wp:code --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"id":"tab-5","className":"tab-panel"} -->
+<div class="wp-block-phenix-group tab-panel " id="tab-5"><!-- wp:code {"className":"language-js"} -->
+<pre class="wp-block-code language-js"><code>//====&gt; Show .targets with Fading Effect &lt;====//
+Phenix('.targets').fadeIn();
+
+//====&gt; Show .targets with Fading Effect &lt;====//
+Phenix('.targets').fadeIn(700, 0, 'inline-block');</code></pre>
+<!-- /wp:code --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"id":"tab-6","className":"tab-panel"} -->
+<div class="wp-block-phenix-group tab-panel " id="tab-6"><!-- wp:code {"className":"language-js"} -->
+<pre class="wp-block-code language-js"><code>//====&gt; Show/Hide .targets with Fading Effect &lt;====//
+Phenix('.targets').fadeToggle();
+
+//====&gt; Show/Hide .targets with Fading Effect &lt;====//
+Phenix('.targets').fadeToggle(700, 0, 'inline-block');</code></pre>
+<!-- /wp:code --></div>
+<!-- /wp:phenix/group --></div>
+<!-- /wp:phenix/group --></div>
+<!-- /wp:phenix/group --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"metadata":{"categories":["phenix","single"],"patternName":"core/block/1118","name":"Document Section"},"style":{"support":["enable-margin"],"mb":50}} -->
+<div class="wp-block-phenix-group mb-50 "><!-- wp:phenix/text {"type":"headline","tagName":"h2","content":"Effects Examples","typography":{"tx-uppercase":"tx-uppercase","size-md":"h1-md"},"style":{"support":["enable-margin"],"mb":20}} -->
+<h2 class="wp-block-phenix-text headline tx-uppercase h1-md mb-20">Effects Examples</h2>
+<!-- /wp:phenix/text -->
+
+<!-- wp:phenix/text {"content":"in the examples below you will find a live demo of the fade and slide effects.","style":{"support":["enable-margin"],"mb":"","mt":"","ms":"","me":""}} -->
+<p class="wp-block-phenix-text paragraph">in the examples below you will find a live demo of the fade and slide effects.</p>
+<!-- /wp:phenix/text -->
+
+<!-- wp:phenix/custom-code {"code":"\u003cdiv class=\u0022row gpy-30\u0022\u003e\n    \u003cdiv class=\u0022col-12 col-md-6\u0022\u003e\n        \u003c!\u002d\u002d Sliding \u002d\u002d\u003e\n        \u003cdiv class=\u0022sliding-example pd-20 bg-revert-05 border-1 border-solid border-revert-15\u0022\u003e\n            \u003c!\u002d\u002d Buttons \u002d\u002d\u003e\n            \u003ca href=\u0022#\u0022 class=\u0022slide-btn btn dark radius-sm me-10 small\u0022 data-effect=\u0022hide\u0022\u003eslideUp\u003c/a\u003e\n            \u003ca href=\u0022#\u0022 class=\u0022slide-btn btn dark radius-sm me-10 small\u0022 data-effect=\u0022show\u0022\u003eslideDown\u003c/a\u003e\n            \u003ca href=\u0022#\u0022 class=\u0022slide-btn btn dark radius-sm me-10 small\u0022 data-effect=\u0022toggle\u0022\u003eslideToggle\u003c/a\u003e\n            \u003c!\u002d\u002d Box \u002d\u002d\u003e\n            \u003cdiv class=\u0022the-box bg-revert-10 border-1 border-solid border-revert-15 pdy-50 pdx-30 tx-align-center mt-15 radius-sm\u0022\u003eEmpty Box for Testing\u003c/div\u003e\n        \u003c/div\u003e\n        \u003c!\u002d\u002d // Sliding \u002d\u002d\u003e\n    \u003c/div\u003e\n    \u003cdiv class=\u0022col-12 col-md-6\u0022\u003e\n        \u003c!\u002d\u002d Fading \u002d\u002d\u003e\n        \u003cdiv class=\u0022fading-example pd-20 bg-revert-05 border-1 border-solid border-revert-15\u0022\u003e\n            \u003c!\u002d\u002d Buttons \u002d\u002d\u003e\n            \u003ca href=\u0022#\u0022 class=\u0022fade-btn btn dark radius-sm me-10 small\u0022 data-effect=\u0022hide\u0022\u003efadeOut\u003c/a\u003e\n            \u003ca href=\u0022#\u0022 class=\u0022fade-btn btn dark radius-sm me-10 small\u0022 data-effect=\u0022show\u0022\u003efadeIn\u003c/a\u003e\n            \u003ca href=\u0022#\u0022 class=\u0022fade-btn btn dark radius-sm me-10 small\u0022 data-effect=\u0022toggle\u0022\u003efadeToggle\u003c/a\u003e\n            \u003c!\u002d\u002d Box \u002d\u002d\u003e\n            \u003cdiv class=\u0022the-box bg-revert-10 border-1 border-solid border-revert-15 pdy-50 pdx-30 tx-align-center mt-15 radius-sm\u0022\u003eEmpty Box for Testing\u003c/div\u003e\n        \u003c/div\u003e\n        \u003c!\u002d\u002d // Fading \u002d\u002d\u003e\n    \u003c/div\u003e\n\u003c/div\u003e\n"} /-->
+
+<!-- wp:phenix/custom-code {"type":"javascript","code":"//====\u003e Sliding Example \u003c====//\nPhenix('.sliding-example .slide-btn').on('click', click =\u003e {\n    //====\u003e Prevent Default \u003c====//\n    click.preventDefault();\n    //====\u003e Effect Data \u003c====//\n    let thisButton = click.target,\n        effectType = thisButton.getAttribute('data-effect'),\n        effectTarget = Phenix(thisButton).next('.the-box');\n    //====\u003e Apply Effect \u003c====//\n    if (effectType == 'hide') Phenix(effectTarget).slideUp();\n    else if (effectType == 'show') Phenix(effectTarget).slideDown();\n    else if (effectType == 'toggle') Phenix(effectTarget).slideToggle();\n});\n\n//====\u003e Fading Example \u003c====//\nPhenix('.fading-example .fade-btn').on('click', click =\u003e {\n    //====\u003e Prevent Default \u003c====//\n    click.preventDefault();\n    //====\u003e Effect Data \u003c====//\n    let thisButton = click.target,\n        effectType = thisButton.getAttribute('data-effect'),\n        effectTarget = Phenix(thisButton).next('.the-box');\n    //====\u003e Apply Effect \u003c====//\n    if (effectType == 'hide') Phenix(effectTarget).fadeOut();\n    else if (effectType == 'show') Phenix(effectTarget).fadeIn();\n    else if (effectType == 'toggle') Phenix(effectTarget).fadeToggle();\n});"} /-->
+
+<!-- wp:table -->
+<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><th>Option</th><th>Description</th><th>Default</th><th>Data Type</th></tr></thead><tbody><tr><td>duration</td><td>Animation Speed by Milliseconds</td><td>300</td><td>Number</td></tr><tr><td>delay</td><td>Animation Delay by Milliseconds</td><td>none</td><td>Number</td></tr><tr><td>display</td><td>Display CSS property value</td><td>block</td><td>String</td></tr></tbody></table></figure>
+<!-- /wp:table -->
+
+<!-- wp:phenix/group {"metadata":{"name":"Tabs","categories":["elements","phenix","single"],"patternName":"core/block/1385"},"className":"px-tabs"} -->
+<div class="wp-block-phenix-group px-tabs "><!-- wp:phenix/group {"isFlexbox":true,"className":"tabs-navigation documentation"} -->
+<div class="wp-block-phenix-group tabs-navigation documentation  flexbox"><!-- wp:phenix/button {"isLink":true,"label":"HTML","url":"#tab-7","typography":{"tx-uppercase":""},"style":{"background":{"type":"color","rotate":null,"value":"bg-gray"},"support":["enable-margin"]},"responsive":{"size":"small"}} -->
+<a class="wp-block-phenix-button btn gray small  normal" rel="noopener" href="#tab-7">HTML</a>
+<!-- /wp:phenix/button -->
+
+<!-- wp:phenix/button {"isLink":true,"label":"Javascript","url":"#tab-8","typography":{"tx-uppercase":""},"style":{"background":{"type":"color","rotate":null,"value":"bg-gray"},"support":["enable-margin"]},"responsive":{"size":"small"}} -->
+<a class="wp-block-phenix-button btn gray small  normal" rel="noopener" href="#tab-8">Javascript</a>
+<!-- /wp:phenix/button --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"className":"tabs-panels"} -->
+<div class="wp-block-phenix-group tabs-panels "><!-- wp:phenix/group {"id":"tab-7","className":"tab-panel"} -->
+<div class="wp-block-phenix-group tab-panel " id="tab-7"><!-- wp:code {"className":"language-html"} -->
+<pre class="wp-block-code language-html"><code>&lt;div class="row gpy-30">
+    &lt;div class="col-12 col-md-6">
+        &lt;!-- Sliding -->
+        &lt;div class="sliding-example pd-20 bg-revert-05 border-1 border-solid border-revert-15">
+            &lt;!-- Buttons -->
+            &lt;a href="#" class="slide-btn btn dark radius-sm me-10 small" data-effect="hide">slideUp&lt;/a>
+            &lt;a href="#" class="slide-btn btn dark radius-sm me-10 small" data-effect="show">slideDown&lt;/a>
+            &lt;a href="#" class="slide-btn btn dark radius-sm me-10 small" data-effect="toggle">slideToggle&lt;/a>
+            &lt;!-- Box -->
+            &lt;div class="the-box bg-revert-10 border-1 border-solid border-revert-15 pdy-50 pdx-30 tx-align-center mt-15 radius-sm">Empty Box for Testing&lt;/div>
+        &lt;/div>
+        &lt;!-- // Sliding -->
+    &lt;/div>
+    &lt;div class="col-12 col-md-6">
+        &lt;!-- Fading -->
+        &lt;div class="fading-example pd-20 bg-revert-05 border-1 border-solid border-revert-15">
+            &lt;!-- Buttons -->
+            &lt;a href="#" class="fade-btn btn dark radius-sm me-10 small" data-effect="hide">fadeOut&lt;/a>
+            &lt;a href="#" class="fade-btn btn dark radius-sm me-10 small" data-effect="show">fadeIn&lt;/a>
+            &lt;a href="#" class="fade-btn btn dark radius-sm me-10 small" data-effect="toggle">fadeToggle&lt;/a>
+            &lt;!-- Box -->
+            &lt;div class="the-box bg-revert-10 border-1 border-solid border-revert-15 pdy-50 pdx-30 tx-align-center mt-15 radius-sm">Empty Box for Testing&lt;/div>
+        &lt;/div>
+        &lt;!-- // Fading -->
+    &lt;/div>
+&lt;/div>
+</code></pre>
+<!-- /wp:code --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"id":"tab-8","className":"tab-panel"} -->
+<div class="wp-block-phenix-group tab-panel " id="tab-8"><!-- wp:code {"className":"language-js"} -->
+<pre class="wp-block-code language-js"><code>//====&gt; Sliding Example &lt;====//
+Phenix('.sliding-example .slide-btn').on('click', click =&gt; {
+    //====&gt; Prevent Default &lt;====//
+    click.preventDefault();
+    //====&gt; Effect Data &lt;====//
+    let thisButton = click.target,
+        effectType = thisButton.getAttribute('data-effect'),
+        effectTarget = Phenix(thisButton).next('.the-box');
+    //====&gt; Apply Effect &lt;====//
+    if (effectType == 'hide') Phenix(effectTarget).slideUp();
+    else if (effectType == 'show') Phenix(effectTarget).slideDown();
+    else if (effectType == 'toggle') Phenix(effectTarget).slideToggle();
+});
+
+//====&gt; Fading Example &lt;====//
+Phenix('.fading-example .fade-btn').on('click', click =&gt; {
+    //====&gt; Prevent Default &lt;====//
+    click.preventDefault();
+    //====&gt; Effect Data &lt;====//
+    let thisButton = click.target,
+        effectType = thisButton.getAttribute('data-effect'),
+        effectTarget = Phenix(thisButton).next('.the-box');
+    //====&gt; Apply Effect &lt;====//
+    if (effectType == 'hide') Phenix(effectTarget).fadeOut();
+    else if (effectType == 'show') Phenix(effectTarget).fadeIn();
+    else if (effectType == 'toggle') Phenix(effectTarget).fadeToggle();
+});</code></pre>
+<!-- /wp:code --></div>
+<!-- /wp:phenix/group --></div>
+<!-- /wp:phenix/group --></div>
+<!-- /wp:phenix/group --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"metadata":{"categories":["phenix","single"],"patternName":"core/block/1118","name":"Document Section"},"style":{"support":["enable-margin"],"mb":50}} -->
+<div class="wp-block-phenix-group mb-50 "><!-- wp:phenix/text {"type":"headline","tagName":"h2","content":"Smooth Scroll","typography":{"tx-uppercase":"tx-uppercase","size-md":"h1-md"},"style":{"support":["enable-margin"],"mb":20}} -->
+<h2 class="wp-block-phenix-text headline tx-uppercase h1-md mb-20">Smooth Scroll</h2>
+<!-- /wp:phenix/text -->
+
+<!-- wp:phenix/text {"content":"Phenix has a simple function to make the scroll act smoothly animated to the target with clickable links usually, .smothScroll(options), and it comes with a collection of handy options to make the scroll goes after the target start position or before it, etc, you can learn how to use it from the examples below.","style":{"support":["enable-margin"],"mb":"","mt":"","ms":"","me":""}} -->
+<p class="wp-block-phenix-text paragraph">Phenix has a simple function to make the scroll act smoothly animated to the target with clickable links usually, .smothScroll(options), and it comes with a collection of handy options to make the scroll goes after the target start position or before it, etc, you can learn how to use it from the examples below.</p>
+<!-- /wp:phenix/text -->
+
+<!-- wp:phenix/text {"content":"!important: you can’t use offset and into with each other, you can only increase or decrease the target position."} -->
+<p class="wp-block-phenix-text paragraph">!important: you can’t use offset and into with each other, you can only increase or decrease the target position.</p>
+<!-- /wp:phenix/text -->
+
+<!-- wp:table -->
+<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><th>Option</th><th>Description</th><th>Default</th><th>Data Type</th></tr></thead><tbody><tr><td><strong>target</strong></td><td>Target to Scroll to</td><td>none</td><td>Selector</td></tr><tr><td><strong>duration</strong></td><td>Scroll Animation Speed by Milliseconds</td><td><code><strong>700</strong></code></td><td>Number</td></tr><tr><td><strong>into</strong></td><td>Increase Target Position by [Number]</td><td>none</td><td>Number</td></tr><tr><td><strong>offset</strong></td><td>Decrease Target Position by [Number]</td><td>none</td><td>Number</td></tr></tbody></table></figure>
+<!-- /wp:table -->
+
+<!-- wp:phenix/group {"metadata":{"name":"Tabs","categories":["elements","phenix","single"],"patternName":"core/block/1385"},"className":"px-tabs"} -->
+<div class="wp-block-phenix-group px-tabs "><!-- wp:phenix/group {"isFlexbox":true,"className":"tabs-navigation documentation"} -->
+<div class="wp-block-phenix-group tabs-navigation documentation  flexbox"><!-- wp:phenix/button {"isLink":true,"label":"HTML","url":"#tab-9","typography":{"tx-uppercase":""},"style":{"background":{"type":"color","rotate":null,"value":"bg-gray"},"support":["enable-margin"]},"responsive":{"size":"small"}} -->
+<a class="wp-block-phenix-button btn gray small  normal" rel="noopener" href="#tab-9">HTML</a>
+<!-- /wp:phenix/button -->
+
+<!-- wp:phenix/button {"isLink":true,"label":"Javascript","url":"#tab-10","typography":{"tx-uppercase":""},"style":{"background":{"type":"color","rotate":null,"value":"bg-gray"},"support":["enable-margin"]},"responsive":{"size":"small"}} -->
+<a class="wp-block-phenix-button btn gray small  normal" rel="noopener" href="#tab-10">Javascript</a>
+<!-- /wp:phenix/button --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"className":"tabs-panels"} -->
+<div class="wp-block-phenix-group tabs-panels "><!-- wp:phenix/group {"id":"tab-9","className":"tab-panel"} -->
+<div class="wp-block-phenix-group tab-panel " id="tab-9"><!-- wp:code {"className":"language-html"} -->
+<pre class="wp-block-code language-html"><code>&lt;!-- Scroll Button &#91;Trigger] as Link --&gt;
+&lt;a href="#target-id" class="scroll-trigger"&gt;Scroll to .the-box&lt;/a&gt;
+
+&lt;!-- Scroll Button &#91;Trigger] as Button --&gt;
+&lt;button data-target="#target-id" class="scroll-trigger"&gt;Scroll to .the-box&lt;/button&gt;
+
+&lt;!-- Trigger inline Options --&gt;
+&lt;button data-duration="700" data-offset="0" data-into="0"&gt;...&lt;/button&gt;
+
+&lt;!-- Scroll Target --&gt;
+&lt;div id="target-id" class="the-box"&gt;....&lt;/div&gt;</code></pre>
+<!-- /wp:code --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"id":"tab-10","className":"tab-panel"} -->
+<div class="wp-block-phenix-group tab-panel " id="tab-10"><!-- wp:code {"className":"language-js"} -->
+<pre class="wp-block-code language-js"><code>//====&gt; Create Smooth Scroll Effect to Triggers Elements &lt;====//
+Phenix('.scroll-trigger').smothScroll();
+
+//====&gt; Create Smooth Scroll Effect to Triggers Elements &lt;====//
+Phenix('.scroll-trigger').smothScroll({
+    target : "#target-id",
+    duration : 700,
+    offset : 0,
+    into : 0
+});</code></pre>
+<!-- /wp:code --></div>
+<!-- /wp:phenix/group --></div>
+<!-- /wp:phenix/group --></div>
+<!-- /wp:phenix/group --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"metadata":{"categories":["phenix","single"],"patternName":"core/block/1118","name":"Document Section"},"style":{"support":["enable-margin"],"mb":50}} -->
+<div class="wp-block-phenix-group mb-50 "><!-- wp:phenix/text {"type":"headline","tagName":"h2","content":"Scrollspy","typography":{"tx-uppercase":"tx-uppercase","size-md":"h1-md"},"style":{"support":["enable-margin"],"mb":20}} -->
+<h2 class="wp-block-phenix-text headline tx-uppercase h1-md mb-20">Scrollspy</h2>
+<!-- /wp:phenix/text -->
+
+<!-- wp:phenix/text {"content":"with Phenix .scrollspy() you can create a scroll tracker to tell you where you are on the page while scrolling through the document you can see a live demo example of it on this documentation Sidebar [Table of Content], and you can learn how to build one from the example below.","style":{"support":["enable-margin"],"mb":"","mt":"","ms":"","me":""}} -->
+<p class="wp-block-phenix-text paragraph">with Phenix .scrollspy() you can create a scroll tracker to tell you where you are on the page while scrolling through the document you can see a live demo example of it on this documentation Sidebar [Table of Content], and you can learn how to build one from the example below.</p>
+<!-- /wp:phenix/text -->
+
+<!-- wp:phenix/text {"content":"!important: you can’t use offset and into with each other, you can only increase or decrease the target position.","style":{"support":["enable-margin"],"mb":"","mt":"","ms":"","me":""}} -->
+<p class="wp-block-phenix-text paragraph">!important: you can’t use offset and into with each other, you can only increase or decrease the target position.</p>
+<!-- /wp:phenix/text -->
+
+<!-- wp:table -->
+<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><th>Option</th><th>Description</th><th>Default</th><th>Data Type</th></tr></thead><tbody><tr><td><strong>active</strong></td><td>activation class name for the tracker and its targets</td><td><code><strong>phenix-active</strong></code></td><td>string</td></tr><tr><td><strong>flow</strong></td><td>scroll flow direction it can be <code>start</code> or <code>end</code> or <code>both</code></td><td><code><strong>both</strong></code></td><td>string</td></tr><tr><td><strong>into</strong></td><td>increase target Position by [Number]</td><td>none</td><td>Number</td></tr><tr><td><strong>offset</strong></td><td>decrease target Position by [Number]</td><td>none</td><td>Number</td></tr></tbody></table></figure>
+<!-- /wp:table -->
+
+<!-- wp:phenix/group {"metadata":{"name":"Tabs","categories":["elements","phenix","single"],"patternName":"core/block/1385"},"className":"px-tabs"} -->
+<div class="wp-block-phenix-group px-tabs "><!-- wp:phenix/group {"isFlexbox":true,"className":"tabs-navigation documentation"} -->
+<div class="wp-block-phenix-group tabs-navigation documentation  flexbox"><!-- wp:phenix/button {"isLink":true,"label":"HTML","url":"#tab-11","typography":{"tx-uppercase":""},"style":{"background":{"type":"color","rotate":null,"value":"bg-gray"},"support":["enable-margin"]},"responsive":{"size":"small"}} -->
+<a class="wp-block-phenix-button btn gray small  normal" rel="noopener" href="#tab-11">HTML</a>
+<!-- /wp:phenix/button -->
+
+<!-- wp:phenix/button {"isLink":true,"label":"Javascript","url":"#tab-12","typography":{"tx-uppercase":""},"style":{"background":{"type":"color","rotate":null,"value":"bg-gray"},"support":["enable-margin"]},"responsive":{"size":"small"}} -->
+<a class="wp-block-phenix-button btn gray small  normal" rel="noopener" href="#tab-12">Javascript</a>
+<!-- /wp:phenix/button --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"className":"tabs-panels"} -->
+<div class="wp-block-phenix-group tabs-panels "><!-- wp:phenix/group {"id":"tab-11","className":"tab-panel"} -->
+<div class="wp-block-phenix-group tab-panel " id="tab-11"><!-- wp:code {"className":"language-html"} -->
+<pre class="wp-block-code language-html"><code>&lt;!-- ScrollSpy Tracker -->
+&lt;ul class="scroll-tracker">
+    &lt;li>&lt;a href="#target-id">...&lt;/a>&lt;/li>
+    &lt;li>&lt;a href="#target-id-2">...&lt;/a>&lt;/li>
+    &lt;li>&lt;a href="#target-id-3">...&lt;/a>&lt;/li>
+&lt;/ul>
+&lt;!-- // ScrollSpy Tracker -->
+
+&lt;!-- Tracked Content -->
+&lt;div id="target-id">&lt;/div>
+&lt;!-- Tracked Content -->
+&lt;div id="target-id-2">&lt;/div>
+&lt;!-- Tracked Content -->
+&lt;div id="target-id-3">&lt;/div>
+....</code></pre>
+<!-- /wp:code --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"id":"tab-12","className":"tab-panel"} -->
+<div class="wp-block-phenix-group tab-panel " id="tab-12"><!-- wp:code {"className":"language-js"} -->
+<pre class="wp-block-code language-js"><code>//====> Create SpayScroll Tracker &lt;====//
+Phenix('.scroll-tracker').scrollSpy();
+
+//====> Create SpayScroll Tracker &lt;====//
+Phenix('.scroll-tracker').scrollSpy({
+    active: "phenix-active",
+    flow  : 'both',
+    offset: 0,
+    into  : 0
+});</code></pre>
+<!-- /wp:code --></div>
+<!-- /wp:phenix/group --></div>
+<!-- /wp:phenix/group --></div>
+<!-- /wp:phenix/group --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"metadata":{"categories":["phenix","single"],"patternName":"core/block/1118","name":"Document Section"},"style":{"support":["enable-margin"],"mb":50}} -->
+<div class="wp-block-phenix-group mb-50 "><!-- wp:phenix/text {"type":"headline","tagName":"h2","content":"Sticky Elements","typography":{"tx-uppercase":"tx-uppercase","size-md":"h1-md"},"style":{"support":["enable-margin"],"mb":20}} -->
+<h2 class="wp-block-phenix-text headline tx-uppercase h1-md mb-20">Sticky Elements</h2>
+<!-- /wp:phenix/text -->
+
+<!-- wp:phenix/text {"content":"with Phenix .sticky() you can create sticky elements by toggling the class name .is-sticky while you’re scrolling through the document like the header and both sidebars on this documentation, and it uses the css position: sticky with support for position: fixed for the browsers and elements that don’t support sticky positions like tables","style":{"support":["enable-margin"],"mb":"","mt":"","ms":"","me":""}} -->
+<p class="wp-block-phenix-text paragraph">with Phenix .sticky() you can create sticky elements by toggling the class name .is-sticky while you’re scrolling through the document like the header and both sidebars on this documentation, and it uses the css position: sticky with support for position: fixed for the browsers and elements that don’t support sticky positions like tables</p>
+<!-- /wp:phenix/text -->
+
+<!-- wp:phenix/text {"content":"!important: you can’t use offset and into with each other, you can only increase or decrease the target position.","style":{"support":["enable-margin"],"mb":"","mt":"","ms":"","me":""}} -->
+<p class="wp-block-phenix-text paragraph">!important: you can’t use offset and into with each other, you can only increase or decrease the target position.</p>
+<!-- /wp:phenix/text -->
+
+<!-- wp:table -->
+<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><th>Option</th><th>Description</th><th>Default</th><th>Data Type</th></tr></thead><tbody><tr><td><strong>active</strong></td><td>activation class name for the sticky elements</td><td><code><strong>is-sticky</strong></code></td><td>string</td></tr><tr><td><strong>type</strong></td><td>position type for the element <strong>[fixed, sticky]</strong></td><td><code><strong>sticky</strong></code></td><td>string</td></tr><tr><td><strong>flow</strong></td><td>scroll flow direction it can be <code>x</code> or <code>y</code></td><td><code><strong>y</strong></code></td><td>string</td></tr><tr><td><strong>into</strong></td><td>increase target Position by [Number]</td><td>none</td><td>Number</td></tr><tr><td><strong>offset</strong></td><td>decrease target Position by [Number]</td><td>none</td><td>Number</td></tr></tbody></table></figure>
+<!-- /wp:table -->
+
+<!-- wp:code {"className":"language-js"} -->
+<pre class="wp-block-code language-js"><code>//====> Create Sticky Element &lt;====//
+Phenix('.targets').sticky();
+
+//====> Create Sticky Element Options &lt;====//
+Phenix('.targets').sticky({
+    type   : "sticky",
+    active : "is-sticky",
+    flow   : 'y',
+    offset : 0,
+    into   : 0
+});</code></pre>
+<!-- /wp:code --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"metadata":{"categories":["phenix","single"],"patternName":"core/block/1118","name":"Document Section"},"style":{"support":["enable-margin"],"mb":50}} -->
+<div class="wp-block-phenix-group mb-50 "><!-- wp:phenix/text {"type":"headline","tagName":"h2","content":"Animated Counter","typography":{"tx-uppercase":"tx-uppercase","size-md":"h1-md"},"style":{"support":["enable-margin"],"mb":20}} -->
+<h2 class="wp-block-phenix-text headline tx-uppercase h1-md mb-20">Animated Counter</h2>
+<!-- /wp:phenix/text -->
+
+<!-- wp:phenix/text {"content":"with Phenix .counter(options) you can animate counting of a number increases or decrease step by step to make a nice animated number counter, you can simply run the function on any element that holds a number as its content and it will work just fine, if you need more advanced options you can look at the options table below.","style":{"support":["enable-margin"],"mb":"","mt":"","ms":"","me":""}} -->
+<p class="wp-block-phenix-text paragraph">with Phenix .counter(options) you can animate counting of a number increases or decrease step by step to make a nice animated number counter, you can simply run the function on any element that holds a number as its content and it will work just fine, if you need more advanced options you can look at the options table below.</p>
+<!-- /wp:phenix/text -->
+
+<!-- wp:phenix/custom-code {"code":"\u003cdiv class=\u0022row gpy-30\u0022\u003e\n    \u003cdiv class=\u0022col-12 col-md-6\u0022\u003e\n        \u003cdiv class=\u0022counter-example pd-20 bg-revert-05 border-1 border-solid border-revert-15\u0022\u003e\n            \u003c!\u002d\u002d Count Up \u002d\u002d\u003e\n            \u003ca href=\u0022#\u0022 class=\u0022ex-btn count-up btn dark radius-sm me-10 small\u0022\u003eCount Up\u003c/a\u003e\n            \u003cdiv class=\u0022the-box h2 bg-revert-10 border-1 border-solid border-revert-15 pdy-50 pdx-30 tx-align-center mt-15 radius-sm\u0022 data-value=\u0022900000\u0022\u003e0\u003c/div\u003e\n        \u003c/div\u003e\n    \u003c/div\u003e\n    \u003cdiv class=\u0022col-12 col-md-6\u0022\u003e\n        \u003cdiv class=\u0022counter-example pd-20 bg-revert-05 border-1 border-solid border-revert-15\u0022\u003e\n            \u003c!\u002d\u002d Count Down \u002d\u002d\u003e\n            \u003ca href=\u0022#\u0022 class=\u0022ex-btn count-down btn dark radius-sm me-10 small\u0022\u003eCount Down\u003c/a\u003e\n            \u003cdiv class=\u0022the-box h2 bg-revert-10 border-1 border-solid border-revert-15 pdy-50 pdx-30 tx-align-center mt-15 radius-sm\u0022\u003e900000\u003c/div\u003e\n        \u003c/div\u003e\n    \u003c/div\u003e\n\u003c/div\u003e"} /-->
+
+<!-- wp:phenix/custom-code {"type":"javascript","code":"//====\u003e Counter Example \u003c====//\nPhenix('.counter-example .ex-btn').on('click', click =\u003e {\n    //====\u003e Prevent Default \u003c====//\n    click.preventDefault();\n    //====\u003e Effect Data \u003c====//\n    let thisButton = click.target,\n        effectTarget = Phenix(thisButton).next('.the-box');\n    //====\u003e Apply Effect \u003c====//\n    if (thisButton.matches('.count-up')) Phenix(effectTarget).counter();\n    else if (thisButton.matches('.count-down')) Phenix(effectTarget).counter({reverse: true});\n});"} /-->
+
+<!-- wp:phenix/group {"metadata":{"name":"Tabs","categories":["elements","phenix","single"],"patternName":"core/block/1385"},"className":"px-tabs"} -->
+<div class="wp-block-phenix-group px-tabs "><!-- wp:phenix/group {"isFlexbox":true,"className":"tabs-navigation documentation"} -->
+<div class="wp-block-phenix-group tabs-navigation documentation  flexbox"><!-- wp:phenix/button {"isLink":true,"label":"Usage","url":"#tab-13","typography":{"tx-uppercase":""},"style":{"background":{"type":"color","rotate":null,"value":"bg-gray"},"support":["enable-margin"]},"responsive":{"size":"small"}} -->
+<a class="wp-block-phenix-button btn gray small  normal" rel="noopener" href="#tab-13">Usage</a>
+<!-- /wp:phenix/button -->
+
+<!-- wp:phenix/button {"isLink":true,"label":"Example ","url":"#tab-14","typography":{"tx-uppercase":""},"style":{"background":{"type":"color","rotate":null,"value":"bg-gray"},"support":["enable-margin"]},"responsive":{"size":"small"}} -->
+<a class="wp-block-phenix-button btn gray small  normal" rel="noopener" href="#tab-14">Example </a>
+<!-- /wp:phenix/button --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"className":"tabs-panels"} -->
+<div class="wp-block-phenix-group tabs-panels "><!-- wp:phenix/group {"id":"tab-13","className":"tab-panel"} -->
+<div class="wp-block-phenix-group tab-panel " id="tab-13"><!-- wp:code {"className":"language-js"} -->
+<pre class="wp-block-code language-js"><code>//====> Create Animated Count Up &lt;====//
+Phenix('.targets').counter();
+
+//====> Create Animated Count Down &lt;====//
+Phenix('.targets').counter({
+    reverse:true
+});</code></pre>
+<!-- /wp:code --></div>
+<!-- /wp:phenix/group -->
+
+<!-- wp:phenix/group {"id":"tab-14","className":"tab-panel"} -->
+<div class="wp-block-phenix-group tab-panel " id="tab-14"><!-- wp:code {"className":"language-html"} -->
+<pre class="wp-block-code language-html"><code>&lt;div class="counter-example pd-20 bg-revert-05 border-1 border-solid border-revert-15">
+    &lt;!-- Count Up -->
+    &lt;a href="#" class="ex-btn count-up btn dark radius-sm me-10 small">Count Up&lt;/a>
+    &lt;div class="the-box h2 bg-revert-10 border-1 border-solid border-revert-15 pdy-50 pdx-30 tx-align-center mt-15 radius-sm" data-value="900000">0&lt;/div>
+
+    &lt;!-- Count Down -->
+    &lt;a href="#" class="ex-btn count-down btn dark radius-sm me-10 small">Count Down&lt;/a>
+    &lt;div class="the-box h2 bg-revert-10 border-1 border-solid border-revert-15 pdy-50 pdx-30 tx-align-center mt-15 radius-sm">900000&lt;/div>
+&lt;/div></code></pre>
+<!-- /wp:code -->
+
+<!-- wp:code {"className":"language-js"} -->
+<pre class="wp-block-code language-js"><code>//====> Counter Example &lt;====//
+Phenix('.counter-example .ex-btn').on('click', click => {
+    //====> Prevent Default &lt;====//
+    click.preventDefault();
+    //====> Effect Data &lt;====//
+    let thisButton = click.target,
+        effectTarget = Phenix(thisButton).next('.the-box');
+    //====> Apply Effect &lt;====//
+    if (thisButton.matches('.count-up')) Phenix(effectTarget).counter();
+    else if (thisButton.matches('.count-down')) Phenix(effectTarget).counter({reverse: true});
+});</code></pre>
+<!-- /wp:code --></div>
+<!-- /wp:phenix/group --></div>
+<!-- /wp:phenix/group --></div>
+<!-- /wp:phenix/group --></div>
+<!-- /wp:phenix/group -->

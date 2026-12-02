@@ -37,6 +37,7 @@ Phase 3: separate the editor and admin from the Phenix front-end design system.
 - `src/sass/admin/_admin-pages.scss` (unused).
 
 ### Fixed
+- Core helpers (PB-175): `slideUp()` / `slideDown()` animate the top and bottom padding (the camelCase names did nothing) and put inline padding back; `mediaQuery()` uses the CSS breakpoints (500, 768, 1200, 1400); `audioTrigger()` uses the selectors it is given (`.audio-trigger` works) with one click listener instead of a 300 ms loop; `import()` warns once when a file fails instead of setting `src` again.
 - Multimedia (PB-171): `data-size="75%"` works on an element without a ratio class (it gets `ratio` and `--ratio-size: 75%`; before it got an invalid `ratio-75%` class and no height); a named size next to an existing ratio class no longer sets a wrong `--ratio-size`; an element with no source shows the plugin's `placeholder-16x9.svg` (the old fallback was an invalid `background-image` value pointing to placehold.co).
 - Dropdown (PB-170): a custom `toggle` selector works next to other dropdowns (opening one no longer throws or closes it at once); repositioning on scroll runs only while the dropdown is open, instead of a 300 ms timer per dropdown on every page; a wrapper without a toggle or target is skipped instead of stopping the others.
 - Advanced select (PB-174): the `typing` and `focus` events fire, and every event's `detail` holds `select`, `original`, `list`, `search` and `value` (it was an empty object).

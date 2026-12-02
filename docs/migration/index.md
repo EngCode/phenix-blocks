@@ -1,6 +1,6 @@
 ---
 title: Migration from v1 to v2
-verified: 2026-12-01
+verified: 2026-12-02
 ---
 
 # Migration from v1 to v2
@@ -95,7 +95,7 @@ Design-system features the original docs described that are not in the v2 code. 
 |---|---|---|
 | Data Tables | [data-tables](https://phenix-projects.test/blog/design-docs/data-tables/) | The `datatable()` module was an unfinished stub and was removed (commit `a835c9a2`). Table styles remain: [Tables](/design-system/content/tables). |
 | Video Player | [video-player](https://phenix-projects.test/blog/design-docs/video-player/) | No custom player. Videos use the browser's player through [Multimedia](/design-system/components/multimedia) (`data-type="embed"`); the `player` option is ignored. A video block is planned (PB-205). |
-| Audio Player | [audio-player](https://phenix-projects.test/blog/design-docs/audio-player/) | No custom player. Only play/pause buttons remain: a `button[data-audio="file.mp3"]` plays the file in one shared `<audio>` element and swaps `fa-play` / `fa-pause`. A player is a pending feature (PB-206). |
+| Audio Player | [audio-player](https://phenix-projects.test/blog/design-docs/audio-player/) | No custom player. Only play/pause buttons remain: a `button[data-audio="file.mp3"]` (or an `.audio-trigger` link with the file in `href`) plays the file in one shared `<audio>` element and swaps `fa-play` / `fa-pause`. A player is a pending feature (PB-206). |
 | Data Generator | [data-generator](https://phenix-projects.test/blog/design-docs/data-generator/) | Not in the code. |
 | Swiper Slider | [swiper-slider](https://phenix-projects.test/blog/blocks-docs/swiper-slider/) | Sliders use Splide: [Carousel Slider](/design-system/js-components/carousel-slider). A `sets/slider-swiper.js` editor control is still in the source but no block uses it. |
 | Popovers | [tooltip-popovers](https://phenix-projects.test/blog/design-docs/tooltip-popovers/) | The post had no content and there is no popover code; CSS [tooltips](/design-system/components/tooltip-popovers) remain. |

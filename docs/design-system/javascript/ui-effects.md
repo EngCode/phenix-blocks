@@ -11,8 +11,8 @@ source_modified: 2025-01-07
 
 | Method | What it does |
 |---|---|
-| `slideDown(duration, delay, display)` | shows a hidden element by growing its height from 0 |
-| `slideUp(duration, delay)` | hides it by shrinking its height to 0, then `display: none` |
+| `slideDown(duration, delay, display)` | shows a hidden element by growing its height and its top and bottom padding from 0 |
+| `slideUp(duration, delay)` | hides it by shrinking its height and padding to 0, then `display: none`; inline padding is put back |
 | `slideToggle(duration, delay, display)` | `slideDown` if the element is hidden, else `slideUp` |
 | `fadeIn(duration, delay, display)` | shows a hidden element by fading the opacity in |
 | `fadeOut(duration, delay)` | fades it out, then `display: none` |

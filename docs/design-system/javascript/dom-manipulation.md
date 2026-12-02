@@ -1,6 +1,6 @@
 ---
 title: "DOM Manipulation"
-verified: 2026-11-30
+verified: 2026-12-02
 source: https://phenix-projects.test/blog/design-docs/dom-manipulation/
 source_modified: 2025-01-07
 ---
@@ -87,7 +87,7 @@ const start = Phenix(document).direction('start');
 | `toREM(px, base = 16)` | `'1.5rem'` for `24` |
 | `toBoolean(value)` | `true` for `true`, `'true'`, `'1'`; `false` for `false`, `'false'`, `'0'`, `undefined`; any other string is returned as it is |
 | `copyText(text)` | copies text to the clipboard (returns a promise) |
-| `import(id, tag, source, callback, options)` | adds a script (`'script'`/`'js'`) or stylesheet (`'css'`/`'link'`) once, with the id `{id}-phenix-{tag}`, and calls `callback` when it loads. With `options` `true` (or `{integrated: true}`), `source` is a file name in the plugin's `assets/lib/`. `{module: true}` loads a script as an ES module |
+| `import(id, tag, source, callback, options)` | adds a script (`'script'`/`'js'`) or stylesheet (`'css'`/`'link'`) once, with the id `{id}-phenix-{tag}`, and calls `callback` when it loads. With `options` `true` (or `{integrated: true}`), `source` is a file name in the plugin's `assets/lib/`. `{module: true}` loads a script as an ES module. If the file fails to load, a warning is written to the console |
 | `lazyLoading()` | marks images and iframes as loading until they come into view, sets `loading="lazy"` on images and `preload="none"` on video and audio. Run on every page |
 
 ```js

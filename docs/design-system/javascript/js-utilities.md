@@ -69,7 +69,7 @@ Options: `callback`, `offset` (px, extends the watched area above the screen), `
 Runs `callback` now and on every resize while the window matches: with `mobileFirst` `true`, from the breakpoint up; otherwise up to it. `breakpoint` is `'xsmall'`, `'small'`, `'medium'`, `'large'`, `'xlarge'` or a width in px.
 
 ```js
-Phenix(document).mediaQuery('medium', () => { /* 775px and up */ }, true);
+Phenix(document).mediaQuery('medium', () => { /* 768px and up */ }, true);
 ```
 
-The named breakpoints here (500, 775, 1205, 1405px) are a few px off the CSS ones (500, 768, 1200, 1400px); pass a number to match the CSS exactly (tracked as PB-175). The callback runs on every resize event, so keep it cheap or use `window.matchMedia()` instead.
+The named breakpoints are the CSS ones: `small` 500px, `medium` 768px, `large` 1200px, `xlarge` 1400px (up to 499, 767, 1199 and 1399px without `mobileFirst`). The callback runs on every resize event, so keep it cheap or use `window.matchMedia()` instead.

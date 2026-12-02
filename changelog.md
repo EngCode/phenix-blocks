@@ -37,6 +37,7 @@ Phase 3: separate the editor and admin from the Phenix front-end design system.
 - `src/sass/admin/_admin-pages.scss` (unused).
 
 ### Fixed
+- Custom Code (PB-149): the **Code Type** select (toolbar and sidebar) offers **Shortcode**, which the renderer already supported.
 - Table of content (PB-166): the scroll spy runs after `#table-of-content-list` is filled, so the generated links get `px-active` as their sections scroll into view; `h3` and `h4` items are nested under the `h2` before them; heading text is added as text, not HTML.
 - Navigation `menu()` (PB-165): the `arrow` option no longer throws; submenu trigger links get `submenu-toggle`; a hover menu below 1100px opens its submenus on click; calling `menu()` again no longer adds a second click handler, so the mobile toggle and submenus open once; a `.menu-toggle` with an `href` of `#` or a missing target does nothing instead of throwing. `.px-navigation` lists use `display: flex`. `.remove-item` with the default ancestor relation removes every match.
 - `.remove-item` (PB-167): an `href` of `#` or `javascript:…` is no longer used as the selector (it threw an error, so a close link did nothing); without `data-target` the parent is removed. `data-relation="closest"` works (the global branch caught every relation before it), clicking an icon inside the button works, and a missing target no longer throws.

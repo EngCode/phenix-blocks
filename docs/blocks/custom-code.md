@@ -43,7 +43,7 @@ title: "Custom Code"
 
 ## What it is for
 
-Adds custom HTML, CSS or JavaScript to a page.
+Adds custom HTML, CSS, JavaScript or a shortcode to a page.
 
 ![Custom Code block](/images/2025/01/custom-code.PNG-png.avif)
 
@@ -51,7 +51,7 @@ Adds custom HTML, CSS or JavaScript to a page.
 
 ## Editor options
 
-- **Toolbar:** **Code Type** (HTML, CSS, JS), **Preview** (render the code in the editor) and **Developer Mode**.
+- **Toolbar:** **Code Type** (HTML, CSS, JS, Shortcode), **Preview** (render the code in the editor) and **Developer Mode**.
 - **Sidebar:** Code Type.
 - The code is typed in the block itself.
 
@@ -62,11 +62,11 @@ Dynamic (rendered in PHP by `px_custom_code_render`):
 - **HTML** is printed as it is.
 - **CSS** goes into a `<style>` tag (tags are stripped).
 - **JS** goes into a `<script>` that runs after `DOMContentLoaded` (tags are stripped).
-- The renderer also understands a `shortcode` type, but the editor doesn't offer it yet.
+- **Shortcode** is run through `do_shortcode()`: type one or more shortcodes, such as `[contact-form-7 id="123"]`. **Preview** shows the shortcode's output in the editor.
 
 ## Who can add code
 
 Like the core Custom HTML block, the code follows the `unfiltered_html` capability (administrators on a single site, super admins on a multisite):
 
-- For users without it, WordPress filters the **HTML** type when the post is saved (scripts and unsafe attributes are removed).
+- For users without it, WordPress filters the **HTML** and **Shortcode** types when the post is saved (scripts and unsafe attributes are removed).
 - New or changed **JS** is emptied when such a user saves. JavaScript an administrator already saved stays when they edit other parts of the post (since 2.0.0-alpha.2).

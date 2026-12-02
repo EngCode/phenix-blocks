@@ -18,38 +18,24 @@ PhenixElements.prototype.notifications = function (options?:{
         type = options?.type || 'normal',
         message = options?.message || 'No Message Defined.',
         duration = options?.duration || 3000,
-        notifications = document.querySelector('.px-notifications'),
         background = 'bg-primary color-white',
-        item_position = 'pos-bottom-0 pos-start-0',
         css_classes = 'px-item pdy-10 pdx-15 fs-14 mb-10 radius-sm';
-    
-    //====> Figure Position <=====//
-    if(options?.position) {
-        //=== get position ===//
-        let position = options?.position;
-        if (typeof(options?.position) == "string") position = options?.position.split(',');
-        let y_pos = position[0].replace(/\s/g, ''),
-            x_pos = position[1].replace(/\s/g, '');
 
-        //=== set X position ===//
-        x_pos == 'start' ? x_pos = 'me-auto' :
-        x_pos == 'center' ? x_pos = 'mgx-auto' :
-        x_pos == 'end' ? x_pos = 'ms-auto' : '';
+    //====> Figure Position: "Y, X" (default bottom, start) <=====//
+    let position = options?.position || [];
+    if (typeof(position) == "string") position = position.split(',');
+    const flex_align = {top: 'flex-start', start: 'flex-start', center: 'center', bottom: 'flex-end', end: 'flex-end'},
+          y_pos = flex_align[`${position[0] || ''}`.trim()] ? `${position[0]}`.trim() : 'bottom',
+          x_pos = flex_align[`${position[1] || ''}`.trim()] ? `${position[1]}`.trim() : 'start';
 
-        //=== set Y position ===//
-        y_pos == 'top' ? y_pos = 'start' :
-        y_pos == 'center' ? y_pos = 'center' :
-        y_pos == 'bottom' ? y_pos = 'end' : '';
-
-        //=== set position ===//
-        item_position = `align-self-${y_pos} ${x_pos}`;
-
-    //====> Set Default <===//
-    } else item_position = `align-self-end`;
-
-    //====> Create Notifications Area <====//
-    if(!document.querySelector('.px-notifications')) {
-        notifications = Phenix('body').insert('append', `<div class="px-notifications position-fx pos-bottom-0 pos-start-0 hidden z-index-modal pd-15 ${options?.position ? 'flexbox h-100vh align-center col-12' : ''}" style="width: 100%; pointer-events: none; max-width: 100%;"></div>`);
+    //====> One Notifications Area per Position <====//
+    let notifications:any = document.querySelector(`.px-notifications[data-position="${y_pos}-${x_pos}"]`);
+    if (!notifications) {
+        notifications = document.createElement('div');
+        notifications.className = 'px-notifications z-index-modal';
+        notifications.setAttribute('data-position', `${y_pos}-${x_pos}`);
+        notifications.setAttribute('style', `position: fixed; inset: 0; z-index: var(--modal-index, 9999); display: flex; flex-direction: column; justify-content: ${flex_align[y_pos]}; align-items: ${flex_align[x_pos]}; width: 100%; max-width: 100%; height: 100%; padding: 15px; pointer-events: none;`);
+        document.body.appendChild(notifications);
     }
 
     //====> Change Background <====//
@@ -61,11 +47,10 @@ PhenixElements.prototype.notifications = function (options?:{
     if (type === 'custom') {
         current = Phenix(notifications).insert('append', `${message}`);
     } else {
-        current = Phenix(notifications).insert('append', `<div class="w-max-320 z-index-modal position-rv ${css_classes} ${background} ${item_position} hidden" style="pointer-events: all">${message}</div>`);
+        current = Phenix(notifications).insert('append', `<div class="w-max-320 z-index-modal position-rv ${css_classes} ${background} hidden" style="pointer-events: all">${message}</div>`);
     }
 
     //====> Show Notifications <====//
-    Phenix(notifications).removeClass('hidden').fadeIn(500, 0, 'flex');
     Phenix(current).removeClass('hidden').fadeIn();
 
     //====> Hide Notifications <====//

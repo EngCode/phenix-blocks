@@ -140,8 +140,9 @@ window.PhenixBlocks = {
                         //===> Check if its save mode <===//
                         if (!isSave || !attributes.flexbox.slider) return;
                         //===> Autoplay <===//
+                        //===> Autoplay is on by default: only "off" is written (data-autoplay="false") <===//
                         if (sub_option === "autoplay" && sub_value) {
-                            console.log(sub_value);
+                            return;
                         }
                         //===> Set Options <===//
                         else if (attributes.flexbox.slider) {
@@ -551,7 +552,7 @@ window.PhenixBlocks = {
                 element.classList.add('edit-mode');
 
                 //===> Disable Autoplay <===//
-                if(element.getAttribute('data-autoplay')) element.setAttribute('data-autoplay', false);
+                element.setAttribute('data-autoplay', 'false');
 
                 //===> Replace Data Attributes with Row/Columns Classes <===//
                 const slider_cols_fixer = (row) => {

@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Fixed
+- Slider autoplay: `data-autoplay` is read as a yes/no value (`false`, `0` or empty turn it off; no attribute keeps it on), and `autoplay: false` in `slider()` turns it off; before, any value turned it off. Query, Taxonomies and Users Query sliders with Autoplay ticked now autoplay, unticked ones stop; Row sliders don't change. The Autoplay checkbox shows the saved state, editor previews never autoplay, stray `console.log` calls removed. (v2 1251762d, PB-151)
 - Custom fields: **Radio button** fields show one radio per option (Yes / No without options), **Checkbox** fields one checkbox per option (saved as an array) or a single checkbox saved as `yes`, and **Multi-Select** allows several values. Before, radio and checkbox showed a text box and multi-select kept one value. An unchecked switch or checkbox, or a radio / multi-select with nothing chosen, now clears the saved value. (v2 3848cb4f, PB-234)
 - With UI Icons as the icon font, `--icons-font` is now the CSS font family (`uicons-rounded` / `uicons-straight`) instead of the display name, so the breadcrumb's font icon separator and the form list icons show. (v2 a1cd04b0, PB-153)
 - `img.ratio-16x14` had `aspect-ratio: 716 / 14`; it is now `16 / 14`. (v2 a1cd04b0, PB-159)

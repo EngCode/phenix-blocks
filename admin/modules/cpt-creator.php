@@ -7,6 +7,22 @@
 
 if (!defined('ABSPATH')) : die('You are not allowed to call this page directly.'); endif;
 
+//====> Singular Label of a Data Manager Item <====//
+if (!function_exists('pds_data_label_singular')) :
+    /**
+     * Singular label of a Data Manager post type or taxonomy: the form saves label-singular, older and bundled items use label_singular
+     * @since Phenix Blocks 2.0.0
+     * @return string
+    */
+    function pds_data_label_singular($item) {
+        $item = (array) $item;
+        foreach (array('label-singular', 'label_singular') as $key) {
+            if (!empty($item[$key]) && is_string($item[$key])) return $item[$key];
+        }
+        return '';
+    }
+endif;
+
 //====> Posts Type [Creation] <====//
 if (!function_exists('pds_cpt_create')) :
     /**
@@ -22,7 +38,7 @@ if (!function_exists('pds_cpt_create')) :
             $label = $options["label"];
             $rewrite = isset($options['rewrite']) && !empty($options['rewrite']) ? $options["rewrite"] : $name;
             $singular = isset($options['singular']) && !empty($options['singular']) ? $options["singular"] : $options["name"];
-            $label_singular = isset($options['label-singular']) && !empty($options['label-singular']) ? $options["label-singular"] : $options["label"];
+            $label_singular = pds_data_label_singular($options);
             $template = isset($options['template']) && !empty($options['template']) ? $options["template"] : "";
             $menu_icon = isset($options['menu_icon']) && !empty($options['menu_icon']) ? $options["menu_icon"] : "category";
             $menu_position = isset($options['menu_position']) && !empty($options['menu_position']) ? $options["menu_position"] : 17;
@@ -46,7 +62,7 @@ if (!function_exists('pds_cpt_create')) :
             $labels = array(
                 'name'          => $label,
                 'menu_name'     => $label,
-                'singular_name' => $singular,
+                'singular_name' => $label_singular ? $label_singular : $singular,
             );
 
             //==== CPT Options ====//

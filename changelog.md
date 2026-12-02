@@ -5,6 +5,11 @@ All notable changes to Phenix Blocks will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+- Data Manager labels (PB-176): the **singular Label** of a post type or taxonomy is used as its `singular_name` (before, the singular key was used and the field did nothing); Polylang registration reads the key the form saves (it read `label_singular` and warned for Data Manager items), and registers each taxonomy's own labels instead of the last post type's.
+
 ## [1.5.15] — 2026-12-02
 
 ### Fixed

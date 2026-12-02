@@ -21,7 +21,7 @@ if (!function_exists('pds_tax_create')) :
             $name = $options["name"];
             $label = $options["label"];
             $singular = isset($options['singular']) ? $options["singular"] : $options["name"];
-            $label_singular = isset($options['label_singular']) ? $options["label_singular"] : $options["label"];
+            $label_singular = pds_data_label_singular($options);
             $post_types = isset($options['post_types']) ? $options["post_types"] : array();
             $hierarchical = isset($options['hierarchical']) ? $options["hierarchical"] : true;
 
@@ -29,7 +29,7 @@ if (!function_exists('pds_tax_create')) :
             $labels = array(
                 'name'          => $label,
                 'menu_name'     => $label,
-                'singular_name' => $singular,
+                'singular_name' => $label_singular ? $label_singular : $singular,
             );
 
             //==== CPT Options ====//

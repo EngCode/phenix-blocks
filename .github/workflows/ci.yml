@@ -55,6 +55,8 @@ jobs:
       - name: Docs cover every block, option, hook and control, and the generated parts are current
         if: hashFiles('scripts/docs/generate-reference.mjs') != ''
         run: npm run docs:check
+      - name: Renderer output is unchanged (golden tests)
+        run: npm run test:renderer
       - name: Full build
         run: npm run build
       - name: Built assets are committed

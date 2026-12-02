@@ -74,6 +74,10 @@ echo '<div class="' . $rendered['grid_classes'] . '" ' . $rendered['slider_attrs
 
 The rules are a smaller copy of the JavaScript ones: scalars become classes, `isFlexbox` adds `row`, the `flexbox`/`style`/`typography` sub-keys follow the table above (spacing, positions, gaps, `animate-elements`, other values as classes), `slider` sub-keys become `data-*`, and `flexbox.cols*` becomes `row-cols-N` or the slider breakpoints.
 
+## Golden tests
+
+`npm run test:renderer` checks the JavaScript renderer against stored output, and lists its known bugs from `tests/renderer/known-issues.json`. See [Testing](Testing).
+
 ## Known differences (PB-111)
 
 - **Layout class.** `isFlexbox` adds `flexbox` in JavaScript and `row` in PHP.

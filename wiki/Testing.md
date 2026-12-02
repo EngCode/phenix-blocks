@@ -30,6 +30,15 @@ The only automated editor test is the saved-block check below (PB-263); the rest
 - **Permissions.** Create temporary users (contributor, author, editor, subscriber), call the endpoint or screen as each one, then delete the users. On a multisite, use `wpmu_create_user()` and `add_user_to_blog()`.
 - **Options.** Test both a fresh value and the bundled default (delete the option and reload).
 
+## Renderer golden tests
+
+`npm run test:renderer` runs the JavaScript `OptionsRenderer` in Node (no WordPress, no browser, under a second) and compares its output with stored results. CI runs it in the **Build and checks** job.
+
+- `tests/renderer/cases.json` holds every distinct attribute set of the saved-block fixtures (block.json defaults included) and the classes, container classes, `data-*` attributes and inline styles that `save()` gets for it today. Any change in output fails. When the change is intended, run `npm run test:renderer -- --update` and read the diff of `cases.json` before committing: each changed case is a change in saved markup, which may need a deprecation.
+- `tests/renderer/known-issues.json` holds hand-written cases whose `expected` is the correct output. They fail today and are reported as known. When a fix makes one pass, the run fails with "fixed": move the case into `cases.json` with `--update` and delete it from the file.
+
+Only the JavaScript renderer is covered: the PHP renderer is frozen (PB-111). The PHP side is checked by rendering dynamic blocks in Playground (PB-265).
+
 ## Block validation on real content
 
 `npm run test:blocks` checks that saved Phenix content still opens in the editor without "This block contains unexpected or invalid content". CI runs it in the **Saved blocks still validate** job on every push.

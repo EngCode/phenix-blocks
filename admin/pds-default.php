@@ -69,6 +69,9 @@
                 ));
             }
 
+            //===> Patterns Hold Full Markup: Not Autoloaded, Read Only Where Patterns Are Used (PB-199) <===//
+            if (function_exists('wp_set_option_autoload')) wp_set_option_autoload('block_patterns', false);
+
             update_option('pds_defaults_version', PDS_BLOCKS_VERSION, true);
             pds_update_theme_parts(true);
         }

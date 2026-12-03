@@ -251,7 +251,8 @@
                 $response['skipped'] = array();
                 foreach ($params as $option => $value) {
                     if (in_array($option, $allowed, true)) {
-                        update_option($option, $value);
+                        //===> Patterns Hold Full Markup: Never Autoloaded (PB-199) <===//
+                        update_option($option, $value, $option === 'block_patterns' ? false : null);
                         $response['data'][$option] = $value;
                     } else {
                         $response['skipped'][] = $option;
@@ -348,18 +349,44 @@
         }
     endif;
 
-    //===> Set Patterns <===//
-    if (get_option('block_patterns')) :
-        foreach(get_option('block_patterns') as $pattern) {
-            $pattern = (array) $pattern;
-            //===> if the Pattern is Enabled <===//
-            pds_add_pattern($pattern['name'], array(
-                'width' => isset($pattern['width']) ? intval($pattern['width']) : 320,
-                'title' => $pattern['title'],
-                'category' => $pattern['category'],
-                'content'  => $pattern['content'],
-            ));
+    //===> Set Patterns (PB-199): block_patterns holds every pattern's markup and is not autoloaded, so it is read only where
+    // patterns are used: admin screens and the editor (init), REST requests (the editor and Site Editor load patterns there),
+    // and on the front end only when a page renders a phenix/ pattern block <===//
+    if (!function_exists('pds_register_patterns')) :
+        /**
+         * Register every Data Manager pattern (block_patterns) as phenix/{name}, once per request
+         * @since Phenix Blocks 2.0.0
+         * @return void
+        */
+        function pds_register_patterns() {
+            static $done = false;
+            if ($done || !class_exists('WP_Block_Patterns_Registry')) return;
+            $done = true;
+            $patterns = get_option('block_patterns');
+            if (!is_array($patterns)) return;
+            $registry = WP_Block_Patterns_Registry::get_instance();
+            foreach ($patterns as $pattern) {
+                $pattern = (array) $pattern;
+                if (empty($pattern['name']) || $registry->is_registered('phenix/'.$pattern['name'])) continue;
+                register_block_pattern('phenix/'.$pattern['name'], array(
+                    'title'         => isset($pattern['title']) ? $pattern['title'] : $pattern['name'],
+                    'categories'    => isset($pattern['category']) ? (array) $pattern['category'] : array('phenix'),
+                    'content'       => isset($pattern['content']) ? $pattern['content'] : '',
+                    'viewportWidth' => isset($pattern['width']) ? intval($pattern['width']) : 320,
+                ));
+            }
         }
+
+        if (is_admin()) add_action('init', 'pds_register_patterns');
+        add_action('rest_api_init', 'pds_register_patterns');
+
+        //===> Front End: Register Only When a Pattern Block Asks for a phenix/ Pattern <===//
+        add_filter('pre_render_block', function ($pre_render, $block) {
+            if (isset($block['blockName'], $block['attrs']['slug']) && $block['blockName'] === 'core/pattern' && str_starts_with((string) $block['attrs']['slug'], 'phenix/')) {
+                pds_register_patterns();
+            }
+            return $pre_render;
+        }, 10, 2);
     endif;
 
     //====> Setup Users Roles <====//

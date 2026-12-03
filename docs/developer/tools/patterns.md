@@ -5,7 +5,9 @@ verified: 2026-12-01
 
 # Block Patterns
 
-`pds_add_pattern()` registers a block pattern under the `phenix/` namespace. **Data Manager → Block Patterns** uses it for each saved pattern. It hooks itself to `init`.
+`pds_add_pattern()` registers a block pattern under the `phenix/` namespace. It hooks itself to `init`.
+
+The patterns saved in **Data Manager → Block Patterns** (the `block_patterns` option) are registered by `pds_register_patterns()` only where they are used: on admin screens, on REST requests (the editor and the Site Editor load patterns there), and on the front end only when a page renders a `core/pattern` block with a `phenix/` slug. The option is not autoloaded, so other requests never read the patterns' markup.
 
 ```php
 if (function_exists('pds_add_pattern')) {

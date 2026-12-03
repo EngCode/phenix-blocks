@@ -9,8 +9,27 @@
 import Edit from './edit';
 import {__} from '@wordpress/i18n';
 import metadata from './block.json';
+import {legacyDeprecations} from '../pds-deprecations';
 import {registerBlockType} from '@wordpress/blocks';
 import {InnerBlocks, useBlockProps, useInnerBlocksProps} from '@wordpress/block-editor';
+
+//===> Block Output [legacy: the variant of a deprecation, see ../pds-deprecations.js] <===//
+const save = ({ attributes }, legacy = {}) => {
+    //====> Attributes Renderers <====//
+    const OptionsRenderer = window.PhenixBlocks.OptionsRenderer;
+
+    //===> Get Block Properties <===//
+    const renderProps = OptionsRenderer({attributes: attributes, blockProps: useBlockProps.save(), isSave: true, legacy: legacy.renderer});
+    const blockProps = renderProps.blockProps;
+
+    //===> Layout Options <===//
+    blockProps.className += ` px-modal hidden ${renderProps.container.className}`;
+
+    //===> Render <===//
+    return (<div {...blockProps}>
+        <InnerBlocks.Content />
+    </div>);
+};
 
 //===> Register Block <===//
 registerBlockType(metadata, {
@@ -18,22 +37,10 @@ registerBlockType(metadata, {
     
     /**===> @see ./edit.js <===*/
     edit : Edit,
-    
+
     /**===> Block Output <===*/
-    save : ({ attributes }) => {
-        //====> Attributes Renderers <====//
-        const OptionsRenderer = window.PhenixBlocks.OptionsRenderer;
+    save,
 
-        //===> Get Block Properties <===//
-        const renderProps = OptionsRenderer({attributes: attributes, blockProps: useBlockProps.save(), isSave: true});
-        const blockProps = renderProps.blockProps;
-
-        //===> Layout Options <===//
-        blockProps.className += ` px-modal hidden ${renderProps.container.className}`;
-
-        //===> Render <===//
-        return (<div {...blockProps}>
-            <InnerBlocks.Content />
-        </div>);
-    }
+    /**===> Older Saved Markup: @see ../pds-deprecations.js <===*/
+    deprecated: legacyDeprecations(metadata, save),
 });

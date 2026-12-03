@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- **Content saved by older versions opens without "unexpected or invalid content"** (PB-269, from the v2 branch): Button, Container, Column, Row, Group, Icon, Media, Popup, Text and List Item accept the markup of 1.3-era versions (custom padding, margin and positions saved as `*-custom` classes with `--*` variables, `0` border widths left out, Media images without `alt`). The 1.3.0 renderer is kept unchanged in `src/blocks/pds-legacy-renderers.js` for the deprecations. Blocks are upgraded the next time the page is saved. Test content: `tests/fixtures/blocks-legacy/`.
+
 ## [1.6.0] — 2026-12-03
 
 ### Added

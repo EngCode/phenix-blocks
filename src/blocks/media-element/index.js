@@ -8,9 +8,51 @@
 import Edit from './edit';
 import {__} from '@wordpress/i18n';
 import metadata from './block.json';
+import {legacyDeprecations} from '../pds-deprecations';
 import {registerBlockType} from '@wordpress/blocks';
 import {InnerBlocks, useBlockProps} from '@wordpress/block-editor';
 
+
+//===> Block Output [legacy: the variant of a deprecation, see ../pds-deprecations.js] <===//
+const save = ({ attributes }, legacy = {}) => {
+    //====> Attributes Renderers <====//
+    const OptionsRenderer = window.PhenixBlocks.OptionsRenderer;
+
+    //===> Get Block Properties <===//
+    const renderProps = OptionsRenderer({attributes: attributes, blockProps: useBlockProps.save(), isSave: true, legacy: legacy.renderer});
+    const blockProps = renderProps.blockProps;
+    const TagName = attributes.style.isLink || attributes.isLightBox ?  "a" : 'div';
+
+    //===> Links and Lightbox URL <===//
+    if (attributes.style.isLink || attributes.isLightBox) blockProps.href = attributes.url || "#";
+
+    //===> Layout Options <===//
+    blockProps.className += ` ${renderProps.container.className}`;
+
+    //===> Default Options <===//
+    if(!attributes.setting.type) blockProps['data-type'] = "image";
+    if(!attributes.setting.src) {
+        blockProps['data-src'] = "https://placehold.co/1024x768.webp";
+        blockProps.style.backgroundImage = "https://placehold.co/1024x768.webp";
+    }
+    if(!attributes.setting.size) blockProps.className += " ratio-none";
+
+    //===> Image alt from the File Name (older versions saved no alt: legacy.noAlt) <===//
+    let filename = "";
+    if (attributes.setting.src) {
+        filename = new URL(attributes.setting.src);
+        filename = filename.pathname
+        filename = filename.substring(filename.lastIndexOf('/') + 1);
+    }
+
+    //===> Render <===//
+    return (<TagName {...blockProps}>
+        {/*===> Image Type <===*/}
+        {attributes.setting.type === "image" || blockProps['data-type'] === "image" ? <img src={attributes.setting.src || blockProps['data-src']} className="px-media-img" alt={legacy.noAlt ? undefined : decodeURIComponent(filename)} /> : null}
+        {/*===> Inner Content <===*/}
+        {attributes.style['inner-blocks'] === true ? <InnerBlocks.Content /> : null}
+    </TagName>);
+};
 
 //===> Register Block <===//
 registerBlockType(metadata, {
@@ -18,45 +60,10 @@ registerBlockType(metadata, {
     
     /**===> @see ./edit.js <===*/
     edit : Edit,
-    
+
     /**===> Block Output <===*/
-    save : ({ attributes }) => {
-        //====> Attributes Renderers <====//
-        const OptionsRenderer = window.PhenixBlocks.OptionsRenderer;
+    save,
 
-        //===> Get Block Properties <===//
-        const renderProps = OptionsRenderer({attributes: attributes, blockProps: useBlockProps.save(), isSave: true});
-        const blockProps = renderProps.blockProps;
-        const TagName = attributes.style.isLink || attributes.isLightBox ?  "a" : 'div';
-
-        //===> Links and Lightbox URL <===//
-        if (attributes.style.isLink || attributes.isLightBox) blockProps.href = attributes.url || "#";
-
-        //===> Layout Options <===//
-        blockProps.className += ` ${renderProps.container.className}`;
-
-        //===> Default Options <===//
-        if(!attributes.setting.type) blockProps['data-type'] = "image";
-        if(!attributes.setting.src) {
-            blockProps['data-src'] = "https://placehold.co/1024x768.webp";
-            blockProps.style.backgroundImage = "https://placehold.co/1024x768.webp";
-        }
-        if(!attributes.setting.size) blockProps.className += " ratio-none";
-        
-
-        let filename = "";
-        if (attributes.setting.src) {
-            filename = new URL(attributes.setting.src);
-            filename = filename.pathname
-            filename = filename.substring(filename.lastIndexOf('/') + 1);
-        }
-
-        //===> Render <===//
-        return (<TagName {...blockProps}>
-            {/*===> Image Type <===*/}
-            {attributes.setting.type === "image" || blockProps['data-type'] === "image" ? <img src={attributes.setting.src || blockProps['data-src']} className="px-media-img" alt={decodeURIComponent(filename)} /> : null}
-            {/*===> Inner Content <===*/}
-            {attributes.style['inner-blocks'] === true ? <InnerBlocks.Content /> : null}
-        </TagName>);
-    }
+    /**===> Older Saved Markup: @see ../pds-deprecations.js <===*/
+    deprecated: legacyDeprecations(metadata, save, [{noAlt: true}, {renderer: '1.3', noAlt: true}, {renderer: '1.3'}]),
 });

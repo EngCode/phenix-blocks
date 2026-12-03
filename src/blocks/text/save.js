@@ -8,11 +8,11 @@
 import {RichText, useBlockProps, InnerBlocks} from '@wordpress/block-editor';
 import {savedTag} from './utils';
 
-//===> Build a Save Function [getTag: the tag for non-list types; legacyLists: use the old RichText multiline output] <===//
-export const makeSave = (getTag, legacyLists = false) => ({ attributes }) => {
+//===> Build a Save Function [getTag: the tag for non-list types; legacyLists: use the old RichText multiline output; renderer: an older OptionsRenderer, see ../pds-deprecations.js] <===//
+export const makeSave = (getTag, legacyLists = false, renderer = undefined) => ({ attributes }) => {
     //===> Get Block Properties <===//
     const OptionsRenderer = window.PhenixBlocks.OptionsRenderer;
-    const renderProps = OptionsRenderer({attributes: attributes, blockProps: useBlockProps.save(), isSave: true});
+    const renderProps = OptionsRenderer({attributes: attributes, blockProps: useBlockProps.save(), isSave: true, legacy: renderer});
     const blockProps = renderProps.blockProps;
     const TagName = getTag(attributes);
 

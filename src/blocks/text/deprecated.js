@@ -9,6 +9,7 @@
 import metadata from './block.json';
 import {makeSave} from './save';
 import {savedTag} from './utils';
+import {LEGACY_RENDERERS} from '../pds-deprecations';
 
 //===> Attributes, with the Content Taken from the Saved Markup <===//
 const attributes = {
@@ -38,4 +39,15 @@ export default [
         attributes, supports, migrate: migrateTagName,
         save: makeSave(a => a.tagName || 'p', true),
     },
+    //===> 1.3.0 Renderer (PB-269): Both Saves Above with the Classes of 1.3.0; a span Type Kept Its tagName <===//
+    ...LEGACY_RENDERERS.flatMap(renderer => [
+        {
+            attributes, supports, migrate,
+            save: makeSave(a => a.type === 'headline' && !(a.tagName || 'p').includes('h') ? 'h2' : (a.tagName || 'p'), true, renderer),
+        },
+        {
+            attributes, supports, migrate: migrateTagName,
+            save: makeSave(a => a.tagName || 'p', true, renderer),
+        },
+    ]),
 ];

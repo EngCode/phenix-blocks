@@ -8,10 +8,35 @@
 //===> Block Data <===//
 import Edit from './edit';
 import metadata from './block.json';
+import {legacyDeprecations} from '../pds-deprecations';
 
 //===> WordPress Modules <===//
 import { registerBlockType } from '@wordpress/blocks';
 import {InnerBlocks, useBlockProps} from '@wordpress/block-editor';
+
+//===> Block Output [legacy: the variant of a deprecation, see ../pds-deprecations.js] <===//
+const save = ({ attributes }, legacy = {}) => {
+    //====> Attributes Renderers <====//
+    const OptionsRenderer = window.PhenixBlocks.OptionsRenderer;
+
+    //===> Get Block Properties <===//
+    const renderProps = OptionsRenderer({isGrid: true, isSave: true, legacy: legacy.renderer, attributes: attributes, blockProps: useBlockProps.save()});
+    const blockProps = renderProps.blockProps;
+
+    //===> Set Props <===//
+    blockProps.className += ' row';
+    blockProps.className += ` ${renderProps.container.className.trim()}`;
+
+    //===> if is Slider and is Fade or one Slide per view disable flexbox <===//
+    if (attributes.flexbox?.slider?.type === "fade") blockProps.className.replace('row', '');
+
+    //===> Render <===//
+    return (
+        <div {...blockProps}>
+            <InnerBlocks.Content />
+        </div>
+    );
+};
 
 //===> Register Block <===//
 registerBlockType(metadata, {
@@ -19,28 +44,10 @@ registerBlockType(metadata, {
     
     /**===> @see ./edit.js <===*/
     edit : Edit,
-    
+
     /**===> Block Output <===*/
-    save : ({ attributes }) => {
-        //====> Attributes Renderers <====//
-        const OptionsRenderer = window.PhenixBlocks.OptionsRenderer;
+    save,
 
-        //===> Get Block Properties <===//
-        const renderProps = OptionsRenderer({isGrid: true, isSave: true, attributes: attributes, blockProps: useBlockProps.save()});
-        const blockProps = renderProps.blockProps;
-
-        //===> Set Props <===//
-        blockProps.className += ' row';
-        blockProps.className += ` ${renderProps.container.className.trim()}`;
-
-        //===> if is Slider and is Fade or one Slide per view disable flexbox <===//
-        if (attributes.flexbox?.slider?.type === "fade") blockProps.className.replace('row', '');
-
-        //===> Render <===//
-        return (
-            <div {...blockProps}>
-                <InnerBlocks.Content />
-            </div>
-        );
-    }
+    /**===> Older Saved Markup: @see ../pds-deprecations.js <===*/
+    deprecated: legacyDeprecations(metadata, save),
 });

@@ -9,7 +9,8 @@
 import Edit from './edit';
 import {__} from '@wordpress/i18n';
 import metadata from './block.json';
-import {legacyDeprecations} from '../pds-deprecations';
+import {legacyDeprecations, releaseDeprecations} from '../pds-deprecations';
+import {popup as releasedSaves} from '../legacy-saves';
 import {registerBlockType} from '@wordpress/blocks';
 import {InnerBlocks, useBlockProps, useInnerBlocksProps} from '@wordpress/block-editor';
 
@@ -42,5 +43,5 @@ registerBlockType(metadata, {
     save,
 
     /**===> Older Saved Markup: @see ../pds-deprecations.js <===*/
-    deprecated: legacyDeprecations(metadata, save),
+    deprecated: [...legacyDeprecations(metadata, save), ...releaseDeprecations(metadata, releasedSaves)],
 });

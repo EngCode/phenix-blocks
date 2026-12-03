@@ -68,7 +68,7 @@ Only the JavaScript renderer is covered: the PHP renderer is frozen (PB-111). Th
 | WordPress with the plugin, logged in, port 9400 | `npm run test:server` (WordPress Playground through `npx`, blueprint `tests/blueprint.json`; needs Node 24.18+) |
 | The check | `scripts/tests/validate-blocks.mjs` |
 | Saved content (one post or template part per file): the home page and the header, footer and page-head parts of three real sites, named by type (`consulting-*`, `agency-*`, `store-*` with WooCommerce), and one docs page | `tests/fixtures/blocks/` |
-| Content as older versions saved it (1.3-era classes, media without `alt`), kept unchanged to test the deprecations (PB-269) | `tests/fixtures/blocks-legacy/` |
+| Content as older versions saved it (1.3-era classes, media without `alt`), and two pages with the import damage of PB-211 (`imported-*`, made from the main fixtures), kept unchanged to test the deprecations (PB-269) | `tests/fixtures/blocks-legacy/` |
 | Invalid blocks accepted per file (empty: every fixture is valid) | `tests/fixtures/blocks-baseline.json` |
 | Refresh the fixtures from a local site | `scripts/tests/export-fixtures.php` |
 

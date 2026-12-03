@@ -8,7 +8,8 @@
 import Edit from './edit';
 import {__} from '@wordpress/i18n';
 import metadata from './block.json';
-import {legacyDeprecations} from '../pds-deprecations';
+import {legacyDeprecations, releaseDeprecations} from '../pds-deprecations';
+import {iconElement as releasedSaves} from '../legacy-saves';
 import {registerBlockType} from '@wordpress/blocks';
 import {useBlockProps} from '@wordpress/block-editor';
 
@@ -61,5 +62,5 @@ registerBlockType(metadata, {
     save,
 
     /**===> Older Saved Markup: @see ../pds-deprecations.js <===*/
-    deprecated: legacyDeprecations(metadata, save),
+    deprecated: [...legacyDeprecations(metadata, save), ...releaseDeprecations(metadata, releasedSaves)],
 });

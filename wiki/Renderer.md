@@ -5,6 +5,7 @@ Block options are saved as attributes, and the renderer turns them into Phenix c
 | Where | Function | File |
 |---|---|---|
 | Static blocks (editor preview and `save()`) | `window.PhenixBlocks.OptionsRenderer({ attributes, blockProps, isSave, hasColors, isColumn, isGrid })` | `src/blocks/pds-helpers.js` |
+| Deprecated `save()` of static blocks (older markup, PB-269) | `OptionsRenderer({ …, legacy: '1.3' })`, handed to `PhenixBlocks.LegacyRenderers['1.3']` | `src/blocks/pds-legacy-renderers.js` |
 | Dynamic blocks (PHP render callbacks) | `pds_blocks_options_render($block_attributes, $slider_attrs, $grid_classes)` | `src/blocks/blocks.php` |
 
 The JavaScript renderer reads its rules from **`src/blocks/options-map.json`** (PB-266). The PHP renderer is frozen: bug fixes only, no new options, until the dynamic blocks move to native blocks (PB-111, PB-210). A new option is added to the map, and only reaches dynamic blocks if it is also added to the PHP code. Changing the matching rules is an architectural decision: ask the maintainer first.

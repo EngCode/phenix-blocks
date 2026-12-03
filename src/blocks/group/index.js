@@ -8,11 +8,39 @@
 //===> Block Data <===//
 import Edit from './edit';
 import metadata from './block.json';
+import {legacyDeprecations} from '../pds-deprecations';
 
 //===> WordPress Modules <===//
 import { registerBlockType } from '@wordpress/blocks';
 import {InnerBlocks, useBlockProps} from '@wordpress/block-editor';
 
+
+//===> Block Output [legacy: the variant of a deprecation, see ../pds-deprecations.js] <===//
+const save = ({ attributes }, legacy = {}) => {
+    //====> Attributes Renderers <====//
+    const OptionsRenderer = window.PhenixBlocks.OptionsRenderer;
+
+    //===> Get Block Properties <===//
+    const renderProps = OptionsRenderer({attributes: attributes, blockProps: useBlockProps.save(), isSave: true, legacy: legacy.renderer});
+    const blockProps = renderProps.blockProps;
+    const TagName = attributes.style.isLink ? "a" : attributes.tagName;
+
+    //===> Layout Options <===//
+    blockProps.className += ` ${renderProps.container.className}`;
+
+    //===> Add Links/Lightbox URL <===//
+    if (attributes.style.isLink) {
+        blockProps.href = attributes.style.url || "#none";
+        if (attributes.style.url) blockProps.className.replace(attributes.style.url, "");
+    }
+
+    //===> Render <===//
+    return (
+        <TagName {...blockProps}>
+            <InnerBlocks.Content />
+        </TagName>
+    );
+};
 
 //===> Register Block <===//
 registerBlockType(metadata, {
@@ -20,31 +48,10 @@ registerBlockType(metadata, {
     
     /**===> @see ./edit.js <===*/
     edit : Edit,
-    
+
     /**===> Block Output <===*/
-    save : ({ attributes }) => {
-        //====> Attributes Renderers <====//
-        const OptionsRenderer = window.PhenixBlocks.OptionsRenderer;
+    save,
 
-        //===> Get Block Properties <===//
-        const renderProps = OptionsRenderer({attributes: attributes, blockProps: useBlockProps.save(), isSave: true});
-        const blockProps = renderProps.blockProps;
-        const TagName = attributes.style.isLink ? "a" : attributes.tagName;
-
-        //===> Layout Options <===//
-        blockProps.className += ` ${renderProps.container.className}`;
-
-        //===> Add Links/Lightbox URL <===//
-        if (attributes.style.isLink) {
-            blockProps.href = attributes.style.url || "#none";
-            if (attributes.style.url) blockProps.className.replace(attributes.style.url, "");
-        }
-
-        //===> Render <===//
-        return (
-            <TagName {...blockProps}>
-                <InnerBlocks.Content />
-            </TagName>
-        );
-    }
+    /**===> Older Saved Markup: @see ../pds-deprecations.js <===*/
+    deprecated: legacyDeprecations(metadata, save),
 });

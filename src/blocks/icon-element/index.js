@@ -8,8 +8,47 @@
 import Edit from './edit';
 import {__} from '@wordpress/i18n';
 import metadata from './block.json';
+import {legacyDeprecations} from '../pds-deprecations';
 import {registerBlockType} from '@wordpress/blocks';
 import {useBlockProps} from '@wordpress/block-editor';
+
+//===> Block Output [legacy: the variant of a deprecation, see ../pds-deprecations.js] <===//
+const save = ({ attributes }, legacy = {}) => {
+    //====> Attributes Renderers <====//
+    const OptionsRenderer = window.PhenixBlocks.OptionsRenderer;
+
+    //===> Get Block Properties <===//
+    const renderProps = OptionsRenderer({attributes: attributes, blockProps: useBlockProps.save(), isSave: true, legacy: legacy.renderer});
+    const blockProps = renderProps.blockProps;
+    const TagName = attributes.style.isLink ?  "a" : 'i';
+    let iconURl = "https://placehold.co/50x50.webp";
+
+    //===> Set Default Values <===//
+    blockProps.className += ` tx-align-center inline-block`;
+    blockProps.className += ` ${renderProps.container.className}`;
+    if (attributes.style.isLink) blockProps.href = attributes.style.url || "#";
+    if (attributes.type === "font" && !attributes.style.icon) blockProps.className += ` far fa-icons`;
+
+    const iconStyle = {
+        height: attributes.style.dimensions ? Phenix(document).toREM(attributes.style.dimensions) : Phenix(document).toREM(42),
+        lineHeight: attributes.style.dimensions ? Phenix(document).toREM(attributes.style.dimensions) : Phenix(document).toREM(42)
+    }
+
+    if (!attributes.style.freeWidth) {
+        iconStyle.width = attributes.style.dimensions ? Phenix(document).toREM(attributes.style.dimensions) : Phenix(document).toREM(42);
+    }
+
+    if (blockProps.style) {
+        blockProps.style = { ...blockProps.style, ...iconStyle };
+    } else {
+        blockProps.style = iconStyle;
+    }
+
+    //===> Render <===//
+    return (<TagName {...blockProps}>{attributes.type === "custom" ? 
+        <img alt="icon" className='fluid' src={attributes.style.icon?.includes("http") ? attributes.style.icon : iconURl} />
+    : null}</TagName>);
+};
 
 //===> Register Block <===//
 registerBlockType(metadata, {
@@ -17,42 +56,10 @@ registerBlockType(metadata, {
     
     /**===> @see ./edit.js <===*/
     edit : Edit,
-    
+
     /**===> Block Output <===*/
-    save : ({ attributes }) => {
-        //====> Attributes Renderers <====//
-        const OptionsRenderer = window.PhenixBlocks.OptionsRenderer;
+    save,
 
-        //===> Get Block Properties <===//
-        const renderProps = OptionsRenderer({attributes: attributes, blockProps: useBlockProps.save(), isSave: true});
-        const blockProps = renderProps.blockProps;
-        const TagName = attributes.style.isLink ?  "a" : 'i';
-        let iconURl = "https://placehold.co/50x50.webp";
-
-        //===> Set Default Values <===//
-        blockProps.className += ` tx-align-center inline-block`;
-        blockProps.className += ` ${renderProps.container.className}`;
-        if (attributes.style.isLink) blockProps.href = attributes.style.url || "#";
-        if (attributes.type === "font" && !attributes.style.icon) blockProps.className += ` far fa-icons`;
-
-        const iconStyle = {
-            height: attributes.style.dimensions ? Phenix(document).toREM(attributes.style.dimensions) : Phenix(document).toREM(42),
-            lineHeight: attributes.style.dimensions ? Phenix(document).toREM(attributes.style.dimensions) : Phenix(document).toREM(42)
-        }
-    
-        if (!attributes.style.freeWidth) {
-            iconStyle.width = attributes.style.dimensions ? Phenix(document).toREM(attributes.style.dimensions) : Phenix(document).toREM(42);
-        }
-
-        if (blockProps.style) {
-            blockProps.style = { ...blockProps.style, ...iconStyle };
-        } else {
-            blockProps.style = iconStyle;
-        }
-
-        //===> Render <===//
-        return (<TagName {...blockProps}>{attributes.type === "custom" ? 
-            <img alt="icon" className='fluid' src={attributes.style.icon?.includes("http") ? attributes.style.icon : iconURl} />
-        : null}</TagName>);
-    }
+    /**===> Older Saved Markup: @see ../pds-deprecations.js <===*/
+    deprecated: legacyDeprecations(metadata, save),
 });

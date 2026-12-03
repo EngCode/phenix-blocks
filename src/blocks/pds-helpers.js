@@ -9,6 +9,9 @@
 window.PhenixBlocks = {
     //====> Options Renderer: block attributes to classes, data-* attributes and styles, by the rules of src/blocks/options-map.json <====//
     OptionsRenderer : (options) => {
+        //===> Deprecated save(): an older version's renderer (pds-legacy-renderers.js, PB-269) <===//
+        if (options.legacy) return window.PhenixBlocks.LegacyRenderers[options.legacy](options);
+
         //===> Define Options <===//
         const {attributes, blockProps, isSave, hasColors, isColumn, isGrid} = options;
         const map = window.pdsOptionsMap;

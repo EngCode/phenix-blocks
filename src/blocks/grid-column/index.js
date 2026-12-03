@@ -8,11 +8,32 @@
 //===> Block Data <===//
 import Edit from './edit';
 import metadata from './block.json';
+import {legacyDeprecations} from '../pds-deprecations';
 
 //===> WordPress Modules <===//
 import { registerBlockType } from '@wordpress/blocks';
 import {InnerBlocks, useBlockProps} from '@wordpress/block-editor';
 
+
+//===> Block Output [legacy: the variant of a deprecation, see ../pds-deprecations.js] <===//
+const save = ({ attributes }, legacy = {}) => {
+    //====> Attributes Renderers <====//
+    const OptionsRenderer = window.PhenixBlocks.OptionsRenderer;
+
+    //===> Get Block Properties <===//
+    const renderProps = OptionsRenderer({attributes: attributes, blockProps: useBlockProps.save(), isColumn: true, isSave: true, legacy: legacy.renderer});
+    const blockProps = renderProps.blockProps;
+    const TagName = attributes.tagName;
+
+    //===> Flexbox Layouts <===//
+    if (attributes.isFlexbox) blockProps.className += ` ${renderProps.container.className}`;
+    else {blockProps.className += ` ${renderProps.container.className}`;}
+
+    //===> Render <===//
+    return <TagName {...blockProps}>
+        <InnerBlocks.Content />
+    </TagName>;
+};
 
 //===> Register Block <===//
 registerBlockType(metadata, {
@@ -22,22 +43,8 @@ registerBlockType(metadata, {
     edit : Edit,
 
     /**===> Block Output <===*/
-    save : ({ attributes }) => {
-        //====> Attributes Renderers <====//
-        const OptionsRenderer = window.PhenixBlocks.OptionsRenderer;
+    save,
 
-        //===> Get Block Properties <===//
-        const renderProps = OptionsRenderer({attributes: attributes, blockProps: useBlockProps.save(), isColumn: true, isSave: true});
-        const blockProps = renderProps.blockProps;
-        const TagName = attributes.tagName;
-
-        //===> Flexbox Layouts <===//
-        if (attributes.isFlexbox) blockProps.className += ` ${renderProps.container.className}`;
-        else {blockProps.className += ` ${renderProps.container.className}`;}
-
-        //===> Render <===//
-        return <TagName {...blockProps}>
-            <InnerBlocks.Content />
-        </TagName>;
-    }
+    /**===> Older Saved Markup: @see ../pds-deprecations.js <===*/
+    deprecated: legacyDeprecations(metadata, save),
 });

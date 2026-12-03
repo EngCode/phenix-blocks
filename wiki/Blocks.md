@@ -10,7 +10,7 @@ src/blocks/<folder>/
 ├── index.js       registerBlockType(metadata, { icon, edit, save, deprecated })
 ├── edit.js        editor UI: toolbar (BlockControls), sidebar (InspectorControls), preview
 ├── save.js        optional: save() in its own file (Text)
-├── deprecated.js  optional: older saved markup (Text)
+├── deprecated.js  optional: older saved markup (Text); the others use ../pds-deprecations.js
 ├── preview.jpg    inserter preview
 └── index.php      dynamic blocks only: the render callback, nothing else
 ```
@@ -72,7 +72,16 @@ The Text block (`src/blocks/text/`) is the example:
 
 - `utils.js` holds the shared helpers: the list types, the tag for each type, and converting between list items and content.
 - `save.js` exports `makeSave()`, so the current save and the deprecations share one implementation.
-- `deprecated.js` has two entries. Lists saved with RichText `multiline` are read back from the HTML, and a headline saved as `<p>` becomes a paragraph again.
+- `deprecated.js` has two entries. Lists saved with RichText `multiline` are read back from the HTML, and a headline saved as `<p>` becomes a paragraph again. Each also has a copy with the 1.3.0 renderer (below).
+
+### Older renderers (PB-269)
+
+The static blocks get their classes, `data-*` attributes and styles from the shared `OptionsRenderer`, so most changes to saved markup come from the renderer, not from a block's `save()`. A copy of an old `save()` would still call today's renderer, so the older renderers are kept instead:
+
+- `src/blocks/pds-legacy-renderers.js` holds `PhenixBlocks.LegacyRenderers`: each entry is a released renderer copied unchanged (today `'1.3'`, from tag `v1.3.0`). It loads after `pds-helpers.js` as `pds-blocks-legacy`, a dependency of every block editor script.
+- `OptionsRenderer({ …, legacy: '1.3' })` hands the call to that entry.
+- Each static block's `save()` takes a second argument, the variant: `save(props, { renderer, … })`. `src/blocks/pds-deprecations.js` builds one deprecation per variant with `legacyDeprecations(metadata, save, variants)`; the default is one variant per entry of `LEGACY_RENDERERS`. Media also lists `noAlt` variants (versions before the image `alt`).
+- The renders from 1.5.6 to 2.0.0-alpha.2 are the same, so 1.3.0 is the only older renderer so far. When a change to the renderer changes saved markup, copy the renderer as it was into a new entry, add it to the front of `LEGACY_RENDERERS`, and add saved content from before the change to `tests/fixtures/blocks-legacy/`.
 
 ## Adding a block
 

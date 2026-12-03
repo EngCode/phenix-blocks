@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.6.0] — 2026-12-03
+
 ### Added
 - Optimization → "Remove Core Layout Styles" (`pds_remove_layout_support`): turn it off to keep WordPress core layout support on rendered blocks. It stays on until a site turns it off, so nothing changes by default
 

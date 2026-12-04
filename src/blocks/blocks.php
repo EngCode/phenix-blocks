@@ -195,6 +195,8 @@ if (!function_exists('phenix_blocks')) :
         if (is_admin()) :
             wp_enqueue_script('pds-blocks-logic', plugin_dir_url(__FILE__).'pds-helpers.js', $blocksDependencies, $version , true);
             wp_enqueue_script('pds-blocks-data', plugin_dir_url(__FILE__).'pds-data-list.js', $blocksDependencies, $version , true);
+            //===> Older Renderers for Block Deprecations (PB-269) <===//
+            wp_enqueue_script('pds-blocks-legacy', plugin_dir_url(__FILE__).'pds-legacy-renderers.js', array('pds-blocks-logic'), $version , true);
         endif;
 
         //====> GB Core Blocks Remover <====//

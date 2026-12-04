@@ -9,11 +9,27 @@
 import Edit from './edit';
 import {__} from '@wordpress/i18n';
 import metadata from './block.json';
+import {legacyDeprecations, releaseDeprecations} from '../pds-deprecations';
+import {textListItem as releasedSaves} from '../legacy-saves';
 import {registerBlockType} from '@wordpress/blocks';
 import {RichText, useBlockProps} from '@wordpress/block-editor';
 
 //====> Attributes Renderers <====//
 const OptionsRenderer = window.PhenixBlocks.OptionsRenderer;
+
+//===> Block Output [legacy: the variant of a deprecation, see ../pds-deprecations.js] <===//
+const save = ({ attributes }, legacy = {}) => {
+    //===> Get Block Properties <===//
+    const renderProps = OptionsRenderer({attributes: attributes, blockProps: useBlockProps.save(), isSave: true, legacy: legacy.renderer});
+    const blockProps = renderProps.blockProps;
+    const TagName = attributes.tagName;
+
+    //===> Layout Options <===//
+    blockProps.className += `${renderProps.container.className}`;
+
+    //===> Render <===//
+    return (<RichText.Content {...blockProps} tagName={TagName} value={attributes.content} />);
+};
 
 //===> Register Block <===//
 registerBlockType(metadata, {
@@ -23,16 +39,8 @@ registerBlockType(metadata, {
     edit : Edit,
 
     /**===> Block Output <===*/
-    save : ({ attributes }) => {
-        //===> Get Block Properties <===//
-        const renderProps = OptionsRenderer({attributes: attributes, blockProps: useBlockProps.save(), isSave: true});
-        const blockProps = renderProps.blockProps;
-        const TagName = attributes.tagName;
+    save,
 
-        //===> Layout Options <===//
-        blockProps.className += `${renderProps.container.className}`;
-
-        //===> Render <===//
-        return (<RichText.Content {...blockProps} tagName={TagName} value={attributes.content} />);
-    }
+    /**===> Older Saved Markup: @see ../pds-deprecations.js <===*/
+    deprecated: [...legacyDeprecations(metadata, save), ...releaseDeprecations(metadata, releasedSaves)],
 });

@@ -9,11 +9,40 @@
 //===> Block Data <===//
 import Edit from './edit';
 import metadata from './block.json';
+import {legacyDeprecations, releaseDeprecations} from '../pds-deprecations';
+import {container as releasedSaves} from '../legacy-saves';
 
 //===> WordPress Modules <===//
 import { registerBlockType } from '@wordpress/blocks';
 import {InnerBlocks, useBlockProps} from '@wordpress/block-editor';
 
+
+//===> Block Output [legacy: the variant of a deprecation, see ../pds-deprecations.js] <===//
+const save = ({ attributes }, legacy = {}) => {
+    //====> Attributes Renderers <====//
+    const OptionsRenderer = window.PhenixBlocks.OptionsRenderer;
+
+    //===> Get Block Properties <===//
+    const TagName = attributes.tagName;
+    const renderProps = OptionsRenderer({attributes: attributes, blockProps: useBlockProps.save(), isSave: true, legacy: legacy.renderer});
+    const blockProps = renderProps.blockProps;
+
+    //===> Layout Options <===//
+    if (!attributes.isSection) blockProps.className += ` ${renderProps.container.className}`;
+
+    //===> Render <===//
+    return (
+        <TagName {...blockProps}>
+            {attributes.isSection ?
+                <div className={renderProps.container.className}>
+                    <InnerBlocks.Content />
+                </div>
+            :
+                <InnerBlocks.Content />
+            }
+        </TagName>
+    );
+};
 
 //===> Register Block <===//
 registerBlockType(metadata, {
@@ -21,31 +50,10 @@ registerBlockType(metadata, {
     
     /**===> @see ./edit.js <===*/
     edit : Edit,
-    
+
     /**===> Block Output <===*/
-    save : ({ attributes }) => {
-        //====> Attributes Renderers <====//
-        const OptionsRenderer = window.PhenixBlocks.OptionsRenderer;
+    save,
 
-        //===> Get Block Properties <===//
-        const TagName = attributes.tagName;
-        const renderProps = OptionsRenderer({attributes: attributes, blockProps: useBlockProps.save(), isSave: true});
-        const blockProps = renderProps.blockProps;
-
-        //===> Layout Options <===//
-        if (!attributes.isSection) blockProps.className += ` ${renderProps.container.className}`;
-
-        //===> Render <===//
-        return (
-            <TagName {...blockProps}>
-                {attributes.isSection ?
-                    <div className={renderProps.container.className}>
-                        <InnerBlocks.Content />
-                    </div>
-                :
-                    <InnerBlocks.Content />
-                }
-            </TagName>
-        );
-    }
+    /**===> Older Saved Markup: @see ../pds-deprecations.js <===*/
+    deprecated: [...legacyDeprecations(metadata, save), ...releaseDeprecations(metadata, releasedSaves)],
 });

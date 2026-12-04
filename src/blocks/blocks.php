@@ -264,6 +264,9 @@ if (!function_exists('pds_blocks_register_editor_helpers')) :
             wp_add_inline_script('pds-blocks-logic', 'window.pdsOptionsMap = ' . wp_json_encode($options_map) . ';', 'before');
         }
         wp_register_script('pds-blocks-data', $helpers_uri.'pds-data-list.js', $dependencies, $version, true);
+
+        //===> Older Renderers for Block Deprecations (PB-269) <===//
+        wp_register_script('pds-blocks-legacy', $helpers_uri.'pds-legacy-renderers.js', array('pds-blocks-logic'), $version, true);
     }
 endif;
 
@@ -280,7 +283,7 @@ if (!function_exists('pds_blocks_add_editor_deps')) :
         foreach ($block_type->editor_script_handles as $handle) {
             if (!isset($scripts->registered[$handle])) { continue; }
             $deps = $scripts->registered[$handle]->deps;
-            $scripts->registered[$handle]->deps = array_unique(array_merge($deps, array('pds-blocks-logic', 'pds-blocks-data')));
+            $scripts->registered[$handle]->deps = array_unique(array_merge($deps, array('pds-blocks-logic', 'pds-blocks-legacy', 'pds-blocks-data')));
         }
     }
 endif;

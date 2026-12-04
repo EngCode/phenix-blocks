@@ -10,7 +10,7 @@ src/blocks/<folder>/
 ├── index.js       registerBlockType(metadata, { icon, edit, save, deprecated })
 ├── edit.js        editor UI: toolbar (BlockControls), sidebar (InspectorControls), preview
 ├── save.js        optional: save() in its own file (Text)
-├── deprecated.js  optional: older saved markup (Text)
+├── deprecated.js  optional: older saved markup (Text); the others use ../pds-deprecations.js
 ├── preview.jpg    inserter preview
 └── index.php      dynamic blocks only: the render callback, nothing else
 ```
@@ -72,7 +72,21 @@ The Text block (`src/blocks/text/`) is the example:
 
 - `utils.js` holds the shared helpers: the list types, the tag for each type, and converting between list items and content.
 - `save.js` exports `makeSave()`, so the current save and the deprecations share one implementation.
-- `deprecated.js` has two entries. Lists saved with RichText `multiline` are read back from the HTML, and a headline saved as `<p>` becomes a paragraph again.
+- `deprecated.js` has two entries. Lists saved with RichText `multiline` are read back from the HTML, and a headline saved as `<p>` becomes a paragraph again. Each also has a copy with the 1.3.0 renderer (below).
+
+### Older releases (PB-269)
+
+The static blocks get their classes, `data-*` attributes and styles from the shared `OptionsRenderer`, so most changes to saved markup come from the renderer, not from a block's `save()`. A copy of an old `save()` would still call today's renderer, so the old renderers are kept too:
+
+- `scripts/legacy/build-legacy-saves.mjs` reads the release tags (1.0.0 to 1.3.0) from git and writes two files. Don't edit them by hand.
+  - `src/blocks/pds-legacy-renderers.js`: `PhenixBlocks.LegacyRenderers`, one entry per distinct renderer, unchanged, named by the first release that shipped it (`'1.0.0'` … `'1.3.0'`). It loads after `pds-helpers.js` as `pds-blocks-legacy`, a dependency of every block editor script.
+  - `src/blocks/legacy-saves.js`: per block, each distinct pair of a released `save()` and its release's renderer, newest first.
+- `OptionsRenderer({ …, legacy: '<id>' })` hands the call to that entry.
+- `src/blocks/pds-deprecations.js` builds the deprecations:
+  - `legacyDeprecations(metadata, save, variants)`: today's `save()` (which takes a variant as its second argument), first with no variant, then once per variant. The default variants are the renderers in `LEGACY_RENDERERS` (`'1.3.0'`, for the untagged releases between 1.3.0 and 1.5.6). Media also lists `noAlt` variants.
+  - `releaseDeprecations(metadata, saves)`: one entry per released save.
+  - `withRepair()` wraps every entry: it repairs attributes an import damaged before 1.5.11 (`u002d` instead of `-`, PB-211) in `save()` and `migrate()`. It does nothing to clean attributes.
+- Releases 1.5.6 to 2.0.0-alpha.2 save the same markup. When a change to the renderer or a `save()` changes saved markup, tag the release, add the tag to `TAGS` in the build script and run it, and add saved content from before the change to `tests/fixtures/blocks-legacy/`.
 
 ## Adding a block
 

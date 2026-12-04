@@ -54,7 +54,7 @@ The editor reads it to fill selects (theme parts, template options, menu locatio
 
 ## Data Manager data
 
-Each Data Manager list is a single option holding an array of objects. They are all autoloaded (PB-199 is to check the size of patterns).
+Each Data Manager list is a single option holding an array of objects. They are all autoloaded except `block_patterns` (PB-199): it holds every pattern's markup (up to 600 KB on a real site), so it is read only by `pds_register_patterns()` on admin screens, REST requests, and front-end requests that render a `phenix/` pattern block. Saving it through the options endpoint keeps autoload off, and the defaults routine turns it off once per plugin version (`wp_set_option_autoload()`).
 
 | Option | Item shape (main keys) | Registered by |
 |---|---|---|
@@ -62,7 +62,7 @@ Each Data Manager list is a single option holding an array of objects. They are 
 | `pds_taxonomies` | `enable`, `name`, `label`, `label-singular`, `singular`, `post_types`, `hierarchical` | `pds_tax_create()` |
 | `menu_locations` | `title`, `name` | `register_nav_menu()`. The old `{ name: title }` shape is converted on load |
 | `pds_metabox` | `name`, `label`, `datatype` (post types or taxonomies), `post_types` / `taxonomies`, `position`, `fields`. Each field has `name`, `label` and `type` (text-like inputs, `textarea`, `select`, `multi-select`, `option-checkbox`, `option-radio`, `option-switch`, `media-file`, `repeater` with `sub_fields`), plus `options` for choice fields | `pds_metabox_create()`: meta boxes on post screens and fields on term screens, saved as post/term meta |
-| `block_patterns` | `title`, `name`, `category`, `width`, `content` | `pds_add_pattern()`; the categories come from `pds_patterns_cats()` |
+| `block_patterns` | `title`, `name`, `category`, `width`, `content` | `pds_register_patterns()` (not autoloaded, see above); the categories come from `pds_patterns_cats()` |
 | `users_roles` | a copy of `$wp_roles->roles` | `pds_users_roles_register()` on `init` |
 | `countries_list` | keyed by lower-case code: `name`, `code`, `dial_code`, `capital`, `flag`, `flag_1x1` | `pds_countries_register()` on activation |
 | `theme_parts` | the `template-parts/` tree | `pds_update_theme_parts()` |

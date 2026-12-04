@@ -8,6 +8,7 @@
  * 2. Rendering: each saved-block fixture is published as a page and opened as a visitor. The page must answer 200,
  *    show no PHP error, notice or deprecation, and keep no unrendered Phenix block comment.
  * 3. Spacing collector: values off the spacing scale get their CSS, and the responsive values of the same side too.
+ * 4. Patterns: the editor lists the Data Manager patterns over REST, and a page with a phenix/ pattern block renders it.
  * Exit code 1 when any check fails.
  */
 import { chromium, request } from 'playwright-core';
@@ -68,6 +69,17 @@ const needed = ['.pdt-12{', '.pdt-md-20{', '.mb-7{'].filter(rule => !css.replace
 spacing.error ? fail(`spacing collector: could not publish (${spacing.error})`)
     : needed.length ? fail(`spacing collector: no CSS for ${needed.join(', ')}${css ? '' : ' (no pds-custom-spacing style at all)'}`)
     : pass('spacing collector: pdt-12, pdt-md-20 (same side) and mb-7 have CSS');
+
+//===> 4. Patterns (PB-199): block_patterns is read only where patterns are used: the editor gets them over REST,
+// and a page that uses a phenix/ pattern block still renders it for visitors <===//
+const patterns = await api('/wp/v2/block-patterns/patterns');
+patterns.error ? fail(`patterns: REST list failed (${patterns.error})`)
+    : patterns.data.some(pattern => pattern.name === 'phenix/blog-example') ? pass('patterns: the editor lists phenix/blog-example over REST')
+    : fail('patterns: phenix/blog-example is missing from the REST list');
+const patternPage = await publish('Pattern block', '<!-- wp:pattern {"slug":"phenix/blog-example"} /-->');
+patternPage.error ? fail(`patterns: could not publish (${patternPage.error})`)
+    : (patternPage.html || '').includes('radius-top') ? pass('patterns: a page with the phenix/blog-example pattern block renders it for visitors')
+    : fail('patterns: the phenix/blog-example pattern block rendered nothing on the front end');
 
 await visitor.dispose();
 await browser.close();

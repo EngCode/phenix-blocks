@@ -50,6 +50,8 @@ if (!function_exists('pds_cpt_create')) :
                 if ($template == "") {
                     $template = array();
                 } else {
+                    //===> An Editor Pattern (wp_block:<id>) Is Registered as pds-template/<id> (patterns-migration.php) <===//
+                    if (str_starts_with($template, 'wp_block:')) $template = 'pds-template/' . intval(substr($template, 9));
                     $template = array (
                         array('core/pattern',
                             array ('slug' => $template),

@@ -54,7 +54,7 @@ The editor reads it to fill selects (theme parts, template options, menu locatio
 
 ## Data Manager data
 
-Each Data Manager list is a single option holding an array of objects. They are all autoloaded except `block_patterns` (PB-199): it holds every pattern's markup (up to 600 KB on a real site), so it is read only by `pds_register_patterns()` on admin screens, REST requests, and front-end requests that render a `phenix/` pattern block. Saving it through the options endpoint keeps autoload off, and the defaults routine turns it off once per plugin version (`wp_set_option_autoload()`).
+Each Data Manager list is a single option holding an array of objects. They are all autoloaded except `block_patterns`. That option is the old Block Patterns list: the screen was removed in PB-315, and `pds_migrate_patterns()` (`admin/modules/patterns-migration.php`) copies its entries into not-synced editor patterns once (on `admin_init` for an administrator, and again when the option changes, for example an import), keeps a name → `wp_block` ID map in `pds_patterns_map`, and rewrites `pds_types` templates `phenix/{name}` to `wp_block:{id}`. `pds_register_patterns()` keeps `phenix/{name}` registered from the copies (hidden from the inserter) on admin, REST and front-end requests that render it. The option itself stays until the copies are confirmed.
 
 | Option | Item shape (main keys) | Registered by |
 |---|---|---|
@@ -62,7 +62,7 @@ Each Data Manager list is a single option holding an array of objects. They are 
 | `pds_taxonomies` | `enable`, `name`, `label`, `label-singular`, `singular`, `post_types`, `hierarchical` | `pds_tax_create()` |
 | `menu_locations` | `title`, `name` | `register_nav_menu()`. The old `{ name: title }` shape is converted on load |
 | `pds_metabox` | `name`, `label`, `datatype` (post types or taxonomies), `post_types` / `taxonomies`, `position`, `fields`. Each field has `name`, `label` and `type` (text-like inputs, `textarea`, `select`, `multi-select`, `option-checkbox`, `option-radio`, `option-switch`, `media-file`, `repeater` with `sub_fields`), plus `options` for choice fields | `pds_metabox_create()`: meta boxes on post screens and fields on term screens, saved as post/term meta |
-| `block_patterns` | `title`, `name`, `category`, `width`, `content` | `pds_register_patterns()` (not autoloaded, see above); the categories come from `pds_patterns_cats()` |
+| `block_patterns` | `title`, `name`, `category`, `width`, `content` | No screen since PB-315; copied to editor patterns by `pds_migrate_patterns()` (see above) |
 | `users_roles` | a copy of `$wp_roles->roles` | `pds_users_roles_register()` on `init` |
 | `countries_list` | keyed by lower-case code: `name`, `code`, `dial_code`, `capital`, `flag`, `flag_1x1` | `pds_countries_register()` on activation |
 | `theme_parts` | the `template-parts/` tree | `pds_update_theme_parts()` |

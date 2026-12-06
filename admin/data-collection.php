@@ -64,21 +64,6 @@
         }
     }
 
-    //===> Patterns Panel <===//
-    if (!function_exists('pds_patterns_panel')) {
-        function pds_patterns_panel() {
-            //===> Start Data <===//
-            $template_markup = '';
-            ob_start();
-            //===> Get Panel Template <===//
-            include(dirname(__FILE__) . '/panels/block-patterns.php');
-            //===> Stop Data <===//
-            $template_output = ob_get_clean();
-            $template_markup .= $template_output;
-            return "{$template_markup}";
-        }
-    }
-
     //===> Import / Export Panel <===//
     if (!function_exists('pds_import_export_panel')) {
         function pds_import_export_panel() {
@@ -126,13 +111,6 @@
                     "slug"  => "pds-taxonomy",
                     "icon"  => "fas fa-boxes",
                     "content" => 'pds_taxonomies_panel',
-                ),
-                //==> Patterns Panel <==//
-                array(
-                    "title" => "Block Patterns",
-                    "slug"  => "pds-patterns",
-                    "icon"  => "fas fa-file-alt",
-                    "content" => 'pds_patterns_panel',
                 ),
                 //==> Meta Boxes Panel <==//
                 array(

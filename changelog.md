@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Data Manager → Block Patterns shows a notice: the screen is removed in 2.0, where the stored patterns are copied into editor patterns (PB-315). Nothing else changes in 1.x.
+
 ### Fixed
 - **Content saved by older versions opens without "unexpected or invalid content"** (PB-269, from the v2 branch): Button, Container, Column, Row, Group, Icon, Media, Popup, Text and List Item accept the markup of every tagged release from 1.0.0 to 1.3.0 (each block's save as released, with that release's renderer, kept unchanged in `src/blocks/pds-legacy-renderers.js` and `src/blocks/legacy-saves.js`, built by `scripts/legacy/build-legacy-saves.mjs`), and today's save with the 1.3.0 renderer for the releases up to 1.5.5. That covers px sizes and borders, `*-custom` spacing classes, `0` values left out and Media images without `alt`. Blocks whose settings an import damaged before 1.5.11 (`u002du002dwp` instead of `--wp`) are repaired when they open. Blocks are upgraded the next time the page is saved. Test content: `tests/fixtures/blocks-legacy/`.
 

@@ -13,6 +13,9 @@
     $args2 = array('post_type' => 'page');
     $pages = get_pages($args2); 
 ?>
+<!-- Notice: this screen goes away in 2.0 (PB-315) -->
+<div class="notice notice-info inline mb-20"><p><?php echo esc_html__('This screen is removed in Phenix Blocks 2.0: make new patterns in the editor (Patterns). When you update, the patterns listed here are copied into editor patterns, and pages, templates and post types that use them keep working.', "pds-blocks"); ?></p></div>
+
 <!-- Layouts -->
 <div class="flexbox align-between align-center-y mb-20">
     <!-- Area Head -->

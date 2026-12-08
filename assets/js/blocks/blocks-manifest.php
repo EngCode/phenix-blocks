@@ -20,6 +20,9 @@ return array(
 			)
 		),
 		'attributes' => array(
+			'htmlAttributes' => array(
+				'type' => 'array'
+			),
 			'id' => array(
 				'type' => 'string',
 				'default' => ''
@@ -155,6 +158,9 @@ return array(
 			)
 		),
 		'attributes' => array(
+			'htmlAttributes' => array(
+				'type' => 'array'
+			),
 			'metadata' => array(
 				'type' => 'object',
 				'default' => array(
@@ -302,6 +308,9 @@ return array(
 			)
 		),
 		'attributes' => array(
+			'htmlAttributes' => array(
+				'type' => 'array'
+			),
 			'metadata' => array(
 				'type' => 'object',
 				'default' => array(
@@ -393,6 +402,9 @@ return array(
 			)
 		),
 		'attributes' => array(
+			'htmlAttributes' => array(
+				'type' => 'array'
+			),
 			'metadata' => array(
 				'type' => 'object',
 				'default' => array(
@@ -474,6 +486,9 @@ return array(
 			)
 		),
 		'attributes' => array(
+			'htmlAttributes' => array(
+				'type' => 'array'
+			),
 			'metadata' => array(
 				'type' => 'object',
 				'default' => array(
@@ -546,6 +561,9 @@ return array(
 			)
 		),
 		'attributes' => array(
+			'htmlAttributes' => array(
+				'type' => 'array'
+			),
 			'metadata' => array(
 				'type' => 'object',
 				'default' => array(
@@ -736,6 +754,9 @@ return array(
 			)
 		),
 		'attributes' => array(
+			'htmlAttributes' => array(
+				'type' => 'array'
+			),
 			'metadata' => array(
 				'type' => 'object',
 				'default' => array(
@@ -1000,6 +1021,9 @@ return array(
 			)
 		),
 		'attributes' => array(
+			'htmlAttributes' => array(
+				'type' => 'array'
+			),
 			'metadata' => array(
 				'type' => 'object',
 				'default' => array(
@@ -1271,6 +1295,9 @@ return array(
 			)
 		),
 		'attributes' => array(
+			'htmlAttributes' => array(
+				'type' => 'array'
+			),
 			'metadata' => array(
 				'type' => 'object',
 				'default' => array(
@@ -1353,6 +1380,9 @@ return array(
 			)
 		),
 		'attributes' => array(
+			'htmlAttributes' => array(
+				'type' => 'array'
+			),
 			'metadata' => array(
 				'type' => 'object',
 				'default' => array(

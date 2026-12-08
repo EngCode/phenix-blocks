@@ -31249,5 +31249,143 @@
    "attrs": {},
    "style": {}
   }
+ },
+ {
+  "block": "phenix/group",
+  "source": "extra-inputs.json",
+  "attributes": {
+   "htmlAttributes": [
+    {
+     "name": "data-track",
+     "value": "hero"
+    },
+    {
+     "name": "aria-describedby",
+     "value": "intro"
+    },
+    {
+     "name": "Role",
+     "value": "region"
+    }
+   ]
+  },
+  "expected": {
+   "className": [],
+   "container": [],
+   "attrs": {
+    "data-track": "hero",
+    "aria-describedby": "intro",
+    "role": "region"
+   },
+   "style": {}
+  }
+ },
+ {
+  "block": "phenix/group",
+  "source": "extra-inputs.json",
+  "attributes": {
+   "htmlAttributes": [
+    {
+     "name": "data-track",
+     "value": "hero"
+    },
+    {
+     "name": "aria-describedby",
+     "value": "intro"
+    },
+    {
+     "name": "Role",
+     "value": "region"
+    }
+   ]
+  },
+  "options": {
+   "isSave": false
+  },
+  "expected": {
+   "className": [],
+   "container": [],
+   "attrs": {},
+   "style": {}
+  }
+ },
+ {
+  "block": "phenix/button",
+  "source": "extra-inputs.json",
+  "attributes": {
+   "type": "normal",
+   "htmlAttributes": [
+    {
+     "name": "onclick",
+     "value": "alert(1)"
+    },
+    {
+     "name": "href",
+     "value": " javascript:alert(1)"
+    },
+    {
+     "name": "class",
+     "value": "x"
+    },
+    {
+     "name": "bad name",
+     "value": "x"
+    },
+    {
+     "name": "title",
+     "value": "\"quoted\" <b>"
+    }
+   ]
+  },
+  "expected": {
+   "className": [
+    "btn"
+   ],
+   "container": [],
+   "attrs": {
+    "title": "\"quoted\" <b>"
+   },
+   "style": {}
+  }
+ },
+ {
+  "block": "phenix/button",
+  "source": "extra-inputs.json",
+  "attributes": {
+   "type": "normal",
+   "htmlAttributes": [
+    {
+     "name": "onclick",
+     "value": "alert(1)"
+    },
+    {
+     "name": "href",
+     "value": " javascript:alert(1)"
+    },
+    {
+     "name": "class",
+     "value": "x"
+    },
+    {
+     "name": "bad name",
+     "value": "x"
+    },
+    {
+     "name": "title",
+     "value": "\"quoted\" <b>"
+    }
+   ]
+  },
+  "options": {
+   "isSave": false
+  },
+  "expected": {
+   "className": [
+    "btn"
+   ],
+   "container": [],
+   "attrs": {},
+   "style": {}
+  }
  }
 ]

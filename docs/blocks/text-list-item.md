@@ -22,6 +22,7 @@ title: "List Item"
 
 | Attribute | Type | Default |
 |---|---|---|
+| `htmlAttributes` | array | — |
 | `metadata` | object | `{}` |
 | `id` | string | `""` |
 | `tagName` | string | `"li"` |

@@ -21,6 +21,7 @@ title: "Popup/Modal"
 
 | Attribute | Type | Default |
 |---|---|---|
+| `htmlAttributes` | array | — |
 | `metadata` | object | `{}` |
 | `preview` | boolean | `false` |
 | `align` | string | `"full"` |

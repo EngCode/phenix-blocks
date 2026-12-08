@@ -34,6 +34,7 @@
     ],
 
     "objects": [
+        { "option": "htmlAttributes", "to": "handler", "handler": "htmlAttribute", "$comment": "Custom HTML attributes (PB-196): a list of {name, value}, printed in save() only." },
         { "option": "flexbox", "subIncludes": "cols", "to": "handler", "handler": "flexboxColumns", "pattern": "^cols(-(sm|md|lg|xl))?$", "schema": "number" },
         { "option": "slider", "to": "handler", "handler": "slider" },
 

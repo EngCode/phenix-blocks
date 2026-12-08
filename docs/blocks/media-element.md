@@ -21,6 +21,7 @@ title: "Multimedia"
 
 | Attribute | Type | Default |
 |---|---|---|
+| `htmlAttributes` | array | — |
 | `metadata` | object | `{}` |
 | `main` | string | `"px-media"` |
 | `setting` | object | `{}` |

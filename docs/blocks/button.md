@@ -21,6 +21,7 @@ title: "Button"
 
 | Attribute | Type | Default |
 |---|---|---|
+| `htmlAttributes` | array | — |
 | `id` | string | `""` |
 | `className` | string | `""` |
 | `metadata` | object | `{}` |

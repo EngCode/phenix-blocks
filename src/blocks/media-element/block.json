@@ -14,6 +14,7 @@
 	},
 
     "attributes" : {
+        "htmlAttributes": {"type": "array"},
         "metadata": {
             "type": "object",
             "default": {}

@@ -22,6 +22,7 @@ title: "Text Element"
 
 | Attribute | Type | Default |
 |---|---|---|
+| `htmlAttributes` | array | — |
 | `metadata` | object | `{}` |
 | `id` | string | `""` |
 | `type` | string | `"paragraph"` |

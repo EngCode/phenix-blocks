@@ -254,7 +254,7 @@ if (!function_exists('pds_blocks_register_editor_helpers')) :
     function pds_blocks_register_editor_helpers() {
         $version = PDS_BLOCKS_VERSION;
         $helpers_uri = plugin_dir_url(__FILE__);
-        $dependencies = array('wp-blocks', 'wp-element', 'wp-editor', 'wp-edit-site', 'wp-plugins');
+        $dependencies = array('wp-blocks', 'wp-element', 'wp-editor', 'wp-edit-site', 'wp-plugins', 'wp-hooks', 'wp-compose', 'wp-block-editor', 'wp-components', 'wp-i18n');
 
         wp_register_script('pds-blocks-logic', $helpers_uri.'pds-helpers.js', $dependencies, $version, true);
 

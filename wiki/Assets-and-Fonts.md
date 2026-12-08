@@ -64,6 +64,17 @@ Font names are taken from the slug: dashes become spaces and words are capitalis
 
 `wp_resource_hints` adds `preconnect` and `dns-prefetch` for the Google Fonts hosts while Google Fonts are enabled. The Google Fonts list on the settings screen comes from `assets/json/google-fonts.json`, built by `npm run fonts:google` from the public fonts.google.com metadata (no key, no request from the site). When the `pds_gfonts_api_key` option holds the site's own key, the live Google Fonts API list is used instead, cached for 7 days in the `pds_google_fonts_list` transient; if that request fails, the bundled list is shown. Refresh the bundled list before a release.
 
+## theme.json presets
+
+`inc/pds-theme-json.php` hooks `wp_theme_json_data_theme` (PB-110):
+
+- **Colours.** Phenix CSS reads its colours from presets (`src/sass/integration/_wordpress.scss`). `pds_theme_json_palette()` holds those 32 slugs with the defaults of `src/sass/_theme.scss`; each slug the theme does not define is added to the theme's palette. A theme preset with the same slug wins, and Global Styles overrides both.
+- **Fonts.** `pds_theme_json_font_families()` adds `primary-font`, `secondary-font` and `style-font` with `var(--primary-font)` and so on, so core blocks and the Site Editor can pick the Phenix fonts.
+- A preset list of one origin replaces the whole list when merged, so the filter sends the theme's own presets back with the missing ones appended (`pds_theme_json_fill_presets()`). When nothing is missing it changes nothing.
+- No native block supports are turned on: Phenix blocks keep their own option sets, and their saved markup does not change.
+
+Keep the palette in step with `_theme.scss` and `_wordpress.scss` when a colour variable is added.
+
 ## Icon fonts
 
 `pds_icon_font` picks one of the following:

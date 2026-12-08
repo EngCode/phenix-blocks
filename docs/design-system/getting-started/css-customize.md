@@ -21,7 +21,7 @@ Phenix reads its colours, fonts, weights, z-index levels and rem base from CSS v
 }
 ```
 
-- In a WordPress theme, put these in the theme's stylesheet or `theme.json` styles. The plugin itself writes `--primary-font`, `--secondary-font`, `--style-font` and `--icons-font` from Design System → Fonts.
+- In a WordPress theme, the colours come from the `theme.json` palette: Phenix sets `--primary-color` to `var(--wp--preset--color--primary)`, `--primary-hover` to `…--primary-hvr`, `--primary-reverse` to `…--primary-txt`, `--info-light` to `…--info-offwhite`, and so on (`src/sass/integration/_wordpress.scss`). Give a palette colour the same slug in the theme's `theme.json` to change it, or change it in Global Styles. The plugin adds every slug the theme leaves out with the default value above, so Phenix colours also work with themes that are not Phenix themes, and lists the Primary, Secondary and Style fonts as font families (PB-110). The plugin itself writes `--primary-font`, `--secondary-font`, `--style-font` and `--icons-font` from Design System → Fonts.
 - Each colour comes in a set: `-color` (the colour), `-hover`, `-dark`, `-reverse` (text on top of it), `-offwhite` (a light tint) and `-light`. Change the whole set so buttons, hovers and light backgrounds stay consistent.
 - The gradient variables are colour lists, used as `linear-gradient(var(--gradient-rotation), var(--primary-gradient))` by the `bg-grade-*` classes.
 - The `--component-*` variables are the backgrounds and text colours of form controls, dropdowns and submenus; change them for a dark design.

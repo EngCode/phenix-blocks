@@ -58,6 +58,7 @@ Lists posts of any post type, rendered with a card template from the theme (`tem
 - **Toolbar:** **Columns Number** per screen and the Sizes set.
 - **Sidebar:**
   - **General Setting:** HTML ID, post type, **Card Template** (a file from the theme's `template-parts`), order, order by, posts per page, **Pagination**, **IS Search** (use the search keywords and taxonomy filters from the URL on search pages).
+  - **Pagination** (when Pagination is on): the classes of the list, of every page button, of the other pages and of the current page, and the previous and next icon classes. These are the parameters of the theme function `pagination()`; an empty field keeps its default (shown as the placeholder).
   - **Query by Taxonomies:** filter by terms.
   - **Grid Layout:** grid mode and flexbox options.
   - **Slider Options**.

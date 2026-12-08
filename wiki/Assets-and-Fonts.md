@@ -22,7 +22,7 @@ Everything about loading CSS, JavaScript and fonts is in `inc/pds-assets.php`. T
 
 ## Libraries loaded on demand
 
-`assets/lib/` holds Splide (sliders), Masonry, Marquee, Typewriter, MixItUp and the range slider. `phenix.js` loads each one with `Phenix(document).import()` only when the page has an element that needs it, for example `.px-slider` or `.px-masonry`. The animation stylesheets in `assets/css/animations/` load the same way. The front-end integration calls `animations()` on every page, so `all.css` and `utilities.css` always load there (PB-123 is to load smaller sets).
+`assets/lib/` holds Splide (sliders), Masonry, Marquee, Typewriter, MixItUp and the range slider. `phenix.js` loads each one with `Phenix(document).import()` only when the page has an element that needs it, for example `.px-slider` or `.px-masonry`. The animation stylesheets in `assets/css/animations/` load the same way. The front-end integration calls `animations({animateCSS: 'auto'})`: it loads only the sets whose animations the page's elements use, plus `utilities.css`, and nothing on a page with no animated element. A name that is in no set (a theme's own keyframes) loads `all.css` (PB-123). The name-to-set rules are `animationSet()` in `src/scripts/features/animations.ts`; a new set or animation needs a rule there.
 
 ## Deferring
 
@@ -38,16 +38,17 @@ Everything about loading CSS, JavaScript and fonts is in `inc/pds-assets.php`. T
 
 For each font:
 
-1. If it is one of the bundled fonts (the `$custom_fonts` list, files in `assets/webfonts/<name>.css`), that file loads.
-2. Otherwise, if **Enable Google Fonts** (`pds_gfonts`) is on, the Google Fonts CSS URL loads, with weights 100 to 900.
-3. Otherwise, nothing loads, and the name falls back to the system font in CSS.
+1. If the theme has `fonts/<value>.css` (`pds_theme_fonts()`: the child theme's `fonts/` folder, then the parent's), that file loads.
+2. Otherwise, if it is one of the bundled fonts (the `$custom_fonts` list, files in `assets/webfonts/<name>.css`), that file loads.
+3. Otherwise, if **Enable Google Fonts** (`pds_gfonts`) is on, the Google Fonts CSS URL loads, with weights 100 to 900.
+4. Otherwise, nothing loads, and the name falls back to the system font in CSS.
 
 `pds_optimized_asset()` enqueues the files. It loads the secondary and style fonts only when they differ from the primary, and adds the CSS variables inline:
 
 ```css
 body, :root {
-  --primary-font: Somar Sans, Bio Sans;
-  --secondary-font: Bio Sans, Somar Sans;
+  --primary-font: Somar Sans, Somar Rounded;
+  --secondary-font: Somar Rounded, Somar Sans;
   --style-font: Space Mono, Somar Sans;
   --icons-font: "Font Awesome 6 Free";
 }
@@ -60,9 +61,20 @@ Font names are taken from the slug: dashes become spaces and words are capitalis
 1. Put the woff2 files and a `<slug>.css` in `assets/webfonts/`.
 2. Add the slug to `$custom_fonts` in `phenix_assets()`.
 3. Add it to the font list in `admin/panels/fonts-settings.php`.
-4. Check its licence first (PB-207).
+4. Check its licence first: since PB-207 only fonts the plugin may redistribute are bundled (Somar Sans and Somar Rounded). Licensed fonts belong in the theme's `fonts/` folder.
 
 `wp_resource_hints` adds `preconnect` and `dns-prefetch` for the Google Fonts hosts while Google Fonts are enabled. The Google Fonts list on the settings screen comes from `assets/json/google-fonts.json`, built by `npm run fonts:google` from the public fonts.google.com metadata (no key, no request from the site). When the `pds_gfonts_api_key` option holds the site's own key, the live Google Fonts API list is used instead, cached for 7 days in the `pds_google_fonts_list` transient; if that request fails, the bundled list is shown. Refresh the bundled list before a release.
+
+## theme.json presets
+
+`inc/pds-theme-json.php` hooks `wp_theme_json_data_theme` (PB-110):
+
+- **Colours.** Phenix CSS reads its colours from presets (`src/sass/integration/_wordpress.scss`). `pds_theme_json_palette()` holds those 32 slugs with the defaults of `src/sass/_theme.scss`; each slug the theme does not define is added to the theme's palette. A theme preset with the same slug wins, and Global Styles overrides both.
+- **Fonts.** `pds_theme_json_font_families()` adds `primary-font`, `secondary-font` and `style-font` with `var(--primary-font)` and so on, so core blocks and the Site Editor can pick the Phenix fonts.
+- A preset list of one origin replaces the whole list when merged, so the filter sends the theme's own presets back with the missing ones appended (`pds_theme_json_fill_presets()`). When nothing is missing it changes nothing.
+- No native block supports are turned on: Phenix blocks keep their own option sets, and their saved markup does not change.
+
+Keep the palette in step with `_theme.scss` and `_wordpress.scss` when a colour variable is added.
 
 ## Icon fonts
 

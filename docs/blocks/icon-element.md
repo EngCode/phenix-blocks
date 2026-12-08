@@ -21,6 +21,7 @@ title: "Icon Element"
 
 | Attribute | Type | Default |
 |---|---|---|
+| `htmlAttributes` | array | — |
 | `metadata` | object | `{}` |
 | `type` | string | `"font"` |
 | `setting` | object | `{}` |

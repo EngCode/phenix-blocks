@@ -135,6 +135,13 @@ window.PhenixBlocks = {
                 if (!blockProps.className.includes(customClass)) addClass(customClass);
                 if (!blockProps.className.includes(defaultClass)) addClass(defaultClass);
             },
+            //===> Custom HTML Attributes (PB-196): save() only, names and values checked by htmlAttributeAllowed() <===//
+            htmlAttribute : (option, sub, value) => {
+                if (!isSave || !value || typeof value !== 'object') return 'stop';
+                const name = window.PhenixBlocks.htmlAttributeAllowed(value.name, value.value);
+                if (name) blockProps[name] = `${value.value ?? ''}`;
+                return 'stop';
+            },
             //===> Anything else: the value as classes, on the container for grid layouts <===//
             fallback : (option, sub, value) => {
                 if (map.skip.fallbackValues.includes(value)) return 'stop';
@@ -503,9 +510,75 @@ window.PhenixBlocks = {
         }
     },
 
+    //===> Custom HTML Attributes (PB-196): the attribute name to print, or false when the name or value is not allowed <===//
+    htmlAttributeAllowed : (name, value) => {
+        name = `${name ?? ''}`.trim().toLowerCase();
+        value = `${value ?? ''}`;
+        //===> Valid HTML attribute names only <===//
+        if (!/^[a-z_:][a-z0-9_.:-]*$/.test(name)) return false;
+        //===> No event handlers, and nothing the block already writes or React reserves <===//
+        if (name.startsWith('on')) return false;
+        if (['class', 'classname', 'style', 'id', 'key', 'ref', 'children', 'dangerouslysetinnerhtml', 'is', 'srcdoc', 'contenteditable'].includes(name)) return false;
+        //===> No script URLs in attributes that take a URL <===//
+        if (['href', 'src', 'action', 'formaction', 'xlink:href', 'poster', 'data', 'background', 'cite', 'longdesc', 'usemap'].includes(name) && /^\s*(javascript|vbscript|data):/i.test(value.replace(/[\u0000-\u001F\s]/g, ''))) return false;
+        return name;
+    },
+
     //===> Palette Checker <====//
     checkPalette : (colors, theme) => {
         if (!theme) theme = window.PhenixBlocks.dataLists.theme_palette;
         return colors.length === theme.length && colors[0].slug === "background" && colors[colors.length-1].slug === "disable";
     },
 };
+
+//====> Custom HTML Attributes panel (PB-196): Advanced section of the blocks that have the htmlAttributes attribute <====//
+if (window.wp?.hooks && window.wp?.compose && window.wp?.blockEditor && window.wp?.components) {
+    //====> WordPress Modules <====//
+    const {createElement: el, Fragment} = wp.element;
+    const {__} = wp.i18n;
+    const {TextControl, Button, BaseControl, Notice} = wp.components;
+
+    //====> Attributes List Control <====//
+    const HtmlAttributesPanel = ({attributes, setAttributes}) => {
+        //===> Rows and Setters <===//
+        const list = Array.isArray(attributes.htmlAttributes) ? attributes.htmlAttributes : [];
+        const update = (index, key, value) => setAttributes({htmlAttributes: list.map((item, i) => i === index ? {...item, [key]: value} : item)});
+        const remove = (index) => {
+            const next = list.filter((item, i) => i !== index);
+            setAttributes({htmlAttributes: next.length ? next : undefined});
+        };
+
+        //===> Output <===//
+        return el(BaseControl, {
+            __nextHasNoMarginBottom: true,
+            id: 'pds-html-attributes',
+            label: __('HTML attributes', 'pds-blocks'),
+            help: __('Added to the block element when the post is saved. Event handlers (on…), class, style and id are not allowed. Users without the unfiltered_html capability can only save attributes WordPress allows, such as data-* and aria-*.', 'pds-blocks'),
+        },
+            list.map((item, index) => {
+                const allowed = !item.name || window.PhenixBlocks.htmlAttributeAllowed(item.name, item.value);
+                return el('div', {key: index, className: 'pds-html-attribute', style: {display: 'flex', gap: '6px', alignItems: 'flex-start', marginBottom: '6px'}},
+                    el('div', {style: {flex: '1 1 0'}},
+                        el(TextControl, {__nextHasNoMarginBottom: true, __next40pxDefaultSize: true, label: __('Name', 'pds-blocks'), hideLabelFromVision: true, placeholder: 'data-name', value: item.name || '', onChange: (value) => update(index, 'name', value)}),
+                        allowed ? null : el(Notice, {status: 'warning', isDismissible: false}, __('This attribute is not allowed and is not saved.', 'pds-blocks'))
+                    ),
+                    el('div', {style: {flex: '1 1 0'}},
+                        el(TextControl, {__nextHasNoMarginBottom: true, __next40pxDefaultSize: true, label: __('Value', 'pds-blocks'), hideLabelFromVision: true, placeholder: __('value', 'pds-blocks'), value: item.value || '', onChange: (value) => update(index, 'value', value)})
+                    ),
+                    el(Button, {icon: 'no-alt', label: __('Remove attribute', 'pds-blocks'), size: 'compact', onClick: () => remove(index)})
+                );
+            }),
+            el(Button, {variant: 'secondary', size: 'compact', onClick: () => setAttributes({htmlAttributes: [...list, {name: '', value: ''}]})}, __('Add attribute', 'pds-blocks'))
+        );
+    };
+
+    //====> Add the Control to the Advanced Section of Blocks with htmlAttributes <====//
+    wp.hooks.addFilter('editor.BlockEdit', 'pds-blocks/html-attributes', wp.compose.createHigherOrderComponent((BlockEdit) => (props) => {
+        const blockType = wp.blocks.getBlockType(props.name);
+        if (!props.isSelected || !blockType?.attributes?.htmlAttributes || !props.name.startsWith('phenix/')) return el(BlockEdit, props);
+        return el(Fragment, null,
+            el(BlockEdit, props),
+            el(wp.blockEditor.InspectorAdvancedControls, null, el(HtmlAttributesPanel, props))
+        );
+    }, 'withPdsHtmlAttributes'));
+}

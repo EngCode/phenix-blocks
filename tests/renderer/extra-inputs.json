@@ -34,5 +34,7 @@
  { "block": "phenix/button", "attributes": { "type": "normal", "icon": "fas fa-x", "data_id": "menu-1", "id": "btn-1", "size": "large" } },
  { "block": "phenix/text", "attributes": { "type": "list", "style": { "icon": "fas fa-check" } } },
  { "block": "phenix/icon-element", "attributes": { "type": "font", "style": { "icon": "fas fa-check,fa-2x" } } },
- { "block": "phenix/group", "attributes": { "tagName": "section", "className": "x", "align": "full", "name-x": "y", "custom": "null", "other": "on", "cls": "a,b", "num": 5 } }
+ { "block": "phenix/group", "attributes": { "tagName": "section", "className": "x", "align": "full", "name-x": "y", "custom": "null", "other": "on", "cls": "a,b", "num": 5 } },
+{"block": "phenix/group", "attributes": {"htmlAttributes": [{"name": "data-track", "value": "hero"}, {"name": "aria-describedby", "value": "intro"}, {"name": "Role", "value": "region"}]}},
+{"block": "phenix/button", "attributes": {"type": "normal", "htmlAttributes": [{"name": "onclick", "value": "alert(1)"}, {"name": "href", "value": " javascript:alert(1)"}, {"name": "class", "value": "x"}, {"name": "bad name", "value": "x"}, {"name": "title", "value": "\"quoted\" <b>"}]}}
 ]

@@ -55,6 +55,7 @@ The old options are no longer registered, but their stored values are left in th
 - the **post duplicator** (it broke blocks when copying; existing `_original_post_id` meta is left alone)
 - the bundled three.js: the Media Element block's 3D viewer needs a future add-on, and without it the viewer does nothing
 - the core-blocks remover
+- the bundled text fonts other than Somar Sans and Somar Rounded (Bio Sans, Tarek, Tactic Sans, Dubai, GE SS Two, Palsam Arabic, Ping AR, Bahij TheSansArabic, Ara Hamah, Howdy Party, Space Colony): their licences don't allow the plugin to redistribute them. A site that used one shows the system font until the font's CSS and files are put in the theme's `fonts/` folder (see [General Settings](/getting-started/general-settings#design-fonts)) and chosen again, or a Google Font is chosen. New sites default to Somar Sans.
 
 The design-system features that are gone are in the [table below](#removed-in-v2).
 

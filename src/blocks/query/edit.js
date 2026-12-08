@@ -164,6 +164,35 @@ export default function Edit(props) {
                     {/*===> // Column <===*/}
                 </div>
             </PanelBody>
+            {/*===> Pagination Panel (PB-193): the pagination() parameters; empty fields keep the defaults <===*/}
+            {attributes.query?.pagination ? <PanelBody className="pds-ui" title={__("Pagination", "pds-blocks")} initialOpen={false}>
+                <div className='row gpx-20'>
+                    {/*===> Column <===*/}
+                    <div className='col-12 mb-10'>
+                        <PhenixInput name="pagination_container" label={__("List Classes", "pds-blocks")} placeholder="flexbox align-center mb-30" value={attributes.query?.pagination_container} onChange={set_query} />
+                    </div>
+                    {/*===> Column <===*/}
+                    <div className='col-12 mb-10'>
+                        <PhenixInput name="pagination_buttons" label={__("Button Classes", "pds-blocks")} placeholder="btn small square border-1 border-solid border-alpha-10 me-10" value={attributes.query?.pagination_buttons} onChange={set_query} />
+                    </div>
+                    {/*===> Column <===*/}
+                    <div className='col-6 mb-10'>
+                        <PhenixInput name="pagination_normal_btn" label={__("Page Button", "pds-blocks")} placeholder="light" value={attributes.query?.pagination_normal_btn} onChange={set_query} />
+                    </div>
+                    {/*===> Column <===*/}
+                    <div className='col-6 mb-10'>
+                        <PhenixInput name="pagination_active_btn" label={__("Current Page", "pds-blocks")} placeholder="primary active" value={attributes.query?.pagination_active_btn} onChange={set_query} />
+                    </div>
+                    {/*===> Column <===*/}
+                    <div className='col-6 mb-10'>
+                        <PhenixInput name="pagination_prev_icon" label={__("Previous Icon", "pds-blocks")} placeholder="fas fa-angle-left" value={attributes.query?.pagination_prev_icon} onChange={set_query} />
+                    </div>
+                    {/*===> Column <===*/}
+                    <div className='col-6 mb-10'>
+                        <PhenixInput name="pagination_next_icon" label={__("Next Icon", "pds-blocks")} placeholder="fas fa-angle-right" value={attributes.query?.pagination_next_icon} onChange={set_query} />
+                    </div>
+                </div>
+            </PanelBody> : null}
             {/*===> Widget Panel <===*/}
             <PanelBody className="pds-ui" title={__("Query by Taxonomies", "pds-blocks")} initialOpen={true}>
                 {/*===> Taxonomies Types <===*/}

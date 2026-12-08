@@ -21,6 +21,7 @@ title: "Grid Row"
 
 | Attribute | Type | Default |
 |---|---|---|
+| `htmlAttributes` | array | — |
 | `metadata` | object | `{}` |
 | `preview` | boolean | `false` |
 | `id` | string | `""` |

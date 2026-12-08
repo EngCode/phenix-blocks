@@ -72,7 +72,7 @@ Called on a selection: `Phenix(selector).method(…)`. The options of the public
 | `validation` | `src/scripts/features/validation.ts` | Validation |
 | `viewport` | `src/scripts/features/viewport.ts` | Get Viewport Dimensions |
 
-## `window.PhenixBlocks` (11)
+## `window.PhenixBlocks` (12)
 
 Editor helpers from `src/blocks/pds-helpers.js`, loaded before every block editor script.
 
@@ -88,6 +88,7 @@ Editor helpers from `src/blocks/pds-helpers.js`, loaded before every block edito
 | `componentsBuilder` | — |
 | `viewScript` | — |
 | `blockAccessibility` | Block Inserter Accessibility |
+| `htmlAttributeAllowed` | Custom HTML Attributes (PB-196): the attribute name to print, or false when the name or value is not allowed |
 | `checkPalette` | Palette Checker |
 
 ## `window.PhenixBlocks.dataLists` (17)

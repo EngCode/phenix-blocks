@@ -17,6 +17,9 @@
     }
   },
   "attributes": {
+    "htmlAttributes": {
+      "type": "array"
+    },
     "id": {
       "type": "string",
       "default": ""

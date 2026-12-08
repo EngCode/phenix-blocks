@@ -21,6 +21,7 @@ title: "Grid Column"
 
 | Attribute | Type | Default |
 |---|---|---|
+| `htmlAttributes` | array | — |
 | `metadata` | object | `{}` |
 | `id` | string | `""` |
 | `tagName` | string | `"div"` |

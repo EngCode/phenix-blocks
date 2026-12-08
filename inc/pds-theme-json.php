@@ -8,15 +8,28 @@
  * theme layer for every slug the theme leaves out, and the three Phenix text fonts as font families.
  * A preset the theme defines always wins, and Global Styles (the user layer) still overrides both.
  *
- * @package pds-blocks
+ * @package WordPress
+ * @subpackage pds-blocks
+ * @since Phenix Blocks 2.0.0
  */
 
-if (!defined('ABSPATH')) exit;
+/**======> Reference By Comment <======
+ * ===> 01 - Phenix Colour Presets
+ * ===> 02 - Phenix Font Presets
+ * ===> 03 - Fill the Missing Presets
+ * ===> 04 - theme.json Filter
+ * ===> 05 - Hooks
+*/
 
+if (!defined('ABSPATH')) : die('You are not allowed to call this page directly.'); endif;
+
+/*====> Phenix Colour Presets <====*/
 if (!function_exists('pds_theme_json_palette')) :
 	/**
 	 * The Phenix colour presets: the slugs Phenix CSS reads, with the default values from src/sass/_theme.scss.
-	 */
+	 * @since Phenix Blocks 2.0.0
+	 * @return array
+	*/
 	function pds_theme_json_palette() {
 		$colors = array(
 			'background'          => array('#f6f6f6', __('Background', 'pds-blocks')),
@@ -53,6 +66,7 @@ if (!function_exists('pds_theme_json_palette')) :
 			'component-tx-lvl-3'  => array('#343a40', __('Component Text 3', 'pds-blocks')),
 		);
 
+		//====> theme.json Palette Format <====//
 		$palette = array();
 		foreach ($colors as $slug => $color) {
 			$palette[] = array('slug' => $slug, 'color' => $color[0], 'name' => $color[1]);
@@ -61,10 +75,13 @@ if (!function_exists('pds_theme_json_palette')) :
 	}
 endif;
 
+/*====> Phenix Font Presets <====*/
 if (!function_exists('pds_theme_json_font_families')) :
 	/**
 	 * The Phenix text fonts as font-family presets; their values are the --primary-font / --secondary-font / --style-font variables from the Fonts settings.
-	 */
+	 * @since Phenix Blocks 2.0.0
+	 * @return array
+	*/
 	function pds_theme_json_font_families() {
 		return array(
 			array('slug' => 'primary-font',   'name' => __('Primary Font', 'pds-blocks'),   'fontFamily' => 'var(--primary-font)'),
@@ -74,16 +91,21 @@ if (!function_exists('pds_theme_json_font_families')) :
 	}
 endif;
 
+/*====> Fill the Missing Presets <====*/
 if (!function_exists('pds_theme_json_fill_presets')) :
 	/**
 	 * Return $theme_presets followed by each preset of $defaults whose slug the theme does not define.
-	 */
+	 * @since Phenix Blocks 2.0.0
+	 * @return array|null null when nothing is missing
+	*/
 	function pds_theme_json_fill_presets($theme_presets, $defaults) {
+		//====> Slugs the Theme Defines <====//
 		$theme_presets = is_array($theme_presets) ? $theme_presets : array();
-		$slugs = array();
+		$slugs         = array();
 		foreach ($theme_presets as $preset) {
 			if (isset($preset['slug'])) $slugs[$preset['slug']] = true;
 		}
+		//====> Append the Missing Defaults <====//
 		$added = false;
 		foreach ($defaults as $preset) {
 			if (isset($slugs[$preset['slug']])) continue;
@@ -94,11 +116,15 @@ if (!function_exists('pds_theme_json_fill_presets')) :
 	}
 endif;
 
+/*====> theme.json Filter <====*/
 if (!function_exists('pds_theme_json_presets')) :
 	/**
 	 * Add the Phenix colour and font presets to the theme layer of theme.json (wp_theme_json_data_theme filter).
-	 */
+	 * @since Phenix Blocks 2.0.0
+	 * @return WP_Theme_JSON_Data
+	*/
 	function pds_theme_json_presets($theme_json) {
+		//====> Theme Data (theme and custom origins flattened) <====//
 		$data     = $theme_json->get_data();
 		$settings = array();
 
@@ -109,13 +135,16 @@ if (!function_exists('pds_theme_json_presets')) :
 		$families = pds_theme_json_fill_presets($data['settings']['typography']['fontFamilies'] ?? array(), pds_theme_json_font_families());
 		if ($families) $settings['typography']['fontFamilies'] = $families;
 
+		//====> Nothing Missing <====//
 		if (empty($settings)) return $theme_json;
 
+		//====> Merge into the Theme Layer <====//
 		return $theme_json->update_with(array(
 			'version'  => $data['version'] ?? 3,
 			'settings' => $settings,
 		));
 	}
-
-	add_filter('wp_theme_json_data_theme', 'pds_theme_json_presets');
 endif;
+
+/*====> Hooks <====*/
+add_filter('wp_theme_json_data_theme', 'pds_theme_json_presets');

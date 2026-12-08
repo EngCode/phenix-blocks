@@ -533,11 +533,14 @@ window.PhenixBlocks = {
 
 //====> Custom HTML Attributes panel (PB-196): Advanced section of the blocks that have the htmlAttributes attribute <====//
 if (window.wp?.hooks && window.wp?.compose && window.wp?.blockEditor && window.wp?.components) {
+    //====> WordPress Modules <====//
     const {createElement: el, Fragment} = wp.element;
     const {__} = wp.i18n;
     const {TextControl, Button, BaseControl, Notice} = wp.components;
 
+    //====> Attributes List Control <====//
     const HtmlAttributesPanel = ({attributes, setAttributes}) => {
+        //===> Rows and Setters <===//
         const list = Array.isArray(attributes.htmlAttributes) ? attributes.htmlAttributes : [];
         const update = (index, key, value) => setAttributes({htmlAttributes: list.map((item, i) => i === index ? {...item, [key]: value} : item)});
         const remove = (index) => {
@@ -545,6 +548,7 @@ if (window.wp?.hooks && window.wp?.compose && window.wp?.blockEditor && window.w
             setAttributes({htmlAttributes: next.length ? next : undefined});
         };
 
+        //===> Output <===//
         return el(BaseControl, {
             __nextHasNoMarginBottom: true,
             id: 'pds-html-attributes',
@@ -568,6 +572,7 @@ if (window.wp?.hooks && window.wp?.compose && window.wp?.blockEditor && window.w
         );
     };
 
+    //====> Add the Control to the Advanced Section of Blocks with htmlAttributes <====//
     wp.hooks.addFilter('editor.BlockEdit', 'pds-blocks/html-attributes', wp.compose.createHigherOrderComponent((BlockEdit) => (props) => {
         const blockType = wp.blocks.getBlockType(props.name);
         if (!props.isSelected || !blockType?.attributes?.htmlAttributes || !props.name.startsWith('phenix/')) return el(BlockEdit, props);

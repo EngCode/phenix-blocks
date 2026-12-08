@@ -43,7 +43,7 @@ The default is `fadeIn`. Each set is a separate stylesheet, loaded with `utiliti
 | `attentions` | `bounce`, `flash`, `pulse`, `rubberBand`, `shake`, `shakeX`, `shakeY`, `headShake`, `swing`, `tada`, `wobble`, `jello`, `heartBeat` |
 | `specials` | `hinge`, `jackInTheBox`, `rollIn`, `rollOut` |
 
-`all.css` has every set. Choose what to load with `animateCSS`: `'all'` (default), one set name, or an array of set names:
+`all.css` has every set. Choose what to load with `animateCSS`: `'all'` (default), one set name, an array of set names, or `'auto'`. With `'auto'`, the sets are picked from the entrance and exit names of the selected elements (`Start`/`End` resolved first); a name that is in no set loads `all.css`, and no elements load nothing. The plugin's front-end script uses `'auto'`, so a page loads only the sets it uses:
 
 ```js
 Phenix('.hero [data-animation]').animations({animateCSS: ['fading', 'zooming']});

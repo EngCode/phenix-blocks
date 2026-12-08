@@ -22,7 +22,7 @@ Everything about loading CSS, JavaScript and fonts is in `inc/pds-assets.php`. T
 
 ## Libraries loaded on demand
 
-`assets/lib/` holds Splide (sliders), Masonry, Marquee, Typewriter, MixItUp and the range slider. `phenix.js` loads each one with `Phenix(document).import()` only when the page has an element that needs it, for example `.px-slider` or `.px-masonry`. The animation stylesheets in `assets/css/animations/` load the same way. The front-end integration calls `animations()` on every page, so `all.css` and `utilities.css` always load there (PB-123 is to load smaller sets).
+`assets/lib/` holds Splide (sliders), Masonry, Marquee, Typewriter, MixItUp and the range slider. `phenix.js` loads each one with `Phenix(document).import()` only when the page has an element that needs it, for example `.px-slider` or `.px-masonry`. The animation stylesheets in `assets/css/animations/` load the same way. The front-end integration calls `animations({animateCSS: 'auto'})`: it loads only the sets whose animations the page's elements use, plus `utilities.css`, and nothing on a page with no animated element. A name that is in no set (a theme's own keyframes) loads `all.css` (PB-123). The name-to-set rules are `animationSet()` in `src/scripts/features/animations.ts`; a new set or animation needs a rule there.
 
 ## Deferring
 

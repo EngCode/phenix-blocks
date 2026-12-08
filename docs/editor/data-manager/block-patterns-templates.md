@@ -1,24 +1,24 @@
 ---
 title: "Block Patterns Templates"
-verified: 2026-12-01
+verified: 2026-12-06
 source: https://phenix-projects.test/blog/blocks-docs/block-patterns-templates/
 source_modified: 2025-01-10
 ---
 
 # Block Patterns
 
-**Data Manager → Block Patterns** registers block patterns from blocks you copy out of the editor, so they show in the inserter's Patterns tab on every site that imports them.
+The Data Manager no longer has a Block Patterns screen (since 2.0.0). Make patterns in the editor instead: select blocks, open the block menu (⋮) and choose **Create pattern**, or open **Appearance → Editor → Patterns**. Turn **Synced** off for a pattern that gives a starting layout you edit freely.
 
-![Patterns](/images/2025/01/patterns-png.avif)
+## Patterns from older versions
 
-| Field | What it sets |
-|---|---|
-| **Name** | the pattern key, registered as `phenix/{name}` |
-| **Label** | the title shown in the inserter |
-| **Categories** | Phenix, Headers, Footers, Sections, Cards, Elements, General Pages or Single Pages |
-| **Width** | the width the inserter previews the pattern at (`viewportWidth`), so wide layouts don't look squeezed |
-| **Content** | the block markup: select the blocks in the editor, copy, and paste here |
+The first time an administrator opens the dashboard after the update, each pattern saved on the old screen is copied into an editor pattern (not synced) with the same title, name and categories:
 
-![Add a pattern](/images/2025/01/patterns-add-png.avif)
+- Pages and templates that use the old pattern (`phenix/{name}`) show it as before. Edits to the editor pattern apply to them too.
+- A post type that started with an old pattern now starts with its copy.
+- The old saved data stays in the database, unchanged, until the copies are checked. An import of older Data Manager data that includes patterns is copied the same way.
 
-A pattern can also be a post type's starting content (see [Custom Post Types](./custom-post-types)). Patterns can be exported and imported as JSON. For developers: `pds_add_pattern()`.
+## A post type's starting layout
+
+In **Data Manager → Post Types**, **Pattern Template** lists every editor pattern and the patterns themes and plugins add. New posts of that type start with it. See [Custom Post Types](./custom-post-types).
+
+For developers: themes can still register patterns in code with `pds_add_pattern()`.

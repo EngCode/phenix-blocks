@@ -24,7 +24,7 @@ source_modified: 2025-01-10
 | **Classic Editor?** | use the classic editor for this type instead of the block editor |
 | **Enable Type?** | register it or keep it switched off |
 
-After creating a type, design its archive and single templates in the Site Editor with the dynamic blocks (for example [Query](/blocks/query)). To give new posts a starting layout, build it in a post, save it as a pattern under [Block Patterns](./block-patterns-templates), then pick it as the type's **Pattern Template**.
+After creating a type, design its archive and single templates in the Site Editor with the dynamic blocks (for example [Query](/blocks/query)). To give new posts a starting layout, build it in a post, save it as a pattern in the editor (see [Block Patterns](./block-patterns-templates)), then pick it as the type's **Pattern Template**.
 
 ![Add a post type](/images/2025/01/add-cpt-png.avif)
 

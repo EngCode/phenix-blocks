@@ -9,6 +9,8 @@
  *    show no PHP error, notice or deprecation, and keep no unrendered Phenix block comment.
  * 3. Spacing collector: values off the spacing scale get their CSS, and the responsive values of the same side too.
  * 4. Patterns: the editor lists the Data Manager patterns over REST, and a page with a phenix/ pattern block renders it.
+ * 5. Patterns move to the editor (PB-315): the stored patterns are copied into editor patterns, and a post type that
+ *    started with one points at the copy.
  * Exit code 1 when any check fails.
  */
 import { chromium, request } from 'playwright-core';
@@ -80,6 +82,20 @@ const patternPage = await publish('Pattern block', '<!-- wp:pattern {"slug":"phe
 patternPage.error ? fail(`patterns: could not publish (${patternPage.error})`)
     : (patternPage.html || '').includes('radius-top') ? pass('patterns: a page with the phenix/blog-example pattern block renders it for visitors')
     : fail('patterns: the phenix/blog-example pattern block rendered nothing on the front end');
+
+//===> 5. Patterns Move to the Editor (PB-315): opening the dashboard copied the stored patterns into editor patterns,
+// and the default post type's starting template points at the copy <===//
+const copies = await api('/wp/v2/blocks?search=Blog%20Example&per_page=20&context=edit');
+const copy = copies.data?.find(post => post.slug === 'blog-example');
+copies.error ? fail(`patterns: could not list editor patterns (${copies.error})`)
+    : !copy ? fail('patterns: blog-example was not copied into an editor pattern')
+    : (copy.wp_pattern_sync_status || copy.meta?.wp_pattern_sync_status) !== 'unsynced' ? fail(`patterns: the blog-example copy is ${copy.wp_pattern_sync_status || copy.meta?.wp_pattern_sync_status || 'synced'}, expected not synced`)
+    : pass(`patterns: blog-example is an editor pattern (not synced, #${copy.id})`);
+const types = (await api('/pds-blocks/v2/options')).data?.pds_types || [];
+const postType = types.find(type => type.name === 'post');
+!postType ? fail('patterns: the default post type is missing from pds_types')
+    : copy && postType.template === `wp_block:${copy.id}` ? pass(`patterns: the post type starts with the editor pattern (${postType.template})`)
+    : fail(`patterns: the post type's starting template is ${JSON.stringify(postType.template)}, expected wp_block:${copy?.id}`);
 
 await visitor.dispose();
 await browser.close();

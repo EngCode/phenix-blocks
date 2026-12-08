@@ -7,7 +7,7 @@ verified: 2026-12-01
 
 `pds_add_pattern()` registers a block pattern under the `phenix/` namespace. It hooks itself to `init`.
 
-The patterns saved in **Data Manager → Block Patterns** (the `block_patterns` option) are registered by `pds_register_patterns()` only where they are used: on admin screens, on REST requests (the editor and the Site Editor load patterns there), and on the front end only when a page renders a `core/pattern` block with a `phenix/` slug. The option is not autoloaded, so other requests never read the patterns' markup.
+Patterns from the old **Data Manager → Block Patterns** screen (removed in 2.0.0, PB-315) are copied once into editor patterns (`wp_block`, not synced) by `pds_migrate_patterns()` in `admin/modules/patterns-migration.php`; `pds_patterns_map` keeps the name → post ID map. `pds_register_patterns()` keeps the old `phenix/{name}` slugs working (hidden from the inserter, content from the editor pattern) on admin screens, REST requests, and front-end requests that render that pattern. A post type template `wp_block:{id}` is registered as `pds-template/{id}`.
 
 ```php
 if (function_exists('pds_add_pattern')) {
@@ -44,4 +44,4 @@ The plugin registers these pattern categories on `init` (`pds_patterns_cats()`):
 
 A pattern slug can also be a post type's `template` (see [Post Types](./post-types)), so new posts of that type start with the pattern.
 
-Patterns saved on the Data Manager screen are stored in the `block_patterns` option; see [Block Patterns](/editor/data-manager/block-patterns-templates). `pds_get_patterns()` (see [Custom Functions](./custom-functions)) returns every registered pattern.
+The old `block_patterns` option is kept, unchanged, until the copies are checked; see [Block Patterns](/editor/data-manager/block-patterns-templates). `pds_get_patterns()` (see [Custom Functions](./custom-functions)) returns every registered pattern; `pds_get_template_choices()` returns what a post type can start with.

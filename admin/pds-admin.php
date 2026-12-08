@@ -69,6 +69,7 @@
     include(dirname(__FILE__) . '/modules/page-creator.php');
     include(dirname(__FILE__) . '/modules/metabox-creator.php');
     include(dirname(__FILE__) . '/modules/pattern-creator.php');
+    include(dirname(__FILE__) . '/modules/patterns-migration.php');
 
     /**===> Options List { properties by order }
      *** option_name,
@@ -88,6 +89,7 @@
             array('pds_metabox', 'pds-data-collection', true),
             array('pds_taxonomies', 'pds-data-collection', true),
             array('menu_locations', 'pds-data-collection', true),
+            //===> Old Data Manager patterns: no screen since PB-315; kept so imports of older data are copied to editor patterns <===//
             array('block_patterns', 'pds-data-collection', true),
             array('users_roles', 'pds-data-collection', true),
             array('theme_parts', 'pds-data-collection', true),
@@ -349,45 +351,7 @@
         }
     endif;
 
-    //===> Set Patterns (PB-199): block_patterns holds every pattern's markup and is not autoloaded, so it is read only where
-    // patterns are used: admin screens and the editor (init), REST requests (the editor and Site Editor load patterns there),
-    // and on the front end only when a page renders a phenix/ pattern block <===//
-    if (!function_exists('pds_register_patterns')) :
-        /**
-         * Register every Data Manager pattern (block_patterns) as phenix/{name}, once per request
-         * @since Phenix Blocks 2.0.0
-         * @return void
-        */
-        function pds_register_patterns() {
-            static $done = false;
-            if ($done || !class_exists('WP_Block_Patterns_Registry')) return;
-            $done = true;
-            $patterns = get_option('block_patterns');
-            if (!is_array($patterns)) return;
-            $registry = WP_Block_Patterns_Registry::get_instance();
-            foreach ($patterns as $pattern) {
-                $pattern = (array) $pattern;
-                if (empty($pattern['name']) || $registry->is_registered('phenix/'.$pattern['name'])) continue;
-                register_block_pattern('phenix/'.$pattern['name'], array(
-                    'title'         => isset($pattern['title']) ? $pattern['title'] : $pattern['name'],
-                    'categories'    => isset($pattern['category']) ? (array) $pattern['category'] : array('phenix'),
-                    'content'       => isset($pattern['content']) ? $pattern['content'] : '',
-                    'viewportWidth' => isset($pattern['width']) ? intval($pattern['width']) : 320,
-                ));
-            }
-        }
-
-        if (is_admin()) add_action('init', 'pds_register_patterns');
-        add_action('rest_api_init', 'pds_register_patterns');
-
-        //===> Front End: Register Only When a Pattern Block Asks for a phenix/ Pattern <===//
-        add_filter('pre_render_block', function ($pre_render, $block) {
-            if (isset($block['blockName'], $block['attrs']['slug']) && $block['blockName'] === 'core/pattern' && str_starts_with((string) $block['attrs']['slug'], 'phenix/')) {
-                pds_register_patterns();
-            }
-            return $pre_render;
-        }, 10, 2);
-    endif;
+    //===> Patterns (PB-199, PB-315): registered by admin/modules/patterns-migration.php <===//
 
     //====> Setup Users Roles <====//
     if (!function_exists('pds_users_roles_register')) :

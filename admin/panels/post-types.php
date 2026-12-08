@@ -101,11 +101,9 @@
                         <select name="template" class="px-select form-control radius-sm fs-13" data-placeholder="<?php echo esc_html__('Pattern Template' ,'phenix'); ?>">
                             <option value=""><?php echo esc_html__("Default", "pds-blocks"); ?></option>
                             <?php 
-                                $block_patterns = pds_get_patterns();
-                                if (isset($block_patterns) && count($block_patterns) > 0) {
-                                    foreach ($block_patterns as $pattern) {
-                                        echo '<option value="' . esc_attr($pattern['name']) . '">' . esc_html($pattern['title']) . '</option>';
-                                    }
+                                //===> Editor Patterns and the Inserter's Registered Patterns (PB-315) <===//
+                                foreach (pds_get_template_choices() as $value => $title) {
+                                    echo '<option value="' . esc_attr($value) . '">' . esc_html($title) . '</option>';
                                 }
                             ?>
                         </select>

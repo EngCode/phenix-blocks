@@ -109,28 +109,6 @@ document.addEventListener('DOMContentLoaded', ready => {
         </li>`);
     },
 
-    //===> Pattern Template <===//
-    pattern_template = (pattern) => {
-        return (`<li class="flexbox divider-b align-center-y pdy-5 pds-15 pde-10 mb-0">
-            <!-- Label -->
-            <span class="tx-icon fas fa-boxes col w-max-260 item-label">${pattern.title}</span>
-
-            <!-- Name -->
-            <span class="tx-icon fas fa-link col w-max-260 item-name">${pattern.name}</span>
-
-            <!-- Categories -->
-            <span class="tx-icon fas fa-link col w-max-260 item-name">${pattern.category}</span>
-
-            <!-- Buttons -->
-            <div class="col-auto ms-auto flexbox align-center-y">
-                <!-- Edit -->
-                <button type="button" class="edit-item me-5 btn bg-transparent tiny square color-primary fas fa-pencil fs-18" data-target="li"></button>
-                <!-- Remove -->
-                <button type="button" class="remove-item btn bg-transparent tiny square color-danger fas fa-times-circle fs-18" data-target="li"></button>
-            </div>
-        </li>`);
-    },
-
     //===> Metabox Template <===//
     metabox_template = (metabox) => {
         return (`<li class="flexbox divider-b align-center-y pdy-5 pds-15 pde-10 mb-0 flow-nowrap">
@@ -453,7 +431,6 @@ document.addEventListener('DOMContentLoaded', ready => {
                         //===> Get the Correct Template <===//
                         let correct_template = location_template;
                         if (current[data_type] === "pds_taxonomies") correct_template = taxonomy_template;
-                        else if (current[data_type] === "block_patterns") correct_template = pattern_template;
                         else if (current[data_type] === "pds_metabox") correct_template = metabox_template;
                         else if (current[data_type] === "pds_types") correct_template = type_template;
                         
@@ -498,7 +475,6 @@ document.addEventListener('DOMContentLoaded', ready => {
                 //===> Get the Correct Template <===//
                 let correct_template = location_template;
                 if (current[data_type] === "pds_taxonomies") correct_template = taxonomy_template;
-                else if (current[data_type] === "block_patterns") correct_template = pattern_template;
                 else if (current[data_type] === "pds_metabox") correct_template = metabox_template;
                 else if (current[data_type] === "pds_types") correct_template = type_template;
 
@@ -632,7 +608,6 @@ document.addEventListener('DOMContentLoaded', ready => {
     update_list("pds_types", ".pds_types_list", type_template);
     update_list("menu_locations", ".menu_locations_list", location_template);
     update_list("pds_taxonomies", ".pds_taxonomies_list", taxonomy_template);
-    update_list("block_patterns", ".block_patterns_list", pattern_template);
     update_list("pds_metabox", ".pds_metabox_list", metabox_template);
 
     //===> Add Item Trigger <===//

@@ -104,6 +104,42 @@ if (!function_exists('phenix_core')) :
     add_action('enqueue_block_assets', 'phenix_core');
 endif;
 
+//=====> Theme Fonts <=====//
+if (!function_exists('pds_theme_fonts')) :
+	/**
+	 * Text fonts from the active theme: each CSS file in the theme's fonts/ folder (child theme first, then parent), keyed by its file name
+	 * @since Phenix Blocks 2.0.0
+	 * @return array slug => array(name, url)
+	*/
+
+    function pds_theme_fonts() {
+        //====> Theme Folders: the child theme wins <====//
+        $fonts   = array();
+        $folders = array(
+            array(get_template_directory(), get_template_directory_uri()),
+            array(get_stylesheet_directory(), get_stylesheet_directory_uri()),
+        );
+
+        //====> Read Each Folder <====//
+        foreach ($folders as $folder) {
+            $files = glob(trailingslashit($folder[0]) . 'fonts/*.css');
+            if (!is_array($files)) continue;
+
+            foreach ($files as $file) {
+                //===> The file name is the font slug; its @font-face must use the name made from it <===//
+                $slug = sanitize_file_name(basename($file, '.css'));
+                if (!$slug) continue;
+                $fonts[$slug] = array(
+                    'name' => ucwords(str_replace('-', ' ', $slug)),
+                    'url'  => trailingslashit($folder[1]) . 'fonts/' . rawurlencode($slug) . '.css',
+                );
+            }
+        }
+
+        return $fonts;
+    }
+endif;
+
 //=====> Phenix Assets <=====//
 if (!function_exists('phenix_assets')) :
 	/**
@@ -140,23 +176,9 @@ if (!function_exists('phenix_assets')) :
         }
         $fonts_list  = (array) get_option("pds_fonts");
 
-        //===> Custom Fonts <===//
-        $custom_fonts = [
-            "bio-sans",
-            "tarek-v",
-            "somar-sans",
-            "somar-rounded",
-            "ara-hamah-al-horra",
-            "tactic-sans",
-            "howdy-party",
-            "dubai",
-            "ge-ss-two",
-            "palsam-arabic",
-            "palsam-arabic-cursive",
-            "PingAR",
-            "Bahij-TheSansArabic-Bold",
-            "SpaceColony"
-        ];
+        //===> Bundled Fonts (PB-207: only Somar ships with the plugin) and the Theme's Fonts <===//
+        $custom_fonts = ["somar-sans", "somar-rounded"];
+        $theme_fonts  = pds_theme_fonts();
 
         //===> Style Font Fallback <===//
         if (is_rtl() && !isset($fonts_list['style_rtl'])) {
@@ -178,7 +200,9 @@ if (!function_exists('phenix_assets')) :
         //===> Loop on the Fonts <===//
         foreach ($current_fonts['text'] as $key => $value) {
             //===> Define the Font File <===//
-            if (is_array($fonts_list) && in_array($value, $custom_fonts, true)) {
+            if (isset($theme_fonts[$value])) {
+                $final_files[$key] = $theme_fonts[$value]['url'];
+            } else if (is_array($fonts_list) && in_array($value, $custom_fonts, true)) {
                 $final_files[$key] = $assets_url. 'webfonts/'.$value.'.css';
             } else if (get_option('pds_gfonts') === "on") {
                 $final_files[$key] = 'https://fonts.googleapis.com/css2?family='.str_replace(" ", "+", $value).':wght@100;200;300;400;500;600;700;800;900&display=swap';

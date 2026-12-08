@@ -13,8 +13,10 @@ The plugin's settings are under **Design System** in the dashboard menu, in two 
 
 ## Design Fonts
 
-- **Primary Font** (headings), **Secondary Font** (body text) and **Style Font** (special cases), each with its own choice for RTL languages. The lists have the fonts bundled with the plugin and, with **Enable Google Fonts** on, the Google Fonts catalogue; the long lists can be searched. The catalogue ships with the plugin, so the screen sends no request to Google; a site that sets its own Google Fonts API key (the `pds_gfonts_api_key` option) gets the live list instead.
+- **Primary Font** (headings), **Secondary Font** (body text) and **Style Font** (special cases), each with its own choice for RTL languages. The lists have the fonts bundled with the plugin (Somar Sans and Somar Rounded), the theme's own fonts (each CSS file in the theme's `fonts/` folder, marked "Theme"; see below) and, with **Enable Google Fonts** on, the Google Fonts catalogue; the long lists can be searched. The catalogue ships with the plugin, so the screen sends no request to Google; a site that sets its own Google Fonts API key (the `pds_gfonts_api_key` option) gets the live list instead.
 - **Icons Font**: Font Awesome 5, 6 or 7 (free), UI Icons Rounded or Straight, or none. Front-end icons use this font; the editor's own interface always uses Font Awesome.
+
+**Theme fonts.** Put a font's files and a CSS file with its `@font-face` rules in the theme's `fonts/` folder (a child theme's folder is read first, then the parent's). The file name is the font's value and its name: `fonts/tajawal.css` is listed as **Tajawal (Theme)**, and its `@font-face` must use `font-family: "Tajawal"` (dashes become spaces, each word capitalised). The plugin loads the CSS file only when the font is chosen. This is where a site's licensed fonts go: the plugin bundles only fonts it is allowed to redistribute.
 
 The choices set the `--primary-font`, `--secondary-font`, `--style-font` and `--icons-font` variables (see [CSS Customize](/design-system/getting-started/css-customize)).
 

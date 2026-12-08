@@ -3,20 +3,14 @@
 
     //===> Phenix Main Fonts <===//
     $fonts_list = [
-        "tarek-v" => "Tarek V",
-        "bio-sans" => "Bio Sans [EN]",
         "somar-sans" => "Somar Sans",
         "somar-rounded" => "Somar Rounded",
-        "ara-hamah-al-horra" => "Ara Hamah AlHorra",
-        "tactic-sans" => "Tactic Sans",
-        "howdy-party" => "Howdy Party",
-        "dubai" => "Dubai",
-        "ge-ss-two" => "GE SS Two",
-        "palsam-arabic" => "Palsam Arabic",
-        "palsam-arabic-cursive" => "Palsam Arabic Cursive",
-        "PingAR" => "Ping AR + LT",
-        "SpaceColony" => "SpaceColony"
     ];
+
+    //===> Theme Fonts: the CSS files in the theme's fonts/ folder <===//
+    foreach (pds_theme_fonts() as $slug => $font) {
+        $fonts_list[$slug] = $font['name'] . ' (' . esc_html__('Theme', 'pds-blocks') . ')';
+    }
 
     //===> Icon Fonts <===//
     $fonts_list_icon = [

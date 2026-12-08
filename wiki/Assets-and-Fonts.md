@@ -38,16 +38,17 @@ Everything about loading CSS, JavaScript and fonts is in `inc/pds-assets.php`. T
 
 For each font:
 
-1. If it is one of the bundled fonts (the `$custom_fonts` list, files in `assets/webfonts/<name>.css`), that file loads.
-2. Otherwise, if **Enable Google Fonts** (`pds_gfonts`) is on, the Google Fonts CSS URL loads, with weights 100 to 900.
-3. Otherwise, nothing loads, and the name falls back to the system font in CSS.
+1. If the theme has `fonts/<value>.css` (`pds_theme_fonts()`: the child theme's `fonts/` folder, then the parent's), that file loads.
+2. Otherwise, if it is one of the bundled fonts (the `$custom_fonts` list, files in `assets/webfonts/<name>.css`), that file loads.
+3. Otherwise, if **Enable Google Fonts** (`pds_gfonts`) is on, the Google Fonts CSS URL loads, with weights 100 to 900.
+4. Otherwise, nothing loads, and the name falls back to the system font in CSS.
 
 `pds_optimized_asset()` enqueues the files. It loads the secondary and style fonts only when they differ from the primary, and adds the CSS variables inline:
 
 ```css
 body, :root {
-  --primary-font: Somar Sans, Bio Sans;
-  --secondary-font: Bio Sans, Somar Sans;
+  --primary-font: Somar Sans, Somar Rounded;
+  --secondary-font: Somar Rounded, Somar Sans;
   --style-font: Space Mono, Somar Sans;
   --icons-font: "Font Awesome 6 Free";
 }
@@ -60,7 +61,7 @@ Font names are taken from the slug: dashes become spaces and words are capitalis
 1. Put the woff2 files and a `<slug>.css` in `assets/webfonts/`.
 2. Add the slug to `$custom_fonts` in `phenix_assets()`.
 3. Add it to the font list in `admin/panels/fonts-settings.php`.
-4. Check its licence first (PB-207).
+4. Check its licence first: since PB-207 only fonts the plugin may redistribute are bundled (Somar Sans and Somar Rounded). Licensed fonts belong in the theme's `fonts/` folder.
 
 `wp_resource_hints` adds `preconnect` and `dns-prefetch` for the Google Fonts hosts while Google Fonts are enabled. The Google Fonts list on the settings screen comes from `assets/json/google-fonts.json`, built by `npm run fonts:google` from the public fonts.google.com metadata (no key, no request from the site). When the `pds_gfonts_api_key` option holds the site's own key, the live Google Fonts API list is used instead, cached for 7 days in the `pds_google_fonts_list` transient; if that request fails, the bundled list is shown. Refresh the bundled list before a release.
 

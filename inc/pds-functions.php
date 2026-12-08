@@ -32,14 +32,17 @@ if (!function_exists('pagination')) :
 	 ** 02 - CF7 Customize
 	*/
 
-	function pagination($query, $options = array(
-		"container"  => "flexbox align-center mb-30",
-		"buttons"    => "btn small square border-1 border-solid border-alpha-10 me-10",
-		"normal_btn" => "light",
-		"active_btn" => "primary active",
-		"next_icon"  => "fas fa-angle-right",
-		"prev_icon"  => "fas fa-angle-left",
-	)) {
+	function pagination($query, $options = array()) {
+		//===> Defaults: a partial options array keeps the defaults for the missing keys (PB-193) <===//
+		$options = wp_parse_args((array) $options, array(
+			"container"  => "flexbox align-center mb-30",
+			"buttons"    => "btn small square border-1 border-solid border-alpha-10 me-10",
+			"normal_btn" => "light",
+			"active_btn" => "primary active",
+			"next_icon"  => "fas fa-angle-right",
+			"prev_icon"  => "fas fa-angle-left",
+		));
+
 		//===> Options and  Styles <===//
 		$list_style = $options["container"];
 		$main_style = $options["buttons"];
@@ -49,12 +52,12 @@ if (!function_exists('pagination')) :
 		$icon_left  = $options["prev_icon"];
 
 		//===> Create Next and Prev Buttons <===//
-		$next_btn = sprintf('%1$s<i class="'.$icon_right.'"></i>', "");
-		$prev_btn = sprintf('%1$s<i class="'.$icon_left.'"></i>', "");
+		$next_btn = sprintf('%1$s<i class="'.esc_attr($icon_right).'"></i>', "");
+		$prev_btn = sprintf('%1$s<i class="'.esc_attr($icon_left).'"></i>', "");
 		
 		if(is_rtl()) {
-			$prev_btn = sprintf('%1$s<i class="'.$icon_right.'"></i>', "");
-			$next_btn = sprintf('%1$s<i class="'.$icon_left.'"></i>', "");
+			$prev_btn = sprintf('%1$s<i class="'.esc_attr($icon_right).'"></i>', "");
+			$next_btn = sprintf('%1$s<i class="'.esc_attr($icon_left).'"></i>', "");
 		}
 
 		//===> Configuration <===//

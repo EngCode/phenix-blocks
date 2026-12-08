@@ -21,6 +21,16 @@ function px_query_render($block_attributes, $content) {
     $slider_attrs = ""; 
     $grid_classes = "";
     $query = $block_attributes['query'];
+
+    //===> Pagination Options (PB-193): the pagination() parameters, kept out of the WP_Query arguments <===//
+    $pagination_options = array();
+    foreach (array('container', 'buttons', 'normal_btn', 'active_btn', 'next_icon', 'prev_icon') as $option) {
+        if (isset($query["pagination_{$option}"]) && is_string($query["pagination_{$option}"]) && trim($query["pagination_{$option}"]) !== '') {
+            $pagination_options[$option] = sanitize_text_field($query["pagination_{$option}"]);
+        }
+        unset($query["pagination_{$option}"]);
+    }
+
     $template_part = pds_blocks_template_slug($block_attributes['template_part'] ?? '');
 
     //===> Generate Taxonomies Query <===//
@@ -179,11 +189,11 @@ function px_query_render($block_attributes, $content) {
         if (isset($query['pagination']) && $query['pagination'] === true) {
             //===> Custom Query <===//
             if (isset($query['post_type']) && $the_query->have_posts() && !empty($query['post_type'])) {
-                pagination($the_query); 
+                pagination($the_query, $pagination_options);
             } 
             //===> Native Query <===//
             else {
-                pagination($wp_query);
+                pagination($wp_query, $pagination_options);
             };
         }
 

@@ -140,7 +140,7 @@ Every named PHP function and class method of the plugin, read from the source by
 
 | Function | Description |
 |---|---|
-| `pagination($query, $options = array()` | Print pagination buttons for a WP_Query with paginate_links() |
+| `pagination($query, $options = array())` | Print pagination buttons for a WP_Query with paginate_links() |
 | `pds_get_patterns()` | Every registered block pattern, as arrays |
 | `pds_get_theme_parts($path, $extenstion = 'php')` | Get a list of files and directories from a given path |
 | `pds_get_theme_parts_select()` | Template parts of the active theme as select options |

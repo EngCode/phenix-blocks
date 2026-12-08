@@ -124,15 +124,15 @@ if (!function_exists('pds_theme_json_presets')) :
 	 * @return WP_Theme_JSON_Data
 	*/
 	function pds_theme_json_presets($theme_json) {
-		//====> Theme Data (theme and custom origins flattened) <====//
+		//====> Theme Data: raw theme.json, presets keyed by origin (settings.color.palette.theme) <====//
 		$data     = $theme_json->get_data();
 		$settings = array();
 
 		//===> A preset list of one origin replaces the whole list, so the theme's own presets are sent back with the missing Phenix ones <===//
-		$palette = pds_theme_json_fill_presets($data['settings']['color']['palette'] ?? array(), pds_theme_json_palette());
+		$palette = pds_theme_json_fill_presets($data['settings']['color']['palette']['theme'] ?? array(), pds_theme_json_palette());
 		if ($palette) $settings['color']['palette'] = $palette;
 
-		$families = pds_theme_json_fill_presets($data['settings']['typography']['fontFamilies'] ?? array(), pds_theme_json_font_families());
+		$families = pds_theme_json_fill_presets($data['settings']['typography']['fontFamilies']['theme'] ?? array(), pds_theme_json_font_families());
 		if ($families) $settings['typography']['fontFamilies'] = $families;
 
 		//====> Nothing Missing <====//

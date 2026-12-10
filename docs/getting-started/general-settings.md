@@ -18,7 +18,7 @@ The plugin's settings are under **Design System** in the dashboard menu, in two 
 
 **Theme fonts.** Put a font's files and a CSS file with its `@font-face` rules in the theme's `fonts/` folder (a child theme's folder is read first, then the parent's). The file name is the font's value and its name: `fonts/tajawal.css` is listed as **Tajawal (Theme)**, and its `@font-face` must use `font-family: "Tajawal"` (dashes become spaces, each word capitalised). The plugin loads the CSS file only when the font is chosen. This is where a site's licensed fonts go: the plugin bundles only fonts it is allowed to redistribute.
 
-**Custom fonts.** Under **Custom Fonts**, add a font with its name and the URL of a CSS file that holds its `@font-face` rules (a Google Fonts CSS link works too), then save. It is listed above as **Name (Custom)**, and the CSS loads only when the font is chosen. The name must be the `font-family` used in that CSS. Clear a font's name and save to remove it.
+**Custom fonts.** Under **Custom Fonts**, add a font with its name and the URL of a CSS file that holds its `@font-face` rules (a Google Fonts CSS link works too), then save. It is listed above as **Name (Custom)**, and the CSS loads only when the font is chosen. The name must be the `font-family` used in that CSS. A font name keeps only letters (Arabic too), digits, spaces, hyphens and underscores; other characters are removed when saved. Clear a font's name and save to remove it.
 
 The choices set the `--primary-font`, `--secondary-font`, `--style-font` and `--icons-font` variables (see [CSS Customize](/design-system/getting-started/css-customize)).
 

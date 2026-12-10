@@ -104,7 +104,7 @@ const PhenixColors = (props) => {
             <button onClick={showPanel} className={`options-toggle form-control small flexbox align-between align-center-y radius-md tx-align-start border-alpha-25 mb-5`} type="button">
                 <span className={`me-5 radius-circle inline-block ${value?.length > 0 && !value.includes('var') ? value.replace("color-","bg-") : value?.includes('var') ? '': "bg-inherit"}`} style={{"width": "20px", "height": "20px", backgroundColor: value && value.includes('var') ? value : null}}></span>
                 <span className='col tx-nowrap pde-5 tx-capitalize'>{value?.length > 0 && !placeholder ? value?.replace('var(--wp--preset--color--', '').replace(')', '').replace('color-', '').replaceAll('-', ' ') : placeholder ? placeholder : "Default"}</span>
-                {!isSmall ? <i className='fas fa-pencil'></i> : null}
+                {!isSmall ? <i className='pxi-pencil'></i> : null}
             </button>
             {/*===> Panel <===*/}
             <div className='flexbox px-scrollbar overflow-y-auto options-list pdb-20 pdt-10 pdx-10 bg-white border-1 border-solid border-alpha-20 radius-md radius-bottom hidden fluid' style={{gap:"10px", maxHeight: "calc(100vh - 350px)"}}>

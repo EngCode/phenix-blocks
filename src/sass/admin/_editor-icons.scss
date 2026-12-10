@@ -1,15 +1,7 @@
 /*==== Block Option Icons (moved from editor/_phenix-blocks.scss) ====*/
-//===> Image icons used by the alignment/position buttons in the block inspector. <===//
+//===> Image icons used by the position buttons in the block inspector. <===//
 //===> Not scoped: the .pxi-* names are plugin-only and these rules need no Phenix CSS. <===//
 .pxi::before {content: '';}
-.pxi-align-x-start::before   {background-image: url('../img/blocks/align-x-#{$direction-start}.svg');}
-.pxi-align-x-center::before  {background-image: url('../img/blocks/align-x-center.svg');}
-.pxi-align-x-between::before {background-image: url('../img/blocks/align-x-between.svg');}
-.pxi-align-x-around::before  {background-image: url('../img/blocks/align-x-around.svg');}
-.pxi-align-x-end::before     {background-image: url('../img/blocks/align-x-#{$direction-end}.svg');}
-.pxi-align-y-start::before   {background-image: url('../img/blocks/align-y-start.svg');}
-.pxi-align-y-center::before  {background-image: url('../img/blocks/align-y-center.svg');}
-.pxi-align-y-end::before     {background-image: url('../img/blocks/align-y-end.svg');}
 .pxi-arrows-y::before {background-image: url('../img/blocks/arrows-y.png');}
 .pxi-arrows-x::before {background-image: url('../img/blocks/arrows-x.png');}
 .pxi-arrow-top::before {background-image: url('../img/blocks/arrows-top.png');}
@@ -18,3 +10,77 @@
 .pxi-arrow-end::before {background-image: url('../img/blocks/arrows-#{$direction-end}.png');}
 .pxi-outline-btn::before {background-image: url('../img/blocks/outline-btn.svg');}
 .pxi-lightbox-btn::before {background-image: url('../img/blocks/lightbox-btn.svg');}
+
+/*==== Plugin UI Icons ====*/
+//===> SVGs from @wordpress/icons (GPL), generated into _ui-icons.scss by `npm run ui-icons`, drawn as masks <===//
+//===> so they take the text colour. Put `pxi-<name>` on an empty element, the way an icon-font class was used. <===//
+@import 'ui-icons';
+
+%pxi-glyph {
+	content: '';
+	width: 1.25em;
+	height: 1.25em;
+	display: inline-block;
+	vertical-align: middle;
+	background-color: currentColor;
+	-webkit-mask: var(--pxi-svg) center / contain no-repeat;
+	mask: var(--pxi-svg) center / contain no-repeat;
+}
+
+@each $name, $svg in $pxi-icons {
+	.pxi-#{$name} {--pxi-svg: #{$svg};}
+	.pxi-#{$name}::before {@extend %pxi-glyph;}
+}
+
+//===> Alignment buttons (.pxi boxes from admin.css): the same icons, 1em in the middle of the button <===//
+$pxi-align: (
+	align-x-start: justify-#{$direction-start},
+	align-x-center: justify-center,
+	align-x-between: justify-space-between,
+	align-x-around: justify-space-around,
+	align-x-end: justify-#{$direction-end},
+	align-y-start: justify-top,
+	align-y-center: justify-center-vertical,
+	align-y-end: justify-bottom,
+);
+
+@each $name, $icon in $pxi-align {
+	.pxi-#{$name} {--pxi-svg: #{map-get($pxi-icons, $icon)};}
+	.pxi-#{$name}::before {
+		background-color: currentColor;
+		-webkit-mask: var(--pxi-svg) center / 1em no-repeat;
+		mask: var(--pxi-svg) center / 1em no-repeat;
+	}
+}
+
+//===> Checkbox box: the box keeps its border and background; when checked, the check is a white image on the active colour <===//
+.pds-ui .option-control[data-type="checkbox"] .pxi-check::before {
+	width: 1em;
+	height: 1em;
+	box-sizing: content-box;
+	vertical-align: middle;
+	-webkit-mask: none;
+	mask: none;
+	background-image: none;
+	background-repeat: no-repeat;
+	background-position: center;
+	background-size: contain;
+	background-origin: content-box;
+}
+
+.pds-ui .option-control[data-type="checkbox"] input:checked ~ .pxi-check::before {
+	background-color: var(--color-active);
+	background-image: $pxi-check-white;
+}
+
+//===> Icon inside a form field (.control-icon): the icon box spans the field height <===//
+.pds-ui .control-icon[class*="pxi-"]::before {
+	width: 1em;
+	height: var(--height);
+	box-sizing: content-box;
+	vertical-align: baseline;
+	-webkit-mask-origin: content-box;
+	mask-origin: content-box;
+	-webkit-mask-size: 1em;
+	mask-size: 1em;
+}

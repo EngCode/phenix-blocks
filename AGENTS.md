@@ -128,7 +128,6 @@ Finished work is in `changelog.md` and `info-private/history.md`.
 | Unconfirmed drops | Unused options, Font Awesome 5. (Menu ID stripping stays, with a switch: owner, 2026-12-02.) See the Axiom note "v2 feature audit: open decisions and recommendations" |
 | Country flag images | Still loaded from the `pdb-assets` repo on jsDelivr |
 | Loader re-show on leave | Removed (it got stuck); could return for same-site link clicks only |
-| Admin UI icons | Keep Font Awesome or switch to `@wordpress/icons` (about 230 KB less in the editor) |
 | Icon default | New sites get Font Awesome 6 (bundled defaults); the code falls back to 7; the plan said UI Icons Rounded |
 | Fonts on WordPress.org | Font licences (PB-207) |
 

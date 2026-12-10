@@ -88,18 +88,18 @@ export default function Edit(props) {
             <ToolbarGroup className="pds-ui" label={__("Quick Settings", "pds-blocks")}>
                 {/*===> Dropdown Button <===*/}
                 {attributes.flexbox?.equals || attributes.flexbox?.slider ? <>
-                    <PxDropDown title={__("Columns Number", "pds-blocks")} button={`bg-transparent fs-16 square fas fa-columns divider-e border-alpha-25 h-100`} dropList="fs-14 w-min-180">
+                    <PxDropDown title={__("Columns Number", "pds-blocks")} button={`bg-transparent fs-16 square pxi-columns divider-e border-alpha-25 h-100`} dropList="fs-14 w-min-180">
                         <li key="pds-styles" className='pdt-15 pdb-5 pdx-15 lineheight-150'>
-                            <PhenixNumber name={"cols"} icon="fas fa-mobile" min={0} max={13} value={attributes.flexbox?.cols || 0} onChange={(target) => set_flexbox(target, '')} />
-                            <PhenixNumber name={"cols-sm"} icon="fas fa-mobile" min={0} max={13} value={attributes.flexbox['cols-sm'] || 0} onChange={(target) => set_flexbox(target)} />
-                            <PhenixNumber name={`cols-md`} icon="fas fa-tablet" min={0} max={13} value={attributes.flexbox[`cols-md`] || 0} onChange={(target) => set_flexbox(target, '')} />
-                            <PhenixNumber name={`cols-lg`} icon="fas fa-laptop" min={0} max={13} value={attributes.flexbox[`cols-lg`] || 0} onChange={(target) => set_flexbox(target, '')} />
-                            <PhenixNumber name={`cols-xl`} icon="fas fa-desktop" min={0} max={13} value={attributes.flexbox[`cols-xl`] || 0} onChange={(target) => set_flexbox(target, '')} />
+                            <PhenixNumber name={"cols"} icon="pxi-mobile" min={0} max={13} value={attributes.flexbox?.cols || 0} onChange={(target) => set_flexbox(target, '')} />
+                            <PhenixNumber name={"cols-sm"} icon="pxi-mobile" min={0} max={13} value={attributes.flexbox['cols-sm'] || 0} onChange={(target) => set_flexbox(target)} />
+                            <PhenixNumber name={`cols-md`} icon="pxi-tablet" min={0} max={13} value={attributes.flexbox[`cols-md`] || 0} onChange={(target) => set_flexbox(target, '')} />
+                            <PhenixNumber name={`cols-lg`} icon="pxi-desktop" min={0} max={13} value={attributes.flexbox[`cols-lg`] || 0} onChange={(target) => set_flexbox(target, '')} />
+                            <PhenixNumber name={`cols-xl`} icon="pxi-stretch-full-width" min={0} max={13} value={attributes.flexbox[`cols-xl`] || 0} onChange={(target) => set_flexbox(target, '')} />
                         </li>
                     </PxDropDown>
                 </>: null}
                 {/*===> Dropdown Button <===*/}
-                <PxDropDown title={__("Sizes Options", "pds-blocks")} button={`bg-transparent fs-16 square fas fa-maximize divider-e border-alpha-25 h-100`} dropList="fs-14 w-min-320" >
+                <PxDropDown title={__("Sizes Options", "pds-blocks")} button={`bg-transparent fs-16 square pxi-aspect-ratio divider-e border-alpha-25 h-100`} dropList="fs-14 w-min-320" >
                     <li key="sizes" className='pdy-15 pdx-15 lineheight-150'>
                         <ScreensTabs
                             sm={(screen) => <SizesSet attributes={attributes} mainSetter={set_style} />}
@@ -185,11 +185,11 @@ export default function Edit(props) {
                     </div>
                     {/*===> Column <===*/}
                     <div className='col-6 mb-10'>
-                        <PhenixInput name="pagination_prev_icon" label={__("Previous Icon", "pds-blocks")} placeholder="fas fa-angle-left" value={attributes.query?.pagination_prev_icon} onChange={set_query} />
+                        <PhenixInput name="pagination_prev_icon" label={__("Previous Icon", "pds-blocks")} placeholder="pxi-chevron-left" value={attributes.query?.pagination_prev_icon} onChange={set_query} />
                     </div>
                     {/*===> Column <===*/}
                     <div className='col-6 mb-10'>
-                        <PhenixInput name="pagination_next_icon" label={__("Next Icon", "pds-blocks")} placeholder="fas fa-angle-right" value={attributes.query?.pagination_next_icon} onChange={set_query} />
+                        <PhenixInput name="pagination_next_icon" label={__("Next Icon", "pds-blocks")} placeholder="pxi-chevron-right" value={attributes.query?.pagination_next_icon} onChange={set_query} />
                     </div>
                 </div>
             </PanelBody> : null}

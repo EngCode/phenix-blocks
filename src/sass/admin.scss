@@ -8,6 +8,7 @@ $direction-end: right;
 @import 'assets/mixin';     //===> SASS Mixin
 
 /*==== GB Editor ====*/
+@import "admin/ui-icons";  //===> Icon SVG map (variables only)
 @import "admin/side-panel";
 @import "admin/blocks-list";
 

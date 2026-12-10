@@ -36,9 +36,11 @@
     "test:editor": "node scripts/tests/editor-smoke.mjs",
     "test:blocks": "node scripts/tests/validate-blocks.mjs --baseline tests/fixtures/blocks-baseline.json tests/fixtures/blocks tests/fixtures/blocks-legacy",
     "blocks:validate": "node scripts/blocks-cli.mjs validate",
-    "blocks:serialize": "node scripts/blocks-cli.mjs serialize"
+    "blocks:serialize": "node scripts/blocks-cli.mjs serialize",
+    "ui-icons": "node scripts/build-ui-icons.mjs"
   },
   "devDependencies": {
+    "@wordpress/icons": "^21.1.0",
     "@wordpress/scripts": "^30.0.0",
     "ajv": "^6.12.6",
     "concurrently": "^9.0.0",

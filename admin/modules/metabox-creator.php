@@ -204,7 +204,7 @@ if (!function_exists('pds_metabox_create')) :
                             
                             //===> Add remove button for existing rows <===//
                             $field_html .= '<div class="px-repeater-actions align-self-end mx-5">';
-                            $field_html .= '<button type="button" class="btn danger square mb-15 tiny radius-sm px-repeater-remove fa fa-minus" title="'.__("Remove", "pds-blocks").'"></button>';
+                            $field_html .= '<button type="button" class="btn danger square mb-15 tiny radius-sm px-repeater-remove pxi-line-solid" title="'.__("Remove", "pds-blocks").'"></button>';
                             $field_html .= '</div>';
                             $field_html .= '</div>';
                         }
@@ -213,7 +213,7 @@ if (!function_exists('pds_metabox_create')) :
                     $field_html .= '</div>'; // End px-repeater-items
 
                     //===> Add new row button <===//
-                    $field_html .= '<button type="button" class="btn btn-icon primary small radius-sm mt-10 px-repeater-add fa fa-plus">';
+                    $field_html .= '<button type="button" class="btn btn-icon primary small radius-sm mt-10 px-repeater-add pxi-plus">';
                     $field_html .= ' '.__("Add New", "pds-blocks");
                     $field_html .= '</button>';
 

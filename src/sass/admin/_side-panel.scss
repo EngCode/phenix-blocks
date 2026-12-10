@@ -33,8 +33,8 @@ body[class*="block-editor"], body[class*="site-editor"] {
 			}
 
 			/*==== Checkboxes ====*/
-			.option-control[data-type="checkbox"] .fa-check::before {padding: 3px;}
-			.option-control[data-type="checkbox"] input:checked + .fa-check::before {
+			.option-control[data-type="checkbox"] .pxi-check::before {padding: 3px;}
+			.option-control[data-type="checkbox"] input:checked + .pxi-check::before {
 				color: #FFF;
 				background-color: var(--pds-color-primary, #3858e9);
 			}
@@ -319,7 +319,7 @@ body[class*="block-editor"], body[class*="site-editor"] {
 	}
 
 	.px-select.pds-tm-control.stacked-options {
-		background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 448 512'%3E%3C!-- Font Awesome Pro 5.15.4 by %40fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) --%3E%3Cpath d='M416 208H272V64c0-17.67-14.33-32-32-32h-32c-17.67 0-32 14.33-32 32v144H32c-17.67 0-32 14.33-32 32v32c0 17.67 14.33 32 32 32h144v144c0 17.67 14.33 32 32 32h32c17.67 0 32-14.33 32-32V304h144c17.67 0 32-14.33 32-32v-32c0-17.67-14.33-32-32-32z'/%3E%3C/svg%3E");
+		background-image: map-get($pxi-icons, plus);
 	}
 
 	.block-editor-block-toolbar__slot .px-dropdown-list {line-height: normal;}

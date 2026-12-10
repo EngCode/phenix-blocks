@@ -109,7 +109,7 @@
             if (row.querySelector('.px-repeater-remove')) return;
             const button = row.appendChild(document.createElement('button'));
             button.type = 'button';
-            button.className = 'btn tiny square danger px-repeater-remove fas fa-minus';
+            button.className = 'btn tiny square danger px-repeater-remove pxi-line-solid';
             button.setAttribute('aria-label', 'Remove');
         };
         const sync = () => items.querySelectorAll('[data-item-key]:not([data-item-key="0"])').forEach(addRemoveButton);

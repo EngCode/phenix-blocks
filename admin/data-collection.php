@@ -95,35 +95,35 @@
                 array(
                     "title" => "Menu Locations",
                     "slug"  => "pds-locations",
-                    "icon"  => "fas fa-list",
+                    "icon"  => "pxi-list",
                     "content" => 'pds_menus_locations_panel',
                 ),
                 //==> Types Panel <==//
                 array(
                     "title" => "Post Types",
                     "slug"  => "pds-types",
-                    "icon"  => "fas fa-cube",
+                    "icon"  => "pxi-box",
                     "content" => 'pds_types_panel',
                 ),
                 //==> Taxonomies Panel <==//
                 array(
                     "title" => "Taxonomies",
                     "slug"  => "pds-taxonomy",
-                    "icon"  => "fas fa-boxes",
+                    "icon"  => "pxi-stack",
                     "content" => 'pds_taxonomies_panel',
                 ),
                 //==> Meta Boxes Panel <==//
                 array(
                     "title" => "Metaboxes",
                     "slug"  => "pds-metabox",
-                    "icon"  => "fas fa-pen",
+                    "icon"  => "pxi-pencil",
                     "content" => 'pds_metabox_panel',
                 ),
                 //==> Import/Export Panel <==//
                 array(
                     "title" => "Import/Export",
                     "slug"  => "pds-import-export",
-                    "icon"  => "fas fa-floppy-disk",
+                    "icon"  => "pxi-backup",
                     "content" => 'pds_import_export_panel',
                 ),
             ),

@@ -408,7 +408,7 @@ endif;
 //=====> Phenix Admin CSS <=====//
 if (!function_exists('pds_admin_style') && is_admin()) :
     /**
-     * Editor shell and plugin admin pages: admin.css, the .pds-ui admin UI, the admin icon font and the admin page scripts
+     * Editor shell and plugin admin pages: admin.css, the .pds-ui admin UI (with its SVG icons) and the admin page scripts
      * @since Phenix Blocks 1.0
      * @return void
     */
@@ -427,8 +427,8 @@ if (!function_exists('pds_admin_style') && is_admin()) :
         //===> Phenix components scoped to .pds-ui (inspector panels, admin pages) + the plugin UI sheet <===//
         pds_phenix_admin_ui(!$is_editor);
 
-        //===> Font Awesome Solid for Admin UI Icons <===//
-        wp_enqueue_style('font-awesome-solid', $url.'assets/webfonts/fontawesome-6-free.css', array(), $version);
+        //===> The UI icons are SVG masks in pds-admin.css (.pxi-*), so no icon font is loaded for the admin UI; <===//
+        //===> the editor shell still gets the site's icon font from pds_optimized_asset() for the icon picker. <===//
 
         if ($is_editor) return;
 

@@ -37,7 +37,7 @@
             <div class="row posts-exporter-wrapper">
                 <!-- Form Control -->
                 <div class="col-12 col-md-7">
-                    <div class="control-icon fas fa-files">
+                    <div class="control-icon pxi-copy">
                         <select name="post_type" class="px-select form-control radius-sm fs-13" data-placeholder="<?php echo esc_html__('Post Type', "pds-blocks");?>">
                             <option value="all"><?php echo esc_html__('All Post Types', "pds-blocks"); ?></option>
                             <?php
@@ -91,7 +91,7 @@
             <div class="row posts-remover-wrapper">
                 <!-- Form Control -->
                 <div class="col-12 col-md-7">
-                    <div class="control-icon fas fa-files">
+                    <div class="control-icon pxi-copy">
                         <select name="post_type" class="px-select form-control radius-sm fs-13" data-placeholder="<?php echo esc_html__('Post Type', "pds-blocks");?>">
                             <?php
                                 $post_types = get_post_types(array('public'=> true), 'objects');

@@ -46,14 +46,14 @@
                 array(
                     "title" => "Design Fonts",
                     "slug"  => "pds-settings",
-                    "icon"  => "fas fa-font",
+                    "icon"  => "pxi-typography",
                     "content" => 'pds_fonts_panel',
                 ),
                 //==> Tabs Panel <==//
                 array(
                     "title" => "Optimization",
                     "slug"  => "pds-optimization",
-                    "icon"  => "fas fa-rocket",
+                    "icon"  => "pxi-trending-up",
                     "content" => 'pds_optimization_panel',
                 ),
             ),

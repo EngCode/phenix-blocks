@@ -96,7 +96,7 @@ Keep the palette in step with `_theme.scss` and `_wordpress.scss` when a colour 
 Icon font rules (ask the maintainer before changing them):
 
 - Every icon font puts its family, weight and glyph on `::before`, so text inside the element keeps the text font.
-- The plugin's own admin and editor UI always uses Font Awesome 6 Free (`font-awesome-solid`), whatever the site uses.
+- The plugin's own admin and editor UI uses no icon font. Its icons are `pxi-<name>` SVG masks from `@wordpress/icons`, in `pds-admin.css`. To add one, put its `@wordpress/icons` name in `scripts/build-ui-icons.mjs` and run `npm run ui-icons`; never edit `src/sass/admin/_ui-icons.scss` by hand. The editor shell still loads the site's icon font for the icon picker and the user's chosen icons.
 - The icon picker lists are generated: `npm run icons` reads each font's CSS and woff2. It keeps only the classes whose glyph exists in that weight, and one name per glyph. Never edit `assets/json/fa*-*.json` or `ui-icons.json` by hand.
 - `--icons-font` must be the CSS font family, because the breadcrumb separator and the form list icons use `var(--icons-font)` as a font family. Font Awesome values map to `Font Awesome <n> Free`; UI Icons map to `uicons-rounded` / `uicons-straight`.
 

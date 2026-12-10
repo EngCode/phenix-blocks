@@ -126,7 +126,7 @@ Every named PHP function and class method of the plugin, read from the source by
 | `pds_optimized_asset()` | Enqueue the text and icon fonts and print the font CSS variables (only the icon font in the editor shell) |
 | `pds_phenix_admin_ui($with_js = true)` | Phenix components for the plugin's own admin UI: pds-phenix-ui.css (Phenix partials scoped to .pds-ui, no reset), |
 | `pds_editor_canvas_style()` | Editor-only rules for blocks inside the canvas iframe (outlines, empty-area hints, preview fixes): pds-editor-canvas.css. |
-| `pds_admin_style($hook)` | Editor shell and plugin admin pages: admin.css, the .pds-ui admin UI, the admin icon font and the admin page scripts |
+| `pds_admin_style($hook)` | Editor shell and plugin admin pages: admin.css, the .pds-ui admin UI (with its SVG icons) and the admin page scripts |
 | `pds_defer_scripts($tag, $handle, $src)` | Defer Scripts |
 | `pds_body_class($classes)` | Add pds-loader to the body classes while the page loader is on |
 | `pds_loader_enabled()` | Whether the page loader should print on this request |

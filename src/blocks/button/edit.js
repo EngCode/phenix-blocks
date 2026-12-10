@@ -88,20 +88,20 @@ export default function Edit({ attributes, setAttributes, clientId }) {
                         <div className='flexbox gpy-5 gpy-fix pdx-5'>
                             {/*===> Option Control <===*/}
                             <OptionControl key={`icon-large-${uniqueKey}`} name={`icon-large`} value="icon-lg" checked={attributes.style['icon-large'] || false} onChange={set_style} type='checkbox' className='small me-10'>
-                                <span className='fas fa-check radius-circle'>{__("Large", "pds-blocks")}</span>
+                                <span className='pxi-check radius-circle'>{__("Large", "pds-blocks")}</span>
                             </OptionControl>
                             {attributes.type.includes('icon') || attributes.type.includes('square') ? <>
                                 {/*===> Option Control <===*/}
                                 <OptionControl key={`iconLabel-${uniqueKey}`} name={`iconLabel`} value="boolean" checked={attributes.iconLabel || false} onChange={set_value} type='checkbox' className='small me-10'>
-                                    <span className='fas fa-check radius-circle'>{__("Labeled", "pds-blocks")}</span>
+                                    <span className='pxi-check radius-circle'>{__("Labeled", "pds-blocks")}</span>
                                 </OptionControl>
                                 {/*===> Option Control <===*/}
                                 <OptionControl key={`responsive-btn-${uniqueKey}`} name={`responsive-btn`} value="responsive-btn" checked={attributes.style['responsive-btn'] || false} onChange={set_style} type='checkbox' className='small'>
-                                    <span className='fas fa-check radius-circle'>{__("Responsive", "pds-blocks")}</span>
+                                    <span className='pxi-check radius-circle'>{__("Responsive", "pds-blocks")}</span>
                                 </OptionControl>
                                 {/*===> Option Control <===*/}
                                 <OptionControl key={`iconEnd-${uniqueKey}`} name={`iconEnd`} value="boolean" checked={attributes.iconEnd || false} onChange={set_value} type='checkbox' className='small me-10'>
-                                    <span className='fas fa-check radius-circle'>{__("Reverse Position", "pds-blocks")}</span>
+                                    <span className='pxi-check radius-circle'>{__("Reverse Position", "pds-blocks")}</span>
                                 </OptionControl>
                             </> : null }
                         </div>
@@ -112,13 +112,13 @@ export default function Edit({ attributes, setAttributes, clientId }) {
                     </li>
                 </PxDropDown>: null}
                 {/*===> Dropdown Button <===*/}
-                <PxDropDown title={__("Style Options", "pds-blocks")} button={`bg-transparent fs-16 square fas fa-adjust divider-e border-alpha-25 h-100`} dropList="fs-14 w-min-280">
+                <PxDropDown title={__("Style Options", "pds-blocks")} button={`bg-transparent fs-16 square pxi-styles divider-e border-alpha-25 h-100`} dropList="fs-14 w-min-280">
                     <li key="pds-styles" className='pdt-15 pdb-5 pdx-15 lineheight-150'>
                         <StylesSet key={`styles-${uniqueKey}`} attributes={attributes} mainSetter={set_style} colorSetter={set_typography} bgOnly="onlyCG" options="text-colors, background" />
                     </li>
                 </PxDropDown>
                 {/*===> Dropdown Button <===*/}
-                <PxDropDown title={__("Typography Options", "pds-blocks")} button={`bg-transparent fs-16 square fas fa-font divider-e border-alpha-25 h-100`} dropList="fs-14 w-min-280">
+                <PxDropDown title={__("Typography Options", "pds-blocks")} button={`bg-transparent fs-16 square pxi-typography divider-e border-alpha-25 h-100`} dropList="fs-14 w-min-280">
                     <li key="pds-typography" className='pdt-15 pdx-15 lineheight-150'>
                         <ScreensTabs
                             sm={(screen) => <TypographySet key={`typography-${uniqueKey}`} attributes={attributes} mainSetter={set_typography} exclude={`align`} />} 
@@ -129,7 +129,7 @@ export default function Edit({ attributes, setAttributes, clientId }) {
                     </li>
                 </PxDropDown>
                 {/*===> Dropdown Button <===*/}
-                <PxDropDown title={__("Sizes Options", "pds-blocks")} button={`bg-transparent fs-16 square fas fa-maximize divider-e border-alpha-25 h-100`} dropList="fs-14 w-min-320" >
+                <PxDropDown title={__("Sizes Options", "pds-blocks")} button={`bg-transparent fs-16 square pxi-aspect-ratio divider-e border-alpha-25 h-100`} dropList="fs-14 w-min-320" >
                     <li key="sizes" className='pdy-15 pdx-15 lineheight-150'>
                         <ScreensTabs
                             sm={(screen) => <SizesSet attributes={attributes} mainSetter={set_style} />}
@@ -140,12 +140,12 @@ export default function Edit({ attributes, setAttributes, clientId }) {
                     </li>
                 </PxDropDown>
                 {/*===> Link Input <===*/}
-                {attributes.isLink ? <PxDropDown title={__("URL Options", "pds-blocks")} button={`bg-transparent fs-16 square fas fa-link color-success divider-e border-alpha-25 h-100`} dropList="fs-14 w-min-260">
+                {attributes.isLink ? <PxDropDown title={__("URL Options", "pds-blocks")} button={`bg-transparent fs-16 square pxi-link color-success divider-e border-alpha-25 h-100`} dropList="fs-14 w-min-260">
                     <li key="link" className='pdx-15 pdt-10 pdb-0 mb-0'>
                         <LinkControlSearchInput key={`url-${uniqueKey}`} name="url" placeholder={__("URL or Page Name", "pds-blocks")} onChange={set_url} value={ attributes.url } allowDirectEntry={false} withURLSuggestion={false} withCreateSuggestion={false} renderSuggestions={(props) => SuggestionsUrl(props)} />
                         {/*===> Option Control <===*/}
                         <OptionControl key={`inNewTab-${uniqueKey}`} name={`inNewTab`} value={`boolean`} checked={attributes.inNewTab || false} onChange={set_value} type='checkbox' className='tiny me-15'>
-                            <span className='fas fa-check radius-circle'>{__("Open in New Tab", "pds-blocks")}</span>
+                            <span className='pxi-check radius-circle'>{__("Open in New Tab", "pds-blocks")}</span>
                         </OptionControl>
                         {/*===> Disable Button <===*/}
                         <div className='fluid' style={{paddingBottom: 3}}>
@@ -157,11 +157,11 @@ export default function Edit({ attributes, setAttributes, clientId }) {
                 </PxDropDown> :
                 /*===> Add Link <===*/
                 <OptionControl key={`isLink-${uniqueKey}`} name={`isLink`} value={`boolean`} checked={attributes.isLink || false} onChange={set_value} type='button-checkbox' className='inline-block'>
-                    <span className='btn bg-transparent fs-16 square tooltip-bottom fas fa-link' data-title={__("Convert to Link", "pds-blocks")}></span>
+                    <span className='btn bg-transparent fs-16 square tooltip-bottom pxi-link' data-title={__("Convert to Link", "pds-blocks")}></span>
                 </OptionControl>}
                 {/*===> Option Control <===*/}
                 <OptionControl key={`hover-style-${uniqueKey}`} name={`hover-style`} value={`boolean`} checked={attributes.style['hover-style'] || false} onChange={set_style} type='button-checkbox' className='inline-block'>
-                    <span className='btn bg-transparent fs-16 square tooltip-bottom fas fa-hand-pointer' data-title={__("Custom Hover Style", "pds-blocks")}></span>
+                    <span className='btn bg-transparent fs-16 square tooltip-bottom pxi-button' data-title={__("Custom Hover Style", "pds-blocks")}></span>
                 </OptionControl>
                 {/*===> Option Control <===*/}
                 <OptionControl key={`outline-${uniqueKey}`} name={`outline`} value={`outline`} checked={attributes.outline || false} onChange={set_value} type='button-checkbox' className='inline-block'>
@@ -194,7 +194,7 @@ export default function Edit({ attributes, setAttributes, clientId }) {
                 </OptionControl>}
                 {/*===> Dropdown Button <===*/}
                 {attributes.style?.support?.includes('enable-animations') ?
-                    <PxDropDown title={__("Animation Options", "pds-blocks")} button={`bg-transparent fs-16 square fas fa-atom-alt divider-e border-alpha-25 h-100`} dropList="fs-14 w-min-280">
+                    <PxDropDown title={__("Animation Options", "pds-blocks")} button={`bg-transparent fs-16 square pxi-play divider-e border-alpha-25 h-100`} dropList="fs-14 w-min-280">
                         <li key="pds-animations" className='pdt-15 pdx-15 lineheight-150'>
                             {/*===> Animations <===*/}
                             <AnimationsSet attributes={attributes} mainSetter={set_style} />
@@ -203,7 +203,7 @@ export default function Edit({ attributes, setAttributes, clientId }) {
                 :null}
                 {/*===> Dropdown Button <===*/}
                 {attributes.style?.support?.includes('enable-padding') ?
-                    <PxDropDown title={__("Padding Options", "pds-blocks")} button={`bg-transparent fs-16 square fas fa-border-outer divider-e border-alpha-25 h-100`} dropList="fs-14 w-min-280">
+                    <PxDropDown title={__("Padding Options", "pds-blocks")} button={`bg-transparent fs-16 square pxi-sides-axial divider-e border-alpha-25 h-100`} dropList="fs-14 w-min-280">
                         <li key="pds-padding" className='pdy-15 pdx-15 lineheight-150'>
                             <ScreensTabs
                                 sm={(screen) => <PaddingSet attributes={attributes} attrSetter={setAttributes} screen="" mainSetter={target => set_style(target, "")} />}
@@ -216,7 +216,7 @@ export default function Edit({ attributes, setAttributes, clientId }) {
                 :null}
                 {/*===> Dropdown Button <===*/}
                 {attributes.style?.support?.includes('enable-margin') ?
-                    <PxDropDown title={__("Margin Options", "pds-blocks")} button={`bg-transparent fs-16 square fas fa-arrows-alt divider-e border-alpha-25 h-100`} dropList="fs-14 w-min-280">
+                    <PxDropDown title={__("Margin Options", "pds-blocks")} button={`bg-transparent fs-16 square pxi-sides-all divider-e border-alpha-25 h-100`} dropList="fs-14 w-min-280">
                         <li key="pds-margin" className='pdy-15 pdx-15 lineheight-150'>
                             <ScreensTabs
                                 sm={(screen) => <MarginSet attributes={attributes} attrSetter={setAttributes} screen="" mainSetter={target => set_style(target, "")} />}
@@ -229,7 +229,7 @@ export default function Edit({ attributes, setAttributes, clientId }) {
                 :null}
                 {/*===> Dropdown Button <===*/}
                 {attributes.style?.support?.includes('enable-position') ?
-                    <PxDropDown title={__("Position Options", "pds-blocks")} button={`bg-transparent fs-16 square fas fa-arrows-to-dot divider-e border-alpha-25 h-100`} dropList="fs-14 w-min-280">
+                    <PxDropDown title={__("Position Options", "pds-blocks")} button={`bg-transparent fs-16 square pxi-position-center divider-e border-alpha-25 h-100`} dropList="fs-14 w-min-280">
                         <li key="pds-margin" className='pdy-15 pdx-15 lineheight-150'>
                             <ScreensTabs
                                 sm={(screen) => <PositionSet attributes={attributes} attrSetter={setAttributes} screen="" mainSetter={target => set_style(target, "")} />}
@@ -242,7 +242,7 @@ export default function Edit({ attributes, setAttributes, clientId }) {
                 :null}
                 {/*===> Dropdown Button <===*/}
                 {attributes.style?.support?.includes('enable-border') ?
-                    <PxDropDown title={__("Border Options", "pds-blocks")} button={`bg-transparent fs-16 square fas fa-border-all divider-e border-alpha-25 h-100`} dropList="fs-14 w-min-280">
+                    <PxDropDown title={__("Border Options", "pds-blocks")} button={`bg-transparent fs-16 square pxi-border divider-e border-alpha-25 h-100`} dropList="fs-14 w-min-280">
                         <li key="pds-margin" className='pdy-15 pdx-15 lineheight-150'>
                             {/*===> Border Size <===*/}
                             <ScreensTabs
@@ -256,7 +256,7 @@ export default function Edit({ attributes, setAttributes, clientId }) {
                 :null}
                 {/*===> Dropdown Button <===*/}
                 {attributes.style?.support?.includes('enable-effects') ?
-                    <PxDropDown title={__("Effects Options", "pds-blocks")} button={`bg-transparent fs-16 square fas fa-backpack divider-e border-alpha-25 h-100`} dropList="fs-14 w-min-320">
+                    <PxDropDown title={__("Effects Options", "pds-blocks")} button={`bg-transparent fs-16 square pxi-shadow divider-e border-alpha-25 h-100`} dropList="fs-14 w-min-320">
                         <li key="pds-margin" className='pdy-15 pdx-15 lineheight-150'>
                             <EffectsSet attributes={attributes} mainSetter={set_style} />
                         </li>

@@ -70,3 +70,7 @@ Like the core Custom HTML block, the code follows the `unfiltered_html` capabili
 
 - For users without it, WordPress filters the **HTML** and **Shortcode** types when the post is saved (scripts and unsafe attributes are removed).
 - New or changed **JS** is emptied when such a user saves. JavaScript an administrator already saved stays when they edit other parts of the post (since 2.0.0-alpha.2).
+
+## Change to a core block
+
+The **HTML** and **Shortcode** types can be changed to the core **Custom HTML** and **Shortcode** blocks with the block's **Transform** menu (since 2.0.0-alpha.2). The code is copied as it is. Nothing changes until you pick the transform. CSS and JS have no core block, so they have no transform.

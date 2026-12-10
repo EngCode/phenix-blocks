@@ -41,16 +41,23 @@ Blocks are always registered. There is no per-block on/off option; users hide bl
 
 | Static | Dynamic |
 |---|---|
-| Container, Row, Column, Group, Button, Text, Text List Item, Icon Element, Media Element, Logo, Popup | Query, Taxonomies, Users Query, Navigation, Page Head, Theme Part, Logic Content, Custom Code |
+| Container, Row, Column, Group, Button, Text, Text List Item, Icon Element, Media Element, Logo, Popup | Query, Taxonomies, Navigation, Page Head, Theme Part, Logic Content, Custom Code |
 | `save()` writes the HTML into the post. It uses `PhenixBlocks.OptionsRenderer({ attributes, blockProps, isSave: true })` | `save()` returns `null`. The PHP callback in `index.php` renders on each request, most of them using `pds_blocks_options_render()` |
 | Changing `save()` makes saved blocks invalid unless you add a deprecation | Markup can change freely. The editor shows the result with `ServerSideRender` |
+
+Users Query (since 2.0.0-alpha.2, PB-125) is the first dynamic block moved to a saved block, the pilot for PB-210:
+
+- **Users Query** saves its wrapper in `save()` with `OptionsRenderer` (grid and slider classes as in Grid Row; `src/blocks/users-query/render.js` picks the attributes the renderer reads). It provides the `phenix/usersQuery` and `phenix/usersTemplatePart` block context.
+- **User Template** (`parent: phenix/users-query`) saves `<InnerBlocks.Content />`, but its render callback ignores that content: for each user from `get_users(pds_users_query_args())` it renders the inner blocks again as `core/null` with `phenix/userId` in the context, the way core's Post Template does. With a Card Template it calls `get_template_part()` per user instead.
+- **Block bindings.** `phenix/user-data` is registered in PHP (`pds_user_data_binding()`, `uses_context: phenix/userId`) and in JS (`src/blocks/user-template/bindings.js`: editor values and the field list). Core blocks show user fields with no Phenix markup.
+- **Old content.** Blocks saved before had no markup. `px_users_query_render()` returns the saved content when there is some and otherwise renders the old way, and a deprecation (`save: () => null`) adds a User Template when such a block is opened in the editor.
 
 Logic Content is a mix of both. `save()` stores its inner blocks (`<InnerBlocks.Content />`), and the PHP callback only decides whether to show them: to everyone, to logged-in users only, or to visitors only. Unknown conditions hide the content.
 
 Rules for render callbacks:
 
 - **Return a string; never echo.** Most callbacks wrap their output in `ob_start()` / `ob_get_clean()`. Every early `return` must close the buffer first.
-- **Escape every value that comes from an attribute.** `pds_blocks_options_render()` returns escaped values: write `grid_classes` straight into `class="…"`, and append `slider_attrs` as it is. Everything else needs `esc_attr()`, `esc_url()` or `esc_html()`. Attributes come from post content, which Contributors can write. See [Security](Security).
+- **Escape every value that comes from an attribute.** `pds_blocks_options_render()` escapes the `slider_attrs` it returns; append it as it is. Its `grid_classes` are built from attribute names and values without escaping, so print them with `esc_attr()`. Everything else needs `esc_attr()`, `esc_url()` or `esc_html()`. Attributes come from post content, which Contributors can write. See [Security](Security).
 - **Template parts.** A slug from an attribute (`template_part`, `part_name`) goes through `pds_blocks_template_slug()` before `get_template_part('template-parts/' . $slug)`.
 
 The Media Element block is static, but its images get `width`, `height`, `srcset` and `loading` from WordPress:

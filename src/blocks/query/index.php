@@ -71,9 +71,6 @@ function px_query_render($block_attributes, $content) {
     $slider_attrs = $renderedProps["slider_attrs"];
     $grid_classes = $renderedProps["grid_classes"];
 
-    //===> Create Nonce Verification <===//
-    $pds_nonce = wp_create_nonce("posts-query");
-
     //===> Get Current Global Query <===//
     global $wp_query;
 
@@ -154,14 +151,11 @@ function px_query_render($block_attributes, $content) {
         query_posts($current_query);
     }
 
-    //===> Convert Query Informations into JSON String <===//
-    $query_json = wp_json_encode($query);
-
     //==== Start Query =====//
     if (isset($the_query) && $the_query->have_posts() || have_posts()) {
         //===> Grid Wrapper <===//
         if (!empty($block_attributes['isFlexbox']) || isset($block_attributes['flexbox']['slider']) && $block_attributes['flexbox']['slider']) {
-            echo '<div class="'.$grid_classes.'" '.$slider_attrs. ' data-query="'. esc_attr($query_json) .'" data-page="'.absint($query['paged']).'" data-template="'.esc_attr($template_part).'">';
+            echo '<div class="'.esc_attr($grid_classes).'" '.$slider_attrs. '>';
         }
 
         //===> Custom Loop <===//

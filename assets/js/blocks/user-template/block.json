@@ -1,0 +1,32 @@
+{
+  "apiVersion": 3,
+  "name": "phenix/user-template",
+  "version": "1.0.0",
+  "title": "User Template",
+  "category": "phenix-blocks",
+  "parent": [
+    "phenix/users-query"
+  ],
+  "description": "The card shown for each user of a Users Query. Bind blocks to User Data to show the user's name, avatar, bio or links.",
+  "usesContext": [
+    "phenix/usersQuery",
+    "phenix/usersTemplatePart"
+  ],
+  "supports": {
+    "html": false,
+    "reusable": false,
+    "renaming": true,
+    "__experimentalMetadata": true,
+    "interactivity": {
+      "clientNavigation": true
+    }
+  },
+  "attributes": {
+    "metadata": {
+      "type": "object",
+      "default": {}
+    }
+  },
+  "textdomain": "pds-blocks",
+  "editorScript": "file:./index.js"
+}

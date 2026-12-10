@@ -65,4 +65,4 @@ Lists posts of any post type, rendered with a card template from the theme (`tem
 
 ## Output
 
-Dynamic (rendered in PHP by `px_query_render`): runs a `WP_Query` and calls `get_template_part('template-parts/(card template)')` for each post, inside the grid or slider wrapper, followed by the pagination when it is on.
+Dynamic (rendered in PHP by `px_query_render`): runs a `WP_Query` and calls `get_template_part('template-parts/(card template)')` for each post, inside the grid or slider wrapper, followed by the pagination when it is on. Since 2.0.0-alpha.2 the wrapper no longer has the `data-query`, `data-page` and `data-template` attributes; nothing read them, and `data-page` replaced the classes of the slider's dots.

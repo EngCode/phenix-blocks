@@ -9,7 +9,7 @@ import Edit from './edit';
 import {__} from '@wordpress/i18n';
 import metadata from './block.json';
 import {useEffect} from '@wordpress/element';
-import {registerBlockType} from '@wordpress/blocks';
+import {registerBlockType, createBlock} from '@wordpress/blocks';
 import {InnerBlocks, useBlockProps, useInnerBlocksProps} from '@wordpress/block-editor';
 
 //===> Register Block <===//
@@ -20,5 +20,23 @@ registerBlockType(metadata, {
     edit : Edit,
 
     /**===> Block Output <===*/
-    save : () => null
+    save : () => null,
+
+    /**===> Opt-in Transforms to Core Blocks: HTML and Shortcode types only (CSS and JavaScript have no core block) <===*/
+    transforms: {
+        to: [
+            {
+                type: 'block',
+                blocks: ['core/html'],
+                isMatch: (attributes) => (attributes.type || 'html') === 'html',
+                transform: (attributes) => createBlock('core/html', {content: attributes.code || ''}),
+            },
+            {
+                type: 'block',
+                blocks: ['core/shortcode'],
+                isMatch: (attributes) => attributes.type === 'shortcode',
+                transform: (attributes) => createBlock('core/shortcode', {text: attributes.code || ''}),
+            },
+        ],
+    },
 });

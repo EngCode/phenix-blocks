@@ -1,10 +1,7 @@
 //====> WP Modules <====//
 import {__} from '@wordpress/i18n';
-import apiFetch from '@wordpress/api-fetch';
-import { useEffect } from '@wordpress/element';
-import ServerSideRender from '@wordpress/server-side-render';
 import {PanelBody, ToolbarGroup} from '@wordpress/components';
-import {BlockControls, InspectorControls, useBlockProps} from '@wordpress/block-editor';
+import {BlockControls, InspectorControls, useBlockProps, useInnerBlocksProps} from '@wordpress/block-editor';
 
 //====> Phenix Modules <====//
 import PreviewImage from './preview.jpg';
@@ -14,7 +11,7 @@ import PhenixNumber from "../px-controls/number";
 import PhenixSelect from '../px-controls/select';
 import OptionControl from '../px-controls/switch';
 import SelectFromData from '../px-controls/select-data';
-import TemplateMeta from '../px-controls/sets/template-meta';
+import {isGridMode, renderedAttributes, gridClasses} from './render';
 
 //====> Phenix Options Sets <=====//
 import ScreensTabs from "../px-controls/tabs";
@@ -32,51 +29,31 @@ export default function Edit(props) {
     const set_style = (target, screen) => PhenixBlocks.setObject(target, screen, "style", false, attributes, setAttributes);
     const set_slider = (target, screen) => PhenixBlocks.setObject(target, screen, 'slider', false, attributes, setAttributes);
     const set_query = (target, screen) => PhenixBlocks.setObject(target, screen, "query", false, attributes, setAttributes);
-    const set_meta_options = (target, screen) => PhenixBlocks.setObject(target, screen, "part_options", false, attributes, setAttributes);
 
     //===> Get Properties <===//
     const {attributes, setAttributes} = props;
-    const blockProps = useBlockProps();
+    const hasCardTemplate = !!attributes.template_part;
+
+    //===> Block Properties: the same classes as save(); with a Card Template the server preview draws the grid <===//
+    const renderProps = PhenixBlocks.OptionsRenderer({attributes: renderedAttributes(attributes), blockProps: useBlockProps(), isGrid: isGridMode(attributes)});
+    const blockProps = renderProps.blockProps;
     const uniqueKey = blockProps.id;
+    if (!hasCardTemplate) blockProps.className += gridClasses(attributes, renderProps);
 
-    //===> Get Template Part Meta Option <===//
-    useEffect(() => {
-        //===> Fetch Template Part Meta <===//
-        apiFetch({path: 'pds-blocks/v2/options'}).then(Response => {
-            //===> Get Templates Meta List <===//
-            let templates_meta_list = Response['templates_meta'];
-
-            //====> Check if the Template part has the correct current template part name meta <====//
-            if (templates_meta_list[`${attributes.part_name}`]) {
-                //===> Ensure Meta Data and the Current Data are Different <===//
-                //=====> By Compare them using JSON.stringify for deep equality check
-                if (JSON.stringify(templates_meta_list[`${attributes.part_name}`]) === JSON.stringify(attributes.template_meta)) return;
-
-                //===> Define Template Meta <===//
-                const part_options = {};
-
-                //===> Loop through the Meta Options <===//
-                Object.keys(templates_meta_list[`${attributes.part_name}`]['options']).forEach((key) => {
-                    //===> Get Default Value <===//
-                    const defaultValue = templates_meta_list[`${attributes.part_name}`]['options'][key]['value'] || '';
-
-                    //===> Set the Default Value <===//
-                    part_options[key] = attributes.part_options[key] || defaultValue;
-                });
-
-                //===> Set the Attributes <===//
-                setAttributes({template_meta: templates_meta_list[`${attributes.part_name}`], part_options: part_options});
-            }
-        });
-    }, [attributes.part_name, attributes.template_meta, attributes.part_options, setAttributes]);
+    //===> The User Template Block, Repeated per User <===//
+    const innerBlocksProps = useInnerBlocksProps(blockProps, {
+        allowedBlocks: ['phenix/user-template'],
+        template: [['phenix/user-template']],
+        templateLock: 'insert',
+    });
 
     //====> Add Slider Class for Editor View <====//
     if (attributes.flexbox.slider && attributes.flexbox.slider === true) {
-        blockProps.className += ' is-slider-view';
+        innerBlocksProps.className += ' is-slider-view';
     }
 
     //====> Clean Props <===//
-    const { key, ...cleanProps } = blockProps;
+    const { key, ...cleanProps } = innerBlocksProps;
 
     //===> Render <===//
     return (<>
@@ -130,6 +107,7 @@ export default function Edit(props) {
                     {/*===> Column <===*/}
                     <div className='col-12 mb-15'>
                         <SelectFromData label={__("Card Template", "pds-blocks")} name="template_part" options="template-parts" value={attributes.template_part} valueSetter={set_value} />
+                        <p className='fs-12 color-gray mt-5 mb-0'>{hasCardTemplate ? __("Each user is shown with this theme template part. Clear it to design the card with the User Template block.", "pds-blocks") : __("Design the card in the User Template block, or pick a theme template part.", "pds-blocks")}</p>
                     </div>
                     {/*===> Column <===*/}
                     <div className='col-6 mb-10'>
@@ -169,10 +147,6 @@ export default function Edit(props) {
         </InspectorControls>
 
         {/* //====> Edit Layout <====// */}
-        {attributes.preview ?  <img src={PreviewImage} alt="" className='fluid' /> :
-            <div {...cleanProps} key={`${uniqueKey}`}>
-                <ServerSideRender block="phenix/users-query" attributes={attributes} />
-            </div>
-        }
+        {attributes.preview ?  <img src={PreviewImage} alt="" className='fluid' /> : <div {...cleanProps} key={`${uniqueKey}`} />}
     </>);
 }

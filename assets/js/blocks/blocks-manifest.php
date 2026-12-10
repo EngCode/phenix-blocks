@@ -1494,13 +1494,47 @@ return array(
 		'textdomain' => 'pds-blocks',
 		'editorScript' => 'file:./index.js'
 	),
+	'user-template' => array(
+		'apiVersion' => 3,
+		'name' => 'phenix/user-template',
+		'version' => '1.0.0',
+		'title' => 'User Template',
+		'category' => 'phenix-blocks',
+		'parent' => array(
+			'phenix/users-query'
+		),
+		'description' => 'The card shown for each user of a Users Query. Bind blocks to User Data to show the user\'s name, avatar, bio or links.',
+		'usesContext' => array(
+			'phenix/usersQuery',
+			'phenix/usersTemplatePart'
+		),
+		'supports' => array(
+			'html' => false,
+			'reusable' => false,
+			'renaming' => true,
+			'__experimentalMetadata' => true,
+			'interactivity' => array(
+				'clientNavigation' => true
+			)
+		),
+		'attributes' => array(
+			'metadata' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			)
+		),
+		'textdomain' => 'pds-blocks',
+		'editorScript' => 'file:./index.js'
+	),
 	'users-query' => array(
 		'apiVersion' => 3,
 		'name' => 'phenix/users-query',
-		'version' => '1.0.0',
+		'version' => '2.0.0',
 		'title' => 'Users Query',
 		'category' => 'phenix-blocks',
-		'description' => 'Custom Query Posts Block.',
+		'description' => 'Lists site users, each shown with the User Template block or a theme card template.',
 		'supports' => array(
 			'html' => false,
 			'renaming' => true,
@@ -1513,6 +1547,10 @@ return array(
 			'interactivity' => array(
 				'clientNavigation' => true
 			)
+		),
+		'providesContext' => array(
+			'phenix/usersQuery' => 'query',
+			'phenix/usersTemplatePart' => 'template_part'
 		),
 		'attributes' => array(
 			'metadata' => array(
@@ -1533,7 +1571,7 @@ return array(
 			),
 			'template_part' => array(
 				'type' => 'string',
-				'default' => '_placeholder'
+				'default' => ''
 			),
 			'part_options' => array(
 				'type' => 'object',

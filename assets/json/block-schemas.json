@@ -1212,6 +1212,11 @@
         "type": "object"
       }
     },
+    "phenix/user-template": {
+      "metadata": {
+        "type": "object"
+      }
+    },
     "phenix/users-query": {
       "flexbox": {
         "$ref": "#/definitions/flexbox"

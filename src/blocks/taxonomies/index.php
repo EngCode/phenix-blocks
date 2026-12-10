@@ -51,7 +51,7 @@ function pds_taxonomies_render($block_attributes, $content) {
     $template_part = pds_blocks_template_slug($block_attributes['template_part'] ?? '');
 
     //===> Grid Wrapper <===//
-    if (!empty($block_attributes['isFlexbox']) || isset($block_attributes['flexbox']['slider']) && $block_attributes['flexbox']['slider']) { echo '<div class="'.$grid_classes.'" '.$slider_attrs.'>'; }
+    if (!empty($block_attributes['isFlexbox']) || isset($block_attributes['flexbox']['slider']) && $block_attributes['flexbox']['slider']) { echo '<div class="'.esc_attr($grid_classes).'" '.$slider_attrs.'>'; }
 
     //===> Loop Through Categories <===//
     foreach ($categories as $category) :

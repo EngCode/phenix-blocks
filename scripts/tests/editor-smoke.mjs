@@ -37,7 +37,8 @@ const openEditor = async path => {
 await openEditor('post-new.php');
 const canvas = page.frameLocator('iframe[name="editor-canvas"]');
 
-const names = only.length ? only : await page.evaluate(() => wp.blocks.getBlockTypes().map(type => type.name).filter(name => name.startsWith('phenix/')).sort());
+//===> Child-only blocks (a parent in block.json, such as User Template) are checked inside the parent that adds them <===//
+const names = only.length ? only : await page.evaluate(() => wp.blocks.getBlockTypes().filter(type => type.name.startsWith('phenix/') && !type.parent?.length).map(type => type.name).sort());
 const inserted = [];
 
 //===> Blocks whose block.json has a style attribute (WordPress adds one to others for its own supports) <===//

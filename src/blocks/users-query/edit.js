@@ -34,11 +34,11 @@ export default function Edit(props) {
     const {attributes, setAttributes} = props;
     const hasCardTemplate = !!attributes.template_part;
 
-    //===> Block Properties: the same classes as save(); with a Card Template the server preview draws the grid <===//
+    //===> Block Properties: the same classes as save() <===//
     const renderProps = PhenixBlocks.OptionsRenderer({attributes: renderedAttributes(attributes), blockProps: useBlockProps(), isGrid: isGridMode(attributes)});
     const blockProps = renderProps.blockProps;
     const uniqueKey = blockProps.id;
-    if (!hasCardTemplate) blockProps.className += gridClasses(attributes, renderProps);
+    blockProps.className += gridClasses(attributes, renderProps);
 
     //===> The User Template Block, Repeated per User <===//
     const innerBlocksProps = useInnerBlocksProps(blockProps, {

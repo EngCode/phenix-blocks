@@ -59,7 +59,7 @@ Lists site users (for example a team page) as a grid or a slider. Each user is s
 - **Sidebar:**
   - **General Setting:** user roles (a user with any of the roles is listed), **Card Template**, order, order by, max items (empty lists every matching user), **Has Posts** (only users with published posts), grid mode and slider mode.
   - **Slider Options**.
-- **Card Template** empty (the default for new blocks): design the card in the User Template block. Pick a theme template part to use that file for every user instead; the editor then shows a server preview of it.
+- **Card Template** empty (the default for new blocks): design the card in the User Template block. Pick a theme template part to use that file for every user instead; the editor then shows the parts from the server inside the block's own grid.
 
 ## Output
 
@@ -69,4 +69,4 @@ The query only uses the options above (`pds_users_query_args()`): roles, order, 
 
 ## Blocks saved before 2.0.0-alpha.2
 
-They saved no markup and still render in PHP as before (`px_users_query_render`): `get_template_part()` per user with the block's card template, `_placeholder` when none was set. When such a block is opened in the editor it is updated to the new form: a User Template is added and the card template it used is kept.
+They saved no markup. On the front end they now print their card template per user (`_placeholder` when none was set) with no grid or slider wrapper: the PHP options renderer is no longer used by this block. Open and save such a block in the editor to get the wrapper back; it is updated to the new form (a User Template is added and its card template kept). There were no saved uses on the local sites.

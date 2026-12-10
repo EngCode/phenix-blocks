@@ -47,11 +47,32 @@ if (!function_exists('pds_users_query_args')) :
     }
 endif;
 
+//==== Theme Template Part per User ====//
+if (!function_exists('pds_users_query_parts')) :
+    /**
+     * The theme template part rendered once per user of the query, with no wrapper
+     * (User Template with a Card Template, older blocks and the editor preview use it)
+     * @since Phenix Blocks 2.0.0-alpha.2
+     * @return string
+    */
+    function pds_users_query_parts($query, $template_part) {
+        $template_part = pds_blocks_template_slug($template_part);
+        if ($template_part === '') return '';
+
+        ob_start();
+        foreach (get_users(pds_users_query_args($query)) as $user) {
+            get_template_part('template-parts/'.$template_part, null, $user);
+        }
+        return ob_get_clean();
+    }
+endif;
+
 //==== Block Render ====//
 /**
- * Users Query block. Since 2.0.0-alpha.2 the block is saved by the editor (its wrapper and the User Template
- * block inside it), so the saved content is returned as it is. Blocks saved before that have no content:
- * they render here as before, one theme template part per user (PB-125).
+ * Users Query block. Since 2.0.0-alpha.2 the editor saves the block (its wrapper with the classes from the
+ * JavaScript renderer, and the User Template block inside it), so the saved content is returned as it is.
+ * The PHP options renderer is not used. With no saved content (blocks saved before 2.0.0-alpha.2 and the
+ * editor's Card Template preview) the card template is rendered per user, with no wrapper (PB-125).
  * @since Phenix Blocks 1.0
  * @return string
 */
@@ -59,37 +80,6 @@ function px_users_query_render($block_attributes, $content) {
     //===> Saved by the Editor: the wrapper and the users from User Template <===//
     if (trim((string) $content) !== '') return $content;
 
-    //===> Older Blocks: Start Collecting Data <===//
-    $markup = '';ob_start();
-
-    //===> Define Attributes <===//
-    $slider_attrs = "";
-    $grid_classes = "";
-
-    //===> Render Options <===//
-    $renderedProps = pds_blocks_options_render($block_attributes, $slider_attrs, $grid_classes);
-
-    //===> Get Rendered Attributes <===//
-    $slider_attrs = $renderedProps["slider_attrs"];
-    $grid_classes = $renderedProps["grid_classes"];
-
-    //===> Users and the Card Template (older blocks default to the _placeholder part) <===//
-    $users = get_users(pds_users_query_args($block_attributes['query'] ?? array()));
-    $template_part = pds_blocks_template_slug(($block_attributes['template_part'] ?? '') ?: '_placeholder');
-    $has_wrapper = !empty($block_attributes['isFlexbox']) || !empty($block_attributes['flexbox']['slider']);
-
-    //===> Grid Wrapper <===//
-    if ($has_wrapper) { echo '<div class="'.esc_attr($grid_classes).'" '.$slider_attrs.'>'; }
-
-    //===> Loop Through Users <===//
-    foreach ($users as $user) :
-        get_template_part("template-parts/".$template_part, null, $user);
-    endforeach;
-
-    //===> End Grid Wrapper <===//
-    if ($has_wrapper) { echo '</div>'; }
-
-    //===> Stop Collecting Data <===//
-    $markup .= ob_get_clean();
-    return $markup;
+    //===> No Saved Content: the Card Template per User (older blocks default to the _placeholder part) <===//
+    return pds_users_query_parts($block_attributes['query'] ?? array(), ($block_attributes['template_part'] ?? '') ?: '_placeholder');
 }

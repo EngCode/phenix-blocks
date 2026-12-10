@@ -19,19 +19,13 @@ function pds_user_template_render($attributes, $content, $block) {
     //===> Query and Card Template from Users Query <===//
     $query = $block->context['phenix/usersQuery'] ?? array();
     $template_part = pds_blocks_template_slug($block->context['phenix/usersTemplatePart'] ?? '');
-    $users = get_users(pds_users_query_args($query));
+
+    //===> Theme Template Part per User <===//
+    if ($template_part !== '') return pds_users_query_parts($query, $template_part);
+
+    //===> The Inner Blocks per User (core/null renders the inner blocks only, as core's Post Template does) <===//
     $markup = '';
-
-    foreach ($users as $user) {
-        //===> Theme Template Part per User <===//
-        if ($template_part !== '') {
-            ob_start();
-            get_template_part('template-parts/'.$template_part, null, $user);
-            $markup .= ob_get_clean();
-            continue;
-        }
-
-        //===> The Inner Blocks per User (core/null renders the inner blocks only, as core's Post Template does) <===//
+    foreach (get_users(pds_users_query_args($query)) as $user) {
         $block_instance = $block->parsed_block;
         $block_instance['blockName'] = 'core/null';
         $markup .= (new WP_Block($block_instance, array('phenix/userId' => $user->ID)))->render(array('dynamic' => false));

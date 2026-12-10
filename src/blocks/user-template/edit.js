@@ -1,9 +1,10 @@
 //====> WP Modules <====//
 import {__} from '@wordpress/i18n';
 import {useSelect} from '@wordpress/data';
-import {memo, useState} from '@wordpress/element';
+import {memo, useState, useEffect} from '@wordpress/element';
 import {store as coreStore} from '@wordpress/core-data';
-import ServerSideRender from '@wordpress/server-side-render';
+import apiFetch from '@wordpress/api-fetch';
+import {addQueryArgs} from '@wordpress/url';
 import {Spinner} from '@wordpress/components';
 import {BlockContextProvider, useBlockProps, useInnerBlocksProps, store as blockEditorStore, __experimentalUseBlockPreview as useBlockPreview} from '@wordpress/block-editor';
 
@@ -48,23 +49,31 @@ export default function Edit({clientId, context}) {
     const templatePart = context['phenix/usersTemplatePart'] || '';
     const [activeUserId, setActiveUserId] = useState();
 
-    //===> Users, the Card Blocks and the Users Query Attributes <===//
-    const {users, blocks, parentAttributes} = useSelect((select) => {
-        const {getBlocks, getBlockRootClientId, getBlockAttributes} = select(blockEditorStore);
-        return {
-            users: templatePart ? [] : select(coreStore).getUsers(restQuery(query)),
-            blocks: getBlocks(clientId),
-            parentAttributes: getBlockAttributes(getBlockRootClientId(clientId)) || {},
-        };
-    }, [clientId, templatePart, JSON.stringify(query)]);
+    //===> Users and the Card Blocks <===//
+    const {users, blocks} = useSelect((select) => ({
+        users: templatePart ? [] : select(coreStore).getUsers(restQuery(query)),
+        blocks: select(blockEditorStore).getBlocks(clientId),
+    }), [clientId, templatePart, JSON.stringify(query)]);
 
-    //===> The Users Query Wrapper Is the Grid, so This Block's Wrapper Takes No Box <===//
+    //===> With a Card Template: the theme part per user from the server, with no wrapper (the Users Query wrapper is the grid) <===//
+    const [partsHTML, setPartsHTML] = useState(null);
+    useEffect(() => {
+        if (!templatePart) return;
+        let current = true;
+        setPartsHTML(null);
+        apiFetch({path: addQueryArgs('/wp/v2/block-renderer/phenix/users-query', {context: 'edit', attributes: {query, template_part: templatePart}})})
+            .then(response => current && setPartsHTML(response.rendered || ''))
+            .catch(() => current && setPartsHTML(''));
+        return () => { current = false; };
+    }, [templatePart, JSON.stringify(query)]);
+
+    //===> This Block's Wrapper Takes No Box, so the Cards Are the Grid Items <===//
     const blockProps = useBlockProps({style: {display: 'contents'}});
 
-    //===> With a Card Template: a Server Preview of the Theme Part per User <===//
+    //===> Card Template Preview <===//
     if (templatePart) return (
         <div {...blockProps}>
-            <ServerSideRender block="phenix/users-query" attributes={{...parentAttributes, preview: false}} />
+            {partsHTML === null ? <Spinner /> : <div style={{display: 'contents'}} dangerouslySetInnerHTML={{__html: partsHTML}} />}
         </div>
     );
 

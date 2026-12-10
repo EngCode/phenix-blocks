@@ -38,7 +38,7 @@ Everything about loading CSS, JavaScript and fonts is in `inc/pds-assets.php`. T
 
 For each font:
 
-1. If the theme has `fonts/<value>.css` (`pds_theme_fonts()`: the child theme's `fonts/` folder, then the parent's), that file loads.
+1. If the value is a theme font (`pds_theme_fonts()`: each `fonts/*.css` of the child theme, then the parent) or a custom font (`pds_custom_fonts()`: the `pds_custom_fonts` option, rows of `name` and `url` saved from Design Fonts → Custom Fonts and cleaned by `pds_sanitize_custom_fonts()`), its CSS file loads, and its own name is the font family. A custom font wins over a theme font with the same slug.
 2. Otherwise, if it is one of the bundled fonts (the `$custom_fonts` list, files in `assets/webfonts/<name>.css`), that file loads.
 3. Otherwise, if **Enable Google Fonts** (`pds_gfonts`) is on, the Google Fonts CSS URL loads, with weights 100 to 900.
 4. Otherwise, nothing loads, and the name falls back to the system font in CSS.
@@ -64,6 +64,10 @@ Font names are taken from the slug: dashes become spaces and words are capitalis
 4. Check its licence first: since PB-207 only fonts the plugin may redistribute are bundled (Somar Sans and Somar Rounded). Licensed fonts belong in the theme's `fonts/` folder.
 
 `wp_resource_hints` adds `preconnect` and `dns-prefetch` for the Google Fonts hosts while Google Fonts are enabled. The Google Fonts list on the settings screen comes from `assets/json/google-fonts.json`, built by `npm run fonts:google` from the public fonts.google.com metadata (no key, no request from the site). When the `pds_gfonts_api_key` option holds the site's own key, the live Google Fonts API list is used instead, cached for 7 days in the `pds_google_fonts_list` transient; if that request fails, the bundled list is shown. Refresh the bundled list before a release.
+
+## Asset versions
+
+`pds_asset_file_version()` (on `style_loader_src` and `script_loader_src`) adds the file's modified time to the `?ver=` of the plugin's own CSS and JS that use `PDS_BLOCKS_VERSION`, for example `phenix.js?ver=2.0.0-alpha.2.1796738063`. A pull or update that changes a file reloads it in the browser even when the plugin version is the same. Block scripts already use the content hash from their `index.asset.php`.
 
 ## theme.json presets
 

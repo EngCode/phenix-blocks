@@ -12,6 +12,12 @@
         $fonts_list[$slug] = $font['name'] . ' (' . esc_html__('Theme', 'pds-blocks') . ')';
     }
 
+    //===> Custom Fonts: added below by name and CSS URL <===//
+    $custom_fonts = pds_custom_fonts();
+    foreach ($custom_fonts as $slug => $font) {
+        $fonts_list[$slug] = $font['name'] . ' (' . esc_html__('Custom', 'pds-blocks') . ')';
+    }
+
     //===> Icon Fonts <===//
     $fonts_list_icon = [
         "none" => "None (Disable Icon Font)",
@@ -196,5 +202,33 @@
         ?>
     </div>
     <!-- // Column -->
+
+    <!-- Custom Fonts -->
+    <div class="col-12 mt-20">
+        <div class="pd-20 border-1 border-alpha-15 border-dashed bg-offwhite-primary radius-sm">
+            <!-- Headline -->
+            <label class="mb-5 weight-medium fs-14"><?php echo esc_html__("Custom Fonts", "pds-blocks"); ?></label>
+            <p class="control-hint mb-15 color-gray fs-12"><?php echo esc_html__("Add a font by its name and the URL of a CSS file with its @font-face rules (or a Google Fonts CSS link). The name must match the font-family in that file. Save, then pick it above. Clear a name to remove its font.", "pds-blocks"); ?></p>
+            <?php
+                //===> Saved Fonts and One Empty Row <===//
+                $custom_rows   = array_values($custom_fonts);
+                $custom_rows[] = array('name' => '', 'url' => '');
+                foreach ($custom_rows as $index => $font) :
+            ?>
+            <!-- Row -->
+            <div class="row gpx-10 mb-10">
+                <!-- Form Control -->
+                <div class="col-12 col-md-4 control-icon fas fa-font">
+                    <input type="text" name="pds_custom_fonts[<?php echo esc_attr($index); ?>][name]" value="<?php echo esc_attr($font['name']); ?>" class="form-control radius-sm fs-13" placeholder="<?php echo esc_attr__('Font Name, e.g. Tajawal', 'pds-blocks'); ?>">
+                </div>
+                <!-- Form Control -->
+                <div class="col-12 col-md-8 control-icon fas fa-link">
+                    <input type="url" name="pds_custom_fonts[<?php echo esc_attr($index); ?>][url]" value="<?php echo esc_attr($font['url']); ?>" class="form-control radius-sm fs-13" placeholder="https://example.com/fonts/tajawal.css">
+                </div>
+            </div>
+            <?php endforeach; ?>
+        </div>
+    </div>
+    <!-- // Custom Fonts -->
 </div>
 <!-- // Grid -->

@@ -140,6 +140,46 @@ if (!function_exists('pds_theme_fonts')) :
     }
 endif;
 
+//=====> Custom Fonts from the Settings <=====//
+if (!function_exists('pds_custom_fonts')) :
+	/**
+	 * Text fonts added in Design Fonts → Custom Fonts (the pds_custom_fonts option): a name and the URL of a CSS file with its @font-face rules
+	 * @since Phenix Blocks 2.0.0
+	 * @return array slug => array(name, url)
+	*/
+
+    function pds_custom_fonts() {
+        $fonts = array();
+        foreach ((array) get_option('pds_custom_fonts', array()) as $font) {
+            if (!is_array($font) || empty($font['name']) || empty($font['url'])) continue;
+            $fonts[sanitize_title($font['name'])] = array('name' => $font['name'], 'url' => $font['url']);
+        }
+        return $fonts;
+    }
+endif;
+
+//=====> Sanitize the Custom Fonts Setting <=====//
+if (!function_exists('pds_sanitize_custom_fonts')) :
+	/**
+	 * Keep the Custom Fonts rows that have a name and an http(s) CSS URL; a row with an empty name is removed
+	 * @since Phenix Blocks 2.0.0
+	 * @return array
+	*/
+
+    function pds_sanitize_custom_fonts($rows) {
+        $fonts = array();
+        foreach ((array) $rows as $row) {
+            //===> Name and URL <===//
+            $name = isset($row['name']) ? trim(sanitize_text_field(wp_unslash($row['name']))) : '';
+            $url  = isset($row['url']) ? esc_url_raw(trim(wp_unslash($row['url'])), array('http', 'https')) : '';
+            if (!$name || !$url || !sanitize_title($name)) continue;
+            //===> One Row per Font Name <===//
+            $fonts[sanitize_title($name)] = array('name' => $name, 'url' => $url);
+        }
+        return array_values($fonts);
+    }
+endif;
+
 //=====> Phenix Assets <=====//
 if (!function_exists('phenix_assets')) :
 	/**
@@ -178,7 +218,7 @@ if (!function_exists('phenix_assets')) :
 
         //===> Bundled Fonts (PB-207: only Somar ships with the plugin) and the Theme's Fonts <===//
         $custom_fonts = ["somar-sans", "somar-rounded"];
-        $theme_fonts  = pds_theme_fonts();
+        $extra_fonts  = array_merge(pds_theme_fonts(), pds_custom_fonts());
 
         //===> Style Font Fallback <===//
         if (is_rtl() && !isset($fonts_list['style_rtl'])) {
@@ -200,8 +240,8 @@ if (!function_exists('phenix_assets')) :
         //===> Loop on the Fonts <===//
         foreach ($current_fonts['text'] as $key => $value) {
             //===> Define the Font File <===//
-            if (isset($theme_fonts[$value])) {
-                $final_files[$key] = $theme_fonts[$value]['url'];
+            if (isset($extra_fonts[$value])) {
+                $final_files[$key] = $extra_fonts[$value]['url'];
             } else if (is_array($fonts_list) && in_array($value, $custom_fonts, true)) {
                 $final_files[$key] = $assets_url. 'webfonts/'.$value.'.css';
             } else if (get_option('pds_gfonts') === "on") {
@@ -209,9 +249,11 @@ if (!function_exists('phenix_assets')) :
             }
 
             //===> Define Font Css Settings <===//
-            if ($key === "primary") $prim_font = trim(str_replace("-", " ", $value));
-            if ($key === "secondary") $sec_font  = trim(str_replace("-", " ", $value));
-            if ($key === "style") $style_font  = trim(str_replace("-", " ", $value));
+            //===> Theme and custom fonts use their own name; the others are named from the slug <===//
+            $font_name = isset($extra_fonts[$value]) ? $extra_fonts[$value]['name'] : trim(str_replace("-", " ", $value));
+            if ($key === "primary") $prim_font = $font_name;
+            if ($key === "secondary") $sec_font  = $font_name;
+            if ($key === "style") $style_font  = $font_name;
         }
 
         //===> Validate and Clean-up Files Names from Spaces and replace it with dash (-) <===//

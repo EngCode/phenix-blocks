@@ -102,6 +102,7 @@
             array('pds_gfonts', 'pds-admin', true),
             array('pds_template_parts', 'pds-general', true),
             array('pds_fonts', 'pds-admin', true),
+            array('pds_custom_fonts', 'pds-admin', true, array('type' => 'array', 'sanitize_callback' => 'pds_sanitize_custom_fonts', 'default' => array())),
             array('pds_icon_font', 'pds-admin', true),
             array('pds_icon_font_key', 'pds-admin', true),
             array('pds_reset', 'pds-data-collection', true),
@@ -151,7 +152,7 @@
         //===> Register Options <===//
         foreach ($pds_options_list as $option) {
             //===> Register the Option <===//
-            register_setting($option[1], $option[0]);
+            register_setting($option[1], $option[0], $option[3] ?? array());
         }
     }
 

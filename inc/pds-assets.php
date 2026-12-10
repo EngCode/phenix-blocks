@@ -594,3 +594,29 @@ if (!function_exists('pds_metabox_screen_assets')) :
 
 	add_action('admin_enqueue_scripts', 'pds_metabox_screen_assets', 20);
 endif;
+
+//=====> Asset Versions from the File <=====//
+if (!function_exists('pds_asset_file_version')) :
+	/**
+	 * Add the file's modified time to the ?ver of the plugin's own CSS and JS, so a pull or an update that changes a file reloads it even when PDS_BLOCKS_VERSION is the same
+	 * @since Phenix Blocks 2.0.0
+	 * @return string
+	*/
+	function pds_asset_file_version($src) {
+		//====> Only the Plugin's Own Files with the Plugin Version <====//
+		if (!is_string($src) || strpos($src, PDS_BLOCKS_URL) !== 0) return $src;
+		if (strpos($src, 'ver=' . PDS_BLOCKS_VERSION) === false) return $src;
+
+		//====> The File on Disk <====//
+		$relative = strtok(substr($src, strlen(PDS_BLOCKS_URL)), '?');
+		$file     = PDS_BLOCKS_PATH . $relative;
+		if (!$relative || strpos($relative, '..') !== false || !is_file($file)) return $src;
+
+		//====> Version and Modified Time <====//
+		return str_replace('ver=' . PDS_BLOCKS_VERSION, 'ver=' . PDS_BLOCKS_VERSION . '.' . filemtime($file), $src);
+	}
+endif;
+
+/*====> Hooks <====*/
+add_filter('style_loader_src', 'pds_asset_file_version');
+add_filter('script_loader_src', 'pds_asset_file_version');

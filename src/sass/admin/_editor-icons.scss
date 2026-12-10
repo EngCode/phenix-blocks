@@ -16,6 +16,8 @@
 //===> so they take the text colour. Put `pxi-<name>` on an empty element, the way an icon-font class was used. <===//
 @import 'ui-icons';
 
+//===> The @wordpress/icons drawings fill about two thirds of their 24px canvas, so the mask is drawn at 140% of the box <===//
+//===> to match the size of an icon-font glyph; the empty margin is what gets cropped. <===//
 %pxi-glyph {
 	content: '';
 	width: 1.25em;
@@ -23,8 +25,8 @@
 	display: inline-block;
 	vertical-align: middle;
 	background-color: currentColor;
-	-webkit-mask: var(--pxi-svg) center / contain no-repeat;
-	mask: var(--pxi-svg) center / contain no-repeat;
+	-webkit-mask: var(--pxi-svg) center / 140% no-repeat;
+	mask: var(--pxi-svg) center / 140% no-repeat;
 }
 
 @each $name, $svg in $pxi-icons {
@@ -48,8 +50,8 @@ $pxi-align: (
 	.pxi-#{$name} {--pxi-svg: #{map-get($pxi-icons, $icon)};}
 	.pxi-#{$name}::before {
 		background-color: currentColor;
-		-webkit-mask: var(--pxi-svg) center / 1em no-repeat;
-		mask: var(--pxi-svg) center / 1em no-repeat;
+		-webkit-mask: var(--pxi-svg) center / 1.5em no-repeat;
+		mask: var(--pxi-svg) center / 1.5em no-repeat;
 	}
 }
 
@@ -64,7 +66,7 @@ $pxi-align: (
 	background-image: none;
 	background-repeat: no-repeat;
 	background-position: center;
-	background-size: contain;
+	background-size: 150%;
 	background-origin: content-box;
 }
 
@@ -81,6 +83,6 @@ $pxi-align: (
 	vertical-align: baseline;
 	-webkit-mask-origin: content-box;
 	mask-origin: content-box;
-	-webkit-mask-size: 1em;
-	mask-size: 1em;
+	-webkit-mask-size: 1.5em;
+	mask-size: 1.5em;
 }

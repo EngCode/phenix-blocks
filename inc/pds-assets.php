@@ -152,7 +152,9 @@ if (!function_exists('pds_custom_fonts')) :
         $fonts = array();
         foreach ((array) get_option('pds_custom_fonts', array()) as $font) {
             if (!is_array($font) || empty($font['name']) || empty($font['url'])) continue;
-            $fonts[sanitize_title($font['name'])] = array('name' => $font['name'], 'url' => $font['url']);
+            $name = trim(preg_replace('/[^\p{L}\p{N} _-]/u', '', (string) $font['name']));
+            if (!$name || !sanitize_title($name)) continue;
+            $fonts[sanitize_title($name)] = array('name' => $name, 'url' => $font['url']);
         }
         return $fonts;
     }
@@ -170,7 +172,8 @@ if (!function_exists('pds_sanitize_custom_fonts')) :
         $fonts = array();
         foreach ((array) $rows as $row) {
             //===> Name and URL <===//
-            $name = isset($row['name']) ? trim(sanitize_text_field(wp_unslash($row['name']))) : '';
+            //===> The name is printed in the inline font CSS: keep letters, digits, spaces, hyphens and underscores <===//
+            $name = isset($row['name']) ? trim(preg_replace('/[^\p{L}\p{N} _-]/u', '', sanitize_text_field(wp_unslash($row['name'])))) : '';
             $url  = isset($row['url']) ? esc_url_raw(trim(wp_unslash($row['url'])), array('http', 'https')) : '';
             if (!$name || !$url || !sanitize_title($name)) continue;
             //===> One Row per Font Name <===//

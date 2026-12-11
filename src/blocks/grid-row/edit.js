@@ -12,7 +12,6 @@ import PxDropDown from '../px-controls/dropdown';
 import PhenixNumber from "../px-controls/number";
 import OptionControl from '../px-controls/switch';
 import SectionBar from '../px-controls/section-bar';
-import MorePanels from '../px-controls/more-panels';
 import AdvancedModal from '../px-controls/advanced-modal';
 import ScreensBar, {screenTitle} from '../px-controls/screens-bar';
 
@@ -28,6 +27,7 @@ import MarginSet from '../px-controls/sets/margin';
 import PositionSet from '../px-controls/sets/position';
 import EffectsSet from '../px-controls/sets/effects';
 import BorderSet from '../px-controls/sets/border';
+import StylingPanels from '../px-controls/sets/styling-panels';
 
 //====> Edit Mode <====//
 export default function Edit({ attributes, setAttributes }) {    
@@ -47,8 +47,6 @@ export default function Edit({ attributes, setAttributes }) {
     const screenPoint = screen ? `-${screen}` : "";
     const isSlider = attributes.flexbox?.slider ? true : false;
     const hasStyle = attributes.flexbox?.['style-support'] ? true : false;
-    const support = Array.isArray(attributes.style?.support) ? attributes.style.support : [];
-    const hasExtraStyles = ["enable-radius", "enable-display", "enable-marquee"].some(flag => support.includes(flag));
 
     //===> Slider Fields of the Advanced Modal (wrapper classes share their name with the on/off switch, so only text values show) <===//
     const textValue = (value) => typeof value === "string" ? value : "";
@@ -250,45 +248,8 @@ export default function Edit({ attributes, setAttributes }) {
                     <FlexboxSet screen={screen || undefined} attributes={attributes} mainSetter={set_flexbox} options={isSlider ? "flex-props, grid-props" : null} exclude="equals, gpy-fix" />
                 </div>
             </PanelBody>
-            {/*===> Sizes <===*/}
-            <PanelBody className="pds-ui" title={screenTitle(__("Sizes", "pds-blocks"), screen)} initialOpen={false}>
-                <SizesSet key={`sizes${screenPoint}`} screen={screen || undefined} attributes={attributes} mainSetter={set_style} />
-            </PanelBody>
-            {/*===> Typography: everything on the base screen, size and alignment per screen <===*/}
-            {hasStyle ? <PanelBody className="pds-ui" title={screenTitle(__("Typography", "pds-blocks"), screen)} initialOpen={false}>
-                {screen ? <TypographySet key={`typography${screenPoint}`} screen={screen} attributes={attributes} mainSetter={set_typography} options="size, align" />
-                : <TypographySet key={`typography-base`} attributes={attributes} mainSetter={set_typography} />}
-            </PanelBody> : null}
-            {/*===> Colors & Background, Radius, Display and Marquee <===*/}
-            {hasStyle || hasExtraStyles ? <PanelBody className="pds-ui" title={__("Colors & Background", "pds-blocks")} initialOpen={false}>
-                <StylesSet key={`styles-${uniqueKey}`} attributes={attributes} setAttributes={setAttributes} objectSetter={PhenixBlocks.setObject} mainSetter={set_style} colorSetter={set_typography} options={hasStyle ? "text-colors, background, support" : "support"} exclude="support-select" />
-            </PanelBody> : null}
-            {/*===> Padding <===*/}
-            {support.includes('enable-padding') ? <PanelBody className="pds-ui" title={screenTitle(__("Padding", "pds-blocks"), screen)} initialOpen={false}>
-                <PaddingSet key={`padding${screenPoint}`} attributes={attributes} attrSetter={setAttributes} screen={screenPoint} mainSetter={target => set_style(target, "")} />
-            </PanelBody> : null}
-            {/*===> Margin <===*/}
-            {support.includes('enable-margin') ? <PanelBody className="pds-ui" title={screenTitle(__("Margin", "pds-blocks"), screen)} initialOpen={false}>
-                <MarginSet key={`margin${screenPoint}`} attributes={attributes} attrSetter={setAttributes} screen={screenPoint} mainSetter={target => set_style(target, "")} />
-            </PanelBody> : null}
-            {/*===> Position <===*/}
-            {support.includes('enable-position') ? <PanelBody className="pds-ui" title={screenTitle(__("Position", "pds-blocks"), screen)} initialOpen={false}>
-                <PositionSet key={`position${screenPoint}`} attributes={attributes} attrSetter={setAttributes} screen={screenPoint} mainSetter={target => set_style(target, "")} />
-            </PanelBody> : null}
-            {/*===> Border <===*/}
-            {support.includes('enable-border') ? <PanelBody className="pds-ui" title={screenTitle(__("Border", "pds-blocks"), screen)} initialOpen={false}>
-                <BorderSet key={`border${screenPoint}`} setAttributes={setAttributes} objectSetter={PhenixBlocks.setObject} attributes={attributes} attrSetter={setAttributes} screen={screenPoint} mainSetter={target => set_style(target, "")} />
-            </PanelBody> : null}
-            {/*===> Effects <===*/}
-            {support.includes('enable-effects') ? <PanelBody className="pds-ui" title={__("Effects", "pds-blocks")} initialOpen={false}>
-                <EffectsSet attributes={attributes} mainSetter={set_style} />
-            </PanelBody> : null}
-            {/*===> Animations <===*/}
-            {support.includes('enable-animations') ? <PanelBody className="pds-ui" title={__("Animations", "pds-blocks")} initialOpen={false}>
-                <AnimationsSet attributes={attributes} mainSetter={set_style} />
-            </PanelBody> : null}
-            {/*===> More Panels: turns the optional panels on and off (style.support) <===*/}
-            <MorePanels attributes={attributes} setAttributes={setAttributes} />
+            {/*===> Sizes, Typography, Colors, Spacing, Position, Border, Effects, Animations and More Panels <===*/}
+            <StylingPanels attributes={attributes} setAttributes={setAttributes} screen={screen} hasStyle={hasStyle} />
         </InspectorControls>
 
         {/*====> Edit Layout <====*/}

@@ -57,8 +57,10 @@ Groups blocks together without a grid: a flexbox wrapper for rows of buttons, ic
 
 ## Editor options
 
-- **Toolbar:** HTML tag, **Flexbox Layouts** (with Layout Options: direction, alignment, wrapping, gaps per screen), **Convert to Link** (the group becomes an `<a>`; URL Options sets the address and "open in a new tab"), and the shared option sets.
-- **Sidebar:** General Options (HTML ID, Self Align) and the Style set.
+- **Sidebar** (same order as every redesigned block, see [Grid Row](/blocks/grid-row#editor-options)):
+  - **Group Options:** **Group** (HTML tag, **Flexbox Layout**, **Link**), **Link** when it is on (the address, and "Open in New Tab"; the group becomes an `<a>`), and **General** (HTML ID).
+  - **Styling · Per Screen:** the screen tabs, then **Layout**: **Self Align** and the flexbox options (direction, alignment, wrapping, gaps) when Flexbox Layout is on. Then Sizes, Typography, Colors & Background, and the panels turned on in **More panels** (Padding, Margin, Position, Border, Effects, Animations).
+- **Toolbar:** unchanged for now: HTML tag, Flexbox Layouts, Convert to Link with URL Options, and the option set drop-downs (PB-386).
 
 The shared option sets (Sizes, Style, Typography, Animation, Padding, Margin, Position, Border, Effects) are described in [Blocks → Common options](/blocks/#common-options).
 

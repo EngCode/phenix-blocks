@@ -1,6 +1,6 @@
 //====> WP Modules <====//
 import {__} from '@wordpress/i18n';
-import {useEffect} from '@wordpress/element';
+import {useEffect, useState} from '@wordpress/element';
 import {PanelBody, TextControl, ToolbarGroup, SelectControl} from '@wordpress/components';
 import {BlockControls, InspectorControls, useBlockProps, useInnerBlocksProps} from '@wordpress/block-editor';
 
@@ -12,6 +12,8 @@ import PxDropDown from '../px-controls/dropdown';
 import PhenixNumber from "../px-controls/number";
 import PhenixSelect from '../px-controls/select';
 import OptionControl from '../px-controls/switch';
+import SectionBar from '../px-controls/section-bar';
+import ScreensBar, {screenTitle} from '../px-controls/screens-bar';
 
 //====> Phenix Options Sets <=====//
 import SizesSet from '../px-controls/sets/sizes';
@@ -24,6 +26,7 @@ import MarginSet from '../px-controls/sets/margin';
 import PositionSet from '../px-controls/sets/position';
 import EffectsSet from '../px-controls/sets/effects';
 import BorderSet from '../px-controls/sets/border';
+import StylingPanels from '../px-controls/sets/styling-panels';
 
 //====> Edit Mode <====//
 export default function Edit({ attributes, setAttributes }) {
@@ -37,6 +40,10 @@ export default function Edit({ attributes, setAttributes }) {
     const set_style = (target, screen) => PhenixBlocks.setObject(target, screen, "style", false, attributes, setAttributes);
     const set_typography = (target, screen) => PhenixBlocks.setObject(target, screen, "typography", false, attributes, setAttributes);
     const set_responsive = (target, screen) => PhenixBlocks.setObject(target, screen, 'responsive', false, attributes, setAttributes);
+
+    //===> Sidebar State: the screen the per-screen panels edit <===//
+    const [screen, setScreen] = useState("");
+    const screenPoint = screen ? `-${screen}` : "";
 
     //===> Get Block Properties <===//
     const TagName = attributes.tagName;
@@ -190,44 +197,52 @@ export default function Edit({ attributes, setAttributes }) {
                 :null}
             </ToolbarGroup>
         </BlockControls>
-        {/*====> Controls Layout <====*/}
+        {/*====> Controls Layout: own options → screens bar → per-screen styling → More panels (PB-385) <====*/}
         <InspectorControls key={`${uniqueKey}-inspector`}>
+            {/*===> Grid Column Options <===*/}
+            <SectionBar label={__("Grid Column Options", "pds-blocks")} />
+            <PanelBody className="pds-ui" title={__("Grid Column", "pds-blocks")} initialOpen={true}>
+                {/*===> HTML Tag <===*/}
+                <div className='mb-15'>
+                    <PhenixSelect key={`tag-${attributes.tagName}`} name="tagName" label={__("HTML Tag", "pds-blocks")} placeholder={__("div", "pds-blocks")} value={attributes.tagName} onChange={set_value} options={PhenixBlocks.dataLists.html_tags} />
+                </div>
+                {/*===> Switch Button <===*/}
+                <OptionControl key={`isFlexbox-${attributes.isFlexbox}`} name='isFlexbox' value="boolean" checked={attributes.isFlexbox || false} onChange={set_value} type='switch-checkbox' className='small'>{__("Flexbox Layout", "pds-blocks")}</OptionControl>
+            </PanelBody>
             {/*===> General Options <===*/}
-            <PanelBody className="pds-ui" title={__("General Options", "pds-blocks")} initialOpen={true}>
-                {/*=== Form Control  ===*/}
-                <PhenixInput className="mb-15" name="id" label={__("HTML ID [Anchor]", "pds-blocks")} value={attributes.id} onChange={set_value} />
-                {/*===> Styles Options <===*/}
-                <StylesSet key={`styles-${uniqueKey}`} attributes={attributes} setAttributes={setAttributes} objectSetter={PhenixBlocks.setObject} mainSetter={set_style} options="support" />
-                {/*===> Self-Align Options <===*/}
-                <div className="mt-30" >
-                    <ScreensTabs
-                        sm={(screen) => <PhenixSelect name={`align-self`} size="normal" placeholder={__("None", "pds-blocks")} className="stacked-options" label={__("Self Align", "pds-blocks")} value={attributes.flexbox[`align-self`]} onChange={set_flexbox} options={[
-                            {label: "Start", value: `align-self-start`},
-                            {label: "Center", value: `align-self-center`},
-                            {label: "End", value: `align-self-end`}
-                        ]} />}
+            <PanelBody className="pds-ui" title={__("General", "pds-blocks")} initialOpen={true}>
+                <PhenixInput name="id" label={__("HTML ID [Anchor]", "pds-blocks")} value={attributes.id} onChange={set_value} />
+            </PanelBody>
 
-                        md={(screen) => <PhenixSelect name={`align-self-md`} size="normal" placeholder={__("None", "pds-blocks")} className="mt-15 stacked-options" label={__("Self Align", "pds-blocks")} value={attributes.flexbox[`align-self-md`]} onChange={set_flexbox} options={[
-                            {label: "Start", value: `align-self-md-start`},
-                            {label: "Center", value: `align-self-md-center`},
-                            {label: "End", value: `align-self-md-end`}
-                        ]} />}
-
-                        lg={(screen) => <PhenixSelect name={`align-self-lg`} size="normal" placeholder={__("None", "pds-blocks")} className="mt-15 stacked-options" label={__("Self Align", "pds-blocks")} value={attributes.flexbox[`align-self-lg`]} onChange={set_flexbox} options={[
-                            {label: "Start", value: `align-self-lg-start`},
-                            {label: "Center", value: `align-self-lg-center`},
-                            {label: "End", value: `align-self-lg-end`}
-                        ]} />}
-
-                        xl={(screen) => <PhenixSelect name={`align-self-xl`} size="normal" placeholder={__("None", "pds-blocks")} className="mt-15 stacked-options" label={__("Self Align", "pds-blocks")} value={attributes.flexbox[`align-self-xl`]} onChange={set_flexbox} options={[
-                            {label: "Start", value: `align-self-xl-start`},
-                            {label: "Center", value: `align-self-xl-center`},
-                            {label: "End", value: `align-self-xl-end`}
-                        ]} />}
-                    />
+            {/*===> Styling per Screen <===*/}
+            <SectionBar label={__("Styling · Per Screen", "pds-blocks")} />
+            <ScreensBar value={screen} onChange={setScreen} />
+            {/*===> Layout: column size, self alignment and the flexbox options <===*/}
+            <PanelBody className="pds-ui" title={screenTitle(__("Layout", "pds-blocks"), screen)} initialOpen={true}>
+                <div key={`layout${screenPoint}`}>
+                    {/*===> Column Size: "size" on the base screen, responsive size-* on the others <===*/}
+                    <div className='row gpx-10 mb-15'>
+                        {screen ? <div className='col-12'>
+                            <PhenixNumber name={`size-${screen}`} label={`${__("Column Size", "pds-blocks")} (size-${screen})`} min={0} max={13} value={attributes.responsive[`size-${screen}`] || 0} onChange={(target) => set_responsive(target)} />
+                        </div> : <>
+                            <div className='col-6'><PhenixNumber name="size" label={`${__("Column Size", "pds-blocks")} (size)`} min={0} max={13} value={attributes.size || 0} onChange={set_value} /></div>
+                            <div className='col-6'><PhenixNumber name="size-sm" label={`${__("Column Size", "pds-blocks")} (size-sm)`} min={0} max={13} value={attributes.responsive['size-sm'] || 0} onChange={(target) => set_responsive(target)} /></div>
+                        </>}
+                    </div>
+                    {/*===> Self Align <===*/}
+                    <PhenixSelect name={`align-self${screenPoint}`} size="normal" placeholder={__("None", "pds-blocks")} className="stacked-options" label={__("Self Align", "pds-blocks")} value={attributes.flexbox[`align-self${screenPoint}`]} onChange={set_flexbox} options={[
+                        {label: "Start", value: `align-self${screenPoint}-start`},
+                        {label: "Center", value: `align-self${screenPoint}-center`},
+                        {label: "End", value: `align-self${screenPoint}-end`}
+                    ]} />
+                    {/*===> Flexbox Layout <===*/}
+                    {attributes.isFlexbox ? <div className='mt-20'>
+                        <FlexboxSet screen={screen || undefined} attributes={attributes} mainSetter={set_flexbox} options={screen ? "flex-props, align" : null} />
+                    </div> : null}
                 </div>
             </PanelBody>
-            {/*===> End Widgets Panels <===*/}
+            {/*===> Sizes, Typography, Colors, Spacing, Position, Border, Effects, Animations and More Panels <===*/}
+            <StylingPanels attributes={attributes} setAttributes={setAttributes} screen={screen} />
         </InspectorControls>
 
         {/*====> Edit Layout <====*/}

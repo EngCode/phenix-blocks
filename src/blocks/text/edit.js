@@ -67,6 +67,8 @@ import PhenixSelect from '../px-controls/select';
 import PhenixInput from '../px-controls/input';
 import OptionControl from '../px-controls/switch';
 import SuggestionsUrl from "../px-controls/dynamic-url";
+import SectionBar from '../px-controls/section-bar';
+import ScreensBar from '../px-controls/screens-bar';
 
 //====> Phenix Options Sets <=====//
 import SizesSet from '../px-controls/sets/sizes';
@@ -78,6 +80,7 @@ import TypographySet from '../px-controls/sets/typography';
 import AnimationsSet from '../px-controls/sets/animations';
 import EffectsSet from '../px-controls/sets/effects';
 import BorderSet from '../px-controls/sets/border';
+import StylingPanels from '../px-controls/sets/styling-panels';
 
 //====> Edit Mode <====//
 export default function Edit({ attributes, setAttributes, clientId }) {
@@ -122,6 +125,9 @@ export default function Edit({ attributes, setAttributes, clientId }) {
         }
         setAttributes(next);
     };
+
+    //===> Sidebar State: the screen the per-screen panels edit <===//
+    const [screen, setScreen] = useState("");
 
     //===> Get Block Properties <===//
     const renderProps = OptionsRenderer({attributes: attributes, blockProps: useBlockProps()});
@@ -302,15 +308,45 @@ export default function Edit({ attributes, setAttributes, clientId }) {
                 :null}
             </ToolbarGroup>
         </BlockControls>
-        {/*====> Controls Layout <====*/}
+        {/*====> Controls Layout: own options → screens bar → per-screen styling → More panels (PB-400) <====*/}
         <InspectorControls key={`${uniqueKey}-inspector`}>
-            {/*===> Widget Panel <===*/}
-            <PanelBody className="pds-ui" title="General Settings" initialOpen={true}>
-                {/*=== Form Control  ===*/}
-                <PhenixInput className="mb-15" name="id" label={__("HTML ID [Anchor]", "pds-blocks")} value={ attributes.id } onChange={set_value} />
-                {/*===> Styles Options <===*/}
-                <StylesSet key={`styles-${uniqueKey}`} attributes={attributes} setAttributes={setAttributes} objectSetter={PhenixBlocks.setObject} mainSetter={set_style} colorSetter={set_typography} options="support" />
+            {/*===> Text Options <===*/}
+            <SectionBar label={__("Text Options", "pds-blocks")} />
+            <PanelBody className="pds-ui" title={__("Text", "pds-blocks")} initialOpen={true}>
+                {/*===> Text Type <===*/}
+                <div className='mb-15'>
+                    <PhenixSelect key={`type-${attributes.type}`} name="type" label={__("Text Type", "pds-blocks")} placeholder={__("Paragraph", "pds-blocks")} value={attributes.type} onChange={set_type} options={PhenixBlocks.dataLists.textElements.types} />
+                </div>
+                {/*===> Heading Tag <===*/}
+                {attributes.type === "headline" ? <div className='mb-15'>
+                    <PhenixSelect key={`tag-${attributes.tagName}`} name="tagName" label={__("HTML Tag", "pds-blocks")} placeholder={__("H2", "pds-blocks")} value={attributes.tagName} onChange={set_value} options={PhenixBlocks.dataLists.textElements.headlines} />
+                </div> : null}
+                <div className='flexbox flow-columns gpy-10'>
+                    {/*===> Switch Button <===*/}
+                    <OptionControl key={`isLink-${attributes.style.isLink}`} name='isLink' value="boolean" checked={attributes.style.isLink || false} onChange={set_style} type='switch-checkbox' className='small'>{__("Link", "pds-blocks")}</OptionControl>
+                    {/*===> Switch Button <===*/}
+                    <OptionControl key={`hasIcon-${attributes.style.hasIcon}`} name='hasIcon' value="boolean" checked={attributes.style.hasIcon || false} onChange={set_style} type='switch-checkbox' className='small'>{__("Icon", "pds-blocks")}</OptionControl>
+                </div>
             </PanelBody>
+            {/*===> Link Options <===*/}
+            {attributes.style.isLink ? <PanelBody className="pds-ui" title={__("Link", "pds-blocks")} initialOpen={true}>
+                <LinkControlSearchInput key={`url-${uniqueKey}`} name="url" placeholder={__("URL or Page Name", "pds-blocks")} onChange={set_url} value={attributes.style.url || "#"} allowDirectEntry={false} withURLSuggestion={false} withCreateSuggestion={false} renderSuggestions={(props) => SuggestionsUrl(props)} />
+                <OptionControl key={`inNewTab-${attributes.style.inNewTab}`} name='inNewTab' value="boolean" checked={attributes.style.inNewTab || false} onChange={set_style} type='switch-checkbox' className='small mt-10'>{__("Open in New Tab", "pds-blocks")}</OptionControl>
+            </PanelBody> : null}
+            {/*===> Icon Options <===*/}
+            {attributes.style.hasIcon ? <PanelBody className="pds-ui" title={__("Icon", "pds-blocks")} initialOpen={true}>
+                <PhenixIcons key={`icon-${uniqueKey}`} value={attributes.style?.icon || "fas fa-icons"} onChange={set_icon} />
+                <OptionControl key={`icon-large-${attributes.style['icon-large']}`} name='icon-large' value="icon-lg" checked={attributes.style['icon-large'] || false} onChange={set_style} type='switch-checkbox' className='small mt-10'>{__("Large icon", "pds-blocks")}</OptionControl>
+            </PanelBody> : null}
+            {/*===> General Options <===*/}
+            <PanelBody className="pds-ui" title={__("General", "pds-blocks")} initialOpen={true}>
+                <PhenixInput name="id" label={__("HTML ID [Anchor]", "pds-blocks")} value={attributes.id} onChange={set_value} />
+            </PanelBody>
+
+            {/*===> Styling per Screen: Sizes, Typography, Colors, Spacing, Position, Border, Effects, Animations and More Panels <===*/}
+            <SectionBar label={__("Styling · Per Screen", "pds-blocks")} />
+            <ScreensBar value={screen} onChange={setScreen} />
+            <StylingPanels attributes={attributes} setAttributes={setAttributes} screen={screen} />
         </InspectorControls>
 
         {/*====> Edit Layout <====*/}

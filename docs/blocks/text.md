@@ -52,8 +52,10 @@ Headlines, paragraphs, inline text and lists, with the full typography and colou
 
 ## Editor options
 
-- **Toolbar:** **Text Type** (Headline, Paragraph, Span, List Bullets, List Numbers, List Custom), **HTML Tag** for headlines (H1–H6), **Convert to Link** with URL Options, **Add Icon** / **Text Icon** (an icon before the text), and the shared option sets.
-- **Sidebar:** General Options (HTML ID) and the Style set.
+- **Sidebar** (same order as every redesigned block, see [Grid Row](/blocks/grid-row#editor-options)):
+  - **Text Options:** **Text** (**Text Type**: Headline, Paragraph, Span, List Bullets, List Numbers, List Custom; **HTML Tag** for headlines, H1–H6; **Link**; **Icon**), **Link** when it is on (the address and "Open in New Tab"), **Icon** when it is on (the icon before the text, and "Large icon"), and **General** (HTML ID).
+  - **Styling · Per Screen:** the screen tabs, then Sizes, Typography (everything on Mobile; size and alignment per screen), Colors & Background, and the panels turned on in **More panels** (Padding, Margin, Position, Border, Effects, Animations).
+- **Toolbar:** unchanged for now: Text Type, HTML Tag, Convert to Link, Add Icon / Text Icon, and the option set drop-downs (PB-386).
 - **Lists:** List Bullets and List Numbers are edited item by item in the block: **Enter** adds an item, **Backspace** in an empty item removes it, **Shift+Enter** adds a line break inside an item. List Custom holds [List Item](./text-list-item) blocks as its children (each item has its own options).
 - **Changing the type** carries the text over and resets the tag: a headline switched to Paragraph becomes a `<p>` again; text turned into a list becomes its first item; a list turned into text keeps its items on separate lines (`<br>`); switching to or from List Custom converts the items to or from List Item blocks.
 

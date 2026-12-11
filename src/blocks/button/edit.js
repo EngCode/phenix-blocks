@@ -1,6 +1,7 @@
 //====> WP Modules <====//
 import {__} from '@wordpress/i18n';
 import {PanelBody, TextControl, ToolbarGroup} from '@wordpress/components';
+import {useState} from '@wordpress/element';
 import {BlockControls, RichText, useBlockProps, InspectorControls, __experimentalLinkControlSearchInput as LinkControlSearchInput} from '@wordpress/block-editor';
 
 //====> Phenix Modules <====//
@@ -15,6 +16,8 @@ import MediaUploader from '../px-controls/uploader';
 import SelectFromData from "../px-controls/select-data";
 import SuggestionsUrl from "../px-controls/dynamic-url";
 import PhenixInput from "../px-controls/input";
+import SectionBar from '../px-controls/section-bar';
+import ScreensBar, {screenTitle} from '../px-controls/screens-bar';
 
 //====> Phenix Options Sets <=====//
 import MarginSet from '../px-controls/sets/margin';
@@ -26,6 +29,7 @@ import ResponsiveSet from '../px-controls/sets/responsive';
 import AnimationsSet from '../px-controls/sets/animations';
 import EffectsSet from '../px-controls/sets/effects';
 import BorderSet from '../px-controls/sets/border';
+import StylingPanels from '../px-controls/sets/styling-panels';
 
 //====> Edit Mode <====//
 export default function Edit({ attributes, setAttributes, clientId }) {    
@@ -55,6 +59,12 @@ export default function Edit({ attributes, setAttributes, clientId }) {
     const set_label = label => setAttributes({ label });
     const set_data_modal = data_modal => setAttributes({ data_modal });
     const set_icon = value => setAttributes({ icon: `${value.type} ${value.value}`});
+
+    //===> Sidebar State: the screen the per-screen panels edit <===//
+    const [screen, setScreen] = useState("");
+    const hasIcon = attributes.type.includes('icon') || attributes.type.includes('square');
+    //===> Button Size: the old screen tabs saved size-md-md (screen added twice), read both <===//
+    const btnSize = screen ? (attributes.responsive[`size-${screen}-${screen}`] || attributes.responsive[`size-${screen}`] || "") : (attributes.responsive.size || "");
 
     //===> Get Block Properties <===//
     const renderProps = OptionsRenderer({attributes: attributes, blockProps: useBlockProps(), hasColors: true});
@@ -265,63 +275,78 @@ export default function Edit({ attributes, setAttributes, clientId }) {
             </ToolbarGroup>
         </BlockControls>
 
-        {/*====> Setting Panels <====*/}
+        {/*====> Controls Layout: own options → screens bar → per-screen styling → More panels (PB-384) <====*/}
         <InspectorControls key={`${uniqueKey}-inspector`}>
-            {/*===> General Options <===*/}
-            <PanelBody className="pds-ui" title={__("General Options", "pds-blocks")} initialOpen={true}>
-                {/*===> Screen Tabs <===*/}
-                <ScreensTabs key={`responsive-${uniqueKey}`} 
-                    //===> Small Screen <===//
-                    sm={(screen) => <>
-                        {/*===> Layouts <===*/}
-                        <div className="row">
-                            {/*===> Button Type <===*/}
-                            <div className="col col-12">
-                                <PhenixSelect key={`btn-type-${uniqueKey}`} className={`mb-15 arrow-gray`} name="type" label={"Type"} placeholder={__("Default", "pds-blocks")} value={attributes.type} onChange={set_value} options={PhenixBlocks.dataLists.button.types} />
-                            </div>
-                            {/*===> Column <===*/}
-                            <div className="col col-6">
-                                <PhenixSelect key={`size`} name={`size`} placeholder={__("Default", "pds-blocks")} label={__("Size", "pds-blocks")} value={attributes.responsive[`size`]} onChange={(target) => set_responsive(target, "")} options={getSizes(screen)} />
-                            </div>
-                            {/*===> Column <===*/}
-                            <div className="col col-6">
-                                {/*=== Form Control  ===*/}
-                                <PhenixInput className="mb-15" name="id" label={__("HTML ID", "pds-blocks")} value={attributes.id} onChange={set_value} />
-                            </div>
-                        </div>
-                        {/*===> Button Label <===*/}
-                        {attributes.type.includes('square') ?
-                            <TextControl key={`label-${uniqueKey}`} label={__("Button Label", "pds-blocks")} value={attributes.label} onChange={set_label} />
-                        : null}
-                        {/*===> Styles Options <===*/}
-                        <StylesSet key={`styles-${uniqueKey}`} attributes={attributes} objectSetter={PhenixBlocks.setObject} mainSetter={set_style} colorSetter={set_typography} options="support" />
-                    </>} 
-                    //===> Medium Screen <===//
-                    md={(screen) => <>
-                        <PhenixSelect key={`size-${screen}`} name={`size-${screen}`} placeholder={__("Default", "pds-blocks")} label={__("Size", "pds-blocks")} value={attributes.responsive[`size-${screen}`]} onChange={(target) => set_responsive(target, screen ? screen : "")} options={getSizes(screen)} />
-                    </>}
-                    //===> Large Screen <===// 
-                    lg={(screen) => <>
-                        <PhenixSelect key={`size-${screen}`} name={`size-${screen}`} placeholder={__("Default", "pds-blocks")} label={__("Size", "pds-blocks")} value={attributes.responsive[`size-${screen}`]} onChange={(target) => set_responsive(target, screen ? screen : "")} options={getSizes(screen)} />
-                    </>} 
-                    //===> xLarge Screen <===//
-                    xl={(screen) => <>
-                        <PhenixSelect key={`size-${screen}`} name={`size-${screen}`} placeholder={__("Default", "pds-blocks")} label={__("Size", "pds-blocks")} value={attributes.responsive[`size-${screen}`]} onChange={(target) => set_responsive(target, screen ? screen : "")} options={getSizes(screen)} />
-                    </>} 
-                />
-            </PanelBody>
-            {/*===> Trigger Options <===*/}
-            <PanelBody className="pds-ui" title={__("Trigger Options", "pds-blocks")} initialOpen={false}>
-                {/*===> Elements Group <===*/}
-                <div className='row gpx-15 gpy-10'>
-                    {/*===> Column <===*/}
-                    <div className='col-6'><SelectFromData key={`data-id-${uniqueKey}`} options="menu-locations" name="data_id" label={__("Menu (ID)", "pds-blocks")} value={attributes.data_id} valueSetter={set_value} /></div>
-                    {/*===> Column <===*/}
-                    <div className='col-6'><TextControl key={`data-modal-${uniqueKey}`} label={__("Modal (ID)", "pds-blocks")} value={attributes.data_modal} onChange={set_data_modal} /></div>
-                    {/*===> // Column <===*/}
+            {/*===> Button Options <===*/}
+            <SectionBar label={__("Button Options", "pds-blocks")} />
+            <PanelBody className="pds-ui" title={__("Button", "pds-blocks")} initialOpen={true}>
+                {/*===> Button Type <===*/}
+                <div className='mb-15'>
+                    <PhenixSelect key={`btn-type-${attributes.type}`} name="type" label={__("Type", "pds-blocks")} placeholder={__("Default", "pds-blocks")} value={attributes.type} onChange={set_value} options={PhenixBlocks.dataLists.button.types} />
+                </div>
+                {/*===> Button Label: icon-only buttons have no visible text in the block <===*/}
+                {attributes.type.includes('square') ? <div className='mb-15'>
+                    <TextControl key={`label-${uniqueKey}`} label={__("Button Label", "pds-blocks")} value={attributes.label} onChange={set_label} />
+                </div> : null}
+                {/*===> Switches <===*/}
+                <div className='flexbox flow-columns gpy-10'>
+                    <OptionControl key={`outline-${attributes.outline}`} name='outline' value="outline" checked={attributes.outline || false} onChange={set_value} type='switch-checkbox' className='small'>{__("Outline Style", "pds-blocks")}</OptionControl>
+                    <OptionControl key={`hover-style-${attributes.style['hover-style']}`} name='hover-style' value="boolean" checked={attributes.style['hover-style'] || false} onChange={set_style} type='switch-checkbox' className='small'>{__("Custom Hover Style", "pds-blocks")}</OptionControl>
                 </div>
             </PanelBody>
-            {/*===> End Widgets Panels <===*/}
+            {/*===> Action: what a click does <===*/}
+            <PanelBody className="pds-ui" title={__("Action", "pds-blocks")} initialOpen={true}>
+                <div className='flexbox flow-columns gpy-10 mb-15'>
+                    <OptionControl key={`isLink-${attributes.isLink}`} name='isLink' value="boolean" checked={attributes.isLink || false} onChange={set_value} type='switch-checkbox' className='small'>{__("Link", "pds-blocks")}</OptionControl>
+                    <OptionControl key={`isLightBox-${attributes.isLightBox}`} name='isLightBox' value="boolean" checked={attributes.isLightBox || false} onChange={set_value} type='switch-checkbox' className='small'>{__("Lightbox", "pds-blocks")}</OptionControl>
+                </div>
+                {/*===> Trigger: opens a menu or a modal <===*/}
+                <div className='row gpx-15 gpy-10'>
+                    <div className='col-12'><SelectFromData key={`data-id-${uniqueKey}`} options="menu-locations" name="data_id" label={__("Menu (ID)", "pds-blocks")} value={attributes.data_id} valueSetter={set_value} /></div>
+                    <div className='col-12'><TextControl key={`data-modal-${uniqueKey}`} label={__("Modal (ID)", "pds-blocks")} value={attributes.data_modal} onChange={set_data_modal} /></div>
+                </div>
+            </PanelBody>
+            {/*===> Link Options <===*/}
+            {attributes.isLink ? <PanelBody className="pds-ui" title={__("Link", "pds-blocks")} initialOpen={true}>
+                <LinkControlSearchInput key={`url-${uniqueKey}`} name="url" placeholder={__("URL or Page Name", "pds-blocks")} onChange={set_url} value={attributes.url === "#none" ? "" : attributes.url} allowDirectEntry={false} withURLSuggestion={false} withCreateSuggestion={false} renderSuggestions={(props) => SuggestionsUrl(props)} />
+                <OptionControl key={`inNewTab-${attributes.inNewTab}`} name='inNewTab' value="boolean" checked={attributes.inNewTab || false} onChange={set_value} type='switch-checkbox' className='small mt-10'>{__("Open in New Tab", "pds-blocks")}</OptionControl>
+            </PanelBody> : null}
+            {/*===> Lightbox Options <===*/}
+            {attributes.isLightBox ? <PanelBody className="pds-ui" title={__("Lightbox", "pds-blocks")} initialOpen={true}>
+                <div className='mb-15'>
+                    <PhenixSelect key={`lightbox-type-${attributes.lightbox_type}`} name="lightbox_type" label={__("Source Type", "pds-blocks")} placeholder={__("Source Type", "pds-blocks")} value={attributes.lightbox_type} onChange={set_value} options={PhenixBlocks.dataLists.lightbox.types} />
+                </div>
+                <div className='mb-10'>{attributes.lightbox_src ?
+                    <MediaUploader key={`lightbox-src-${uniqueKey}`} label={__("Upload Source", "pds-blocks")} type={attributes.lightbox_type} value={attributes.url} setValue={(file => {setAttributes({url: file.url})})}></MediaUploader>
+                    :
+                    <TextControl key={`lightbox-src-input-${uniqueKey}`} label={__("Source URL", "pds-blocks")} value={attributes.url === "#none" ? "" : attributes.url} onChange={set_url}/>
+                }</div>
+                <OptionControl key={`lightbox_src-${attributes.lightbox_src}`} name='lightbox_src' value="boolean" checked={attributes.lightbox_src || false} onChange={set_value} type='switch-checkbox' className='small'>{__("Upload Source", "pds-blocks")}</OptionControl>
+            </PanelBody> : null}
+            {/*===> Icon Options: for the icon and icon-only types <===*/}
+            {hasIcon ? <PanelBody className="pds-ui" title={__("Icon", "pds-blocks")} initialOpen={true}>
+                <PhenixIcons key={`icon-${uniqueKey}`} value={attributes.icon} onChange={set_icon} />
+                <div className='flexbox flow-columns gpy-10 mt-10'>
+                    <OptionControl key={`icon-large-${attributes.style['icon-large']}`} name='icon-large' value="icon-lg" checked={attributes.style['icon-large'] || false} onChange={set_style} type='switch-checkbox' className='small'>{__("Large icon", "pds-blocks")}</OptionControl>
+                    <OptionControl key={`iconLabel-${attributes.iconLabel}`} name='iconLabel' value="boolean" checked={attributes.iconLabel || false} onChange={set_value} type='switch-checkbox' className='small'>{__("Labeled", "pds-blocks")}</OptionControl>
+                    <OptionControl key={`responsive-btn-${attributes.style['responsive-btn']}`} name='responsive-btn' value="responsive-btn" checked={attributes.style['responsive-btn'] || false} onChange={set_style} type='switch-checkbox' className='small'>{__("Responsive", "pds-blocks")}</OptionControl>
+                    <OptionControl key={`iconEnd-${attributes.iconEnd}`} name='iconEnd' value="boolean" checked={attributes.iconEnd || false} onChange={set_value} type='switch-checkbox' className='small'>{__("Reverse Position", "pds-blocks")}</OptionControl>
+                </div>
+            </PanelBody> : null}
+            {/*===> General Options <===*/}
+            <PanelBody className="pds-ui" title={__("General", "pds-blocks")} initialOpen={true}>
+                <PhenixInput name="id" label={__("HTML ID [Anchor]", "pds-blocks")} value={attributes.id} onChange={set_value} />
+            </PanelBody>
+
+            {/*===> Styling per Screen: Button Size, Sizes, Typography, Colors, Spacing, Position, Border, Effects, Animations and More Panels <===*/}
+            <SectionBar label={__("Styling · Per Screen", "pds-blocks")} />
+            <ScreensBar value={screen} onChange={setScreen} />
+            {/*===> Button Size: the base value and one per screen [screens keep the keys the old tabs saved] <===*/}
+            <PanelBody className="pds-ui" title={screenTitle(__("Button Size", "pds-blocks"), screen)} initialOpen={true}>
+                {screen ? <PhenixSelect key={`size-${screen}-${btnSize}`} name={`size-${screen}`} placeholder={__("Default", "pds-blocks")} label={__("Size", "pds-blocks")} value={btnSize} onChange={(target) => set_responsive(target, screen)} options={getSizes(screen)} />
+                : <PhenixSelect key={`size-${btnSize}`} name="size" placeholder={__("Default", "pds-blocks")} label={__("Size", "pds-blocks")} value={btnSize} onChange={(target) => set_responsive(target, "")} options={getSizes("")} />}
+            </PanelBody>
+            <StylingPanels attributes={attributes} setAttributes={setAttributes} screen={screen} bgOnly="onlyCG" typographyExclude="align" />
         </InspectorControls>
 
         {/* //====> Edit Layout <====// */}

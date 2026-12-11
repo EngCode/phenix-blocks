@@ -69,10 +69,10 @@ Buttons and links: a normal button, an icon button or a square icon-only button.
 
 ## Editor options
 
-- **Toolbar:** **Button Icon** (icon picker, larger icon, icon as label, icon after the text, responsive button), **URL Options** / **Convert to Link** (the button becomes an `<a>`), **Custom Hover Style**, **Outline Style**, **Lightbox Options** / **View Source in Lightbox** (image, video or embed source), and the shared option sets.
-- **Sidebar:**
-  - General Options: type (normal, with icon, square), size (tiny → xlarge), HTML ID and the button label.
-  - **Trigger Options:** **Menu (ID)** makes the button toggle a responsive menu (`menu-toggle` + `data-id`); **Modal (ID)** makes it open the [Popup](./popup) with that ID (`data-modal`).
+- **Sidebar** (same order as every redesigned block, see [Grid Row](/blocks/grid-row#editor-options)):
+  - **Button Options:** **Button** (**Type**: Default, Text/Icon, Icon Only; **Button Label** for Icon Only buttons; **Outline Style**; **Custom Hover Style**), **Action** (**Link**: the button becomes an `<a>`; **Lightbox**: opens an image, video or embed source; **Menu (ID)** makes the button toggle a responsive menu (`menu-toggle` + `data-id`); **Modal (ID)** makes it open the [Popup](./popup) with that ID (`data-modal`)), **Link** when it is on (the address and "Open in New Tab"), **Lightbox** when it is on (**Source Type**, the source address or an upload, and **Upload Source**), **Icon** for the Text/Icon and Icon Only types (the icon, "Large icon", "Labeled", "Responsive" and "Reverse Position"), and **General** (HTML ID).
+  - **Styling · Per Screen:** the screen tabs, then **Button Size** (Tiny … xLarge; one value per screen), Sizes, Typography (everything on Mobile; size per screen; no alignment), Colors & Background, and the panels turned on in **More panels** (Padding, Margin, Position, Border, Effects, Animations).
+- **Toolbar:** unchanged for now: Button Icon, URL Options / Convert to Link, Custom Hover Style, Outline Style, Lightbox Options, and the option set drop-downs (PB-386).
 
 The shared option sets (Sizes, Style, Typography, Animation, Padding, Margin, Position, Border, Effects) are described in [Blocks → Common options](/blocks/#common-options).
 

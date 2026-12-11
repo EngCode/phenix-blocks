@@ -1,6 +1,7 @@
 //====> WP Modules <====//
 import {__} from '@wordpress/i18n';
 import {PanelBody, ToolbarGroup} from '@wordpress/components';
+import {useState} from '@wordpress/element';
 import {BlockControls, InspectorControls, useBlockProps, __experimentalLinkControlSearchInput as LinkControlSearchInput} from '@wordpress/block-editor';
 
 //====> Phenix Modules <====//
@@ -13,6 +14,8 @@ import PhenixNumber from "../px-controls/number";
 import MediaUploader from '../px-controls/uploader';
 import OptionControl from '../px-controls/switch';
 import SuggestionsUrl from "../px-controls/dynamic-url";
+import SectionBar from '../px-controls/section-bar';
+import ScreensBar from '../px-controls/screens-bar';
 
 //====> Phenix Options Sets <=====//
 import PaddingSet from '../px-controls/sets/padding';
@@ -23,6 +26,7 @@ import TypographySet from '../px-controls/sets/typography';
 import EffectsSet from '../px-controls/sets/effects';
 import BorderSet from '../px-controls/sets/border';
 import AnimationsSet from '../px-controls/sets/animations';
+import StylingPanels from '../px-controls/sets/styling-panels';
 
 //====> Edit Mode <====//
 export default function Edit({ attributes, setAttributes }) {    
@@ -42,6 +46,9 @@ export default function Edit({ attributes, setAttributes }) {
         { "label": "FontAwesome", "value": "font"},
         { "label": "Icon Image", "value": "custom"},
     ];
+
+    //===> Sidebar State: the screen the per-screen panels edit <===//
+    const [screen, setScreen] = useState("");
 
     //===> Get Block Properties <===//
     const renderProps = OptionsRenderer({attributes: attributes, blockProps: useBlockProps()});
@@ -210,13 +217,40 @@ export default function Edit({ attributes, setAttributes }) {
                 :null}
             </ToolbarGroup>
         </BlockControls>
-        {/*====> Controls Layout <====*/}
+        {/*====> Controls Layout: own options → screens bar → per-screen styling → More panels (PB-402) <====*/}
         <InspectorControls key={`${uniqueKey}-inspector`}>
-            {/*===> Widget Panel <===*/}
-            <PanelBody className="pds-ui" title="General Settings" initialOpen={true}>
-                {/*===> Styles Options <===*/}
-                <StylesSet key={`styles-${uniqueKey}`} attributes={attributes} setAttributes={setAttributes} objectSetter={PhenixBlocks.setObject} mainSetter={set_style} colorSetter={set_typography} options="support" />
+            {/*===> Icon Options <===*/}
+            <SectionBar label={__("Icon Options", "pds-blocks")} />
+            <PanelBody className="pds-ui" title={__("Icon", "pds-blocks")} initialOpen={true}>
+                {/*===> Icon Type <===*/}
+                <div className='mb-15'>
+                    <PhenixSelect key={`type-${attributes.type}`} name="type" label={__("Icon Type", "pds-blocks")} placeholder={__("FontAwesome", "pds-blocks")} value={attributes.type} onChange={set_value} options={types_options} />
+                </div>
+                {/*===> Icon: from the icon font, or an uploaded image <===*/}
+                {attributes.type === "custom" ? <div className='mb-15'>
+                    <MediaUploader key={`icon-uploader`} label={__("Upload Icon", "pds-blocks")} value={attributes.style?.icon} setValue={set_icon_img}></MediaUploader>
+                    <OptionControl key={`freeWidth-${attributes.style.freeWidth}`} name='freeWidth' value="boolean" checked={attributes.style.freeWidth || false} onChange={set_style} type='switch-checkbox' className='small mt-10'>{__("Free Width", "pds-blocks")}</OptionControl>
+                </div> : <div className='mb-15'>
+                    <PhenixIcons key={`icon-${uniqueKey}`} value={attributes.style?.icon || "fas fa-icons"} onChange={set_icon} />
+                    <OptionControl key={`icon-large-${attributes.style['icon-large']}`} name='icon-large' value="icon-lg" checked={attributes.style['icon-large'] || false} onChange={set_style} type='switch-checkbox' className='small mt-10'>{__("Large icon", "pds-blocks")}</OptionControl>
+                </div>}
+                {/*===> Icon Box Size <===*/}
+                <div className='mb-15'>
+                    <PhenixNumber key={`dimensions-${uniqueKey}`} name="dimensions" label={__("Box Size", "pds-blocks")} min={0} max={1920} value={attributes.style.dimensions || 42} onChange={set_style} />
+                </div>
+                {/*===> Switch Button <===*/}
+                <OptionControl key={`isLink-${attributes.style.isLink}`} name='isLink' value="boolean" checked={attributes.style.isLink || false} onChange={set_style} type='switch-checkbox' className='small'>{__("Link", "pds-blocks")}</OptionControl>
             </PanelBody>
+            {/*===> Link Options <===*/}
+            {attributes.style.isLink ? <PanelBody className="pds-ui" title={__("Link", "pds-blocks")} initialOpen={true}>
+                <LinkControlSearchInput key={`url-${uniqueKey}`} name="url" placeholder={__("URL or Page Name", "pds-blocks")} onChange={set_url} value={attributes.style.url || "#"} allowDirectEntry={false} withURLSuggestion={false} withCreateSuggestion={false} renderSuggestions={(props) => SuggestionsUrl(props)} />
+                <OptionControl key={`inNewTab-${attributes.style.inNewTab}`} name='inNewTab' value="boolean" checked={attributes.style.inNewTab || false} onChange={set_style} type='switch-checkbox' className='small mt-10'>{__("Open in New Tab", "pds-blocks")}</OptionControl>
+            </PanelBody> : null}
+
+            {/*===> Styling per Screen: Typography, Colors, Spacing, Position, Border, Effects, Animations and More Panels <===*/}
+            <SectionBar label={__("Styling · Per Screen", "pds-blocks")} />
+            <ScreensBar value={screen} onChange={setScreen} />
+            <StylingPanels attributes={attributes} setAttributes={setAttributes} screen={screen} panels="typography, colors, padding, margin, position, border, effects, animations" />
         </InspectorControls>
         {/*===> Modal Component <===*/}
         {attributes.preview ?  <img src={PreviewImage} alt="" className='fluid' /> :

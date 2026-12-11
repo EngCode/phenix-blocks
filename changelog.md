@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 - **Content saved by older versions opens without "unexpected or invalid content"** (PB-269, from the v2 branch): Button, Container, Column, Row, Group, Icon, Media, Popup, Text and List Item accept the markup of every tagged release from 1.0.0 to 1.3.0 (each block's save as released, with that release's renderer, kept unchanged in `src/blocks/pds-legacy-renderers.js` and `src/blocks/legacy-saves.js`, built by `scripts/legacy/build-legacy-saves.mjs`), and today's save with the 1.3.0 renderer for the releases up to 1.5.5. That covers px sizes and borders, `*-custom` spacing classes, `0` values left out and Media images without `alt`. Blocks whose settings an import damaged before 1.5.11 (`u002du002dwp` instead of `--wp`) are repaired when they open. Blocks are upgraded the next time the page is saved. Test content: `tests/fixtures/blocks-legacy/`.
+- **Self Align no longer overwrites the flexbox alignment** (PB-403, from the v2 branch): on Column and Group, picking a Self Align value replaced the Flexbox alignment and showed None after a reload. Self Align now saves to its own setting (`align-self`, `align-self-md` …). Values saved the old way keep rendering, show in the select, and are moved out of the alignment when a new value is picked. Saved markup is unchanged.
 
 ## [1.6.0] — 2026-12-03
 

@@ -574,11 +574,33 @@ window.PhenixBlocks = {
         //==> Get Current <==//
         const name = target instanceof HTMLElement ? target.getAttribute('name') : target;
         const flexbox = { ...attributes.flexbox };
+        //==> Self Align has its own key (align-self, align-self-md …); older versions saved it into the alignment value (PB-403) <==//
+        if (target instanceof HTMLElement && name.startsWith('align-self')) {
+            const point = name.replace('align-self', ''),
+                  oldToken = new RegExp(`(^|\\s)align-self${point || '(undefined)?'}-(start|center|end)(?=\\s|$)`, 'g');
+            [`align`, `align${point}`].forEach(key => {
+                if (typeof(flexbox[key]) === "string") flexbox[key] = flexbox[key].replace(oldToken, '');
+            });
+            flexbox[name] = PhenixBlocks.valueHandler(target);
+            return setAttributes({ ...attributes, flexbox: flexbox });
+        }
         //==> Add the Value <==//
         flexbox[`${name.includes('align-') ? `align${screen?'-'+screen:""}` : name}${screen?'-'+screen:""}`] = (typeof(target) === "string" || typeof(target) === "number") ? target.replace("align-reset", "") : PhenixBlocks.valueHandler(target);
         //==> Set Value <==//
         const newAttributes = { ...attributes, flexbox: flexbox };
         setAttributes(newAttributes);
+    },
+
+    //===> Self Align Value: its own key, or the token older versions saved into the alignment value (PB-403) <===//
+    alignSelfValue : (flexbox, screenPoint) => {
+        const point = screenPoint || "";
+        if (flexbox?.[`align-self${point}`]) return flexbox[`align-self${point}`];
+        const pattern = new RegExp(`(^|\\s)align-self${point || '(?:undefined)?'}-(start|center|end)(?=\\s|$)`);
+        for (const key of [`align${point}`, `align`]) {
+            const match = typeof(flexbox?.[key]) === "string" ? flexbox[key].match(pattern) : null;
+            if (match) return `align-self${point}-${match[2]}`;
+        }
+        return "";
     },
 
     //===> Component Builder <===//

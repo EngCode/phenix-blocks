@@ -72,7 +72,7 @@ Called on a selection: `Phenix(selector).method(…)`. The options of the public
 | `validation` | `src/scripts/features/validation.ts` | Validation |
 | `viewport` | `src/scripts/features/viewport.ts` | Get Viewport Dimensions |
 
-## `window.PhenixBlocks` (12)
+## `window.PhenixBlocks` (13)
 
 Editor helpers from `src/blocks/pds-helpers.js`, loaded before every block editor script.
 
@@ -84,6 +84,7 @@ Editor helpers from `src/blocks/pds-helpers.js`, loaded before every block edito
 | `setObject` | Responsive Values Handler |
 | `set_value` | Regular Values |
 | `set_flexbox` | Flexbox Values |
+| `alignSelfValue` | Self Align Value: its own key, or the token older versions saved into the alignment value (PB-403) |
 | `canvasAssetsLoaded` | Component Builder |
 | `componentsBuilder` | — |
 | `viewScript` | — |

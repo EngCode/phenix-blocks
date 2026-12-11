@@ -28,9 +28,9 @@ export default class FlexboxSet extends Component {
         const uniqueKey = Date.now().toString(36) + Math.random().toString(36).substr(2, 5)+`-flexbox-${screenPoint}-option`;
 
         const align_options = [
-            {label: "Start", value: `align-self${screen}-start`},
-            {label: "Center", value: `align-self${screen}-center`},
-            {label: "End", value: `align-self${screen}-end`}
+            {label: "Start", value: `align-self${screenPoint}-start`},
+            {label: "Center", value: `align-self${screenPoint}-center`},
+            {label: "End", value: `align-self${screenPoint}-end`}
         ];
 
         //===> Output <===//
@@ -42,7 +42,7 @@ export default class FlexboxSet extends Component {
                         <FlexAlignment screen={screen} label={__("Flexbox Alignment", "pds-blocks")} value={attributes.flexbox[`align${screenPoint}`] || ""} onChange={(target) => mainSetter(target, screen ? screen : "")}></FlexAlignment>
                         {/*====> Self Alignment <====*/}
                         {!options || options.includes('align-self') ? <>
-                            <PhenixSelect className="mt-15" name={`align-self${screen}`} size="normal" placeholder={__("None", "pds-blocks")} className="stacked-options" label={__("Self Align", "pds-blocks")} value={attributes.flexbox[`align-self${screen}`]} onChange={mainSetter} options={align_options} />
+                            <PhenixSelect className="mt-15" name={`align-self${screenPoint}`} size="normal" placeholder={__("None", "pds-blocks")} className="stacked-options" label={__("Self Align", "pds-blocks")} value={window.PhenixBlocks.alignSelfValue(attributes.flexbox, screenPoint)} onChange={mainSetter} options={align_options} />
                         </>:null}
                     </div>
                 </>: null}

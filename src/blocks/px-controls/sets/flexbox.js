@@ -16,12 +16,14 @@ import PhenixSelect from "../select";
 
 //===> Options List
 //=> align, flex-props, grid-props
+//===> Exclude List (exclude="equals, gpy-fix"): hide single options that the block shows elsewhere
 
 //===> Component <===//
 export default class FlexboxSet extends Component {
     render () {
         //===> Properties <===//
-        const {className, attributes, options, mainSetter, screen} = this.props;
+        const {className, attributes, options, mainSetter, screen, exclude} = this.props;
+        const isExcluded = (name) => exclude ? exclude.includes(name) : false;
         const screenPoint = screen ? `-${screen}` : "";
         const uniqueKey = Date.now().toString(36) + Math.random().toString(36).substr(2, 5)+`-flexbox-${screenPoint}-option`;
 
@@ -73,7 +75,7 @@ export default class FlexboxSet extends Component {
                         <span className='pxi-check radius-circle'>{__("Nowrap", "pds-blocks")}</span>
                     </OptionControl>: null}
                     {/*===> Switch Button <===*/}
-                    {!options || options.includes("grid-props") && !attributes.flexbox?.slider && !screen ? <OptionControl key={`equals${screenPoint}`} name={`equals${screenPoint}`} checked={attributes.flexbox.equals} onChange={(target) => mainSetter(target, screen ? screen : "")} type='checkbox' className='tiny col-6'>
+                    {(!options || options.includes("grid-props") && !attributes.flexbox?.slider && !screen) && !isExcluded("equals") ? <OptionControl key={`equals${screenPoint}`} name={`equals${screenPoint}`} checked={attributes.flexbox.equals} onChange={(target) => mainSetter(target, screen ? screen : "")} type='checkbox' className='tiny col-6'>
                         <span className='pxi-check radius-circle'>{__("Equal Cols.", "pds-blocks")}</span>
                     </OptionControl>: null}
                     {/*===> Switch Button <===*/}
@@ -81,7 +83,7 @@ export default class FlexboxSet extends Component {
                         <span className='pxi-check radius-circle'>{__("Masonry", "pds-blocks")}</span>
                     </OptionControl>: null}
                     {/*===> Switch Button <===*/}
-                    {!options || options.includes("grid-props") ?
+                    {(!options || options.includes("grid-props")) && !isExcluded("gpy-fix") ?
                     <OptionControl key={`gpy-fix`} name={`gpy-fix`} value={`gpy-fix`} checked={attributes.flexbox[`gpy-fix`]?.length > 0} onChange={(target) => mainSetter(target, screen ? screen : "")} type='checkbox' className='tiny col-6'>
                         <span className='pxi-check radius-circle'>{__("Gap Y fix", "pds-blocks")}</span>
                     </OptionControl>: null}

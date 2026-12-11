@@ -17,13 +17,14 @@ import PhenixBackground from '../colors/background';
 
 //===> Options List
 //=> text-colors, background, support
+//===> Exclude List (exclude="support-select"): hide the "Style Properties" select when the block has the More panels menu
 
 //===> Component <===//
 export default class StylesSet extends Component {
     render () {
         //===> Properties <===//
         const PhenixBlocks = window.PhenixBlocks.dataLists.styles;
-        const {attributes, options, mainSetter, colorSetter, bgOnly, objectSetter, setAttributes} = this.props;
+        const {attributes, options, mainSetter, colorSetter, bgOnly, objectSetter, setAttributes, exclude} = this.props;
         const uniqueKey = 'x';//Date.now().toString(36) + Math.random().toString(36).substr(2, 5)+`-styles-option`;
 
         //===> Define Controls Options <===//
@@ -114,9 +115,9 @@ export default class StylesSet extends Component {
 
             {/*===> Support <===*/}
             {!options || options.includes("support") ? <>
-                <div className={`col-12 ${showSupportOpts === true?"mb-20":"mb-10"}`}>
+                {exclude && exclude.includes("support-select") ? null : <div className={`col-12 ${showSupportOpts === true?"mb-20":"mb-10"}`}>
                     <PhenixSelect name="support" placeholder={__("add..", "pds-blocks")} search={true} label={__("Style Properties", "pds-blocks")} value={attributes.style.support} onChange={mainSetter} options={support_options} multiple={true} className="stacked-options" />
-                </div>
+                </div>}
                 {/*===> Additional Styles <===*/}
                 {showSupportOpts === true ? <>
                     <div className={`row gpx-15 gpy-15`}>

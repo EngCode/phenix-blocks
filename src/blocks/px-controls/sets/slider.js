@@ -14,6 +14,9 @@ import PhenixSelect from '../select';
 import OptionControl from '../switch';
 import PhenixNumber from "../number";
 
+//===> Options List
+//=> basic: leaves out "Sync with" and the class fields (the block shows them in an Advanced modal)
+
 //===> Component <===//
 export default class SliderSet extends Component {
     render () {
@@ -68,6 +71,7 @@ export default class SliderSet extends Component {
                     <OptionControl key={`autoHeight`} name={`autoHeight`} value="boolean" checked={attributes.slider.autoHeight || false} onChange={mainSetter} type='checkbox' className='small'><span className='pxi-check radius-circle'>{__("Free Height", "pds-blocks")}</span></OptionControl>
                 </div>
                 {/*===> Column <===*/}
+                {options && options.includes("basic") ? null : <>
                 <div className='col-12'>
                     <PhenixInput key="sync" name="sync" label={__("Sync with", "pds-blocks")} className="mb-15" value={attributes.slider.sync} onChange={mainSetter} />
                 </div>
@@ -81,6 +85,7 @@ export default class SliderSet extends Component {
                     <PhenixInput key="arrow" name="arrow" label={__("Arrows Buttons Classes", "pds-blocks")} className="mb-15" value={attributes.slider.arrow} onChange={mainSetter} />
                     <PhenixInput key="controls" name="controls" label={__("Arrows Wrapper Classes", "pds-blocks")} value={attributes.slider.controls} onChange={mainSetter} />
                 </div> : null}
+                </>}
                 {/*===> // Column <===*/}
             </div>
         </>}

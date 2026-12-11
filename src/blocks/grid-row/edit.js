@@ -1,6 +1,6 @@
 //====> WP Modules <====//
 import {__} from '@wordpress/i18n';
-import {useEffect} from '@wordpress/element';
+import {useEffect, useState} from '@wordpress/element';
 import {PanelBody, Toolbar, ToolbarGroup} from '@wordpress/components';
 import {BlockControls, InspectorControls, useBlockProps, useInnerBlocksProps} from '@wordpress/block-editor';
 
@@ -11,6 +11,10 @@ import ScreensTabs from "../px-controls/tabs";
 import PxDropDown from '../px-controls/dropdown';
 import PhenixNumber from "../px-controls/number";
 import OptionControl from '../px-controls/switch';
+import SectionBar from '../px-controls/section-bar';
+import MorePanels from '../px-controls/more-panels';
+import AdvancedModal from '../px-controls/advanced-modal';
+import ScreensBar, {screenTitle} from '../px-controls/screens-bar';
 
 //====> Phenix Options Sets <=====//
 import SizesSet from '../px-controls/sets/sizes';
@@ -37,6 +41,22 @@ export default function Edit({ attributes, setAttributes }) {
     const set_style = (target, screen) => PhenixBlocks.setObject(target, screen, "style", false, attributes, setAttributes);
     const set_slider = (target, screen) => PhenixBlocks.setObject(target, screen, 'slider', false, attributes, setAttributes);
     const set_typography = (target, screen) => PhenixBlocks.setObject(target, screen, "typography", false, attributes, setAttributes);
+
+    //===> Sidebar State: the screen the per-screen panels edit, and the panels that are on <===//
+    const [screen, setScreen] = useState("");
+    const screenPoint = screen ? `-${screen}` : "";
+    const isSlider = attributes.flexbox?.slider ? true : false;
+    const hasStyle = attributes.flexbox?.['style-support'] ? true : false;
+    const support = Array.isArray(attributes.style?.support) ? attributes.style.support : [];
+    const hasExtraStyles = ["enable-radius", "enable-display", "enable-marquee"].some(flag => support.includes(flag));
+
+    //===> Slider Fields of the Advanced Modal (wrapper classes share their name with the on/off switch, so only text values show) <===//
+    const textValue = (value) => typeof value === "string" ? value : "";
+    const sliderAdvanced = {
+        arrow: textValue(attributes.slider?.arrow), controls: textValue(attributes.slider?.controls),
+        page: textValue(attributes.slider?.page), pagination: textValue(attributes.slider?.pagination),
+        sync: textValue(attributes.slider?.sync),
+    };
 
     //===> View Script <===//
     useEffect(() => PhenixBlocks.viewScript(), []);
@@ -175,38 +195,100 @@ export default function Edit({ attributes, setAttributes }) {
                 :null}
             </ToolbarGroup>
         </BlockControls>
-        {/*====> Controls Layout <====*/}
+        {/*====> Controls Layout: own options → screens bar → per-screen styling → More panels (PB-382) <====*/}
         <InspectorControls key={`${uniqueKey}-inspector`}>
-            {/*===> Widget Panel <===*/}
-            {attributes.flexbox.slider ? <PanelBody className="pds-ui" title={__("Slider Options", "pds-blocks")} initialOpen={true}>
-                <SliderSet attributes={attributes} mainSetter={set_slider} flexSetter={set_flexbox} />
-            </PanelBody> : null}
-            {/*===> Widget Panel <===*/}
-            <PanelBody className="pds-ui" title={__("Layout Options", "pds-blocks")} initialOpen={true}>
-                <ScreensTabs
-                    sm={(screen) => <FlexboxSet attributes={attributes} mainSetter={set_flexbox} options={attributes.flexbox.slider ? "flex-props, grid-props" : null}>
-                        {/*===> Switch Button <===*/}
-                        <OptionControl name='slider' value="boolean" checked={attributes.flexbox.slider} onChange={set_flexbox} type='checkbox' className='tiny me-15'>
-                            <span className='pxi-check radius-circle'>{__("Slider.", "pds-blocks")}</span>
-                        </OptionControl>
-                        {/*===> Switch Button <===*/}
-                        <OptionControl name='style-support' value="boolean" checked={attributes.flexbox['style-support']} onChange={set_flexbox} type='checkbox' className='tiny'>
-                            <span className='pxi-check radius-circle'>{__("Enable Style.", "pds-blocks")}</span>
-                        </OptionControl>
-                    </FlexboxSet>}
-                    md={(screen) => <FlexboxSet screen={screen} attributes={attributes} mainSetter={set_flexbox} options={attributes.flexbox.slider ? "flex-props, grid-props" : null}></FlexboxSet>}
-                    lg={(screen) => <FlexboxSet screen={screen} attributes={attributes} mainSetter={set_flexbox} options={attributes.flexbox.slider ? "flex-props, grid-props" : null}></FlexboxSet>}
-                    xl={(screen) => <FlexboxSet screen={screen} attributes={attributes} mainSetter={set_flexbox} options={attributes.flexbox.slider ? "flex-props, grid-props" : null}></FlexboxSet>}
-                />
+            {/*===> Grid Row Options <===*/}
+            <SectionBar label={__("Grid Row Options", "pds-blocks")} />
+            <PanelBody className="pds-ui" title={__("Grid Row", "pds-blocks")} initialOpen={true}>
+                <div className='flexbox flow-columns gpy-10'>
+                    {/*===> Switch Button <===*/}
+                    <OptionControl key="slider" name='slider' value="boolean" checked={attributes.flexbox.slider} onChange={set_flexbox} type='switch-checkbox' className='small'>{__("Slider", "pds-blocks")}</OptionControl>
+                    {/*===> Switch Button <===*/}
+                    <OptionControl key="style-support" name='style-support' value="boolean" checked={attributes.flexbox['style-support']} onChange={set_flexbox} type='switch-checkbox' className='small'>{__("Enable Style", "pds-blocks")}</OptionControl>
+                    {/*===> Switch Button <===*/}
+                    {!isSlider ? <OptionControl key="equals" name='equals' checked={attributes.flexbox.equals} onChange={(target) => set_flexbox(target, "")} type='switch-checkbox' className='small'>{__("Equal Columns", "pds-blocks")}</OptionControl> : null}
+                    {/*===> Switch Button <===*/}
+                    <OptionControl key="gpy-fix" name='gpy-fix' value="gpy-fix" checked={attributes.flexbox['gpy-fix']?.length > 0} onChange={(target) => set_flexbox(target, "")} type='switch-checkbox' className='small'>{__("Gap Y fix", "pds-blocks")}</OptionControl>
+                </div>
             </PanelBody>
             {/*===> General Options <===*/}
-            <PanelBody className="pds-ui" title={__("General Options", "pds-blocks")} initialOpen={true}>
-                {/*=== Form Control  ===*/}
-                <PhenixInput className="mb-15" name="id" label={__("HTML ID [Anchor]", "pds-blocks")} value={attributes.id} onChange={set_value} />
-                {/*===> Styles Options <===*/}
-                {attributes.flexbox['style-support'] ?<StylesSet key={`styles-${uniqueKey}`} attributes={attributes} setAttributes={setAttributes} objectSetter={PhenixBlocks.setObject} mainSetter={set_style} colorSetter={set_typography} options="support" />:null}
+            <PanelBody className="pds-ui" title={__("General", "pds-blocks")} initialOpen={true}>
+                <PhenixInput name="id" label={__("HTML ID [Anchor]", "pds-blocks")} value={attributes.id} onChange={set_value} />
             </PanelBody>
-            {/*===> End Widgets Panels <===*/}
+            {/*===> Slider Options: not per screen; slides per view are the columns below <===*/}
+            {isSlider ? <PanelBody className="pds-ui" title={__("Slider", "pds-blocks")} initialOpen={true}>
+                <SliderSet attributes={attributes} mainSetter={set_slider} flexSetter={set_flexbox} options="basic" />
+                {/*===> Advanced: class fields and sync <===*/}
+                <AdvancedModal title={__("Grid Row · Advanced slider settings", "pds-blocks")} values={sliderAdvanced} onApply={(changed) => setAttributes({slider: {...attributes.slider, ...changed}})} help={__("Class fields for the arrows and the pagination show when they are on.", "pds-blocks")}>
+                    {(draft, setField) => <>
+                        {attributes.slider.controls ? <>
+                            <div><PhenixInput name="arrow" label={__("Arrows Buttons Classes", "pds-blocks")} value={draft.arrow} onChange={setField} /></div>
+                            <div><PhenixInput name="controls" label={__("Arrows Wrapper Classes", "pds-blocks")} value={draft.controls} onChange={setField} /></div>
+                        </> : null}
+                        {attributes.slider.pagination ? <>
+                            <div><PhenixInput name="page" label={__("Pagination Buttons Classes", "pds-blocks")} value={draft.page} onChange={setField} /></div>
+                            <div><PhenixInput name="pagination" label={__("Pagination Wrapper Classes", "pds-blocks")} value={draft.pagination} onChange={setField} /></div>
+                        </> : null}
+                        <div className="is-wide"><PhenixInput name="sync" label={__("Sync with", "pds-blocks")} placeholder="#thumbs-slider" value={draft.sync} onChange={setField} /></div>
+                    </>}
+                </AdvancedModal>
+            </PanelBody> : null}
+
+            {/*===> Styling per Screen <===*/}
+            <SectionBar label={__("Styling · Per Screen", "pds-blocks")} />
+            <ScreensBar value={screen} onChange={setScreen} />
+            {/*===> Layout <===*/}
+            <PanelBody className="pds-ui" title={screenTitle(__("Layout", "pds-blocks"), screen)} initialOpen={true}>
+                <div key={`layout${screenPoint}`}>
+                    {/*===> Columns: equal columns, or the slides per view <===*/}
+                    {isSlider || attributes.flexbox.equals ? <div className='row gpx-10 mb-15'>
+                        {(screen ? [`cols-${screen}`] : ["cols", "cols-sm"]).map(name => <div className={screen ? 'col-12' : 'col-6'} key={name}>
+                            <PhenixNumber name={name} label={`${isSlider ? __("Slides per view", "pds-blocks") : __("Columns", "pds-blocks")} (${name})`} min={0} max={13} value={attributes.flexbox[name] || 0} onChange={(target) => set_flexbox(target)} />
+                        </div>)}
+                    </div> : null}
+                    {/*===> Alignment, Gaps and Flow <===*/}
+                    <FlexboxSet screen={screen || undefined} attributes={attributes} mainSetter={set_flexbox} options={isSlider ? "flex-props, grid-props" : null} exclude="equals, gpy-fix" />
+                </div>
+            </PanelBody>
+            {/*===> Sizes <===*/}
+            <PanelBody className="pds-ui" title={screenTitle(__("Sizes", "pds-blocks"), screen)} initialOpen={false}>
+                <SizesSet key={`sizes${screenPoint}`} screen={screen || undefined} attributes={attributes} mainSetter={set_style} />
+            </PanelBody>
+            {/*===> Typography: everything on the base screen, size and alignment per screen <===*/}
+            {hasStyle ? <PanelBody className="pds-ui" title={screenTitle(__("Typography", "pds-blocks"), screen)} initialOpen={false}>
+                {screen ? <TypographySet key={`typography${screenPoint}`} screen={screen} attributes={attributes} mainSetter={set_typography} options="size, align" />
+                : <TypographySet key={`typography-base`} attributes={attributes} mainSetter={set_typography} />}
+            </PanelBody> : null}
+            {/*===> Colors & Background, Radius, Display and Marquee <===*/}
+            {hasStyle || hasExtraStyles ? <PanelBody className="pds-ui" title={__("Colors & Background", "pds-blocks")} initialOpen={false}>
+                <StylesSet key={`styles-${uniqueKey}`} attributes={attributes} setAttributes={setAttributes} objectSetter={PhenixBlocks.setObject} mainSetter={set_style} colorSetter={set_typography} options={hasStyle ? "text-colors, background, support" : "support"} exclude="support-select" />
+            </PanelBody> : null}
+            {/*===> Padding <===*/}
+            {support.includes('enable-padding') ? <PanelBody className="pds-ui" title={screenTitle(__("Padding", "pds-blocks"), screen)} initialOpen={false}>
+                <PaddingSet key={`padding${screenPoint}`} attributes={attributes} attrSetter={setAttributes} screen={screenPoint} mainSetter={target => set_style(target, "")} />
+            </PanelBody> : null}
+            {/*===> Margin <===*/}
+            {support.includes('enable-margin') ? <PanelBody className="pds-ui" title={screenTitle(__("Margin", "pds-blocks"), screen)} initialOpen={false}>
+                <MarginSet key={`margin${screenPoint}`} attributes={attributes} attrSetter={setAttributes} screen={screenPoint} mainSetter={target => set_style(target, "")} />
+            </PanelBody> : null}
+            {/*===> Position <===*/}
+            {support.includes('enable-position') ? <PanelBody className="pds-ui" title={screenTitle(__("Position", "pds-blocks"), screen)} initialOpen={false}>
+                <PositionSet key={`position${screenPoint}`} attributes={attributes} attrSetter={setAttributes} screen={screenPoint} mainSetter={target => set_style(target, "")} />
+            </PanelBody> : null}
+            {/*===> Border <===*/}
+            {support.includes('enable-border') ? <PanelBody className="pds-ui" title={screenTitle(__("Border", "pds-blocks"), screen)} initialOpen={false}>
+                <BorderSet key={`border${screenPoint}`} setAttributes={setAttributes} objectSetter={PhenixBlocks.setObject} attributes={attributes} attrSetter={setAttributes} screen={screenPoint} mainSetter={target => set_style(target, "")} />
+            </PanelBody> : null}
+            {/*===> Effects <===*/}
+            {support.includes('enable-effects') ? <PanelBody className="pds-ui" title={__("Effects", "pds-blocks")} initialOpen={false}>
+                <EffectsSet attributes={attributes} mainSetter={set_style} />
+            </PanelBody> : null}
+            {/*===> Animations <===*/}
+            {support.includes('enable-animations') ? <PanelBody className="pds-ui" title={__("Animations", "pds-blocks")} initialOpen={false}>
+                <AnimationsSet attributes={attributes} mainSetter={set_style} />
+            </PanelBody> : null}
+            {/*===> More Panels: turns the optional panels on and off (style.support) <===*/}
+            <MorePanels attributes={attributes} setAttributes={setAttributes} />
         </InspectorControls>
 
         {/*====> Edit Layout <====*/}

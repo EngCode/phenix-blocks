@@ -48,6 +48,24 @@ const set_value = target => PhenixBlocks.set_value(target, attributes, setAttrib
 | `FlexAlignment` | `alignment.js` | The flexbox alignment grid |
 | `SuggestionsUrl` | `dynamic-url.js` | Link suggestions |
 | `TemplateMeta` | `sets/template-meta.js` | Options a theme template part declares (see [Admin and Data](Admin-and-Data)) |
+| `SectionBar` | `section-bar.js` | The grey heading row between sidebar parts |
+| `ScreensBar`, `screenTitle()` | `screens-bar.js` | Controlled screen tabs for the whole sidebar, and a panel title with the current screen's badge |
+| `MorePanels` | `more-panels.js` | The ⋮ menu that toggles the `style.support` `enable-*` flags |
+| `AdvancedModal` | `advanced-modal.js` | A button and modal for rarely used text fields; edits a draft and sends only the changed values to `onApply` |
+
+## Sidebar layout (PB-378)
+
+The redesigned sidebars (Grid Row first) use one order on every block. The design is the Figma file "Phase 4 – Editor UI".
+
+1. The block card (WordPress).
+2. A `SectionBar` and the block's own options that are not responsive styling: switches, HTML ID, the slider. Rare text and class fields go in an `AdvancedModal`, never a screen option.
+3. A `SectionBar` and a `ScreensBar`. The block keeps the screen in `useState("")` (`""` is the base, then `md`, `lg`, `xl`) and passes it to every per-screen set (`screen`, or `-${screen}` for the spacing sets). Give each per-screen set a `key` with the screen: the Phenix controls are uncontrolled (`defaultValue`, `defaultChecked`), so they only show the new screen's values after a remount.
+4. The styling panels, per-screen ones titled with `screenTitle(title, screen)`.
+5. `MorePanels`. An optional panel shows when its flag is in `style.support`. The flags are the same ones the "Style Properties" select writes, so turning a panel on changes no saved markup, except `enable-border`, which adds `border-reset` as it always did.
+
+Sets take `exclude` for single options a block shows elsewhere: `FlexboxSet exclude="equals, gpy-fix"`, `StylesSet exclude="support-select"`, `TypographySet exclude="align"`. `SliderSet options="basic"` leaves out "Sync with" and the class fields.
+
+The block toolbar drop-downs stay until the owner decides what to keep (PB-386).
 
 ## Option sets (`sets/`)
 

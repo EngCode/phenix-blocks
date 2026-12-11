@@ -11,6 +11,7 @@ import PxDropDown from '../px-controls/dropdown';
 import PhenixNumber from "../px-controls/number";
 import PhenixSelect from '../px-controls/select';
 import OptionControl from '../px-controls/switch';
+import OptionChips from '../px-controls/option-chips';
 import SelectFromData from '../px-controls/select-data';
 import {isGridMode, renderedAttributes, gridClasses} from './render';
 
@@ -65,48 +66,11 @@ export default function Edit(props) {
 
     //===> Render <===//
     return (<>
-        {/*====> Settings Toolbar <====*/}
-        <BlockControls>
-            <ToolbarGroup className="pds-ui" key={`${uniqueKey}-toolbar`} label={__("Quick Settings", "pds-blocks")}>
-                {/*===> Dropdown Button <===*/}
-                {attributes.flexbox?.equals || attributes.flexbox?.slider ? <PxDropDown title={__("Columns Number", "pds-blocks")} button={`bg-transparent fs-16 square pxi-columns divider-e border-alpha-25 h-100`} dropList="fs-14 w-min-180">
-                    <li key="pds-styles" className='pdt-15 pdb-5 pdx-15 lineheight-150'>
-                        <PhenixNumber name={"cols"} icon="pxi-mobile" min={0} max={13} value={attributes.flexbox?.cols || 0} onChange={(target) => set_flexbox(target, '')} />
-                        <PhenixNumber name={"cols-sm"} icon="pxi-mobile" min={0} max={13} value={attributes.flexbox['cols-sm'] || 0} onChange={(target) => set_flexbox(target)} />
-                        <PhenixNumber name={`cols-md`} icon="pxi-tablet" min={0} max={13} value={attributes.flexbox[`cols-md`] || 0} onChange={(target) => set_flexbox(target, '')} />
-                        <PhenixNumber name={`cols-lg`} icon="pxi-desktop" min={0} max={13} value={attributes.flexbox[`cols-lg`] || 0} onChange={(target) => set_flexbox(target, '')} />
-                        <PhenixNumber name={`cols-xl`} icon="pxi-stretch-full-width" min={0} max={13} value={attributes.flexbox[`cols-xl`] || 0} onChange={(target) => set_flexbox(target, '')} />
-                    </li>
-                </PxDropDown>: null} 
-                {/*===> Dropdown Button <===*/}
-                {attributes.isFlexbox ? <PxDropDown title={__("Grid Options", "pds-blocks")} button={`bg-transparent fs-16 square pxi-columns divider-e border-alpha-25 h-100`} dropList="fs-14 w-min-280">
-                    <li key="layouts" className='pdt-15 pdx-15 lineheight-150'>
-                        <ScreensTabs
-                            sm={(screen) => <FlexboxSet attributes={attributes} mainSetter={set_flexbox}></FlexboxSet>}
-                            md={(screen) => <FlexboxSet screen={screen} attributes={attributes} mainSetter={set_flexbox} options={"grid-props, align"}></FlexboxSet>}
-                            lg={(screen) => <FlexboxSet screen={screen} attributes={attributes} mainSetter={set_flexbox} options={"grid-props, align"}></FlexboxSet>}
-                            xl={(screen) => <FlexboxSet screen={screen} attributes={attributes} mainSetter={set_flexbox} options={"grid-props, align"}></FlexboxSet>}
-                        />
-                    </li>
-                </PxDropDown>:null}
-                {/*===> Dropdown Button <===*/}
-                <PxDropDown title={__("Sizes Options", "pds-blocks")} button={`bg-transparent fs-16 square pxi-aspect-ratio divider-e border-alpha-25 h-100`} dropList="fs-14 w-min-320" >
-                    <li key="sizes" className='pdy-15 pdx-15 lineheight-150'>
-                        <ScreensTabs
-                            sm={(screen) => <SizesSet attributes={attributes} mainSetter={set_style} />}
-                            md={(screen) => <SizesSet screen={screen} attributes={attributes} mainSetter={set_style} />}
-                            lg={(screen) => <SizesSet screen={screen} attributes={attributes} mainSetter={set_style} />}
-                            xl={(screen) => <SizesSet screen={screen} attributes={attributes} mainSetter={set_style} />}
-                        />
-                    </li>
-                </PxDropDown>
-            </ToolbarGroup>
-        </BlockControls>
         {/*====> Controls Layout: own options → screens bar → per-screen panels (PB-385) <====*/}
         <InspectorControls key={`${uniqueKey}-inspector`}>
             {/*===> Users Query Options <===*/}
             <SectionBar label={__("Users Query Options", "pds-blocks")} />
-            <PanelBody className="pds-ui" title={__("Query", "pds-blocks")} initialOpen={true}>
+            <PanelBody className="pds-ui" title={__("Users Query", "pds-blocks")} initialOpen={true}>
                 <div className='row gpx-10'>
                     {/*===> User Roles <===*/}
                     <div className='col-12 mb-10'>
@@ -127,23 +91,18 @@ export default function Edit(props) {
                     <div className='col-12 mb-10'>
                         <PhenixNumber name="number" label={__("Max Items", "pds-blocks")} value={attributes.query?.number} onChange={set_query} />
                     </div>
-                    {/*===> Has Posts <===*/}
-                    <div className='col-12'>
-                        <OptionControl key={`has_published_posts-${attributes.query['has_published_posts']}`} name='has_published_posts' value="boolean" checked={attributes.query['has_published_posts'] || false} onChange={set_query} type='switch-checkbox' className='small'>{__("Has Posts", "pds-blocks")}</OptionControl>
+                    {/*===> Card Template <===*/}
+                    <div className='col-12 mb-15'>
+                        <SelectFromData label={__("Card Template", "pds-blocks")} name="template_part" options="template-parts" value={attributes.template_part} valueSetter={set_value} />
+                        <p className='fs-12 color-gray mt-5 mb-0'>{hasCardTemplate ? __("Each user is shown with this theme template part. Clear it to design the card with the User Template block.", "pds-blocks") : __("Design the card in the User Template block, or pick a theme template part.", "pds-blocks")}</p>
                     </div>
                 </div>
-            </PanelBody>
-            {/*===> Card Template <===*/}
-            <PanelBody className="pds-ui" title={__("Card", "pds-blocks")} initialOpen={true}>
-                <SelectFromData label={__("Card Template", "pds-blocks")} name="template_part" options="template-parts" value={attributes.template_part} valueSetter={set_value} />
-                <p className='fs-12 color-gray mt-5 mb-0'>{hasCardTemplate ? __("Each user is shown with this theme template part. Clear it to design the card with the User Template block.", "pds-blocks") : __("Design the card in the User Template block, or pick a theme template part.", "pds-blocks")}</p>
-            </PanelBody>
-            {/*===> Display: Grid and Slider modes <===*/}
-            <PanelBody className="pds-ui" title={__("Display", "pds-blocks")} initialOpen={true}>
-                <div className='flexbox flow-columns gpy-10'>
-                    <OptionControl key={`isFlexbox-${attributes.isFlexbox}`} name='isFlexbox' value="boolean" checked={attributes.isFlexbox || false} onChange={set_value} type='switch-checkbox' className='small'>{__("Grid Mode", "pds-blocks")}</OptionControl>
-                    <OptionControl key={`slider-${attributes.flexbox.slider}`} name='slider' value="boolean" checked={attributes.flexbox.slider || false} onChange={set_flexbox} type='switch-checkbox' className='small'>{__("Slider Mode", "pds-blocks")}</OptionControl>
-                </div>
+                {/*===> Has Posts, Grid and Slider modes <===*/}
+                <OptionChips items={[
+                    {name: "has_published_posts", value: "boolean", label: __("Has Posts", "pds-blocks"), checked: attributes.query['has_published_posts'] || false, onChange: set_query},
+                    {name: "isFlexbox", value: "boolean", label: __("Grid Mode", "pds-blocks"), checked: attributes.isFlexbox || false, onChange: set_value},
+                    {name: "slider", value: "boolean", label: __("Slider Mode", "pds-blocks"), checked: attributes.flexbox.slider || false, onChange: set_flexbox},
+                ]} />
             </PanelBody>
             {/*===> Slider Options <===*/}
             {attributes.flexbox.slider ? <PanelBody className="pds-ui" title={__("Slider", "pds-blocks")} initialOpen={true}>

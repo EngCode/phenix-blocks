@@ -51,18 +51,17 @@ The wrapper of the Phenix 12-column grid. Put **Grid Column** blocks inside it. 
 
 ## Editor options
 
-The sidebar follows the same order on every redesigned block (PB-378): the block's own options first, then one set of screen tabs, then the styling panels for the chosen screen, then **More panels**.
+The sidebar follows the same order on every redesigned block (PB-378): the block's own options first, then one set of screen tabs, then the styling panels for the chosen screen, then **More panels**. On/off options are small check chips, two per row. There is no panel with a single field: the HTML ID is the last field of the block's own panel, and a block's per-screen size (Media ratio, Button size) opens the **Sizes** panel.
 
 - **Grid Row Options** (not per screen):
-  - **Grid Row:** **Slider** (turn the row into a slider), **Enable Style** (shows Typography and Colors & Background), **Equal Columns** (hidden on a slider) and **Gap Y fix**.
-  - **General:** HTML ID.
+  - **Grid Row:** **Slider** (turn the row into a slider), **Enable Style** (shows Typography and Colors & Background), **Equal Columns** (hidden on a slider) and **Gap Y fix** as check chips, then **HTML ID**.
   - **Slider** (on a slider only): effect type, direction, steps, speed, duration, autoplay, arrows, pagination, isNavigation, center mode, free width and free height. **Advanced…** opens a dialog with the arrows and pagination button and wrapper classes (when those are on) and **Sync with**; **Apply** saves them, **Cancel** drops them.
 - **Styling · Per Screen:** the screen tabs (**Mobile** for the base, **Tablet** `md`, **Desktop** `lg`, **XL** `xl`) set which screen the panels below edit. A panel with a screen badge in its title follows the tabs.
   - **Layout:** **Columns** per screen with Equal Columns on, or **Slides per view** on a slider (`cols` and `cols-sm` on the Mobile tab); flexbox alignment, self align, gaps, and the flow options (reverse, stacked, nowrap, masonry).
   - **Sizes**, **Typography** (everything on Mobile; size and alignment on the other screens) and **Colors & Background** (with radius, display and marquee when they are on).
   - **Padding**, **Margin**, **Position**, **Border**, **Effects** and **Animations**, when they are on.
 - **More panels** (⋮ at the end): turns the optional panels on and off. It writes the same `style.support` values as the old **Style Properties** select, so saved markup does not change.
-- **Toolbar:** unchanged for now (**Columns Number** per screen and the option set drop-downs); whether to keep them is an open decision (PB-386).
+- **Toolbar:** none. Every option is in the sidebar (PB-386).
 
 The shared option sets (Sizes, Style, Typography, Animation, Padding, Margin, Position, Border, Effects) are described in [Blocks → Common options](/blocks/#common-options).
 

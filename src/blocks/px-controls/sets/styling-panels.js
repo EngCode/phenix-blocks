@@ -30,7 +30,7 @@ import BorderSet from './border';
 //===> Per-screen panels follow "screen" ("" is the base); the optional ones show when their style.support flag is on. <===//
 const StylingPanels = (props) => {
     //===> Properties <===//
-    const {attributes, setAttributes, screen, panels, hasStyle, stylesOptions, bgOnly, typographyExclude, moreOptions} = props;
+    const {attributes, setAttributes, screen, panels, hasStyle, stylesOptions, bgOnly, typographyExclude, moreOptions, sizesExtra} = props;
     const PhenixBlocks = window.PhenixBlocks;
     const list = panels || "sizes, typography, colors, padding, margin, position, border, effects, animations";
     const screenPoint = screen ? `-${screen}` : "";
@@ -46,7 +46,9 @@ const StylingPanels = (props) => {
     //===> Render <===//
     return <>
         {/*===> Sizes <===*/}
-        {isOn("sizes") ? <PanelBody className="pds-ui" title={screenTitle(__("Sizes", "pds-blocks"), screen)} initialOpen={false}>
+        {/*===> sizesExtra: the block's own per-screen size control (Media ratio, Button size), shown first and keeping the panel open <===*/}
+        {isOn("sizes") ? <PanelBody className="pds-ui" title={screenTitle(__("Sizes", "pds-blocks"), screen)} initialOpen={!!sizesExtra}>
+            {sizesExtra ? <div className='mb-15'>{sizesExtra}</div> : null}
             <SizesSet key={`sizes${screenPoint}`} screen={screen || undefined} attributes={attributes} mainSetter={set_style} />
         </PanelBody> : null}
         {/*===> Typography: everything on the base screen, size and alignment per screen <===*/}

@@ -43,7 +43,7 @@ const ScreensBar = (props) => {
                 })}
             </div>
             {/*===> Note <===*/}
-            <p className="pds-screens-note">{sprintf(__("Editing: %s. Panels with a screen badge follow this.", "pds-blocks"), current.note)}</p>
+            <p className="pds-screens-note">{sprintf(__("Editing: %s", "pds-blocks"), current.note)}</p>
         </div>
     );
 };

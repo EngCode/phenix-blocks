@@ -53,9 +53,9 @@ A single icon, from the site's icon font or an uploaded image, always centred in
 ## Editor options
 
 - **Sidebar** (same order as every redesigned block, see [Grid Row](/blocks/grid-row#editor-options)):
-  - **Icon Options:** **Icon** (**Icon Type**: FontAwesome or Icon Image; the icon picker and "Large icon", or **Upload Icon** and "Free Width" for images; **Box Size**, the width and height in pixels; **Link**), and **Link** when it is on (the address and "Open in New Tab").
+  - **Icon Options:** **Icon** (**Icon Type** and **Box Size**, the width and height in pixels, side by side; the icon picker, or **Upload Icon** for images; "Large icon", or "Free Width" for images; **Link**), and **Link** when it is on (the address and "Open in New Tab").
   - **Styling · Per Screen:** the screen tabs, then Typography (everything on Mobile; size and alignment per screen), Colors & Background, and the panels turned on in **More panels** (Padding, Margin, Position, Border, Effects, Animations). There is no Sizes panel: **Box Size** sets the size.
-- **Toolbar:** unchanged for now: type, **Change Icon**, **URL Options** / **Convert to Link**, and the option set drop-downs (PB-386).
+- **Toolbar:** the link only: **Convert to Link**, or **URL Options** (address, Open in New Tab, Disable URL Link) when it is a link. Every other option is in the sidebar (PB-386).
 - The icon picker lists the icons of the font chosen in **Design System → Fonts → Icons Font** (UI Icons or Font Awesome 5/6/7).
 
 The shared option sets (Sizes, Style, Typography, Animation, Padding, Margin, Position, Border, Effects) are described in [Blocks → Common options](/blocks/#common-options).

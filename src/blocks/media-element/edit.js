@@ -1,6 +1,6 @@
 //====> WP Modules <====//
 import {__} from '@wordpress/i18n';
-import {useEffect} from '@wordpress/element';
+import {useEffect, useState} from '@wordpress/element';
 import {PanelBody, TextControl, ToolbarGroup} from '@wordpress/components';
 import {MediaUpload, BlockControls, InspectorControls, useBlockProps, InnerBlocks, __experimentalLinkControlSearchInput as LinkControlSearchInput} from '@wordpress/block-editor';
 
@@ -14,6 +14,8 @@ import PhenixInput from '../px-controls/input';
 import MediaUploader from '../px-controls/uploader';
 import OptionControl from '../px-controls/switch';
 import SuggestionsUrl from "../px-controls/dynamic-url";
+import SectionBar from '../px-controls/section-bar';
+import ScreensBar, {screenTitle} from '../px-controls/screens-bar';
 
 //====> Phenix Options Sets <=====//
 import SizesSet from '../px-controls/sets/sizes';
@@ -24,6 +26,7 @@ import TypographySet from '../px-controls/sets/typography';
 import EffectsSet from '../px-controls/sets/effects';
 import BorderSet from '../px-controls/sets/border';
 import AnimationsSet from '../px-controls/sets/animations';
+import StylingPanels from '../px-controls/sets/styling-panels';
 
 //====> Edit Mode <====//
 export default function Edit({ attributes, setAttributes }) {
@@ -40,6 +43,11 @@ export default function Edit({ attributes, setAttributes }) {
     const set_source = value => PhenixBlocks.setObject(`${value.url}`, "", "setting", "src", attributes, setAttributes);
     const set_cover = value => PhenixBlocks.setObject(`${value.url}`, "", "setting", "cover", attributes, setAttributes);
     const set_typography = (target, screen) => PhenixBlocks.setObject(target, screen, "typography", false, attributes, setAttributes);
+
+    //===> Sidebar State: the screen the per-screen panels edit <===//
+    const [screen, setScreen] = useState("");
+    const sizeKey = screen ? `size-${screen}` : "size";
+    const hasUploader = !attributes.setting.type || attributes.setting.type === "image" || attributes.setting.embed === "video" || attributes.setting.type === "3d-viewer" || attributes.setting.type === "embed" && !attributes.setting.embed;
 
     //===> View Script <===//
     useEffect(() => PhenixBlocks.viewScript());
@@ -132,7 +140,7 @@ export default function Edit({ attributes, setAttributes }) {
                 {/*===> Link Input <===*/}
                 {attributes.style.isLink ? <PxDropDown title={__("URL Options", "pds-blocks")} button={`bg-transparent fs-16 square pxi-link color-success divider-e border-alpha-25 h-100`} dropList="fs-14 w-min-260" dataPosition={`bottom, end`}>
                     <li key="link" className='pdx-15 pdt-10 pdb-0 mb-0'>
-                        <LinkControlSearchInput key={`url`} name="url" placeholder={__("URL or Page Name", "pds-blocks")} onChange={set_url} value={attributes.url} allowDirectEntry={false} withURLSuggestion={false} withCreateSuggestion={false} renderSuggestions={(props) => SuggestionsUrl(props)} />
+                        <LinkControlSearchInput key={`url`} name="url" placeholder={__("URL or Page Name", "pds-blocks")} onChange={set_url} value={attributes.url === "#none" ? "" : attributes.url} allowDirectEntry={false} withURLSuggestion={false} withCreateSuggestion={false} renderSuggestions={(props) => SuggestionsUrl(props)} />
                         {/*===> Option Control <===*/}
                         <OptionControl key={`inNewTab`} name={`inNewTab`} value={`boolean`} checked={attributes.style.inNewTab} onChange={set_style} type='checkbox' className='tiny me-15'>
                             <span className='pxi-check radius-circle'>{__("Open in New Tab", "pds-blocks")}</span>
@@ -272,13 +280,70 @@ export default function Edit({ attributes, setAttributes }) {
                 :null}
             </ToolbarGroup>
         </BlockControls>
-        {/*====> Controls Layout <====*/}
-        <InspectorControls>
-            {/*===> Widget Panel <===*/}
-            <PanelBody className="pds-ui" title="General Settings" initialOpen={true}>
-                {/*===> Styles Options <===*/}
-                <StylesSet key={`styles`} attributes={attributes} setAttributes={setAttributes} objectSetter={PhenixBlocks.setObject} mainSetter={set_style} colorSetter={set_typography} options="support" />
+        {/*====> Controls Layout: own options → screens bar → per-screen styling → More panels (PB-401) <====*/}
+        <InspectorControls key={`${uniqueKey}-inspector`}>
+            {/*===> Media Options <===*/}
+            <SectionBar label={__("Media Options", "pds-blocks")} />
+            <PanelBody className="pds-ui" title={__("Media", "pds-blocks")} initialOpen={true}>
+                {/*===> Media Type <===*/}
+                <div className='mb-15'>
+                    <PhenixSelect key={`type-${attributes.setting.type}`} name="type" label={__("Type", "pds-blocks")} placeholder={__("Image", "pds-blocks")} value={attributes.setting.type} onChange={set_setting} options={PhenixBlocks.dataLists.media_options.types} />
+                </div>
+                {/*===> Embed Source <===*/}
+                {attributes.setting.type === "embed" ? <div className='mb-15'>
+                    <PhenixSelect key={`embed-${attributes.setting.embed}`} name="embed" label={__("Embed Source", "pds-blocks")} placeholder={__("Video", "pds-blocks")} value={attributes.setting.embed} onChange={set_setting} options={PhenixBlocks.dataLists.media_options.embeds} />
+                </div> : null}
+                {/*===> Media Source: an upload for files, an address for embeds <===*/}
+                <div className='mb-15'>{hasUploader ? <>
+                    <MediaUploader key={`src-uploader`} label={__("Upload File", "pds-blocks")} value={attributes.setting?.src} setValue={set_source}></MediaUploader>
+                    {attributes.setting.embed === "video" ? <MediaUploader key="upload-cover-file" label={__("Cover File", "pds-blocks")} size="small mt-15" value={attributes.setting.cover} setValue={set_cover}></MediaUploader> : null}
+                </> : <PhenixInput key={`src-${attributes.setting.type}`} name="src" label={__("Source URL", "pds-blocks")} value={attributes.setting.src} onChange={set_setting} />}</div>
+                {/*===> Switches <===*/}
+                <div className='flexbox flow-columns gpy-10'>
+                    <OptionControl key={`lazyloading-${attributes.setting.lazyloading}`} name='lazyloading' value="true" checked={attributes.setting.lazyloading || false} onChange={set_setting} type='switch-checkbox' className='small'>{__("Lazy Loading", "pds-blocks")}</OptionControl>
+                    <OptionControl key={`inner-blocks-${attributes.style['inner-blocks']}`} name='inner-blocks' value="boolean" checked={attributes.style['inner-blocks'] || false} onChange={set_style} type='switch-checkbox' className='small'>{__("Content over the Media", "pds-blocks")}</OptionControl>
+                    {attributes.setting.type === 'embed' ? <>
+                        <OptionControl key={`controls-${attributes.setting.controls}`} name='controls' value="true" checked={attributes.setting.controls || false} onChange={set_setting} type='switch-checkbox' className='small'>{__("Controls", "pds-blocks")}</OptionControl>
+                        <OptionControl key={`autoplay-${attributes.setting.autoplay}`} name='autoplay' value="true" checked={attributes.setting.autoplay || false} onChange={set_setting} type='switch-checkbox' className='small'>{__("Autoplay", "pds-blocks")}</OptionControl>
+                        <OptionControl key={`loop-${attributes.setting.loop}`} name='loop' value="true" checked={attributes.setting.loop || false} onChange={set_setting} type='switch-checkbox' className='small'>{__("Video Loop", "pds-blocks")}</OptionControl>
+                        <OptionControl key={`muted-${attributes.setting.muted}`} name='muted' value="true" checked={attributes.setting.muted || false} onChange={set_setting} type='switch-checkbox' className='small'>{__("Muted Audio", "pds-blocks")}</OptionControl>
+                    </> : null}
+                    <OptionControl key={`isLink-${attributes.style.isLink}`} name='isLink' value="boolean" checked={attributes.style.isLink || false} onChange={set_style} type='switch-checkbox' className='small'>{__("Link", "pds-blocks")}</OptionControl>
+                    <OptionControl key={`isLightBox-${attributes.isLightBox}`} name='isLightBox' value="boolean" checked={attributes.isLightBox || false} onChange={set_value} type='switch-checkbox' className='small'>{__("Lightbox", "pds-blocks")}</OptionControl>
+                    <OptionControl key={`hasIcon-${attributes.style.hasIcon}`} name='hasIcon' value="boolean" checked={attributes.style.hasIcon || false} onChange={set_style} type='switch-checkbox' className='small'>{__("Icon", "pds-blocks")}</OptionControl>
+                </div>
             </PanelBody>
+            {/*===> Link Options <===*/}
+            {attributes.style.isLink ? <PanelBody className="pds-ui" title={__("Link", "pds-blocks")} initialOpen={true}>
+                <LinkControlSearchInput key={`url-${uniqueKey}`} name="url" placeholder={__("URL or Page Name", "pds-blocks")} onChange={set_url} value={attributes.url === "#none" ? "" : attributes.url} allowDirectEntry={false} withURLSuggestion={false} withCreateSuggestion={false} renderSuggestions={(props) => SuggestionsUrl(props)} />
+                <OptionControl key={`inNewTab-${attributes.style.inNewTab}`} name='inNewTab' value="boolean" checked={attributes.style.inNewTab || false} onChange={set_style} type='switch-checkbox' className='small mt-10'>{__("Open in New Tab", "pds-blocks")}</OptionControl>
+            </PanelBody> : null}
+            {/*===> Lightbox Options <===*/}
+            {attributes.isLightBox ? <PanelBody className="pds-ui" title={__("Lightbox", "pds-blocks")} initialOpen={true}>
+                <div className='mb-15'>
+                    <PhenixSelect key={`lightbox-type-${attributes.lightbox_type}`} name="lightbox_type" label={__("Source Type", "pds-blocks")} placeholder={__("Source Type", "pds-blocks")} value={attributes.lightbox_type} onChange={set_value} options={PhenixBlocks.dataLists.lightbox.types} />
+                </div>
+                <div className='mb-10'>{attributes.lightbox_src ?
+                    <MediaUploader key={`lightbox-src`} label={__("Upload Source", "pds-blocks")} type={attributes.lightbox_type} value={attributes.url} setValue={(file => {setAttributes({url: file.url})})}></MediaUploader>
+                    :
+                    <TextControl key={`lightbox-src-input`} label={__("Source URL", "pds-blocks")} value={attributes.url === "#none" ? "" : attributes.url} onChange={set_url}/>
+                }</div>
+                <OptionControl key={`lightbox_src-${attributes.lightbox_src}`} name='lightbox_src' value="boolean" checked={attributes.lightbox_src || false} onChange={set_value} type='switch-checkbox' className='small'>{__("Upload Source", "pds-blocks")}</OptionControl>
+            </PanelBody> : null}
+            {/*===> Icon Options <===*/}
+            {attributes.style.hasIcon ? <PanelBody className="pds-ui" title={__("Icon", "pds-blocks")} initialOpen={true}>
+                <PhenixIcons key={`icon-${uniqueKey}`} value={attributes.style?.icon || "fas fa-icons"} onChange={set_icon} />
+                <OptionControl key={`icon-large-${attributes.style['icon-large']}`} name='icon-large' value="icon-lg" checked={attributes.style['icon-large'] || false} onChange={set_style} type='switch-checkbox' className='small mt-10'>{__("Large icon", "pds-blocks")}</OptionControl>
+            </PanelBody> : null}
+
+            {/*===> Styling per Screen: Ratio, Sizes, Typography, Colors, Spacing, Position, Border, Effects, Animations and More Panels <===*/}
+            <SectionBar label={__("Styling · Per Screen", "pds-blocks")} />
+            <ScreensBar value={screen} onChange={setScreen} />
+            {/*===> Ratio Size: the base value and one per screen <===*/}
+            <PanelBody className="pds-ui" title={screenTitle(__("Ratio Size", "pds-blocks"), screen)} initialOpen={true}>
+                <PhenixSelect key={`ratio-${sizeKey}-${attributes.setting[sizeKey]}`} name={sizeKey} label={__("Ratio Size", "pds-blocks")} placeholder={__("Default", "pds-blocks")} value={attributes.setting[sizeKey]} onChange={set_setting} options={PhenixBlocks.dataLists.media_options.size} />
+            </PanelBody>
+            <StylingPanels attributes={attributes} setAttributes={setAttributes} screen={screen} panels="sizes, typography, colors, margin, position, border, effects, animations" stylesOptions="text-colors" moreOptions={PhenixBlocks.dataLists.styles.support_options.filter(option => option.value !== 'enable-padding')} />
         </InspectorControls>
         {/*===> Modal Component <===*/}
         {attributes.preview ?  <img src={PreviewImage} alt="" className='fluid' /> : 

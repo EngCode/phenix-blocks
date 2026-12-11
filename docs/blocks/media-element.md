@@ -56,13 +56,10 @@ Images, videos, embeds (YouTube, Vimeo, others), iframes and 3D models in a resp
 
 ## Editor options
 
-- **Toolbar:**
-  - **Type** (Image, Video, iFrame, 3D Viewer) and **Ratio Size** (R-1x1 … R-21x9, R-None, Other).
-  - For video: **Embed Source** (file, YouTube, Vimeo, others) and **Media Source**.
-  - **Media Settings:** lazy loading, inner blocks (content over the media), controls, autoplay, loop and muted for videos.
-  - **URL Options** / **Convert to Link**, **Lightbox Options** / **View Source in Lightbox**, **Add Icon**.
-  - The shared option sets (no padding set).
-- **Sidebar:** the Style set.
+- **Sidebar** (same order as every redesigned block, see [Grid Row](/blocks/grid-row#editor-options)):
+  - **Media Options:** **Media** (**Type**: Image, Video, iFrame, 3D Viewer; **Embed Source** for video; the source: **Upload File** for images, video files and 3D models, with a **Cover File** for video files, or **Source URL** for embeds; **Lazy Loading**; **Content over the Media** (inner blocks); **Controls**, **Autoplay**, **Video Loop** and **Muted Audio** for videos; **Link**; **Lightbox**; **Icon**), **Link** when it is on (the address and "Open in New Tab"), **Lightbox** when it is on (**Source Type**, the source address or an upload, and **Upload Source**), and **Icon** when it is on (the icon and "Large icon").
+  - **Styling · Per Screen:** the screen tabs, then **Ratio Size** (R-1x1 … R-21x9, R-None; one value per screen), Sizes, Typography (everything on Mobile; size and alignment per screen), Colors & Background (text colors), and the panels turned on in **More panels** (Margin, Position, Border, Effects, Animations; there is no padding).
+- **Toolbar:** unchanged for now: Type, Ratio Size, Media Source, Media Settings, URL and Lightbox options, Add Icon, and the option set drop-downs (PB-386).
 - **3D Viewer** needs the separate 3D add-on: without it, the viewer does nothing and loads nothing.
 
 The shared option sets (Sizes, Style, Typography, Animation, Padding, Margin, Position, Border, Effects) are described in [Blocks → Common options](/blocks/#common-options).

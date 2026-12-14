@@ -55,6 +55,9 @@ export default function Edit({ attributes, setAttributes }) {
     useEffect(() => PhenixBlocks.viewScript());
 
     //===> Get Block Properties <===//
+    //===> A bound image (phenix/data): the editor shows the field's value in place of the saved source (PB-500) <===//
+    const boundSrc = attributes.metadata?.bindings?.src && attributes.src ? attributes.src : '';
+
     const renderProps = OptionsRenderer({attributes: attributes, blockProps: useBlockProps()});
     const blockProps = renderProps.blockProps;
     const uniqueKey = blockProps.id;
@@ -166,7 +169,7 @@ export default function Edit({ attributes, setAttributes }) {
 
         <div {...blockProps}>
             {/*===> Image Type <===*/}
-            {attributes.setting.type === "image" || !attributes.setting.type ? <img src={attributes.setting.src || blockProps['data-src']} className="px-media-img" /> : null}
+            {attributes.setting.type === "image" || !attributes.setting.type ? <img src={boundSrc || attributes.setting.src || blockProps['data-src']} className="px-media-img" /> : null}
             {/*===> Inner Content <===*/}
             {attributes.style['inner-blocks'] === true ? <InnerBlocks template={[
                 ['phenix/group', {

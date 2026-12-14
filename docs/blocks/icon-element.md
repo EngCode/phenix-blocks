@@ -60,6 +60,8 @@ A single icon, from the site's icon font or an uploaded image, always centred in
 
 The shared option sets (Sizes, Style, Typography, Animation, Padding, Margin, Position, Border, Effects) are described in [Blocks → Common options](/blocks/#common-options).
 
+**Dynamic values**: its icon can be bound to a post, user or term field (`phenix/data`). See [Dynamic Values](/editor/block-options/dynamic-values).
+
 ## Output
 
 A static `<i>` (or `<a>` as a link) with `tx-align-center inline-block` and the icon classes; image icons use the uploaded file.

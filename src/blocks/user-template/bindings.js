@@ -7,7 +7,7 @@
 //====> WP Modules <====//
 import {__} from '@wordpress/i18n';
 import {store as coreStore} from '@wordpress/core-data';
-import {registerBlockBindingsSource} from '@wordpress/blocks';
+import {registerBlockBindingsSource, getBlockBindingsSource} from '@wordpress/blocks';
 
 //===> Fields: key, label and the value from a REST user record (view context) <===//
 export const USER_FIELDS = [
@@ -21,8 +21,8 @@ export const USER_FIELDS = [
     {key: 'posts_count', label: __('Posts Count', 'pds-blocks')},
 ];
 
-//===> Register the Source (WordPress 6.7+) <===//
-if (typeof registerBlockBindingsSource === 'function') {
+//===> Register the Source (WordPress 6.7+), once: other blocks import USER_FIELDS from here <===//
+if (typeof registerBlockBindingsSource === 'function' && !getBlockBindingsSource?.('phenix/user-data')?.getValues) {
     registerBlockBindingsSource({
         name: 'phenix/user-data',
         label: __('User Data', 'pds-blocks'),

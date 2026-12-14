@@ -61,6 +61,8 @@ Headlines, paragraphs, inline text and lists, with the full typography and colou
 
 The shared option sets (Sizes, Style, Typography, Animation, Padding, Margin, Position, Border, Effects) are described in [Blocks → Common options](/blocks/#common-options).
 
+**Dynamic values**: its text can be bound to a post, user or term field (`phenix/data`). See [Dynamic Values](/editor/block-options/dynamic-values).
+
 ## Output
 
 A static block. Headlines without a valid heading tag fall back to `<h2>`; "Span" renders a `<span>`; "List Custom" adds `reset-list` (no bullets). With Convert to Link on, the text is wrapped in a link.

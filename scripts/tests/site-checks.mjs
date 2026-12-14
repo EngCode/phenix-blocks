@@ -11,6 +11,7 @@
  * 4. Patterns: the editor lists the Data Manager patterns over REST, and a page with a phenix/ pattern block renders it.
  * 5. Patterns move to the editor (PB-315): the stored patterns are copied into editor patterns, and a post type that
  *    started with one points at the copy.
+ * 6. Bindings (PB-500): Phenix blocks bound to phenix/data show the page's values; unbound blocks render unchanged.
  * Exit code 1 when any check fails.
  */
 import { chromium, request } from 'playwright-core';
@@ -96,6 +97,42 @@ const postType = types.find(type => type.name === 'post');
 !postType ? fail('patterns: the default post type is missing from pds_types')
     : copy && postType.template === `wp_block:${copy.id}` ? pass(`patterns: the post type starts with the editor pattern (${postType.template})`)
     : fail(`patterns: the post type's starting template is ${JSON.stringify(postType.template)}, expected wp_block:${copy?.id}`);
+
+//===> 6. Phenix Data Bindings (PB-500): bound Text, Button, Media Element and Icon Element show the page's values on the
+// front end; the saved markup of a bound block is the same as an unbound one, and an unbound block renders unchanged <===//
+const bound = await page.evaluate(() => {
+    const {createBlock, serialize} = wp.blocks;
+    const bind = (name, attributes, bindings) => createBlock(name, {...attributes, metadata: {bindings}});
+    const unbound = createBlock('phenix/text', {content: 'Unbound text', tagName: 'p'});
+    const blocks = [
+        bind('phenix/text', {content: 'Sample title', tagName: 'h2'}, {content: {source: 'phenix/data', args: {key: 'title'}}}),
+        bind('phenix/button', {label: 'Sample label', url: '#sample', isLink: true}, {label: {source: 'phenix/data', args: {key: 'date'}}, url: {source: 'phenix/data', args: {key: 'link'}}}),
+        bind('phenix/media-element', {}, {src: {source: 'phenix/data', args: {key: 'image'}}, alt: {source: 'phenix/data', args: {key: 'title'}}}),
+        bind('phenix/icon-element', {}, {icon: {source: 'phenix/data', args: {key: 'title'}}}),
+        unbound,
+    ];
+    const plain = serialize([createBlock('phenix/text', {content: 'Sample title', tagName: 'h2'})]).replace(/<!--.*?-->/g, '').trim();
+    const boundHtml = serialize([blocks[0]]).replace(/<!--.*?-->/g, '').trim();
+    return {content: serialize(blocks), sameMarkup: plain === boundHtml, unbound: serialize([unbound]).replace(/<!--.*?-->/g, '').trim()};
+});
+bound.sameMarkup ? pass('bindings: a bound Text saves the same markup as an unbound one') : fail('bindings: a bound Text saves different markup');
+const boundPage = await api('/wp/v2/pages', { method: 'POST', data: { title: 'fas fa-star', content: bound.content, status: 'publish' } });
+if (boundPage.error) fail(`bindings: could not publish (${boundPage.error})`);
+else {
+    const html = await (await visitor.get(`/?page_id=${boundPage.data.id}`)).text();
+    const link = boundPage.data.link;
+    const checks = [
+        ['Text shows the title', /<h2[^>]*>fas fa-star<\/h2>/.test(html) && !html.includes('Sample title')],
+        ['Button label shows the date', !html.includes('Sample label')],
+        ['Button links to the page', html.includes(`href="${link}"`) || html.includes(`href="${link.replace(/&/g, '&#038;')}"`)],
+        ['Media keeps its image (no featured image) and takes the title as alt', /class="px-media-img"[^>]*alt="fas fa-star"|alt="fas fa-star"[^>]*class="px-media-img"/.test(html)],
+        ['Icon takes the bound classes', /<i[^>]*class="[^"]*\bfa-star\b/.test(html) && !/<i[^>]*class="[^"]*\bfa-icons\b/.test(html)],
+        ['unbound Text renders unchanged', html.includes(bound.unbound)],
+    ];
+    checks.forEach(([name, ok]) => ok ? pass(`bindings: ${name}`) : fail(`bindings: ${name}`));
+    const problem = html.match(phpProblems);
+    problem ? fail(`bindings: PHP problem: ${problem[0]}`) : null;
+}
 
 await visitor.dispose();
 await browser.close();

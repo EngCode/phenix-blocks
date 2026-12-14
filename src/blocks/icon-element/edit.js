@@ -53,7 +53,11 @@ export default function Edit({ attributes, setAttributes }) {
     const [screen, setScreen] = useState("");
 
     //===> Get Block Properties <===//
-    const renderProps = OptionsRenderer({attributes: attributes, blockProps: useBlockProps()});
+    //===> A bound icon (phenix/data): the editor shows the field's value in place of the saved icon (PB-500) <===//
+    const boundIcon = attributes.metadata?.bindings?.icon && attributes.icon ? attributes.icon : '';
+    const renderAttributes = boundIcon ? {...attributes, style: {...attributes.style, icon: boundIcon}} : attributes;
+
+    const renderProps = OptionsRenderer({attributes: renderAttributes, blockProps: useBlockProps()});
     const blockProps = renderProps.blockProps;
     const uniqueKey = blockProps.id;
     let iconURl = "https://placehold.co/50x50.webp";
@@ -139,7 +143,7 @@ export default function Edit({ attributes, setAttributes }) {
         {/*===> Modal Component <===*/}
         {attributes.preview ?  <img src={PreviewImage} alt="" className='fluid' /> :
             <i {...cleanProps} key={`${uniqueKey}`} style={iconStyle}>
-                {attributes.type === "custom" ? <img alt="icon" className='fluid' src={attributes.style.icon?.includes("http") ? attributes.style.icon : iconURl} />
+                {attributes.type === "custom" ? <img alt="icon" className='fluid' src={(boundIcon || attributes.style.icon)?.includes("http") ? (boundIcon || attributes.style.icon) : iconURl} />
             : null}</i>
         }
     </>);

@@ -30,7 +30,7 @@ title: "Button"
 | `inNewTab` | boolean | `false` |
 | `iconLabel` | boolean | `false` |
 | `iconEnd` | boolean | `false` |
-| `label` | html | `"Button"` |
+| `label` | string | `"Button"` |
 | `url` | string | `"#none"` |
 | `type` | string | `"btn"` |
 | `icon` | string | `"far fa-icons"` |
@@ -75,6 +75,8 @@ Buttons and links: a normal button, an icon button or a square icon-only button.
 - **Toolbar:** the link (**Convert to Link**, or **URL Options** (address, Open in New Tab, Disable URL Link) when it is a link) and shortcuts to **Sizes**, **Typography** and **Colors & Background** (each with its own screen tabs, the same options as the sidebar panels). Every other option is in the sidebar (PB-386, PB-500).
 
 The shared option sets (Sizes, Style, Typography, Animation, Padding, Margin, Position, Border, Effects) are described in [Blocks → Common options](/blocks/#common-options).
+
+**Dynamic values**: its label and link can be bound to a post, user or term field (`phenix/data`). See [Dynamic Values](/editor/block-options/dynamic-values).
 
 ## Output
 

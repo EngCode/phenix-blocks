@@ -58,7 +58,7 @@ return array(
 				'default' => false
 			),
 			'label' => array(
-				'type' => 'html',
+				'type' => 'string',
 				'default' => 'Button'
 			),
 			'url' => array(

@@ -8,6 +8,7 @@
 //===> Block Data <===//
 import Edit from './edit';
 import metadata from './block.json';
+import '../px-controls/data-binding';
 import {legacyDeprecations, releaseDeprecations} from '../pds-deprecations';
 import {button as releasedSaves} from '../legacy-saves';
 

@@ -55,7 +55,7 @@
 		},
 
 		"label": {
-			"type": "html",
+			"type": "string",
 			"default": "Button"
 		},
 

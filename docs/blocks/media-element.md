@@ -64,6 +64,8 @@ Images, videos, embeds (YouTube, Vimeo, others), iframes and 3D models in a resp
 
 The shared option sets (Sizes, Style, Typography, Animation, Padding, Margin, Position, Border, Effects) are described in [Blocks → Common options](/blocks/#common-options).
 
+**Dynamic values**: its image address and alt text can be bound to a post, user or term field (`phenix/data`). See [Dynamic Values](/editor/block-options/dynamic-values).
+
 ## Output
 
 A static `<div class="px-media …">`, or `<a href>` as a link or lightbox trigger. On the front end, images from the media library get `width`, `height`, `srcset` and lazy loading from WordPress.

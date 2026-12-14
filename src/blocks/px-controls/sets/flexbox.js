@@ -49,17 +49,18 @@ export default class FlexboxSet extends Component {
                     </div>
                 </>: null}
                 {/*===> Group <===*/}
-                <div className='col-12 row gpx-10 pdt-5 mb-15'>
+                {/*===> A nested .row had other gutters than the panel, so the two fields sat off the grid (PB-500) <===*/}
+                <div className='col-12'><div className='pds-field-pair'>
                     {/*===> Column <===*/}
-                    <div className='col-6'>
+                    <div>
                         <PhenixNumber label={__("Gap-Y Space", "pds-blocks")} key={`gpy${screenPoint}`} name={`gpy${screenPoint}`} onChange={mainSetter} value={attributes.flexbox[`gpy${screenPoint}`] || 0} min={0} max={70} steps={10} />
                     </div>
                     {/*===> Column <===*/}
-                    <div className='col-6'>
+                    <div>
                         <PhenixNumber label={__("Gap-X Space", "pds-blocks")} key={`gpx${screenPoint}`} name={`gpx${screenPoint}`} onChange={mainSetter} value={attributes.flexbox[`gpx${screenPoint}`] || 0} min={0} max={70} steps={10} />
                     </div>
                     {/*===> // Column <===*/}
-                </div>
+                </div></div>
                 {/*===> Column <===*/}
                 <div className='col-12'>
                     {/*===> Flow Options: check chips (PB-500); same names and values as before <===*/}

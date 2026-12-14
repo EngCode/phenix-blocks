@@ -120,9 +120,9 @@ export default function Edit(props) {
             {/*===> Layout: columns or slides per view, then the grid options <===*/}
             {isSlider || attributes.flexbox?.equals || attributes.isFlexbox ? <PanelBody className="pds-ui" title={screenTitle(__("Layout", "pds-blocks"), screen)} initialOpen={true}>
                 <div key={`layout${screenPoint}`}>
-                    {isSlider || attributes.flexbox?.equals ? <div className='row gpx-10 mb-15'>
-                        {(screen ? [`cols-${screen}`] : ["cols", "cols-sm"]).map(name => <div className={screen ? 'col-12' : 'col-6'} key={name}>
-                            <PhenixNumber name={name} label={`${isSlider ? __("Slides per view", "pds-blocks") : __("Columns", "pds-blocks")} (${name})`} min={0} max={13} value={attributes.flexbox[name] || 0} onChange={(target) => set_flexbox(target)} />
+                    {isSlider || attributes.flexbox?.equals ? <div className={screen ? 'mb-15' : 'pds-field-pair'}>
+                        {(screen ? [`cols-${screen}`] : ["cols", "cols-sm"]).map(name => <div key={name}>
+                            <PhenixNumber name={name} label={`${isSlider ? __("Slides per view", "pds-blocks") : __("Columns", "pds-blocks")}${name === "cols" ? "" : ` (${name.replace("cols-", "")})`}`} min={0} max={13} value={attributes.flexbox[name] || 0} onChange={(target) => set_flexbox(target)} />
                         </div>)}
                     </div> : null}
                     {attributes.isFlexbox ? (screen ? <FlexboxSet screen={screen} attributes={attributes} mainSetter={set_flexbox} options={"grid-props, align"} />

@@ -9,7 +9,7 @@ The CSS framework source is `src/sass/`. `npm run build:sass` compiles every ent
 | `phenix.scss` | `phenix.css` | front end, editor canvas | Root variables, reset, grid, `_theme.scss`, WordPress and Splide integration, components (breadcrumb, buttons, dropdown, navbar, tables, tabs, slider), forms |
 | `phenix-utils.scss` | `phenix-utils.css` | front end, editor canvas | Utilities: main, position, typography, sizes, margin, padding, colours, borders, visibility, plugins, effects |
 | `pds-editor-canvas.scss` | `pds-editor-canvas.css` | editor canvas only | Block outlines, empty-area hints, preview fixes (`src/sass/admin/_canvas.scss`) |
-| `admin.scss` | `admin.css` | editor shell only | Sidebar, block list and Phenix block panel fixes (`src/sass/admin/_side-panel.scss`, `_blocks-list`, `_phenix-blocks`) |
+| `admin.scss` | `admin.css` | editor shell only | Sidebar, block list and Phenix block panel fixes (`src/sass/admin/_side-panel.scss`, `_blocks-list`, `_phenix-blocks`). It no longer restyles WordPress components (inputs, selects, toggles, button groups, labels) with `!important`: core panels keep the WordPress look, and the Phenix sidebar sizes are set in `_sidebar-layout` (PB-500) |
 | `pds-admin.scss` | `pds-admin.css` | editor shell, plugin admin pages, custom-field screens | WordPress admin tokens (`src/sass/admin/_tokens.scss`), helpers, the `.pxi-*` option icons, custom fields, admin page shell |
 | `pds-phenix-ui.scss` | `pds-phenix-ui.css` | the same | The Phenix partials nested under `.pds-ui`: grid, buttons, dropdown, tabs, form controls, uploader, utilities, and an element reset at zero specificity |
 

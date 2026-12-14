@@ -205,6 +205,7 @@
 .pds-ui .pds-field-pair {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: end;
     gap: var(--pds-space-2);
     margin-bottom: var(--pds-space-3);
     > * {min-width: 0;}
@@ -222,6 +223,10 @@
 //===> Labels in block sidebar panels: no uppercase (it takes more room), one size (PB-500) <===//
 .pds-ui.components-panel__body {
     .tx-uppercase, .tx-UpperCase, .components-base-control__label, .components-input-control__label, .components-truncate {text-transform: none;}
+    .components-base-control__label, .components-input-control__label {font-size: var(--pds-font-size-sm); font-weight: 500;}
+
+    //===> One control height: the Phenix small fields (36px) next to WordPress fields and inputs (40px) looked uneven <===//
+    .form-control.small {--height: 40px;}
 }
 
 //===> A small title above a group of chips (Flow options) <===//

@@ -128,6 +128,39 @@ return array(
 		'textdomain' => 'pds-blocks',
 		'editorScript' => 'file:./index.js'
 	),
+	'card' => array(
+		'apiVersion' => 3,
+		'name' => 'phenix/card',
+		'version' => '1.0.0',
+		'title' => 'Card',
+		'category' => 'phenix-blocks',
+		'description' => 'The card of a query block, repeated for each item (each user in Users Query). Bind its blocks to Phenix Data to show the item\'s fields. Outside a query block it shows the current post.',
+		'usesContext' => array(
+			'phenix/usersQuery',
+			'phenix/usersTemplatePart',
+			'postId',
+			'postType'
+		),
+		'supports' => array(
+			'html' => false,
+			'reusable' => false,
+			'renaming' => true,
+			'__experimentalMetadata' => true,
+			'interactivity' => array(
+				'clientNavigation' => true
+			)
+		),
+		'attributes' => array(
+			'metadata' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			)
+		),
+		'textdomain' => 'pds-blocks',
+		'editorScript' => 'file:./index.js'
+	),
 	'container' => array(
 		'apiVersion' => 3,
 		'name' => 'phenix/container',
@@ -1503,13 +1536,14 @@ return array(
 		'parent' => array(
 			'phenix/users-query'
 		),
-		'description' => 'The card shown for each user of a Users Query. Bind blocks to User Data to show the user\'s name, avatar, bio or links.',
+		'description' => 'The card of Users Query blocks saved before the Card block. Change it to a Card from the block toolbar.',
 		'usesContext' => array(
 			'phenix/usersQuery',
 			'phenix/usersTemplatePart'
 		),
 		'supports' => array(
 			'html' => false,
+			'inserter' => false,
 			'reusable' => false,
 			'renaming' => true,
 			'__experimentalMetadata' => true,
@@ -1534,7 +1568,7 @@ return array(
 		'version' => '2.0.0',
 		'title' => 'Users Query',
 		'category' => 'phenix-blocks',
-		'description' => 'Lists site users, each shown with the User Template block or a theme card template.',
+		'description' => 'Lists site users, each shown with the Card block or a theme card template.',
 		'supports' => array(
 			'html' => false,
 			'renaming' => true,

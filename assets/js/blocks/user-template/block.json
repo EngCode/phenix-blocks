@@ -7,13 +7,14 @@
   "parent": [
     "phenix/users-query"
   ],
-  "description": "The card shown for each user of a Users Query. Bind blocks to User Data to show the user's name, avatar, bio or links.",
+  "description": "The card of Users Query blocks saved before the Card block. Change it to a Card from the block toolbar.",
   "usesContext": [
     "phenix/usersQuery",
     "phenix/usersTemplatePart"
   ],
   "supports": {
     "html": false,
+    "inserter": false,
     "reusable": false,
     "renaming": true,
     "__experimentalMetadata": true,

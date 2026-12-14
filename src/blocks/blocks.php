@@ -241,6 +241,7 @@ if (!function_exists('pds_blocks_list')) :
             'logical-block'  => 'px_logical_block_render',
             'users-query'    => 'px_users_query_render',
             'user-template'  => 'pds_user_template_render',
+            'card'           => 'pds_card_render',
         );
     }
 endif;

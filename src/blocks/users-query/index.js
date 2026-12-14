@@ -34,12 +34,12 @@ const save = ({attributes}) => {
     );
 };
 
-//===> Before 2.0.0-alpha.2 the Block Was Rendered in PHP and Saved Nothing: Add a User Template and Keep the Card Template <===//
+//===> Before 2.0.0-alpha.2 the Block Was Rendered in PHP and Saved Nothing: Add a Card and Keep the Card Template <===//
 const dynamicBlock = withRepair({
     attributes: {...metadata.attributes, template_part: {type: 'string', default: '_placeholder'}},
     supports: metadata.supports,
     save: () => null,
-    migrate: (attributes) => [attributes, [createBlock('phenix/user-template')]],
+    migrate: (attributes) => [attributes, [createBlock('phenix/card')]],
 });
 
 //===> Register Block <===//

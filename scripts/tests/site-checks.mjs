@@ -12,6 +12,7 @@
  * 5. Patterns move to the editor (PB-315): the stored patterns are copied into editor patterns, and a post type that
  *    started with one points at the copy.
  * 6. Bindings (PB-500): Phenix blocks bound to phenix/data show the page's values; unbound blocks render unchanged.
+ * 7. Card (PB-503): repeated per user inside Users Query; the current page outside a query block.
  * Exit code 1 when any check fails.
  */
 import { chromium, request } from 'playwright-core';
@@ -140,6 +141,27 @@ else {
     checks.forEach(([name, ok]) => ok ? pass(`bindings: ${name}`) : fail(`bindings: ${name}`));
     const problem = html.match(phpProblems);
     problem ? fail(`bindings: PHP problem: ${problem[0]}`) : null;
+}
+
+//===> 7. Card (PB-503): inside Users Query it repeats per user with the user's fields; on its own it shows the current page <===//
+const cards = await page.evaluate(() => {
+    const {createBlock, serialize} = wp.blocks;
+    const bound = (key, tag) => createBlock('phenix/text', {type: 'headline', tagName: tag, content: '', metadata: {bindings: {content: {source: 'phenix/data', args: {key}}}}});
+    const users = createBlock('phenix/users-query', {query: {number: 5}}, [createBlock('phenix/card', {}, [createBlock('phenix/column', {}, [createBlock('phenix/group', {}, [bound('name', 'h3')])])])]);
+    const single = createBlock('phenix/card', {}, [bound('title', 'h4')]);
+    return serialize([users, single]);
+});
+const cardPage = await api('/wp/v2/pages', { method: 'POST', data: { title: 'Card Check', content: cards, status: 'publish' } });
+const people = await api('/wp/v2/users?per_page=5&context=edit');
+if (cardPage.error || people.error) fail(`card: could not publish or list users (${cardPage.error || people.error})`);
+else {
+    const html = await (await visitor.get(`/?page_id=${cardPage.data.id}`)).text();
+    const names = people.data.map(user => user.name);
+    const shown = [...html.matchAll(/<h3[^>]*>([^<]*)<\/h3>/g)].map(match => match[1]);
+    names.every(name => shown.includes(name)) && shown.length >= names.length ? pass(`card: Users Query repeats the card per user (${shown.join(', ')})`) : fail(`card: expected the names ${names.join(', ')}, got ${shown.join(', ') || 'none'}`);
+    /<h4[^>]*>Card Check<\/h4>/.test(html) ? pass('card: a Card outside a query block shows the current page') : fail('card: a Card outside a query block did not show the page title');
+    const problem = html.match(phpProblems);
+    problem ? fail(`card: PHP problem: ${problem[0]}`) : null;
 }
 
 await visitor.dispose();

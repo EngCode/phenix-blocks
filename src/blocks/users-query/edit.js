@@ -50,10 +50,10 @@ export default function Edit(props) {
     const uniqueKey = blockProps.id;
     blockProps.className += gridClasses(attributes, renderProps);
 
-    //===> The User Template Block, Repeated per User <===//
+    //===> The Card Block, Repeated per User (User Template: blocks saved before PB-503) <===//
     const innerBlocksProps = useInnerBlocksProps(blockProps, {
-        allowedBlocks: ['phenix/user-template'],
-        template: [['phenix/user-template']],
+        allowedBlocks: ['phenix/card', 'phenix/user-template'],
+        template: [['phenix/card']],
         templateLock: 'insert',
     });
 

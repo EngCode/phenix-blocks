@@ -944,6 +944,11 @@
         "$ref": "#/definitions/typography"
       }
     },
+    "phenix/card": {
+      "metadata": {
+        "type": "object"
+      }
+    },
     "phenix/container": {
       "flexbox": {
         "$ref": "#/definitions/flexbox"

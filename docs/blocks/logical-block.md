@@ -48,7 +48,7 @@ Shows its inner blocks only to logged-in users or only to visitors (not logged i
 
 ## Editor options
 
-- **Sidebar:** **Show Only For**: All, Users Only, Visitors Only.
+- **Sidebar** (PB-500): **Visibility** panel with **Show Only For**: All, Users Only, Visitors Only.
 
 ## Output
 

@@ -15,7 +15,7 @@ title: "Page Head"
 | Rendering | dynamic (PHP: `px_head_render` in `src/blocks/page-head/index.php`) |
 | API version | 3 |
 | Parent | any |
-| Inner blocks | any |
+| Inner blocks | none |
 | Source | `src/blocks/page-head/` |
 
 ### Attributes
@@ -50,8 +50,10 @@ The page title and/or breadcrumb for templates and page headers.
 
 ## Editor options
 
-- **Toolbar:** mode (**Title/Breadcrumb**, **Title Only**, **Breadcrumb**), and the Style, Typography, Animation and Effects sets.
-- **Sidebar:** the Style set.
+- **Toolbar:** shortcuts to **Typography** and **Colors & Background**. Every other option is in the sidebar (PB-500).
+- **Sidebar** (PB-500):
+  - **Page Head Options:** **Shows**: **Title and Breadcrumb**, **Title Only** or **Breadcrumb**.
+  - **Styling · Per Screen:** the screen tabs, then Typography (everything on Mobile; size and alignment per screen), Colors & Background, and the **Optional panels** (Effects, Animations) turned on with the **Panels** button.
 
 The shared option sets (Sizes, Style, Typography, Animation, Padding, Margin, Position, Border, Effects) are described in [Blocks → Common options](/blocks/#common-options).
 

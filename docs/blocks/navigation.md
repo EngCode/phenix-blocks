@@ -65,11 +65,12 @@ A menu built on the server: a WordPress menu location, a list of taxonomy terms,
 
 ## Editor options
 
-- **Toolbar:** HTML wrapper tag, **Menu Type** (Classic, Taxonomies, Posts List), direction (Vertical, Horizontal), item height and padding, and the Typography set.
-- **Sidebar:**
-  - **Menu-ID**: the menu location for Classic menus; for the other types, the taxonomy or post type and **Max Items**.
-  - **Dropdown Icon** and **Items Icon**.
-  - **Responsive Options:** **Mode** (Default, Dropdown, Offcanvas) and **Effect**.
+- **Toolbar:** shortcuts to **Typography** (with the item line height and padding) and **Colors & Background** (text and background, normal and hover). Every other option is in the sidebar (PB-500).
+- **Sidebar** (PB-500; not per screen, the menu has one set of styles):
+  - **Navigation:** **HTML Wrapper** and **Menu Type** (Classic, Taxonomies, Posts List) side by side; **Menu Location** for Classic menus, or the taxonomy or post type and **Max Items**; **Direction** (Vertical, Horizontal); chips **Open on Hover**, **Responsive**, **Item Icons**, **Count Items**, **With Terms**.
+  - **Icons:** **Dropdown Icon**, and **Items Icon** when Item Icons is on.
+  - **Responsive** (when Responsive is on): **Mode** (Default, Dropdown, Offcanvas) and **Effect** side by side; chip **Trigger Button**.
+  - **Styling:** Typography and Colors & Background, the same as the toolbar.
 - **Mega menus:** give a [Container](./container) an ID and the classes `pds-megamenu`, then add the class `mgh-(that ID)` to the menu item it belongs to. The front-end script moves the container into that item.
 
 ## Output

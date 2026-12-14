@@ -51,8 +51,8 @@ Adds custom HTML, CSS, JavaScript or a shortcode to a page.
 
 ## Editor options
 
-- **Toolbar:** **Code Type** (HTML, CSS, JS, Shortcode), **Preview** (render the code in the editor) and **Developer Mode**.
-- **Sidebar:** Code Type.
+- **Sidebar** (PB-500): **Code Type** (HTML, CSS, JS, Shortcode); chips **Preview** (render the code in the editor) and **Developer Mode**.
+- No toolbar options.
 - The code is typed in the block itself.
 
 ## Output

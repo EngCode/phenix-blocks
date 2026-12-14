@@ -9,7 +9,8 @@ import PreviewImage from './preview.jpg';
 import PxDropDown from '../px-controls/dropdown';
 import PhenixNumber from "../px-controls/number";
 import PhenixSelect from '../px-controls/select';
-import OptionControl from '../px-controls/switch';
+import OptionChips from '../px-controls/option-chips';
+import SectionBar from '../px-controls/section-bar';
 
 //====> Phenix Options Sets <=====//
 import SelectFromData from "../px-controls/select-data";
@@ -80,152 +81,108 @@ export default function Edit(props) {
     //====> Clean Props <===//
     const { key, ...cleanProps } = blockProps;
 
+    //===> Colors: text and background, normal and hover (used in the sidebar and the toolbar) <===//
+    const colorsFields = <>
+        <label className='mb-5'>{__("Text Color", "pds-blocks")}</label>
+        <div className='pds-field-pair'>
+            <div><PhenixColor key="px-color" placeholder={__("Normal","pds-blocks")} isSmall={true} onChange={set_color} value={attributes.typography.color || ""} /></div>
+            <div><PhenixColor key="px-color-hvr" placeholder={__("Hover","pds-blocks")} isSmall={true} onChange={set_color_hvr} value={attributes.typography.color_hvr || ""} /></div>
+        </div>
+        <label className='mb-5'>{__("Background Color", "pds-blocks")}</label>
+        <div className='pds-field-pair'>
+            <div><PhenixBackground key="px-bg" placeholder={__("Normal","pds-blocks")} isSmall={true} colorsOnly={true} onChange={set_background} type={attributes.style.background?.type || "color"} value={attributes.style.background?.value || ""} rotate={attributes.style.background?.rotate || null} /></div>
+            <div><PhenixBackground key="px-bg-hvr" placeholder={__("Hover","pds-blocks")} isSmall={true} colorsOnly={true} onChange={set_background_hvr} type={attributes.style.background_hvr?.type || "color"} value={attributes.style.background_hvr?.value || ""} rotate={attributes.style.background_hvr?.rotate || null} /></div>
+        </div>
+    </>;
+
+    //===> Typography: the text options, the line height and the items padding <===//
+    const typographyFields = <TypographySet key={`typography-${uniqueKey}`} attributes={attributes} mainSetter={set_typography}>
+        <div className='col-6 mb-15'>
+            <PhenixNumber name="height" label={__("Line Height (px)", "pds-blocks")} value={attributes.typography[`height`] ? attributes.typography[`height`] : 34} onChange={set_typography} min={0}></PhenixNumber>
+        </div>
+        <div className='col-6 mb-15'>
+            <PhenixNumber name="padding" label={__("Padding (px)", "pds-blocks")} value={attributes.style[`padding`] ? attributes.style[`padding`] : 12} onChange={set_style} min={0}></PhenixNumber>
+        </div>
+    </TypographySet>;
+
     //===> Render <===//
     return (<>
-        {/*====> Settings Toolbar <====*/}
+        {/*====> Toolbar: shortcuts to Typography and Colors; every other option is in the sidebar (PB-500) <====*/}
         <BlockControls>
-            <ToolbarGroup className="pds-ui" key={`${uniqueKey}-toolbar`} label={__("Quick Settings", "pds-blocks")}>
-                {/*===> Select Control <===*/}
-                <div className='inline-block inline-select tooltip-bottom w-75' data-title={__("HTML Wrapper", "pds-blocks")}>
-                    <PhenixSelect name="tagName" placeholder={__("div", "pds-blocks")} className={`tx-align-center weight-medium`} value={attributes.tagName} onChange={set_value} options={PhenixBlocks.dataLists.nav_tags} />
-                </div>
-                {/*===> Select Control <===*/}
-                <div className='inline-block inline-select tooltip' style={{width: 125}} data-title={__("Menu Type", "pds-blocks")}>
-                    <PhenixSelect name="menu_type" placeholder={__("Menu Type", "pds-blocks")} value={ attributes.menu_type } onChange={set_value} options={[
-                        { label: 'Classic',  value: 'classic' },
-                        { label: 'Taxonomies',  value: 'taxonomies' },
-                        { label: 'Posts List',  value: 'posts' },
-                    ]} />
-                </div>
-                {/*===> Dropdown Button <===*/}
-                <PxDropDown title={__("Style Options", "pds-blocks")} button={`bg-transparent fs-16 square pxi-styles divider-e border-alpha-25 h-100`} dropList="fs-14 w-min-280">
-                    <li key="pds-styles" className='pdt-15 pdb-5 pdx-15 lineheight-150'>
-                        <PhenixSelect name="direction" key="direction" label={__("Direction", "pds-blocks")} value={attributes.direction} onChange={set_value} options={[
-                            { label: 'Vertical',  value: 'px-vertical' },
-                            { label: 'Horizontal',  value: 'flexbox' },
-                        ]} />
-                        {/*===> Colors <===*/}
-                        <label className='mb-5'>{__("Text Color", "pds-blocks")}</label>
-                        {/*===> Elements Group <===*/}
-                        <div className='row gpx-10 position-rv'>
-                            {/*===> Column <===*/}
-                            <div className='col-6 mb-10'>
-                                <PhenixColor key="px-color" placeholder={__("Normal","pds-blocks")} isSmall={true} onChange={set_color} value={attributes.typography.color || ""} />
-                            </div>
-                            {/*===> Column <===*/}
-                            <div className='col-6 mb-10'>
-                                <PhenixColor key="px-color-hvr" placeholder={__("Hover","pds-blocks")} isSmall={true} onChange={set_color_hvr} value={attributes.typography.color_hvr || ""} />
-                            </div>
-                            {/*===> // Column <===*/}
-                        </div>
-                        {/*===> Background <===*/}
-                        <label className='mb-5'>{__("Background Color", "pds-blocks")}</label>
-                        {/*===> Elements Group <===*/}
-                        <div className='row gpx-10 position-rv'>
-                            {/*===> Column <===*/}
-                            <div className='col-6 mb-10'>
-                                <PhenixBackground key="px-bg" placeholder={__("Normal","pds-blocks")} isSmall={true} colorsOnly={true} onChange={set_background} type={attributes.style.background?.type || "color"} value={attributes.style.background?.value || ""} rotate={attributes.style.background?.rotate || null} />
-                            </div>
-                            {/*===> Column <===*/}
-                            <div className='col-6 mb-10'>
-                                <PhenixBackground key="px-bg-hvr" placeholder={__("Hover","pds-blocks")} isSmall={true} colorsOnly={true} onChange={set_background_hvr} type={attributes.style.background_hvr?.type || "color"} value={attributes.style.background_hvr?.value || ""} rotate={attributes.style.background_hvr?.rotate || null} />
-                            </div>
-                            {/*===> // Column <===*/}
-                        </div>
-                    </li>
+            <ToolbarGroup className="pds-ui" key={`${uniqueKey}-toolbar`} label={__("Styling", "pds-blocks")}>
+                <PxDropDown title={__("Typography", "pds-blocks")} button={`bg-transparent fs-16 square pxi-typography divider-e border-alpha-25 h-100`} dropList="fs-14 w-min-280">
+                    <li key="pds-typography" className='pdt-15 pdx-15 lineheight-150'>{typographyFields}</li>
                 </PxDropDown>
-                {/*===> Dropdown Button <===*/}
-                <PxDropDown title={__("Typography Options", "pds-blocks")} button={`bg-transparent fs-16 square pxi-typography divider-e border-alpha-25 h-100`} dropList="fs-14 w-min-280">
-                    <li key="pds-typography" className='pdt-15 pdx-15 lineheight-150'>
-                        <TypographySet key={`typography-${uniqueKey}`} attributes={attributes} mainSetter={set_typography}>
-                            {/*===> Column <===*/}
-                            <div className='col-6 mb-15'>
-                                <PhenixNumber name="height" label={__("Line-Height (px)", "pds-blocks")} value={attributes.typography[`height`] ? attributes.typography[`height`] : 34} onChange={set_typography} min={0}></PhenixNumber>
-                            </div>
-                            {/*===> Column <===*/}
-                            <div className='col-6 mb-15'>
-                                <PhenixNumber name="padding" label={__("Padding (px)", "pds-blocks")} value={attributes.style[`padding`] ? attributes.style[`padding`] : 12} onChange={set_style} min={0}></PhenixNumber>
-                            </div>
-                            {/*===> // Column <===*/}
-                        </TypographySet>
-                    </li>
+                <PxDropDown title={__("Colors & Background", "pds-blocks")} button={`bg-transparent fs-16 square pxi-styles divider-e border-alpha-25 h-100`} dropList="fs-14 w-min-280" dataPosition={`bottom, end`}>
+                    <li key="pds-styles" className='pdt-15 pdb-5 pdx-15 lineheight-150'>{colorsFields}</li>
                 </PxDropDown>
             </ToolbarGroup>
         </BlockControls>
-        {/* //====> Controls Layout <====// */}
+        {/*====> Controls Layout: the menu, then the responsive options, then the styling (PB-500). Not per screen: the menu styles are one set. <====*/}
         <InspectorControls key={`${uniqueKey}-inspector`}>
-            {/*===> Widget Panel <===*/}
-            <PanelBody className="pds-ui" title="Setting" initialOpen={true}>
-                {/*=== Menu ID [Taxonomies/Posts] ===*/}
-                {attributes.menu_type === "posts" || attributes.menu_type === "taxonomies" ? <div className={`row gpx-15`}>
-                    {/*===> Column <===*/}
-                    <div className='col col-12 mb-10'>
-                        {attributes.menu_type === "taxonomies" ? <SelectFromData key={`data-id-${uniqueKey}`} options="taxonomies" name="menu_id" label={__("Taxonomy", "pds-blocks")} value={attributes.menu_id} valueSetter={set_value} /> : 
-                            <SelectFromData key={`data-id-${uniqueKey}`} options="post-types" name="menu_id" label={__("Post Type", "pds-blocks")} value={attributes.menu_id} valueSetter={set_value} />
-                        }
-                    </div>
-                    {/*===> Column <===*/}
-                    {attributes.menu_type === "taxonomies" ?  
-                        <div className='col col-12 mb-10'>
-                            <SelectFromData key={`data-type-${uniqueKey}`} options="post-types" name="post_type" label={__("Post Type", "pds-blocks")} value={attributes.post_type} valueSetter={set_value} />
-                        </div>
-                    : null }
-                    {/*===> Column <===*/}
-                    <div className='col col-6 mb-15'>
-                        <PhenixNumber name="items_count" label={__("Max Items", "pds-blocks")} value={attributes.items_count} onChange={set_value} min={0}></PhenixNumber>
-                    </div>
+            <SectionBar label={__("Navigation Options", "pds-blocks")} />
+            <PanelBody className="pds-ui" title={__("Navigation", "pds-blocks")} initialOpen={true}>
+                {/*===> HTML Wrapper and Menu Type <===*/}
+                <div className='pds-field-pair'>
+                    <div><PhenixSelect key={`tag-${attributes.tagName}`} name="tagName" label={__("HTML Wrapper", "pds-blocks")} placeholder={__("div", "pds-blocks")} value={attributes.tagName} onChange={set_value} options={PhenixBlocks.dataLists.nav_tags} /></div>
+                    <div><PhenixSelect key={`type-${attributes.menu_type}`} name="menu_type" label={__("Menu Type", "pds-blocks")} placeholder={__("Menu Type", "pds-blocks")} value={attributes.menu_type} onChange={set_value} options={[
+                        { label: 'Classic',  value: 'classic' },
+                        { label: 'Taxonomies',  value: 'taxonomies' },
+                        { label: 'Posts List',  value: 'posts' },
+                    ]} /></div>
                 </div>
-                //===> Menu Locations <====//
-                : <div className='mb-10'>
-                    <SelectFromData key={`data-id-${uniqueKey}`} options="menu-locations" name="menu_id" label={__("Menu-ID", "pds-blocks")} value={attributes.menu_id} valueSetter={set_value} />
-                </div>}
-
-                {/*=== Arrow Icon ===*/}
-                <PhenixIcons key="arrow_icon" label={__("Dropdown Icon", "pds-blocks")} value={ attributes.arrow_icon } onChange={set_arrow_icon} />
-
-                {/*=== Items Icon ===*/}
-                {attributes.items_icon_op ? 
-                    <PhenixIcons key="items_icon" label={__("Items Icon", "pds-blocks")} value={ attributes.items_icon } onChange={set_items_icon} />
-                : null}
-
-                {/*===> Toggle Options <===*/}
-                <OptionControl name={`hover`} value="boolean" checked={attributes.hover} onChange={set_value} type='switch-checkbox' className='small col-6 inline-block'>{__("Hover=>Drop", "pds-blocks")}</OptionControl>
-                <OptionControl name={`responsive`} value="boolean" checked={attributes.responsive} onChange={set_value} type='switch-checkbox' className='small col-6 inline-block'>{__("Responsive", "pds-blocks")}</OptionControl>
-                <OptionControl name={`items_icon_op`} value="boolean" checked={attributes.items_icon_op} onChange={set_value} type='switch-checkbox' className='small col-6 inline-block'>{__("with Icons", "pds-blocks")}</OptionControl>
-                <OptionControl name={`count_badge`} value="boolean" checked={attributes.count_badge} onChange={set_value} type='switch-checkbox' className='small col-6 inline-block'>{__("Count Items", "pds-blocks")}</OptionControl>
-                <OptionControl name={`withTerms`} value="boolean" checked={attributes.withTerms} onChange={set_value} type='switch-checkbox' className='small col-6 inline-block'>{__("with Terms", "pds-blocks")}</OptionControl>
-            </PanelBody>
-            {/*===> Widget Panel <===*/}
-            {attributes.responsive ? <>
-                <PanelBody className="pds-ui" title="Responsive Options" initialOpen={true}>
-                    {/*===> Elements Group <===*/}
-                    <div className='row gpx-20'>
-                        {/*===> Column <===*/}
-                        <div className='col-6 mb-5'>
-                            <PhenixSelect name="mobile_mode" key="mobile_mode" label={__("Mode", "pds-blocks")} value={attributes.mobile_mode} onChange={set_value} options={[
-                                { label: 'Default', value: '' },
-                                { label: 'Dropdown', value: 'dropdown' },
-                                { label: 'Offcanvas', value: 'custom' },
-                            ]}/>
-                        </div>
-                        {/*===> Column <===*/}
-                        <div className='col-6 mb-5'>
-                            <PhenixSelect name="effect" key="effect" label={__("Effect", "pds-blocks")} value={attributes.effect} onChange={set_value} options={[
-                                { label: 'Default', value: '' },
-                                { label: 'Sliding', value: 'slide' },
-                                { label: 'Fading', value: 'fade' },
-                                { label: 'Custom', value: 'custom' },
-                            ]}/>
-                        </div>
-                        {/*===> Column <===*/}
-                        <div className='col-12'>
-                            <OptionControl name={`trigger`} value="boolean" checked={attributes.trigger} onChange={set_value} type='switch-checkbox' className='small me-10 inline-block'>{__("Attach Trigger Button", "pds-blocks")}</OptionControl>
-                        </div>
-                        {/*===> // Column <===*/}
+                {/*===> Menu Source: a menu location, or a taxonomy / post type <===*/}
+                {attributes.menu_type === "posts" || attributes.menu_type === "taxonomies" ? <>
+                    <div className='mb-10'>
+                        {attributes.menu_type === "taxonomies" ? <SelectFromData key={`data-id-${uniqueKey}`} options="taxonomies" name="menu_id" label={__("Taxonomy", "pds-blocks")} value={attributes.menu_id} valueSetter={set_value} /> :
+                            <SelectFromData key={`data-id-${uniqueKey}`} options="post-types" name="menu_id" label={__("Post Type", "pds-blocks")} value={attributes.menu_id} valueSetter={set_value} />}
                     </div>
-                </PanelBody>
-            </> : ""}
-            {/*===> End Widgets Panels <===*/}
+                    <div className='pds-field-pair'>
+                        {attributes.menu_type === "taxonomies" ? <div><SelectFromData key={`data-type-${uniqueKey}`} options="post-types" name="post_type" label={__("Post Type", "pds-blocks")} value={attributes.post_type} valueSetter={set_value} /></div> : null}
+                        <div><PhenixNumber name="items_count" label={__("Max Items", "pds-blocks")} value={attributes.items_count} onChange={set_value} min={0}></PhenixNumber></div>
+                    </div>
+                </> : <div className='mb-10'>
+                    <SelectFromData key={`data-id-${uniqueKey}`} options="menu-locations" name="menu_id" label={__("Menu Location", "pds-blocks")} value={attributes.menu_id} valueSetter={set_value} />
+                </div>}
+                {/*===> Direction <===*/}
+                <PhenixSelect name="direction" key={`direction-${attributes.direction}`} label={__("Direction", "pds-blocks")} value={attributes.direction} onChange={set_value} options={[
+                    { label: 'Vertical',  value: 'px-vertical' },
+                    { label: 'Horizontal',  value: 'flexbox' },
+                ]} />
+                <OptionChips items={[
+                    {name: "hover", value: "boolean", label: __("Open on Hover", "pds-blocks"), checked: attributes.hover || false, onChange: set_value},
+                    {name: "responsive", value: "boolean", label: __("Responsive", "pds-blocks"), checked: attributes.responsive || false, onChange: set_value},
+                    {name: "items_icon_op", value: "boolean", label: __("Item Icons", "pds-blocks"), checked: attributes.items_icon_op || false, onChange: set_value},
+                    {name: "count_badge", value: "boolean", label: __("Count Items", "pds-blocks"), checked: attributes.count_badge || false, onChange: set_value},
+                    {name: "withTerms", value: "boolean", label: __("With Terms", "pds-blocks"), checked: attributes.withTerms || false, onChange: set_value},
+                ]} />
+            </PanelBody>
+            {/*===> Icons <===*/}
+            <PanelBody className="pds-ui" title={__("Icons", "pds-blocks")} initialOpen={false}>
+                <PhenixIcons key="arrow_icon" label={__("Dropdown Icon", "pds-blocks")} value={attributes.arrow_icon} onChange={set_arrow_icon} />
+                {attributes.items_icon_op ? <PhenixIcons key="items_icon" label={__("Items Icon", "pds-blocks")} value={attributes.items_icon} onChange={set_items_icon} /> : null}
+            </PanelBody>
+            {/*===> Responsive Options <===*/}
+            {attributes.responsive ? <PanelBody className="pds-ui" title={__("Responsive", "pds-blocks")} initialOpen={true}>
+                <div className='pds-field-pair'>
+                    <div><PhenixSelect name="mobile_mode" key={`mode-${attributes.mobile_mode}`} label={__("Mode", "pds-blocks")} value={attributes.mobile_mode} onChange={set_value} options={[
+                        { label: 'Default', value: '' },
+                        { label: 'Dropdown', value: 'dropdown' },
+                        { label: 'Offcanvas', value: 'custom' },
+                    ]}/></div>
+                    <div><PhenixSelect name="effect" key={`effect-${attributes.effect}`} label={__("Effect", "pds-blocks")} value={attributes.effect} onChange={set_value} options={[
+                        { label: 'Default', value: '' },
+                        { label: 'Sliding', value: 'slide' },
+                        { label: 'Fading', value: 'fade' },
+                        { label: 'Custom', value: 'custom' },
+                    ]}/></div>
+                </div>
+                <OptionChips items={[{name: "trigger", value: "boolean", label: __("Trigger Button", "pds-blocks"), checked: attributes.trigger || false, onChange: set_value}]} />
+            </PanelBody> : null}
+            {/*===> Styling: one set for the whole menu <===*/}
+            <SectionBar label={__("Styling", "pds-blocks")} />
+            <PanelBody className="pds-ui" title={__("Typography", "pds-blocks")} initialOpen={false}>{typographyFields}</PanelBody>
+            <PanelBody className="pds-ui" title={__("Colors & Background", "pds-blocks")} initialOpen={false}>{colorsFields}</PanelBody>
         </InspectorControls>
 
         {/* //====> Edit Layout <====// */}

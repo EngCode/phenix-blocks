@@ -1,13 +1,14 @@
 //====> WP Modules <====//
 import {__} from '@wordpress/i18n';
-import {PanelBody, ToolbarGroup} from '@wordpress/components';
+import {PanelBody} from '@wordpress/components';
 import ServerSideRender from '@wordpress/server-side-render';
-import {BlockControls, InspectorControls, useBlockProps} from '@wordpress/block-editor';
+import {InspectorControls, useBlockProps} from '@wordpress/block-editor';
 
 //====> Phenix Modules <====//
 import PreviewImage from './preview.jpg';
 import PhenixSelect from '../px-controls/select';
-import OptionControl from '../px-controls/switch';
+import OptionChips from '../px-controls/option-chips';
+import SectionBar from '../px-controls/section-bar';
 import PhenixTextarea from '../px-controls/textarea';
 
 //====> Edit Mode <====//
@@ -31,38 +32,19 @@ export default function Edit({ attributes, setAttributes }) {
 
     //===> Render <===//
     return (<>
-        {/*====> Settings Toolbar <====*/}
-        <BlockControls>
-            <ToolbarGroup className="pds-ui" key={`${uniqueKey}-toolbar`} label={__("Quick-Settings", "pds-blocks")}>
-                {/*===> Select Control <===*/}
-                <div className='inline-block inline-select tooltip-bottom w-100' data-title={__("Code Type", "pds-blocks")}>
-                    <PhenixSelect className="mb-10" name="type" value={attributes.type} onChange={set_value} options={[
-                        { label: __('HTML', "pds-blocks"), value: 'html' },
-                        { label: __('CSS', "pds-blocks"),  value: 'css' },
-                        { label: __('JS', "pds-blocks"),  value: 'javascript' },
-                        { label: __('Shortcode', "pds-blocks"), value: 'shortcode' },
-                    ]} />
-                </div>
-                {/*===> Option Control <===*/}
-                <OptionControl key={`code_preview-${uniqueKey}`} name={`code_preview`} value={`boolean`} checked={attributes.code_preview} onChange={set_value} type='button-checkbox' className='inline-block divider-e border-alpha-25'>
-                    <span className='btn bg-transparent fs-16 square tooltip-bottom pxi-seen h-min-100' style={{paddingTop: 2}} data-title={__("Preview", "pds-blocks")}></span>
-                </OptionControl>
-                {/*===> Option Control <===*/}
-                <OptionControl key={`dev_preview-${uniqueKey}`} name={`dev_preview`} value={`boolean`} checked={attributes.dev_preview} onChange={set_value} type='button-checkbox' className='inline-block divider-e border-alpha-25'>
-                    <span className='btn bg-transparent fs-16 square tooltip-bottom pxi-code h-min-100' style={{paddingTop: 2}} data-title={__("Developer Mode", "pds-blocks")}></span>
-                </OptionControl>
-            </ToolbarGroup>
-        </BlockControls>
-        {/*====> Controls Layout <====*/}
+        {/*====> Controls Layout: the code type and the preview modes (PB-500). The block has no toolbar options. <====*/}
         <InspectorControls key={`${uniqueKey}-inspector`}>
-            {/*===> Widget Panel <===*/}
-            <PanelBody className="pds-ui" title="General Settings" initialOpen={true}>
-                {/*===> Select Control <===*/}
-                <PhenixSelect label={__("Code Type", "pds-blocks")} className="mb-10" name="type" value={attributes.type} onChange={set_value} options={[
+            <SectionBar label={__("Custom Code Options", "pds-blocks")} />
+            <PanelBody className="pds-ui" title={__("Custom Code", "pds-blocks")} initialOpen={true}>
+                <PhenixSelect key={`type-${attributes.type}`} label={__("Code Type", "pds-blocks")} name="type" value={attributes.type} onChange={set_value} options={[
                     { label: __('HTML', "pds-blocks"), value: 'html' },
                     { label: __('CSS', "pds-blocks"),  value: 'css' },
                     { label: __('JS', "pds-blocks"),  value: 'javascript' },
                     { label: __('Shortcode', "pds-blocks"), value: 'shortcode' },
+                ]} />
+                <OptionChips items={[
+                    {name: "code_preview", value: "boolean", label: __("Preview", "pds-blocks"), checked: attributes.code_preview || false, onChange: set_value},
+                    {name: "dev_preview", value: "boolean", label: __("Developer Mode", "pds-blocks"), checked: attributes.dev_preview || false, onChange: set_value},
                 ]} />
             </PanelBody>
         </InspectorControls>

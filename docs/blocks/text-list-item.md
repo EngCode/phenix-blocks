@@ -51,8 +51,11 @@ One item of a list made with the [Text Element](./text) block (types List Bullet
 
 ## Editor options
 
-- **Toolbar:** **Add Icon** / **Text Icon** (an icon before the text, optionally larger) and the shared option sets.
-- **Sidebar:** General Options (HTML ID) and the Style set.
+- **Toolbar:** shortcuts to **Sizes**, **Typography** and **Colors & Background** (each with its own screen tabs, the same options as the sidebar panels). Every other option is in the sidebar (PB-500).
+- **Sidebar** (the Phase 4 layout, PB-500):
+  - **List Item Options:** chip **Icon** (an icon before the text); **HTML ID** last.
+  - **Icon** (when the chip is on): the icon picker and chip **Large icon**.
+  - **Styling · Per Screen:** the screen tabs, then Sizes, Typography (everything on Mobile; size and alignment per screen), Colors & Background, and the **Optional panels** turned on with the **Panels** button (Padding, Margin, Position, Border, Effects, Animations).
 
 The shared option sets (Sizes, Style, Typography, Animation, Padding, Margin, Position, Border, Effects) are described in [Blocks → Common options](/blocks/#common-options).
 

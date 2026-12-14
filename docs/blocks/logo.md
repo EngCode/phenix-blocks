@@ -59,12 +59,9 @@ The site logo for headers: a link to the home page with the logo image, an optio
 
 ## Editor options
 
-- **Sidebar:**
-  - **Size (Height)**: maximum logo height (required).
-  - **Width (Optional)**.
-  - **Upload Logo**, **Upload Favicon**.
-  - **Responsive Logo**: a second logo shown on small screens (or the favicon used as the mobile logo).
-  - **Update Site Logo** writes the logo and favicon into the site settings (Site Logo and Site Icon).
+- **Sidebar** (PB-500):
+  - **Logo:** **Height** (maximum logo height, required) and **Width (optional)** side by side; **Logo** and **Favicon** uploads; chip **Mobile Logo** (a second logo on small screens); **Use as Site Logo and Icon** writes the logo and favicon into the site settings (Site Logo and Site Icon).
+  - **Mobile Logo** (when the chip is on): chip **Use the Favicon**, or a **Mobile Logo** upload.
 - No toolbar options.
 
 ## Output

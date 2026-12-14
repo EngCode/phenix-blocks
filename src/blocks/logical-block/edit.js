@@ -6,6 +6,7 @@ import {InnerBlocks, useBlockProps, InspectorControls} from '@wordpress/block-ed
 //====> Phenix Modules <====//
 import PreviewImage from './preview.jpg';
 import PhenixSelect from '../px-controls/select';
+import SectionBar from '../px-controls/section-bar';
 
 //====> Edit Mode <====//
 export default function Edit({ attributes, setAttributes }) {
@@ -32,10 +33,10 @@ export default function Edit({ attributes, setAttributes }) {
 
     //===> Render <===//
     return (<>
-        {/*====> Controls Layout <====*/}
+        {/*====> Controls Layout: who sees the content (PB-500) <====*/}
         <InspectorControls key={`${uniqueKey}-inspector`}>
-            {/*===> Widget Panel <===*/}
-            <PanelBody className="pds-ui" title="Logic Settings" initialOpen={true}>
+            <SectionBar label={__("Logical Block Options", "pds-blocks")} />
+            <PanelBody className="pds-ui" title={__("Visibility", "pds-blocks")} initialOpen={true}>
                 {/*===> Visibility Rule <===*/}
                 <PhenixSelect key={`visibility`} name="visibility" placeholder={__("All", "pds-blocks")} label={__("Show Only For", "pds-blocks")} value={attributes.logic?.visibility} onChange={set_logic} options={visibility_opts} />
             </PanelBody>

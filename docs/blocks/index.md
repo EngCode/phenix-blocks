@@ -12,7 +12,7 @@ title: "Blocks"
 | Block | Name | Rendering | Description |
 |---|---|---|---|
 | [Button](./button.md) | `phenix/button` | static |  |
-| [Card](./card.md) | `phenix/card` | dynamic | The card of a query block, repeated for each item (each user in Users Query). Bind its blocks to Phenix Data to show the item's fields. Outside a query block it shows the current post. |
+| [Card](./card.md) | `phenix/card` | dynamic | The card of a query block, repeated for each item (each user in Users Query, each post in Posts Query). Bind its blocks to Phenix Data to show the item's fields. Outside a query block it shows the current post. |
 | [Container](./container.md) | `phenix/container` | static |  |
 | [Custom Code](./custom-code.md) | `phenix/custom-code` | dynamic | Inject Custom HTML/CSS/JavaScript code into your page |
 | [Grid Column](./grid-column.md) | `phenix/column` | static |  |
@@ -25,7 +25,7 @@ title: "Blocks"
 | [Dynamic Menu](./navigation.md) | `phenix/navigation` | dynamic |  |
 | [Page Head](./page-head.md) | `phenix/page-head` | dynamic | Page Title and Breadcrumb. |
 | [Popup/Modal](./popup.md) | `phenix/popup` | static |  |
-| [Posts Query](./query.md) | `phenix/query` | dynamic | Custom Query Posts Block. |
+| [Posts Query](./query.md) | `phenix/query` | dynamic | Lists posts with a Grid Row and a Card inside it, repeated for each post, or a theme card template. |
 | [Taxonomies](./taxonomies.md) | `phenix/taxonomies` | dynamic | Custom Taxonomies & Categories Query Block. |
 | [Text Element](./text.md) | `phenix/text` | static | Text elements for Headlines/Titles and Paragraphs or Lists. |
 | [List Item](./text-list-item.md) | `phenix/text-list-item` | static | Text &lt;li&gt; element for Lists. |

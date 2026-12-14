@@ -1,6 +1,7 @@
 /*
- * ===> Card Edit (PB-503): one card per item of the parent query block. Inside Users Query: the first user's card to edit
- * and the other users as previews (as User Template did); outside a query block: the card once, for the current post.
+ * ===> Card Edit (PB-503): one card per item of the parent query block. Inside Users Query or Posts Query (PB-504): the first
+ * item's card to edit and the other items as previews (as User Template did); outside a query block: the card once, for
+ * the current post.
 */
 
 //====> WP Modules <====//
@@ -36,8 +37,10 @@ const TEMPLATES = {
     ]),
 };
 
-//===> The Query Type from the Parent's Context (Posts Query and Taxonomies add theirs in PB-504/PB-505) <===//
-const queryType = (context = {}) => Object.prototype.hasOwnProperty.call(context, 'phenix/usersQuery') ? 'user' : 'post';
+//===> The Query Type from the Parent's Context: users, posts (a Posts Query's), or none (the current post). Taxonomies adds
+// its own in PB-505 <===//
+const hasContext = (context, key) => Object.prototype.hasOwnProperty.call(context || {}, key);
+const queryType = (context = {}) => hasContext(context, 'phenix/usersQuery') ? 'user' : hasContext(context, 'phenix/postsQuery') ? 'posts' : 'post';
 
 //===> REST Arguments from the Block Query (the editor preview; the front end uses pds_users_query_args()) <===//
 const REST_ORDERBY = {ID: 'id', login: 'slug', email: 'email', url: 'url', registered: 'registered_date', display_name: 'name'};
@@ -50,6 +53,17 @@ const restQuery = (query = {}) => {
     return args;
 };
 
+//===> REST Arguments for a Posts Query Preview: its post type (the first one; "post" for the main query), order and count.
+// Taxonomy filters and search are applied on the front end only <===//
+const POSTS_ORDERBY = {ID: 'id', date: 'date', modified: 'modified', title: 'title', name: 'slug', author: 'author', parent: 'parent'};
+const postsQuery = (query = {}) => {
+    const types = (Array.isArray(query.post_type) ? query.post_type : [query.post_type]).filter(type => type && type !== 'default' && type !== 'none');
+    const args = {per_page: Math.min(parseInt(query.per_page) || 5, 100), status: 'publish'};
+    if (POSTS_ORDERBY[query.orderby]) args.orderby = POSTS_ORDERBY[query.orderby];
+    if (query.order) args.order = `${query.order}`.toLowerCase();
+    return {postType: types[0] || 'post', args};
+};
+
 //===> The Editable Card (one user) <===//
 function TemplateInnerBlocks({type}) {
     const innerBlocksProps = useInnerBlocksProps({className: 'pds-card-item'}, {template: TEMPLATES[type], templateLock: false});
@@ -57,68 +71,74 @@ function TemplateInnerBlocks({type}) {
 }
 
 //===> A Read-only Card for the Other Users; a Click Makes It the Editable One <===//
-function UserPreview({blocks, userId, isHidden, setActiveUserId}) {
+function ItemPreview({blocks, itemId, isHidden, setActiveId}) {
     const blockPreviewProps = useBlockPreview({blocks, props: {className: 'pds-card-item'}});
-    const select = () => setActiveUserId(userId);
+    const select = () => setActiveId(itemId);
     return <div {...blockPreviewProps} tabIndex={0} role="button" onClick={select} onKeyPress={select} style={{display: isHidden ? 'none' : undefined}} />;
 }
-const MemoizedUserPreview = memo(UserPreview);
+const MemoizedItemPreview = memo(ItemPreview);
 
 //====> Edit Mode <====//
 export default function Edit({clientId, context}) {
     const type = queryType(context);
-    const query = context['phenix/usersQuery'] || {};
-    const templatePart = context['phenix/usersTemplatePart'] || '';
-    const [activeUserId, setActiveUserId] = useState();
+    const isPosts = type === 'posts';
+    const query = (isPosts ? context['phenix/postsQuery'] : context['phenix/usersQuery']) || {};
+    const templatePart = (isPosts ? context['phenix/postsTemplatePart'] : context['phenix/usersTemplatePart']) || '';
+    const [activeId, setActiveId] = useState();
 
-    //===> Users and the Card Blocks <===//
-    const {users, blocks} = useSelect((select) => ({
-        users: templatePart || type !== 'user' ? [] : select(coreStore).getUsers(restQuery(query)),
+    //===> Users or Posts, and the Card Blocks <===//
+    const posts = postsQuery(query);
+    const {items, blocks} = useSelect((select) => ({
+        items: templatePart || type === 'post' ? [] : isPosts ? select(coreStore).getEntityRecords('postType', posts.postType, posts.args) : select(coreStore).getUsers(restQuery(query)),
         blocks: select(blockEditorStore).getBlocks(clientId),
-    }), [clientId, templatePart, JSON.stringify(query)]);
+    }), [clientId, templatePart, type, JSON.stringify(query)]);
 
-    //===> With a Card Template: the theme part per user from the server, with no wrapper (the Users Query wrapper is the grid) <===//
+    //===> With a Card Template: the theme part per item from the server, with no wrapper (the Grid Row or the Users Query wrapper is the grid).
+    // For posts, the Posts Query rendered with no inner blocks and no grid is the template parts alone <===//
     const [partsHTML, setPartsHTML] = useState(null);
     useEffect(() => {
-        if (!templatePart || type !== 'user') return;
+        if (!templatePart || type === 'post') return;
         let current = true;
         setPartsHTML(null);
-        apiFetch({path: addQueryArgs('/wp/v2/block-renderer/phenix/users-query', {context: 'edit', attributes: {query, template_part: templatePart}})})
+        apiFetch({path: addQueryArgs(`/wp/v2/block-renderer/phenix/${isPosts ? 'query' : 'users-query'}`, {context: 'edit', attributes: {query: isPosts ? {...query, pagination: false} : query, template_part: templatePart}})})
             .then(response => current && setPartsHTML(response.rendered || ''))
             .catch(() => current && setPartsHTML(''));
         return () => { current = false; };
-    }, [templatePart, JSON.stringify(query)]);
+    }, [templatePart, type, JSON.stringify(query)]);
 
     //===> This Block's Wrapper Takes No Box, so the Cards Are the Grid Items <===//
     const blockProps = useBlockProps({style: {display: 'contents'}});
 
     //===> Outside a Query Block: the Card Once, for the Current Post <===//
-    if (type !== 'user') return <div {...blockProps}><TemplateInnerBlocks type={type} /></div>;
+    if (type === 'post') return <div {...blockProps}><TemplateInnerBlocks type={type} /></div>;
 
     //===> Card Template Preview <===//
     if (templatePart) return (
         <div {...blockProps}>
-            {partsHTML === null ? <Spinner /> : <div style={{display: 'contents'}} dangerouslySetInnerHTML={{__html: partsHTML}} />}
+            {partsHTML === null ? <Spinner /> : partsHTML.trim() ? <div style={{display: 'contents'}} dangerouslySetInnerHTML={{__html: partsHTML}} />
+                : <p className='fs-13 color-gray'>{__("The Card Template printed nothing here: no item matches the query, or the theme has no such template part.", "pds-blocks")}</p>}
         </div>
     );
 
     //===> Loading <===//
-    if (!users) return <div {...blockProps}><Spinner /></div>;
+    if (!items) return <div {...blockProps}><Spinner /></div>;
 
-    //===> No Matching Users: Still Show the Card to Edit (the bindings show their field names) <===//
-    const list = users.length ? users : [{id: 0}];
-    const editableId = list.some(user => user.id === activeUserId) ? activeUserId : list[0].id;
+    //===> No Matching Items: Still Show the Card to Edit (the bindings show their field names) <===//
+    const list = items.length ? items : [{id: 0}];
+    const editableId = list.some(item => item.id === activeId) ? activeId : list[0].id;
+    const itemContext = (item) => isPosts ? {postId: item.id || undefined, postType: posts.postType} : {'phenix/userId': item.id};
+    const templateType = isPosts ? 'post' : type;
 
     //===> Render <===//
     return (
         <div {...blockProps}>
-            {list.map(user => (
-                <BlockContextProvider key={user.id} value={{'phenix/userId': user.id}}>
-                    {user.id === editableId ? <TemplateInnerBlocks type={type} /> : null}
-                    <MemoizedUserPreview blocks={blocks} userId={user.id} setActiveUserId={setActiveUserId} isHidden={user.id === editableId} />
+            {list.map(item => (
+                <BlockContextProvider key={item.id} value={itemContext(item)}>
+                    {item.id === editableId ? <TemplateInnerBlocks type={templateType} /> : null}
+                    <MemoizedItemPreview blocks={blocks} itemId={item.id} setActiveId={setActiveId} isHidden={item.id === editableId} />
                 </BlockContextProvider>
             ))}
-            {!users.length ? <p className='fs-13 color-gray'>{__("No users match this query. The card shows field names until a user matches.", "pds-blocks")}</p> : null}
+            {!items.length ? <p className='fs-13 color-gray'>{isPosts ? __("No posts match this query. The card shows field names until a post matches.", "pds-blocks") : __("No users match this query. The card shows field names until a user matches.", "pds-blocks")}</p> : null}
         </div>
     );
 }

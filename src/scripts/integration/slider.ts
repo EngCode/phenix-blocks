@@ -216,13 +216,15 @@ PhenixElements.prototype.slider = function (options?:{
                 arrow_class = inline('data-arrow') || options?.arrow || 'btn primary small square',
                 page_class  = inline('data-page') || options?.page || 'pd-5 bg-primary no-border tiny square radius-circle mx-5';
 
-            if (typeof(controls) === "string") {
-                controls !== "1" ? controls_class = controls : null;
-            }
+            //===> Controls and Pagination: "1" / "true" keep the default classes, "0" / "false" turn them off, any other text is
+            // the classes (the editor's renderer writes switches as "true" / "false", the PHP renderer as "1" / "") <===//
+            const switchValue = (value:any) => typeof(value) === "string" && ["0", "false"].includes(value.trim()) ? false
+                : typeof(value) === "string" && ["1", "true"].includes(value.trim()) ? true : value;
+            controls = switchValue(controls);
+            pagination = switchValue(pagination);
 
-            if (typeof(pagination) === "string") {
-                pagination !== "1" ? pagination_class = pagination : null;
-            }
+            if (typeof(controls) === "string") controls_class = controls;
+            if (typeof(pagination) === "string") pagination_class = pagination;
             //====> Slider to Splide <====//
             let slider_options:any = {
                 type : type,

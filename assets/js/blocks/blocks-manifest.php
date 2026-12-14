@@ -134,10 +134,12 @@ return array(
 		'version' => '1.0.0',
 		'title' => 'Card',
 		'category' => 'phenix-blocks',
-		'description' => 'The card of a query block, repeated for each item (each user in Users Query). Bind its blocks to Phenix Data to show the item\'s fields. Outside a query block it shows the current post.',
+		'description' => 'The card of a query block, repeated for each item (each user in Users Query, each post in Posts Query). Bind its blocks to Phenix Data to show the item\'s fields. Outside a query block it shows the current post.',
 		'usesContext' => array(
 			'phenix/usersQuery',
 			'phenix/usersTemplatePart',
+			'phenix/postsQuery',
+			'phenix/postsTemplatePart',
 			'postId',
 			'postType'
 		),
@@ -1117,10 +1119,10 @@ return array(
 	'query' => array(
 		'apiVersion' => 3,
 		'name' => 'phenix/query',
-		'version' => '1.0.0',
+		'version' => '2.0.0',
 		'title' => 'Posts Query',
 		'category' => 'phenix-blocks',
-		'description' => 'Custom Query Posts Block.',
+		'description' => 'Lists posts with a Grid Row and a Card inside it, repeated for each post, or a theme card template.',
 		'supports' => array(
 			'html' => false,
 			'renaming' => true,
@@ -1133,6 +1135,10 @@ return array(
 			'interactivity' => array(
 				'clientNavigation' => true
 			)
+		),
+		'providesContext' => array(
+			'phenix/postsQuery' => 'query',
+			'phenix/postsTemplatePart' => 'template_part'
 		),
 		'attributes' => array(
 			'id' => array(
@@ -1157,7 +1163,7 @@ return array(
 			),
 			'template_part' => array(
 				'type' => 'string',
-				'default' => '_placeholder'
+				'default' => ''
 			),
 			'part_options' => array(
 				'type' => 'object',

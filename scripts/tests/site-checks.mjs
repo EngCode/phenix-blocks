@@ -13,6 +13,8 @@
  *    started with one points at the copy.
  * 6. Bindings (PB-500): Phenix blocks bound to phenix/data show the page's values; unbound blocks render unchanged.
  * 7. Card (PB-503): repeated per user inside Users Query; the current page outside a query block.
+ * 8. Posts Query (PB-504): a block saved before PB-504 renders as before; converted in the editor (Grid Row > Card), its
+ *    wrapper keeps the same classes and slider settings; a Card inside it repeats per post, with the pagination after.
  * Exit code 1 when any check fails.
  */
 import { chromium, request } from 'playwright-core';
@@ -162,6 +164,72 @@ else {
     /<h4[^>]*>Card Check<\/h4>/.test(html) ? pass('card: a Card outside a query block shows the current page') : fail('card: a Card outside a query block did not show the page title');
     const problem = html.match(phpProblems);
     problem ? fail(`card: PHP problem: ${problem[0]}`) : null;
+}
+
+//===> 8. Posts Query (PB-504) <===//
+const postIds = [];
+const postsBase = (await api('/wp/v2/types/post')).data?.rest_base || 'posts'; //===> check 5 may register the post type again from Data Manager <===//
+for (const title of ['PQ One', 'PQ Two', 'PQ Three']) {
+    const created = await api(`/wp/v2/${postsBase}`, { method: 'POST', data: { title, content: '', status: 'publish' } });
+    created.error ? fail(`posts query: could not create a post (${created.error})`) : postIds.push(created.data.id);
+}
+const oldQueries = {
+    grid: {query: {post_type: ['post'], per_page: '2', pagination: true}, template_part: 'pq-missing', isFlexbox: true, flexbox: {equals: 'on', cols: '1', 'cols-md': '3', gpy: '30', align: ' align-center-x'}, className: 'pq-grid'},
+    slider: {query: {post_type: ['post'], per_page: '3'}, flexbox: {slider: true, cols: '1'}, slider: {type: 'fade', controls: true, pagination: false, 'controls-[object Screen]': true, autoplay: true}, className: 'pq-slider'},
+    plain: {query: {post_type: ['post'], per_page: '3'}, template_part: 'pq-missing'},
+};
+const marker = name => `<!-- wp:html --><i id="pq-${name}"></i><!-- /wp:html -->`;
+const oldContent = Object.entries(oldQueries).map(([name, attributes]) => `${marker(name)}\n<!-- wp:phenix/query ${JSON.stringify(attributes)} /-->`).join('\n\n');
+const converted = await page.evaluate((content) => {
+    const blocks = wp.blocks.parse(content);
+    const shape = blocks.filter(block => block.name === 'phenix/query').map(block => [block.name, ...block.innerBlocks.map(inner => [inner.name, ...inner.innerBlocks.map(card => card.name)].join(' > '))].join(' > '));
+    const saved = wp.blocks.serialize(blocks);
+    const invalid = [];
+    const walk = list => list.forEach(block => { if (!block.isValid) invalid.push(block.name); walk(block.innerBlocks); });
+    walk(wp.blocks.parse(saved));
+    return {content: saved, shape, invalid};
+}, oldContent);
+const oldPage = await publish('Posts Query Before', oldContent), newPage = await publish('Posts Query Converted', converted.content);
+const wrapperOf = (html, name) => {
+    const after = html.slice(html.indexOf(`id="pq-${name}"`));
+    const tag = after.slice(after.indexOf('</i>') + 4).match(/<(\w+)([^>]*)>/);
+    if (!tag) return null;
+    const attributes = Object.fromEntries([...tag[2].matchAll(/([\w-]+)="([^"]*)"/g)].map(match => [match[1], match[2]]));
+    const switchValue = (key, value) => ['data-controls', 'data-pagination', 'data-center'].includes(key) ? (['1', 'true'].includes(value) ? 'on' : ['', 'false', '0'].includes(value) ? undefined : value)
+        : key === 'data-autoplay' && ['1', 'true'].includes(value) ? undefined : value;
+    const data = Object.fromEntries(Object.entries(attributes).filter(([key]) => key.startsWith('data-')).map(([key, value]) => [key, switchValue(key, value)]).filter(([, value]) => value !== undefined));
+    const classes = [...new Set((attributes.class || '').split(/\s+/).filter(name => name && !name.startsWith('wp-block-')))].sort();
+    return {classes, data};
+};
+if (oldPage.error || newPage.error) fail(`posts query: could not publish (${oldPage.error || newPage.error})`);
+else {
+    [oldPage, newPage].forEach(({html}, index) => { const problem = html.match(phpProblems); problem ? fail(`posts query: PHP problem (${index ? 'converted' : 'saved before'}): ${problem[0]}`) : null; });
+    JSON.stringify(converted.shape) === JSON.stringify(['phenix/query > phenix/row > phenix/card', 'phenix/query > phenix/row > phenix/card', 'phenix/query > phenix/card'])
+        && !converted.invalid.length ? pass('posts query: opened in the editor, it becomes Grid Row > Card (Card alone with no grid or slider), and saves valid') : fail(`posts query: converted to ${JSON.stringify(converted.shape)}, invalid after saving: ${converted.invalid.join(', ') || 'none'}`);
+    /class="pq-grid row on row-cols-1 row-cols-md-3 gpy-30 align-center-x pq-grid"/.test(oldPage.html) ? pass('posts query: a block saved before PB-504 renders its PHP wrapper as before') : fail('posts query: the saved block lost its PHP wrapper');
+    for (const name of ['grid', 'slider']) {
+        const before = wrapperOf(oldPage.html, name), after = wrapperOf(newPage.html, name);
+        const extra = name === 'slider' ? ['gpx-0', 'row'] : [];
+        const same = before && after && JSON.stringify([...new Set([...before.classes, ...extra])].sort()) === JSON.stringify(after.classes) && JSON.stringify(before.data) === JSON.stringify(after.data);
+        same ? pass(`posts query: the converted ${name} wrapper has the same classes and settings${extra.length ? ' (plus row gpx-0: no gutter, as before)' : ''}`)
+            : fail(`posts query: ${name} wrapper before ${JSON.stringify(before)} after ${JSON.stringify(after)}`);
+    }
+    const paginated = (html) => /<nav|pagination|page-numbers/.test(html.slice(html.indexOf('id="pq-grid"'), html.indexOf('id="pq-slider"')));
+    paginated(oldPage.html) === paginated(newPage.html) ? pass(`posts query: pagination ${paginated(newPage.html) ? 'printed' : 'absent'} in both`) : fail('posts query: pagination differs after the conversion');
+}
+const cardQuery = await page.evaluate(() => {
+    const {createBlock, serialize} = wp.blocks;
+    const title = createBlock('phenix/text', {type: 'headline', tagName: 'h5', content: '', metadata: {bindings: {content: {source: 'phenix/data', args: {key: 'title'}}}}});
+    return serialize([createBlock('phenix/query', {query: {post_type: ['post'], per_page: '2', pagination: true, orderby: 'date', order: 'DESC'}}, [createBlock('phenix/row', {flexbox: {equals: 'on', cols: '2'}}, [createBlock('phenix/card', {}, [title])])])]);
+});
+const cardResult = await publish('Posts Query Cards', cardQuery);
+if (cardResult.error) fail(`posts query: could not publish the Card query (${cardResult.error})`);
+else {
+    const shown = [...cardResult.html.matchAll(/<h5[^>]*>([^<]*)<\/h5>/g)].map(match => match[1]);
+    JSON.stringify(shown) === JSON.stringify(['PQ Three', 'PQ Two']) ? pass(`posts query: the Card repeats per post (${shown.join(', ')})`) : fail(`posts query: expected PQ Three, PQ Two; got ${shown.join(', ') || 'none'}`);
+    /page-numbers|pagination/.test(cardResult.html.slice(cardResult.html.lastIndexOf('</h5>'))) ? pass('posts query: the pagination follows the cards') : fail('posts query: no pagination after the cards');
+    const problem = cardResult.html.match(phpProblems);
+    problem ? fail(`posts query: PHP problem: ${problem[0]}`) : null;
 }
 
 await visitor.dispose();

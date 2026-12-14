@@ -59,8 +59,10 @@ The outer wrapper of a page section. It centres its content inside a maximum wid
 
 ## Editor options
 
-- **Toolbar:** HTML tag (`div`, `section`, `header`, …), container size, **Container Wrapper** (adds an inner wrapper element), **Flexbox Layouts** (turns the content into a flexbox; the Layout Options dropdown then sets direction, alignment and wrapping), and the shared option sets.
-- **Sidebar:** General Options (HTML ID) and the Style set.
+- **Toolbar:** shortcuts to **Sizes**, **Typography** and **Colors & Background** (each with its own screen tabs, the same options as the sidebar panels). Every other option is in the sidebar (PB-500).
+- **Sidebar** (the Phase 4 layout, PB-500):
+  - **Container Options:** **HTML Tag** and **Container Size** side by side; chips **Container Wrapper** (the outer element keeps the section styles and an inner `<div>` gets the container size) and **Flexbox Layout**; **HTML ID** last.
+  - **Styling · Per Screen:** the screen tabs, then **Layout** (direction, alignment, wrapping and gaps; when Flexbox Layout is on), Sizes, Typography (everything on Mobile; size and alignment per screen), Colors & Background, and the **Optional panels** turned on with the **Panels** button (Padding, Margin, Position, Border, Effects, Animations).
 
 The shared option sets (Sizes, Style, Typography, Animation, Padding, Margin, Position, Border, Effects) are described in [Blocks → Common options](/blocks/#common-options).
 

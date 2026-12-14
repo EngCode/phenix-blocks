@@ -58,7 +58,7 @@ Lists site users (for example a team page) as a grid or a slider. Each user is s
 - **Sidebar** (same order as every redesigned block, see [Grid Row](/blocks/grid-row#editor-options)):
   - **Users Query Options:** **Users Query** (user roles: a user with any of the roles is listed; order and order by; max items, empty lists every matching user; **Card Template**; **Has Posts**: only users with published posts; **Grid Mode**; **Slider Mode**) and **Slider** when slider mode is on.
   - **Styling · Per Screen:** the screen tabs, then **Layout** (the columns or slides per view when equal columns or slider mode is on, and the grid options in grid mode) and **Sizes**.
-- **Toolbar:** none. Every option is in the sidebar (PB-386).
+- **Toolbar:** a shortcut to **Sizes** (each with its own screen tabs, the same options as the sidebar panels). Every other option is in the sidebar (PB-386, PB-500).
 - **Card Template** empty (the default for new blocks): design the card in the User Template block. Pick a theme template part to use that file for every user instead; the editor then shows the parts from the server inside the block's own grid.
 
 ## Output

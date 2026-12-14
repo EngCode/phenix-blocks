@@ -60,6 +60,8 @@ const StylingPanels = (props) => {
         {isOn("colors") && (showStyle || hasExtraStyles) ? <PanelBody className="pds-ui" title={__("Colors & Background", "pds-blocks")} initialOpen={false}>
             <StylesSet attributes={attributes} setAttributes={setAttributes} objectSetter={PhenixBlocks.setObject} mainSetter={set_style} colorSetter={set_typography} bgOnly={bgOnly} options={showStyle ? `${stylesOptions || "text-colors, background"}, support` : "support"} exclude="support-select" />
         </PanelBody> : null}
+        {/*===> Optional Panels: their header and the button that turns them on and off (style.support) <===*/}
+        <MorePanels attributes={attributes} setAttributes={setAttributes} options={moreOptions} />
         {/*===> Padding <===*/}
         {isOn("padding", "enable-padding") ? <PanelBody className="pds-ui" title={screenTitle(__("Padding", "pds-blocks"), screen)} initialOpen={false}>
             <PaddingSet key={`padding${screenPoint}`} attributes={attributes} attrSetter={setAttributes} screen={screenPoint} mainSetter={target => set_style(target, "")} />
@@ -84,8 +86,6 @@ const StylingPanels = (props) => {
         {isOn("animations", "enable-animations") ? <PanelBody className="pds-ui" title={__("Animations", "pds-blocks")} initialOpen={false}>
             <AnimationsSet attributes={attributes} mainSetter={set_style} />
         </PanelBody> : null}
-        {/*===> More Panels: turns the optional panels on and off (style.support) <===*/}
-        <MorePanels attributes={attributes} setAttributes={setAttributes} options={moreOptions} />
     </>;
 };
 

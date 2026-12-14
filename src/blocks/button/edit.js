@@ -31,6 +31,7 @@ import AnimationsSet from '../px-controls/sets/animations';
 import EffectsSet from '../px-controls/sets/effects';
 import BorderSet from '../px-controls/sets/border';
 import StylingPanels from '../px-controls/sets/styling-panels';
+import StylingToolbar from '../px-controls/sets/styling-toolbar';
 
 //====> Edit Mode <====//
 export default function Edit({ attributes, setAttributes, clientId }) {    
@@ -110,6 +111,8 @@ export default function Edit({ attributes, setAttributes, clientId }) {
                     <span className='btn bg-transparent fs-16 square tooltip-bottom pxi-link' data-title={__("Convert to Link", "pds-blocks")}></span>
                 </OptionControl>}
             </ToolbarGroup>
+            {/*===> Shortcuts to Sizes, Typography and Colors (PB-500) <===*/}
+            <StylingToolbar attributes={attributes} setAttributes={setAttributes} bgOnly="onlyCG" typographyExclude="align" />
         </BlockControls>
 
         {/*====> Controls Layout: own options → screens bar → per-screen styling → More panels (PB-384) <====*/}

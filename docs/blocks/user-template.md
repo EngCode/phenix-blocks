@@ -42,7 +42,7 @@ The card of a [Users Query](./users-query.md): the blocks inside it are repeated
 
 ## Editor options
 
-- Design the card with any blocks. Keep one block at the top (a Group, as in the starting card), so each user is one item of the grid or slider.
+- Design the card with any blocks. Keep one block at the top, so each user is one item of the grid or slider. The starting card is a Grid Column (the grid item) with a Group inside it (the card content wrapper) holding the avatar, name and biography; cards saved before keep their blocks.
 - To show a user's details, connect a block attribute to **User Data** in the block's **Attributes** panel. The starting card connects an Image to the avatar (and its alt text to the name), a Heading to the name and a Paragraph to the biography.
 - The first user's card is the one you edit; the other users show as previews. Click a preview to edit the card there instead.
 - When the Users Query has a **Card Template**, this block shows a server preview of the theme template part and its own blocks are not used.

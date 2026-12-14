@@ -8,13 +8,16 @@ import {addQueryArgs} from '@wordpress/url';
 import {Spinner} from '@wordpress/components';
 import {BlockContextProvider, useBlockProps, useInnerBlocksProps, store as blockEditorStore, __experimentalUseBlockPreview as useBlockPreview} from '@wordpress/block-editor';
 
-//===> Starting Card: avatar, name and biography bound to User Data, in one Group so each user is one grid item <===//
+//===> Starting Card: a Grid Column (the grid item) holding a Group (the card content wrapper) with the avatar, name and biography bound to User Data <===//
+//===> Only new blocks start from it; saved cards keep their blocks (PB-500) <===//
 const bind = (fields) => ({metadata: {bindings: Object.fromEntries(Object.entries(fields).map(([attribute, key]) => [attribute, {source: 'phenix/user-data', args: {key}}]))}});
 const TEMPLATE = [
-    ['phenix/group', {}, [
-        ['core/image', {...bind({url: 'avatar', alt: 'name'}), width: '96px', height: '96px', scale: 'cover'}],
-        ['core/heading', {level: 3, ...bind({content: 'name'})}],
-        ['core/paragraph', bind({content: 'description'})],
+    ['phenix/column', {}, [
+        ['phenix/group', {}, [
+            ['core/image', {...bind({url: 'avatar', alt: 'name'}), width: '96px', height: '96px', scale: 'cover'}],
+            ['core/heading', {level: 3, ...bind({content: 'name'})}],
+            ['core/paragraph', bind({content: 'description'})],
+        ]],
     ]],
 ];
 

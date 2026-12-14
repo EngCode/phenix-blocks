@@ -28,6 +28,7 @@ import PositionSet from '../px-controls/sets/position';
 import EffectsSet from '../px-controls/sets/effects';
 import BorderSet from '../px-controls/sets/border';
 import StylingPanels from '../px-controls/sets/styling-panels';
+import StylingToolbar from '../px-controls/sets/styling-toolbar';
 
 //====> Edit Mode <====//
 export default function Edit({ attributes, setAttributes }) {
@@ -60,6 +61,10 @@ export default function Edit({ attributes, setAttributes }) {
     const { key, ...cleanProps } = blockProps;
     //===> Render <===//
     return (<>
+        {/*====> Toolbar: shortcuts to Sizes, Typography and Colors; every other option is in the sidebar (PB-386, PB-500) <====*/}
+        <BlockControls>
+            <StylingToolbar attributes={attributes} setAttributes={setAttributes} />
+        </BlockControls>
         {/*====> Controls Layout: own options → screens bar → per-screen styling → More panels (PB-385) <====*/}
         <InspectorControls key={`${uniqueKey}-inspector`}>
             {/*===> Grid Column Options <===*/}
@@ -96,7 +101,7 @@ export default function Edit({ attributes, setAttributes }) {
                     ]} />
                     {/*===> Flexbox Layout <===*/}
                     {attributes.isFlexbox ? <div className='mt-20'>
-                        <FlexboxSet screen={screen || undefined} attributes={attributes} mainSetter={set_flexbox} options={screen ? "flex-props, align" : null} />
+                        <FlexboxSet screen={screen || undefined} attributes={attributes} mainSetter={set_flexbox} options={screen ? "flex-props, align" : "align, flex-props, grid-props"} />
                     </div> : null}
                 </div>
             </PanelBody>

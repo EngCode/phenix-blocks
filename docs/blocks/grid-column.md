@@ -55,8 +55,8 @@ One column inside a **Grid Row**. Its width is a number of the 12 grid columns, 
 
 - **Sidebar** (same order as every redesigned block, see [Grid Row](/blocks/grid-row#editor-options)):
   - **Grid Column Options:** **Grid Column** (HTML tag and HTML ID side by side, **Flexbox Layout**).
-  - **Styling · Per Screen:** the screen tabs, then **Layout**: **Column Size** for the chosen screen (`size` and `size-sm` on Mobile; 0 = as wide as its content, `col-auto`; 1–12 = that many twelfths, `col-6` …; 13 = fill the remaining space, `col`), **Self Align**, and the flexbox options (alignment, gaps, flow) when Flexbox Layout is on. Then Sizes, Typography, Colors & Background, and the panels turned on in **More panels** (Padding, Margin, Position, Border, Effects, Animations).
-- **Toolbar:** none. Every option is in the sidebar (PB-386).
+  - **Styling · Per Screen:** the screen tabs, then **Layout**: **Column Size** for the chosen screen (`size` and `size-sm` on Mobile; 0 = as wide as its content, `col-auto`; 1–12 = that many twelfths, `col-6` …; 13 = fill the remaining space, `col`), **Self Align**, and the flexbox options (alignment, gaps, flow) when Flexbox Layout is on. Then Sizes, Typography, Colors & Background, and the **Optional panels** turned on with the **Panels** button (Padding, Margin, Position, Border, Effects, Animations).
+- **Toolbar:** shortcuts to **Sizes**, **Typography** and **Colors & Background** (each with its own screen tabs, the same options as the sidebar panels). Every other option is in the sidebar (PB-386, PB-500).
 
 The shared option sets (Sizes, Style, Typography, Animation, Padding, Margin, Position, Border, Effects) are described in [Blocks → Common options](/blocks/#common-options).
 

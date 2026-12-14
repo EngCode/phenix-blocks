@@ -59,8 +59,8 @@ Groups blocks together without a grid: a flexbox wrapper for rows of buttons, ic
 
 - **Sidebar** (same order as every redesigned block, see [Grid Row](/blocks/grid-row#editor-options)):
   - **Group Options:** **Group** (HTML tag and HTML ID side by side, **Flexbox Layout**, **Link**), and **Link** when it is on (the address, and "Open in New Tab"; the group becomes an `<a>`).
-  - **Styling · Per Screen:** the screen tabs, then **Layout**: **Self Align** and the flexbox options (direction, alignment, wrapping, gaps) when Flexbox Layout is on. Then Sizes, Typography, Colors & Background, and the panels turned on in **More panels** (Padding, Margin, Position, Border, Effects, Animations).
-- **Toolbar:** the link only: **Convert to Link**, or **URL Options** (address, Open in New Tab, Disable URL Link) when it is a link. Every other option is in the sidebar (PB-386).
+  - **Styling · Per Screen:** the screen tabs, then **Layout**: **Self Align** and the flexbox options (direction, alignment, wrapping, gaps) when Flexbox Layout is on. Then Sizes, Typography, Colors & Background, and the **Optional panels** turned on with the **Panels** button (Padding, Margin, Position, Border, Effects, Animations).
+- **Toolbar:** the link (**Convert to Link**, or **URL Options** (address, Open in New Tab, Disable URL Link) when it is a link) and shortcuts to **Sizes**, **Typography** and **Colors & Background** (each with its own screen tabs, the same options as the sidebar panels). Every other option is in the sidebar (PB-386, PB-500).
 
 The shared option sets (Sizes, Style, Typography, Animation, Padding, Margin, Position, Border, Effects) are described in [Blocks → Common options](/blocks/#common-options).
 

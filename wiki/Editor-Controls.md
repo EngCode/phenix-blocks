@@ -45,12 +45,13 @@ const set_value = target => PhenixBlocks.set_value(target, attributes, setAttrib
 | `ScreensTabs` | `tabs.js` | Tabs that render one panel per breakpoint (`sm`, `md`, `lg`, `xl`) |
 | `PhenixIcons` | `icons.js` | The icon picker. It loads the per-weight list from `assets/json/` for the site's icon font (`icons-files.js` maps fonts to files) |
 | `PhenixColors`, `PhenixBackground` | `colors/text.js`, `colors/background.js` | Palette, theme colours, gradients, images and videos |
-| `FlexAlignment` | `alignment.js` | The flexbox alignment grid |
+| `FlexAlignment` | `alignment.js` | The flexbox alignment: two WordPress `ToggleGroupControl` icon groups (horizontal and vertical, as in the core Row block); start and end icons follow RTL. Saves the same `align[-md]-*` classes as before; "align-reset" clears |
 | `SuggestionsUrl` | `dynamic-url.js` | Link suggestions |
 | `TemplateMeta` | `sets/template-meta.js` | Options a theme template part declares (see [Admin and Data](Admin-and-Data)) |
 | `SectionBar` | `section-bar.js` | The grey heading row between sidebar parts |
 | `ScreensBar`, `screenTitle()` | `screens-bar.js` | Controlled screen tabs for the whole sidebar, and a panel title with the current screen's badge |
-| `MorePanels` | `more-panels.js` | The ⋮ menu that toggles the `style.support` `enable-*` flags |
+| `MorePanels` | `more-panels.js` | The "Optional panels" header with a **Panels** button that toggles the `style.support` `enable-*` flags; `StylingPanels` puts it after Colors & Background, above the optional panels |
+| `StylingToolbar` | `sets/styling-toolbar.js` | Toolbar shortcuts to Sizes, Typography and Colors & Background with the same sets as `StylingPanels`; `panels`, `hasStyle`, `stylesOptions`, `bgOnly`, `typographyExclude` as there |
 | `StylingPanels` | `sets/styling-panels.js` | The shared panels under the screens bar (Sizes, Typography, Colors & Background, Padding, Margin, Position, Border, Effects, Animations) and `MorePanels`; `panels` picks which, `hasStyle` gates Typography and Colors, `sizesExtra` puts the block's own per-screen size control (Media ratio, Button size) first in Sizes and opens it |
 | `OptionChips` | `option-chips.js` | A block's on/off options as small check chips, two per row; `items` is a list of `{name, label, checked, onChange, value}` (falsy items are skipped). Each chip is an `OptionControl` checkbox, so the setters and saved values are the same as the old switches |
 | `AdvancedModal` | `advanced-modal.js` | A button and modal for rarely used text fields; edits a draft and sends only the changed values to `onApply` |
@@ -63,11 +64,11 @@ The redesigned sidebars (Grid Row first) use one order on every block. The desig
 2. A `SectionBar` and the block's own options that are not responsive styling: `OptionChips` for the on/off options, short fields two per row (`.pds-field-pair`), the HTML ID as the last field of the block's own panel (or paired with another field), the slider. No panel holds a single field. Rare text and class fields go in an `AdvancedModal`, never a screen option.
 3. A `SectionBar` and a `ScreensBar`. The block keeps the screen in `useState("")` (`""` is the base, then `md`, `lg`, `xl`) and passes it to every per-screen set (`screen`, or `-${screen}` for the spacing sets). Give each per-screen set a `key` with the screen: the Phenix controls are uncontrolled (`defaultValue`, `defaultChecked`), so they only show the new screen's values after a remount.
 4. The block's own per-screen panel (Layout), titled with `screenTitle(title, screen)`, then `StylingPanels` for the shared ones.
-5. `MorePanels`. An optional panel shows when its flag is in `style.support`. The flags are the same ones the "Style Properties" select writes, so turning a panel on changes no saved markup, except `enable-border`, which adds `border-reset` as it always did.
+5. `MorePanels`, as the header of the optional panels (after Colors & Background). An optional panel shows when its flag is in `style.support`. The flags are the same ones the "Style Properties" select writes, so turning a panel on changes no saved markup, except `enable-border`, which adds `border-reset` as it always did.
 
 Sets take `exclude` for single options a block shows elsewhere: `FlexboxSet exclude="equals, gpy-fix"`, `StylesSet exclude="support-select"`, `TypographySet exclude="align"`. `SliderSet options="basic"` leaves out "Sync with" and the class fields.
 
-The block toolbar keeps only the link control (Convert to Link, or URL Options when the block is a link) on Group, Text, Media Element, Icon Element and Button; Grid Row, Grid Column and Users Query have no toolbar group. Every other option is in the sidebar (PB-386, PB-404).
+The block toolbar keeps the link control (Convert to Link, or URL Options when the block is a link) on Group, Text, Media Element, Icon Element and Button, and `StylingToolbar` (Sizes, Typography, Colors & Background) on every redesigned block. Every other option is in the sidebar (PB-386, PB-404, PB-500).
 
 ## Option sets (`sets/`)
 

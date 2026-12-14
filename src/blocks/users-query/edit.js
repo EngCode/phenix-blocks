@@ -19,6 +19,7 @@ import {isGridMode, renderedAttributes, gridClasses} from './render';
 import ScreensTabs from "../px-controls/tabs";
 import SliderSet from '../px-controls/sets/slider';
 import FlexboxSet from '../px-controls/sets/flexbox';
+import StylingToolbar from '../px-controls/sets/styling-toolbar';
 import SectionBar from '../px-controls/section-bar';
 import ScreensBar, {screenTitle} from '../px-controls/screens-bar';
 
@@ -66,6 +67,10 @@ export default function Edit(props) {
 
     //===> Render <===//
     return (<>
+        {/*====> Toolbar: shortcuts to Sizes, Typography and Colors; every other option is in the sidebar (PB-386, PB-500) <====*/}
+        <BlockControls>
+            <StylingToolbar attributes={attributes} setAttributes={setAttributes} panels="sizes" />
+        </BlockControls>
         {/*====> Controls Layout: own options → screens bar → per-screen panels (PB-385) <====*/}
         <InspectorControls key={`${uniqueKey}-inspector`}>
             {/*===> Users Query Options <===*/}

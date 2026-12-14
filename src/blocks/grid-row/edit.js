@@ -29,6 +29,7 @@ import PositionSet from '../px-controls/sets/position';
 import EffectsSet from '../px-controls/sets/effects';
 import BorderSet from '../px-controls/sets/border';
 import StylingPanels from '../px-controls/sets/styling-panels';
+import StylingToolbar from '../px-controls/sets/styling-toolbar';
 
 //====> Edit Mode <====//
 export default function Edit({ attributes, setAttributes }) {    
@@ -79,6 +80,10 @@ export default function Edit({ attributes, setAttributes }) {
 
     //===> Render <===//
     return (<>
+        {/*====> Toolbar: shortcuts to Sizes, Typography and Colors; every other option is in the sidebar (PB-386, PB-500) <====*/}
+        <BlockControls>
+            <StylingToolbar attributes={attributes} setAttributes={setAttributes} hasStyle={hasStyle} />
+        </BlockControls>
         {/*====> Controls Layout: own options → screens bar → per-screen styling → More panels (PB-382) <====*/}
         <InspectorControls key={`${uniqueKey}-inspector`}>
             {/*===> Grid Row Options <===*/}

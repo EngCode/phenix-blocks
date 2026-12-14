@@ -220,8 +220,8 @@
 //===> Chips under a field (Open in New Tab under the link address, …) <===//
 .pds-ui * + .pds-ui.pds-option-chips, .pds-ui .block-editor-url-input + .pds-option-chips {margin-top: var(--pds-space-3);}
 
-//===> Labels in block sidebar panels: no uppercase (it takes more room), one size (PB-500) <===//
-.pds-ui.components-panel__body {
+//===> Labels in block sidebar panels: no uppercase (it takes more room), one size (PB-500; one class more than the WordPress 7.2 label rule, which has three) <===//
+.pds-ui.pds-ui.components-panel__body {
     .tx-uppercase, .tx-UpperCase, .components-base-control__label, .components-input-control__label, .components-truncate {text-transform: none;}
     .components-base-control__label, .components-input-control__label {font-size: var(--pds-font-size-sm); font-weight: 400;}
 

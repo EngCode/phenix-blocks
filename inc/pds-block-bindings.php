@@ -47,16 +47,64 @@ endif;
 //==== Field Values ====//
 if (!function_exists('pds_data_binding_value')) :
     /**
-     * Value of a field for a block bound to phenix/data. Text is escaped; URLs are left to the code that sets them.
-     * Returns '' for an empty text field (so a card's sample text never shows) and null for an empty URL or image
-     * (the saved value stays). Post fields are offered only for posts the visitor can see.
+     * Value of a field for a block bound to phenix/data (the get_value_callback).
+     * Addresses (src, url, icon): a number is read as an attachment ID; an empty icon takes the post's featured image;
+     * an empty address keeps the saved value (null). Text (content, label, alt): an empty field keeps the saved text,
+     * and shows the field's name as a placeholder when nothing is saved.
      * @since Phenix Blocks 2.0.0-alpha.2
      * @return string|null
     */
     function pds_data_binding_value($source_args, $block_instance, $attribute_name) {
         list($type, $id) = pds_data_binding_item($block_instance);
         $key = isset($source_args['key']) ? sanitize_key($source_args['key']) : '';
-        if (!$id || $key === '') return null;
+        if ($key === '') return null;
+        $value = $id ? pds_data_binding_field($type, $id, $key, $source_args, $block_instance, $attribute_name) : null;
+        $value = is_null($value) ? '' : trim((string) $value);
+
+        //===> Addresses <===//
+        if (in_array($attribute_name, array('src', 'url', 'icon'), true)) {
+            if ($value !== '' && ctype_digit($value)) $value = (string) wp_get_attachment_url((int) $value);
+            if ($value === '' && $attribute_name === 'icon' && $type === 'post' && $id) $value = (string) get_the_post_thumbnail_url($id, 'thumbnail');
+            return $value === '' ? null : $value;
+        }
+
+        //===> Text: the saved text, else a placeholder <===//
+        if (wp_strip_all_tags($value) !== '') return $value;
+        $saved = $block_instance->parsed_block['attrs'][$attribute_name] ?? ($block_instance->block_type->attributes[$attribute_name]['default'] ?? '');
+        if (is_string($saved) && trim(wp_strip_all_tags($saved)) !== '') return null;
+        return esc_html(pds_data_binding_label($type, $key));
+    }
+endif;
+
+//==== Field Names (placeholders) ====//
+if (!function_exists('pds_data_binding_label')) :
+    /**
+     * The name of a field, shown in place of an empty value when the block has no saved text.
+     * @since Phenix Blocks 2.0.0-alpha.2
+     * @return string
+    */
+    function pds_data_binding_label($type, $key) {
+        $labels = array(
+            'title' => __('Title', 'pds-blocks'), 'excerpt' => __('Excerpt', 'pds-blocks'), 'date' => __('Date', 'pds-blocks'),
+            'image_alt' => __('Featured Image Alt', 'pds-blocks'), 'author' => __('Author', 'pds-blocks'), 'terms' => __('Terms', 'pds-blocks'),
+            'meta' => __('Meta Field', 'pds-blocks'), 'name' => $type === 'user' ? __('Display Name', 'pds-blocks') : __('Name', 'pds-blocks'),
+            'first_name' => __('First Name', 'pds-blocks'), 'last_name' => __('Last Name', 'pds-blocks'),
+            'description' => $type === 'user' ? __('Biography', 'pds-blocks') : __('Description', 'pds-blocks'),
+            'posts_count' => __('Posts Count', 'pds-blocks'), 'count' => __('Count', 'pds-blocks'),
+        );
+        return $labels[$key] ?? $key;
+    }
+endif;
+
+//==== Field Values by Item ====//
+if (!function_exists('pds_data_binding_field')) :
+    /**
+     * A field of a post, user or term. Text is escaped; URLs are left to the code that sets them.
+     * Post fields only for posts the visitor can see. null when the field or the item isn't available.
+     * @since Phenix Blocks 2.0.0-alpha.2
+     * @return string|null
+    */
+    function pds_data_binding_field($type, $id, $key, $source_args, $block_instance, $attribute_name) {
 
         //===> Users: the same public fields as phenix/user-data <===//
         if ($type === 'user') {
@@ -269,22 +317,59 @@ endif;
 //==== Icon Element ====//
 if (!function_exists('pds_data_binding_icon')) :
     /**
-     * Icon Element: an icon class (font icons, the saved classes are swapped) or an image address (custom icons).
+     * Icon Element: icon classes replace the saved icon classes; an image address (an image icon from a meta field, or the
+     * featured image) sets the image of a custom icon, or replaces a font icon with that image.
      * @since Phenix Blocks 2.0.0-alpha.2
      * @return string
     */
     function pds_data_binding_icon($html, $parsed_block, $values) {
         $icon = trim((string) ($values['icon'] ?? ''));
         if ($icon === '') return $html;
+        $is_url = (bool) preg_match('#^(https?:)?//#i', $icon);
+        $is_custom = ($parsed_block['attrs']['type'] ?? 'font') === 'custom';
         $tags = new WP_HTML_Tag_Processor($html);
-        if (($parsed_block['attrs']['type'] ?? 'font') === 'custom') {
-            if ($tags->next_tag('img')) $tags->set_attribute('src', esc_url($icon));
+        if ($is_custom) {
+            if ($is_url && $tags->next_tag('img')) $tags->set_attribute('src', esc_url($icon));
             return $tags->get_updated_html();
         }
         if (!$tags->next_tag()) return $html;
         $saved = trim((string) ($parsed_block['attrs']['style']['icon'] ?? 'far fa-icons'));
         foreach (preg_split('/\s+/', $saved) as $class) if ($class !== '') $tags->remove_class($class);
+
+        //===> An image in place of a font icon <===//
+        if ($is_url) return pds_data_binding_replace_inner(trim($tags->get_updated_html()), '<img alt="" class="fluid" src="' . esc_url($icon) . '" />');
         foreach (preg_split('/\s+/', $icon) as $class) if ($class !== '') $tags->add_class(sanitize_html_class($class));
         return $tags->get_updated_html();
     }
+endif;
+
+//==== Data Manager Fields for the Editor ====//
+if (!function_exists('pds_data_binding_editor_fields')) :
+    /**
+     * Pass the Data Manager fields (name, label, type, post types, taxonomies) to the editor as window.pdsDataFields,
+     * for the Dynamic Values meta key picker (PB-502). Repeater fields are left out: they hold no single value.
+     * @since Phenix Blocks 2.0.0-alpha.2
+     * @return void
+    */
+    function pds_data_binding_editor_fields() {
+        $fields = array();
+        foreach ((array) get_option('pds_metabox', array()) as $group) {
+            $group = (array) $group;
+            $datatype = (array) ($group['datatype'] ?? array());
+            foreach ((array) ($group['fields'] ?? array()) as $field) {
+                $field = (array) $field;
+                if (empty($field['name']) || ($field['type'] ?? '') === 'repeater') continue;
+                $fields[] = array(
+                    'name'       => sanitize_key($field['name']),
+                    'label'      => sanitize_text_field($field['label'] ?? $field['name']),
+                    'type'       => sanitize_key($field['type'] ?? 'text'),
+                    'post_types' => in_array('post_types', $datatype, true) ? array_map('sanitize_key', (array) ($group['post_types'] ?? array())) : array(),
+                    'taxonomies' => in_array('taxonomies', $datatype, true) ? array_map('sanitize_key', (array) ($group['taxonomies'] ?? array())) : array(),
+                );
+            }
+        }
+        wp_add_inline_script('pds-blocks-logic', 'window.pdsDataFields = ' . wp_json_encode($fields) . ';', 'before');
+    }
+
+    add_action('enqueue_block_editor_assets', 'pds_data_binding_editor_fields');
 endif;

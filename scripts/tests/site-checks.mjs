@@ -109,6 +109,10 @@ const bound = await page.evaluate(() => {
         bind('phenix/button', {label: 'Sample label', url: '#sample', isLink: true}, {label: {source: 'phenix/data', args: {key: 'date'}}, url: {source: 'phenix/data', args: {key: 'link'}}}),
         bind('phenix/media-element', {}, {src: {source: 'phenix/data', args: {key: 'image'}}, alt: {source: 'phenix/data', args: {key: 'title'}}}),
         bind('phenix/icon-element', {}, {icon: {source: 'phenix/data', args: {key: 'title'}}}),
+        bind('phenix/icon-element', {className: 'icon-from-url'}, {icon: {source: 'phenix/data', args: {key: 'link'}}}),
+        bind('phenix/text', {content: 'Saved fallback', tagName: 'h3'}, {content: {source: 'phenix/data', args: {key: 'meta', meta: 'pds_missing_key'}}}),
+        bind('phenix/text', {content: '', tagName: 'h4'}, {content: {source: 'phenix/data', args: {key: 'meta', meta: 'pds_missing_key'}}}),
+        bind('phenix/text', {content: 'Protected', tagName: 'h5'}, {content: {source: 'phenix/data', args: {key: 'meta', meta: '_edit_lock'}}}),
         unbound,
     ];
     const plain = serialize([createBlock('phenix/text', {content: 'Sample title', tagName: 'h2'})]).replace(/<!--.*?-->/g, '').trim();
@@ -127,6 +131,10 @@ else {
         ['Button links to the page', html.includes(`href="${link}"`) || html.includes(`href="${link.replace(/&/g, '&#038;')}"`)],
         ['Media keeps its image (no featured image) and takes the title as alt', /class="px-media-img"[^>]*alt="fas fa-star"|alt="fas fa-star"[^>]*class="px-media-img"/.test(html)],
         ['Icon takes the bound classes', /<i[^>]*class="[^"]*\bfa-star\b/.test(html) && !/<i[^>]*class="[^"]*\bfa-icons\b/.test(html)],
+        ['an image address in a font icon shows the image', /<i[^>]*icon-from-url[^>]*><img[^>]*class="fluid"[^>]*src="[^"]+"[^>]*><\/i>/.test(html)],
+        ['an empty field keeps the saved text', /<h3[^>]*>Saved fallback<\/h3>/.test(html)],
+        ['an empty field with nothing saved shows the field name', /<h4[^>]*>Meta Field<\/h4>/.test(html)],
+        ['protected meta keys are not read', /<h5[^>]*>Protected<\/h5>/.test(html)],
         ['unbound Text renders unchanged', html.includes(bound.unbound)],
     ];
     checks.forEach(([name, ok]) => ok ? pass(`bindings: ${name}`) : fail(`bindings: ${name}`));

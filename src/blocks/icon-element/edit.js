@@ -53,9 +53,10 @@ export default function Edit({ attributes, setAttributes }) {
     const [screen, setScreen] = useState("");
 
     //===> Get Block Properties <===//
-    //===> A bound icon (phenix/data): the editor shows the field's value in place of the saved icon (PB-500) <===//
+    //===> A bound icon (phenix/data): the editor shows the field's value in place of the saved icon; an image address shows as an image (PB-500, PB-502) <===//
     const boundIcon = attributes.metadata?.bindings?.icon && attributes.icon ? attributes.icon : '';
-    const renderAttributes = boundIcon ? {...attributes, style: {...attributes.style, icon: boundIcon}} : attributes;
+    const boundImage = /^(https?:)?\/\//i.test(boundIcon);
+    const renderAttributes = boundIcon ? {...attributes, type: boundImage ? "custom" : attributes.type, style: {...attributes.style, icon: boundIcon}} : attributes;
 
     const renderProps = OptionsRenderer({attributes: renderAttributes, blockProps: useBlockProps()});
     const blockProps = renderProps.blockProps;
@@ -65,7 +66,7 @@ export default function Edit({ attributes, setAttributes }) {
     //===> Set Default Values <===//
     blockProps.className += ` tx-align-center inline-block`;
     blockProps.className += ` ${renderProps.container.className}`;
-    if (attributes.type === "font" && !attributes.style.icon) blockProps.className += ` fas fa-icons`;
+    if (renderAttributes.type === "font" && !renderAttributes.style.icon) blockProps.className += ` fas fa-icons`;
 
     const iconStyle = {
         height: attributes.style.dimensions ? Phenix(document).toREM(attributes.style.dimensions) : Phenix(document).toREM(42),
@@ -143,7 +144,7 @@ export default function Edit({ attributes, setAttributes }) {
         {/*===> Modal Component <===*/}
         {attributes.preview ?  <img src={PreviewImage} alt="" className='fluid' /> :
             <i {...cleanProps} key={`${uniqueKey}`} style={iconStyle}>
-                {attributes.type === "custom" ? <img alt="icon" className='fluid' src={(boundIcon || attributes.style.icon)?.includes("http") ? (boundIcon || attributes.style.icon) : iconURl} />
+                {renderAttributes.type === "custom" ? <img alt="icon" className='fluid' src={renderAttributes.style.icon?.includes("http") || boundImage ? renderAttributes.style.icon : iconURl} />
             : null}</i>
         }
     </>);

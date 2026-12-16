@@ -15,6 +15,7 @@
  * 7. Card (PB-503): repeated per user inside Users Query; the current page outside a query block.
  * 8. Posts Query (PB-504): a block saved before PB-504 renders as before; converted in the editor (Grid Row > Card), its
  *    wrapper keeps the same classes and slider settings; a Card inside it repeats per post, with the pagination after.
+ * 9. Taxonomies (PB-505): the same as 8, per term.
  * Exit code 1 when any check fails.
  */
 import { chromium, request } from 'playwright-core';
@@ -195,7 +196,7 @@ const wrapperOf = (html, name) => {
     const tag = after.slice(after.indexOf('</i>') + 4).match(/<(\w+)([^>]*)>/);
     if (!tag) return null;
     const attributes = Object.fromEntries([...tag[2].matchAll(/([\w-]+)="([^"]*)"/g)].map(match => [match[1], match[2]]));
-    const switchValue = (key, value) => ['data-controls', 'data-pagination', 'data-center'].includes(key) ? (['1', 'true'].includes(value) ? 'on' : ['', 'false', '0'].includes(value) ? undefined : value)
+    const switchValue = (key, value) => ['data-controls', 'data-pagination', 'data-center', 'data-is-navigation'].includes(key) ? (['1', 'true'].includes(value) ? 'on' : ['', 'false', '0'].includes(value) ? undefined : value)
         : key === 'data-autoplay' && ['1', 'true'].includes(value) ? undefined : value;
     const data = Object.fromEntries(Object.entries(attributes).filter(([key]) => key.startsWith('data-')).map(([key, value]) => [key, switchValue(key, value)]).filter(([, value]) => value !== undefined));
     const classes = [...new Set((attributes.class || '').split(/\s+/).filter(name => name && !name.startsWith('wp-block-')))].sort();
@@ -230,6 +231,53 @@ else {
     /page-numbers|pagination/.test(cardResult.html.slice(cardResult.html.lastIndexOf('</h5>'))) ? pass('posts query: the pagination follows the cards') : fail('posts query: no pagination after the cards');
     const problem = cardResult.html.match(phpProblems);
     problem ? fail(`posts query: PHP problem: ${problem[0]}`) : null;
+}
+
+//===> 9. Taxonomies (PB-505) <===//
+const termNames = ['TX Alpha', 'TX Beta', 'TX Gamma'];
+for (const name of termNames) {
+    const created = await api('/wp/v2/categories', { method: 'POST', data: { name } });
+    created.error && !/exists/i.test(created.error) ? fail(`taxonomies: could not create a term (${created.error})`) : null;
+}
+const oldTaxonomies = {
+    grid: {query: {taxonomy: 'category', orderby: 'name'}, template_part: 'tx-missing', isFlexbox: true, flexbox: {equals: 'on', cols: '2', 'cols-md': '4', gpx: '20'}, className: 'tx-grid'},
+    slider: {query: {taxonomy: 'category'}, template_part: 'tx-missing', isFlexbox: true, flexbox: {slider: true, gpx: '20', cols: '2', 'cols-md': '4'}, slider: {type: 'slide', sync: '.tx-other', 'is-navigation': true}, className: 'tx-slider'},
+    plain: {query: {taxonomy: 'category'}, template_part: 'tx-missing'},
+};
+const txContent = Object.entries(oldTaxonomies).map(([name, attributes]) => `${marker(name)}\n<!-- wp:phenix/taxonomies ${JSON.stringify(attributes)} /-->`).join('\n\n');
+const txConverted = await page.evaluate((content) => {
+    const blocks = wp.blocks.parse(content);
+    const shape = blocks.filter(block => block.name === 'phenix/taxonomies').map(block => [block.name, ...block.innerBlocks.map(inner => [inner.name, ...inner.innerBlocks.map(card => card.name)].join(' > '))].join(' > '));
+    const saved = wp.blocks.serialize(blocks);
+    const invalid = [];
+    const walk = list => list.forEach(block => { if (!block.isValid) invalid.push(block.name); walk(block.innerBlocks); });
+    walk(wp.blocks.parse(saved));
+    return {content: saved, shape, invalid};
+}, txContent);
+const txOld = await publish('Taxonomies Before', txContent), txNew = await publish('Taxonomies Converted', txConverted.content);
+if (txOld.error || txNew.error) fail(`taxonomies: could not publish (${txOld.error || txNew.error})`);
+else {
+    [txOld, txNew].forEach(({html}, index) => { const problem = html.match(phpProblems); problem ? fail(`taxonomies: PHP problem (${index ? 'converted' : 'saved before'}): ${problem[0]}`) : null; });
+    JSON.stringify(txConverted.shape) === JSON.stringify(['phenix/taxonomies > phenix/row > phenix/card', 'phenix/taxonomies > phenix/row > phenix/card', 'phenix/taxonomies > phenix/card']) && !txConverted.invalid.length
+        ? pass('taxonomies: opened in the editor, it becomes Grid Row > Card (Card alone with no grid or slider), and saves valid') : fail(`taxonomies: converted to ${JSON.stringify(txConverted.shape)}, invalid after saving: ${txConverted.invalid.join(', ') || 'none'}`);
+    for (const name of ['grid', 'slider']) {
+        const before = wrapperOf(txOld.html, name), after = wrapperOf(txNew.html, name);
+        const same = before && after && JSON.stringify(before.classes) === JSON.stringify(after.classes) && JSON.stringify(before.data) === JSON.stringify(after.data);
+        same ? pass(`taxonomies: the converted ${name} wrapper has the same classes and settings`) : fail(`taxonomies: ${name} wrapper before ${JSON.stringify(before)} after ${JSON.stringify(after)}`);
+    }
+}
+const txCards = await page.evaluate(() => {
+    const {createBlock, serialize} = wp.blocks;
+    const name = createBlock('phenix/text', {type: 'headline', tagName: 'h6', content: '', metadata: {bindings: {content: {source: 'phenix/data', args: {key: 'name'}}}}});
+    return serialize([createBlock('phenix/taxonomies', {query: {taxonomy: 'category', orderby: 'name', number: '3'}}, [createBlock('phenix/row', {flexbox: {equals: 'on', cols: '3'}}, [createBlock('phenix/card', {}, [name])])])]);
+});
+const txResult = await publish('Taxonomies Cards', txCards);
+if (txResult.error) fail(`taxonomies: could not publish the Card block (${txResult.error})`);
+else {
+    const shown = [...txResult.html.matchAll(/<h6[^>]*>([^<]*)<\/h6>/g)].map(match => match[1]);
+    termNames.every(name => shown.includes(name)) ? pass(`taxonomies: the Card repeats per term (${shown.join(', ')})`) : fail(`taxonomies: expected ${termNames.join(', ')}; got ${shown.join(', ') || 'none'}`);
+    const problem = txResult.html.match(phpProblems);
+    problem ? fail(`taxonomies: PHP problem: ${problem[0]}`) : null;
 }
 
 await visitor.dispose();

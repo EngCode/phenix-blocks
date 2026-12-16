@@ -1,25 +1,24 @@
+/*
+ * ===> Taxonomies Edit (PB-505): data settings only. The layout is a Grid Row inside it (grid or slider), and the
+ * Card inside that is repeated per term on the server. A Taxonomies block saved before PB-505 is converted when
+ * opened (see ../query/convert.js and the deprecation in ./index.js).
+*/
+
 //====> WP Modules <====//
 import {__} from '@wordpress/i18n';
-import apiFetch from '@wordpress/api-fetch';
-import { useEffect } from '@wordpress/element';
-import ServerSideRender from '@wordpress/server-side-render';
-import {PanelBody, ToolbarGroup} from '@wordpress/components';
-import {BlockControls, InspectorControls, useBlockProps} from '@wordpress/block-editor';
+import {PanelBody} from '@wordpress/components';
+import {InspectorControls, useBlockProps, useInnerBlocksProps} from '@wordpress/block-editor';
 
 //====> Phenix Modules <====//
 import PreviewImage from './preview.png';
-import SizesSet from '../px-controls/sets/sizes';
-import PxDropDown from '../px-controls/dropdown';
 import PhenixNumber from "../px-controls/number";
 import PhenixSelect from '../px-controls/select';
-import OptionControl from '../px-controls/switch';
+import OptionChips from '../px-controls/option-chips';
 import SelectFromData from '../px-controls/select-data';
-import TemplateMeta from '../px-controls/sets/template-meta';
+import SectionBar from '../px-controls/section-bar';
 
-//====> Phenix Options Sets <=====//
-import ScreensTabs from "../px-controls/tabs";
-import SliderSet from '../px-controls/sets/slider';
-import FlexboxSet from '../px-controls/sets/flexbox';
+//===> New Blocks: a three-column Grid Row holding the Card <===//
+const TEMPLATE = [['phenix/row', {flexbox: {equals: 'on', cols: '1', 'cols-md': '2', 'cols-lg': '3', gpy: '30'}}, [['phenix/card']]]];
 
 //====> Edit Mode <====//
 export default function Edit(props) {
@@ -28,157 +27,63 @@ export default function Edit(props) {
 
     //==> Set Attributes Methods <==//
     const set_value = (target) => PhenixBlocks.set_value(target, attributes, setAttributes);
-    const set_flexbox = (target, screen) => PhenixBlocks.set_flexbox(target, screen, attributes, setAttributes);
-    const set_style = (target, screen) => PhenixBlocks.setObject(target, screen, "style", false, attributes, setAttributes);
-    const set_slider = (target, screen) => PhenixBlocks.setObject(target, screen, 'slider', false, attributes, setAttributes);
     const set_query = (target, screen) => PhenixBlocks.setObject(target, screen, "query", false, attributes, setAttributes);
-    const set_meta_options = (target, screen) => PhenixBlocks.setObject(target, screen, "part_options", false, attributes, setAttributes);
-    
+
     //===> Get Properties <===//
     const {attributes, setAttributes} = props;
+    const hasCardTemplate = !!attributes.template_part;
+    const query = attributes.query || {};
+
+    //===> The Grid Row and the Card Inside <===//
     const blockProps = useBlockProps();
     const uniqueKey = blockProps.id;
-
-    //===> Get Template Part Meta Option <===//
-    useEffect(() => {
-        //===> Fetch Template Part Meta <===//
-        apiFetch({path: 'pds-blocks/v2/options'}).then(Response => {
-            //===> Get Templates Meta List <===//
-            let templates_meta_list = Response['templates_meta'];
-
-            //====> Check if the Template part has the correct current template part name meta <====//
-            if (templates_meta_list[`${attributes.part_name}`]) {
-                //===> Ensure Meta Data and the Current Data are Different <===//
-                //=====> By Compare them using JSON.stringify for deep equality check
-                if (JSON.stringify(templates_meta_list[`${attributes.part_name}`]) === JSON.stringify(attributes.template_meta)) return;
-
-                //===> Define Template Meta <===//
-                const part_options = {};
-
-                //===> Loop through the Meta Options <===//
-                Object.keys(templates_meta_list[`${attributes.part_name}`]['options']).forEach((key) => {
-                    //===> Get Default Value <===//
-                    const defaultValue = templates_meta_list[`${attributes.part_name}`]['options'][key]['value'] || '';
-
-                    //===> Set the Default Value <===//
-                    part_options[key] = attributes.part_options[key] || defaultValue;
-                });
-
-                //===> Set the Attributes <===//
-                setAttributes({template_meta: templates_meta_list[`${attributes.part_name}`], part_options: part_options});
-            }
-        });
-    }, [attributes.part_name, attributes.template_meta, attributes.part_options, setAttributes]);
-
-    //====> Add Slider Class for Editor View <====//
-    if (attributes.flexbox.slider && attributes.flexbox.slider === true) {
-        blockProps.className += ' is-slider-view';
-    }
-
-    //====> Clean Props <===//
-    const { key, ...cleanProps } = blockProps;
+    const innerBlocksProps = useInnerBlocksProps(blockProps, {template: TEMPLATE, templateLock: false});
+    const { key, ...cleanProps } = innerBlocksProps;
 
     //===> Render <===//
     return (<>
-        {/*====> Settings Toolbar <====*/}
-        <BlockControls>
-            <ToolbarGroup className="pds-ui" key={`${uniqueKey}-toolbar`} label={__("Quick Settings", "pds-blocks")}>
-                {attributes.flexbox?.equals || attributes.flexbox?.slider ? <PxDropDown title={__("Columns Number", "pds-blocks")} button={`bg-transparent fs-16 square pxi-columns divider-e border-alpha-25 h-100`} dropList="fs-14 w-min-180">
-                    <li key="pds-styles" className='pdt-15 pdb-5 pdx-15 lineheight-150'>
-                        <PhenixNumber name={"cols"} icon="pxi-mobile" min={0} max={13} value={attributes.flexbox?.cols || 0} onChange={(target) => set_flexbox(target, '')} />
-                        <PhenixNumber name={"cols-sm"} icon="pxi-mobile" min={0} max={13} value={attributes.flexbox['cols-sm'] || 0} onChange={(target) => set_flexbox(target)} />
-                        <PhenixNumber name={`cols-md`} icon="pxi-tablet" min={0} max={13} value={attributes.flexbox[`cols-md`] || 0} onChange={(target) => set_flexbox(target, '')} />
-                        <PhenixNumber name={`cols-lg`} icon="pxi-desktop" min={0} max={13} value={attributes.flexbox[`cols-lg`] || 0} onChange={(target) => set_flexbox(target, '')} />
-                        <PhenixNumber name={`cols-xl`} icon="pxi-stretch-full-width" min={0} max={13} value={attributes.flexbox[`cols-xl`] || 0} onChange={(target) => set_flexbox(target, '')} />
-                    </li>
-                </PxDropDown>: null}
-                {/*===> Dropdown Button <===*/}
-                <PxDropDown title={__("Sizes Options", "pds-blocks")} button={`bg-transparent fs-16 square pxi-aspect-ratio divider-e border-alpha-25 h-100`} dropList="fs-14 w-min-320" >
-                    <li key="sizes" className='pdy-15 pdx-15 lineheight-150'>
-                        <ScreensTabs
-                            sm={(screen) => <SizesSet attributes={attributes} mainSetter={set_style} />}
-                            md={(screen) => <SizesSet screen={screen} attributes={attributes} mainSetter={set_style} />}
-                            lg={(screen) => <SizesSet screen={screen} attributes={attributes} mainSetter={set_style} />}
-                            xl={(screen) => <SizesSet screen={screen} attributes={attributes} mainSetter={set_style} />}
-                        />
-                    </li>
-                </PxDropDown>
-            </ToolbarGroup>
-        </BlockControls>
-        {/* //====> Controls Layout <====// */}
+        {/*====> Controls Layout: the query settings only; layout and styling are on the Grid Row and the Card <====*/}
         <InspectorControls key={`${uniqueKey}-inspector`}>
-            {/*===> Widget Panel <===*/}
-            <PanelBody className="pds-ui" title={__("Query Setting", "pds-blocks")} initialOpen={true}>
-                {/*===> Group <===*/}
+            <SectionBar label={__("Taxonomies Options", "pds-blocks")} />
+            <PanelBody className="pds-ui" title={__("Taxonomies Query", "pds-blocks")} initialOpen={true}>
                 <div className='row gpx-10'>
-                    {/*===> Column <===*/}
-                    <div className='col-12 mb-15'>
-                        <SelectFromData name="taxonomy" options="taxonomies" label={__("Taxonomies", "pds-blocks")} value={attributes.query?.taxonomy || null} valueSetter={(target) => set_query(target, false)} />
+                    {/*===> Taxonomy <===*/}
+                    <div className='col-12 mb-10'>
+                        <SelectFromData name="taxonomy" options="taxonomies" label={__("Taxonomies", "pds-blocks")} value={query.taxonomy || null} valueSetter={(target) => set_query(target, false)} />
                     </div>
-                    {/*===> Column <===*/}
-                    <div className='col-12 mb-15'>
-                        <SelectFromData name="post_type" options="post-types" label={__("Post-Type", "pds-blocks")} value={attributes.query?.post_type || null} valueSetter={(target) => set_query(target, false)} />
+                    {/*===> Post Type <===*/}
+                    <div className='col-12 mb-10'>
+                        <SelectFromData name="post_type" options="post-types" label={__("Post-Type", "pds-blocks")} value={query.post_type || null} valueSetter={(target) => set_query(target, false)} />
                     </div>
-                    {/*===> Column <===*/}
+                    {/*===> Order and Order By <===*/}
+                    <div className='col-12 mb-10'>
+                        <div className='pds-field-pair'>
+                            <div><PhenixSelect key={`order-${query.order}`} label={__("Order", "pds-blocks")} name="order" value={query.order} onChange={set_query} options={[
+                                { label: __('Oldest', "pds-blocks"), value: 'ASC' },
+                                { label: __('Newest', "pds-blocks"),  value: 'DESC' },
+                            ]} /></div>
+                            <div><PhenixSelect key={`orderby-${query.orderby}`} label={__("OrderBy", "pds-blocks")} name="orderby" value={query.orderby} onChange={set_query} options={PhenixBlocks.dataLists.queries.taxOrderBy} /></div>
+                        </div>
+                    </div>
+                    {/*===> Max Items <===*/}
+                    <div className='col-12 mb-10'>
+                        <PhenixNumber name="number" label={__("Max Items", "pds-blocks")} value={query.number} onChange={set_query} />
+                    </div>
+                    {/*===> Card Template <===*/}
                     <div className='col-12 mb-15'>
                         <SelectFromData label={__("Card Template", "pds-blocks")} name="template_part" options="template-parts" value={attributes.template_part} valueSetter={set_value} />
-                    </div>
-                    {/*===> Column <===*/}
-                    <div className='col-6 mb-10'>
-                        <PhenixSelect label={__("Order", "pds-blocks")} name="order" value={attributes.query?.order} onChange={set_query} options={[
-                            { label: __('Oldest', "pds-blocks"), value: 'ASC' },
-                            { label: __('Newest', "pds-blocks"),  value: 'DESC' },
-                        ]} />
-                    </div>
-                    {/*===> Column <===*/}
-                    <div className='col-6 mb-10'>
-                        <PhenixSelect label={__("OrderBy", "pds-blocks")} name="orderby" value={attributes.query?.orderby} onChange={set_query} options={PhenixBlocks.dataLists.queries.taxOrderBy} />
-                    </div>
-                    {/*===> Column <===*/}
-                    <div className='col-12 mb-10'>
-                        <PhenixNumber name="number" label={__("Max Items", "pds-blocks")} value={ attributes.query?.number } onChange={set_query} />
-                    </div>
-                    {/*===> Column <===*/}
-                    <div className='col-6'>
-                        <OptionControl key={`hide_empty-${uniqueKey}`} name={`hide_empty`} value="boolean" checked={attributes.query['hide_empty'] || false} onChange={set_query} type='switch-checkbox' className='small'>{__("Hide Empty", "pds-blocks")}</OptionControl>
-                    </div>
-                    {/*===> Column <===*/}
-                    <div className='col-6'>
-                        <OptionControl key={`withTerms-${uniqueKey}`} name={`withTerms`} value="boolean" checked={attributes.query['withTerms'] || false} onChange={set_query} type='switch-checkbox' className='small'>{__("Sub Terms", "pds-blocks")}</OptionControl>
-                    </div>
-                    {/*===> Column <===*/}
-                    <div className='col-6'>
-                        <OptionControl key={`isFlexbox-${uniqueKey}`} name={`isFlexbox`} value="boolean" checked={attributes.isFlexbox} onChange={set_value} type='switch-checkbox' className='small'>{__("Grid Mode", "pds-blocks")}</OptionControl>
-                    </div>
-                    {/*===> Column <===*/}
-                    <div className='col-6'>
-                        <OptionControl key={`slider-${uniqueKey}`} name={`slider`} value="boolean" checked={attributes.flexbox.slider} onChange={set_flexbox} type='switch-checkbox' className='small'>{__("IS Slider", "pds-blocks")}</OptionControl>
+                        <p className='fs-12 color-gray mt-5 mb-0'>{hasCardTemplate ? __("Each term is shown with this theme template part. Clear it to design the card with the Card block.", "pds-blocks") : __("Design the card in the Card block, or pick a theme template part.", "pds-blocks")}</p>
                     </div>
                 </div>
-                {/*===> Group <===*/}
+                {/*===> Hide Empty and Sub Terms <===*/}
+                <OptionChips items={[
+                    {name: "hide_empty", value: "boolean", label: __("Hide Empty", "pds-blocks"), checked: query.hide_empty || false, onChange: set_query},
+                    {name: "withTerms", value: "boolean", label: __("Sub Terms", "pds-blocks"), checked: query.withTerms || false, onChange: set_query},
+                ]} />
             </PanelBody>
-            <PanelBody className="pds-ui" title={__("Grid Layout", "pds-blocks")} initialOpen={true}>
-                <ScreensTabs
-                    sm={(screen) => <FlexboxSet attributes={attributes} mainSetter={set_flexbox}></FlexboxSet>}
-                    md={(screen) => <FlexboxSet screen={screen} attributes={attributes} mainSetter={set_flexbox} options={"grid-props, align"}></FlexboxSet>}
-                    lg={(screen) => <FlexboxSet screen={screen} attributes={attributes} mainSetter={set_flexbox} options={"grid-props, align"}></FlexboxSet>}
-                    xl={(screen) => <FlexboxSet screen={screen} attributes={attributes} mainSetter={set_flexbox} options={"grid-props, align"}></FlexboxSet>}
-                />
-            </PanelBody>
-            {/*===> Widget Panel <===*/}
-            {attributes.flexbox.slider ? <PanelBody className="pds-ui" title={__("Slider Options", "pds-blocks")} initialOpen={true}>
-                <SliderSet attributes={attributes} mainSetter={set_slider} flexSetter={set_flexbox} />
-            </PanelBody> : null}
-            {/*===> End Widgets Panels <===*/}
         </InspectorControls>
 
         {/* //====> Edit Layout <====// */}
-        {attributes.preview ? 
-            <img src={PreviewImage} alt="" className='fluid' />
-        :
-            <div {...cleanProps}>
-                <ServerSideRender block="phenix/taxonomies" attributes={attributes} />
-            </div>
-        }
+        {attributes.preview ? <img src={PreviewImage} alt="" className='fluid' /> : <div {...cleanProps} key={`${uniqueKey}`} />}
     </>);
 }

@@ -4,8 +4,8 @@
 	"version": "1.0.0",
 	"title": "Card",
 	"category": "phenix-blocks",
-	"description": "The card of a query block, repeated for each item (each user in Users Query, each post in Posts Query). Bind its blocks to Phenix Data to show the item's fields. Outside a query block it shows the current post.",
-	"usesContext": ["phenix/usersQuery", "phenix/usersTemplatePart", "phenix/postsQuery", "phenix/postsTemplatePart", "postId", "postType"],
+	"description": "The card of a query block, repeated for each item (each user in Users Query, each post in Posts Query, each term in Taxonomies). Bind its blocks to Phenix Data to show the item's fields. Outside a query block it shows the current post.",
+	"usesContext": ["phenix/usersQuery", "phenix/usersTemplatePart", "phenix/postsQuery", "phenix/postsTemplatePart", "phenix/taxonomiesQuery", "phenix/taxonomiesTemplatePart", "postId", "postType"],
 	"supports": {
 		"html": false,
 		"reusable": false,

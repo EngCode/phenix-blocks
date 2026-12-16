@@ -1,10 +1,10 @@
 {
 	"apiVersion": 3,
 	"name": "phenix/taxonomies",
-	"version": "0.1.0",
+	"version": "2.0.0",
 	"title": "Taxonomies",
 	"category": "phenix-blocks",
-	"description": "Custom Taxonomies & Categories Query Block.",
+	"description": "Lists the terms of a taxonomy with a Grid Row and a Card inside it, repeated for each term, or a theme card template.",
 	"supports": {
 		"html": false,
         "renaming": true,
@@ -14,6 +14,11 @@
 		"__experimentalMetadata": true,
         "interactivity": {"clientNavigation": true}
 	},
+
+    "providesContext": {
+        "phenix/taxonomiesQuery": "query",
+        "phenix/taxonomiesTemplatePart": "template_part"
+    },
 
     "attributes" : {
         "metadata": {
@@ -33,7 +38,7 @@
 
         "template_part": {
             "type": "string",
-            "default": "_placeholder"
+            "default": ""
         },
 
         "part_options" : {

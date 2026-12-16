@@ -50,11 +50,11 @@ const POST_FIELDS = [
 ];
 
 const TERM_FIELDS = [
-    {key: 'name',        label: __('Name', 'pds-blocks')},
-    {key: 'description', label: __('Description', 'pds-blocks')},
-    {key: 'count',       label: __('Count', 'pds-blocks')},
-    {key: 'link',        label: __('Link', 'pds-blocks')},
-    {key: 'meta',        label: __('Meta Field', 'pds-blocks')},
+    {key: 'name',        label: __('Name', 'pds-blocks'),        value: (term) => term.name},
+    {key: 'description', label: __('Description', 'pds-blocks'), value: (term) => term.description},
+    {key: 'count',       label: __('Count', 'pds-blocks'),       value: (term) => term.count},
+    {key: 'link',        label: __('Link', 'pds-blocks'),        value: (term) => term.link},
+    {key: 'meta',        label: __('Meta Field', 'pds-blocks'),  value: (term, select, args) => args?.meta ? term.meta?.[args.meta] : ''},
 ];
 
 //===> The Item Type from Context <===//
@@ -71,7 +71,7 @@ if (typeof registerBlockBindingsSource === 'function' && !getBlockBindingsSource
     registerBlockBindingsSource({
         name: 'phenix/data',
         label: __('Phenix Data', 'pds-blocks'),
-        usesContext: ['postId', 'postType', 'phenix/userId', 'phenix/termId'],
+        usesContext: ['postId', 'postType', 'phenix/userId', 'phenix/termId', 'phenix/taxonomy'],
 
         //===> Values for the Editor <===//
         getValues({select, context, bindings, clientId}) {
@@ -80,6 +80,7 @@ if (typeof registerBlockBindingsSource === 'function' && !getBlockBindingsSource
             const saved = clientId ? select('core/block-editor').getBlockAttributes(clientId) : {};
             let record = null;
             if (type === 'user') record = select(coreStore).getEntityRecord('root', 'user', context['phenix/userId']);
+            if (type === 'term' && context['phenix/taxonomy']) record = select(coreStore).getEntityRecord('taxonomy', context['phenix/taxonomy'], context['phenix/termId']);
             if (type === 'post' && context?.postId && context?.postType) record = select(coreStore).getEditedEntityRecord('postType', context.postType, context.postId);
 
             const values = {};

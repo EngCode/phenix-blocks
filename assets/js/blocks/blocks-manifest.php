@@ -134,12 +134,14 @@ return array(
 		'version' => '1.0.0',
 		'title' => 'Card',
 		'category' => 'phenix-blocks',
-		'description' => 'The card of a query block, repeated for each item (each user in Users Query, each post in Posts Query). Bind its blocks to Phenix Data to show the item\'s fields. Outside a query block it shows the current post.',
+		'description' => 'The card of a query block, repeated for each item (each user in Users Query, each post in Posts Query, each term in Taxonomies). Bind its blocks to Phenix Data to show the item\'s fields. Outside a query block it shows the current post.',
 		'usesContext' => array(
 			'phenix/usersQuery',
 			'phenix/usersTemplatePart',
 			'phenix/postsQuery',
 			'phenix/postsTemplatePart',
+			'phenix/taxonomiesQuery',
+			'phenix/taxonomiesTemplatePart',
 			'postId',
 			'postType'
 		),
@@ -1217,10 +1219,10 @@ return array(
 	'taxonomies' => array(
 		'apiVersion' => 3,
 		'name' => 'phenix/taxonomies',
-		'version' => '0.1.0',
+		'version' => '2.0.0',
 		'title' => 'Taxonomies',
 		'category' => 'phenix-blocks',
-		'description' => 'Custom Taxonomies & Categories Query Block.',
+		'description' => 'Lists the terms of a taxonomy with a Grid Row and a Card inside it, repeated for each term, or a theme card template.',
 		'supports' => array(
 			'html' => false,
 			'renaming' => true,
@@ -1233,6 +1235,10 @@ return array(
 			'interactivity' => array(
 				'clientNavigation' => true
 			)
+		),
+		'providesContext' => array(
+			'phenix/taxonomiesQuery' => 'query',
+			'phenix/taxonomiesTemplatePart' => 'template_part'
 		),
 		'attributes' => array(
 			'metadata' => array(
@@ -1253,7 +1259,7 @@ return array(
 			),
 			'template_part' => array(
 				'type' => 'string',
-				'default' => '_placeholder'
+				'default' => ''
 			),
 			'part_options' => array(
 				'type' => 'object',

@@ -27,13 +27,19 @@ function pds_taxonomies_render($block_attributes, $content, $block = null) {
 /**
  * The terms of a Taxonomies block, read once per request: get_terms() with the corrections the old render made (empty
  * terms and sub terms shown unless Hide Empty is on, top level only unless Sub Terms is on). Empty when the taxonomy
- * does not exist.
+ * does not exist. With Current Post on (PB-520), only the terms of $post_id (the post in context, else the current post).
  * @since Phenix Blocks 2.0.0-alpha.2
  * @return WP_Term[]
 */
-function pds_taxonomies_terms($query) {
+function pds_taxonomies_terms($query, $post_id = 0) {
     static $runs = array();
     $query = (array) $query;
+    if (!empty($query['current_post'])) {
+        $post_id = $post_id ? (int) $post_id : (int) get_the_ID();
+        if (!$post_id) return array();
+        $query['object_ids'] = $post_id;
+    }
+    unset($query['current_post']);
     if (!isset($query['hide_empty']) || !$query['hide_empty']) {
         $query['hide_empty'] = false;
         $query['hierarchical'] = true;
@@ -55,7 +61,7 @@ function pds_taxonomies_terms($query) {
  * @return string
 */
 function pds_taxonomies_cards($block) {
-    $terms = pds_taxonomies_terms($block->context['phenix/taxonomiesQuery'] ?? array());
+    $terms = pds_taxonomies_terms($block->context['phenix/taxonomiesQuery'] ?? array(), $block->context['postId'] ?? 0);
     $template_part = pds_blocks_template_slug($block->context['phenix/taxonomiesTemplatePart'] ?? '');
 
     $markup = '';

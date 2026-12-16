@@ -69,8 +69,9 @@ const postsQuery = (query = {}) => {
 
 //===> REST Arguments for a Taxonomies Preview: the order, count, empty terms and top level as get_terms() reads them <===//
 const TERMS_ORDERBY = {name: 'name', slug: 'slug', term_group: 'term_group', term_id: 'id', id: 'id', description: 'description', count: 'count'};
-const termsQuery = (query = {}) => {
+const termsQuery = (query = {}, postId = 0) => {
     const args = {per_page: Math.min(parseInt(query.number) || 100, 100), hide_empty: !!query.hide_empty};
+    if (query.current_post) args.post = postId || -1; //===> Current Post (PB-520): the terms of the post in context <===//
     if (!query.withTerms) args.parent = 0;
     if (TERMS_ORDERBY[query.orderby]) args.orderby = TERMS_ORDERBY[query.orderby];
     if (query.order) args.order = `${query.order}`.toLowerCase();
@@ -101,7 +102,7 @@ export default function Edit({clientId, context}) {
     const [activeId, setActiveId] = useState();
 
     //===> Users or Posts, and the Card Blocks <===//
-    const posts = postsQuery(query), terms = termsQuery(query);
+    const posts = postsQuery(query), terms = termsQuery(query, context.postId);
     const {items, blocks} = useSelect((select) => ({
         items: templatePart || type === 'post' ? [] : isPosts ? select(coreStore).getEntityRecords('postType', posts.postType, posts.args)
             : isTerms ? (terms.taxonomy ? select(coreStore).getEntityRecords('taxonomy', terms.taxonomy, terms.args) : [])

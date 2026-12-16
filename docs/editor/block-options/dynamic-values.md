@@ -34,18 +34,20 @@ The fields depend on where the block is:
 | Post | `image`, `image_alt` | the featured image (large size) and its alt text |
 | Post | `author`, `author_link` | the author's display name and posts page |
 | Post | `terms` | term names, comma-separated, of the taxonomy picked under **Dynamic Values** (default Categories) |
+| Post | `share` | the post's address on a share page: Facebook, X, LinkedIn, WhatsApp, Telegram or email (the network picked under **Dynamic Values**; for a Button link) |
 | Post | `meta` | a post meta value (the key picked under **Dynamic Values**) |
 | User | `name`, `first_name`, `last_name`, `description`, `avatar`, `posts_url`, `website`, `posts_count` | as in [User Template](../../blocks/user-template.md#user-data-fields) |
 | Term | `name`, `description`, `count`, `link`, `meta` | the term's fields, or a term meta value |
 
 ## Meta fields and taxonomies
 
-When a block has a **Meta Field** or **Terms** binding, a **Dynamic Values** panel appears in its sidebar:
+When a block has a **Meta Field**, **Terms** or **Share Link** binding, a **Dynamic Values** panel appears in its sidebar:
 
 - **Meta field**: pick a Data Manager field, a registered meta key of the post, or **Other key…** to type any key.
 - **Taxonomy**: pick the taxonomy whose terms are listed.
+- **Network**: pick the share page of a Share Link (default Facebook).
 
-The choice is stored in the binding's arguments (`meta`, `taxonomy`):
+The choice is stored in the binding's arguments (`meta`, `taxonomy`, `network`):
 
 ```html
 <!-- wp:phenix/text {"metadata":{"bindings":{"content":{"source":"phenix/data","args":{"key":"meta","meta":"price"}}}}} -->

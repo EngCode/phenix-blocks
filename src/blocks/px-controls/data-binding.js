@@ -23,6 +23,20 @@ import {USER_FIELDS} from '../user-template/bindings';
 const BOUND_BLOCKS = ['phenix/text', 'phenix/button', 'phenix/media-element', 'phenix/icon-element'];
 const URL_ATTRIBUTES = ['src', 'url', 'icon'];
 
+//===> Share Links: the post's address on a network's share page (PB-520; the same as pds_data_binding_share()) <===//
+export const SHARE_NETWORKS = {facebook: 'Facebook', x: 'X (Twitter)', linkedin: 'LinkedIn', whatsapp: 'WhatsApp', telegram: 'Telegram', email: 'Email'};
+const shareLink = (network = 'facebook', link = '', title = '') => {
+    const url = encodeURIComponent(link || ''), text = encodeURIComponent(title || '');
+    return ({
+        facebook: `https://www.facebook.com/sharer/sharer.php?u=${url}`,
+        x:        `https://twitter.com/intent/tweet?url=${url}&text=${text}`,
+        linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${url}`,
+        whatsapp: `https://wa.me/?text=${text}%20${url}`,
+        telegram: `https://t.me/share/url?url=${url}&text=${text}`,
+        email:    `mailto:?subject=${text}&body=${url}`,
+    })[network] || '';
+};
+
 //===> Post Terms: the names of the post's terms in a taxonomy (default category) <===//
 const postTerms = (post, select, args) => {
     const taxonomy = select(coreStore).getTaxonomy(args?.taxonomy || 'category');
@@ -46,6 +60,7 @@ const POST_FIELDS = [
     {key: 'author',      label: __('Author', 'pds-blocks'),         value: (post, select) => post.author ? select(coreStore).getUser(post.author)?.name : ''},
     {key: 'author_link', label: __('Author Link', 'pds-blocks'),    value: (post, select) => post.author ? select(coreStore).getUser(post.author)?.link : ''},
     {key: 'terms',       label: __('Terms', 'pds-blocks'),          value: postTerms},
+    {key: 'share',       label: __('Share Link', 'pds-blocks'),     value: (post, select, args) => shareLink(args?.network, post.link, post.title?.raw ?? post.title?.rendered ?? '')},
     {key: 'meta',        label: __('Meta Field', 'pds-blocks'),     value: (post, select, args) => post.meta?.[args?.meta]},
 ];
 
@@ -120,7 +135,7 @@ const ATTRIBUTE_NAMES = {content: __('Text', 'pds-blocks'), label: __('Label', '
 
 const DynamicValuesPanel = ({attributes, setAttributes}) => {
     const bindings = attributes.metadata?.bindings || {};
-    const editable = Object.entries(bindings).filter(([, binding]) => binding?.source === 'phenix/data' && ['meta', 'terms'].includes(binding?.args?.key));
+    const editable = Object.entries(bindings).filter(([, binding]) => binding?.source === 'phenix/data' && ['meta', 'terms', 'share'].includes(binding?.args?.key));
 
     //===> Known Meta Keys and Taxonomies <===//
     const {postType, metaKeys, taxonomies} = useSelect((select) => {
@@ -152,7 +167,12 @@ const DynamicValuesPanel = ({attributes, setAttributes}) => {
     return (<PanelBody className="pds-ui" title={__('Dynamic Values', 'pds-blocks')} initialOpen={true}><div style={{display: "grid", gap: "16px"}}>
         {editable.map(([attribute, binding]) => {
             const args = binding.args || {};
-            const label = `${ATTRIBUTE_NAMES[attribute] || attribute} · ${args.key === 'meta' ? __('Meta field', 'pds-blocks') : __('Taxonomy', 'pds-blocks')}`;
+            const label = `${ATTRIBUTE_NAMES[attribute] || attribute} · ${args.key === 'meta' ? __('Meta field', 'pds-blocks') : args.key === 'share' ? __('Network', 'pds-blocks') : __('Taxonomy', 'pds-blocks')}`;
+
+            //===> Share Link: the network <===//
+            if (args.key === 'share') return <SelectControl key={attribute} __nextHasNoMarginBottom __next40pxDefaultSize label={label}
+                value={args.network || 'facebook'} onChange={(value) => setArg(attribute, 'network', value)}
+                options={Object.entries(SHARE_NETWORKS).map(([value, name]) => ({label: name, value}))} />;
 
             //===> Terms: the taxonomy <===//
             if (args.key === 'terms') return <SelectControl key={attribute} __nextHasNoMarginBottom __next40pxDefaultSize label={label}

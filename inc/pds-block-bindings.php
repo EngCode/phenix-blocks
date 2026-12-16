@@ -149,9 +149,33 @@ if (!function_exists('pds_data_binding_field')) :
                 $terms = get_the_terms($post, $taxonomy);
                 if (!$terms || is_wp_error($terms)) return '';
                 return esc_html(implode(', ', wp_list_pluck($terms, 'name')));
+            case 'share':       return pds_data_binding_share($source_args['network'] ?? 'facebook', get_permalink($post), get_the_title($post));
             case 'meta':        return pds_data_binding_meta('post', $post->ID, $source_args);
         }
         return null;
+    }
+endif;
+
+//==== Share Links ====//
+if (!function_exists('pds_data_binding_share')) :
+    /**
+     * The address of a post on a network's share page (Facebook, X, LinkedIn, WhatsApp, Telegram, email), for a
+     * Button link bound to the Share Link field (PB-520). The same addresses as the editor's shareLink().
+     * @since Phenix Blocks 2.0.0-alpha.2
+     * @return string|null
+    */
+    function pds_data_binding_share($network, $link, $title) {
+        $url = rawurlencode((string) $link);
+        $text = rawurlencode(wp_strip_all_tags(html_entity_decode((string) $title, ENT_QUOTES, 'UTF-8')));
+        $links = array(
+            'facebook' => 'https://www.facebook.com/sharer/sharer.php?u=' . $url,
+            'x'        => 'https://twitter.com/intent/tweet?url=' . $url . '&text=' . $text,
+            'linkedin' => 'https://www.linkedin.com/sharing/share-offsite/?url=' . $url,
+            'whatsapp' => 'https://wa.me/?text=' . $text . '%20' . $url,
+            'telegram' => 'https://t.me/share/url?url=' . $url . '&text=' . $text,
+            'email'    => 'mailto:?subject=' . $text . '&body=' . $url,
+        );
+        return $links[is_string($network) ? $network : ''] ?? null;
     }
 endif;
 

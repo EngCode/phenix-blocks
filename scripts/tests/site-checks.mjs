@@ -18,6 +18,8 @@
  * 9. Taxonomies (PB-505): the same as 8, per term.
  * 10. Users Query (PB-125 follow-up): saved with its own wrapper or saved before as a PHP block, it converts to
  *     Grid Row > Card with the same wrapper; the new structure repeats the card per user.
+ * 11. Post parts (PB-520): Theme Part post/info, post/tags and post/thumbnail turn into Phenix blocks that save valid; on a
+ *     post they show its date, author, share links and its own tags (Taxonomies with Current Post).
  * Exit code 1 when any check fails.
  */
 import { chromium, request } from 'playwright-core';
@@ -311,6 +313,41 @@ else {
     JSON.stringify(before) === JSON.stringify(after) ? pass(`users query: the Grid Row has the same classes as the old wrapper (${before.classes.join(' ')})`) : fail(`users query: wrapper before ${JSON.stringify(before)} after ${JSON.stringify(after)}`);
     /<h3[^>]*>[^<]+<\/h3>/.test(uqNew.html.slice(uqNew.html.indexOf('id="pq-uq"'))) ? pass('users query: the Card inside the Grid Row repeats per user') : fail('users query: no user card inside the Grid Row');
     [uqOld, uqNew].forEach(({html}) => { const problem = html.match(phpProblems); problem ? fail(`users query: PHP problem: ${problem[0]}`) : null; });
+}
+
+//===> 11. Post Parts as Phenix Blocks <===//
+const tagIds = [];
+for (const name of ['PP Red', 'PP Blue']) {
+    const found = await api(`/wp/v2/tags?search=${encodeURIComponent(name)}`);
+    const tag = found.data?.length ? { data: found.data[0] } : await api('/wp/v2/tags', { method: 'POST', data: { name } });
+    tag.error ? fail(`post parts: could not create a tag (${tag.error})`) : tagIds.push(tag.data.id);
+}
+if (!(await api('/wp/v2/tags?search=PP%20Unused')).data?.length) await api('/wp/v2/tags', { method: 'POST', data: { name: 'PP Unused' } });
+const parts = await page.evaluate(() => {
+    const {createBlock, serialize, parse, switchToBlockType} = wp.blocks;
+    const result = {};
+    for (const [part, target] of [['post/info', 'phenix/group'], ['post/tags', 'phenix/group'], ['post/thumbnail', 'phenix/media-element']]) {
+        const blocks = switchToBlockType(createBlock('phenix/theme-part', {part_name: part}), target) || [];
+        const walk = list => list.some(item => !item.isValid || walk(item.innerBlocks));
+        const content = serialize(blocks);
+        result[part] = {count: blocks.length, invalid: walk(parse(content)), content};
+    }
+    return result;
+});
+const partsOk = Object.values(parts).every(part => part.count && !part.invalid);
+partsOk ? pass('post parts: post/info, post/tags and post/thumbnail turn into Phenix blocks that save valid') : fail(`post parts: ${JSON.stringify(Object.fromEntries(Object.entries(parts).map(([key, part]) => [key, [part.count, part.invalid]])))}`);
+const partPost = await api(`/wp/v2/${postsBase}`, { method: 'POST', data: { title: 'Parts & Post', status: 'publish', tags: tagIds, content: Object.values(parts).map(part => part.content).join('\n\n') } });
+if (partPost.error) fail(`post parts: could not publish (${partPost.error})`);
+else {
+    await page.goto(`${url}/wp-admin/options-permalink.php`); //===> check 5 registers the post type again: refresh the rewrite rules <===//
+    const html = await (await visitor.get(partPost.data.link.replace(/^https?:\/\/[^/]+/, ''))).text();
+    const problem = html.match(phpProblems);
+    problem ? fail(`post parts: PHP problem: ${problem[0]}`) : null;
+    html.includes('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(partPost.data.link)) ? pass('post parts: the share buttons link to the post') : fail('post parts: no Facebook share link for the post');
+    html.includes('Parts%20%26%20Post') ? pass('post parts: share text is the encoded title') : fail('post parts: the share text is not the encoded title');
+    const tagsShown = ['PP Red', 'PP Blue'].every(name => new RegExp(`>${name}<`).test(html)) && !/>PP Unused</.test(html);
+    tagsShown ? pass('post parts: Post Tags shows the post\'s own tags only') : fail('post parts: Post Tags did not show exactly the post\'s tags');
+    /far fa-user[^>]*>admin</.test(html) || /fa-user[\s\S]{0,200}>admin</.test(html) ? pass('post parts: Post Info shows the author') : fail('post parts: no author in Post Info');
 }
 
 await visitor.dispose();

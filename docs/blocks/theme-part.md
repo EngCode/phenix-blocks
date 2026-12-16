@@ -54,3 +54,21 @@ Inserts a PHP template part from the active theme's `template-parts` folder: hea
 ## Output
 
 Dynamic (rendered in PHP by `px_theme_part_render`): `get_template_part('template-parts/(name)', null, $attributes)`. The block's attributes are passed to the template part as its `$args`.
+
+## Post parts as Phenix blocks
+
+Since PB-520 the three post parts most single templates use are also available as Phenix blocks bound to [Dynamic Values](../editor/block-options/dynamic-values.md), so they can be styled in the editor and work with any theme:
+
+| Theme part | Blocks |
+|---|---|
+| `post/info` | **Post Info**: a flex Group with the date and the author (Text with an icon) and share buttons (Button links bound to the Share Link field: Facebook, X, LinkedIn, WhatsApp) |
+| `post/tags` | **Post Tags**: a Group with a "Tags Keywords" heading and a Taxonomies block (Post Tags, **Current Post** on) whose Card is a tiny Button bound to the tag's name and link |
+| `post/thumbnail` | **Post Thumbnail**: a Media Element (4:3, large radius) bound to the featured image and its alt text |
+
+Three ways to use them, none applied by itself:
+
+- the inserter: **Post Info**, **Post Tags** and **Post Thumbnail** (variations of Group);
+- a Theme Part block that shows one of these parts: **Edit as Blocks → Replace with …** in its sidebar, or the block toolbar's Transform menu;
+- copy the blocks from one template to another as usual.
+
+The theme's PHP files are not changed, and Theme Part blocks keep rendering them until they are replaced. The share buttons have no "Share" counter or copy-link button: a part that computes something stays a theme part. Known issue: in a constrained layout (the editor canvas, block themes) a Media Element ratio is measured against the parent's width, so the thumbnail can be taller than 4:3 there; Phenix themes are not affected.

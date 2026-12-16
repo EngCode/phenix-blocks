@@ -3,8 +3,9 @@ import {__} from '@wordpress/i18n';
 import apiFetch from '@wordpress/api-fetch';
 import { useEffect } from '@wordpress/element';
 import ServerSideRender from '@wordpress/server-side-render';
-import {PanelBody} from '@wordpress/components';
-import {InspectorControls, useBlockProps} from '@wordpress/block-editor';
+import {PanelBody, Button} from '@wordpress/components';
+import {useDispatch} from '@wordpress/data';
+import {InspectorControls, useBlockProps, store as blockEditorStore} from '@wordpress/block-editor';
 
 //====> Preview Image <====//
 import PreviewImage from './preview.jpg';
@@ -13,9 +14,12 @@ import PreviewImage from './preview.jpg';
 import TemplateMeta from '../px-controls/sets/template-meta';
 import SelectFromData from '../px-controls/select-data';
 import SectionBar from '../px-controls/section-bar';
+import {POST_PARTS, postPartBlocks} from './post-parts';
 
 //====> Edit Mode <====//
-export default function Edit({ attributes, setAttributes }) {
+export default function Edit({ attributes, setAttributes, clientId }) {
+    const {replaceBlocks} = useDispatch(blockEditorStore);
+    const postPart = POST_PARTS[attributes.part_name];
     //====> Attributes Renderers <====//
     const PhenixBlocks = window.PhenixBlocks;
 
@@ -71,6 +75,11 @@ export default function Edit({ attributes, setAttributes }) {
                 {/*===> The template part's own options (from its meta) <===*/}
                 <TemplateMeta key={`${uniqueKey}-template_meta`} attributes={attributes} mainSetter={set_meta_options} />
             </PanelBody>
+            {/*===> post/info, post/tags, post/thumbnail: the same part as Phenix blocks with dynamic values (PB-520) <===*/}
+            {postPart ? <PanelBody className="pds-ui" title={__("Edit as Blocks", "pds-blocks")} initialOpen={true}>
+                <p className='fs-13 color-gray mb-10'>{__("This part is also available as Phenix blocks bound to the post's fields, which you can style in the editor. The theme's file is not changed.", "pds-blocks")}</p>
+                <Button variant="secondary" onClick={() => replaceBlocks(clientId, postPartBlocks(attributes.part_name))}>{__("Replace with ", "pds-blocks") + postPart.title}</Button>
+            </PanelBody> : null}
         </InspectorControls>
 
         {/* //====> Edit Layout <====// */}

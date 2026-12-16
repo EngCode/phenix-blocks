@@ -79,6 +79,7 @@ export default function Edit(props) {
                 <OptionChips items={[
                     {name: "hide_empty", value: "boolean", label: __("Hide Empty", "pds-blocks"), checked: query.hide_empty || false, onChange: set_query},
                     {name: "withTerms", value: "boolean", label: __("Sub Terms", "pds-blocks"), checked: query.withTerms || false, onChange: set_query},
+                    {name: "current_post", value: "boolean", label: __("Current Post", "pds-blocks"), checked: query.current_post || false, onChange: set_query},
                 ]} />
             </PanelBody>
         </InspectorControls>

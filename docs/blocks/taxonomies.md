@@ -56,7 +56,7 @@ Lists the terms of a taxonomy (categories, tags or custom taxonomies). Since PB-
 ## Editor options
 
 - **Sidebar** (the query only; layout and styling are on the Grid Row and the Card):
-  - **Taxonomies Query:** taxonomy, post type, order, order by, max items, **Card Template** (empty to design the card in the Card block), and the **Hide Empty** and **Sub Terms** chips.
+  - **Taxonomies Query:** taxonomy, post type, order, order by, max items, **Card Template** (empty to design the card in the Card block), and the **Hide Empty**, **Sub Terms** and **Current Post** chips. **Current Post** (PB-520) lists only the terms of the current post (the post in context in a loop, else the page's post), for a "tags of this post" list.
 - **Canvas:** the Card shows the first term to edit and the other terms as previews (click one to edit with its values).
 
 ## Blocks saved before PB-505

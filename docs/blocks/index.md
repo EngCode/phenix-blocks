@@ -31,7 +31,7 @@ title: "Blocks"
 | [List Item](./text-list-item.md) | `phenix/text-list-item` | static | Text &lt;li&gt; element for Lists. |
 | [Theme Part](./theme-part.md) | `phenix/theme-part` | dynamic | Pull a Dynamic Template Part From Current Theme. |
 | [User Template](./user-template.md) | `phenix/user-template` | dynamic | The card of Users Query blocks saved before the Card block. Change it to a Card from the block toolbar. |
-| [Users Query](./users-query.md) | `phenix/users-query` | dynamic | Lists site users, each shown with the Card block or a theme card template. |
+| [Users Query](./users-query.md) | `phenix/users-query` | dynamic | Lists site users with a Grid Row and a Card inside it, repeated for each user, or a theme card template. |
 
 <!-- generated:end -->
 

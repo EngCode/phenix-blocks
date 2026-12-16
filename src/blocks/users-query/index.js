@@ -11,13 +11,29 @@ import Edit from './edit';
 import metadata from './block.json';
 import {withRepair} from '../pds-deprecations';
 import {isGridMode, renderedAttributes, gridClasses} from './render';
+import {gridRowAttributes, queryAttributes} from '../query/convert';
 
 //===> WordPress Modules <===//
 import {registerBlockType, createBlock} from '@wordpress/blocks';
 import {InnerBlocks, useBlockProps} from '@wordpress/block-editor';
 
-//===> Block Output: the grid or slider wrapper; User Template renders the users inside it on the server <===//
-const save = ({attributes}) => {
+//===> Block Output: the inner blocks only (a Grid Row holding the Card), as Posts Query (PB-504) <===//
+const save = () => <InnerBlocks.Content />;
+
+//===> The Layout Saved on the Block Itself (2.0.0-alpha.2 before the Grid Row): Grid or Slider Mode to a Grid Row Around the
+// Saved Blocks; Otherwise the Plain Wrapper's Classes and Styles to a Group, or Nothing When It Had None <===//
+const layoutBlocks = (attributes, innerBlocks) => {
+    const grid = gridRowAttributes(attributes);
+    if (grid) return [createBlock('phenix/row', grid, innerBlocks)];
+    const kept = {};
+    ['style', 'typography', 'responsive'].forEach(name => { if (attributes[name] && Object.keys(attributes[name]).length) kept[name] = attributes[name]; });
+    if (attributes.className) kept.className = attributes.className;
+    if (attributes.id) kept.id = attributes.id;
+    return Object.keys(kept).length ? [createBlock('phenix/group', kept, innerBlocks)] : innerBlocks;
+};
+
+//===> Saved with Its Own Wrapper (2.0.0-alpha.2, PB-125): the Wrapper Becomes a Grid Row (or a Group) Around the Card <===//
+const wrapperSave = ({attributes}) => {
     //====> Attributes Renderers <====//
     const OptionsRenderer = window.PhenixBlocks.OptionsRenderer;
 
@@ -34,12 +50,21 @@ const save = ({attributes}) => {
     );
 };
 
-//===> Before 2.0.0-alpha.2 the Block Was Rendered in PHP and Saved Nothing: Add a Card and Keep the Card Template <===//
+const wrapperBlock = withRepair({
+    attributes: metadata.attributes,
+    supports: metadata.supports,
+    save: wrapperSave,
+    migrate: (attributes, innerBlocks) => [queryAttributes(attributes), layoutBlocks(attributes, innerBlocks)],
+});
+
+//===> Before 2.0.0-alpha.2 the Block Was Rendered in PHP and Saved Nothing: Grid Row (in grid or slider mode) and a Card, the Card
+// Template Kept <===//
 const dynamicBlock = withRepair({
     attributes: {...metadata.attributes, template_part: {type: 'string', default: '_placeholder'}},
     supports: metadata.supports,
     save: () => null,
-    migrate: (attributes) => [attributes, [createBlock('phenix/card')]],
+    isEligible: (attributes, innerBlocks) => !innerBlocks?.length,
+    migrate: (attributes) => [queryAttributes(attributes), layoutBlocks(attributes, [createBlock('phenix/card')])],
 });
 
 //===> Register Block <===//
@@ -53,5 +78,5 @@ registerBlockType(metadata, {
     save,
 
     /**===> Older Saved Content <===*/
-    deprecated: [dynamicBlock],
+    deprecated: [wrapperBlock, dynamicBlock],
 });

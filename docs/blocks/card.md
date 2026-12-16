@@ -15,7 +15,7 @@ verified: 2026-12-14
 | Category | `phenix-blocks` |
 | Rendering | dynamic (PHP: `pds_card_render` in `src/blocks/card/index.php`) |
 | API version | 3 |
-| Parent | [Users Query](./users-query.md) |
+| Parent | any |
 | Inner blocks | any |
 | Source | `src/blocks/card/` |
 

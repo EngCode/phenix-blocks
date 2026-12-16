@@ -16,6 +16,8 @@
  * 8. Posts Query (PB-504): a block saved before PB-504 renders as before; converted in the editor (Grid Row > Card), its
  *    wrapper keeps the same classes and slider settings; a Card inside it repeats per post, with the pagination after.
  * 9. Taxonomies (PB-505): the same as 8, per term.
+ * 10. Users Query (PB-125 follow-up): saved with its own wrapper or saved before as a PHP block, it converts to
+ *     Grid Row > Card with the same wrapper; the new structure repeats the card per user.
  * Exit code 1 when any check fails.
  */
 import { chromium, request } from 'playwright-core';
@@ -278,6 +280,37 @@ else {
     termNames.every(name => shown.includes(name)) ? pass(`taxonomies: the Card repeats per term (${shown.join(', ')})`) : fail(`taxonomies: expected ${termNames.join(', ')}; got ${shown.join(', ') || 'none'}`);
     const problem = txResult.html.match(phpProblems);
     problem ? fail(`taxonomies: PHP problem: ${problem[0]}`) : null;
+}
+
+//===> 10. Users Query with a Grid Row <===//
+const uqGrid = {query: {number: 5}, isFlexbox: true, flexbox: {equals: 'on', cols: '1', 'cols-md': '3', gpx: '20'}, className: 'uq-grid'};
+const uq = await page.evaluate((attributes) => {
+    const {createBlock, serialize, parse, getBlockType, getSaveContent} = wp.blocks;
+    const type = getBlockType('phenix/users-query');
+    const name = createBlock('phenix/text', {type: 'headline', tagName: 'h3', content: '', metadata: {bindings: {content: {source: 'phenix/data', args: {key: 'name'}}}}});
+    const card = createBlock('phenix/card', {}, [name]);
+    //===> Markup as 2.0.0-alpha.2 saved it before the Grid Row: the wrapper deprecation's save <===//
+    const full = {...Object.fromEntries(Object.entries(type.attributes).map(([key, value]) => [key, value.default]).filter(([, value]) => value !== undefined)), ...attributes};
+    const wrapperHTML = getSaveContent({...type, save: type.deprecated[0].save}, full, [card]);
+    const oldWrapper = `<!-- wp:phenix/users-query ${JSON.stringify(attributes)} -->\n${wrapperHTML}\n<!-- /wp:phenix/users-query -->`;
+    const oldDynamic = `<!-- wp:phenix/users-query ${JSON.stringify(attributes)} /-->`;
+    const shapes = [oldWrapper, oldDynamic].map(content => {
+        const [block] = parse(content);
+        const again = parse(serialize([block]));
+        const walk = list => list.some(item => !item.isValid || walk(item.innerBlocks));
+        return {shape: [block.name, ...block.innerBlocks.map(inner => [inner.name, ...inner.innerBlocks.map(child => child.name)].join(' > '))].join(' > '), invalid: walk(again), content: serialize([block])};
+    });
+    return {wrapperHTML, oldWrapper, shapes};
+}, uqGrid);
+const uqOld = await publish('Users Query Before', marker('uq') + '\n' + uq.oldWrapper), uqNew = await publish('Users Query Converted', marker('uq') + '\n' + uq.shapes[0].content);
+if (uqOld.error || uqNew.error) fail(`users query: could not publish (${uqOld.error || uqNew.error})`);
+else {
+    uq.shapes.every(item => item.shape === 'phenix/users-query > phenix/row > phenix/card' && !item.invalid) ? pass('users query: saved with its wrapper or as a PHP block, it opens as Grid Row > Card and saves valid')
+        : fail(`users query: converted to ${JSON.stringify(uq.shapes.map(item => [item.shape, item.invalid]))}`);
+    const before = wrapperOf(uqOld.html, 'uq'), after = wrapperOf(uqNew.html, 'uq');
+    JSON.stringify(before) === JSON.stringify(after) ? pass(`users query: the Grid Row has the same classes as the old wrapper (${before.classes.join(' ')})`) : fail(`users query: wrapper before ${JSON.stringify(before)} after ${JSON.stringify(after)}`);
+    /<h3[^>]*>[^<]+<\/h3>/.test(uqNew.html.slice(uqNew.html.indexOf('id="pq-uq"'))) ? pass('users query: the Card inside the Grid Row repeats per user') : fail('users query: no user card inside the Grid Row');
+    [uqOld, uqNew].forEach(({html}) => { const problem = html.match(phpProblems); problem ? fail(`users query: PHP problem: ${problem[0]}`) : null; });
 }
 
 await visitor.dispose();

@@ -1580,7 +1580,7 @@ return array(
 		'version' => '2.0.0',
 		'title' => 'Users Query',
 		'category' => 'phenix-blocks',
-		'description' => 'Lists site users, each shown with the Card block or a theme card template.',
+		'description' => 'Lists site users with a Grid Row and a Card inside it, repeated for each user, or a theme card template.',
 		'supports' => array(
 			'html' => false,
 			'renaming' => true,

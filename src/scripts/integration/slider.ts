@@ -168,7 +168,7 @@ PhenixElements.prototype.slider = function (options?:{
                 //===> Features & Modes <===//
                 sync = inline('data-sync') || options?.sync,
                 padding = inline('data-padding') || options?.padding,
-                isNavigation = parseInt(inline('data-is-navigation')) || options?.isNavigation,
+                isNavigation = ['1', 'true'].includes(`${inline('data-is-navigation')}`.trim()) || options?.isNavigation, //===> "1" (PHP) or "true" (editor) <===//
 
                 //===> Animations <===//
                 updateAfter = inline('data-update-after') || options?.updateAfter,

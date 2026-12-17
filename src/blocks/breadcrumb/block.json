@@ -1,0 +1,54 @@
+{
+	"apiVersion": 3,
+	"name": "phenix/breadcrumb",
+	"version": "1.0.0",
+	"title": "Breadcrumb",
+	"category": "phenix-blocks",
+	"description": "The links from the home page to the page being viewed. The items come from the site; the separator, the home link and the styling are set here.",
+	"keywords": ["breadcrumb", "page head", "navigation"],
+	"supports": {
+		"html": false,
+        "renaming": true,
+        "__experimentalOnEnter": true,
+		"__experimentalMetadata": true,
+        "interactivity": {"clientNavigation": true}
+	},
+
+    "attributes" : {
+        "metadata": {
+            "type": "object",
+            "default": {}
+        },
+		"preview" : {
+			"type": "boolean",
+			"default": false
+		},
+
+		"setting": {
+			"type": "object",
+			"default": {}
+		},
+
+		"typography": {
+            "type": "object",
+            "default": {}
+        },
+
+        "style": {
+            "type": "object",
+            "default": {}
+        },
+
+        "responsive": {
+            "type": "object",
+            "default": {}
+        }
+	},
+	"example": {
+        "attributes": {
+            "preview": true
+        }
+    },
+	"textdomain": "pds-blocks",
+	"editorScript": "file:./index.js"
+}

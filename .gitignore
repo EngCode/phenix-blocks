@@ -7,5 +7,6 @@ _pdb-assets/
 .cursor
 # Documentation
 dev.code-workspace
-docs
-docs-src
+docs/.vitepress/dist
+docs/.vitepress/cache
+info-private

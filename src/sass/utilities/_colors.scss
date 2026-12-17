@@ -5,7 +5,8 @@
 */
 
 //==== Brands Variables ====//
-:root {
+$px-root: ':root' !default;
+@at-root #{$px-root} {
     --facebook-color :#505cd6;
     --twitter-color  :#1da1f2;
     --youtube-color  :#e43e3c;

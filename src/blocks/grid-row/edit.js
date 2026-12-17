@@ -1,6 +1,6 @@
 //====> WP Modules <====//
 import {__} from '@wordpress/i18n';
-import {useEffect} from '@wordpress/element';
+import {useEffect, useState} from '@wordpress/element';
 import {PanelBody, Toolbar, ToolbarGroup} from '@wordpress/components';
 import {BlockControls, InspectorControls, useBlockProps, useInnerBlocksProps} from '@wordpress/block-editor';
 
@@ -11,6 +11,10 @@ import ScreensTabs from "../px-controls/tabs";
 import PxDropDown from '../px-controls/dropdown';
 import PhenixNumber from "../px-controls/number";
 import OptionControl from '../px-controls/switch';
+import OptionChips from '../px-controls/option-chips';
+import SectionBar from '../px-controls/section-bar';
+import AdvancedModal from '../px-controls/advanced-modal';
+import ScreensBar, {screenTitle} from '../px-controls/screens-bar';
 
 //====> Phenix Options Sets <=====//
 import SizesSet from '../px-controls/sets/sizes';
@@ -24,6 +28,8 @@ import MarginSet from '../px-controls/sets/margin';
 import PositionSet from '../px-controls/sets/position';
 import EffectsSet from '../px-controls/sets/effects';
 import BorderSet from '../px-controls/sets/border';
+import StylingPanels from '../px-controls/sets/styling-panels';
+import StylingToolbar from '../px-controls/sets/styling-toolbar';
 
 //====> Edit Mode <====//
 export default function Edit({ attributes, setAttributes }) {    
@@ -37,6 +43,20 @@ export default function Edit({ attributes, setAttributes }) {
     const set_style = (target, screen) => PhenixBlocks.setObject(target, screen, "style", false, attributes, setAttributes);
     const set_slider = (target, screen) => PhenixBlocks.setObject(target, screen, 'slider', false, attributes, setAttributes);
     const set_typography = (target, screen) => PhenixBlocks.setObject(target, screen, "typography", false, attributes, setAttributes);
+
+    //===> Sidebar State: the screen the per-screen panels edit, and the panels that are on <===//
+    const [screen, setScreen] = useState("");
+    const screenPoint = screen ? `-${screen}` : "";
+    const isSlider = attributes.flexbox?.slider ? true : false;
+    const hasStyle = attributes.flexbox?.['style-support'] ? true : false;
+
+    //===> Slider Fields of the Advanced Modal (wrapper classes share their name with the on/off switch, so only text values show) <===//
+    const textValue = (value) => typeof value === "string" ? value : "";
+    const sliderAdvanced = {
+        arrow: textValue(attributes.slider?.arrow), controls: textValue(attributes.slider?.controls),
+        page: textValue(attributes.slider?.page), pagination: textValue(attributes.slider?.pagination),
+        sync: textValue(attributes.slider?.sync),
+    };
 
     //===> View Script <===//
     useEffect(() => PhenixBlocks.viewScript(), []);
@@ -60,153 +80,61 @@ export default function Edit({ attributes, setAttributes }) {
 
     //===> Render <===//
     return (<>
-        {/*====> Settings Toolbar <====*/}
+        {/*====> Toolbar: shortcuts to Sizes, Typography and Colors; every other option is in the sidebar (PB-386, PB-500) <====*/}
         <BlockControls>
-            <ToolbarGroup key={`${uniqueKey}-toolbar`} label={__("Quick Settings", "pds-blocks")}>
-                {/*===> Dropdown Button <===*/}
-                {attributes.flexbox?.equals || attributes.flexbox?.slider ? <PxDropDown title={__("Columns Number", "pds-blocks")} button={`bg-transparent fs-16 square fas fa-columns divider-e border-alpha-25 h-100`} dropList="fs-14 w-min-180">
-                    <li key="pds-styles" className='pdt-15 pdb-5 pdx-15 lineheight-150'>
-                        <PhenixNumber name={"cols"} icon="fas fa-mobile-alt" min={0} max={13} value={attributes.flexbox?.cols || 0} onChange={(target) => set_flexbox(target)} />
-                        <PhenixNumber name={"cols-sm"} icon="fas fa-mobile" min={0} max={13} value={attributes.flexbox['cols-sm'] || 0} onChange={(target) => set_flexbox(target)} />
-                        <PhenixNumber name={`cols-md`} icon="fas fa-tablet" min={0} max={13} value={attributes.flexbox[`cols-md`] || 0} onChange={(target) => set_flexbox(target)} />
-                        <PhenixNumber name={`cols-lg`} icon="fas fa-laptop" min={0} max={13} value={attributes.flexbox[`cols-lg`] || 0} onChange={(target) => set_flexbox(target)} />
-                        <PhenixNumber name={`cols-xl`} icon="fas fa-desktop" min={0} max={13} value={attributes.flexbox[`cols-xl`] || 0} onChange={(target) => set_flexbox(target)} />
-                    </li>
-                </PxDropDown>:null}
-                {/*===> Dropdown Button <===*/}
-                <PxDropDown title={__("Sizes Options", "pds-blocks")} button={`bg-transparent fs-16 square fas fa-maximize divider-e border-alpha-25 h-100`} dropList="fs-14 w-min-320" >
-                    <li key="sizes" className='pdy-15 pdx-15 lineheight-150'>
-                        <ScreensTabs
-                            sm={(screen) => <SizesSet attributes={attributes} mainSetter={set_style} />}
-                            md={(screen) => <SizesSet screen={screen} attributes={attributes} mainSetter={set_style} />}
-                            lg={(screen) => <SizesSet screen={screen} attributes={attributes} mainSetter={set_style} />}
-                            xl={(screen) => <SizesSet screen={screen} attributes={attributes} mainSetter={set_style} />}
-                        />
-                    </li>
-                </PxDropDown>
-                {/*===> Dropdown Button <===*/}
-                {attributes.flexbox['style-support'] ?<>
-                    <PxDropDown title={__("Style Options", "pds-blocks")} button={`bg-transparent fs-16 square fas fa-adjust divider-e border-alpha-25 h-100`} dropList="fs-14 w-min-280">
-                        <li key="pds-styles" className='pdt-15 pdb-5 pdx-15 lineheight-150'>
-                            <StylesSet key={`styles-${uniqueKey}`} attributes={attributes} setAttributes={setAttributes} objectSetter={PhenixBlocks.setObject} mainSetter={set_style} colorSetter={set_typography} options="text-colors, background" />
-                        </li>
-                    </PxDropDown>
-                    {/*===> Dropdown Button <===*/}
-                    <PxDropDown title={__("Typography Options", "pds-blocks")} button={`bg-transparent fs-16 square fas fa-font divider-e border-alpha-25 h-100`} dropList="fs-14 w-min-280">
-                        <li key="pds-typography" className='pdt-15 pdx-15 lineheight-150'>
-                            <ScreensTabs
-                                sm={(screen) => <TypographySet key={`typography-${uniqueKey}`} attributes={attributes} mainSetter={set_typography} />}
-                                md={(screen) => <TypographySet screen={screen} attributes={attributes} mainSetter={set_typography} options="size, align" />}
-                                lg={(screen) => <TypographySet screen={screen} attributes={attributes} mainSetter={set_typography} options="size, align" />}
-                                xl={(screen) => <TypographySet screen={screen} attributes={attributes} mainSetter={set_typography} options="size, align" />}
-                            />
-                        </li>
-                    </PxDropDown>
-                </>: null}
-                {/*===> Dropdown Button <===*/}
-                {attributes.style?.support?.includes('enable-animations') ?
-                    <PxDropDown title={__("Animation Options", "pds-blocks")} button={`bg-transparent fs-16 square fas fa-atom-alt divider-e border-alpha-25 h-100`} dropList="fs-14 w-min-280">
-                        <li key="pds-animations" className='pdt-15 pdx-15 lineheight-150'>
-                            {/*===> Animations <===*/}
-                            <AnimationsSet attributes={attributes} mainSetter={set_style} />
-                        </li>
-                    </PxDropDown>
-                :null}
-                {/*===> Dropdown Button <===*/}
-                {attributes.style?.support?.includes('enable-padding') ?
-                    <PxDropDown title={__("Padding Options", "pds-blocks")} button={`bg-transparent fs-16 square fas fa-border-outer divider-e border-alpha-25 h-100`} dropList="fs-14 w-min-280">
-                        <li key="pds-padding" className='pdy-15 pdx-15 lineheight-150'>
-                            <ScreensTabs
-                                sm={(screen) => <PaddingSet attributes={attributes} attrSetter={setAttributes} screen="" mainSetter={target => set_style(target, "")} />}
-                                md={(screen) => <PaddingSet attributes={attributes} attrSetter={setAttributes} screen={`-${screen}`} mainSetter={target => set_style(target, "")} />}
-                                lg={(screen) => <PaddingSet attributes={attributes} attrSetter={setAttributes} screen={`-${screen}`} mainSetter={target => set_style(target, "")} />}
-                                xl={(screen) => <PaddingSet attributes={attributes} attrSetter={setAttributes} screen={`-${screen}`} mainSetter={target => set_style(target, "")} />}
-                            />
-                        </li>
-                    </PxDropDown>
-                :null}
-                {/*===> Dropdown Button <===*/}
-                {attributes.style?.support?.includes('enable-margin') ?
-                    <PxDropDown title={__("Margin Options", "pds-blocks")} button={`bg-transparent fs-16 square fas fa-arrows-alt divider-e border-alpha-25 h-100`} dropList="fs-14 w-min-280">
-                        <li key="pds-margin" className='pdy-15 pdx-15 lineheight-150'>
-                            <ScreensTabs
-                                sm={(screen) => <MarginSet attributes={attributes} attrSetter={setAttributes} screen="" mainSetter={target => set_style(target, "")} />}
-                                md={(screen) => <MarginSet attributes={attributes} attrSetter={setAttributes} screen={`-${screen}`} mainSetter={target => set_style(target, "")} />}
-                                lg={(screen) => <MarginSet attributes={attributes} attrSetter={setAttributes} screen={`-${screen}`} mainSetter={target => set_style(target, "")} />}
-                                xl={(screen) => <MarginSet attributes={attributes} attrSetter={setAttributes} screen={`-${screen}`} mainSetter={target => set_style(target, "")} />}
-                            />
-                        </li>
-                    </PxDropDown>
-                :null}
-                {/*===> Dropdown Button <===*/}
-                {attributes.style?.support?.includes('enable-position') ?
-                    <PxDropDown title={__("Position Options", "pds-blocks")} button={`bg-transparent fs-16 square fas fa-arrows-to-dot divider-e border-alpha-25 h-100`} dropList="fs-14 w-min-280">
-                        <li key="pds-margin" className='pdy-15 pdx-15 lineheight-150'>
-                            <ScreensTabs
-                                sm={(screen) => <PositionSet attributes={attributes} attrSetter={setAttributes} screen="" mainSetter={target => set_style(target, "")} />}
-                                md={(screen) => <PositionSet attributes={attributes} attrSetter={setAttributes} screen={`-${screen}`} mainSetter={target => set_style(target, "")} />}
-                                lg={(screen) => <PositionSet attributes={attributes} attrSetter={setAttributes} screen={`-${screen}`} mainSetter={target => set_style(target, "")} />}
-                                xl={(screen) => <PositionSet attributes={attributes} attrSetter={setAttributes} screen={`-${screen}`} mainSetter={target => set_style(target, "")} />}
-                            />
-                        </li>
-                    </PxDropDown>
-                :null}
-                {/*===> Dropdown Button <===*/}
-                {attributes.style?.support?.includes('enable-border') ?
-                    <PxDropDown title={__("Border Options", "pds-blocks")} button={`bg-transparent fs-16 square fas fa-border-all divider-e border-alpha-25 h-100`} dropList="fs-14 w-min-280">
-                        <li key="pds-margin" className='pdy-15 pdx-15 lineheight-150'>
-                            {/*===> Border Size <===*/}
-                            <ScreensTabs
-                                sm={(screen) => <BorderSet setAttributes={setAttributes} objectSetter={PhenixBlocks.setObject} attributes={attributes} attrSetter={setAttributes} screen="" mainSetter={target => set_style(target, "")} />}
-                                md={(screen) => <BorderSet setAttributes={setAttributes} objectSetter={PhenixBlocks.setObject} attributes={attributes} attrSetter={setAttributes} screen={`-${screen}`} mainSetter={target => set_style(target, "")} />}
-                                lg={(screen) => <BorderSet setAttributes={setAttributes} objectSetter={PhenixBlocks.setObject} attributes={attributes} attrSetter={setAttributes} screen={`-${screen}`} mainSetter={target => set_style(target, "")} />}
-                                xl={(screen) => <BorderSet setAttributes={setAttributes} objectSetter={PhenixBlocks.setObject} attributes={attributes} attrSetter={setAttributes} screen={`-${screen}`} mainSetter={target => set_style(target, "")} />}
-                            />
-                        </li>
-                    </PxDropDown>
-                :null}
-                {/*===> Dropdown Button <===*/}
-                {attributes.style?.support?.includes('enable-effects') ?
-                    <PxDropDown title={__("Effects Options", "pds-blocks")} button={`bg-transparent fs-16 square fas fa-backpack divider-e border-alpha-25 h-100`} dropList="fs-14 w-min-280">
-                        <li key="pds-margin" className='pdy-15 pdx-15 lineheight-150'>
-                            <EffectsSet attributes={attributes} mainSetter={set_style} />
-                        </li>
-                    </PxDropDown>
-                :null}
-            </ToolbarGroup>
+            <StylingToolbar attributes={attributes} setAttributes={setAttributes} hasStyle={hasStyle} />
         </BlockControls>
-        {/*====> Controls Layout <====*/}
+        {/*====> Controls Layout: own options → screens bar → per-screen styling → More panels (PB-382) <====*/}
         <InspectorControls key={`${uniqueKey}-inspector`}>
-            {/*===> Widget Panel <===*/}
-            {attributes.flexbox.slider ? <PanelBody title={__("Slider Options", "pds-blocks")} initialOpen={true}>
-                <SliderSet attributes={attributes} mainSetter={set_slider} flexSetter={set_flexbox} />
+            {/*===> Grid Row Options <===*/}
+            <SectionBar label={__("Grid Row Options", "pds-blocks")} />
+            <PanelBody className="pds-ui" title={__("Grid Row", "pds-blocks")} initialOpen={true}>
+                <OptionChips items={[
+                    {name: "slider", value: "boolean", label: __("Slider", "pds-blocks"), checked: attributes.flexbox.slider, onChange: set_flexbox},
+                    {name: "style-support", value: "boolean", label: __("Enable Style", "pds-blocks"), checked: attributes.flexbox['style-support'], onChange: set_flexbox},
+                    !isSlider && {name: "equals", label: __("Equal Columns", "pds-blocks"), checked: attributes.flexbox.equals, onChange: (target) => set_flexbox(target, "")},
+                    {name: "gpy-fix", value: "gpy-fix", label: __("Gap Y fix", "pds-blocks"), checked: attributes.flexbox['gpy-fix']?.length > 0, onChange: (target) => set_flexbox(target, "")},
+                ]} />
+                {/*===> HTML ID <===*/}
+                <div className='pds-field-end'><PhenixInput name="id" label={__("HTML ID", "pds-blocks")} value={attributes.id} onChange={set_value} /></div>
+            </PanelBody>
+            {/*===> Slider Options: not per screen; slides per view are the columns below <===*/}
+            {isSlider ? <PanelBody className="pds-ui" title={__("Slider", "pds-blocks")} initialOpen={true}>
+                <SliderSet attributes={attributes} mainSetter={set_slider} flexSetter={set_flexbox} options="basic" />
+                {/*===> Advanced: class fields and sync <===*/}
+                <AdvancedModal title={__("Grid Row · Advanced slider settings", "pds-blocks")} values={sliderAdvanced} onApply={(changed) => setAttributes({slider: {...attributes.slider, ...changed}})} help={__("Class fields for the arrows and the pagination show when they are on.", "pds-blocks")}>
+                    {(draft, setField) => <>
+                        {attributes.slider.controls ? <>
+                            <div><PhenixInput name="arrow" label={__("Arrows Buttons Classes", "pds-blocks")} value={draft.arrow} onChange={setField} /></div>
+                            <div><PhenixInput name="controls" label={__("Arrows Wrapper Classes", "pds-blocks")} value={draft.controls} onChange={setField} /></div>
+                        </> : null}
+                        {attributes.slider.pagination ? <>
+                            <div><PhenixInput name="page" label={__("Pagination Buttons Classes", "pds-blocks")} value={draft.page} onChange={setField} /></div>
+                            <div><PhenixInput name="pagination" label={__("Pagination Wrapper Classes", "pds-blocks")} value={draft.pagination} onChange={setField} /></div>
+                        </> : null}
+                        <div className="is-wide"><PhenixInput name="sync" label={__("Sync with", "pds-blocks")} placeholder="#thumbs-slider" value={draft.sync} onChange={setField} /></div>
+                    </>}
+                </AdvancedModal>
             </PanelBody> : null}
-            {/*===> Widget Panel <===*/}
-            <PanelBody title={__("Layout Options", "pds-blocks")} initialOpen={true}>
-                <ScreensTabs
-                    sm={(screen) => <FlexboxSet attributes={attributes} mainSetter={set_flexbox} options={attributes.flexbox.slider ? "flex-props, grid-props" : null}>
-                        {/*===> Switch Button <===*/}
-                        <OptionControl name='slider' value="boolean" checked={attributes.flexbox.slider} onChange={set_flexbox} type='checkbox' className='tiny me-15'>
-                            <span className='fas fa-check radius-circle'>{__("Slider.", "pds-blocks")}</span>
-                        </OptionControl>
-                        {/*===> Switch Button <===*/}
-                        <OptionControl name='style-support' value="boolean" checked={attributes.flexbox['style-support']} onChange={set_flexbox} type='checkbox' className='tiny'>
-                            <span className='fas fa-check radius-circle'>{__("Enable Style.", "pds-blocks")}</span>
-                        </OptionControl>
-                    </FlexboxSet>}
-                    md={(screen) => <FlexboxSet screen={screen} attributes={attributes} mainSetter={set_flexbox} options={attributes.flexbox.slider ? "flex-props, grid-props" : null}></FlexboxSet>}
-                    lg={(screen) => <FlexboxSet screen={screen} attributes={attributes} mainSetter={set_flexbox} options={attributes.flexbox.slider ? "flex-props, grid-props" : null}></FlexboxSet>}
-                    xl={(screen) => <FlexboxSet screen={screen} attributes={attributes} mainSetter={set_flexbox} options={attributes.flexbox.slider ? "flex-props, grid-props" : null}></FlexboxSet>}
-                />
+
+            {/*===> Styling per Screen <===*/}
+            <SectionBar label={__("Styling · Per Screen", "pds-blocks")} />
+            <ScreensBar value={screen} onChange={setScreen} />
+            {/*===> Layout <===*/}
+            <PanelBody className="pds-ui" title={screenTitle(__("Layout", "pds-blocks"), screen)} initialOpen={true}>
+                <div key={`layout${screenPoint}`}>
+                    {/*===> Columns: equal columns, or the slides per view <===*/}
+                    {isSlider || attributes.flexbox.equals ? <div className={screen ? 'mb-15' : 'pds-field-pair'}>
+                        {(screen ? [`cols-${screen}`] : ["cols", "cols-sm"]).map(name => <div key={name}>
+                            <PhenixNumber name={name} label={`${isSlider ? __("Slides per view", "pds-blocks") : __("Columns", "pds-blocks")}${name === "cols" ? "" : ` (${name.replace("cols-", "")})`}`} min={0} max={13} value={attributes.flexbox[name] || 0} onChange={(target) => set_flexbox(target)} />
+                        </div>)}
+                    </div> : null}
+                    {/*===> Alignment, Gaps and Flow <===*/}
+                    <FlexboxSet screen={screen || undefined} attributes={attributes} mainSetter={set_flexbox} options={isSlider ? "flex-props, grid-props" : null} exclude="equals, gpy-fix" />
+                </div>
             </PanelBody>
-            {/*===> General Options <===*/}
-            <PanelBody title={__("General Options", "pds-blocks")} initialOpen={true}>
-                {/*=== Form Control  ===*/}
-                <PhenixInput className="mb-15" name="id" label={__("HTML ID [Anchor]", "pds-blocks")} value={attributes.id} onChange={set_value} />
-                {/*===> Styles Options <===*/}
-                {attributes.flexbox['style-support'] ?<StylesSet key={`styles-${uniqueKey}`} attributes={attributes} setAttributes={setAttributes} objectSetter={PhenixBlocks.setObject} mainSetter={set_style} colorSetter={set_typography} options="support" />:null}
-            </PanelBody>
-            {/*===> End Widgets Panels <===*/}
+            {/*===> Sizes, Typography, Colors, Spacing, Position, Border, Effects, Animations and More Panels <===*/}
+            <StylingPanels attributes={attributes} setAttributes={setAttributes} screen={screen} hasStyle={hasStyle} />
         </InspectorControls>
 
         {/*====> Edit Layout <====*/}

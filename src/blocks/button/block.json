@@ -16,6 +16,7 @@
 	},
 
     "attributes" : {
+		"htmlAttributes": {"type": "array"},
 		"id" : {
 			"type": "string",
 			"default": ""
@@ -54,7 +55,7 @@
 		},
 
 		"label": {
-			"type": "html",
+			"type": "string",
 			"default": "Button"
 		},
 
@@ -128,6 +129,7 @@
             "preview": true
         }
     },
+	"usesContext": ["postId", "postType", "phenix/userId", "phenix/termId"],
 	"textdomain": "pds-blocks",
 	"editorScript": "file:./index.js"
 }

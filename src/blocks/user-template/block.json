@@ -1,0 +1,28 @@
+{
+	"apiVersion": 3,
+	"name": "phenix/user-template",
+	"version": "1.0.0",
+	"title": "User Template",
+	"category": "phenix-blocks",
+	"parent": ["phenix/users-query"],
+	"description": "The card of Users Query blocks saved before the Card block. Change it to a Card from the block toolbar.",
+	"usesContext": ["phenix/usersQuery", "phenix/usersTemplatePart"],
+	"supports": {
+		"html": false,
+		"inserter": false,
+		"reusable": false,
+		"renaming": true,
+		"__experimentalMetadata": true,
+		"interactivity": {"clientNavigation": true}
+	},
+
+	"attributes": {
+		"metadata": {
+			"type": "object",
+			"default": {}
+		}
+	},
+
+	"textdomain": "pds-blocks",
+	"editorScript": "file:./index.js"
+}

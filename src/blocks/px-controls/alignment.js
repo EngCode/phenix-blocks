@@ -1,116 +1,61 @@
 /*
- * ===> 01 - Import Assets
- * ===> 02 - Import Block Functions
- * ===> 03 - Register Block
+ * ===> 01 - WordPress Modules
+ * ===> 02 - Values per Axis
+ * ===> 03 - Component
 */
 
 //===> WordPress Modules <===//
-import React, { useCallback } from '@wordpress/element';
-import OptionControl from './switch';
+import { __, isRTL } from '@wordpress/i18n';
+import * as components from '@wordpress/components';
+import { justifyLeft, justifyCenter, justifyRight, justifySpaceBetween, justifySpaceAround, justifyTop, justifyCenterVertical, justifyBottom } from '@wordpress/icons';
 
-//===> FlexAlignment <===//
+//===> Toggle Group: stable name in newer WordPress, __experimental before (PB-500) <===//
+const ToggleGroupControl = components.ToggleGroupControl || components.__experimentalToggleGroupControl;
+const ToggleGroupControlOptionIcon = components.ToggleGroupControlOptionIcon || components.__experimentalToggleGroupControlOptionIcon;
+
+//===> Flexbox Alignment: the WordPress icon toggle groups (as in the core Row block) for the horizontal and the vertical alignment. <===//
+//===> Saves the same space-separated classes as before (align[-md]-start-x … align[-md]-end-y); "align-reset" clears it, as the old reset button did. <===//
 const FlexAlignment = (props) => {
     //===> Properties <===//
-    const {label, value, onChange, screen, blockKey} = props;
-    const screenPoint = screen ? `-${screen}` : "";
-    const button_style = "btn tiny bg-transparent fs-12 square pxi";
-    const uniqueKey = `${blockKey ? blockKey + "-" : ""}align-${screenPoint}-options`;
+    const {label, value, onChange, screen} = props;
+    const point = screen ? `-${screen}` : "";
+    const rtl = isRTL();
 
-    //===> Find Type <===//
-    const extractType = (options) => {
-        const xAlignments = [`${screenPoint}-x-start`, `${screenPoint}-x-end`, `${screenPoint}-x-between`, `${screenPoint}-x-around`, `${screenPoint}-x-center`];
-        const yAlignments = [`${screenPoint}-y-start`, `${screenPoint}-y-end`, `${screenPoint}-y-center`];
-        
-        for (let option of options) {
-            if (xAlignments.includes(option)) return 'x';
-            else if (yAlignments.includes(option)) return 'y';
-        }
+    //===> Values per Axis: start/end icons follow the writing direction <===//
+    const axisX = [
+        {value: `align${point}-start-x`, label: __("Start", "pds-blocks"), icon: rtl ? justifyRight : justifyLeft},
+        {value: `align${point}-center-x`, label: __("Center", "pds-blocks"), icon: justifyCenter},
+        {value: `align${point}-end-x`, label: __("End", "pds-blocks"), icon: rtl ? justifyLeft : justifyRight},
+        {value: `align${point}-between`, label: __("Space between", "pds-blocks"), icon: justifySpaceBetween},
+        {value: `align${point}-around`, label: __("Space around", "pds-blocks"), icon: justifySpaceAround},
+    ];
+    const axisY = [
+        {value: `align${point}-start-y`, label: __("Top", "pds-blocks"), icon: justifyTop},
+        {value: `align${point}-center-y`, label: __("Middle", "pds-blocks"), icon: justifyCenterVertical},
+        {value: `align${point}-end-y`, label: __("Bottom", "pds-blocks"), icon: justifyBottom},
+    ];
 
-        return null;
+    //===> Current Tokens: other classes in the value (if any) are kept <===//
+    const tokens = (typeof(value) === "string" ? value : "").trim().split(/\s+/).filter(Boolean);
+    const current = (axis) => tokens.find(token => axis.some(option => option.value === token)) || "";
+
+    //===> Set one Axis: replace its token, keep the rest <===//
+    const setAxis = (axis, selected) => {
+        const next = tokens.filter(token => !axis.some(option => option.value === token));
+        if (selected) next.push(selected);
+        onChange(next.length ? next.join(" ") : "align-reset");
     };
-    
-    //===> Set Alignment <===//
-    const setAlignment = useCallback((target) => {
-        //====> Cleanup Empty Space and Split the Value <====/
-        const options = value.trim().split(/\s+/);
-    
-        //====> Define alignment <====//
-        const xAlignments = [`${screenPoint}-x-start`, `${screenPoint}-x-end`, `${screenPoint}-x-between`, `${screenPoint}-x-around`, `${screenPoint}-x-center`];
-        const yAlignments = [`${screenPoint}-y-start`, `${screenPoint}-y-end`, `${screenPoint}-y-center`];
-        const allAlignments = [...xAlignments, ...yAlignments];
-    
-        //====> Extract alignment type from target attribute <====//
-        const targetType = target.getAttribute('name').match(/-x$/) ? 'x' : 'y';
-    
-        //====> Check if any option has the same type as target <====//
-        const hasOption = options.some(option => allAlignments.includes(option));
-    
-        //====> Modify value based on conditions <====//
-        let modifiedValue = options;
-        const currentType = extractType(options);
-        if (hasOption && targetType === currentType) {
-            modifiedValue = options.map(option => allAlignments.includes(option) && option.includes(targetType) ? target.value : option);
-        } else {
-            modifiedValue.push(target.value);
-        }
-    
-        //====> Join modified options and return <====//
-        return onChange(modifiedValue.join(' '));
-    }, [value, onChange, screenPoint]);
-
-    //===> Reset Value Method <===//
-    const reset_align = (clicked) => onChange("align-reset");
 
     //===> Output <===//
-    return (<div className='components-flex-item flex-alignment-btns' key={uniqueKey}>
-        {/*===> Label <===*/}
-        <div className={"flexbox align-between mb-5 align-center-y"}>
-            <label className='fs-13 weight-bold'>{label}</label>
-            <button type="button" key={`reset-btn${screenPoint}`} data-value="" title="Reset" className='btn tiny bg-transparent fs-12 square fas fa-redo' onClick={reset_align}></button>
-        </div>
-        {/*===> Counter Control <===*/}
-        <div className={"flexbox align-between mb-15"}>
-            {/*===> Radio Buttons <===*/}
-            <div className="col-auto border-1 border-solid border-alpha-15 radius-sm">
-                {/*===> Switch Button <===*/}
-                <OptionControl key={`align${screenPoint}-start-x`} name={`flex-align${screenPoint}-x`} checked={value.includes(`align${screenPoint}-start-x`)} value={`align${screenPoint}-start-x`} onChange={setAlignment} type='button-radio' className='tiny inline-block'>
-                    <span title="Start" className={`${button_style} pxi-align-x-start`}></span>
-                </OptionControl>
-                {/*===> Switch Button <===*/}
-                <OptionControl key={`align${screenPoint}-center-x`} name={`flex-align${screenPoint}-x`} checked={value.includes(`align${screenPoint}-center-x`)} value={`align${screenPoint}-center-x`} onChange={setAlignment} type='button-radio' className='tiny inline-block'>
-                    <span className={`${button_style} pxi-align-x-center`} title="Center"></span>
-                </OptionControl>
-                {/*===> Switch Button <===*/}
-                <OptionControl key={`align${screenPoint}-between`} name={`flex-align${screenPoint}-x`} checked={value.includes(`align${screenPoint}-between`)} value={`align${screenPoint}-between`} onChange={setAlignment} type='button-radio' className='tiny inline-block'>
-                    <span className={`${button_style} pxi-align-x-between`} title="Between"></span>
-                </OptionControl>
-                {/*===> Switch Button <===*/}
-                <OptionControl key={`align${screenPoint}-around`} name={`flex-align${screenPoint}-x`} checked={value.includes(`align${screenPoint}-around`)} value={`align${screenPoint}-around`} onChange={setAlignment} type='button-radio' className='tiny inline-block'>
-                    <span className={`${button_style} pxi-align-x-around`} title="Around"></span>
-                </OptionControl>
-                {/*===> Switch Button <===*/}
-                <OptionControl key={`align${screenPoint}-end-x`} name={`flex-align${screenPoint}-x`} checked={value.includes(`align${screenPoint}-end-x`)} value={`align${screenPoint}-end-x`} onChange={setAlignment} type='button-radio' className='tiny inline-block'>
-                    <span className={`${button_style} pxi-align-x-end`} title="Around"></span>
-                </OptionControl>
-            </div>
-            {/*===> Radio Buttons <===*/}
-            <div className="col-auto border-1 border-solid border-alpha-15 radius-sm">
-                {/*===> Switch Button <===*/}
-                <OptionControl key={`align${screenPoint}-start-y`} name={`flex-align${screenPoint}-y`} checked={value.includes(`align${screenPoint}-start-y`)} value={`align${screenPoint}-start-y`} onChange={setAlignment} type='button-radio' className='tiny inline-block'>
-                    <span className={`${button_style} pxi-align-y-start`} title="Start"></span>
-                </OptionControl>
-                {/*===> Switch Button <===*/}
-                <OptionControl key={`align${screenPoint}-center-y`} name={`flex-align${screenPoint}-y`} checked={value.includes(`align${screenPoint}-center-y`)} value={`align${screenPoint}-center-y`} onChange={setAlignment} type='button-radio' className='tiny inline-block'>
-                    <span className={`${button_style} pxi-align-y-center`} title="Center"></span>
-                </OptionControl>
-                {/*===> Switch Button <===*/}
-                <OptionControl key={`align${screenPoint}-end-y`} name={`flex-align${screenPoint}-y`} checked={value.includes(`align${screenPoint}-end-y`)} value={`align${screenPoint}-end-y`} onChange={setAlignment} type='button-radio' className='tiny inline-block'>
-                    <span className={`${button_style} pxi-align-y-end`} title="End"></span>
-                </OptionControl>
-            </div>
-        </div>
-        {/*===> Counter Control <===*/}
-    </div>)
+    const group = (axis, title) => <ToggleGroupControl __nextHasNoMarginBottom __next40pxDefaultSize isBlock isDeselectable label={title} value={current(axis)} onChange={(selected) => setAxis(axis, selected)}>
+        {axis.map(option => <ToggleGroupControlOptionIcon key={option.value} value={option.value} icon={option.icon} label={option.label} />)}
+    </ToggleGroupControl>;
+
+    return (<div className='pds-ui pds-flex-alignment'>
+        {label ? <p className='pds-flex-alignment-title'>{label}</p> : null}
+        {group(axisX, __("Horizontal", "pds-blocks"))}
+        {group(axisY, __("Vertical", "pds-blocks"))}
+    </div>);
 }
 
 export default FlexAlignment;

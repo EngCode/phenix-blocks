@@ -29,11 +29,6 @@ if (!function_exists('pds_woocommerce_support')) :
         $version = PDS_BLOCKS_VERSION;
         $assets_url = plugin_dir_url(__DIR__)."assets/";
 
-        //====> Check for CDN Option for the Core JS/CSS <====//
-        if (get_option('pds_cdn') && get_option('pds_cdn') === "on") {
-            $assets_url = "https://cdn.jsdelivr.net/gh/EngCode/phenix-blocks@latest/assets/";
-        }
-
         //====> Enqueue WooCommerce Extension JS <====//
         wp_enqueue_script(
             'pds-woocommerce',

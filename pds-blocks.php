@@ -3,8 +3,10 @@
   * Plugin Name: Phenix Design System - Blocks
   * Plugin URI: https://github.com/EngCode/phenix-blocks
   * Update URI: https://github.com/EngCode/phenix-blocks
-  * Description: Phenix Design System - Blocks Ecosystem for WordPress v6.0+ and block based themes designed for phenix themes.
-  * Version: 1.6.0
+  * Description: Phenix Design System - Blocks Ecosystem for WordPress v7.0+ and block based themes designed for phenix themes.
+  * Version: 1.7.0
+  * Requires at least: 6.8
+  * Requires PHP: 8.0
   * Author: Abdullah.Ramadan
   * Author URI: https://phenixthemes.com
   * License: GPL2
@@ -17,11 +19,16 @@
 if (!defined('ABSPATH')) : die('You are not allowed to call this page directly.'); endif;
 
 //====> Define Constants <====//
-if (!defined('PDS_BLOCKS_VERSION')) define('PDS_BLOCKS_VERSION', '1.6.0');
+if (!defined('PDS_BLOCKS_VERSION')) define('PDS_BLOCKS_VERSION', '1.7.0');
 if (!defined('PDS_BLOCKS_URL')) define('PDS_BLOCKS_URL', plugin_dir_url(__FILE__));
 if (!defined('PDS_BLOCKS_PATH')) define('PDS_BLOCKS_PATH', plugin_dir_path(__FILE__));
 
 //===> Activation <===//
+/**
+ * Activation: runs the pds_blocks_active action (defaults, countries)
+ * @since Phenix Blocks 1.0
+ * @return void
+*/
 function pds_blocks_activate() {
 	if (!current_user_can('activate_plugins')) return;
 	do_action('pds_blocks_active');
@@ -32,7 +39,7 @@ register_activation_hook(__FILE__, 'pds_blocks_activate');
 //====> Languages Path <====//
 if (!function_exists('pds_textdomain')) {
 	/**
-	 * Multilangauge Plugins Textdomain
+	 * Load the pds-blocks translations
 	 * @since Phenix WP 1.0
 	 * @return void
 	*/
@@ -56,16 +63,17 @@ require_once(PDS_BLOCKS_PATH . 'inc/pds-spacing-collector.php');
 require_once(PDS_BLOCKS_PATH . 'inc/pds-updater.php');
 //====> Assets and Blocks <====//
 require_once(PDS_BLOCKS_PATH . 'inc/pds-assets.php');
+require_once(PDS_BLOCKS_PATH . 'inc/pds-theme-json.php');
 require_once(PDS_BLOCKS_PATH . 'src/blocks/blocks.php');
+require_once(PDS_BLOCKS_PATH . 'inc/pds-block-bindings.php');
 //====> Other Features <====//
 require_once(PDS_BLOCKS_PATH . 'inc/import-export.php');
-require_once(PDS_BLOCKS_PATH . 'inc/posts-duplicator.php');
 
 //===> WooCommerce Integration (opt-in) <===//
 if (!function_exists('pds_woo_enabled')) :
 	/**
 	 * True only when the "Enable WooCommerce" option is on and WooCommerce is active
-	 * @since Phenix Blocks 1.5.8
+	 * @since Phenix Blocks 2.0.0
 	 * @return bool
 	*/
 	function pds_woo_enabled() {
@@ -84,6 +92,11 @@ endif;
 
 //===> Blocks Patterns Categories <===//
 if (!function_exists('pds_patterns_cats')) :
+	/**
+	 * Register the Phenix block pattern categories
+	 * @since Phenix Blocks 1.0
+	 * @return void
+	*/
 	function pds_patterns_cats () {
 		//===> Blocks Patterns Categories <===//
 		$pattern_categories = array(
@@ -109,6 +122,11 @@ endif;
 
 //===> Is Editor Context <===//
 if (!function_exists('pds_is_editor_context')) :
+	/**
+	 * True for block-renderer and template REST requests and iframe previews (the editor), false on the front end
+	 * @since Phenix Blocks 1.0
+	 * @return bool
+	*/
 	function pds_is_editor_context() {
 		//====> Inside REST request (covers Gutenberg and Site Editor) <====//
 		if (defined('REST_REQUEST') && REST_REQUEST) {

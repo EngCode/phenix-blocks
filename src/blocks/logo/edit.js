@@ -5,8 +5,7 @@ import { useEffect } from '@wordpress/element';
 
 import {
     PanelBody,
-    TextControl,
-    ToggleControl
+    TextControl
 } from '@wordpress/components';
 
 import {
@@ -17,6 +16,8 @@ import {
 //====> Phenix Modules <====//
 import PreviewImage from './preview.jpg';
 import MediaUploader from '../px-controls/uploader';
+import OptionChips from '../px-controls/option-chips';
+import SectionBar from '../px-controls/section-bar';
 
 //====> Edit Mode <====//
 export default function Edit({ attributes, setAttributes }) {
@@ -73,44 +74,27 @@ export default function Edit({ attributes, setAttributes }) {
 
     //===> Render <===//
     return (<>
-        {/* //====> Controls Layout <====// */}
+        {/*====> Controls Layout: the logo, then the mobile logo (PB-500). The block has no toolbar options. <====*/}
         <InspectorControls key={`${uniqueKey}-inspector`}>
-            {/*===> Widget Panel <===*/}
-            <PanelBody key={`${uniqueKey}-settings`} title="Logo Setting" initialOpen={true}>
-                {/*===> Group <===*/}
-                <div className='row gpx-10 mb-10'>
-                    {/*===> Column <===*/}
-                    <div className='col-5'>
-                        {/* Size */}
-                        <TextControl label={__("Size (Height)","pds-blocks")} value={attributes.size} onChange={set_size}></TextControl>
-                    </div>
-                    {/*===> Column <===*/}
-                    <div className='col-7'>
-                        {/* Size */}
-                        <TextControl label={__("Width (Optional)","pds-blocks")} value={attributes.width} onChange={set_width}></TextControl>
-                    </div>
+            <SectionBar label={__("Logo Options", "pds-blocks")} />
+            <PanelBody className="pds-ui" key={`${uniqueKey}-settings`} title={__("Logo", "pds-blocks")} initialOpen={true}>
+                {/*===> Height and Width <===*/}
+                <div className='pds-field-pair'>
+                    <div><TextControl __nextHasNoMarginBottom __next40pxDefaultSize label={__("Height","pds-blocks")} value={attributes.size} onChange={set_size} /></div>
+                    <div><TextControl __nextHasNoMarginBottom __next40pxDefaultSize label={__("Width (optional)","pds-blocks")} value={attributes.width} onChange={set_width} /></div>
                 </div>
-
-                {/* Logo */}
-                <MediaUploader label={__("Upload Logo","pds-blocks")} value={attributes.logo} setValue={set_logo} size="small" className="mb-15"></MediaUploader>
-
-                {/* Fevicon */}
-                <MediaUploader label={__("Upload Favicon","pds-blocks")} value={attributes.fevicon} setValue={set_fevicon} size="small" className="mb-15"></MediaUploader>
-
-                {/*=== Responsive ===*/}
-                <ToggleControl label={__("Responsive Logo","pds-blocks")} checked={attributes.responsive} onChange={set_responsive}/>
-
-                {/*=== Responsive [...] ===*/}
-                {attributes.responsive ? <>
-                    <ToggleControl label="Use Favicon for Mobile" checked={attributes.use_fevicon} onChange={set_use_fevicon}/>
-                    {/* Fevicon */}
-                    {!attributes.use_fevicon ? <MediaUploader label="Upload Mobile Logo" value={attributes.mobile_logo} setValue={set_mobile_logo} size="small"></MediaUploader> : null}
-                </> : null}
-
-                {/*=== Button ===*/}
-                <button type='button' className='tx-uppercase btn fluid tiny fs-12 mt-5 primary radius-sm' onClick={set_site_logo}>{__("Update Site Logo", "pds-blocks")}</button>
+                {/*===> Logo and Favicon <===*/}
+                <MediaUploader label={__("Logo","pds-blocks")} value={attributes.logo} setValue={set_logo} size="small" className="mb-15"></MediaUploader>
+                <MediaUploader label={__("Favicon","pds-blocks")} value={attributes.fevicon} setValue={set_fevicon} size="small" className="mb-15"></MediaUploader>
+                <OptionChips items={[{name: "responsive", label: __("Mobile Logo", "pds-blocks"), checked: attributes.responsive || false, onChange: (input) => set_responsive(input.checked)}]} />
+                {/*===> Save as the site logo and icon <===*/}
+                <button type='button' className='btn fluid small fs-13 mt-15 primary outline radius-sm' onClick={set_site_logo}>{__("Use as Site Logo and Icon", "pds-blocks")}</button>
             </PanelBody>
-            {/*===> End Widgets Panels <===*/}
+            {/*===> Mobile Logo <===*/}
+            {attributes.responsive ? <PanelBody className="pds-ui" title={__("Mobile Logo", "pds-blocks")} initialOpen={true}>
+                <OptionChips items={[{name: "use_fevicon", label: __("Use the Favicon", "pds-blocks"), checked: attributes.use_fevicon || false, onChange: (input) => set_use_fevicon(input.checked)}]} />
+                {!attributes.use_fevicon ? <MediaUploader label={__("Mobile Logo","pds-blocks")} value={attributes.mobile_logo} setValue={set_mobile_logo} size="small"></MediaUploader> : null}
+            </PanelBody> : null}
         </InspectorControls>
 
         {/* //====> Edit Layout <====// */}

@@ -16,6 +16,44 @@
 
 if (!defined('ABSPATH')) : die('You are not allowed to call this page directly.'); endif;
 
+//====> Where Phenix may load <====//
+if (!function_exists('pds_is_editor_shell')) :
+	/**
+	 * True while WordPress enqueues assets for the block editor page itself (the shell around the canvas).
+	 * When WordPress collects the canvas iframe assets it turns should_load_block_editor_scripts_and_styles off,
+	 * so this is false there, on the front end and on other admin screens.
+	 * @since Phenix Blocks 2.0.0
+	 * @return bool
+	*/
+	function pds_is_editor_shell() {
+		return is_admin() && function_exists('wp_should_load_block_editor_scripts_and_styles') && wp_should_load_block_editor_scripts_and_styles();
+	}
+endif;
+
+//====> PDS_WP_KEY (site, REST root and nonce for editors, asset paths) <====//
+if (!function_exists('pds_wp_key_data')) :
+	/**
+	 * Data localised as PDS_WP_KEY on phenix.js, and on admin/scripts.js on the plugin's admin pages (no phenix.js there).
+	 * threeUtils: URL of a three-utils.js supplied by a 3D add-on (filter pds_three_utils_url); empty = 3D viewer off.
+	 * @since Phenix Blocks 2.0.0
+	 * @return array
+	*/
+	function pds_wp_key_data() {
+		$assets_url = plugin_dir_url(__DIR__) . 'assets/';
+		$data = array(
+			'site' => esc_url_raw(site_url()),
+			'assetsBasePath' => trailingslashit($assets_url),
+			'threeUtils' => esc_url_raw(apply_filters('pds_three_utils_url', '')),
+		);
+		if (is_user_logged_in() && current_user_can('manage_options') || current_user_can('edit_others_posts')) {
+			$data['root'] = esc_url_raw(rest_url('pds-blocks/v2/'));
+			$data['json'] = esc_url_raw($assets_url . 'json');
+			$data['nonce'] = wp_create_nonce('wp_rest');
+		}
+		return $data;
+	}
+endif;
+
 //====> Phenix Core <====//
 if (!function_exists('phenix_core')) :
 	/**
@@ -25,15 +63,15 @@ if (!function_exists('phenix_core')) :
 	*/
 
     //=====> Phenix Assets [Head] <=====//
+    /**
+     * Register and enqueue phenix.css, phenix-utils.css (not in the editor shell) and phenix.js with PDS_WP_KEY
+     * @since Phenix Blocks 1.0
+     * @return void
+    */
     function phenix_core () {
         //====> define props <====//
         $version = PDS_BLOCKS_VERSION;
         $assets_url = plugin_dir_url(__DIR__)."assets/";
-
-        //====> Check for CDN Option for the Core JS/CSS <====//
-        if (get_option('pds_cdn') && get_option('pds_cdn') === "on") {
-            $assets_url = "https://cdn.jsdelivr.net/gh/EngCode/phenix-blocks@latest/assets/";
-        }
 
         //====> Phenix CSS <====//
         if (!is_rtl()) :
@@ -46,27 +84,17 @@ if (!function_exists('phenix_core')) :
             wp_register_style('phenix-utils', $assets_url. 'css/phenix-utils-rtl.css', array('phenix'), $version);
         endif;
 
-        wp_enqueue_style('phenix');
-        wp_enqueue_style('phenix-utils');
+        //====> Phenix CSS: front end and canvas iframe; never the editor shell or admin screens <====//
+        if (!pds_is_editor_shell()) {
+            wp_enqueue_style('phenix');
+            wp_enqueue_style('phenix-utils');
+        }
 
         //====> Enqueue Phenix JS <====//
         wp_enqueue_script('phenix', $assets_url.'js/phenix.js', false, $version , true);
 
         //=====> Create Phenix API Key <=====//
-        if (is_user_logged_in() && current_user_can('manage_options') || current_user_can('edit_others_posts')) {
-            wp_localize_script('phenix', 'PDS_WP_KEY', array(
-                'site' => esc_url_raw(site_url()),
-                'root' => esc_url_raw(rest_url('pds-blocks/v2/')),
-                'json' => esc_url_raw($assets_url."json"),
-                'nonce' => wp_create_nonce('wp_rest'),
-                'assetsBasePath' => trailingslashit($assets_url),
-            ));
-        } else {
-            wp_localize_script('phenix', 'PDS_WP_KEY', array(
-                'site' => esc_url_raw(site_url()),
-                'assetsBasePath' => trailingslashit($assets_url),
-            ));
-        }
+        wp_localize_script('phenix', 'PDS_WP_KEY', pds_wp_key_data());
 
         //====> Get the Translation Files <====//
         wp_set_script_translations('phenix', 'pds-blocks', plugin_dir_path(__FILE__).'languages');
@@ -74,16 +102,91 @@ if (!function_exists('phenix_core')) :
 
     add_action('wp_enqueue_scripts', 'phenix_core');
     add_action('enqueue_block_assets', 'phenix_core');
-    //===> Include Phenix Core in the Plugin Page <===//
-    if (get_option('pds_admin_style') && is_admin() && isset($_GET['page']) && strpos($_GET['page'], 'pds-') !== false || isset($_GET["taxonomy"])) {
-        add_action('admin_enqueue_scripts', 'phenix_core');
+endif;
+
+//=====> Theme Fonts <=====//
+if (!function_exists('pds_theme_fonts')) :
+	/**
+	 * Text fonts from the active theme: each CSS file in the theme's fonts/ folder (child theme first, then parent), keyed by its file name
+	 * @since Phenix Blocks 2.0.0
+	 * @return array slug => array(name, url)
+	*/
+
+    function pds_theme_fonts() {
+        //====> Theme Folders: the child theme wins <====//
+        $fonts   = array();
+        $folders = array(
+            array(get_template_directory(), get_template_directory_uri()),
+            array(get_stylesheet_directory(), get_stylesheet_directory_uri()),
+        );
+
+        //====> Read Each Folder <====//
+        foreach ($folders as $folder) {
+            $files = glob(trailingslashit($folder[0]) . 'fonts/*.css');
+            if (!is_array($files)) continue;
+
+            foreach ($files as $file) {
+                //===> The file name is the font slug; its @font-face must use the name made from it <===//
+                $slug = sanitize_file_name(basename($file, '.css'));
+                if (!$slug) continue;
+                $fonts[$slug] = array(
+                    'name' => ucwords(str_replace('-', ' ', $slug)),
+                    'url'  => trailingslashit($folder[1]) . 'fonts/' . rawurlencode($slug) . '.css',
+                );
+            }
+        }
+
+        return $fonts;
+    }
+endif;
+
+//=====> Custom Fonts from the Settings <=====//
+if (!function_exists('pds_custom_fonts')) :
+	/**
+	 * Text fonts added in Design Fonts → Custom Fonts (the pds_custom_fonts option): a name and the URL of a CSS file with its @font-face rules
+	 * @since Phenix Blocks 2.0.0
+	 * @return array slug => array(name, url)
+	*/
+
+    function pds_custom_fonts() {
+        $fonts = array();
+        foreach ((array) get_option('pds_custom_fonts', array()) as $font) {
+            if (!is_array($font) || empty($font['name']) || empty($font['url'])) continue;
+            $name = trim(preg_replace('/[^\p{L}\p{N} _-]/u', '', (string) $font['name']));
+            if (!$name || !sanitize_title($name)) continue;
+            $fonts[sanitize_title($name)] = array('name' => $name, 'url' => $font['url']);
+        }
+        return $fonts;
+    }
+endif;
+
+//=====> Sanitize the Custom Fonts Setting <=====//
+if (!function_exists('pds_sanitize_custom_fonts')) :
+	/**
+	 * Keep the Custom Fonts rows that have a name and an http(s) CSS URL; a row with an empty name is removed
+	 * @since Phenix Blocks 2.0.0
+	 * @return array
+	*/
+
+    function pds_sanitize_custom_fonts($rows) {
+        $fonts = array();
+        foreach ((array) $rows as $row) {
+            //===> Name and URL <===//
+            //===> The name is printed in the inline font CSS: keep letters, digits, spaces, hyphens and underscores <===//
+            $name = isset($row['name']) ? trim(preg_replace('/[^\p{L}\p{N} _-]/u', '', sanitize_text_field(wp_unslash($row['name'])))) : '';
+            $url  = isset($row['url']) ? esc_url_raw(trim(wp_unslash($row['url'])), array('http', 'https')) : '';
+            if (!$name || !$url || !sanitize_title($name)) continue;
+            //===> One Row per Font Name <===//
+            $fonts[sanitize_title($name)] = array('name' => $name, 'url' => $url);
+        }
+        return array_values($fonts);
     }
 endif;
 
 //=====> Phenix Assets <=====//
 if (!function_exists('phenix_assets')) :
 	/**
-	 * Setup Phenix Design Fonts and Third-Party
+	 * Font files and names for the chosen text and icon fonts (bundled, Google Fonts or none), with old icon font names migrated
 	 * @since Phenix WP 1.0
 	 * @return void
 	*/
@@ -116,28 +219,9 @@ if (!function_exists('phenix_assets')) :
         }
         $fonts_list  = (array) get_option("pds_fonts");
 
-        //====> Check for CDN Option for the Core JS/CSS <====//
-        if (get_option('pds_cdn') && get_option('pds_cdn') === "on") {
-            $assets_url = "https://cdn.jsdelivr.net/gh/EngCode/phenix-blocks@latest/assets/";
-        }
-
-        //===> Custom Fonts <===//
-        $custom_fonts = [
-            "bio-sans",
-            "tarek-v",
-            "somar-sans",
-            "somar-rounded",
-            "ara-hamah-al-horra",
-            "tactic-sans",
-            "howdy-party",
-            "dubai",
-            "ge-ss-two",
-            "palsam-arabic",
-            "palsam-arabic-cursive",
-            "PingAR",
-            "Bahij-TheSansArabic-Bold",
-            "SpaceColony"
-        ];
+        //===> Bundled Fonts (PB-207: only Somar ships with the plugin) and the Theme's Fonts <===//
+        $custom_fonts = ["somar-sans", "somar-rounded"];
+        $extra_fonts  = array_merge(pds_theme_fonts(), pds_custom_fonts());
 
         //===> Style Font Fallback <===//
         if (is_rtl() && !isset($fonts_list['style_rtl'])) {
@@ -159,16 +243,20 @@ if (!function_exists('phenix_assets')) :
         //===> Loop on the Fonts <===//
         foreach ($current_fonts['text'] as $key => $value) {
             //===> Define the Font File <===//
-            if (is_array($fonts_list) && in_array($value, $custom_fonts, true)) {
+            if (isset($extra_fonts[$value])) {
+                $final_files[$key] = $extra_fonts[$value]['url'];
+            } else if (is_array($fonts_list) && in_array($value, $custom_fonts, true)) {
                 $final_files[$key] = $assets_url. 'webfonts/'.$value.'.css';
             } else if (get_option('pds_gfonts') === "on") {
                 $final_files[$key] = 'https://fonts.googleapis.com/css2?family='.str_replace(" ", "+", $value).':wght@100;200;300;400;500;600;700;800;900&display=swap';
             }
 
             //===> Define Font Css Settings <===//
-            if ($key === "primary") $prim_font = trim(str_replace("-", " ", $value));
-            if ($key === "secondary") $sec_font  = trim(str_replace("-", " ", $value));
-            if ($key === "style") $style_font  = trim(str_replace("-", " ", $value));
+            //===> Theme and custom fonts use their own name; the others are named from the slug <===//
+            $font_name = isset($extra_fonts[$value]) ? $extra_fonts[$value]['name'] : trim(str_replace("-", " ", $value));
+            if ($key === "primary") $prim_font = $font_name;
+            if ($key === "secondary") $sec_font  = $font_name;
+            if ($key === "style") $style_font  = $font_name;
         }
 
         //===> Validate and Clean-up Files Names from Spaces and replace it with dash (-) <===//
@@ -189,6 +277,7 @@ if (!function_exists('phenix_assets')) :
                 $final_files['icons_name'] = str_replace("fontawesome", "Font Awesome", $final_files['icons_name']);
                 $final_files['icons_name'] = ucwords($final_files['icons_name']);
             } else if ($icons_font === "ui-icons-straight") {
+                //===> The CSS font family name, used by var(--icons-font) <===//
                 $final_files['icons_name'] = "uicons-straight";
             } else if ($icons_font === "ui-icons-rounded") {
                 $final_files['icons_name'] = "uicons-rounded";
@@ -204,10 +293,21 @@ if (!function_exists('phenix_assets')) :
         return $final_files;
     }
 
+    /**
+     * Enqueue the text and icon fonts and print the font CSS variables (only the icon font in the editor shell)
+     * @since Phenix Blocks 1.0
+     * @return void
+    */
     function pds_optimized_asset () {
         //====> Get the Assets Files <====//
         $version = PDS_BLOCKS_VERSION;
         $assets_files = phenix_assets();
+
+        //===> Editor shell: only the icon font (the icon picker previews it); text fonts belong to the canvas <===//
+        if (pds_is_editor_shell()) {
+            if (!empty($assets_files['icons_font'])) { wp_enqueue_style('fontawesome', $assets_files['icons_font'], false, $version, 'all'); }
+            return;
+        }
 
         //===> Load Primary Font <===//
         wp_enqueue_style('pds-primary-font', $assets_files['primary'], array('phenix'), $version);
@@ -253,10 +353,6 @@ if (!function_exists('phenix_assets')) :
 
     add_action('wp_enqueue_scripts', 'pds_optimized_asset');
     add_action('enqueue_block_assets', 'pds_optimized_asset');
-    //===> Include Phenix Core in the Plugin Page <===//
-    if (get_option('pds_admin_style') && is_admin() && isset($_GET['page']) && strpos($_GET['page'], 'pds-') !== false) {
-        add_action('admin_enqueue_scripts', 'pds_optimized_asset');
-    }
 endif;
 
 //====> Optimized Assets Resources <====//
@@ -268,69 +364,89 @@ add_filter( 'wp_resource_hints', function( $hints, $relation_type ) {
             $hints[] = 'https://fonts.googleapis.com';
             $hints[] = 'https://fonts.gstatic.com';
         }
-        
-        //====> Pre-Connect to the cdn.jsdelivr.net URL <====//
-        if (get_option('pds_cdn') && get_option('pds_cdn') === "on") {
-            $hints[] = 'https://cdn.jsdelivr.net';
-            $hints[] = 'https://cdn.jsdelivr.net';
-        }
     }
     //====> Return the Hints <====//
     return $hints;
 }, 10, 2);
 
+//=====> Phenix UI for admin screens <=====//
+if (!function_exists('pds_phenix_admin_ui')) :
+	/**
+	 * Phenix components for the plugin's own admin UI: pds-phenix-ui.css (Phenix partials scoped to .pds-ui, no reset),
+	 * pds-admin.css (WordPress tokens and plugin-only rules) and, unless $with_js is false, phenix.js without phenix.css.
+	 * @since Phenix Blocks 2.0.0
+	 * @return void
+	*/
+	function pds_phenix_admin_ui($with_js = true) {
+		$version = PDS_BLOCKS_VERSION;
+		$rtl = is_rtl() ? '-rtl' : '';
+		wp_enqueue_style('pds-phenix-ui', PDS_BLOCKS_URL . 'assets/css/pds-phenix-ui' . $rtl . '.css', array(), $version);
+		wp_enqueue_style('pds-admin-ui', PDS_BLOCKS_URL . 'assets/css/pds-admin' . $rtl . '.css', array('pds-phenix-ui'), $version);
+		if (!$with_js) return;
+		phenix_core();
+		wp_dequeue_style('phenix-utils');
+		wp_dequeue_style('phenix');
+	}
+endif;
+
+//=====> Editor Canvas CSS <=====//
+if (!function_exists('pds_editor_canvas_style')) :
+	/**
+	 * Editor-only rules for blocks inside the canvas iframe (outlines, empty-area hints, preview fixes): pds-editor-canvas.css.
+	 * enqueue_block_assets runs for the shell and for the canvas; this loads only for the canvas, never on the front end.
+	 * @since Phenix Blocks 2.0.0
+	 * @return void
+	*/
+	function pds_editor_canvas_style() {
+		if (!is_admin() || pds_is_editor_shell()) return;
+		wp_enqueue_style('pds-editor-canvas', PDS_BLOCKS_URL . 'assets/css/pds-editor-canvas' . (is_rtl() ? '-rtl' : '') . '.css', array('phenix'), PDS_BLOCKS_VERSION);
+	}
+
+	add_action('enqueue_block_assets', 'pds_editor_canvas_style', 20);
+endif;
+
 //=====> Phenix Admin CSS <=====//
 if (!function_exists('pds_admin_style') && is_admin()) :
     /**
-     * Setup WP Phenix Design Assets
+     * Editor shell and plugin admin pages: admin.css, the .pds-ui admin UI (with its SVG icons) and the admin page scripts
      * @since Phenix Blocks 1.0
      * @return void
     */
 
     function pds_admin_style($hook) {
         $version = PDS_BLOCKS_VERSION;
-        //===> Global for Admin <===//
-        if (is_rtl()) {
-            wp_enqueue_style('pds-admin', plugin_dir_url(__DIR__).'assets/css/admin-rtl.css', array(), $version);
-        } else {
-            wp_enqueue_style('pds-admin', plugin_dir_url(__DIR__).'assets/css/admin.css', array(), $version);
+        $url = plugin_dir_url(__DIR__);
+        $rtl = is_rtl() ? '-rtl' : '';
+        $is_editor = current_filter() === 'enqueue_block_editor_assets';
+
+        //===> Editor shell: sidebar/block-list styles (phenix.js comes from enqueue_block_assets there) <===//
+        if ($is_editor) {
+            wp_enqueue_style('pds-admin', $url.'assets/css/admin'.$rtl.'.css', array(), $version);
         }
 
-        //===> Check Current Admin Page <===//
+        //===> Phenix components scoped to .pds-ui (inspector panels, admin pages) + the plugin UI sheet <===//
+        pds_phenix_admin_ui(!$is_editor);
+
+        //===> The UI icons are SVG masks in pds-admin.css (.pxi-*), so no icon font is loaded for the admin UI; <===//
+        //===> the editor shell still gets the site's icon font from pds_optimized_asset() for the icon picker. <===//
+
+        if ($is_editor) return;
+
+        //===> Plugin admin pages (?page=pds-*): page tabs, modals, notices and fixes next to phenix.js (selects, uploaders, repeater) <===//
+        wp_enqueue_script('phenix-admin-pages-script', $url.'admin/scripts.js', array('phenix'), $version, true);
+
+        //===> Data Manager <===//
         $screen = get_current_screen();
-
-        //===> Collection Data <===//
         if ($screen && str_contains($screen->id, 'pds-data-collection')) {
-            wp_enqueue_script('phenix-data-collection', plugin_dir_url(__DIR__).'admin/data-collection.js', false, $version , true);
+            wp_enqueue_script('phenix-data-collection', $url.'admin/data-collection.js', array('phenix-admin-pages-script'), $version, true);
         }
-
-        //===> Include Admin Script <===//
-        wp_enqueue_script('phenix-admin-pages-script', plugin_dir_url(__DIR__).'admin/scripts.js', false, $version , true);
-
-        //===> Load Font Awesome Solid for Admin UI Icons <===//
-        wp_enqueue_style('font-awesome-solid', plugin_dir_url(__DIR__).'assets/webfonts/fontawesome-6-free.css', array(), $version);
     }
 
-    //===> Include Phenix Core in the Plugin Pages / Editor <===//
+    //===> Editor shell, and the plugin's admin pages (also pages other code builds with pds_add_admin_page() under a pds-* slug) <===//
     add_action('enqueue_block_editor_assets', 'pds_admin_style');
-    if (get_option('pds_admin_style') && is_admin() && isset($_GET['page']) && strpos($_GET['page'], 'pds-') !== false) {
+    if (is_admin() && isset($_GET['page']) && strpos(sanitize_key($_GET['page']), 'pds-') === 0) {
         add_action('admin_enqueue_scripts', 'pds_admin_style');
     }
-endif;
-
-//====> Login Page Script <====//
-if (!function_exists('pds_login_admin')) :
-	/**
-	 * Overwrite Login Page Design
-	 * @since Phenix Blocks 1.0
-	 * @return void
-	*/
-    function pds_login_admin () {
-        //===> Script <===//
-        require_once(dirname(__FILE__) . '/login-overwrite.php');
-    }
-
-    // add_action('login_enqueue_scripts', 'pds_login_admin');
 endif;
 
 //====> Defer Scripts <====//
@@ -372,6 +488,11 @@ if (!function_exists('pds_body_class')) :
 	*/
     add_filter('body_class', 'pds_body_class');
     
+    /**
+     * Add pds-loader to the body classes while the page loader is on
+     * @since Phenix Blocks 1.0
+     * @return array
+    */
     function pds_body_class( $classes ) {
         if (pds_loader_enabled()) { $classes[] = 'pds-loader'; }
         return $classes;
@@ -382,7 +503,7 @@ endif;
 if (!function_exists('pds_loader_enabled')) :
 	/**
 	 * Whether the page loader should print on this request
-	 * @since Phenix Blocks 1.6.0
+	 * @since Phenix Blocks 2.0.0
 	 * @return bool
 	*/
 	function pds_loader_enabled() {
@@ -405,7 +526,7 @@ if (!function_exists('pds_loader_failsafe')) :
 	/**
 	 * Loader CSS + tiny hide script, shared by the plugin and theme loaders.
 	 * The overlay fades out by CSS after 2.5s even if no script runs.
-	 * @since Phenix Blocks 1.6.0
+	 * @since Phenix Blocks 2.0.0
 	 * @return void
 	*/
 	function pds_loader_failsafe() {
@@ -428,6 +549,11 @@ if (!function_exists('pds_loader_failsafe')) :
 endif;
 
 if (!function_exists('pds_loader_template')) :
+	/**
+	 * Print the page loader (theme template part or the plugin markup) at the start of the body
+	 * @since Phenix Blocks 1.0
+	 * @return void
+	*/
 	function pds_loader_template() {
         if (!pds_loader_enabled()) return;
         $theme_loading = (array) get_option("pds_loading");
@@ -446,6 +572,11 @@ endif;
 
 //===> Lightbox Template <===//
 if (!function_exists('pds_lightbox_template')) :
+	/**
+	 * Print the shared lightbox markup in the footer
+	 * @since Phenix Blocks 1.0
+	 * @return void
+	*/
 	function pds_lightbox_template() {
 		require_once(dirname(__FILE__) . '/lightbox.php');
 	}
@@ -453,9 +584,12 @@ if (!function_exists('pds_lightbox_template')) :
 	add_action('wp_footer', 'pds_lightbox_template');
 endif;
 
-//===> Loading Media Library Scripts <===//
-add_action('admin_enqueue_scripts', function () {
-    wp_enqueue_media();
+//===> Loading Media Library Scripts (Phenix admin pages, post and term screens with uploaders) <===//
+add_action('admin_enqueue_scripts', function ($hook) {
+    $is_plugin_page = isset($_GET['page']) && strpos(sanitize_key($_GET['page']), 'pds-') === 0;
+    if ($is_plugin_page || in_array($hook, array('post.php', 'post-new.php', 'edit-tags.php', 'term.php'), true)) {
+        wp_enqueue_media();
+    }
 });
 
 //===> Allow GLTF/GLB file upload in WordPress <===//
@@ -487,3 +621,47 @@ function fix_gltf_mime_type_detection($data, $file, $filename, $mimes) {
 }
 
 add_filter('wp_check_filetype_and_ext', 'fix_gltf_mime_type_detection', 10, 4);
+//===> Custom field screens (Data Manager meta boxes on post and term screens) <===//
+//===> phenix.js (uploader, selects, repeater) + Phenix components scoped to .pds-ui; the fields keep their native look from pds-admin.css <===//
+if (!function_exists('pds_metabox_screen_assets')) :
+	/**
+	 * Post and term screens with Data Manager custom fields: the .pds-ui admin UI and phenix.js
+	 * @since Phenix Blocks 1.0
+	 * @return void
+	*/
+	function pds_metabox_screen_assets($hook) {
+		if (!in_array($hook, array('post.php', 'post-new.php', 'edit-tags.php', 'term.php'), true)) return;
+		$metaboxes = get_option('pds_metabox');
+		if (!is_array($metaboxes) || count($metaboxes) === 0) return;
+
+		pds_phenix_admin_ui();
+	}
+
+	add_action('admin_enqueue_scripts', 'pds_metabox_screen_assets', 20);
+endif;
+
+//=====> Asset Versions from the File <=====//
+if (!function_exists('pds_asset_file_version')) :
+	/**
+	 * Add the file's modified time to the ?ver of the plugin's own CSS and JS, so a pull or an update that changes a file reloads it even when PDS_BLOCKS_VERSION is the same
+	 * @since Phenix Blocks 2.0.0
+	 * @return string
+	*/
+	function pds_asset_file_version($src) {
+		//====> Only the Plugin's Own Files with the Plugin Version <====//
+		if (!is_string($src) || strpos($src, PDS_BLOCKS_URL) !== 0) return $src;
+		if (strpos($src, 'ver=' . PDS_BLOCKS_VERSION) === false) return $src;
+
+		//====> The File on Disk <====//
+		$relative = strtok(substr($src, strlen(PDS_BLOCKS_URL)), '?');
+		$file     = PDS_BLOCKS_PATH . $relative;
+		if (!$relative || strpos($relative, '..') !== false || !is_file($file)) return $src;
+
+		//====> Version and Modified Time <====//
+		return str_replace('ver=' . PDS_BLOCKS_VERSION, 'ver=' . PDS_BLOCKS_VERSION . '.' . filemtime($file), $src);
+	}
+endif;
+
+/*====> Hooks <====*/
+add_filter('style_loader_src', 'pds_asset_file_version');
+add_filter('script_loader_src', 'pds_asset_file_version');

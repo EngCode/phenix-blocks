@@ -1,17 +1,23 @@
 //====> WP Modules <====//
 import {__} from '@wordpress/i18n';
-import {PanelBody, ToolbarGroup} from '@wordpress/components';
+import {PanelBody, Button} from '@wordpress/components';
+import {useDispatch, useSelect} from '@wordpress/data';
+import {switchToBlockType} from '@wordpress/blocks';
 import ServerSideRender from '@wordpress/server-side-render';
-import {BlockControls, InspectorControls, useBlockProps} from '@wordpress/block-editor';
+import {InspectorControls, useBlockProps, store as blockEditorStore} from '@wordpress/block-editor';
 
 //====> Phenix Modules <====//
 import PreviewImage from './preview.jpg';
 import PhenixSelect from '../px-controls/select';
-import OptionControl from '../px-controls/switch';
+import OptionChips from '../px-controls/option-chips';
+import SectionBar from '../px-controls/section-bar';
 import PhenixTextarea from '../px-controls/textarea';
 
 //====> Edit Mode <====//
-export default function Edit({ attributes, setAttributes }) {
+export default function Edit({ attributes, setAttributes, clientId }) {
+    const {replaceBlocks} = useDispatch(blockEditorStore);
+    const block = useSelect((select) => select(blockEditorStore).getBlock(clientId), [clientId]);
+    const coreBlock = {html: ['core/html', __("Custom HTML", "pds-blocks")], shortcode: ['core/shortcode', __("Shortcode", "pds-blocks")]}[attributes.type || 'html'];
     //====> Attributes Renderers <====//
     const PhenixBlocks = window.PhenixBlocks;
     
@@ -31,39 +37,32 @@ export default function Edit({ attributes, setAttributes }) {
 
     //===> Render <===//
     return (<>
-        {/*====> Settings Toolbar <====*/}
-        <BlockControls>
-            <ToolbarGroup key={`${uniqueKey}-toolbar`} label={__("Quick-Settings", "pds-blocks")}>
-                {/*===> Select Control <===*/}
-                <div className='inline-block inline-select tooltip-bottom w-100' data-title={__("Code Type", "pds-blocks")}>
-                    <PhenixSelect className="mb-10" name="type" value={attributes.type} onChange={set_value} options={[
-                        { label: __('HTML', "pds-blocks"), value: 'html' },
-                        { label: __('CSS', "pds-blocks"),  value: 'css' },
-                        { label: __('JS', "pds-blocks"),  value: 'javascript' },
-                        { label: __('Shortcode', "pds-blocks"), value: 'shortcode' },
-                    ]} />
-                </div>
-                {/*===> Option Control <===*/}
-                <OptionControl key={`code_preview-${uniqueKey}`} name={`code_preview`} value={`boolean`} checked={attributes.code_preview} onChange={set_value} type='button-checkbox' className='inline-block divider-e border-alpha-25'>
-                    <span className='btn bg-transparent fs-16 square tooltip-bottom fas fa-eye h-min-100' style={{paddingTop: 2}} data-title={__("Preview", "pds-blocks")}></span>
-                </OptionControl>
-                {/*===> Option Control <===*/}
-                <OptionControl key={`dev_preview-${uniqueKey}`} name={`dev_preview`} value={`boolean`} checked={attributes.dev_preview} onChange={set_value} type='button-checkbox' className='inline-block divider-e border-alpha-25'>
-                    <span className='btn bg-transparent fs-16 square tooltip-bottom fas fa-code h-min-100' style={{paddingTop: 2}} data-title={__("Developer Mode", "pds-blocks")}></span>
-                </OptionControl>
-            </ToolbarGroup>
-        </BlockControls>
-        {/*====> Controls Layout <====*/}
+        {/*====> Controls Layout: the code type and the preview modes (PB-500). The block has no toolbar options. <====*/}
         <InspectorControls key={`${uniqueKey}-inspector`}>
-            {/*===> Widget Panel <===*/}
-            <PanelBody title="General Settings" initialOpen={true}>
-                {/*===> Select Control <===*/}
-                <PhenixSelect label={__("Code Type", "pds-blocks")} className="mb-10" name="type" value={attributes.type} onChange={set_value} options={[
+            <SectionBar label={__("Custom Code Options", "pds-blocks")} />
+            <PanelBody className="pds-ui" title={__("Custom Code", "pds-blocks")} initialOpen={true}>
+                <PhenixSelect key={`type-${attributes.type}`} label={__("Code Type", "pds-blocks")} name="type" value={attributes.type} onChange={set_value} options={[
                     { label: __('HTML', "pds-blocks"), value: 'html' },
                     { label: __('CSS', "pds-blocks"),  value: 'css' },
                     { label: __('JS', "pds-blocks"),  value: 'javascript' },
                     { label: __('Shortcode', "pds-blocks"), value: 'shortcode' },
                 ]} />
+                {/*===> Print In (PB-524): where the code goes on the front end; shortcodes print in place <===*/}
+                {attributes.type !== 'shortcode' ? <PhenixSelect key={`print-in-${attributes.print_in}`} label={__("Print In", "pds-blocks")} name="print_in" placeholder={__("Here (where the block is)", "pds-blocks")} value={attributes.print_in || ""} onChange={set_value} options={[
+                    { label: __('Here', "pds-blocks"), value: '' },
+                    { label: __('Page Head', "pds-blocks"), value: 'head' },
+                    { label: __('Body Open', "pds-blocks"), value: 'body' },
+                    { label: __('Page Footer', "pds-blocks"), value: 'footer' },
+                ]} /> : null}
+                <OptionChips items={[
+                    {name: "code_preview", value: "boolean", label: __("Preview", "pds-blocks"), checked: attributes.code_preview || false, onChange: set_value},
+                    {name: "dev_preview", value: "boolean", label: __("Developer Mode", "pds-blocks"), checked: attributes.dev_preview || false, onChange: set_value},
+                ]} />
+                {/*===> HTML and Shortcode: the core block does the same (PB-524). Only users who may post unfiltered HTML (administrators) keep scripts. <===*/}
+                {coreBlock ? <>
+                    <p className='fs-13 color-gray mt-15 mb-10'>{attributes.type === 'shortcode' ? __("The core Shortcode block does the same.", "pds-blocks") : __("The core Custom HTML block does the same. Scripts (for example a Google tag) are kept only for users who may post unfiltered HTML, such as administrators.", "pds-blocks")}</p>
+                    <Button variant="secondary" onClick={() => block && replaceBlocks(clientId, switchToBlockType(block, coreBlock[0]))}>{__("Switch to ", "pds-blocks") + coreBlock[1]}</Button>
+                </> : null}
             </PanelBody>
         </InspectorControls>
         {/*===> Modal Component <===*/}

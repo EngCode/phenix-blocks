@@ -257,7 +257,7 @@ const PhenixIcons = (props) => {
                         <span className={`pds-icon-preview inline-block me-5 radius-circle bg-alpha-05 ${props.value} position-rv`}></span>
                         {__("Replace", "pds-blocks")}
                     </span>
-                    <i className='fi-rounded fi-regular fi-pencil fs-12 color-gray'></i>
+                    <i className='pxi-pencil fs-12 color-gray'></i>
                 </button>
                 {/*===> Type Select <===*/}
                 <PhenixSelect key={`icons-type`} name="icons-type" className="col-6" value={parsed.type} onChange={(target) => set_type(target.value)} options={state.iconsTypes} />

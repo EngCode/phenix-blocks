@@ -24,6 +24,11 @@ add_filter( 'block_categories_all', function($categories, $post) {
 
 //====> Helper Functions [Check for Objects] <====//
 if (!function_exists("PxToREM")) :
+    /**
+     * Pixels to rem (16px base)
+     * @since Phenix Blocks 1.0
+     * @return string
+    */
     function PxToREM($size, $base = 16) {
         return ((int) $size / $base) . "rem";
     }
@@ -31,6 +36,11 @@ endif;
 
 //====> Helper Functions [Check for Objects] <====//
 if (!function_exists("isObjectVal")) :
+    /**
+     * True for objects and non-empty arrays (attribute groups)
+     * @since Phenix Blocks 1.0
+     * @return bool
+    */
     function isObjectVal($option_value) {
         return is_object($option_value) || is_array($option_value) && count($option_value) > 0;
     }
@@ -38,6 +48,11 @@ endif;
 
 //====> Helper Functions [Check for Boolean] <====//
 if (!function_exists("isBooleanVal")) :
+    /**
+     * True for booleans
+     * @since Phenix Blocks 1.0
+     * @return bool
+    */
     function isBooleanVal($option_value) {
         return is_bool($option_value);
     }
@@ -45,6 +60,11 @@ endif;
 
 //====> Helper Functions [Check for Strings] <====//
 if (!function_exists("isNormalValue")) :
+    /**
+     * True for strings and numbers
+     * @since Phenix Blocks 1.0
+     * @return bool
+    */
     function isNormalValue($option_value) {
         return is_string($option_value) || is_numeric($option_value);
     }
@@ -52,6 +72,11 @@ endif;
 
 //====> Helper Functions [Columns Renderer] <====//
 if (!function_exists("colsRender")) :
+    /**
+     * Column size suffix: -auto for 0, nothing for 13, -N otherwise
+     * @since Phenix Blocks 1.0
+     * @return string
+    */
     function colsRender($size) {
         if (intval($size) === 0) {
             return "-auto";
@@ -89,6 +114,11 @@ endif;
 
 //====> Helper Functions [Block Options Renderer] <====//
 if (!function_exists("pds_blocks_options_render")) :
+    /**
+     * Block attributes to classes and data attributes for dynamic blocks; both returned values are escaped
+     * @since Phenix Blocks 1.0
+     * @return array
+    */
     function pds_blocks_options_render($block_attributes, $slider_attrs, $grid_classes) {
         //===> PHP 8.2 Fixes <===//
         $block_attributes = (array) $block_attributes;
@@ -182,171 +212,133 @@ if (!function_exists("pds_blocks_options_render")) :
     }
 endif;
 
-//=====> Enqueue Phenix Blocks <=====//
-if (!function_exists('phenix_blocks')) :
-    function phenix_blocks() {
-        //====> Shared Options <====//
+//====> Blocks List [folder => render callback] <====//
+if (!function_exists('pds_blocks_list')) :
+    /**
+     * Every block folder and its render callback (null for static blocks)
+     * @since Phenix Blocks 1.0
+     * @return array
+    */
+    function pds_blocks_list() {
+        return array(
+            'container'      => null,
+            'group'          => null,
+            'logo'           => null,
+            'navigation'     => 'px_navigation_render',
+            'menu-item'      => null,
+            'grid-row'       => null,
+            'grid-column'    => null,
+            'page-head'      => 'px_head_render',
+            'breadcrumb'     => 'pds_breadcrumb_render',
+            'query'          => 'px_query_render',
+            'taxonomies'     => 'pds_taxonomies_render',
+            'theme-part'     => 'px_theme_part_render',
+            'popup'          => null,
+            'button'         => null,
+            'text-list-item' => null,
+            'text'           => null,
+            'media-element'  => null,
+            'icon-element'   => null,
+            'custom-code'    => 'px_custom_code_render',
+            'logical-block'  => 'px_logical_block_render',
+            'users-query'    => 'px_users_query_render',
+            'user-template'  => 'pds_user_template_render',
+            'card'           => 'pds_card_render',
+        );
+    }
+endif;
+
+//====> Shared Editor Scripts <====//
+if (!function_exists('pds_blocks_register_editor_helpers')) :
+    /**
+     * Register the shared editor scripts pds-helpers.js and pds-data-list.js
+     * @since Phenix Blocks 1.0
+     * @return void
+    */
+    function pds_blocks_register_editor_helpers() {
         $version = PDS_BLOCKS_VERSION;
-        $blocksPath = plugin_dir_url(__FILE__);
-        $blocksDependencies = array('wp-blocks', 'wp-element', 'wp-editor', 'wp-edit-site', 'wp-plugins');
-        $blocksPath = str_replace('src/', 'assets/js/', $blocksPath);
+        $helpers_uri = plugin_dir_url(__FILE__);
+        $dependencies = array('wp-blocks', 'wp-element', 'wp-editor', 'wp-edit-site', 'wp-plugins', 'wp-hooks', 'wp-compose', 'wp-block-editor', 'wp-components', 'wp-i18n');
 
-        //====> Blocks Logic and Data <====//
-        if (is_admin()) :
-            wp_enqueue_script('pds-blocks-logic', plugin_dir_url(__FILE__).'pds-helpers.js', $blocksDependencies, $version , true);
-            wp_enqueue_script('pds-blocks-data', plugin_dir_url(__FILE__).'pds-data-list.js', $blocksDependencies, $version , true);
-            //===> Older Renderers for Block Deprecations (PB-269) <===//
-            wp_enqueue_script('pds-blocks-legacy', plugin_dir_url(__FILE__).'pds-legacy-renderers.js', array('pds-blocks-logic'), $version , true);
-        endif;
+        wp_register_script('pds-blocks-logic', $helpers_uri.'pds-helpers.js', $dependencies, $version, true);
 
-        //====> GB Core Blocks Remover <====//
-        if (is_admin() && !get_option("pds_core_post_elements")) :
-            add_filter('extendify_load_library', '__return_false');
-            wp_enqueue_script('core-block-remover', plugin_dir_url(__FILE__).'core-blocks-remover.js', $blocksDependencies, $version , true);
-        endif;
-
-        //====> Phenix Section <====//
-        if (get_option('container_block')) {
-            wp_enqueue_script('section', $blocksPath.'container/index.js', $blocksDependencies, $version , true);
+        //===> The Options Map the Renderer reads (options-map.json, PB-266) <===//
+        $options_map = json_decode((string) file_get_contents(__DIR__ . '/options-map.json'), true);
+        if (is_array($options_map)) {
+            wp_add_inline_script('pds-blocks-logic', 'window.pdsOptionsMap = ' . wp_json_encode($options_map) . ';', 'before');
         }
+        wp_register_script('pds-blocks-data', $helpers_uri.'pds-data-list.js', $dependencies, $version, true);
 
-        //====> Phenix Group <====//
-        if (get_option('group_block')) {
-            wp_enqueue_script('px-group', $blocksPath.'group/index.js', $blocksDependencies, $version , true);
+        //===> Older Renderers for Block Deprecations (PB-269) <===//
+        wp_register_script('pds-blocks-legacy', $helpers_uri.'pds-legacy-renderers.js', array('pds-blocks-logic'), $version, true);
+    }
+endif;
+
+//====> Make a Block Editor Script Load After the Helpers <====//
+if (!function_exists('pds_blocks_add_editor_deps')) :
+    /**
+     * Make a block editor script depend on the shared helper scripts
+     * @since Phenix Blocks 1.0
+     * @return void
+    */
+    function pds_blocks_add_editor_deps($block_type) {
+        $scripts = wp_scripts();
+
+        foreach ($block_type->editor_script_handles as $handle) {
+            if (!isset($scripts->registered[$handle])) { continue; }
+            $deps = $scripts->registered[$handle]->deps;
+            $scripts->registered[$handle]->deps = array_unique(array_merge($deps, array('pds-blocks-logic', 'pds-blocks-legacy', 'pds-blocks-data')));
         }
+    }
+endif;
 
-        //====> Phenix Logo <====//
-        if (get_option('logo_block')) {
-            wp_enqueue_script('px-logo', $blocksPath.'logo/index.js', $blocksDependencies, $version , true);
-        }
+//====> Register Enabled Blocks from the Built block.json <====//
+if (!function_exists('pds_blocks_register')) :
+    /**
+     * Register every block from its built block.json, using the metadata manifest
+     * @since Phenix Blocks 1.0
+     * @return void
+    */
+    function pds_blocks_register() {
+        $build_path = PDS_BLOCKS_PATH.'assets/js/blocks';
+        $manifest = $build_path.'/blocks-manifest.php';
 
-        //====> Phenix Menu <====//
-        if (get_option('navigation_block')) {
-            wp_enqueue_script('px-navigation', $blocksPath.'navigation/index.js', $blocksDependencies, $version , true);
-        }
+        pds_blocks_register_editor_helpers();
 
-        //====> Phenix Row <====//
-        if (get_option('row_block')) {
-            wp_enqueue_script('px-row', $blocksPath.'grid-row/index.js', $blocksDependencies, $version , true);
-        }
-
-        //====> Phenix Column <====//
-        if (get_option('column_block')) {
-            wp_enqueue_script('grid-column', $blocksPath.'grid-column/index.js', $blocksDependencies, $version , true);
-        }
-
-        //====> Phenix Head <====//
-        if (get_option('head_block')) {
-            wp_enqueue_script('page-head', $blocksPath.'page-head/index.js', $blocksDependencies, $version , true);
-        }
-
-        //====> Phenix Query <====//
-        if (get_option('query_block')) {
-            wp_enqueue_script('px-query', $blocksPath.'query/index.js', $blocksDependencies, $version , true);
+        //===> Read all metadata from one cached file <===//
+        if (file_exists($manifest) && function_exists('wp_register_block_metadata_collection')) {
+            wp_register_block_metadata_collection($build_path, $manifest);
         }
 
-        //====> Taxonomies List <====//
-        if (get_option('taxonomies_block')) {
-            wp_enqueue_script('pds-taxonomies', $blocksPath.'taxonomies/index.js', $blocksDependencies, $version , true);
-        }
-        
-        //====> Theme Part <====//
-        if (get_option('theme_part_block')) {
-            wp_enqueue_script('theme-part', $blocksPath.'theme-part/index.js', $blocksDependencies, $version , true);
-        }
-        
-        //====> Popups <====//
-        if (get_option('popups_block')) {
-            wp_enqueue_script('popup', $blocksPath.'popup/index.js', $blocksDependencies, $version , true);
-        }
-        
-        //====> Phenix Button <====//
-        if (get_option('button_block')) {
-            wp_enqueue_script('px-button', $blocksPath.'button/index.js', $blocksDependencies, $version , true);
-        }
-        
-        //====> Inline Elements <====//
-        if (get_option('text_list_item_block')) {
-            wp_enqueue_script('text-list-item', $blocksPath.'text-list-item/index.js', $blocksDependencies, $version , true);
-        }
+        //===> Every block is registered; hiding blocks is done in the editor (Preferences → Blocks) <===//
+        foreach (pds_blocks_list() as $folder => $render_callback) {
+            $args = $render_callback ? array('render_callback' => $render_callback) : array();
+            $block_type = register_block_type($build_path.'/'.$folder, $args);
 
-        //====> Text Elements <====//
-        if (get_option('text_elements_block')) {
-            wp_enqueue_script('text-elements', $blocksPath.'text/index.js', $blocksDependencies, $version , true);
+            if ($block_type) { pds_blocks_add_editor_deps($block_type); }
         }
-        
-        //====> Media Element <====//
-        if (get_option('media_element_block')) {
-            wp_enqueue_script('media-element', $blocksPath.'media-element/index.js', $blocksDependencies, $version , true);
-        }
-        
-        //====> Icon Element <====//
-        if (get_option('icon_element_block')) {
-            wp_enqueue_script('icon-element', $blocksPath.'icon-element/index.js', $blocksDependencies, $version , true);
-        }
-        
-        //====> Custom Code <====//
-        if (get_option('custom_code_block')) {
-            wp_enqueue_script('custom-code', $blocksPath.'custom-code/index.js', $blocksDependencies, $version , true);
-        }
+    }
 
-        //====> Logical Block <====//
-        if (get_option('pds_logical_block')) {
-            wp_enqueue_script('logical-block', $blocksPath.'logical-block/index.js', $blocksDependencies, $version , true);
-        }
+    add_action('init', 'pds_blocks_register');
+endif;
 
-        //====> Users Query <====//
-        if (get_option('pds_users_query_block')) {
-            wp_enqueue_script('users-query', $blocksPath.'users-query/index.js', $blocksDependencies, $version , true);
-        }
-
+//=====> Enqueue Phenix Blocks Editor Helpers <=====//
+if (!function_exists('phenix_blocks')) :
+    /**
+     * Enqueue the shared editor helper scripts in the block editor
+     * @since Phenix Blocks 1.0
+     * @return void
+    */
+    function phenix_blocks() {
+        wp_enqueue_script('pds-blocks-logic');
+        wp_enqueue_script('pds-blocks-data');
     }
 
     add_action('enqueue_block_editor_assets', 'phenix_blocks');
 endif;
 
-//====> Phenix Navigation <====//
-if (get_option('navigation_block')) {
-    include(dirname(__FILE__) . '/navigation/index.php');
-}
-
-//====> Phenix Page-Head <====//
-if (get_option('head_block')) {
-    include(dirname(__FILE__) . '/page-head/index.php');
-}
-
-//====> Phenix Query <====//
-if (get_option('query_block')) {
-    include(dirname(__FILE__) . '/query/index.php');
-}
-
-//====> Taxonomies List <====//
-if (get_option('taxonomies_block')) {
-    include(dirname(__FILE__) . '/taxonomies/index.php');
-}
-
-//====> Theme Part <====//
-if (get_option('theme_part_block')) {
-    include(dirname(__FILE__) . '/theme-part/index.php');
-}
-
-//====> Logical Block <====//
-if (get_option('pds_logical_block')) {
-    include(dirname(__FILE__) . '/logical-block/index.php');
-}
-
-//====> Users Query <====//
-if (get_option('pds_users_query_block')) {
-    include(dirname(__FILE__) . '/users-query/index.php');
-}
-
-//====> Custom Code <====//
-if (get_option('custom_code_block')) {
-    include(dirname(__FILE__) . '/custom-code/index.php');
-}
-
 //====> Media Element: let core add width/height/srcset to library images <====//
-if (!function_exists('pds_media_attachment_id') && class_exists('WP_HTML_Tag_Processor')) :
+if (!function_exists('pds_media_attachment_id')) :
     //===> Find the attachment for an uploads URL (handles -WxH and -scaled copies) <===//
     function pds_media_attachment_id($src) {
         static $found = array();
@@ -380,3 +372,10 @@ if (!function_exists('pds_media_attachment_id') && class_exists('WP_HTML_Tag_Pro
 
     add_filter('render_block_phenix/media-element', 'pds_media_element_image_class');
 endif;
+
+//====> Dynamic Blocks Render Callbacks <====//
+foreach (pds_blocks_list() as $folder => $render_callback) {
+    if ($render_callback) {
+        require_once dirname(__FILE__).'/'.$folder.'/index.php';
+    }
+}

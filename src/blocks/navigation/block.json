@@ -29,6 +29,10 @@
             "type": "string",
             "default": "classic"
         },
+        "items_source" : {
+            "type": "string",
+            "default": ""
+        },
 		
         "tagName" : {
             "type": "string",
@@ -116,5 +120,5 @@
         }
     },
 	"textdomain": "pds-blocks",
-	"editorScript": "px-navigation"
+	"editorScript": "file:./index.js"
 }

@@ -168,7 +168,7 @@ const PhenixBackground = (props) => {
                     <span className={`me-5 radius-circle inline-block`} style={{"width": "22px", "height": "22px", "backgroundImage": `url(${value})`, "backgroundSize": "cover", "backgroundPosition": "center"}}></span>
                         <span className='col tx-nowrap pde-5'>{placeholder ? placeholder : __("Replace", "pds-blocks")}</span>
                     </>}
-                    {!isSmall ? <i className='fas fa-pencil fs-12 color-gray'></i> : null}
+                    {!isSmall ? <i className='pxi-pencil fs-12 color-gray'></i> : null}
                 </button>
                 {/*===> Type Select <===*/}
                 {!colorsOnly && !onlyCG ? 

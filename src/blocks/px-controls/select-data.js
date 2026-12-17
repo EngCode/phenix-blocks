@@ -84,7 +84,7 @@ const SelectFromData = (props) => {
             case "users-roles":
                 fetchOptions('pds-blocks/v2/options', (data, newOptionsList) => {
                     Object.entries(data.users_roles).forEach(([key, value]) => {
-                        newOptionsList.push({ value: value.name, label: value.name });
+                        newOptionsList.push({ value: key, label: value.name });
                     });
                 });
                 break;

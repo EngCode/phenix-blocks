@@ -3,20 +3,20 @@
 
     //===> Phenix Main Fonts <===//
     $fonts_list = [
-        "tarek-v" => "Tarek V",
-        "bio-sans" => "Bio Sans [EN]",
         "somar-sans" => "Somar Sans",
         "somar-rounded" => "Somar Rounded",
-        "ara-hamah-al-horra" => "Ara Hamah AlHorra",
-        "tactic-sans" => "Tactic Sans",
-        "howdy-party" => "Howdy Party",
-        "dubai" => "Dubai",
-        "ge-ss-two" => "GE SS Two",
-        "palsam-arabic" => "Palsam Arabic",
-        "palsam-arabic-cursive" => "Palsam Arabic Cursive",
-        "PingAR" => "Ping AR + LT",
-        "SpaceColony" => "SpaceColony"
     ];
+
+    //===> Theme Fonts: the CSS files in the theme's fonts/ folder <===//
+    foreach (pds_theme_fonts() as $slug => $font) {
+        $fonts_list[$slug] = $font['name'] . ' (' . esc_html__('Theme', 'pds-blocks') . ')';
+    }
+
+    //===> Custom Fonts: added below by name and CSS URL <===//
+    $custom_fonts = pds_custom_fonts();
+    foreach ($custom_fonts as $slug => $font) {
+        $fonts_list[$slug] = $font['name'] . ' (' . esc_html__('Custom', 'pds-blocks') . ')';
+    }
 
     //===> Icon Fonts <===//
     $fonts_list_icon = [
@@ -71,7 +71,7 @@
             <!-- Control Label -->
             <label class="mb-10 weight-medium fs-14"><?php echo esc_html__("Primary Font","pds-blocks"); ?> (LTR)</label>
             <!-- Form Control -->
-            <div class="control-icon fas fa-font mb-5">
+            <div class="control-icon pxi-typography mb-5">
                 <select name="pds_fonts[primary]" value="<?php echo esc_attr($current_fonts["primary"]);?>" class="px-select form-control radius-sm fs-13" data-search="1" data-placeholder="<?php echo esc_html__('Primary Font' ,'phenix'); ?>">
                     <?php 
                         foreach ($fonts_list as $key => $value) {
@@ -87,7 +87,7 @@
             <!-- Control Label -->
             <label class="mb-10 weight-medium fs-14"><?php echo esc_html__("Secondary Font","pds-blocks"); ?> (LTR)</label>
             <!-- Form Control -->
-            <div class="control-icon fas fa-font mb-5">
+            <div class="control-icon pxi-typography mb-5">
                 <select name="pds_fonts[secondary]" value="<?php echo esc_attr($current_fonts["secondary"]);?>" class="px-select form-control radius-sm fs-13" data-search="1" data-placeholder="<?php echo esc_html__('Secondary Font' ,'phenix'); ?>">
                     <?php 
                         foreach ($fonts_list as $key => $value) {
@@ -103,7 +103,7 @@
             <!-- Control Label -->
             <label class="mb-10 weight-medium fs-14"><?php echo esc_html__("Style Font","pds-blocks"); ?> (LTR)</label>
             <!-- Form Control -->
-            <div class="control-icon fas fa-font mb-5">
+            <div class="control-icon pxi-typography mb-5">
                 <select name="pds_fonts[style]" class="px-select form-control radius-sm fs-13" data-search="1" data-placeholder="<?php echo esc_html__('Style Font' ,'phenix'); ?>">
                     <?php 
                         foreach ($fonts_list as $key => $value) {
@@ -123,7 +123,7 @@
             <!-- Control Label -->
             <label class="mb-10 weight-medium fs-14"><?php echo esc_html__("Primary Font","pds-blocks"); ?> (RTL)</label>
             <!-- Form Control -->
-            <div class="control-icon fas fa-font mb-5">
+            <div class="control-icon pxi-typography mb-5">
                 <select name="pds_fonts[primary_rtl]" value="<?php echo esc_attr($current_fonts["primary_rtl"]);?>" class="px-select form-control radius-sm fs-13" data-search="1" data-placeholder="<?php echo esc_html__('Primary Font' ,'phenix'); ?>">
                     <?php 
                         foreach ($fonts_list as $key => $value) {
@@ -139,7 +139,7 @@
             <!-- Control Label -->
             <label class="mb-10 weight-medium fs-14"><?php echo esc_html__("Secondary Font","pds-blocks"); ?> (RTL)</label>
             <!-- Form Control -->
-            <div class="control-icon fas fa-font mb-5">
+            <div class="control-icon pxi-typography mb-5">
                 <select name="pds_fonts[secondary_rtl]" value="<?php echo esc_attr($current_fonts["secondary_rtl"]);?>" class="px-select form-control radius-sm fs-13" data-search="1" data-placeholder="<?php echo esc_html__('Secondary Font' ,'phenix'); ?>">
                     <?php 
                         foreach ($fonts_list as $key => $value) {
@@ -155,7 +155,7 @@
             <!-- Control Label -->
             <label class="mb-10 weight-medium fs-14"><?php echo esc_html__("Style Font","pds-blocks"); ?> (RTL)</label>
             <!-- Form Control -->
-            <div class="control-icon fas fa-font mb-5">
+            <div class="control-icon pxi-typography mb-5">
                 <select name="pds_fonts[style_rtl]" class="px-select form-control radius-sm fs-13" data-search="1" data-placeholder="<?php echo esc_html__('Style Font' ,'phenix'); ?>">
                     <?php 
                         foreach ($fonts_list as $key => $value) {
@@ -174,7 +174,7 @@
         <!-- Control Label -->
         <label class="mb-10 weight-medium fs-14"><?php echo esc_html__("Icons Font","pds-blocks"); ?></label>
         <!-- Form Control -->
-        <div class="control-icon fas fa-star-half-alt mb-15">
+        <div class="control-icon pxi-star-half mb-15">
             <select name="pds_icon_font" value="<?php echo esc_attr(get_option("pds_icon_font"));?>" class="px-select form-control radius-sm fs-13" data-placeholder="<?php echo esc_html__('Icons Font' ,'phenix'); ?>">
                 <?php
                     //===> Saved font is selected; old names map like phenix_assets() does; anything else shows the default (fontawesome-7-free) <===//
@@ -202,5 +202,33 @@
         ?>
     </div>
     <!-- // Column -->
+
+    <!-- Custom Fonts -->
+    <div class="col-12 mt-20">
+        <div class="pd-20 border-1 border-alpha-15 border-dashed bg-offwhite-primary radius-sm">
+            <!-- Headline -->
+            <label class="mb-5 weight-medium fs-14"><?php echo esc_html__("Custom Fonts", "pds-blocks"); ?></label>
+            <p class="control-hint mb-15 color-gray fs-12"><?php echo esc_html__("Add a font by its name and the URL of a CSS file with its @font-face rules (or a Google Fonts CSS link). The name must match the font-family in that file. Save, then pick it above. Clear a name to remove its font.", "pds-blocks"); ?></p>
+            <?php
+                //===> Saved Fonts and One Empty Row <===//
+                $custom_rows   = array_values($custom_fonts);
+                $custom_rows[] = array('name' => '', 'url' => '');
+                foreach ($custom_rows as $index => $font) :
+            ?>
+            <!-- Row -->
+            <div class="row gpx-10 mb-10">
+                <!-- Form Control -->
+                <div class="col-12 col-md-4 control-icon pxi-typography">
+                    <input type="text" name="pds_custom_fonts[<?php echo esc_attr($index); ?>][name]" value="<?php echo esc_attr($font['name']); ?>" class="form-control radius-sm fs-13" placeholder="<?php echo esc_attr__('Font Name, e.g. Tajawal', 'pds-blocks'); ?>">
+                </div>
+                <!-- Form Control -->
+                <div class="col-12 col-md-8 control-icon pxi-link">
+                    <input type="url" name="pds_custom_fonts[<?php echo esc_attr($index); ?>][url]" value="<?php echo esc_attr($font['url']); ?>" class="form-control radius-sm fs-13" placeholder="https://example.com/fonts/tajawal.css">
+                </div>
+            </div>
+            <?php endforeach; ?>
+        </div>
+    </div>
+    <!-- // Custom Fonts -->
 </div>
 <!-- // Grid -->

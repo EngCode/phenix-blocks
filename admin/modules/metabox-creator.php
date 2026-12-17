@@ -204,7 +204,7 @@ if (!function_exists('pds_metabox_create')) :
                             
                             //===> Add remove button for existing rows <===//
                             $field_html .= '<div class="px-repeater-actions align-self-end mx-5">';
-                            $field_html .= '<button type="button" class="btn danger square mb-15 tiny radius-sm px-repeater-remove fa fa-minus" title="'.__("Remove", "pds-blocks").'"></button>';
+                            $field_html .= '<button type="button" class="btn danger square mb-15 tiny radius-sm px-repeater-remove pxi-line-solid" title="'.__("Remove", "pds-blocks").'"></button>';
                             $field_html .= '</div>';
                             $field_html .= '</div>';
                         }
@@ -213,7 +213,7 @@ if (!function_exists('pds_metabox_create')) :
                     $field_html .= '</div>'; // End px-repeater-items
 
                     //===> Add new row button <===//
-                    $field_html .= '<button type="button" class="btn btn-icon primary small radius-sm mt-10 px-repeater-add fa fa-plus">';
+                    $field_html .= '<button type="button" class="btn btn-icon primary small radius-sm mt-10 px-repeater-add pxi-plus">';
                     $field_html .= ' '.__("Add New", "pds-blocks");
                     $field_html .= '</button>';
 
@@ -244,11 +244,11 @@ if (!function_exists('pds_metabox_create')) :
                     $options = pds_metabox_field_options($metabox);
                     if (empty($options)) $options = array('yes' => __("Yes", "pds-blocks"), 'no' => __("No", "pds-blocks"));
 
-                    $field_html = $label_html.'<div class="pds-choices flexbox flow-columns mb-20">';
+                    $field_html = $label_html.'<div class="pds-choices mb-20">';
                     foreach ($options as $option_value => $option_label) {
                         if ($option_value === '') continue;
                         $checked = ((string) $current_value === (string) $option_value) ? 'checked' : '';
-                        $field_html .= '<label class="pds-choice display-block weight-normal mb-5"><input type="radio" name="'.esc_attr($metabox["name"]).'" value="'.esc_attr($option_value).'" '.$checked.' /> <span>'.esc_html($option_label).'</span></label>';
+                        $field_html .= '<label class="pds-choice"><input type="radio" name="'.esc_attr($metabox["name"]).'" value="'.esc_attr($option_value).'" '.$checked.' /> <span>'.esc_html($option_label).'</span></label>';
                     }
                     $field_html .= '</div>';
                 }
@@ -259,14 +259,14 @@ if (!function_exists('pds_metabox_create')) :
 
                     if (empty($options)) {
                         $checked = ($current_value === 'yes' || $current_value === true) ? 'checked' : '';
-                        $field_html = '<label class="pds-choice display-block weight-normal mb-20"><input type="checkbox" name="'.esc_attr($metabox["name"]).'" value="yes" '.$checked.' /> <span>'.esc_html($metabox["label"]).'</span></label>';
+                        $field_html = '<label class="pds-choice mb-20"><input type="checkbox" name="'.esc_attr($metabox["name"]).'" value="yes" '.$checked.' /> <span>'.esc_html($metabox["label"]).'</span></label>';
                     } else {
                         $checked_values = array_map('strval', (array) ($current_value ?: array()));
-                        $field_html = $label_html.'<div class="pds-choices flexbox flow-columns mb-20">';
+                        $field_html = $label_html.'<div class="pds-choices mb-20">';
                         foreach ($options as $option_value => $option_label) {
                             if ($option_value === '') continue;
                             $checked = in_array((string) $option_value, $checked_values, true) ? 'checked' : '';
-                            $field_html .= '<label class="pds-choice display-block weight-normal mb-5"><input type="checkbox" name="'.esc_attr($metabox["name"]).'[]" value="'.esc_attr($option_value).'" '.$checked.' /> <span>'.esc_html($option_label).'</span></label>';
+                            $field_html .= '<label class="pds-choice"><input type="checkbox" name="'.esc_attr($metabox["name"]).'[]" value="'.esc_attr($option_value).'" '.$checked.' /> <span>'.esc_html($option_label).'</span></label>';
                         }
                         $field_html .= '</div>';
                     }
@@ -291,7 +291,8 @@ if (!function_exists('pds_metabox_create')) :
                 $output .= '<div class="col col-12 '.esc_attr($metabox["type"]).'-field">'.$field_html.'</div>';
             }
 
-            return $output;
+            //===> .pds-ui.pds-fields: styled by pds-admin.css, so admin screens need no Phenix CSS <===//
+            return '<div class="pds-ui pds-fields">'.$output.'</div>';
         };
     endif;
 

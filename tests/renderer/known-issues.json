@@ -1,0 +1,32 @@
+[
+ {
+  "issue": "PB-111: an array of three or more classes keeps a comma (.replace(',', ' ') only replaces the first one)",
+  "block": "phenix/group",
+  "attributes": { "style": { "display": ["hidden", "md-block", "lg-flex"] } },
+  "expected": { "className": ["hidden", "md-block", "lg-flex"], "container": [], "attrs": {}, "style": {} }
+ },
+ {
+  "issue": "PB-111: a media ratio is added twice (the setting branch and the data-settings block both run)",
+  "block": "phenix/media-element",
+  "attributes": { "setting": { "size": "16x9" } },
+  "expected": { "className": ["ratio-16x9"], "container": [], "attrs": {}, "style": {} }
+ },
+ {
+  "issue": "PB-111: a padding of -1 becomes the class pdt--1 (negative padding is not valid CSS; the collector skips it too)",
+  "block": "phenix/group",
+  "attributes": { "style": { "pdt": "-1" } },
+  "expected": { "className": [], "container": [], "attrs": {}, "style": {} }
+ },
+ {
+  "issue": "PB-111: bound-* values become bare classes (the exclusion test is reversed: 'bound-'.includes(sub_option))",
+  "block": "phenix/group",
+  "attributes": { "style": { "bound-top": "10" } },
+  "expected": { "className": [], "container": [], "attrs": {}, "style": {} }
+ },
+ {
+  "issue": "PB-111: an icon with no type attribute throws (attributes.type.includes on undefined)",
+  "block": "phenix/icon-element",
+  "attributes": { "icon": "fas fa-star" },
+  "expected": { "className": [], "container": [], "attrs": {}, "style": {} }
+ }
+]

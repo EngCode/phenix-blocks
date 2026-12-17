@@ -64,21 +64,6 @@
         }
     }
 
-    //===> Patterns Panel <===//
-    if (!function_exists('pds_patterns_panel')) {
-        function pds_patterns_panel() {
-            //===> Start Data <===//
-            $template_markup = '';
-            ob_start();
-            //===> Get Panel Template <===//
-            include(dirname(__FILE__) . '/panels/block-patterns.php');
-            //===> Stop Data <===//
-            $template_output = ob_get_clean();
-            $template_markup .= $template_output;
-            return "{$template_markup}";
-        }
-    }
-
     //===> Import / Export Panel <===//
     if (!function_exists('pds_import_export_panel')) {
         function pds_import_export_panel() {
@@ -110,42 +95,35 @@
                 array(
                     "title" => "Menu Locations",
                     "slug"  => "pds-locations",
-                    "icon"  => "fas fa-list",
+                    "icon"  => "pxi-list",
                     "content" => 'pds_menus_locations_panel',
                 ),
                 //==> Types Panel <==//
                 array(
                     "title" => "Post Types",
                     "slug"  => "pds-types",
-                    "icon"  => "fas fa-cube",
+                    "icon"  => "pxi-box",
                     "content" => 'pds_types_panel',
                 ),
                 //==> Taxonomies Panel <==//
                 array(
                     "title" => "Taxonomies",
                     "slug"  => "pds-taxonomy",
-                    "icon"  => "fas fa-boxes",
+                    "icon"  => "pxi-stack",
                     "content" => 'pds_taxonomies_panel',
-                ),
-                //==> Patterns Panel <==//
-                array(
-                    "title" => "Block Patterns",
-                    "slug"  => "pds-patterns",
-                    "icon"  => "fas fa-file-alt",
-                    "content" => 'pds_patterns_panel',
                 ),
                 //==> Meta Boxes Panel <==//
                 array(
                     "title" => "Metaboxes",
                     "slug"  => "pds-metabox",
-                    "icon"  => "fas fa-pen",
+                    "icon"  => "pxi-pencil",
                     "content" => 'pds_metabox_panel',
                 ),
                 //==> Import/Export Panel <==//
                 array(
                     "title" => "Import/Export",
                     "slug"  => "pds-import-export",
-                    "icon"  => "fas fa-floppy-disk",
+                    "icon"  => "pxi-backup",
                     "content" => 'pds_import_export_panel',
                 ),
             ),
@@ -154,9 +132,3 @@
         );
     endif;
 ?>
-<!-- Button Uploader -->
-<style>
-    .px-uploader.pds-data-importer-wrapper {--text-size: inherit; border: 0 none;}
-    .px-uploader.pds-data-importer-wrapper::before {display: none;}
-    .px-uploader.pds-data-importer-wrapper::after {text-align: center; width: 100%; }
-</style>

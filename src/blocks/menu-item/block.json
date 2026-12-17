@@ -1,0 +1,45 @@
+{
+	"apiVersion": 3,
+	"name": "phenix/menu-item",
+	"version": "1.0.0",
+	"title": "Menu Item",
+	"category": "phenix-blocks",
+	"description": "A link in a Dynamic Menu set to Custom Items. Menu Items inside it make a dropdown.",
+	"parent": ["phenix/navigation", "phenix/menu-item"],
+	"supports": {
+		"html": false,
+        "renaming": true,
+		"reusable": false,
+		"__experimentalMetadata": true,
+        "interactivity": {"clientNavigation": true}
+	},
+
+    "attributes" : {
+        "metadata": {
+            "type": "object",
+            "default": {}
+        },
+		"label": {
+			"type": "string",
+			"default": ""
+		},
+		"url": {
+			"type": "string",
+			"default": ""
+		},
+		"inNewTab": {
+			"type": "boolean",
+			"default": false
+		},
+		"icon": {
+			"type": "string",
+			"default": ""
+		},
+		"submenu": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"textdomain": "pds-blocks",
+	"editorScript": "file:./index.js"
+}

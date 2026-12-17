@@ -36,10 +36,6 @@
 .pds-hvr-gradient-move:hover {background-size: 300%;}
 .pds-hvr-gradient-move-revert:hover {background-size: 200%; background-position: 100% 0;}
 
-/*==== Attention ====*/
-// *:has(> .pds-hvr-highlight) > * {transition: opacity 0.3s ease-in-out;}
-// *:has(> .pds-hvr-highlight:is(:hover)) > *:not(.pds-hvr-highlight)  {opacity: 0.5;}
-
 /*==== Floating Effect ====*/
 .pds-hvr-floating:hover, .pds-animate-floating {animation: floating 2s ease-in-out infinite;}
 

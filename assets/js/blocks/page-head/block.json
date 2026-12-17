@@ -54,5 +54,5 @@
     }
   },
   "textdomain": "pds-blocks",
-  "editorScript": "px-head"
+  "editorScript": "file:./index.js"
 }

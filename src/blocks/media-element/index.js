@@ -8,6 +8,7 @@
 import Edit from './edit';
 import {__} from '@wordpress/i18n';
 import metadata from './block.json';
+import '../px-controls/data-binding';
 import {legacyDeprecations, releaseDeprecations} from '../pds-deprecations';
 import {mediaElement as releasedSaves} from '../legacy-saves';
 import {registerBlockType} from '@wordpress/blocks';

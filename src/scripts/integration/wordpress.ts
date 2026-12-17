@@ -148,7 +148,7 @@ if (PhenixElements) PhenixElements.prototype.init = function (scripts?:[]) {
     });
 
     //===> Animations <===//
-    Phenix('[data-animation], .px-animate, [data-lazy-group]').animations({animateCSS: ["all"]});
+    Phenix('[data-animation], .px-animate, [data-lazy-group]').animations({animateCSS: 'auto'});
 
     //====> Build Timer's <====//
     Phenix('.px-timer').timer({type: "countdown"});

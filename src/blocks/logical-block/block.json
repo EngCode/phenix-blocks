@@ -7,6 +7,7 @@
 	"description": "Show and Hide Blocks with Logical Conditions",
 	"supports": {
 		"html": false,
+        "inserter": false,
         "renaming": true,
         "__experimentalOnEnter": true,
 		"__experimentalMetadata": true,
@@ -31,5 +32,5 @@
         "attributes": {"preview": true}
     },
 	"textdomain": "pds-blocks",
-	"editorScript": "logical-block"
+	"editorScript": "file:./index.js"
 }

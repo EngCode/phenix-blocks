@@ -1,634 +1,206 @@
 # AGENTS.md — Phenix Blocks Agent Handbook
 
-> **Read this file before changing anything.** It is the map, the conventions, and the
-> current state of the plugin. The detailed style guide lives in `info/SKILL.md`; this
-> file is the short version an agent needs to start working safely.
+> **Read this file before changing anything.** It has the rules and the current state of the project.
+> How the code works is in the internals pages in `wiki/` (published as the GitHub wiki). Read the page
+> for the part you are about to change. The detailed style guide is `info-private/SKILL.md` (private).
 
-- **Last updated:** 2026-11-26
+- **Last updated:** 2026-12-17
 - **Axiom project:** Phenix Blocks (`PB`)
+- **Branches:**
+  - `v2.0.0-alpha` is the v2 line (current version 2.0.0-alpha.2).
+  - `main` is kept equal to it until 2.0.0 ships.
+  - `v1.x` carries every 1.x release. 1.7.0 (2026-12-17) is the v2.0.0-alpha.2 code merged into v1.x (one merge commit with v2's files), with Requires at least 6.8 / PHP 8.0, so 1.x sites get Phase 4 through the updater.
 - **Maintainer:** Abdullah Ramadan — https://phenixthemes.com
 
 ---
 
 ## 1. What this project is
 
-Phenix Blocks is the WordPress plugin half of the **Phenix Design System**. It ships:
+Phenix Blocks is the WordPress plugin half of the Phenix Design System. It ships:
+- a utility-first CSS framework;
+- a Gutenberg block library with a shared attribute → class renderer;
+- block-editor controls (`src/blocks/px-controls/`);
+- PHP helpers for post types, taxonomies, meta boxes, patterns, admin pages and REST routes;
+- optimisation features;
+- a TypeScript front-end runtime (`window.Phenix`).
 
-- a utility-first CSS framework (`pd-15`, `pdt-md-30`, `col-6`, `flexbox`, RTL support);
-- a Gutenberg block library with a shared attribute → CSS class renderer;
-- reusable block-editor controls (`src/blocks/px-controls/`);
-- backend tools (CPT/taxonomy/meta-box/pattern/API/admin-page creators);
-- optimisation features (`PDS_Optimizer`), a custom-spacing CSS collector, and
-  WooCommerce integration;
-- a TypeScript front-end runtime exposed as `window.Phenix`.
+**The plugin is the engine, the theme is the paint.** All logic, CSS, JS and backend tools live here. A theme supplies `theme.json`, template parts and colour values. Blocks must keep working when the theme changes.
 
-**Mental model:** the **plugin is the engine**, the theme is the paint. All logic, CSS,
-JS and backend tools live here. The theme only supplies `theme.json`, template parts and
-colour mappings. Blocks must remain portable when the theme changes.
-
-### Identity
+**v2 targets WordPress 7.0+ and PHP 8.0+.** The code itself runs on WordPress 6.8+ (1.7.0 ships it with that minimum; site checks pass on 6.8, 6.9 and 7.0). Dynamic Values in the editor need 6.9; on 6.8 the plugin binds the values itself on the front end. Phenix CSS is front-end only: the front end and the editor canvas. The editor shell and admin screens use the plugin's own scoped admin styles.
 
 | Item | Value |
 |---|---|
 | Plugin file | `pds-blocks.php` |
 | Text domain | `pds-blocks` |
-| Main class prefix | `PDS_` |
-| Function prefixes | `pds_`, `phenix_`, `px_` |
-| JS global | `window.Phenix` |
-| Block editor global | `window.PhenixBlocks` |
-| License | GPL-2.0-or-later (headers are inconsistent — see §15) |
-| Requires | WordPress 6.0+, PHP 7.4+ (see §15), Node 20+ for builds |
+| Prefixes | classes `PDS_`; functions `pds_`, `phenix_`, `px_` |
+| JS globals | `window.Phenix`, `window.PhenixBlocks`, `PDS_WP_KEY`, `window.PdsAdmin` |
+| Requires (v2) | WordPress 7.0+, PHP 8.0+, Node 20+ for builds |
 
----
+## 2. Where to read before you change something
 
-## 2. Repository map
-
-```
-pds-blocks/
-├── pds-blocks.php              # Bootstrap: constants, textdomain, require_once list
-├── admin/
-│   ├── pds-admin.php           # Menu, option registration, /options REST endpoint
-│   ├── pds-default.php         # Default options (remote JSON + transient cache)
-│   ├── main.php                # “Design System” settings screen
-│   ├── pds-dashboard.php       # Documentation dashboard screen
-│   ├── data-collection.php     # Data Manager screen (CPT, tax, meta, patterns, import/export)
-│   ├── panels/                 # Settings panels included by main/data-collection
-│   ├── modules/                # Public helper APIs: pds_add_api(), pds_add_admin_page(), etc.
-│   ├── scripts.js              # Admin UI behaviour (tabs, selects, validation)
-│   └── data-collection.js      # Data Manager REST client
-├── inc/
-│   ├── pds-functions.php       # pagination(), patterns, theme parts, CF7 helpers
-│   ├── pds-assets.php          # Front-end/admin asset registration, fonts, icons, defer
-│   ├── pds-optimizer.php       # PDS_Optimizer class (head/script/style/SEO optimisations)
-│   ├── pds-spacing-collector.php # PDS_Spacing_Collector (custom spacing → flat CSS)
-│   ├── pds-woocommerce.php     # WooCommerce theme support
-│   ├── woo-functions.php       # WooCommerce query/cart/attribute helpers
-│   ├── import-export.php       # JSON import/export/removal endpoints
-│   ├── posts-duplicator.php    # Duplicate post action
-│   ├── loading.php             # Page loader markup (loaded on wp_body_open)
-│   ├── lightbox.php            # Shared lightbox modal markup
-│   └── login-overwrite.php     # Optional login screen styling
-├── src/
-│   ├── blocks/
-│   │   ├── blocks.php          # Category, helpers, PHP renderer, editor enqueues, dynamic includes
-│   │   ├── pds-helpers.js      # window.PhenixBlocks.OptionsRenderer + editor helpers
-│   │   ├── pds-data-list.js    # window.PhenixBlocks.dataLists (button/menu/theme data)
-│   │   ├── core-blocks-remover.js # Optional core-block removal (mostly commented out)
-│   │   ├── px-controls/        # Reusable editor controls + option sets
-│   │   ├── _new_block/         # Scaffold for a new block (not a shipped block)
-│   │   └── <block>/            # One folder per block: block.json, index.js, edit.js, preview, optional index.php
-│   ├── scripts/                # TypeScript front-end runtime (Phenix global)
-│   │   ├── index.ts            # Core object, DOM helpers, features, integrations
-│   │   ├── components/         # datatable, dropdown, media, menu, popup, progress, rating, select, tabs, timer, uploader
-│   │   ├── features/           # animations, collapse, connect, counter, effects, notifications, scroll-spy, sticky, validation, viewport
-│   │   ├── integration/        # slider, utilities, woocommerce, wordpress
-│   │   └── custom-scripts.ts   # Site-specific custom script hook
-│   ├── sass/                   # CSS framework source (phenix, phenix-utils, admin, RTL)
-│   └── animations/             # Standalone animation CSS
-├── assets/                     # Committed build output + fonts/icons/libs/images/json
-│   ├── css/                    # Compiled CSS (do not hand-edit)
-│   ├── js/                     # phenix.js, woocommerce.js, blocks/<slug>/index.js (do not hand-edit)
-│   ├── webfonts/               # Icon fonts + Arabic/Latin font families
-│   ├── json/                   # Icon lists, countries, default options
-│   ├── lib/                    # three.js, GSAP, range-slider
-│   └── img/                    # Admin/block images
-├── docs-src/                   # VitePress documentation source (local, gitignored)
-├── info/                       # Plans and style guide (mostly local, gitignored)
-├── languages/                  # Arabic + English translations
-└── build configs               # webpack.config.js, typescript.webpack.js, typescript.webpack.ext.js
-```
-
----
-
-## 3. Runtime flow
-
-1. `pds-blocks.php` defines `PDS_BLOCKS_VERSION`, `PDS_BLOCKS_URL`, `PDS_BLOCKS_PATH`.
-2. It `require_once`s the admin files, `inc/` helpers, assets, WooCommerce and
-   `src/blocks/blocks.php`.
-3. `phenix_core()` registers/enqueues `phenix.css`, `phenix-utils.css`, `phenix.js` and
-   localises `PDS_WP_KEY` (site URL, REST root, JSON URL, nonce, assets path).
-4. `phenix_assets()` resolves the selected text/icon fonts and `pds_optimized_asset()`
-   enqueues them.
-5. `src/blocks/blocks.php` adds the **Phenix Blocks** category, provides the PHP renderer
-   and editor helpers, enqueues block editor scripts per option, and includes the PHP
-   renderer for each enabled dynamic block.
-6. Each block's `index.js` calls `registerBlockType(metadata, …)`; static blocks save
-   markup, dynamic blocks render through `index.php` on the server.
-7. `PDS_Optimizer::init()` and `PDS_Spacing_Collector` hooks run from their own files.
-
-**Important:** the plugin has two parallel “registration” paths. Most blocks are
-registered client-side only; dynamic blocks additionally call `register_block_type()` in
-`index.php`. Editor script handles are declared in `blocks.php`, in `block.json`
-(`editorScript`), and sometimes in `index.php`. They do not always agree — see §15 and
-`PB-100`.
-
----
-
-## 4. Build and development
-
-```bash
-npm install
-npm run watch     # SASS + TS + extension + blocks watchers in parallel
-npm run build     # one-shot: TS + extension + SASS + animations (does NOT build blocks today — PB-121)
-```
-
-| Command | What it does | Output |
-|---|---|---|
-| `npm run sass` | Watch `src/sass` | `assets/css/phenix.css`, `phenix-utils.css`, `admin.css`, RTL variants + maps |
-| `npm run ts` | Watch `src/scripts/index.ts` | `assets/js/phenix.js` + map |
-| `npm run ext` | Watch `src/scripts/integration/woocommerce.ts` | `assets/js/woocommerce.js` + map |
-| `npm run blocks` | `wp-scripts start` | `assets/js/blocks/<slug>/index.js` + `index.asset.php` + copied `block.json` |
-| `npm run animate` | Watch `src/animations` | `assets/css/animations/*.css` |
-| `npm run build` | One-shot TS + ext + SASS + animations | Same as above, but **no block build** |
-
-### Rules
-
-- **Never hand-edit `assets/css/` or `assets/js/`.** They are generated. Edit `src/` and
-  rebuild.
-- `assets/js/blocks/` and `assets/css/` are committed so the plugin works from a ZIP.
-  Keep them in sync when a release is cut.
-- `npm run build` is currently incomplete; use `npm run blocks` (watch) or
-  `npx wp-scripts build` for a one-shot block build until `PB-121` is fixed.
-- README/readme.txt still mention removed commands (`npm run phenix-start`,
-  `npm run sass-debug`). Trust `package.json`, not the README, until `PB-98` is fixed.
-
----
-
-## 5. Block system
-
-### 5.1 Anatomy of a block
-
-```
-src/blocks/<slug>/
-├── block.json      # metadata + attributes + supports (source of truth)
-├── index.js        # registerBlockType(metadata, { icon, edit, save })
-├── edit.js         # React editor UI (InspectorControls, controls, preview)
-├── preview.jpg/png # block inserter preview
-└── index.php       # optional: server render + register_block_type() for dynamic blocks
-```
-
-### 5.2 Attribute model
-
-Attributes are grouped into objects so the renderer can walk them generically:
-
-```json
-{
-  "id": "string",
-  "className": "string",
-  "preview": "boolean",
-  "typography": { "type": "object", "default": {} },
-  "style": { "type": "object", "default": {} },
-  "responsive": { "type": "object", "default": {} },
-  "flexbox": { "type": "object", "default": {} },
-  "slider": { "type": "object", "default": {} }
-}
-```
-
-The renderer pattern-matches attribute names:
-
-- normal string/number → class names (`pd-15`, `flexbox`, `col-6`);
-- booleans → classes or data attributes (`isFlexbox` → `flexbox`, `inNewTab` → `target`);
-- objects → recurse; known sub-keys map to utility classes or `data-*` attributes;
-- `id` → element `id`; `className` → passthrough; `preview` → editor-only flag.
-
-### 5.3 The two renderers
-
-| Context | Function | File |
-|---|---|---|
-| Editor save / static output | `window.PhenixBlocks.OptionsRenderer({ attributes, blockProps, isSave, hasColors, isColumn, isGrid })` | `src/blocks/pds-helpers.js` |
-| Server-rendered dynamic blocks | `pds_blocks_options_render($block_attributes, $slider_attrs, $grid_classes)` | `src/blocks/blocks.php` |
-
-They implement the same idea but are **separate implementations**. A change to one must
-be mirrored in the other, or output differs between editor and front end. This is tracked
-in `PB-103`; do not add new attribute behaviour to only one side.
-
-Typical static `save`:
-
-```js
-save: ({ attributes }) => {
-  const renderProps = window.PhenixBlocks.OptionsRenderer({
-    hasColors: true,
-    attributes,
-    blockProps: useBlockProps.save(),
-    isSave: true,
-  });
-  return <TagName {...renderProps.blockProps} className={`${renderProps.blockProps.className} ${renderProps.container.className}`} />;
-}
-```
-
-Typical dynamic renderer:
-
-```php
-$rendered = pds_blocks_options_render($block_attributes, $slider_attrs, $grid_classes);
-$grid_classes = $rendered['grid_classes'];
-$slider_attrs = $rendered['slider_attrs'];
-```
-
-### 5.4 Adding a block
-
-1. Copy `src/blocks/_new_block/` to `src/blocks/<slug>/`.
-2. Change `block.json`: `name` (`phenix/<slug>`), `title`, `description`, attributes,
-   `apiVersion: 3`, `supports`, `editorScript`.
-3. Build `edit.js` with `px-controls` and the option sets (`sets/padding`, `sets/margin`,
-   `sets/styles`, `sets/typography`, `sets/responsive`, `sets/animations`, `sets/effects`).
-4. Build `index.js` with `registerBlockType(metadata, { icon, edit, save })`.
-5. If it needs PHP rendering, add `index.php` with a `render_callback` and include it from
-   `src/blocks/blocks.php` behind an option check.
-6. Add the editor enqueue to `src/blocks/blocks.php` if it is not self-registered by
-   `block.json`.
-7. Add the option key to `get_pds_options_list()` in `admin/pds-admin.php` and to
-   `assets/json/default-options.json` (default off until the block ships).
-8. Add a preview image and run the block build.
-9. Test in the iframe editor (API v3), RTL, and the Site Editor.
-
-### 5.5 Block inventory (shipped)
-
-| Slug | Block name | Type |
-|---|---|---|
-| `container` | `phenix/container` | static |
-| `grid-row` | `phenix/row` | static |
-| `grid-column` | `phenix/column` | static |
-| `group` | `phenix/group` | static |
-| `button` | `phenix/button` | static |
-| `text` | `phenix/text` | static |
-| `text-list-item` | `phenix/text-list-item` | static |
-| `icon-element` | `phenix/icon-element` | static |
-| `media-element` | `phenix/media-element` | static |
-| `logo` | `phenix/logo` | static |
-| `popup` | `phenix/popup` | static |
-| `page-head` | `phenix/page-head` | dynamic |
-| `navigation` | `phenix/navigation` | dynamic |
-| `query` | `phenix/query` | dynamic |
-| `taxonomies` | `phenix/taxonomies` | dynamic |
-| `users-query` | `phenix/users-query` | dynamic |
-| `theme-part` | `phenix/theme-part` | dynamic |
-| `logical-block` | `phenix/logical-block` | dynamic |
-| `custom-code` | `phenix/custom-code` | dynamic |
-| `_new_block` | `phenix/newBlockName` | scaffold — never enqueue or ship as a real block |
-
-### 5.6 Gutenberg / API v3 rules
-
-- Every block must use `"apiVersion": 3` in `block.json`.
-- In API v3 the editor renders inside an iframe. A block's `document` **is** the iframe
-  document. Never query the admin DOM from `edit.js`
-  (`document.querySelector('.block-editor-list-view-tree …')` will be `null`).
-- For list-view naming use `supports.renaming` + `metadata.name`, not DOM hacks.
-- `viewScript` code can use `document` directly; do not query
-  `iframe[name="editor-canvas"]`.
-- The plugin advertises WordPress 6.0+ while using API v3 (introduced later). Reconcile
-  this in `PB-100`.
-
----
-
-## 6. Editor controls (`src/blocks/px-controls/`)
-
-Reusable React controls live here. Use them instead of raw `TextControl` etc. when a
-Phenix-styled control exists.
-
-| File | Control |
+| You are changing… | Read (in `wiki/`) |
 |---|---|
-| `input.js` | Text input |
-| `number.js` | Number input / counter |
-| `textarea.js` | Textarea |
-| `select.js` | Styled select |
-| `select-data.js` | Data-driven select (posts, taxonomies, menus, etc.) |
-| `dropdown.js` | Dropdown panel/trigger |
-| `switch.js` | Toggle / checkbox |
-| `uploader.js` | Media uploader |
-| `tabs.js` | Tabbed inspector panels |
-| `icons.js` | Icon picker (loads per-weight JSON from `assets/json/`) |
-| `dynamic-url.js` | URL / link control |
-| `alignment.js` | Alignment control |
-| `templates-meta.js` | Theme-part meta controls |
-| `colors/text.js`, `colors/background.js` | Colour controls |
-| `sets/*.js` | Grouped option sets: padding, margin, styles, typography, responsive, animations, effects, flexbox, grid, position, sizes, border, slider, template-meta |
+| anything, the first time | `Architecture.md`: repository map, request flow, what loads where |
+| a build script, CI, a release | `Build-and-Release.md` |
+| a block, its markup or registration | `Blocks.md` |
+| how attributes become classes | `Renderer.md` (JS `OptionsRenderer` and PHP `pds_blocks_options_render()` must change together) |
+| an editor control or option set | `Editor-Controls.md` |
+| assets, fonts, icon fonts | `Assets-and-Fonts.md` |
+| SCSS | `Sass.md` |
+| `src/scripts` | `TypeScript-Runtime.md` |
+| options, the `/options` endpoint, admin screens, Data Manager data | `Admin-and-Data.md` |
+| the optimizer, image sizes, spacing collector, page loader | `Optimizer-and-Spacing.md` |
+| the updater | `Updater.md` |
+| anything that prints, saves or checks permissions | `Security.md` |
+| WooCommerce files | `WooCommerce.md` |
+| how to check your work | `Testing.md` |
+| branches, the v1 rule, commits, coding style | `Contributing.md` |
+| a function or JS method by name | `PHP-Reference.md`, `JS-Reference.md` (generated) |
 
-`px-controls` has no `index.js` and is not a block. It is imported directly by blocks.
+User and theme-developer docs are on the VitePress site in `docs/`; the reference parts are generated by `npm run docs:ref`.
 
----
+## 3. Rules
 
-## 7. Styling system (`src/sass/`)
+**Build**
+- Never hand-edit `assets/css/` or `assets/js/`. Change `src/` and rebuild (`npm run build`, or the part you changed).
+- Commit the rebuilt files with the source change.
+- Never edit the icon JSON in `assets/json/` by hand: run `npm run icons`.
 
-- Entry points: `phenix.scss` (components/layout), `phenix-utils.scss` (utilities),
-  `admin.scss` (editor/admin UI), plus RTL variants.
-- `assets/mixin/_breakpoints.scss` provides `small()`, `medium()`, `large()`, `xlarge()`.
-- `$space_range` (0–100 in steps of 5) is the canonical spacing scale.
-- Use `REM()` to convert px; do not hardcode rem values.
-- Use `$direction-start` / `$direction-end` for RTL, never `left` / `right`.
-- Breakpoint infixes: `-sm`, `-md`, `-lg`, `-xl`.
-- Custom spacing values outside the scale are generated by `PDS_Spacing_Collector`, not
-  by SASS. Do not add `.pdt-custom`-style rules.
-- `_theme.scss` is the live theme-variable workspace.
-- Comment style: section headers `/*==== Name ====*/`, inline `//===> What it does <===//`.
+**Blocks**
+- Every block uses `apiVersion: 3`; the canvas is an iframe.
+- Register blocks only through `pds_blocks_list()`. Don't add `register_block_type()` or `wp_enqueue_script()` calls elsewhere.
+- Changing a static block's saved markup needs a deprecation, and a validation run on real content.
+- **Render callbacks.** They return strings and close every output buffer. They escape every attribute value, and pass template-part names through `pds_blocks_template_slug()`. Block attributes come from Contributors, so treat them as untrusted.
 
----
+**Security** (non-negotiable)
+- Escape all output.
+- Check a nonce on every write.
+- Check a capability before every privileged action.
+- Sanitise every input.
+- Pass content through `wp_slash()` before `wp_insert_post()` / `update_post_meta()`.
 
-## 8. JavaScript system (`src/scripts/`)
+**Styles and docs**
+- Admin CSS stays inside `.pds-ui` (`npm run check:admin-css`).
+- Use `REM()` and `$direction-start` / `$direction-end`.
+- Custom spacing values belong to the spacing collector, not to Sass.
+- A change to a block, option, hook or editor control updates its docs page in the same commit: run `npm run docs:ref`, then write the notes. A change to how the code works updates its `wiki/` page.
+- `npm run docs:check` (in CI) fails on missing or stale pages, unverified pages, broken wiki links and wiki paths that don't exist.
+- When code and docs disagree, the code is right: fix the docs.
 
-- `index.ts` builds the UMD bundle exposed as `window.Phenix`.
-- `Phenix(selector)` returns a `PhenixElements` array-like with chainable methods
-  (`addClass`, `removeClass`, `toggleClass`, `on`, `style`, `attr`, `insert`, …).
-- Components live in `components/`, features in `features/`, integrations in
-  `integration/`.
-- `custom-scripts.ts` is the site-specific hook; keep it small.
-- Extension builds (`typescript.webpack.ext.js`) replace core imports with
-  `phenix-stub.ts`, which reads `window.Phenix` instead of bundling a second copy.
-- Use `let`/`const`, `forEach`, template literals, and `Phenix(document).method()`.
-- No `var`; no `this` in the UMD wrapper; use `window`.
+**v1 and PHP**
+- Every v2 bug fix is ported to `v1.x` and released as a 1.x patch, unless that breaks something important. v1 sites run PHP 8 and WordPress 6.8+, and start from 1.3–1.5.x. See `wiki/Contributing.md`.
+- No PHP 8.1+ syntax while v2 requires PHP 8.0.
 
----
-
-## 9. PHP backend and admin tools
-
-- **Bootstrap:** `pds-blocks.php` uses `require_once` for plugin files.
-- **Admin menu:** `pds_admin_menu()` in `admin/pds-admin.php` creates “Design System”,
-  “Data Manager” and “Documentation”.
-- **Options:** `get_pds_options_list()` is the master list; `create_pds_options()` calls
-  `register_setting()` on every `admin_init` (performance debt — see `PB-119`).
-- **Default options:** `pds_get_default_options()` fetches a remote JSON and caches it in
-  the `pds_default_options` transient for one day.
-- **REST:** `/wp-json/pds-blocks/v2/options` is registered with `pds_add_api()`; writes
-  require `manage_options` and a valid `X-WP-Nonce`.
-- **Data Manager:** `admin/data-collection.php` includes the panels for post types,
-  taxonomies, menu locations, meta boxes, block patterns and import/export.
-- **Public helper APIs:** `pds_add_api()`, `pds_add_admin_page()`,
-  `pds_toggle_controls()`, `pds_cpt_create()`, `pds_tax_create()`,
-  `pds_metabox_create()`, `pds_add_pattern()`.
-- **Optimizer:** `PDS_Optimizer::init()` groups head/script/style/comment/admin-bar/CF7/
-  Gutenberg/layout/image/thumbnail/CDN/SEO/archive/excerpt/SVG optimisations behind
-  options.
-- **Spacing collector:** `PDS_Spacing_Collector::collect()` runs on `render_block` for every
-  `phenix/*` block (padding, margin and position values off the scale) and `output()` prints the
-  CSS in `wp_head` and `wp_footer`. The editor builds the same CSS in `PhenixBlocks.customSpacing()`.
-
----
-
-## 10. Coding conventions (condensed from `info/SKILL.md`)
-
-### PHP
-
-- Classes `PDS_ClassName`; static methods `camelCase()`; variables/properties
-  `snake_case`; constants `UPPERCASE`.
-- Prefer static methods in classes over many globals.
-- Keep functions under ~30 lines.
-- Wrap global functions in `if (!function_exists('pds_name')) : … endif;`.
-- File header: `ABSPATH` guard + minimal docblock (`@since`, `@return`, one description).
-- Add hooks at the bottom of the file, not inside constructors.
-- No type hints/return types unless they improve clarity.
-- Use `require_once`, never `include`, for plugin files.
-- Use WordPress APIs (`get_post_meta`, `wp_head`, `save_post`), not raw SQL.
-- Strict comparison (`===`, `!==`) for option strings/booleans.
-
-### Security (non-negotiable)
-
-- Escape all output: `esc_html()`, `esc_attr()`, `esc_url()`, `wp_kses_post()`.
-- Verify `wp_verify_nonce()` on every form/REST write.
-- Check `current_user_can()` before privileged actions.
-- Sanitise every `$_GET`/`$_POST` value (`sanitize_text_field`, `absint`,
-  `rest_sanitize_boolean`, `sanitize_hex_color`, `esc_url_raw`, …).
-- Use `$wpdb->prepare()` for SQL.
-- Cache expensive I/O with transients.
-
-### SASS
-
-- Variables `$lowercase_with_underscore`; mixins `make_*`; partials `_name.scss`.
-- Use `$space_range`, `REM()`, `$direction-start/end`.
-- Custom values belong to the collector, not SASS.
-
-### JavaScript
-
-- Variables/functions `camelCase`; classes `PascalCase`; constants `UPPERCASE` or
-  `camelCase` as appropriate.
-- Prefer functions/objects over classes unless a class is genuinely useful.
-- Document prototype extensions with `//===> Adding Method to Elements <===//`.
-
-### What to avoid
-
-- Abstract classes/interfaces for their own sake.
-- Design patterns for their own sake.
-- Breaking an existing API without a migration path.
-- Dependencies that require a pinned Node version (`engine-strict=false`).
+**What to avoid**
+- Abstractions and design patterns for their own sake.
+- Breaking an API without a migration path.
+- Dependencies that pin a Node version.
 - `npm audit fix --force`.
-- OS-specific paths; use `path.join()`.
-- Large batch delegation to subagents; do the work directly.
-- “advanced/enhanced/extensive” marketing language in descriptions.
+- OS-specific paths.
+- Delegating large batches of work to subagents.
+- "advanced/enhanced/extensive" marketing words.
 
----
+## 4. Verification checklist
 
-## 11. Icon font architecture (critical)
+Before saying a change is done (details in `wiki/Testing.md`):
 
-- All icon fonts use **`::before`** for `font-family`, `font-weight`, smoothing and
-  `content`. Text inside the element is unaffected.
-- **Front-end/user-facing icons** use the font selected in Design System → Fonts:
-  `ui-icons-rounded` (default in the migration plan), `ui-icons-straight`,
-  `fontawesome-5/6/7-free`, or `none`.
-- **Admin/editor internal UI** uses a dedicated Font Awesome solid font (`fas`) loaded
-  independently of the user’s front-end choice.
-- UI Icons classes: `fi fi-rounded fi-bold fi-add` (style + weight + name).
-- Font Awesome classes: `fas fa-*`, `far fa-*`, `fab fa-*`.
-- Per-weight icon JSON lives in `assets/json/` (`fa5-solid.json`, `fa6-regular.json`,
-  `fa7-brands.json`, `ui-icons.json`, …).
-- `src/blocks/px-controls/icons.js` loads the correct JSON per weight.
-- `inc/pds-assets.php` must migrate old values:
-  `fontawesome-5` → `fontawesome-5-free`, `ui-icons` → `ui-icons-straight`, and all
-  `*-pro` → `*-free`.
-- Provide the `none` option to disable the icon font.
-- The current code defaults to `fontawesome-7-free` while the plan/report expect
-  `ui-icons-rounded`; this is tracked in `PB-99`.
+- [ ] `php -l` on every changed PHP file.
+- [ ] `npx tsc --noEmit -p src/scripts/tsconfig.json` for TypeScript.
+- [ ] Build what changed (`npm run blocks:build` also rebuilds the block manifest).
+- [ ] `npm run docs:check`.
+- [ ] `npm run test:blocks` (with `npm run test:server` running) after a change to a block's `save()`, its attributes or the JS renderer.
+- [ ] Test in the block editor (the canvas is an iframe), on the front end, and in RTL for layout, spacing or icons. Test with WooCommerce active for `inc/woo-*`.
+- [ ] Render real content before and after a renderer or dynamic-block change, and compare.
+- [ ] No generated file edited by hand.
+- [ ] Update the Axiom task with what changed, the commits and how it was verified.
+- [ ] A fix the maintainer must test goes to the **Testing QA** status, not done, with a QA note (see §6).
 
----
+## 5. Open debt, decisions and gotchas
 
-## 12. Common recipes
+Finished work is in `changelog.md` and `info-private/history.md`.
 
-### Add a settings option
+### Waiting for the maintainer's decision
 
-1. Add the key to `get_pds_options_list()` in `admin/pds-admin.php`.
-2. Add a control to the relevant panel in `admin/panels/`.
-3. Add the default to `assets/json/default-options.json`.
-4. Read it with `get_option('key')` and strict comparison.
+| Item | Notes |
+|---|---|
+| Licence | `LICENSE` is the Phenix Themes premium licence; headers say GPL. Blocks WordPress.org |
+| Old changelog heading | `[2.0.0] — 2025-06-17` sorts above 2.0.0-alpha.x; rename it to the 1.5.x version it was |
+| Unconfirmed drops | Unused options, Font Awesome 5. (Menu ID stripping stays, with a switch: owner, 2026-12-02.) See the Axiom note "v2 feature audit: open decisions and recommendations" |
+| Country flag images | Still loaded from the `pdb-assets` repo on jsDelivr |
+| Loader re-show on leave | Removed (it got stuck); could return for same-site link clicks only |
+| Icon default | New sites get Font Awesome 6 (bundled defaults); the code falls back to 7; the plan said UI Icons Rounded |
+| Fonts on WordPress.org | Font licences (PB-207) |
 
-### Add an admin page
-
-Use `pds_add_admin_page($params)` from `admin/modules/page-creator.php`; see
-`docs-src/wordpress/dev-tools/admin-page-creator.md` for the shape.
-
-### Add a REST endpoint
-
-Use `pds_add_api($params)` from `admin/modules/api-creator.php`; include `read_prem` /
-`write_prem` and verify a nonce on writes.
-
-### Add a CPT/taxonomy/meta box/pattern
-
-Use `pds_cpt_create()`, `pds_tax_create()`, `pds_metabox_create()`, or
-`pds_add_pattern()` from `admin/modules/`. These are also exposed through the Data
-Manager UI.
-
-### Add a front-end JS feature
-
-1. Add a module under `src/scripts/features/` or `src/scripts/components/`.
-2. Attach it to `PhenixElements.prototype` in `index.ts` (or the appropriate feature file).
-3. Import it from `index.ts`.
-4. Run `npm run ts`.
-5. Document it in `docs-src/frontend/js/`.
-
-### Add a SASS utility
-
-1. Add/extend a partial under `src/sass/utilities/`.
-2. Use `$space_range`, `REM()`, `$direction-start/end`.
-3. Import it from `phenix-utils.scss` (or `phenix.scss` for components).
-4. Run `npm run sass`.
-
----
-
-## 13. Verification checklist
-
-Before saying a change is done:
-
-- [ ] `php -l` every changed PHP file.
-- [ ] `npx tsc --noEmit -p src/scripts/tsconfig.json` (or at least `npm run ts`) for TS.
-- [ ] Build the affected block (`npm run blocks` or `npx wp-scripts build`).
-- [ ] Rebuild SASS if styles changed (`npm run sass` once or `npm run build`).
-- [ ] Test in the block editor iframe (API v3), not just the front end.
-- [ ] Test RTL if the change touches layout, spacing, or icons.
-- [ ] Test with WooCommerce active if the change touches `inc/woo-*` or the extension.
-- [ ] Confirm no generated file was hand-edited.
-- [ ] Confirm no new PHP 8-only syntax if the plugin still claims PHP 7.4.
-- [ ] Update the relevant Axiom task with what changed.
-
----
-
-## 14. Documentation sources
-
-- `docs-src/` — VitePress docs (frontend CSS/JS, WordPress blocks, dev tools). It is
-  gitignored and has some duplication (`wordpress/php` vs `wordpress/php-methods`).
-- `info/SKILL.md` — the detailed coding-style guide (local, gitignored).
-- `info/Legacy Plan.md` — the tracked feature/progress plan.
-- `info/phenix-history-report.md` — migration history and pending icon work.
-- `README.md` / `readme.txt` — user-facing docs; currently inconsistent with the code
-  (`PB-98`).
-
-When code and docs disagree, **the code is the source of truth**; fix the docs.
-
----
-
-## 15. Current known debt and gotchas
-
-These are verified as of 2026-11-26. Each maps to an Axiom task. The dead
-enqueues/includes and legacy file cleanup (`PB-97`, `PB-101`) are complete.
+### Known bugs and debt (open tasks)
 
 | Area | Issue | Task |
 |---|---|---|
-| Versions | Header 1.5.7, constant 1.5.6, package/readme 2.0.0; licence headers disagree | `PB-98` |
-| Icons | Code default `fontawesome-7-free` vs plan `ui-icons-rounded`; icon stylesheet media query is `min-width: 2500px`; admin uses FA6 while front end may use UI Icons | `PB-99` |
-| Registration | `api_version => 2` in dynamic `index.php` vs `apiVersion: 3`; `page-head`/`px-head`, `users-query`/`px-users-query`/`px-query` handle mismatches; duplicate enqueues | `PB-100` |
-| Repo hygiene | `docs-src/` and `info/` ignored but present; `.vscode`/`dev.code-workspace` local; built assets committed; docs duplicated | `PB-102` |
-| Renderer drift | JS `OptionsRenderer` and PHP `pds_blocks_options_render()` are separate implementations | `PB-103` |
-| Icons (work) | ~30 admin PHP, ~50 block JS, ~20 TS/admin JS occurrences still use Font Awesome | `PB-104`–`PB-106` |
-| Missing blocks | Tabs/Accordion/Dropdown, Form Builder, Progress/Timer/Languages/Maps, Search Query | `PB-107`–`PB-110` |
-| Feature polish | Theme Part/Query/Menu/Slider, Meta Boxes/Templates Meta, Site Editor, general polish | `PB-111`–`PB-114` |
-| Docs | Developer docs and user docs incomplete | `PB-116`, `PB-117` |
-| QA | API v3 smoke tests not systematised; security/perf audit pending | `PB-118`, `PB-119` |
-| Bugs | `excerpt_length` filter uses the option as priority and returns unchanged; `gpy` `&&` precedence; duplicate `pds-loader` body class; block category uses `text-domain` | `PB-120` |
-| Build | `npm run build` does not compile blocks | `PB-121` |
-| PHP compat | `str_contains()` is used but PHP 7.4 is advertised | `PB-122` |
+| Renderer | JS and PHP renderers differ (see `wiki/Renderer.md`) | PB-111 |
+| Optimizer | Archive titles have no option | PB-197 |
+| Custom fields | Radio, Checkbox and Multi-Select types render as plain inputs | PB-234 |
+| Front-end JS | Option checks, menus, popups, slider autoplay, … (each has a docs "Known issue" box) | PB-148 … PB-175 |
+| Build output | Committed `*.js.map` files differ between machines after every build | not tracked |
+| Query block | Rendered from the CLI (`do_blocks()`), part of the markup is printed | not tracked |
 
-### Other gotchas
+### Gotchas
 
-- `src/blocks/_new_block/` is auto-discovered by `webpack.config.js` and built into
-  `assets/js/blocks/_new_block/`. It is not enqueued, but do not mistake it for a real
-  block.
-- `pds_admin_style()` calls `get_current_screen()` without a null check.
-- `pds_block_editor_icons()` enqueues the same `font-awesome-solid` handle as
-  `pds_admin_style()`; WordPress deduplicates, but the duplication is noise.
-- The icon font is enqueued with media `screen and (min-width: 2500px)`, which prevents
-  it from loading on normal screens. Treat this as a bug until `PB-99` confirms intent.
+- **1.x updater and WordPress versions.** The 1.6.0 updater does not pass the new release's minimum WordPress version, so 1.x sites on older WordPress are offered new releases anyway. Keep 1.x releases working on WordPress 6.8 and test them there (`--wp=6.8` on the Playground CLI).
+- **Saved menus.** Dynamic Menu Custom Items (and menus copied with Edit the Items Here) are saved in the page; changes to the WordPress menu show only after Refresh from Menu and a save. Open/close still uses the Phenix menu script (PB-534 moves it to the Interactivity API).
 
----
+- **3D viewer.** The Media Element 3D viewer needs a `three-utils.js` from a 3D add-on (`pds_three_utils_url` filter). Without it, the viewer does nothing.
+- **Custom spacing in the editor.** The collector prints on the front end only; the editor builds the same CSS in `PhenixBlocks.customSpacing()` (`src/blocks/pds-helpers.js`). Change both together.
+- **Old option values.** Block and core-block on/off options (`*_block`, `pds_core_*`) and `pds_admin_style` were removed in v2. Their stored values stay unused.
+- **Image sizes after a rollback.** Running 1.x on a site zeroes the core image sizes; v2 repairs them on the next request.
+- **Updates for old v1 sites.** Sites on 1.3–1.5.8 have no updater. They need one manual install of a current 1.x (1.7.0 or later).
 
-## 16. Axiom work queue
+## 6. Work queue (Axiom, open only)
 
-The live plan is in Axiom under **Phenix Blocks (PB)**. Current open tasks:
+v2 work happens on `v2.0.0-alpha` and is pushed to `main` too. v1 fixes go to `v1.x`. Releases: bump the version, update the changelog, push the tag `v<version>`. `wiki/Build-and-Release.md` has the steps.
 
-- **Stabilise:** `PB-98` versions, `PB-99` icon default, `PB-100` registration,
-  `PB-120` functional bugs, `PB-121` build pipeline, `PB-122` PHP 7.4 compatibility.
-- **Architecture:** `PB-102` repo hygiene, `PB-103` renderer parity.
-- **Icons:** `PB-104` admin PHP, `PB-105` block JS, `PB-106` TS/admin JS.
-- **Features:** `PB-107` interactive blocks, `PB-108` form builder, `PB-109` utility
-  blocks, `PB-110` search, `PB-111` polish, `PB-112` meta boxes, `PB-113` site editor,
-  `PB-114` general polish, `PB-115` ideas.
-- **Docs:** `PB-116` developer, `PB-117` user.
-- **QA:** `PB-118` API v3 smoke tests, `PB-119` security/performance.
+- **Phase 3 — Separate Phenix from the backend.** Done. The editor shell and admin screens take the Phenix components they need from the scoped `pds-phenix-ui.css`, plus `phenix.js` where a screen needs it. The px-controls stay Phenix-based: rebuilding them on `@wordpress/components` (PB-105 to PB-107) was dropped by the maintainer on 2026-12-01.
+- **Phase 4 — Modernise blocks:** dynamic values (`phenix/data`), Card and query blocks saved by the editor, Users Query, Taxonomies, post parts, Visibility option, Custom Code (Print In), Page Head as blocks (Page Title, Breadcrumb), Dynamic Menu Custom Items with saved links, editor grid and slider views: released in 1.7.0. Open:
+  - `PB-110` theme.json presets
+  - `PB-111` renderer parity
+  - `PB-112` Interactivity API
+  - `PB-123` animation sets
+  - `PB-124` mixitup
+  - `PB-534` menu open/close on the Interactivity API
+- **Phase 5 — Dynamic blocks to API-native blocks:** `PB-210` (planning only).
+- **Docs:** `PB-130` (the developer guide and wiki; the guide pages, wiki and reference are written). Theme how-tos (installing a theme, demo data, logo, menus, translating) belong to the theme's own docs, not this plugin's.
+- **Features:**
+  - `PB-205` video block
+  - `PB-206` audio player
+  - `PB-179` … `PB-196` (new blocks and options)
+- **v1:** `PB-209` (optional 1.6.0).
 
-Run the helper from the skill directory:
+Tasks are read and updated through the Axiom Core Local API (the `axiom-core` agent skill): list the PB tasks, set a task to `in_progress` when you start, and add a note on what changed, the commits and how it was verified.
 
-```powershell
-$axiom = "$HOME/.config/opencode/skills/axiom-tasks/scripts/axiom.mjs"
-node $axiom issues --project PB
-node $axiom start PB-98
-node $axiom done PB-98 --note "Synced version metadata across plugin header, constant, package.json and readme."
-```
+**Testing QA.** A finished fix or feature that the maintainer has to test is not set to `done`. Move it to the custom status **Testing QA** (`status: in_progress` plus the `workflowStatusId` of "Testing QA" from `GET /v1/workflow-statuses`); only the maintainer moves it to done. In the same step, add a QA note linked to the task (`POST /v1/notes` with `taskId`, title `QA PB-xxx : how to test`, tag `qa`) with:
+- **What changed**, in one or two lines, with the v2 and v1 commits;
+- **How to test**: numbered steps with the exact screen, block, class or markup to use, short enough to do in a few minutes;
+- **Expected**: what the maintainer should see, and what it looked like before.
 
----
+v1 ports stay under "Unreleased" on `v1.x` until the maintainer asks for a release; don't tag a 1.x patch for each fix.
 
-## 17. Key files quick reference
+## 7. Ask the maintainer first
 
-| Need to change… | Edit |
-|---|---|
-| Plugin bootstrap / requires / constants | `pds-blocks.php` |
-| Editor enqueues / block category / PHP renderer | `src/blocks/blocks.php` |
-| JS attribute renderer / editor helpers | `src/blocks/pds-helpers.js` |
-| Data lists for controls | `src/blocks/pds-data-list.js` |
-| A block | `src/blocks/<slug>/` |
-| A reusable editor control | `src/blocks/px-controls/` |
-| Front-end CSS | `src/sass/` |
-| Front-end JS | `src/scripts/` |
-| Animations CSS | `src/animations/` |
-| Asset registration / fonts / icons / defer | `inc/pds-assets.php` |
-| Optimisations | `inc/pds-optimizer.php` |
-| Custom spacing CSS | `inc/pds-spacing-collector.php` |
-| Admin menu / options / REST | `admin/pds-admin.php` |
-| Default options | `admin/pds-default.php` + `assets/json/default-options.json` |
-| Settings panels | `admin/panels/` |
-| Public creator APIs | `admin/modules/` |
-| WooCommerce | `inc/pds-woocommerce.php`, `inc/woo-functions.php`, `src/scripts/integration/woocommerce.ts` |
-| Docs | `docs-src/` |
-| Plan / style guide | `info/` |
+- the spacing scale (0–100) or the breakpoint names;
+- renaming classes, functions, options or block names;
+- the renderer's matching logic;
+- removing backward compatibility, a migration path or a security measure;
+- PHP 8.1+ features, or raising the PHP 8.0 / WordPress 7.0 minimums;
+- the database schema or custom tables;
+- the icon-font default, a new icon family, the `::before` approach, the icon JSON generation, or the admin icon font.
 
----
+## 8. Working style expected by the maintainer
 
-## 18. When to ask the maintainer first
-
-Ask before:
-
-- changing the SASS scale (0–100) or adding breakpoint names;
-- renaming existing classes, methods, options, or block names;
-- changing `OptionsRenderer` pattern-matching logic;
-- removing backward compatibility or a migration path;
-- adding a PHP 8 feature that breaks PHP 7.4 (or deciding to drop 7.4);
-- changing the database schema or adding custom tables;
-- removing a security measure (nonce, escaping, capability check);
-- changing the icon-font default, adding a new icon family, or changing the `::before`
-  approach;
-- changing the JSON generation logic for icon weights;
-- changing which icon font loads for admin/editor UI.
-
-These are architectural decisions, not implementation details.
-
----
-
-## 19. Working style expected by the maintainer
-
-- Be direct: state what was done, what failed, and what is next.
-- Do not stall silently; if something is blocked, say so and move on.
-- Do not delegate large batches to subagents; do the work directly or flag it as
-  deferred.
-- Prefer exact file paths and real diffs over abstract descriptions.
+- Be direct: say what was done, what failed and what is next.
+- Don't stall silently. If something is blocked, say so and move on.
+- Do the work directly, and say what you deferred.
+- Give exact file paths and real diffs.
 - Verify syntax after every change.
-- Keep changes consistent with the surrounding code; do not introduce a new pattern when
-  an existing one fits.
-- Respect the plugin/theme boundary: the plugin is the engine.
-- Phenix is a long-term, personal project; reliability matters more than speed.
-
----
+- Follow the surrounding code; don't add a new pattern where one exists.
+- Respect the plugin/theme boundary.
+- Phenix is a long-term personal project: reliability matters more than speed.
 
 *End of handbook.*

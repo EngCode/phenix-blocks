@@ -9,7 +9,7 @@ import Edit from './edit';
 import {__} from '@wordpress/i18n';
 import metadata from './block.json';
 import {useEffect} from '@wordpress/element';
-import {registerBlockType} from '@wordpress/blocks';
+import {registerBlockType, createBlock} from '@wordpress/blocks';
 import {InnerBlocks, useBlockProps, useInnerBlocksProps} from '@wordpress/block-editor';
 
 //===> Register Block <===//
@@ -20,5 +20,28 @@ registerBlockType(metadata, {
     edit : Edit,
 
     /**===> Block Output <===*/
-    save : () => null
+    save : () => null,
+
+    /**===> Opt-in Transforms to Core Blocks: HTML and Shortcode types only (CSS and JavaScript have no core block) <===*/
+    transforms: {
+        //===> And back (PB-524): a core Custom HTML or Shortcode block becomes Custom Code of the same type <===//
+        from: [
+            {type: 'block', blocks: ['core/html'], transform: (attributes) => createBlock('phenix/custom-code', {type: 'html', code: attributes.content || ''})},
+            {type: 'block', blocks: ['core/shortcode'], transform: (attributes) => createBlock('phenix/custom-code', {type: 'shortcode', code: attributes.text || ''})},
+        ],
+        to: [
+            {
+                type: 'block',
+                blocks: ['core/html'],
+                isMatch: (attributes) => (attributes.type || 'html') === 'html',
+                transform: (attributes) => createBlock('core/html', {content: attributes.code || ''}),
+            },
+            {
+                type: 'block',
+                blocks: ['core/shortcode'],
+                isMatch: (attributes) => attributes.type === 'shortcode',
+                transform: (attributes) => createBlock('core/shortcode', {text: attributes.code || ''}),
+            },
+        ],
+    },
 });

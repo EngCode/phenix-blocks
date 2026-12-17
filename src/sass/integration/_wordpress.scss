@@ -100,7 +100,7 @@ a.wp-block-phenix-text {
 }
 
 /*==== Page Head ====*/
-.pds-page-head {
+.pds-page-head, .wp-block-phenix-breadcrumb {
     /*==== Alignment ====*/
     &.tx-align-end .px-breadcrumb { justify-content: end; }
     &.tx-align-center .px-breadcrumb { justify-content: center; }

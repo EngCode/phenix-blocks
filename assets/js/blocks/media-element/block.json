@@ -15,6 +15,9 @@
     }
   },
   "attributes": {
+    "htmlAttributes": {
+      "type": "array"
+    },
     "metadata": {
       "type": "object",
       "default": {}
@@ -65,6 +68,12 @@
       "preview": true
     }
   },
+  "usesContext": [
+    "postId",
+    "postType",
+    "phenix/userId",
+    "phenix/termId"
+  ],
   "textdomain": "pds-blocks",
   "editorScript": "file:./index.js"
 }

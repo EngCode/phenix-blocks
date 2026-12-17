@@ -12,7 +12,11 @@ import {Component} from '@wordpress/element';
 import PhenixInput from '../input';
 import PhenixSelect from '../select';
 import OptionControl from '../switch';
+import OptionChips from '../option-chips';
 import PhenixNumber from "../number";
+
+//===> Options List
+//=> basic: leaves out "Sync with" and the class fields (the block shows them in an Advanced modal)
 
 //===> Component <===//
 export default class SliderSet extends Component {
@@ -58,16 +62,19 @@ export default class SliderSet extends Component {
                     <PhenixNumber key="speed" name="speed" label={__("Speed", "pds-blocks")} value={attributes.slider.speed || 700} onChange={mainSetter} min={300} max={3000} steps={100}></PhenixNumber>
                 </div>
                 {/*===> Column <===*/}
-                <div className='col-12 pdt-10 divider-t flexbox gpy-5 align-between'>
-                    <OptionControl key={`autoplay`} name={`autoplay`} value="boolean" checked={attributes.slider.autoplay ?? true} onChange={mainSetter} type='checkbox' className='small'><span className='fas fa-check radius-circle'>{__("Autoplay", "pds-blocks")}</span></OptionControl>
-                    <OptionControl key={`controls`} name={`controls`} value="boolean" checked={attributes.slider.controls || false} onChange={mainSetter} type='checkbox' className='small'><span className='fas fa-check radius-circle'>{__("Arrows", "pds-blocks")}</span></OptionControl>
-                    <OptionControl key={`pagination`} name={`pagination`} value="boolean" checked={attributes.slider.pagination || false} onChange={mainSetter} type='checkbox' className='small'><span className='fas fa-check radius-circle'>{__("Pagination", "pds-blocks")}</span></OptionControl>
-                    <OptionControl key={`isNavigation`} name={`is-navigation`} value="boolean" checked={attributes.slider['is-navigation'] || false} onChange={mainSetter} type='checkbox' className='small'><span className='fas fa-check radius-circle'>{__("isNavigation", "pds-blocks")}</span></OptionControl>
-                    <OptionControl key={`center-mode`} name={`center`} value="boolean" checked={attributes.slider.center || false} onChange={mainSetter} type='checkbox' className='small'><span className='fas fa-check radius-circle'>{__("Center Mode", "pds-blocks")}</span></OptionControl>
-                    <OptionControl key={`autoWidth`} name={`autoWidth`} value="boolean" checked={attributes.slider.autoWidth || false} onChange={mainSetter} type='checkbox' className='small'><span className='fas fa-check radius-circle'>{__("Free Width", "pds-blocks")}</span></OptionControl>
-                    <OptionControl key={`autoHeight`} name={`autoHeight`} value="boolean" checked={attributes.slider.autoHeight || false} onChange={mainSetter} type='checkbox' className='small'><span className='fas fa-check radius-circle'>{__("Free Height", "pds-blocks")}</span></OptionControl>
+                <div className='col-12 pdt-10 divider-t'>
+                    <OptionChips items={[
+                        {name: "autoplay", value: "boolean", label: __("Autoplay", "pds-blocks"), checked: attributes.slider.autoplay ?? true, onChange: mainSetter},
+                        {name: "controls", value: "boolean", label: __("Arrows", "pds-blocks"), checked: attributes.slider.controls || false, onChange: mainSetter},
+                        {name: "pagination", value: "boolean", label: __("Pagination", "pds-blocks"), checked: attributes.slider.pagination || false, onChange: mainSetter},
+                        {name: "is-navigation", value: "boolean", label: __("Navigation", "pds-blocks"), checked: attributes.slider['is-navigation'] || false, onChange: mainSetter},
+                        {name: "center", value: "boolean", label: __("Center Mode", "pds-blocks"), checked: attributes.slider.center || false, onChange: mainSetter},
+                        {name: "autoWidth", value: "boolean", label: __("Free Width", "pds-blocks"), checked: attributes.slider.autoWidth || false, onChange: mainSetter},
+                        {name: "autoHeight", value: "boolean", label: __("Free Height", "pds-blocks"), checked: attributes.slider.autoHeight || false, onChange: mainSetter},
+                    ]} />
                 </div>
                 {/*===> Column <===*/}
+                {options && options.includes("basic") ? null : <>
                 <div className='col-12'>
                     <PhenixInput key="sync" name="sync" label={__("Sync with", "pds-blocks")} className="mb-15" value={attributes.slider.sync} onChange={mainSetter} />
                 </div>
@@ -81,6 +88,7 @@ export default class SliderSet extends Component {
                     <PhenixInput key="arrow" name="arrow" label={__("Arrows Buttons Classes", "pds-blocks")} className="mb-15" value={attributes.slider.arrow} onChange={mainSetter} />
                     <PhenixInput key="controls" name="controls" label={__("Arrows Wrapper Classes", "pds-blocks")} value={attributes.slider.controls} onChange={mainSetter} />
                 </div> : null}
+                </>}
                 {/*===> // Column <===*/}
             </div>
         </>}

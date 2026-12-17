@@ -108,7 +108,7 @@ if (!class_exists('PDS_Optimizer')) :
             }, 999);
         }
 
-        //=====> Switches that are on unless the site turned them off (keeps the old behaviour by default) <=====//
+        //=====> Switches that are on unless the site turned them off (keeps the v1 behaviour by default) <=====//
         //===> Use a new option name for a new switch: options registered earlier but missing from the form were saved as '' <===//
         public static function is_on($option) {
             return get_option($option, 'on') === 'on';
@@ -178,7 +178,6 @@ if (!class_exists('PDS_Optimizer')) :
 
         //=====> Layout Support Optimizer <=====//
         private static function layout_optimizer() {
-            //===> On unless the site turned it off (keeps the old behaviour by default) <===//
             if (!self::is_on('pds_remove_layout_support')) return;
 
             remove_filter('render_block', 'wp_render_layout_support_flag', 10, 2);
@@ -267,6 +266,11 @@ if (!class_exists('PDS_Optimizer')) :
             add_filter('script_loader_tag', [__CLASS__, 'cdn_cookies_style'], 10, 3);
         }
 
+        /**
+         * style_loader_tag / script_loader_tag: crossorigin and referrerpolicy for assets from CDN and font hosts
+         * @since Phenix Blocks 1.0
+         * @return string
+        */
         public static function cdn_cookies_style($tag, $handle, $src) {
             if (strpos($src, 'cdn.') !== false || strpos($src, 'fonts.') !== false || strpos($src, 'cloudflare.com')) {
                 if (strpos($tag, ' media=') === false) {

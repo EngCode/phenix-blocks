@@ -1,24 +1,49 @@
 /*
  * ===> 01 - Block Data
  * ===> 02 - WordPress Modules
- * ===> 03 - Register Block
  * ===> 03 - Block Save Mode [Output]
+ * ===> 04 - Older Blocks [Deprecation]
+ * ===> 05 - Register Block
 */
 
 //===> Block Data <===//
 import Edit from './edit';
 import metadata from './block.json';
+import {withRepair} from '../pds-deprecations';
+import {gridRowAttributes, queryAttributes} from './convert';
 
 //===> WordPress Modules <===//
-import { registerBlockType } from '@wordpress/blocks';
+import {registerBlockType, createBlock} from '@wordpress/blocks';
+import {InnerBlocks} from '@wordpress/block-editor';
+
+//===> Block Output: the inner blocks only (Grid Row and Card); the query prints no wrapper of its own, as before <===//
+const save = () => <InnerBlocks.Content />;
+
+//===> Before PB-504 the Block Was Rendered in PHP and Saved Nothing: Grid Row (when it had Flexbox or a slider) and Card Are
+// Added When It Is Opened, With Its Layout Moved to the Grid Row and Its Card Template Kept. Until Then the Front End Renders
+// It as Before (px_query_render_legacy()) <===//
+const dynamicBlock = withRepair({
+    attributes: {...metadata.attributes, template_part: {type: 'string', default: '_placeholder'}},
+    supports: metadata.supports,
+    save: () => null,
+    isEligible: (attributes, innerBlocks) => !innerBlocks?.length,
+    migrate: (attributes) => {
+        const grid = gridRowAttributes(attributes);
+        const card = createBlock('phenix/card');
+        return [queryAttributes(attributes), [grid ? createBlock('phenix/row', grid, [card]) : card]];
+    },
+});
 
 //===> Register Block <===//
-registerBlockType(metadata.name, {
-    title      : metadata.title,
-    category   : metadata.category,
-    attributes : metadata.attributes,
+registerBlockType(metadata, {
     icon  : <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><path d="M494.9 96.01c-38.78 0-75.22 15.09-102.6 42.5L320 210.8L247.8 138.5c-27.41-27.41-63.84-42.5-102.6-42.5C65.11 96.01 0 161.1 0 241.1v29.75c0 80.03 65.11 145.1 145.1 145.1c38.78 0 75.22-15.09 102.6-42.5L320 301.3l72.23 72.25c27.41 27.41 63.84 42.5 102.6 42.5C574.9 416 640 350.9 640 270.9v-29.75C640 161.1 574.9 96.01 494.9 96.01zM202.5 328.3c-15.31 15.31-35.69 23.75-57.38 23.75C100.4 352 64 315.6 64 270.9v-29.75c0-44.72 36.41-81.13 81.14-81.13c21.69 0 42.06 8.438 57.38 23.75l72.23 72.25L202.5 328.3zM576 270.9c0 44.72-36.41 81.13-81.14 81.13c-21.69 0-42.06-8.438-57.38-23.75l-72.23-72.25l72.23-72.25c15.31-15.31 35.69-23.75 57.38-23.75C539.6 160 576 196.4 576 241.1V270.9z"/></svg>,
+
     /**===> @see ./edit.js <===*/
-    edit  : Edit,
-    save  : () => null
+    edit : Edit,
+
+    /**===> Block Output <===*/
+    save,
+
+    /**===> Blocks Saved Before PB-504 <===*/
+    deprecated: [dynamicBlock],
 });

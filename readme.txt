@@ -1,13 +1,13 @@
 === Phenix Blocks ===
 Contributors: abdullah.ramadan, abdullahramadan, EngCode
 Tags: phenix, phenix themes, phenix blocks, block, blocks, gutenberg blocks, gutenberg, block editor, metaboxes, post-types, taxonomies, optimizing, admin style, design system
-Version: 1.6.0
+Version: 1.7.0
 Author: Abdullah.Ramadan
 Author URI:https://phenixthemes.com/en/abdullah-ramadan
-Requires at least: 6.0
-Tested up to: 6.7.1
-Requires PHP: 7.4
-Stable tag: 1.6.0
+Requires at least: 6.8
+Tested up to: 7.0
+Requires PHP: 8.0
+Stable tag: 1.7.0
 License: GPLv2 or later
 
 # Phenix
@@ -33,18 +33,21 @@ A UI framework for building WordPress sites with a unified design language.
 git clone https://gitlab.com/EngCode/pds-blocks-pro.git
 cd pds-blocks-pro
 npm install
-npm run phenix-start
+npm run watch
 ```
 
 ## Build commands
 
 | Command | What it does |
 |---------|-------------|
-| `npm run phenix-start` | Runs SASS, TypeScript, and blocks watcher in parallel |
-| `npm run phenix-ts` | Compiles the front-end JavaScript (`assets/js/phenix.js`) |
-| `npm run phenix-sass` | Compiles the CSS framework (`assets/css/phenix.css`) |
-| `npm run phenix-blocks` | Compiles the Gutenberg blocks |
-| `npm run animate-sass` | Compiles the animation CSS separately |
+| `npm run watch` | Runs the SASS, TypeScript, extension and blocks watchers in parallel |
+| `npm run sass` | Watches the CSS framework (`assets/css/`) |
+| `npm run ts` | Watches the front-end JavaScript (`assets/js/phenix.js`) |
+| `npm run ext` | Watches the WooCommerce extension (`assets/js/woocommerce.js`) |
+| `npm run blocks` | Watches the Gutenberg blocks |
+| `npm run animate` | Watches the animation CSS |
+| `npm run blocks:build` | Builds the blocks once and regenerates `blocks-manifest.php` |
+| `npm run build` | Builds everything once (TS, extension, SASS, animations, blocks) |
 
 ### Plugin Installation
 
@@ -89,7 +92,6 @@ Blocks use a shared renderer (`OptionsRenderer`) that reads block attributes and
 
 ### Post Management
 - **Bulk Operations:** Edit or delete multiple posts at once
-- **Post Duplication:** Clone a post with one click
 - **Import/Export:** Transfer posts between sites as JSON
 
 ### Custom Post Types & Taxonomies

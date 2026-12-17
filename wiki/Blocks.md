@@ -1,0 +1,118 @@
+# Blocks
+
+All 19 blocks are in `src/blocks/<folder>/` and use the `phenix/` namespace. The folder name and the block name don't always match: `grid-row` is `phenix/row`, `grid-column` is `phenix/column`. The full list, with each block's attributes, is on the docs site's block pages (generated from `block.json`).
+
+## Anatomy
+
+```
+src/blocks/<folder>/
+├── block.json     metadata and attributes (the source of truth)
+├── index.js       registerBlockType(metadata, { icon, edit, save, deprecated })
+├── edit.js        editor UI: toolbar (BlockControls), sidebar (InspectorControls), preview
+├── save.js        optional: save() in its own file (Text)
+├── deprecated.js  optional: older saved markup (Text); the others use ../pds-deprecations.js
+├── preview.jpg    inserter preview
+└── index.php      dynamic blocks only: the render callback, nothing else
+```
+
+`block.json` rules:
+
+- `"apiVersion": 3` and `"category": "phenix-blocks"`. The category is added by the `block_categories_all` filter in `src/blocks/blocks.php`.
+- `"editorScript": "file:./index.js"`. WordPress registers the handle `phenix-<name>-editor-script` with the dependencies from the built `index.asset.php`.
+- `supports.renaming` and `__experimentalMetadata` let users rename blocks in List View. Don't rename blocks by changing the List View DOM.
+- Attributes are grouped into objects (see [Renderer](Renderer)): `typography`, `style`, `responsive`, `flexbox`, `slider`, `setting`, `query`. Scalars are `id`, `className`, `tagName`, `content` and `preview`.
+
+## Registration
+
+There is one registration path, in `src/blocks/blocks.php`:
+
+1. **`pds_blocks_list()`** maps each folder to its render callback, or to `null` for static blocks.
+2. **`pds_blocks_register()`** runs on `init`. It:
+   - registers the shared editor scripts `pds-blocks-logic` (`pds-helpers.js`) and `pds-blocks-data` (`pds-data-list.js`);
+   - loads `assets/js/blocks/blocks-manifest.php` with `wp_register_block_metadata_collection()`, so WordPress reads all metadata from one PHP file instead of 19 JSON files;
+   - calls `register_block_type()` on each built folder `assets/js/blocks/<folder>`, with the render callback;
+   - makes every block's editor script depend on the two shared scripts, so `window.PhenixBlocks` exists before a block registers (`pds_blocks_add_editor_deps()`).
+3. **`phenix_blocks()`** enqueues the two shared scripts on `enqueue_block_editor_assets`.
+4. **The render callbacks.** At the bottom of `blocks.php`, every folder with a render callback gets its `index.php` included with `require_once`.
+
+Blocks are always registered. There is no per-block on/off option; users hide blocks under **Preferences → Blocks**. Don't add `wp_enqueue_script()` or `register_block_type()` calls anywhere else.
+
+## Static and dynamic blocks
+
+| Static | Dynamic |
+|---|---|
+| Container, Row, Column, Group, Button, Text, Text List Item, Icon Element, Media Element, Logo, Popup | Query, Taxonomies, Navigation, Page Head, Theme Part, Logic Content, Custom Code |
+| `save()` writes the HTML into the post. It uses `PhenixBlocks.OptionsRenderer({ attributes, blockProps, isSave: true })` | `save()` returns `null`. The PHP callback in `index.php` renders on each request, most of them using `pds_blocks_options_render()` |
+| Changing `save()` makes saved blocks invalid unless you add a deprecation | Markup can change freely. The editor shows the result with `ServerSideRender` |
+
+Users Query (since 2.0.0-alpha.2, PB-125) is the first dynamic block moved to a saved block, the pilot for PB-210:
+
+- **Users Query** saves `<InnerBlocks.Content />` (a Grid Row holding a Card), as Posts Query. Two deprecations: the alpha save with its own wrapper (`OptionsRenderer` through `src/blocks/users-query/render.js`; migrates the wrapper to a Grid Row, or a Group with only classes and styles) and the PHP-era `save: () => null`. It provides the `phenix/usersQuery` and `phenix/usersTemplatePart` block context.
+- **User Template** (`parent: phenix/users-query`) saves `<InnerBlocks.Content />`, but its render callback ignores that content: for each user from `get_users(pds_users_query_args())` it renders the inner blocks again as `core/null` with `phenix/userId` in the context, the way core's Post Template does. With a Card Template it calls `get_template_part()` per user instead.
+- **Card** (`phenix/card`, PB-503) replaces User Template in new Users Query blocks. `pds_card_render()` reads the query type from the context the parent provides: with `phenix/usersQuery` it calls `pds_user_template_render()` (per user, or the Card Template); with no query context it returns its rendered inner blocks once (bound blocks read the current post). The editor (`src/blocks/card/edit.js`) starts an empty Card from `TEMPLATES[type]` (Grid Column > Group > Phenix blocks bound to `phenix/data`). User Template is hidden from the inserter and transforms to a Card. With `phenix/postsQuery` (PB-504) it calls `pds_posts_query_cards()`. With `phenix/taxonomiesQuery` (PB-505) it calls `pds_taxonomies_cards()`.
+- **Block bindings.** `phenix/user-data` is registered in PHP (`pds_user_data_binding()`, `uses_context: phenix/userId`) and in JS (`src/blocks/user-template/bindings.js`: editor values and the field list). Core blocks show user fields with no Phenix markup.
+- **Posts Query** (`phenix/query`, PB-504) saves `<InnerBlocks.Content />` (a Grid Row holding a Card) and provides `phenix/postsQuery` and `phenix/postsTemplatePart`. `px_query_render()` sends blocks with no inner blocks (saved before PB-504) to `px_query_render_legacy()`, the old render unchanged, with the saved Card Template or `_placeholder` (the block.json default is now empty). With inner blocks it returns them and adds the pagination. The query arguments are built by `pds_posts_query_args()` for both paths; `pds_posts_query_run()` runs the query once per request for the Card and the pagination (a `WP_Query` for a post type, else `query_posts()` on the main query, as before). `pds_posts_query_cards()` renders the Card's blocks as `core/null` per post with `postId`/`postType` in context, or the Card Template per post. In the editor a deprecation (`save: () => null`) converts old blocks with `src/blocks/query/convert.js` (`gridRowAttributes()`, `queryAttributes()`); the value adjustments there keep the JS Grid Row output equal to the PHP wrapper (see the block's docs page for the numbers). Checked by `npm run test:site` (check 8).
+- **Taxonomies** (`phenix/taxonomies`, PB-505) works as Posts Query: `<InnerBlocks.Content />`, context `phenix/taxonomiesQuery` and `phenix/taxonomiesTemplatePart`, `pds_taxonomies_render_legacy()` for blocks with no inner blocks, `pds_taxonomies_terms()` (get_terms() once per request with the old corrections) and `pds_taxonomies_cards()` (inner blocks as `core/null` per term with `phenix/termId` and `phenix/taxonomy` in context, or the Card Template with the term as its args). The deprecation reuses `src/blocks/query/convert.js`. In the editor, `phenix/data` reads the term record with `phenix/taxonomy` from context. Checked by `npm run test:site` (check 9).
+- **phenix/data** (`inc/pds-block-bindings.php`, editor side `src/blocks/px-controls/data-binding.js`, imported by the four blocks and registered once): one source for post, user and term fields, by the item in context (`phenix/userId`, `phenix/termId`, `postId`, else the current post); user fields reuse `pds_user_data_binding()`. Bindable attributes come from `pds_data_binding_attributes()` and the `block_bindings_supported_attributes_{block}` filter. Core only writes bound values for attributes with an HTML `source`; Phenix attributes have none, so `pds_data_binding_render()` (a `render_block` filter) writes them into the saved markup with the HTML Tag Processor: Text content, Button label/title/href, Media Element img `src`/`alt` and `data-src`, Icon Element classes or img `src`. `src`, `alt` and `icon` are binding-only names (not stored attributes); the editor previews them in Media and Icon `edit.js`. `pds_data_binding_value()` applies the fallbacks (empty text: saved text, then `pds_data_binding_label()`; empty icon: featured image; numeric address: attachment URL) around `pds_data_binding_field()`. The Dynamic Values panel (an `editor.BlockEdit` filter in `data-binding.js`) writes the `meta` / `taxonomy` args; Data Manager fields reach it as `window.pdsDataFields` (`pds_data_binding_editor_fields()`). Blocks without bindings return unchanged. Checked by `npm run test:site` (check 6).
+- **Card in the editor** (PB-522): the editor DOM is Grid Row > Card wrapper > one `.pds-card-item` per item (the editable inner blocks, or a block preview) > Column. Both wrappers are `display: contents`, so the Columns are the row's flex items, and `src/sass/admin/_canvas.scss` repeats the grid rules that select the row's direct children (`row-cols-*`, `gp*`, the default `.row` gutter, `col-*-no-gap`) for `.wp-block-phenix-card > * > *`. Change both when the grid rules change.
+- **Post parts** (PB-520, plan task 9): `src/blocks/theme-part/post-parts.js` holds `post/info`, `post/tags` and `post/thumbnail` as Phenix block trees (`POST_PARTS`) bound to `phenix/data`. They are registered as Group variations, as Theme Part transforms (`isMatch` on `part_name`) and as a sidebar button that calls `replaceBlocks()`. The share buttons use the `share` post field (`pds_data_binding_share()`, `network` arg); Post Tags is a Taxonomies block with `query.current_post`, which `pds_taxonomies_terms()` turns into `object_ids` of the post in context. Theme Part itself and the theme files are unchanged. Checked by `npm run test:site` (check 11).
+- **No PHP options renderer.** `px_users_query_render()` returns the saved content. With none (blocks saved before, and the editor's Card Template preview through `/wp/v2/block-renderer`) it prints the card template per user with no wrapper (`pds_users_query_parts()`). A deprecation (`save: () => null`) adds a User Template when an old block is opened in the editor.
+
+Slider mode in the editor: the slider is not started in the canvas, so `src/sass/admin/_canvas.scss` (`pds_slider_view`) sizes the slides from the wrapper's `data-items` / `data-sm` … `data-xl`; the JS renderer writes those in the editor from `flexbox.cols*` or, for older saves, from `slider.items|sm|md|lg|xl`.
+
+Page Head and the Breadcrumb block (PB-525) are dynamic and share `pds_breadcrumb_items()` in `src/blocks/breadcrumb/index.php`; the Breadcrumb's `setting` object holds its own options because the PHP renderer reads only `flexbox`, `style`, `typography` and `slider` objects. Page Head converts to blocks with `src/blocks/page-head/convert.js` (a Group, a Text bound to `page_title`, a Breadcrumb); checked by `npm run test:site` check 14.
+
+Logic Content is a mix of both. `save()` stores its inner blocks (`<InnerBlocks.Content />`), and the PHP callback only decides whether to show them: to everyone, to logged-in users only, or to visitors only. Unknown conditions hide the content. Since PB-523 the same rule (`pds_blocks_visibility_allows()`) is the `visibility` attribute of Group, Container and Grid Column: a `render_block` filter (`pds_blocks_visibility_render()`, in `src/blocks/logical-block/index.php`) returns an empty string when it doesn't match. The attribute is in `skip.attributes` of the options map, so it adds nothing to the saved HTML. Editor side: `src/blocks/px-controls/visibility.js` (the field, and an `editor.BlockListBlock` class for the canvas label). Logic Content is hidden from the inserter and transforms to a Group. Checked by `npm run test:site` (check 12; the visitor view is read from the REST API, because the Playground server signs in every page request).
+
+Rules for render callbacks:
+
+- **Return a string; never echo.** Most callbacks wrap their output in `ob_start()` / `ob_get_clean()`. Every early `return` must close the buffer first.
+- **Escape every value that comes from an attribute.** `pds_blocks_options_render()` escapes the `slider_attrs` it returns; append it as it is. Its `grid_classes` are built from attribute names and values without escaping, so print them with `esc_attr()`. Everything else needs `esc_attr()`, `esc_url()` or `esc_html()`. Attributes come from post content, which Contributors can write. See [Security](Security).
+- **Template parts.** A slug from an attribute (`template_part`, `part_name`) goes through `pds_blocks_template_slug()` before `get_template_part('template-parts/' . $slug)`.
+
+The Media Element block is static, but its images get `width`, `height`, `srcset` and `loading` from WordPress:
+
+- `pds_media_element_image_class()` adds the `wp-image-{id}` class on `render_block_phenix/media-element`.
+- `wp_filter_content_tags()` does the rest.
+- `pds_media_attachment_id()` finds the attachment from the image URL, including its `-WxH` and `-scaled` copies.
+
+## Changing a static block's markup
+
+WordPress compares each saved block with what `save()` produces now. If they differ, the editor shows "This block contains unexpected or invalid content". Before you change `save()` or the renderer's output for static blocks:
+
+1. Keep the old `save()` as a **deprecation**: `{ attributes, save, migrate? }` in `deprecated.js`, newest first.
+2. If the old markup can't be rebuilt from the attributes, read the content back from the saved HTML. The Text block does this: an attribute with `source: 'html'` and a selector.
+3. Use `migrate` to move old attribute shapes to new ones.
+4. Test against real content. Parse every saved block of that type with `wp.blocks.parse` in the editor and count the invalid blocks before and after; see [Testing](Testing).
+
+The Text block (`src/blocks/text/`) is the example:
+
+- `utils.js` holds the shared helpers: the list types, the tag for each type, and converting between list items and content.
+- `save.js` exports `makeSave()`, so the current save and the deprecations share one implementation.
+- `deprecated.js` has two entries. Lists saved with RichText `multiline` are read back from the HTML, and a headline saved as `<p>` becomes a paragraph again. Each also has a copy with the 1.3.0 renderer (below).
+
+### Older releases (PB-269)
+
+The static blocks get their classes, `data-*` attributes and styles from the shared `OptionsRenderer`, so most changes to saved markup come from the renderer, not from a block's `save()`. A copy of an old `save()` would still call today's renderer, so the old renderers are kept too:
+
+- `scripts/legacy/build-legacy-saves.mjs` reads the release tags (1.0.0 to 1.3.0) from git and writes two files. Don't edit them by hand.
+  - `src/blocks/pds-legacy-renderers.js`: `PhenixBlocks.LegacyRenderers`, one entry per distinct renderer, unchanged, named by the first release that shipped it (`'1.0.0'` … `'1.3.0'`). It loads after `pds-helpers.js` as `pds-blocks-legacy`, a dependency of every block editor script.
+  - `src/blocks/legacy-saves.js`: per block, each distinct pair of a released `save()` and its release's renderer, newest first.
+- `OptionsRenderer({ …, legacy: '<id>' })` hands the call to that entry.
+- `src/blocks/pds-deprecations.js` builds the deprecations:
+  - `legacyDeprecations(metadata, save, variants)`: today's `save()` (which takes a variant as its second argument), first with no variant, then once per variant. The default variants are the renderers in `LEGACY_RENDERERS` (`'1.3.0'`, for the untagged releases between 1.3.0 and 1.5.6). Media also lists `noAlt` variants.
+  - `releaseDeprecations(metadata, saves)`: one entry per released save.
+  - `withRepair()` wraps every entry: it repairs attributes an import damaged before 1.5.11 (`u002d` instead of `-`, PB-211) in `save()` and `migrate()`. It does nothing to clean attributes.
+- Releases 1.5.6 to 2.0.0-alpha.2 save the same markup. When a change to the renderer or a `save()` changes saved markup, tag the release, add the tag to `TAGS` in the build script and run it, and add saved content from before the change to `tests/fixtures/blocks-legacy/`.
+
+## Adding a block
+
+1. **Folder.** Copy a similar block into `src/blocks/<folder>/`: Text or Group for a static block, Custom Code for a small dynamic one.
+2. **`block.json`.** Set `name` (`phenix/<slug>`), `title`, `description`, `category`, the grouped attributes, `apiVersion: 3`, `supports` and `editorScript`.
+3. **`edit.js`.** Build it from `px-controls` and the option sets; see [Editor Controls](Editor-Controls). Put the main options in the toolbar and the rest in the sidebar.
+4. **`index.js`.** Write `save` with `OptionsRenderer`, or `save: () => null` for a dynamic block.
+5. **Dynamic blocks only.** Add `index.php` with the render callback only, following the rules above.
+6. **Register.** Add `'<folder>' => '<callback>'` (or `null`) to `pds_blocks_list()`.
+7. **Build.** Add `preview.jpg`, then run `npm run blocks:build` (this also rebuilds the manifest).
+8. **Docs.** Run `npm run docs:ref` and write the usage notes on the new block page. `docs:check` fails without them.
+9. **Test.** Use the editor (iframe canvas), the Site Editor and RTL; see [Testing](Testing).

@@ -8,45 +8,44 @@
 if (!defined('ABSPATH')) : die('You are not allowed to call this page directly.'); endif;
 
 //==== Block Render ====//
+/**
+ * Logic Content block: the inner blocks for everyone, logged-in users only or visitors only
+ * @since Phenix Blocks 1.0
+ * @return string
+*/
 function px_logical_block_render($block_attributes, $content) {
-    //===> No condition, or "All" (saved as an empty value): show to everyone <===//
-    $visibility = isset($block_attributes['logic']['visibility']) ? $block_attributes['logic']['visibility'] : '';
-    if ($visibility === '' || $visibility === null) return $content;
-
-    //===> Users Only Logic <===//
-    if ($visibility === 'users-only') return is_user_logged_in() ? $content : '';
-
-    //===> Visitors Only Logic <===//
-    if ($visibility === 'visitors-only') return !is_user_logged_in() ? $content : '';
-
-    //===> Unknown condition: hide, so content meant to be restricted is never shown by mistake <===//
-    return '';
+    return pds_blocks_visibility_allows($block_attributes['logic']['visibility'] ?? '') ? $content : '';
 }
 
-//===> Register Phenix Block <===//
-function px_logical_block () {
-    //===> Define [JSON] Assets  <===//
-    $assets_path = plugin_dir_path(__DIR__).'logical-block/';
-    $assets_uri  = plugin_dir_url(__DIR__).'logical-block/';
+//==== Visibility Rule ====//
+if (!function_exists('pds_blocks_visibility_allows')) :
+    /**
+     * Whether the current visitor may see content with this visibility: empty (everyone), "users-only" (logged-in users)
+     * or "visitors-only" (logged-out visitors). Unknown values hide, so content meant to be restricted is never shown by mistake.
+     * @since Phenix Blocks 2.0.0-alpha.2
+     * @return bool
+    */
+    function pds_blocks_visibility_allows($visibility) {
+        if ($visibility === '' || $visibility === null) return true;
+        if ($visibility === 'users-only') return is_user_logged_in();
+        if ($visibility === 'visitors-only') return !is_user_logged_in();
+        return false;
+    }
+endif;
 
-    //===> Fix File Paths <===//
-    $assets_path = str_replace('src', 'assets/js', $assets_path);
-    $assets_uri  = str_replace('src', 'assets/js', $assets_uri);
-    $px_assets   = include($assets_path.'index.asset.php');
+//==== Visibility Option on Layout Blocks (PB-523) ====//
+if (!function_exists('pds_blocks_visibility_render')) :
+    /**
+     * The Visibility option of Group, Container and Grid Column (the visibility attribute, saved in the block comment only):
+     * the block and its inner blocks print nothing when the visitor may not see them. Replaces the Logic Content block.
+     * @since Phenix Blocks 2.0.0-alpha.2
+     * @return string
+    */
+    function pds_blocks_visibility_render($block_content, $block) {
+        if (!in_array($block['blockName'] ?? '', array('phenix/group', 'phenix/container', 'phenix/column'), true)) return $block_content;
+        $visibility = $block['attrs']['visibility'] ?? '';
+        return pds_blocks_visibility_allows(is_string($visibility) ? $visibility : 'invalid') ? $block_content : '';
+    }
 
-    //===> Add the Block JS <===//
-    wp_register_script('logical-block',
-        $assets_uri.'index.js',
-        $px_assets['dependencies'],
-        $px_assets['version'],true
-    );
-
-    //==== Register Block ====//
-    register_block_type($assets_path.'block.json', array(
-        'api_version'     => 2,
-        'editor_script'   => 'logical-block',
-        'render_callback' => 'px_logical_block_render'
-    ));
-}
-
-add_action( 'init', 'px_logical_block' );
+    add_filter('render_block', 'pds_blocks_visibility_render', 10, 2);
+endif;

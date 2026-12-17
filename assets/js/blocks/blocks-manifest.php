@@ -1,0 +1,1836 @@
+<?php
+// This file is generated. Do not modify it manually.
+return array(
+	'breadcrumb' => array(
+		'apiVersion' => 3,
+		'name' => 'phenix/breadcrumb',
+		'version' => '1.0.0',
+		'title' => 'Breadcrumb',
+		'category' => 'phenix-blocks',
+		'description' => 'The links from the home page to the page being viewed. The items come from the site; the separator, the home link and the styling are set here.',
+		'keywords' => array(
+			'breadcrumb',
+			'page head',
+			'navigation'
+		),
+		'supports' => array(
+			'html' => false,
+			'renaming' => true,
+			'__experimentalOnEnter' => true,
+			'__experimentalMetadata' => true,
+			'interactivity' => array(
+				'clientNavigation' => true
+			)
+		),
+		'attributes' => array(
+			'metadata' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'preview' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'setting' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'typography' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'style' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'responsive' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			)
+		),
+		'example' => array(
+			'attributes' => array(
+				'preview' => true
+			)
+		),
+		'textdomain' => 'pds-blocks',
+		'editorScript' => 'file:./index.js'
+	),
+	'button' => array(
+		'apiVersion' => 3,
+		'name' => 'phenix/button',
+		'version' => '1.0.0',
+		'title' => 'Button',
+		'category' => 'phenix-blocks',
+		'description' => '',
+		'supports' => array(
+			'html' => false,
+			'renaming' => true,
+			'anchor' => false,
+			'ariaLabel' => true,
+			'__experimentalOnEnter' => true,
+			'__experimentalMetadata' => true,
+			'interactivity' => array(
+				'clientNavigation' => true
+			)
+		),
+		'attributes' => array(
+			'htmlAttributes' => array(
+				'type' => 'array'
+			),
+			'id' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'className' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'metadata' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'preview' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'isLink' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'inNewTab' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'iconLabel' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'iconEnd' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'label' => array(
+				'type' => 'string',
+				'default' => 'Button'
+			),
+			'url' => array(
+				'type' => 'string',
+				'default' => '#none'
+			),
+			'type' => array(
+				'type' => 'string',
+				'default' => 'btn'
+			),
+			'icon' => array(
+				'type' => 'string',
+				'default' => 'far fa-icons'
+			),
+			'size' => array(
+				'type' => 'string',
+				'default' => 'normal'
+			),
+			'outline' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'data_id' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'data_modal' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'isLightBox' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'lightbox_src' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'lightbox_type' => array(
+				'type' => 'string',
+				'default' => 'image'
+			),
+			'typography' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'style' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'responsive' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			)
+		),
+		'example' => array(
+			'attributes' => array(
+				'preview' => true
+			)
+		),
+		'usesContext' => array(
+			'postId',
+			'postType',
+			'phenix/userId',
+			'phenix/termId'
+		),
+		'textdomain' => 'pds-blocks',
+		'editorScript' => 'file:./index.js'
+	),
+	'card' => array(
+		'apiVersion' => 3,
+		'name' => 'phenix/card',
+		'version' => '1.0.0',
+		'title' => 'Card',
+		'category' => 'phenix-blocks',
+		'description' => 'The card of a query block, repeated for each item (each user in Users Query, each post in Posts Query, each term in Taxonomies). Bind its blocks to Phenix Data to show the item\'s fields. Outside a query block it shows the current post.',
+		'usesContext' => array(
+			'phenix/usersQuery',
+			'phenix/usersTemplatePart',
+			'phenix/postsQuery',
+			'phenix/postsTemplatePart',
+			'phenix/taxonomiesQuery',
+			'phenix/taxonomiesTemplatePart',
+			'postId',
+			'postType'
+		),
+		'supports' => array(
+			'html' => false,
+			'reusable' => false,
+			'renaming' => true,
+			'__experimentalMetadata' => true,
+			'interactivity' => array(
+				'clientNavigation' => true
+			)
+		),
+		'attributes' => array(
+			'metadata' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			)
+		),
+		'textdomain' => 'pds-blocks',
+		'editorScript' => 'file:./index.js'
+	),
+	'container' => array(
+		'apiVersion' => 3,
+		'name' => 'phenix/container',
+		'version' => '1.0.0',
+		'title' => 'Container',
+		'keywords' => array(
+			'pds',
+			'pds-blocks',
+			'section',
+			'group',
+			'wrapper',
+			'container'
+		),
+		'category' => 'phenix-blocks',
+		'description' => '',
+		'supports' => array(
+			'html' => false,
+			'renaming' => true,
+			'ariaLabel' => true,
+			'align' => array(
+				'full'
+			),
+			'alignWide' => true,
+			'__experimentalOnEnter' => true,
+			'__experimentalMetadata' => true,
+			'interactivity' => array(
+				'clientNavigation' => true
+			)
+		),
+		'attributes' => array(
+			'htmlAttributes' => array(
+				'type' => 'array'
+			),
+			'visibility' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'metadata' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'id' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'tagName' => array(
+				'type' => 'string',
+				'default' => 'div'
+			),
+			'size' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'isSection' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'isFlexbox' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'preview' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'flexbox' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'typography' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'style' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'responsive' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			)
+		),
+		'example' => array(
+			'attributes' => array(
+				'preview' => true
+			)
+		),
+		'textdomain' => 'pds-blocks',
+		'editorScript' => 'file:./index.js'
+	),
+	'custom-code' => array(
+		'apiVersion' => 3,
+		'name' => 'phenix/custom-code',
+		'version' => '1.0.0',
+		'title' => 'Custom Code',
+		'category' => 'phenix-blocks',
+		'description' => 'Inject Custom HTML/CSS/JavaScript code into your page',
+		'supports' => array(
+			'html' => false,
+			'renaming' => true,
+			'__experimentalOnEnter' => true,
+			'__experimentalMetadata' => true,
+			'interactivity' => array(
+				'clientNavigation' => true
+			)
+		),
+		'attributes' => array(
+			'metadata' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'preview' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'type' => array(
+				'type' => 'string',
+				'default' => 'html'
+			),
+			'code' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'print_in' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'code_preview' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'dev_preview' => array(
+				'type' => 'boolean',
+				'default' => false
+			)
+		),
+		'example' => array(
+			'attributes' => array(
+				'preview' => true
+			)
+		),
+		'textdomain' => 'pds-blocks',
+		'editorScript' => 'file:./index.js'
+	),
+	'grid-column' => array(
+		'apiVersion' => 3,
+		'name' => 'phenix/column',
+		'version' => '0.1.0',
+		'title' => 'Grid Column',
+		'keywords' => array(
+			'pds',
+			'pds-blocks',
+			'column',
+			'group',
+			'wrapper',
+			'row',
+			'flex',
+			'layout',
+			'grid'
+		),
+		'category' => 'phenix-blocks',
+		'description' => '',
+		'supports' => array(
+			'html' => false,
+			'renaming' => true,
+			'align' => array(
+				'full'
+			),
+			'alignWide' => true,
+			'__experimentalOnEnter' => true,
+			'__experimentalMetadata' => true,
+			'interactivity' => array(
+				'clientNavigation' => true
+			)
+		),
+		'attributes' => array(
+			'htmlAttributes' => array(
+				'type' => 'array'
+			),
+			'visibility' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'metadata' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'id' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'tagName' => array(
+				'type' => 'string',
+				'default' => 'div'
+			),
+			'preview' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'size' => array(
+				'type' => 'string',
+				'default' => '0'
+			),
+			'isFlexbox' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'flexbox' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'typography' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'style' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'responsive' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			)
+		),
+		'example' => array(
+			'attributes' => array(
+				'preview' => true
+			)
+		),
+		'textdomain' => 'pds-blocks',
+		'editorScript' => 'file:./index.js'
+	),
+	'grid-row' => array(
+		'apiVersion' => 3,
+		'name' => 'phenix/row',
+		'version' => '0.1.0',
+		'title' => 'Grid Row',
+		'keywords' => array(
+			'pds',
+			'pds-blocks',
+			'section',
+			'group',
+			'wrapper',
+			'row',
+			'flex',
+			'layout',
+			'grid'
+		),
+		'category' => 'phenix-blocks',
+		'description' => '',
+		'supports' => array(
+			'html' => false,
+			'renaming' => true,
+			'align' => array(
+				'full'
+			),
+			'alignWide' => true,
+			'__experimentalOnEnter' => true,
+			'__experimentalMetadata' => true,
+			'interactivity' => array(
+				'clientNavigation' => true
+			)
+		),
+		'attributes' => array(
+			'htmlAttributes' => array(
+				'type' => 'array'
+			),
+			'metadata' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'preview' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'id' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'flexbox' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'typography' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'style' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'responsive' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'slider' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			)
+		),
+		'example' => array(
+			'attributes' => array(
+				'preview' => true
+			)
+		),
+		'textdomain' => 'pds-blocks',
+		'editorScript' => 'file:./index.js'
+	),
+	'group' => array(
+		'apiVersion' => 3,
+		'name' => 'phenix/group',
+		'version' => '0.1.0',
+		'title' => 'Group',
+		'keywords' => array(
+			'pds',
+			'pds-blocks',
+			'group',
+			'wrapper',
+			'container'
+		),
+		'category' => 'phenix-blocks',
+		'description' => 'Flexbox Container to Group the Elements Together from Phenix Blocks.',
+		'supports' => array(
+			'html' => false,
+			'renaming' => true,
+			'align' => array(
+				'full'
+			),
+			'alignWide' => true,
+			'__experimentalOnEnter' => true,
+			'__experimentalMetadata' => true,
+			'interactivity' => array(
+				'clientNavigation' => true
+			)
+		),
+		'attributes' => array(
+			'htmlAttributes' => array(
+				'type' => 'array'
+			),
+			'visibility' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'metadata' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'id' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'tagName' => array(
+				'type' => 'string',
+				'default' => 'div'
+			),
+			'preview' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'isFlexbox' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'flexbox' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'typography' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'style' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'responsive' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			)
+		),
+		'example' => array(
+			'attributes' => array(
+				'preview' => true
+			)
+		),
+		'textdomain' => 'pds-blocks',
+		'editorScript' => 'file:./index.js'
+	),
+	'icon-element' => array(
+		'apiVersion' => 3,
+		'name' => 'phenix/icon-element',
+		'version' => '1.0.0',
+		'title' => 'Icon Element',
+		'category' => 'phenix-blocks',
+		'description' => '',
+		'supports' => array(
+			'html' => false,
+			'renaming' => true,
+			'__experimentalOnEnter' => true,
+			'__experimentalMetadata' => true,
+			'interactivity' => array(
+				'clientNavigation' => true
+			)
+		),
+		'attributes' => array(
+			'htmlAttributes' => array(
+				'type' => 'array'
+			),
+			'metadata' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'type' => array(
+				'type' => 'string',
+				'default' => 'font'
+			),
+			'setting' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'typography' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'style' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'responsive' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'preview' => array(
+				'type' => 'boolean',
+				'default' => false
+			)
+		),
+		'example' => array(
+			'attributes' => array(
+				'preview' => true
+			)
+		),
+		'usesContext' => array(
+			'postId',
+			'postType',
+			'phenix/userId',
+			'phenix/termId'
+		),
+		'textdomain' => 'pds-blocks',
+		'editorScript' => 'file:./index.js'
+	),
+	'logical-block' => array(
+		'apiVersion' => 3,
+		'name' => 'phenix/logical-block',
+		'version' => '1.0.0',
+		'title' => 'Logic Content',
+		'category' => 'phenix-blocks',
+		'description' => 'Show and Hide Blocks with Logical Conditions',
+		'supports' => array(
+			'html' => false,
+			'inserter' => false,
+			'renaming' => true,
+			'__experimentalOnEnter' => true,
+			'__experimentalMetadata' => true,
+			'interactivity' => array(
+				'clientNavigation' => true
+			)
+		),
+		'attributes' => array(
+			'metadata' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'logic' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'preview' => array(
+				'type' => 'boolean',
+				'default' => false
+			)
+		),
+		'example' => array(
+			'attributes' => array(
+				'preview' => true
+			)
+		),
+		'textdomain' => 'pds-blocks',
+		'editorScript' => 'file:./index.js'
+	),
+	'logo' => array(
+		'apiVersion' => 3,
+		'name' => 'phenix/logo',
+		'version' => '0.1.0',
+		'title' => 'Phenix Logo',
+		'category' => 'phenix-blocks',
+		'description' => 'Main Logo Block for Phenix Header.',
+		'supports' => array(
+			'html' => false,
+			'renaming' => true,
+			'__experimentalOnEnter' => true,
+			'__experimentalMetadata' => true,
+			'interactivity' => array(
+				'clientNavigation' => true
+			)
+		),
+		'attributes' => array(
+			'metadata' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'preview' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'site_title' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'logo' => array(
+				'type' => 'string',
+				'default' => 'https://placehold.co/200x90.webp?text=Logo%20Placeholder'
+			),
+			'size' => array(
+				'type' => 'string',
+				'default' => '42px'
+			),
+			'width' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'site_link' => array(
+				'type' => 'string',
+				'default' => '#none'
+			),
+			'logo_id' => array(
+				'type' => 'number',
+				'default' => 0
+			),
+			'favicon_id' => array(
+				'type' => 'number',
+				'default' => 0
+			),
+			'fevicon' => array(
+				'type' => 'string',
+				'default' => 'https://placehold.co/512x512.webp?text=Fevicon'
+			),
+			'responsive' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'use_fevicon' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'mobile_logo' => array(
+				'type' => 'boolean',
+				'default' => 'https://placehold.co/512x512.webp?text=Logo'
+			),
+			'mobile_logo_id' => array(
+				'type' => 'number',
+				'default' => 0
+			)
+		),
+		'example' => array(
+			'attributes' => array(
+				'preview' => true
+			)
+		),
+		'textdomain' => 'pds-blocks',
+		'editorScript' => 'file:./index.js'
+	),
+	'media-element' => array(
+		'apiVersion' => 3,
+		'name' => 'phenix/media-element',
+		'version' => '1.0.0',
+		'title' => 'Multimedia',
+		'category' => 'phenix-blocks',
+		'description' => '',
+		'supports' => array(
+			'html' => false,
+			'renaming' => true,
+			'__experimentalOnEnter' => true,
+			'__experimentalMetadata' => true,
+			'interactivity' => array(
+				'clientNavigation' => true
+			)
+		),
+		'attributes' => array(
+			'htmlAttributes' => array(
+				'type' => 'array'
+			),
+			'metadata' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'main' => array(
+				'type' => 'string',
+				'default' => 'px-media'
+			),
+			'setting' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'typography' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'style' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'responsive' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'url' => array(
+				'type' => 'string',
+				'default' => '#none'
+			),
+			'isLightBox' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'lightbox_src' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'lightbox_type' => array(
+				'type' => 'string',
+				'default' => 'image'
+			),
+			'preview' => array(
+				'type' => 'boolean',
+				'default' => false
+			)
+		),
+		'example' => array(
+			'attributes' => array(
+				'preview' => true
+			)
+		),
+		'usesContext' => array(
+			'postId',
+			'postType',
+			'phenix/userId',
+			'phenix/termId'
+		),
+		'textdomain' => 'pds-blocks',
+		'editorScript' => 'file:./index.js'
+	),
+	'menu-item' => array(
+		'apiVersion' => 3,
+		'name' => 'phenix/menu-item',
+		'version' => '1.0.0',
+		'title' => 'Menu Item',
+		'category' => 'phenix-blocks',
+		'description' => 'A link in a Dynamic Menu set to Custom Items. Menu Items inside it make a dropdown.',
+		'parent' => array(
+			'phenix/navigation',
+			'phenix/menu-item'
+		),
+		'supports' => array(
+			'html' => false,
+			'renaming' => true,
+			'reusable' => false,
+			'__experimentalMetadata' => true,
+			'interactivity' => array(
+				'clientNavigation' => true
+			)
+		),
+		'attributes' => array(
+			'metadata' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'label' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'url' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'inNewTab' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'icon' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'submenu' => array(
+				'type' => 'boolean',
+				'default' => false
+			)
+		),
+		'textdomain' => 'pds-blocks',
+		'editorScript' => 'file:./index.js'
+	),
+	'navigation' => array(
+		'apiVersion' => 3,
+		'name' => 'phenix/navigation',
+		'version' => '0.1.0',
+		'title' => 'Dynamic Menu',
+		'category' => 'phenix-blocks',
+		'description' => '',
+		'supports' => array(
+			'html' => false,
+			'renaming' => true,
+			'align' => array(
+				'full'
+			),
+			'alignWide' => true,
+			'__experimentalOnEnter' => true,
+			'__experimentalMetadata' => true,
+			'interactivity' => array(
+				'clientNavigation' => true
+			)
+		),
+		'attributes' => array(
+			'metadata' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'preview' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'menu_type' => array(
+				'type' => 'string',
+				'default' => 'classic'
+			),
+			'items_source' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'tagName' => array(
+				'type' => 'string',
+				'default' => 'nav'
+			),
+			'menu_id' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'arrow_icon' => array(
+				'type' => 'string',
+				'default' => 'far fa-angle-down'
+			),
+			'responsive' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'mobile_mode' => array(
+				'type' => 'string',
+				'default' => 'dropdown'
+			),
+			'effect' => array(
+				'type' => 'string',
+				'default' => 'slide'
+			),
+			'direction' => array(
+				'type' => 'string',
+				'default' => 'vertical'
+			),
+			'hover' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'typography' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'style' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'items_icon_op' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'count_badge' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'items_icon' => array(
+				'type' => 'string',
+				'default' => 'far fa-link'
+			),
+			'items_count' => array(
+				'type' => 'string',
+				'default' => '8'
+			),
+			'post_type' => array(
+				'type' => 'string',
+				'default' => 'post'
+			),
+			'withTerms' => array(
+				'type' => 'boolean',
+				'default' => false
+			)
+		),
+		'example' => array(
+			'attributes' => array(
+				'preview' => true
+			)
+		),
+		'textdomain' => 'pds-blocks',
+		'editorScript' => 'file:./index.js'
+	),
+	'page-head' => array(
+		'apiVersion' => 3,
+		'name' => 'phenix/page-head',
+		'version' => '0.1.0',
+		'title' => 'Page Head',
+		'category' => 'phenix-blocks',
+		'description' => 'Page Title and Breadcrumb.',
+		'supports' => array(
+			'html' => false,
+			'renaming' => true,
+			'align' => array(
+				'full'
+			),
+			'alignWide' => true,
+			'__experimentalOnEnter' => true,
+			'__experimentalMetadata' => true,
+			'interactivity' => array(
+				'clientNavigation' => true
+			)
+		),
+		'attributes' => array(
+			'metadata' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'preview' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'mode' => array(
+				'type' => 'string',
+				'default' => 'title-breadcrumb'
+			),
+			'setting' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'typography' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'style' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'responsive' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			)
+		),
+		'example' => array(
+			'attributes' => array(
+				'preview' => true
+			)
+		),
+		'textdomain' => 'pds-blocks',
+		'editorScript' => 'file:./index.js'
+	),
+	'popup' => array(
+		'apiVersion' => 3,
+		'name' => 'phenix/popup',
+		'version' => '0.1.0',
+		'title' => 'Popup/Modal',
+		'category' => 'phenix-blocks',
+		'description' => '',
+		'supports' => array(
+			'html' => false,
+			'renaming' => true,
+			'align' => array(
+				'full'
+			),
+			'alignWide' => true,
+			'__experimentalOnEnter' => true,
+			'__experimentalMetadata' => true,
+			'interactivity' => array(
+				'clientNavigation' => true
+			)
+		),
+		'attributes' => array(
+			'htmlAttributes' => array(
+				'type' => 'array'
+			),
+			'metadata' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'preview' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'align' => array(
+				'type' => 'string',
+				'default' => 'full'
+			),
+			'id' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'setting' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'flexbox' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'typography' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'style' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'responsive' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			)
+		),
+		'example' => array(
+			'attributes' => array(
+				'preview' => true
+			)
+		),
+		'textdomain' => 'pds-blocks',
+		'editorScript' => 'file:./index.js'
+	),
+	'query' => array(
+		'apiVersion' => 3,
+		'name' => 'phenix/query',
+		'version' => '2.0.0',
+		'title' => 'Posts Query',
+		'category' => 'phenix-blocks',
+		'description' => 'Lists posts with a Grid Row and a Card inside it, repeated for each post, or a theme card template.',
+		'supports' => array(
+			'html' => false,
+			'renaming' => true,
+			'align' => array(
+				'full'
+			),
+			'alignWide' => true,
+			'__experimentalOnEnter' => true,
+			'__experimentalMetadata' => true,
+			'interactivity' => array(
+				'clientNavigation' => true
+			)
+		),
+		'providesContext' => array(
+			'phenix/postsQuery' => 'query',
+			'phenix/postsTemplatePart' => 'template_part'
+		),
+		'attributes' => array(
+			'id' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'metadata' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'preview' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'query' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'template_part' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'part_options' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'isFlexbox' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'flexbox' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'typography' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'style' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'responsive' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'slider' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			)
+		),
+		'example' => array(
+			'attributes' => array(
+				'preview' => true
+			)
+		),
+		'textdomain' => 'pds-blocks',
+		'editorScript' => 'file:./index.js'
+	),
+	'taxonomies' => array(
+		'apiVersion' => 3,
+		'name' => 'phenix/taxonomies',
+		'version' => '2.0.0',
+		'title' => 'Taxonomies',
+		'category' => 'phenix-blocks',
+		'description' => 'Lists the terms of a taxonomy with a Grid Row and a Card inside it, repeated for each term, or a theme card template.',
+		'supports' => array(
+			'html' => false,
+			'renaming' => true,
+			'align' => array(
+				'full'
+			),
+			'alignWide' => true,
+			'__experimentalOnEnter' => true,
+			'__experimentalMetadata' => true,
+			'interactivity' => array(
+				'clientNavigation' => true
+			)
+		),
+		'providesContext' => array(
+			'phenix/taxonomiesQuery' => 'query',
+			'phenix/taxonomiesTemplatePart' => 'template_part'
+		),
+		'attributes' => array(
+			'metadata' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'id' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'query' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'template_part' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'part_options' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'isFlexbox' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'flexbox' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'typography' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'style' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'responsive' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'slider' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'preview' => array(
+				'type' => 'boolean',
+				'default' => false
+			)
+		),
+		'example' => array(
+			'attributes' => array(
+				'preview' => true
+			)
+		),
+		'textdomain' => 'pds-blocks',
+		'editorScript' => 'file:./index.js'
+	),
+	'text' => array(
+		'apiVersion' => 3,
+		'name' => 'phenix/text',
+		'version' => '1.0.0',
+		'title' => 'Text Element',
+		'keywords' => array(
+			'pds',
+			'pds-blocks',
+			'inline',
+			'headline',
+			'paragraph',
+			'title',
+			'text'
+		),
+		'category' => 'phenix-blocks',
+		'description' => 'Text elements for Headlines/Titles and Paragraphs or Lists.',
+		'supports' => array(
+			'html' => false,
+			'renaming' => true,
+			'__experimentalOnEnter' => true,
+			'__experimentalMetadata' => true,
+			'interactivity' => array(
+				'clientNavigation' => true
+			)
+		),
+		'attributes' => array(
+			'htmlAttributes' => array(
+				'type' => 'array'
+			),
+			'metadata' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'id' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'type' => array(
+				'type' => 'string',
+				'default' => 'paragraph'
+			),
+			'tagName' => array(
+				'type' => 'string',
+				'default' => 'p'
+			),
+			'content' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'setting' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'typography' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'style' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'responsive' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'preview' => array(
+				'type' => 'boolean',
+				'default' => false
+			)
+		),
+		'example' => array(
+			'attributes' => array(
+				'preview' => true
+			)
+		),
+		'usesContext' => array(
+			'postId',
+			'postType',
+			'phenix/userId',
+			'phenix/termId'
+		),
+		'textdomain' => 'pds-blocks',
+		'editorScript' => 'file:./index.js'
+	),
+	'text-list-item' => array(
+		'apiVersion' => 3,
+		'name' => 'phenix/text-list-item',
+		'version' => '1.0.0',
+		'title' => 'List Item',
+		'keywords' => array(
+			'pds',
+			'pds-blocks',
+			'inline',
+			'li'
+		),
+		'category' => 'phenix-blocks',
+		'description' => 'Text <li> element for Lists.',
+		'supports' => array(
+			'html' => false,
+			'renaming' => true,
+			'__experimentalOnEnter' => true,
+			'__experimentalMetadata' => true,
+			'interactivity' => array(
+				'clientNavigation' => true
+			)
+		),
+		'attributes' => array(
+			'htmlAttributes' => array(
+				'type' => 'array'
+			),
+			'metadata' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'id' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'tagName' => array(
+				'type' => 'string',
+				'default' => 'li'
+			),
+			'content' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'setting' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'typography' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'style' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'responsive' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'preview' => array(
+				'type' => 'boolean',
+				'default' => false
+			)
+		),
+		'example' => array(
+			'attributes' => array(
+				'preview' => true
+			)
+		),
+		'textdomain' => 'pds-blocks',
+		'editorScript' => 'file:./index.js'
+	),
+	'theme-part' => array(
+		'apiVersion' => 3,
+		'name' => 'phenix/theme-part',
+		'version' => '0.1.0',
+		'title' => 'Theme Part',
+		'category' => 'phenix-blocks',
+		'description' => 'Pull a Dynamic Template Part From Current Theme.',
+		'supports' => array(
+			'html' => false,
+			'renaming' => true,
+			'align' => array(
+				'full'
+			),
+			'alignWide' => true,
+			'__experimentalOnEnter' => true,
+			'__experimentalMetadata' => true,
+			'interactivity' => array(
+				'clientNavigation' => true
+			)
+		),
+		'attributes' => array(
+			'metadata' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'preview' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'part_name' => array(
+				'type' => 'string',
+				'default' => '_placeholder'
+			),
+			'part_options' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'template_meta' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			)
+		),
+		'example' => array(
+			'attributes' => array(
+				'preview' => true
+			)
+		),
+		'textdomain' => 'pds-blocks',
+		'editorScript' => 'file:./index.js'
+	),
+	'user-template' => array(
+		'apiVersion' => 3,
+		'name' => 'phenix/user-template',
+		'version' => '1.0.0',
+		'title' => 'User Template',
+		'category' => 'phenix-blocks',
+		'parent' => array(
+			'phenix/users-query'
+		),
+		'description' => 'The card of Users Query blocks saved before the Card block. Change it to a Card from the block toolbar.',
+		'usesContext' => array(
+			'phenix/usersQuery',
+			'phenix/usersTemplatePart'
+		),
+		'supports' => array(
+			'html' => false,
+			'inserter' => false,
+			'reusable' => false,
+			'renaming' => true,
+			'__experimentalMetadata' => true,
+			'interactivity' => array(
+				'clientNavigation' => true
+			)
+		),
+		'attributes' => array(
+			'metadata' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			)
+		),
+		'textdomain' => 'pds-blocks',
+		'editorScript' => 'file:./index.js'
+	),
+	'users-query' => array(
+		'apiVersion' => 3,
+		'name' => 'phenix/users-query',
+		'version' => '2.0.0',
+		'title' => 'Users Query',
+		'category' => 'phenix-blocks',
+		'description' => 'Lists site users with a Grid Row and a Card inside it, repeated for each user, or a theme card template.',
+		'supports' => array(
+			'html' => false,
+			'renaming' => true,
+			'align' => array(
+				'full'
+			),
+			'alignWide' => true,
+			'__experimentalOnEnter' => true,
+			'__experimentalMetadata' => true,
+			'interactivity' => array(
+				'clientNavigation' => true
+			)
+		),
+		'providesContext' => array(
+			'phenix/usersQuery' => 'query',
+			'phenix/usersTemplatePart' => 'template_part'
+		),
+		'attributes' => array(
+			'metadata' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'id' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'query' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'template_part' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'part_options' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'isFlexbox' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'flexbox' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'typography' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'style' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'responsive' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'slider' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'preview' => array(
+				'type' => 'boolean',
+				'default' => false
+			)
+		),
+		'example' => array(
+			'attributes' => array(
+				'preview' => true
+			)
+		),
+		'textdomain' => 'pds-blocks',
+		'editorScript' => 'file:./index.js'
+	)
+);

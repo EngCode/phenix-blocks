@@ -16,7 +16,7 @@ PhenixElements.prototype.animations = function (options?:{
     animation?:string, //===> Animation Name
     duration?:number,  //===> Animation Duration
     delay?:number,     //===> Animation Delay
-    animateCSS?:boolean|string[]|string, //===> Animations Library
+    animateCSS?:boolean|string[]|string, //===> Animations Library: 'all', a set name, a list of sets, or 'auto' (only the sets the elements use)
     flow?:string,    //====> From Top to Bottom [start] Reverse [end] Or Any of [both]
     into?:number,    //====> Increase Target Position By [number]
     offset?:number,  //====> Decrease Target Position By [number]
@@ -53,8 +53,45 @@ PhenixElements.prototype.animations = function (options?:{
         return this;
     };
 
+    //====> Resolve the Direction Words (Start/End) <====//
+    const resolveName = (name:string) => {
+        const pageDir = Phenix(document).direction();
+        if (name.includes('Start')) return name.replace('Start', pageDir === 'ltr' ? 'Left' : 'Right');
+        if (name.includes('End')) return name.replace('End', pageDir === 'ltr' ? 'Right' : 'Left');
+        return name;
+    };
+
+    //====> Find the Set (CSS file) that holds an Animation <====//
+    const animationSet = (name:string) => {
+        if (/^fade/.test(name)) return 'fading';
+        if (/^back(In|Out)/.test(name)) return 'back';
+        if (/^bounce(In|Out)/.test(name)) return 'bouncing';
+        if (/^flip/.test(name)) return 'flippers';
+        if (/^lightSpeed/.test(name)) return 'lightspeed';
+        if (/^rotate(In|Out)/.test(name)) return 'rotating';
+        if (/^slide(In|Out)/.test(name)) return 'sliding';
+        if (/^(zoom|bgZoom)/.test(name)) return 'zooming';
+        if (['hinge', 'jackInTheBox', 'rollIn', 'rollOut'].includes(name)) return 'specials';
+        if (['bounce', 'flash', 'headShake', 'heartBeat', 'jello', 'pulse', 'rubberBand', 'shake', 'shakeX', 'shakeY', 'swing', 'tada', 'wobble'].includes(name)) return 'attentions';
+        return 'all';
+    };
+
+    //====> Auto: load only the sets the elements use <====//
+    const autoSets = () => {
+        const sets = new Set<string>();
+        this.forEach((element:any) => {
+            if (element === window.document) return;
+            const names = [element.getAttribute('data-animation') || options?.animation || 'fadeIn', element.getAttribute('data-exit') || options?.exit];
+            names.forEach(name => { if (name) sets.add(animationSet(resolveName(name))); });
+        });
+        //===> An unknown name needs the full library <===//
+        if (sets.has('all')) return 'all';
+        return sets.size ? [...sets] : false;
+    };
+
     //====> Load Animation CSS Files <====//
-    loadAnimationCSS(options?.animateCSS || 'all');
+    const library = options?.animateCSS === 'auto' ? autoSets() : (options?.animateCSS || 'all');
+    if (library) loadAnimationCSS(library);
 
     //====> Process Elements <====//
     this.forEach((element:any) => {

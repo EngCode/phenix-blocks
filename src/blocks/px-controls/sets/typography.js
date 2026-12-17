@@ -93,23 +93,23 @@ export default class TypographySet extends Component {
                     <div className='flexbox mb-15'>
                         {/*===> Switch Button <===*/}
                         <OptionControl name={`align${screenPoint}`} checked={!attributes.typography[`align${screenPoint}`] || attributes.typography[`align${screenPoint}`] === ""} value={""} onChange={mainSetter} type='button-radio' className='small me-5'>
-                            <span className='btn small square outline gray fas fa-align-slash radius-sm'></span>
+                            <span className='btn small square outline gray pxi-align-none radius-sm'></span>
                         </OptionControl>
                         {/*===> Switch Button <===*/}
                         <OptionControl name={`align${screenPoint}`} checked={attributes.typography[`align${screenPoint}`] === `tx-align${screenPoint}-start` ? true : false} value={`tx-align${screenPoint}-start`} onChange={mainSetter} type='button-radio' className='small me-5'>
-                            <span className={`btn small square outline gray fs-17 fas fa-align-${Phenix(document).direction() === "ltr" ? 'left' : "right"} radius-sm`}></span>
+                            <span className={`btn small square outline gray fs-17 pxi-align-${Phenix(document).direction() === "ltr" ? 'left' : "right"} radius-sm`}></span>
                         </OptionControl>
                         {/*===> Switch Button <===*/}
                         <OptionControl name={`align${screenPoint}`} checked={attributes.typography[`align${screenPoint}`] === `tx-align${screenPoint}-justify` ? true : false} value={`tx-align${screenPoint}-justify`} onChange={mainSetter} type='button-radio' className='small me-5'>
-                            <span className={`btn small square outline gray fs-17 fas fa-align-justify radius-sm`}></span>
+                            <span className={`btn small square outline gray fs-17 pxi-align-justify radius-sm`}></span>
                         </OptionControl>
                         {/*===> Switch Button <===*/}
                         <OptionControl name={`align${screenPoint}`} checked={attributes.typography[`align${screenPoint}`] === `tx-align${screenPoint}-center` ? true : false} value={`tx-align${screenPoint}-center`} onChange={mainSetter} type='button-radio' className='small me-5'>
-                            <span className={`btn small square outline gray fs-17 fas fa-align-center radius-sm`}></span>
+                            <span className={`btn small square outline gray fs-17 pxi-align-center radius-sm`}></span>
                         </OptionControl>
                         {/*===> Switch Button <===*/}
                         <OptionControl name={`align${screenPoint}`} checked={attributes.typography[`align${screenPoint}`] === `tx-align${screenPoint}-end` ? true : false} value={`tx-align${screenPoint}-end`} onChange={mainSetter} type='button-radio' className='small'>
-                            <span className={`btn small square outline gray fs-17 fas fa-align-${Phenix(document).direction() === "rtl" ? 'left' : "right"} radius-sm`}></span>
+                            <span className={`btn small square outline gray fs-17 pxi-align-${Phenix(document).direction() === "rtl" ? 'left' : "right"} radius-sm`}></span>
                         </OptionControl>
                     </div>
                 </>: null}
@@ -121,47 +121,47 @@ export default class TypographySet extends Component {
                 <div className='flexbox gpy-10'>
                     {/*===> Switch Button <===*/}
                     <OptionControl name={`tx-capitalize`} checked={attributes.typography[`tx-capitalize`]} value={"tx-capitalize"} onChange={mainSetter} type='button-checkbox' className='small me-5'>
-                        <span className='btn small square tooltip-bottom outline gray fas fa-font-case radius-sm' data-title={__("Capitalize","pds-blocks")}></span>
+                        <span className='btn small square tooltip-bottom outline gray pxi-format-capitalize radius-sm' data-title={__("Capitalize","pds-blocks")}></span>
                     </OptionControl>
                     {/*===> Switch Button <===*/}
                     <OptionControl name={`tx-uppercase`} checked={attributes.typography[`tx-uppercase`]} value={"tx-uppercase"} onChange={mainSetter} type='button-checkbox' className='small me-5'>
-                        <span className='btn small square tooltip-bottom outline gray fas fa-text radius-sm' data-title={__("Uppercase","pds-blocks")}></span>
+                        <span className='btn small square tooltip-bottom outline gray pxi-format-uppercase radius-sm' data-title={__("Uppercase","pds-blocks")}></span>
                     </OptionControl>
                     {/*===> Switch Button <===*/}
                     <OptionControl name={`tx-underline`} checked={attributes.typography[`tx-underline`]} value={"tx-underline"} onChange={mainSetter} type='button-checkbox' className='small me-5'>
-                        <span className='btn small square tooltip-bottom outline gray fas fa-underline radius-sm' data-title={__("Underline","pds-blocks")}></span>
+                        <span className='btn small square tooltip-bottom outline gray pxi-format-underline radius-sm' data-title={__("Underline","pds-blocks")}></span>
                     </OptionControl>
                     {/*===> Switch Button <===*/}
                     <OptionControl name={`tx-line-through`} checked={attributes.typography[`tx-line-through`]} value={"tx-line-through"} onChange={mainSetter} type='button-checkbox' className='small me-5'>
-                        <span className='btn small square tooltip-bottom outline gray fas fa-strikethrough radius-sm' data-title={__("Strikethrough","pds-blocks")}></span>
+                        <span className='btn small square tooltip-bottom outline gray pxi-format-strikethrough radius-sm' data-title={__("Strikethrough","pds-blocks")}></span>
                     </OptionControl>
                     {/*===> Switch Button <===*/}
                     <OptionControl name={`tx-direction`} checked={attributes.typography[`tx-direction`] === "ltr"} value={"ltr"} onChange={mainSetter} type='button-checkbox' className='small me-5'>
-                        <span className='btn small square tooltip-bottom outline gray fas fa-paragraph radius-sm' data-title={__("LTR","pds-blocks")}></span>
+                        <span className='btn small square tooltip-bottom outline gray pxi-paragraph radius-sm' data-title={__("LTR","pds-blocks")}></span>
                     </OptionControl>
                     {/*===> Switch Button <===*/}
                     <OptionControl name={`tx-direction`} checked={attributes.typography[`tx-direction`] === "rtl"} value={"rtl"} onChange={mainSetter} type='button-checkbox' className='small me-5'>
-                        <span className='btn small square tooltip-bottom outline gray fas fa-paragraph-rtl radius-sm' data-title={__("RTL","pds-blocks")}></span>
+                        <span className='btn small square tooltip-bottom outline gray pxi-format-rtl radius-sm' data-title={__("RTL","pds-blocks")}></span>
                     </OptionControl>
                     {/*===> Switch Button <===*/}
                     <OptionControl name={`tx-nowrap`} checked={attributes.typography[`tx-nowrap`]} value={"tx-nowrap"} onChange={mainSetter} type='button-checkbox' className='small me-5'>
-                        <span className='btn small square tooltip-bottom outline gray fas fa-ellipsis-h radius-sm' data-title={__("Nowrap","pds-blocks")}></span>
+                        <span className='btn small square tooltip-bottom outline gray pxi-more-horizontal radius-sm' data-title={__("Nowrap","pds-blocks")}></span>
                     </OptionControl>
                     {/*===> Switch Button <===*/}
                     <OptionControl name={`bg-clip-text`} checked={attributes.typography[`bg-clip-text`]} value={"bg-clip-text"} onChange={mainSetter} type='button-checkbox' className='small me-5'>
-                        <span className='btn small square tooltip-bottom outline gray fas fa-box-heart radius-sm' data-title={__("Clip Text","pds-blocks")}></span>
+                        <span className='btn small square tooltip-bottom outline gray pxi-swatch radius-sm' data-title={__("Clip Text","pds-blocks")}></span>
                     </OptionControl>
                     {/*===> Switch Button <===*/}
                     {/* <OptionControl name={`colored-word`} checked={attributes.typography[`colored-word`]} value={"colored-word"} onChange={mainSetter} type='button-checkbox' className='small me-5'>
-                        <span className='btn small square tooltip-bottom outline gray fas fa-tint radius-sm' data-title={__("Colored Words","pds-blocks")}></span>
+                        <span className='btn small square tooltip-bottom outline gray pxi-text-color radius-sm' data-title={__("Colored Words","pds-blocks")}></span>
                     </OptionControl> */}
                     {/*===> Switch Button <===*/}
                     {/* <OptionControl name={`gradient-text`} checked={attributes.typography[`gradient-text`]} value={"gradient-text"} onChange={mainSetter} type='button-checkbox' className='small me-5'>
-                        <span className='btn small square tooltip-bottom outline gray fas fa-brush radius-sm' data-title={__("Gradient Words","pds-blocks")}></span>
+                        <span className='btn small square tooltip-bottom outline gray pxi-brush radius-sm' data-title={__("Gradient Words","pds-blocks")}></span>
                     </OptionControl> */}
                     {/*===> Switch Button <===*/}
                     <OptionControl name={`animated-num`} checked={attributes.typography[`animated-num`]} value={"px-counter"} onChange={mainSetter} type='button-checkbox' className='small me-5'>
-                        <span className='btn small square tooltip-bottom outline gray fas fa-sort-numeric-up-alt radius-sm' data-title={__("Animated Number","pds-blocks")}></span>
+                        <span className='btn small square tooltip-bottom outline gray pxi-trending-up radius-sm' data-title={__("Animated Number","pds-blocks")}></span>
                     </OptionControl>
                 </div>
             </>: null}

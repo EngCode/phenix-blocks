@@ -19,11 +19,11 @@ The WordPress plugin half of the **Phenix Design System**: a utility-first CSS f
 | **Block library** | 19 Gutenberg blocks that share one attribute-to-CSS-class renderer. |
 | **Editor controls** | Reusable controls (`src/blocks/px-controls/`): spacing, colours, typography, responsive, animations, effects, flexbox, grid, position, sizes, borders and more. |
 | **Front-end runtime** | A TypeScript library exposed as `window.Phenix` with chainable DOM helpers, components, features and integrations. |
-| **Backend tools** | Creators for custom post types, taxonomies, meta boxes, block patterns, REST endpoints and admin pages, available as PHP helpers and through the Data Manager screen. Also import/export (JSON), post duplication and custom admin columns. |
-| **Optimisation** | `PDS_Optimizer` groups head, script, style, SEO, image and other optimisations behind options. `PDS_Spacing_Collector` turns custom spacing values into flat CSS on `save_post`. |
+| **Backend tools** | Creators for custom post types, taxonomies, meta boxes, block patterns, REST endpoints and admin pages, available as PHP helpers and through the Data Manager screen. Also import/export (JSON) and custom admin columns. |
+| **Optimisation** | `PDS_Optimizer` groups head, script, style, SEO, image and other optimisations behind options. `PDS_Spacing_Collector` turns custom spacing values into flat CSS while blocks render. |
 | **WooCommerce** | Theme support, query/cart/attribute helpers and a separate `woocommerce.js` extension. |
 
-Bundled libraries live in `assets/lib/` (three.js, GSAP, range-slider).
+Bundled libraries live in `assets/lib/` (Splide, masonry, marquee, typewriter, mixitup, range-slider) and load only when a page needs them. The 3D viewer needs a separate 3D add-on.
 
 ---
 
@@ -31,8 +31,8 @@ Bundled libraries live in `assets/lib/` (three.js, GSAP, range-slider).
 
 | | Declared | Notes |
 | --- | --- | --- |
-| WordPress | 6.0+ | Blocks use `apiVersion: 3` (iframe editor), which needs a more recent WordPress than 6.0. Use a current release. See [Known issues](#known-issues). |
-| PHP | 7.4+ | The code uses `str_contains()`, which is PHP 8.0+. Use PHP 8.0 or newer until this is resolved. |
+| WordPress | 7.0+ | Required from 2.0.0-alpha. Blocks use `apiVersion: 3` (iframe editor). |
+| PHP | 8.0+ | Required from 2.0.0-alpha. |
 | Node | 20+ | Only needed to build from source. |
 
 ---
@@ -73,9 +73,10 @@ npm run watch
 | `npm run ext` | Watches the WooCommerce extension | `assets/js/woocommerce.js` |
 | `npm run blocks` | Runs `wp-scripts start` for the blocks | `assets/js/blocks/<slug>/` |
 | `npm run animate` | Watches `src/animations` | `assets/css/animations/*.css` |
-| `npm run build` | One-shot TS, extension, SASS and animations build | same as above, **but no blocks** |
+| `npm run blocks:build` | One-shot block build plus `blocks-manifest.php` | `assets/js/blocks/` |
+| `npm run build` | One-shot build of everything: TS, extension, SASS, animations and blocks | all of the above |
 
-**Heads up:** `npm run build` does not compile blocks yet. For a one-shot block build, run `npx wp-scripts build`.
+`npm run build` runs `build:ts`, `build:ext`, `build:sass`, `build:animate` and `blocks:build`; each can also be run on its own.
 
 Never hand-edit `assets/css/` or `assets/js/`. They are generated. Edit `src/` and rebuild.
 
@@ -118,8 +119,8 @@ Every block shares the same control groups: layout (alignment, dimensions, spaci
 
 ### Front-end runtime (`window.Phenix`)
 
-- **Components:** datatable, dropdown, media, menu, popup, progress, rating, select, tabs, timer, uploader
-- **Features:** animations, collapse, connect, counter, effects, notifications, scroll-spy, sticky, validation, viewport
+- **Components:** dropdown, media, menu, popup, progress, rating, select, tabs, timer, uploader
+- **Features:** animations, collapse, counter, effects, notifications, scroll-spy, sticky, validation, viewport
 - **Integrations:** slider, utilities, WooCommerce, WordPress
 
 `Phenix(selector)` returns a chainable array-like (`addClass`, `on`, `style`, `attr`, `insert` and more). Extension builds reuse the core global instead of bundling a second copy.
@@ -149,13 +150,9 @@ Plugin options are read with `get_option()` and compared strictly (`=== 'on'`).
 
 This project is under active maintenance. These are the known gaps, so you don't have to discover them yourself.
 
-- **Versions disagree:** the plugin header, the version constant and `package.json` don't match yet, and the license headers are inconsistent.
-- **Icon fonts:** the default font in code and the planned default differ, and the icon stylesheet currently loads only on very wide screens (`min-width: 2500px`), which looks like a bug.
-- **Block registration:** dynamic blocks use `api_version => 2` while `block.json` uses `apiVersion: 3`, and some editor script handles are declared in more than one place.
+- **License headers disagree:** the plugin header, `readme.txt`, `package.json` and the `LICENSE` file don't state the same license yet.
+- **Icon fonts:** the default font in code and the planned default differ.
 - **Renderer drift risk:** the JS and PHP renderers must be kept in step by hand.
-- **Build:** `npm run build` does not compile blocks.
-- **PHP compatibility:** PHP 7.4 is advertised, but `str_contains()` requires PHP 8.0+.
-- **Spacing CSS on archives:** custom spacing CSS is only printed on singular views.
 - **Not yet shipped:** Tabs/Accordion/Dropdown blocks, Form Builder, Progress/Timer/Languages/Maps blocks, and a Search Query block.
 
 ---

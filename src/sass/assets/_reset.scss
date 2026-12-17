@@ -9,6 +9,11 @@
  * ===> 08 - Reset Classes
 */
 
+//===> $px-reset-page: page-level rules (html, body, :root, view transitions). $px-reset-classes: the reset helper classes. <===//
+//===> The admin build (pds-phenix-ui.scss) turns both off and nests the element reset under :where(.pds-ui). <===//
+$px-reset-page: true !default;
+$px-reset-classes: true !default;
+
 /*==== Box Resize for All Elements ====*/
 *, *:before, *:after {
     // min-width: 0;
@@ -16,7 +21,12 @@
         box-sizing: border-box;
 }
 
-html,body{ scroll-behavior: smooth }
+//===> Smooth in-page scrolling, only when the user allows motion <===//
+@if $px-reset-page {
+@media (prefers-reduced-motion: no-preference) {
+    html,body{ scroll-behavior: smooth }
+}
+}
 
 /*==== Display Resets ====*/
 summary {display: list-item;}
@@ -172,6 +182,7 @@ input {
     }
 }
 
+@if $px-reset-page {
 /*==== Responsive REM Base ====*/
 :root {
     --current-rem : var(--rem-xs);
@@ -206,6 +217,7 @@ body {
     position: relative;
     background: var(--body-bg);
     color: var(--typography-color);
+}
 }
 
 iframe {
@@ -251,42 +263,9 @@ dl {
     }
 }
 
-/*==== Reset Classes ====*/
-.reset-all  {all: unset;}
-.no-border  {border: 0 none;}
-.reset-list {@extend %reset-list;}
-.reset-block, .reset {@extend %reset-space;}
-[class*="fa-"]::before {vertical-align: middle;}
+@import 'reset-classes'; //===> also used by the admin build (pds-phenix-ui.scss); skipped here when $px-reset-classes is false <===//
 
-.reset-button {
-    height: auto;
-    border: 0 none;
-    text-align: inherit;
-    background-color: transparent;
-}
-
-.reset-input {
-    border: 0 none;
-    background-color: transparent;
-    &:focus {
-        outline: none;
-        border: 0 none;
-    }
-}
-
-.input-inherit {
-    color: inherit;
-    height: inherit;
-    font-size: inherit;
-}
-
-.reset-appearance {
-    -webkit-appearance: none!important;
-       -moz-appearance: none!important;
-            appearance: none!important;
-    &[type=number] {-moz-appearance: textfield!important;-webkit-appearance: textfield!important;appearance: textfield!important;}
-}
-
+@if $px-reset-page {
 /*==== CSS Multi-Page Transition ====*/
 @view-transition {
     navigation: auto;
@@ -295,4 +274,5 @@ dl {
 /*==== Fix Megamenu and Dropdown Before Loading ====*/
 body:not(.wp-admin):not([class*="-editor"]) {
     .pds-megamenu, .px-dropdown-list {display: none;}
+}
 }

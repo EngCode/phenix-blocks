@@ -1,4 +1,7 @@
 document.addEventListener('DOMContentLoaded', ready => {
+    //===> Bind an event to every element matching a selector (window.PdsAdmin comes from admin/scripts.js) <===//
+    const onAll = (selector, event, callback) => document.querySelectorAll(selector).forEach(element => element.addEventListener(event, callback));
+
     //===> Get Options Method <===//
     async function get_options() {
         //===> Connect to the API <===//
@@ -39,14 +42,14 @@ document.addEventListener('DOMContentLoaded', ready => {
     const location_template = (item) => {
         return (`<li class="flexbox divider-b align-center-y ${item.name !== "main-menu" ? 'pdy-5' : 'pdy-10'} pds-15 pde-10 mb-0">
             <!-- Location Title -->
-            <span class="tx-icon fas fa-list col-5 item-title">${item.title}</span>
+            <span class="tx-icon pxi-list col-5 item-title">${item.title}</span>
 
             <!-- Location Name -->
-            <span class="tx-icon fas fa-location col-5 item-name">${item.name}</span>
+            <span class="tx-icon pxi-pin col-5 item-name">${item.name}</span>
 
             <!-- Action Buttons -->
             ${item.name !== "main-menu" ? `<div class="col-auto ms-auto flexbox">
-                <button type="button" class="remove-item btn light tiny square color-danger fas fa-times-circle fs-18" data-target="li"></button>
+                <button type="button" class="remove-item btn light tiny square color-danger pxi-close fs-18" data-target="li"></button>
             </div>` : ""}
         </li>`)
     },
@@ -58,13 +61,13 @@ document.addEventListener('DOMContentLoaded', ready => {
             <span class="col w-max-260 tx-icon dashicons-before dashicons-${type.menu_icon ? type.menu_icon : "category"} col-4 item-label">${type.label}</span>
 
             <!-- Name -->
-            <span class="col w-max-200 tx-icon fas fa-link col-3 item-name">${type.name}</span>
+            <span class="col w-max-200 tx-icon pxi-link col-3 item-name">${type.name}</span>
 
             <!-- Singular -->
-            <span class="col w-max-200 tx-icon fas fa-link col-2 item-singular">${type.singular ? type.singular : type.name}</span>
+            <span class="col w-max-200 tx-icon pxi-link col-2 item-singular">${type.singular ? type.singular : type.name}</span>
 
             <!-- Taxonomies -->
-            <span class="col tx-icon fas fa-link col-2 item-taxonomies">${type.taxonomies?.length > 0 ? type.taxonomies : 'None'}</span>
+            <span class="col tx-icon pxi-link col-2 item-taxonomies">${type.taxonomies?.length > 0 ? type.taxonomies : 'None'}</span>
 
             <!-- Buttons -->
             <div class="col-auto ms-auto flexbox align-center-y">
@@ -73,9 +76,9 @@ document.addEventListener('DOMContentLoaded', ready => {
                     <input type="checkbox" name="item-status" ${type.enable ? 'checked' : null}><span class="switch"></span>
                 </label>
                 <!-- Edit -->
-                <button type="button" class="edit-item me-5 btn bg-transparent tiny square color-primary fas fa-pencil fs-18" data-target="li"></button>
+                <button type="button" class="edit-item me-5 btn bg-transparent tiny square color-primary pxi-pencil fs-18" data-target="li"></button>
                 <!-- Remove -->
-                <button type="button" class="remove-item btn bg-transparent tiny square color-danger fas fa-times-circle fs-18" data-target="li"></button>
+                <button type="button" class="remove-item btn bg-transparent tiny square color-danger pxi-close fs-18" data-target="li"></button>
             </div>
         </li>`);
     },
@@ -84,13 +87,13 @@ document.addEventListener('DOMContentLoaded', ready => {
     taxonomy_template = (taxonomy) => {
         return (`<li class="flexbox divider-b align-center-y pdy-5 pds-15 pde-10 mb-0">
             <!-- Label -->
-            <span class="tx-icon fas fa-boxes col-4 item-label">${taxonomy.label}</span>
+            <span class="tx-icon pxi-stack col-4 item-label">${taxonomy.label}</span>
 
             <!-- Name -->
-            <span class="tx-icon fas fa-link col-3 item-name">${taxonomy.name}</span>
+            <span class="tx-icon pxi-link col-3 item-name">${taxonomy.name}</span>
 
             <!-- Types -->
-            <span class="tx-icon fas fa-link col-2 item-types tx-nowrap">${taxonomy.post_types?.length > 0 ? taxonomy.post_types : 'None'}</span>
+            <span class="tx-icon pxi-link col-2 item-types tx-nowrap">${taxonomy.post_types?.length > 0 ? taxonomy.post_types : 'None'}</span>
 
             <!-- Buttons -->
             <div class="col-auto ms-auto flexbox align-center-y">
@@ -99,31 +102,9 @@ document.addEventListener('DOMContentLoaded', ready => {
                     <input type="checkbox" name="item-status" ${taxonomy.enable ? 'checked' : null}><span class="switch"></span>
                 </label>
                 <!-- Edit -->
-                <button type="button" class="edit-item me-5 btn bg-transparent tiny square color-primary fas fa-pencil fs-18" data-target="li"></button>
+                <button type="button" class="edit-item me-5 btn bg-transparent tiny square color-primary pxi-pencil fs-18" data-target="li"></button>
                 <!-- Remove -->
-                <button type="button" class="remove-item btn bg-transparent tiny square color-danger fas fa-times-circle fs-18" data-target="li"></button>
-            </div>
-        </li>`);
-    },
-
-    //===> Pattern Template <===//
-    pattern_template = (pattern) => {
-        return (`<li class="flexbox divider-b align-center-y pdy-5 pds-15 pde-10 mb-0">
-            <!-- Label -->
-            <span class="tx-icon fas fa-boxes col w-max-260 item-label">${pattern.title}</span>
-
-            <!-- Name -->
-            <span class="tx-icon fas fa-link col w-max-260 item-name">${pattern.name}</span>
-
-            <!-- Categories -->
-            <span class="tx-icon fas fa-link col w-max-260 item-name">${pattern.category}</span>
-
-            <!-- Buttons -->
-            <div class="col-auto ms-auto flexbox align-center-y">
-                <!-- Edit -->
-                <button type="button" class="edit-item me-5 btn bg-transparent tiny square color-primary fas fa-pencil fs-18" data-target="li"></button>
-                <!-- Remove -->
-                <button type="button" class="remove-item btn bg-transparent tiny square color-danger fas fa-times-circle fs-18" data-target="li"></button>
+                <button type="button" class="remove-item btn bg-transparent tiny square color-danger pxi-close fs-18" data-target="li"></button>
             </div>
         </li>`);
     },
@@ -132,37 +113,33 @@ document.addEventListener('DOMContentLoaded', ready => {
     metabox_template = (metabox) => {
         return (`<li class="flexbox divider-b align-center-y pdy-5 pds-15 pde-10 mb-0 flow-nowrap">
             <!-- Label -->
-            <span class="tx-icon fas fa-boxes col-3 tx-nowrap item-label">${metabox.label}</span>
+            <span class="tx-icon pxi-stack col-3 tx-nowrap item-label">${metabox.label}</span>
 
             <!-- Name -->
-            <span class="tx-icon fas fa-link col-3 w-max-200 tx-nowrap item-name">${metabox.name}</span>
+            <span class="tx-icon pxi-link col-3 w-max-200 tx-nowrap item-name">${metabox.name}</span>
             
             <!-- Fields -->
-            <span class="tx-icon fas fa-link w-100 item-name pds-15">${metabox.fields.length}</span>
+            <span class="tx-icon pxi-link w-100 item-name pds-15">${metabox.fields.length}</span>
 
             <!-- Data Type -->
-            <span class="tx-icon fas fa-link w-150 item-name">${metabox.datatype}</span>
+            <span class="tx-icon pxi-link w-150 item-name">${metabox.datatype}</span>
 
             <!-- Data Locations -->
-            <span class="col tx-icon fas fa-link col-3 item-name">${metabox.post_types.length > 0 ? metabox.post_types : metabox.taxonomies}</span>
+            <span class="col tx-icon pxi-link col-3 item-name">${metabox.post_types.length > 0 ? metabox.post_types : metabox.taxonomies}</span>
 
             <!-- Buttons -->
             <div class="col-auto ms-auto flexbox align-center-y">
                 <!-- Edit -->
-                <button type="button" class="edit-item me-5 btn bg-transparent tiny square color-primary fas fa-pencil fs-18" data-target="li"></button>
+                <button type="button" class="edit-item me-5 btn bg-transparent tiny square color-primary pxi-pencil fs-18" data-target="li"></button>
                 <!-- Remove -->
-                <button type="button" class="remove-item btn bg-transparent tiny square color-danger fas fa-times-circle fs-18" data-target="li"></button>
+                <button type="button" class="remove-item btn bg-transparent tiny square color-danger pxi-close fs-18" data-target="li"></button>
             </div>
         </li>`);
     };
 
     //===> Success Notification <===//
     const data_success = (message) => {
-        Phenix(document).notifications({
-            type     : "success",
-            message  : message,
-            position : ["bottom", "end"],
-        });
+        PdsAdmin.notify(message, "success");
     };
 
     //===> Create New Item Method <===//
@@ -174,7 +151,7 @@ document.addEventListener('DOMContentLoaded', ready => {
         form_Controls.forEach(control => {
             //===> Define Data <===//
             let control_name = control.getAttribute('name'),
-                isFormRepeater = Phenix(control).ancestor('.px-form-repeater') || false,
+                isFormRepeater = control.parentElement.closest('.px-form-repeater') || false,
                 control_value = getControlValue(control);
 
             //===> Validate Name as ID <===//
@@ -219,8 +196,7 @@ document.addEventListener('DOMContentLoaded', ready => {
         //===> if the Field is Multiple Select <===//
         if (control.tagName === "SELECT" && control.getAttribute('multiple') !== null) {
             //===> Get and Filter Data <===//
-            let values = Phenix(control).ancestor('.px-select').getAttribute('data-value').split(','),
-                array_val = values.filter(val => val !== "");
+            let array_val = PdsAdmin.selectValues(control);
 
             //===> Set Data <===//
             control_value = array_val;
@@ -233,7 +209,7 @@ document.addEventListener('DOMContentLoaded', ready => {
     //===> Update Controls Method <===//
     update_controls = (FormControls) => FormControls.forEach(control => {
         //===> Define Data <===//
-        let isFormRepeater = Phenix(control).ancestor('.px-form-repeater') || false,
+        let isFormRepeater = control.parentElement.closest('.px-form-repeater') || false,
             control_name = control.getAttribute('name'),
             control_tag  = control.tagName,
             control_data = dataItem[control_name],
@@ -243,7 +219,7 @@ document.addEventListener('DOMContentLoaded', ready => {
         if (isFormRepeater) {
             //===> Get Data <===//
             let repeaterKey = isFormRepeater.getAttribute('data-fields-key'),
-                repeaterRow = Phenix(control).ancestor(`.px-form-repeater-fields`).getAttribute('data-item-key'),
+                repeaterRow = control.closest(`.px-form-repeater-fields`).getAttribute('data-item-key'),
                 real_name   = control_name.replace(`${repeaterKey}`, '').replace(`[${repeaterRow}]`, '').replace('[', '').replace(']', '');
             //===> Correct Data <===//
             control_data = dataItem[repeaterKey][parseInt(repeaterRow)][real_name];
@@ -254,20 +230,20 @@ document.addEventListener('DOMContentLoaded', ready => {
             //===> Select Controls <===//
             if (control_tag === 'SELECT') {
                 //===> Define Data <===//
-                let pds_select = Phenix(control).ancestor('.px-select'),
-                    data_value = typeof(control_data) === 'string' ? control_data.split(' ') : control_data;
+                let data_value = typeof(control_data) === 'string' ? control_data.split(' ') : control_data;
 
-                //===> Select the Options <===//
+                //===> Select the Options (attribute for the Phenix select, property for the native one) <===//
                 control.querySelectorAll('option').forEach(option => {
-                    //===> Check for Value <===//
-                    if (option.value.length > 0) data_value.forEach(val => option.value === val ? option.setAttribute('selected', true) : null);
+                    const isSelected = option.value.length > 0 && data_value.includes(option.value);
+                    if (isSelected) { option.setAttribute('selected', true); option.selected = true; }
+                    else if (!control.multiple) option.removeAttribute('selected');
                 });
 
-                //===> Set the Value <===//
-                control.value = control_data;
-                
-                //===> Update PDS : Select <===//
-                if (pds_select) Phenix(control).rebuildSelect();
+                //===> Single select: set the value (a multiple select keeps the options selected above) <===//
+                if (!control.multiple) control.value = control_data;
+
+                //===> Redraw the Phenix select <===//
+                PdsAdmin.refreshSelect(control);
             }
             //===> Textarea Controls <===//
             else if (control_tag === 'TEXTAREA') {
@@ -298,19 +274,11 @@ document.addEventListener('DOMContentLoaded', ready => {
     
             //===> Reset Value <===//
             if (control_tag === 'SELECT') {
-                //===> Check for PDS <===//
-                let pds_select = Phenix(control).ancestor('.px-select');
-    
                 //===> Unselect the Options <===//
-                control.querySelectorAll('option[selected]').forEach(option => option.removeAttribute('selected'));
-    
-                //===> Reset Value <===//
-                if (pds_select) {
-                    control.value = "";
-                    pds_select.setAttribute('data-value', "");
-                    control.dispatchEvent(new Event('update'));
-                } else control.value = "";
-            } 
+                control.querySelectorAll('option').forEach(option => { option.removeAttribute('selected'); option.selected = false; });
+                if (!control.multiple) control.value = "";
+                PdsAdmin.refreshSelect(control);
+            }
     
             //===> Textarea Controls <===//
             else if (control_tag === 'TEXTAREA') {
@@ -375,7 +343,7 @@ document.addEventListener('DOMContentLoaded', ready => {
                     dataList?.querySelectorAll(':scope > li:not(.list-head)').forEach(item => item.remove());
 
                     //===> Create Page <===//
-                    dataPages[currentPage].forEach(item => Phenix(dataList).insert('append', template(item)));
+                    dataPages[currentPage].forEach(item => dataList.insertAdjacentHTML('beforeend', template(item)));
                 }
     
                 //===> Get Previous Page <===//
@@ -387,7 +355,7 @@ document.addEventListener('DOMContentLoaded', ready => {
                     //===> Clear Current Page <===//
                     dataList?.querySelectorAll(':scope > li:not(.list-head)').forEach(item => item.remove());
                     //===> Create Page <===//
-                    dataPages[currentPage].forEach(item => Phenix(dataList).insert('append', template(item)));
+                    dataPages[currentPage].forEach(item => dataList.insertAdjacentHTML('beforeend', template(item)));
                 }
 
                 //===> Update Pagination Info <===//
@@ -405,7 +373,7 @@ document.addEventListener('DOMContentLoaded', ready => {
             dataList?.querySelectorAll(':scope > li:not(.list-head)').forEach(item => item.remove());
 
             //===> Create First Page <===//
-            dataPages[currentPage].forEach(item => Phenix(dataList).insert('append', template(item)));
+            dataPages[currentPage].forEach(item => dataList.insertAdjacentHTML('beforeend', template(item)));
 
             //===> Activate Next Page Button <===//
             dataList.parentNode.querySelector('.next-btn')?.addEventListener('click', paginationButton);
@@ -414,26 +382,23 @@ document.addEventListener('DOMContentLoaded', ready => {
             dataList.parentNode.querySelector('.prev-btn')?.addEventListener('click', paginationButton);
 
             //===> Activate Edit Method <===//
-            Phenix(`${list} .edit-item`).on('click', event => edit_item(event.target));
+            onAll(`${list} .edit-item`, 'click', event => edit_item(event.target));
             //===> Activate Remove Method <===//
-            Phenix(`${list} .remove-item`).on('click', event => remove_item(event.target));
+            onAll(`${list} .remove-item`, 'click', event => remove_item(event.target));
             //===> Activate Toggle Method <===//
-            Phenix(`${list} input[name="item-status"]`).on('change', event => toggle_item(event.target));
+            onAll(`${list} input[name="item-status"]`, 'change', event => toggle_item(event.target));
         }).then(response => {}).catch(error => {error.message});
     },
 
     //===> Add Items Method <===//
     add_item = (trigger) => {
         //===> define Elements and Data <===//
-        let data_form = Phenix(trigger).ancestor(".collection-form"),
+        let data_form = trigger.parentElement.closest(".collection-form"),
             data_type = data_form.getAttribute('data-type'),
             form_Controls = data_form.querySelectorAll("input, select, textarea");
 
-        //===> Validate Form <===//
-        Phenix(...form_Controls).validation();
-
-        //===> Check for Errors <===//
-        if (!data_form.querySelector('.error')) {
+        //===> Validate Form (native constraint checks, invalid controls get .error) <===//
+        if (PdsAdmin.validate(form_Controls)) {
             //===> Create New Item <===//
             let new_item = createNewItem(form_Controls);
 
@@ -466,7 +431,6 @@ document.addEventListener('DOMContentLoaded', ready => {
                         //===> Get the Correct Template <===//
                         let correct_template = location_template;
                         if (current[data_type] === "pds_taxonomies") correct_template = taxonomy_template;
-                        else if (current[data_type] === "block_patterns") correct_template = pattern_template;
                         else if (current[data_type] === "pds_metabox") correct_template = metabox_template;
                         else if (current[data_type] === "pds_types") correct_template = type_template;
                         
@@ -474,7 +438,7 @@ document.addEventListener('DOMContentLoaded', ready => {
                         update_list(current[data_type], `.${data_type}_list`, correct_template);
 
                         //===> Close the Form <===//
-                        Phenix('.px-modal.active').fadeOut(500).removeClass('active');
+                        PdsAdmin.modal.close();
                         //===> Refresh <===//
                         setTimeout(()=>window.location.reload(), 500);
                     } else if (new_item['enable']) {
@@ -488,9 +452,9 @@ document.addEventListener('DOMContentLoaded', ready => {
     //===> Remove Item Method <===//
     remove_item = (trigger) => {
         //===> Define Elements <===//
-        let menu_item = Phenix(trigger).ancestor('li'),
+        let menu_item = trigger.parentElement.closest('li'),
             item_stats = menu_item.querySelector(`[name="item-status"]`)?.checked || false,
-            item_name = Phenix(trigger).ancestor('li').querySelector('.item-name')?.textContent;
+            item_name = trigger.parentElement.closest('li').querySelector('.item-name')?.textContent;
 
         //===> Set Loading Mode <===//
         menu_item.classList.add('px-loading-inline');
@@ -498,7 +462,7 @@ document.addEventListener('DOMContentLoaded', ready => {
         //===> Get Data from Rest-API <===//
         get_options().then(options => {
             //===> Define Data <===//
-            let data_type = Phenix(menu_item).ancestor('ul').getAttribute('data-type'),
+            let data_type = menu_item.parentElement.closest('ul').getAttribute('data-type'),
                 current = options;
 
             //===> Find the item and Excluded from the new List <===//
@@ -511,7 +475,6 @@ document.addEventListener('DOMContentLoaded', ready => {
                 //===> Get the Correct Template <===//
                 let correct_template = location_template;
                 if (current[data_type] === "pds_taxonomies") correct_template = taxonomy_template;
-                else if (current[data_type] === "block_patterns") correct_template = pattern_template;
                 else if (current[data_type] === "pds_metabox") correct_template = metabox_template;
                 else if (current[data_type] === "pds_types") correct_template = type_template;
 
@@ -551,9 +514,9 @@ document.addEventListener('DOMContentLoaded', ready => {
     toggle_item = (trigger) => {
         //===> Define Elements <===//
         let item_stats = trigger.checked,
-            menu_item = Phenix(trigger).ancestor('li'),
-            dataType = Phenix(menu_item).ancestor('ul').getAttribute('data-type'),
-            item_name = Phenix(trigger).ancestor('li').querySelector('.item-name')?.textContent;
+            menu_item = trigger.parentElement.closest('li'),
+            dataType = menu_item.parentElement.closest('ul').getAttribute('data-type'),
+            item_name = trigger.parentElement.closest('li').querySelector('.item-name')?.textContent;
 
         //===> Set Loading Mode <===//
         menu_item.classList.add('px-loading-inline');
@@ -577,16 +540,16 @@ document.addEventListener('DOMContentLoaded', ready => {
     //===> Edit Item Method <===//
     edit_item = (trigger) => {
         //===> Define Elements <===//
-        let menu_item = Phenix(trigger).ancestor('li'),
-            dataType  = Phenix(menu_item).ancestor('ul').getAttribute('data-type'),
-            data_form = Phenix(`#${dataType}_form`),
-            item_name = Phenix(trigger).ancestor('li').querySelector('.item-name')?.textContent;
+        let menu_item = trigger.parentElement.closest('li'),
+            dataType  = menu_item.parentElement.closest('ul').getAttribute('data-type'),
+            data_form = document.getElementById(`${dataType}_form`),
+            item_name = trigger.parentElement.closest('li').querySelector('.item-name')?.textContent;
 
         //===> Define Data and Get Controls <===//
-        let FormControls = data_form[0].querySelectorAll('input, select, textarea');
+        let FormControls = data_form.querySelectorAll('input, select, textarea');
 
         //===> Reset Controls <===//
-        reset_controls(FormControls, data_form[0]);
+        reset_controls(FormControls, data_form);
 
         //===> Get Data from Rest-API <===//
         get_options().then(options => {
@@ -600,7 +563,7 @@ document.addEventListener('DOMContentLoaded', ready => {
                 //===> Get the Fields List <===//
                 let fields = dataItem.fields;
                 //===> Get the First Row of the Repeater <===//
-                let fields_row = Phenix('[data-fields-key="fields"] [data-item-key="0"]')[0];
+                let fields_row = document.querySelector('[data-fields-key="fields"] [data-item-key="0"]');
 
                 //===> Clone the Row as much as Fields <===//
                 fields.forEach((field, index) => {
@@ -630,13 +593,13 @@ document.addEventListener('DOMContentLoaded', ready => {
             //===> Check for Data Item <===//
             if (dataItem) {
                 //====> Re-Select Controls <====//
-                FormControls = data_form[0].querySelectorAll('input, select, textarea');
+                FormControls = data_form.querySelectorAll('input, select, textarea');
 
                 //====> Update Controls Values <===//
                 update_controls(FormControls);
 
                 //===> Show the Form <===//
-                data_form.addClass('active').removeClass('hidden').fadeIn(500, 0, 'flex');
+                PdsAdmin.modal.open(data_form);
             }
         });
     };
@@ -645,17 +608,16 @@ document.addEventListener('DOMContentLoaded', ready => {
     update_list("pds_types", ".pds_types_list", type_template);
     update_list("menu_locations", ".menu_locations_list", location_template);
     update_list("pds_taxonomies", ".pds_taxonomies_list", taxonomy_template);
-    update_list("block_patterns", ".block_patterns_list", pattern_template);
     update_list("pds_metabox", ".pds_metabox_list", metabox_template);
 
     //===> Add Item Trigger <===//
-    Phenix('.collection-form .add-item').on('click', event => add_item(event.target));
+    onAll('.collection-form .add-item', 'click', event => add_item(event.target));
 
     //===> Reset Data Trigger <===//
-    Phenix('.pds-reset-data').on('click', event => reset_item(event.target));
+    onAll('.pds-reset-data', 'click', event => reset_item(event.target));
 
     //===> Data Exporter <===//
-    Phenix('.pds-data-exporter').on('click', event => {
+    onAll('.pds-data-exporter', 'click', event => {
         //===> ...Default... <===//
         event.preventDefault();
         let dataTarget = event.target.getAttribute('data-target');
@@ -678,7 +640,7 @@ document.addEventListener('DOMContentLoaded', ready => {
     });
 
     //===> Data Importer <===//
-    Phenix('.pds-data-importer').on('change', event => {
+    onAll('.pds-data-importer', 'change', event => {
         //===> Get the File <===//
         let file = event.target.files[0],
             dataTarget = event.target.getAttribute('data-target');
@@ -714,7 +676,7 @@ document.addEventListener('DOMContentLoaded', ready => {
     });
 
     //===> Export PDS Options <===//
-    Phenix('#export-pds-data-btn').on('click', event => {
+    onAll('#export-pds-data-btn', 'click', event => {
         //===> ...Default... <===//
         event.preventDefault();
 
@@ -736,7 +698,7 @@ document.addEventListener('DOMContentLoaded', ready => {
     });
 
     //===> Import PDS Options <===//
-    Phenix('#import-pds-data-uploader').on('change', event => {
+    onAll('#import-pds-data-uploader', 'change', event => {
         //===> Get the File <===//
         let file = event.target.files[0];
 
@@ -807,7 +769,7 @@ document.addEventListener('DOMContentLoaded', ready => {
     }
     
     //===> Posts Uploader <===//
-    Phenix('#import-posts-uploader').on('change', event => {
+    onAll('#import-posts-uploader', 'change', event => {
         //===> Get the File <===//
         let file = event.target.files[0];
 
@@ -867,9 +829,9 @@ document.addEventListener('DOMContentLoaded', ready => {
     }
 
     //===> Posts Uploader <===//
-    Phenix('#pds-posts-remover').on('click', event => {
+    onAll('#pds-posts-remover', 'click', event => {
         //===> Get the Post Type and the Mode <===//
-        const wrapper = Phenix(event.target).ancestor(".posts-remover-wrapper"),
+        const wrapper = event.target.parentElement.closest(".posts-remover-wrapper"),
               post_type = wrapper.querySelector("[name='post_type']").value,
               permanent = !!wrapper.querySelector("[name='pds_remove_permanently']")?.checked;
         if (!post_type) return;
@@ -924,9 +886,9 @@ document.addEventListener('DOMContentLoaded', ready => {
         return result;
     }
 
-    Phenix('#pds-posts-exporter').on('click', event => {
+    onAll('#pds-posts-exporter', 'click', event => {
         //===> Get the Post Type <===//
-        const exporter_wrapper = Phenix(event.target).ancestor(".posts-exporter-wrapper");
+        const exporter_wrapper = event.target.parentElement.closest(".posts-exporter-wrapper");
         const post_type = exporter_wrapper.querySelector("[name='post_type']").value;
         const metaboxes = exporter_wrapper.querySelector("[name='metaboxes']")?.value;
         

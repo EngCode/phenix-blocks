@@ -8,9 +8,9 @@
  * workflow attaches (pds-blocks-<version>.zip), not GitHub's source zipball.
  *
  * Channels: stable releases only, or also pre-releases (alpha, beta, rc) when "Include pre-releases" is on.
- * Only releases of the installed major version are offered (1.x stays on 1.x, never 2.x).
+ * Only releases of the installed major version are offered (2.x stays on 2.x).
  *
- * @since Phenix Blocks 1.5.9
+ * @since Phenix Blocks 2.0.0
  */
 
 if (!defined('ABSPATH')) : die('You are not allowed to call this page directly.'); endif;
@@ -27,6 +27,11 @@ if (!class_exists('PDS_Updater')) :
          * @return string
          */
         public static function basename() { return plugin_basename(PDS_BLOCKS_PATH . 'pds-blocks.php'); }
+        /**
+         * The installed plugin folder name
+         * @since Phenix Blocks 1.0
+         * @return string
+        */
         public static function slug() { return dirname(self::basename()); }
 
         /**

@@ -12,14 +12,6 @@
         <?php
             echo pds_toggle_controls(array(
                 array(
-                    "name"  => 'pds_cdn',
-                    "title" => 'Phenix CDN',
-                ),
-                array(
-                    "name"  => 'pds_admin_style',
-                    "title" => 'Admin UI Style',
-                ),
-                array(
                     "name"  => 'jquery_remove',
                     "title" => 'Remove jQuery',
                 ),
@@ -33,7 +25,7 @@
                 ),
                 array(
                     "name"  => 'pds_remove_layout_support',
-                    "title" => __('Remove Core Layout Styles', 'pds-blocks'),
+                    "title" => 'Remove Core Layout Styles',
                     "value" => PDS_Optimizer::is_on('pds_remove_layout_support'),
                 ),
                 array(
@@ -103,7 +95,7 @@
                 ),
             ));
             if (current_user_can('update_plugins')) {
-                echo '<p class="fs-12 color-gray mt-5">' . esc_html__('Updates come from the plugin\'s GitHub releases (1.x only).', 'pds-blocks') . ' <a href="' . esc_url(wp_nonce_url(admin_url('admin-post.php?action=pds_check_updates'), 'pds_check_updates')) . '">' . esc_html__('Check for updates now', 'pds-blocks') . '</a></p>';
+                echo '<p class="fs-12 color-gray mt-5">' . esc_html__('Updates come from the plugin\'s GitHub releases.', 'pds-blocks') . ' <a href="' . esc_url(wp_nonce_url(admin_url('admin-post.php?action=pds_check_updates'), 'pds_check_updates')) . '">' . esc_html__('Check for updates now', 'pds-blocks') . '</a></p>';
             }
         ?>
     </div>
@@ -256,60 +248,33 @@
 </div>
 <!-- // Grid -->
 
-<!-- Scripts -->
+<!-- Scripts: loading screen live preview (plain JS; PxWpUploader comes from admin/scripts.js) -->
 <script defer>
-    document.addEventListener('DOMContentLoaded', ready => {
-        //====> Phenix Uploader <====//
-        Phenix('.px-custom-uploader .uploader-btn').on("click", PxWpUploader);
+    document.addEventListener('DOMContentLoaded', () => {
+        const preview = document.querySelector('.loading-preview'),
+              on = (selector, event, callback) => document.querySelector(selector)?.addEventListener(event, callback);
+        if (!preview) return;
 
-        //===> Loading Live Preview <===//
-        Phenix('#pds_loading_type').on("change", isChanged => {
-            //===> Get the Value <===//
-            let value = isChanged.target.value;
+        //====> Image Uploader <====//
+        document.querySelectorAll('.px-custom-uploader .uploader-btn').forEach(button => button.addEventListener('click', PxWpUploader));
 
-            //===> Check if the Value is "image" <===//
-            if(value == "image") {
-                //===> Show the Image Controls <===//
-                Phenix(".loading-preview .loading-image").removeClass("hidden");
-                Phenix(".loading-preview .loading-code, #pds_loading_code").addClass("hidden");
-            } else {
-                //===> Show the Code Controls <===//
-                Phenix(".loading-preview .loading-image").addClass("hidden");
-                Phenix(".loading-preview .loading-code, #pds_loading_code").removeClass("hidden");
-            }
+        //===> Type: image or custom code <===//
+        on('#pds_loading_type', 'change', event => {
+            const isImage = event.target.value === 'image';
+            preview.querySelector('.loading-image')?.classList.toggle('hidden', !isImage);
+            preview.querySelector('.loading-code')?.classList.toggle('hidden', isImage);
+            document.querySelector('#pds_loading_code')?.classList.toggle('hidden', isImage);
         });
 
-        Phenix('#pds_loading_text').on("change", isChanged => {
-            //===> Get the Value <===//
-            let value = isChanged.target.value;
-            //===> Change the Preview <===//
-            document.querySelector(".loading-preview .loading-text").innerHTML = value;
+        //===> Text, code and background <===//
+        on('#pds_loading_text', 'change', event => preview.querySelector('.loading-text').textContent = event.target.value);
+        on('#pds_loading_code textarea', 'change', event => preview.querySelector('.loading-code').innerHTML = event.target.value);
+        on('#pds_loading_background input', 'change', event => {
+            preview.style.background = event.target.value;
+            document.querySelector('#pds_loading_background .btn').style.background = event.target.value;
         });
 
-        Phenix('#pds_loading_code textarea').on("change", isChanged => {
-            //===> Get the Value <===//
-            let value = isChanged.target.value;
-            //===> Change the Preview <===//
-            document.querySelector(".loading-preview .loading-code").innerHTML = value;
-        });
-
-        Phenix('#pds_loading_background input').on("change", isChanged => {
-            //===> Get the Value <===//
-            let value = isChanged.target.value;
-            //===> Change the Preview <===//
-            document.querySelector(".loading-preview").style.background = value;
-            document.querySelector("#pds_loading_background .btn").style.background = value;
-        });
-
-        Phenix('#pds_loading_showText').on("change", isChanged => {
-            //===> Get the Value <===//
-            let checked = isChanged.target.checked;
-            //===> Change the Preview <===//
-            if (checked === false) {
-                document.querySelector(".loading-preview .loading-text").classList.add("hidden");
-            } else {
-                document.querySelector(".loading-preview .loading-text").classList.remove("hidden");
-            }
-        });
+        //===> Show or hide the text <===//
+        on('#pds_loading_showText', 'change', event => preview.querySelector('.loading-text').classList.toggle('hidden', !event.target.checked));
     });
 </script>

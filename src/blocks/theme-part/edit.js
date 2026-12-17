@@ -3,8 +3,9 @@ import {__} from '@wordpress/i18n';
 import apiFetch from '@wordpress/api-fetch';
 import { useEffect } from '@wordpress/element';
 import ServerSideRender from '@wordpress/server-side-render';
-import {PanelBody, ToolbarGroup} from '@wordpress/components';
-import {BlockControls, InspectorControls, useBlockProps} from '@wordpress/block-editor';
+import {PanelBody, Button} from '@wordpress/components';
+import {useDispatch} from '@wordpress/data';
+import {InspectorControls, useBlockProps, store as blockEditorStore} from '@wordpress/block-editor';
 
 //====> Preview Image <====//
 import PreviewImage from './preview.jpg';
@@ -12,9 +13,13 @@ import PreviewImage from './preview.jpg';
 //====> Phenix Components <====//
 import TemplateMeta from '../px-controls/sets/template-meta';
 import SelectFromData from '../px-controls/select-data';
+import SectionBar from '../px-controls/section-bar';
+import {POST_PARTS, postPartBlocks} from './post-parts';
 
 //====> Edit Mode <====//
-export default function Edit({ attributes, setAttributes }) {
+export default function Edit({ attributes, setAttributes, clientId }) {
+    const {replaceBlocks} = useDispatch(blockEditorStore);
+    const postPart = POST_PARTS[attributes.part_name];
     //====> Attributes Renderers <====//
     const PhenixBlocks = window.PhenixBlocks;
 
@@ -62,25 +67,19 @@ export default function Edit({ attributes, setAttributes }) {
 
     //===> Render <===//
     return (<>
-        {/*====> Settings Toolbar <====*/}
-        <BlockControls>
-            <ToolbarGroup key={`${uniqueKey}-toolbar`} label={__("Quick Settings", "pds-blocks")}>
-                {/*===> Select Control <===*/}
-                <div className='inline-block inline-select tooltip' style={{width: 175}} data-title={__("Template Name", "pds-blocks")}>
-                    <SelectFromData key={`${uniqueKey}-part_name-toolbar`} placeholder={__("Template Name", "pds-blocks")} name="part_name" options="template-parts" value={attributes.part_name} valueSetter={set_value} />
-                </div>
-            </ToolbarGroup>
-        </BlockControls>
-        {/* //====> Controls Layout <====// */}
+        {/*====> Controls Layout: the template part and its own options (PB-500). The block has no toolbar options. <====*/}
         <InspectorControls key={`${uniqueKey}-inspector`}>
-            {/*===> Widget Panel <===*/}
-            <PanelBody title={__("General Setting", "pds-blocks")} initialOpen={true}>
-                {/*=== Template Name ===*/}
-                <SelectFromData key={`${uniqueKey}-part_name`} label={__("Template Name", "pds-blocks")} placeholder={__("Template Name", "pds-blocks")} name="part_name" options="template-parts" value={attributes.part_name} valueSetter={set_value} className="mb-15" />
-                {/*=== Template Custom Options ===*/}
+            <SectionBar label={__("Theme Part Options", "pds-blocks")} />
+            <PanelBody className="pds-ui" title={__("Theme Part", "pds-blocks")} initialOpen={true}>
+                <SelectFromData key={`${uniqueKey}-part_name`} label={__("Template Part", "pds-blocks")} placeholder={__("Template Part", "pds-blocks")} name="part_name" options="template-parts" value={attributes.part_name} valueSetter={set_value} className="mb-15" />
+                {/*===> The template part's own options (from its meta) <===*/}
                 <TemplateMeta key={`${uniqueKey}-template_meta`} attributes={attributes} mainSetter={set_meta_options} />
             </PanelBody>
-            {/*===> End Widgets Panels <===*/}
+            {/*===> post/info, post/tags, post/thumbnail: the same part as Phenix blocks with dynamic values (PB-520) <===*/}
+            {postPart ? <PanelBody className="pds-ui" title={__("Edit as Blocks", "pds-blocks")} initialOpen={true}>
+                <p className='fs-13 color-gray mb-10'>{__("This part is also available as Phenix blocks bound to the post's fields, which you can style in the editor. The theme's file is not changed.", "pds-blocks")}</p>
+                <Button variant="secondary" onClick={() => replaceBlocks(clientId, postPartBlocks(attributes.part_name))}>{__("Replace with ", "pds-blocks") + postPart.title}</Button>
+            </PanelBody> : null}
         </InspectorControls>
 
         {/* //====> Edit Layout <====// */}

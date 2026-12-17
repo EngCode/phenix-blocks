@@ -27,12 +27,12 @@ const MediaUploader = ({ label, value, size, type, setValue, className }) => {
                         {size === 'small' ?
                             <div className='flexbox align-center-y align-between pd-5 border-solid border-1 border-alpha-15 radius-sm'>
                                 {!type || type === 'image' ? smallImage(value || smallPlaceholder) : smallImage(smallPlaceholder)}
-                                <span key="change-media" className="btn square primary tiny radius-sm fs-12 fas fa-upload"></span>
+                                <span key="change-media" className="btn square primary tiny radius-sm fs-12 pxi-upload"></span>
                             </div>
                             :
                             <div className='flexbox align-center-y align-between'>
                                 {!type || type === 'image' ? largeImage(value || largePlaceholder) : largeImage(largePlaceholder)}
-                                <span key="change-media" className="btn fluid primary small radius-sm radius-bottom fs-13 fas fa-camera btn-icon">Select File</span>
+                                <span key="change-media" className="btn fluid primary small radius-sm radius-bottom fs-13 pxi-capture-photo btn-icon">Select File</span>
                             </div>
                         }
                     </div>

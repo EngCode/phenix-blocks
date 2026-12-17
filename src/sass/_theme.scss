@@ -9,9 +9,12 @@
 ===================================*/
 
 /*==== Design Options ====*/
-:root {
+//===> $px-root / $px-root-props let the admin build (pds-phenix-ui.scss) reuse these variables at zero specificity without the root property <===//
+$px-root: ':root' !default;
+$px-root-props: true !default;
+@at-root #{$px-root} {
     /*==== Global ====*/
-    interpolate-size: allow-keywords;
+    @if $px-root-props { interpolate-size: allow-keywords; }
     /*==== Global ====*/
     --body-bg : #f6f6f6;
     --icons-font: "Font Awesome 5";

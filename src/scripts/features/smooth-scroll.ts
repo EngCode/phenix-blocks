@@ -1,84 +1,49 @@
 /**======> Reference By Comment <======
  * ===> 01 - Phenix Object
- * ===> 02 - Smoth-Scroll
- * ===> 03 - Sticky Elements
- * ===> 04 - Scroll-Spy
+ * ===> 02 - Smooth-Scroll (thin wrapper over native smooth scrolling)
 */
 
 /*====> Phenix Object <====*/
 import Phenix, { PhenixElements } from "..";
 
 /*====> Smooth-Scroll <====*/
+//===> Adding Method to Elements <===//
+//===> Smooth scrolling itself comes from CSS (html { scroll-behavior: smooth } when motion is allowed).
+//===> This method only adds the offset/into/delay options for links and keeps the public API.
 PhenixElements.prototype.smothScroll = function (options?:{
     target?:string,   //===> Target to Scroll to
     offset?:number,   //===> Decrease Target Position By [number]
     into?:number,     //===> Increase Target Position By [number]
-    duration?:number, //===> Scroll Animation Duration
+    duration?:number, //===> Kept for compatibility; the browser decides the duration
     delay?:number,    //===> Delay Before Scroll
 }) {
-    //====> Loop Through Phenix Elements <====//
     this.on('click', event => {
-        //====> Prevent Default Click Behavior <====//
+        //====> Element Data <====//
+        const element:HTMLElement = event.currentTarget || event.target,
+              link = element.getAttribute('href')?.length > 1 ? element.getAttribute('href') : element.getAttribute('data-target') || options?.target || '',
+              isSelector = /^[.\[]/.test(link), //===> data-target can be a CSS selector like ".section"
+              url = isSelector ? null : new URL(link, window.location.href),
+              samePage = url && url.origin === window.location.origin && url.pathname === window.location.pathname,
+              selector = samePage && url.hash.length > 1 ? url.hash : '',
+              target:HTMLElement = isSelector ? document.querySelector(link) : selector ? document.getElementById(decodeURIComponent(selector.slice(1))) : null;
+
+        //====> Not an in-page target: let the browser handle the click <====//
+        if (!target) return;
         event.preventDefault();
 
-        //====> Element Data <====//
-        let element:HTMLElement = event.target,
-            target:HTMLElement  = document.querySelector(element.getAttribute('href')?.length > 1 ? element.getAttribute('href') : element.getAttribute('data-target') ? element.getAttribute('data-target') : options.target ? options?.target : 'div:first-of-type'),
-            start:number  = null,
-            into:number   = parseInt(element.getAttribute('data-into')) || options?.into || 0,
-            offset:number = parseInt(element.getAttribute('data-offset')) || options?.offset || 0,
-            viewPos:number  = Math.round(window.pageYOffset || window.scrollY),
-            duration:number = parseInt(element.getAttribute('data-duration')) || options?.duration || 700,
-            delay:number = parseInt(element.getAttribute('data-delay')) || options?.delay || 0,
-            posTest = target?.getBoundingClientRect(),
-            position:number = posTest ? Math.round(posTest?.top) : 0,
-            numCheck = (n) => {return 1/(n*0)===1/0},
-            //====> Animations Timing Function <====//
-            timeFunc:any  = (time, current, target, duration) => {
-                //===> Time / Duration / 2 <===//
-                time /= duration / 2;
-                //===> if Time Ends <===//
-                if (time < 1) return target / 2 * time * time + current;
-                //===> Otherwise <===//
-                else {
-                    time--;
-                    return -target / 2 * (time * (time - 2) - 1) + current;
-                }
-            };
+        const into   = parseInt(element.getAttribute('data-into')) || options?.into || 0,
+              offset = parseInt(element.getAttribute('data-offset')) || options?.offset || 0,
+              delay  = parseInt(element.getAttribute('data-delay')) || options?.delay || 0,
+              reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-        //====> Offset Calc <====//
-        if (into && into > 0) position = position + into;
-        if (offset && offset > 0) position = position - offset;
-        
-        //====> Scroll Animation <====//
-        function activator(currentTime) {
-            //====> Update Start Time <====//
-            if (start === null) start = currentTime;
+        //====> Scroll, then update the URL hash without jumping <====//
+        const scroll = () => {
+            const top = target.getBoundingClientRect().top + window.scrollY + into - offset;
+            window.scrollTo({top, behavior: reduce ? 'auto' : 'smooth'});
+            if (selector) history.pushState(null, '', selector);
+        };
 
-            //====> Update Time <====//
-            let timeElapsed = currentTime - start,
-                scrollAnimate = timeFunc(timeElapsed, viewPos, position, duration);
-
-            //====> Start Scrolling <====//
-            window.scrollTo(0, scrollAnimate);
-
-            //====> not the End ? get the next frame <====//
-            if (timeElapsed < duration) requestAnimationFrame(activator);
-
-            //====> the End ? Update View Position <====//
-            else {
-                viewPos = Math.round(window.pageYOffset);
-                //===> Hash URL Update <===//
-                let loc:any = window;
-                loc.location.href = element.getAttribute('href') || element.getAttribute('data-target') || options?.target;
-            }
-        }
-
-        //====> Activate Scrolling <====//
-        if(delay > 0) {
-            //====> Delay Scroll <====//
-            setTimeout(() => requestAnimationFrame(activator), delay);
-        } else requestAnimationFrame(activator);
+        delay > 0 ? setTimeout(scroll, delay) : scroll();
     });
 
     //====> Return Phenix Elements <====//

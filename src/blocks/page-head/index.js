@@ -8,6 +8,7 @@
 //===> Block Data <===//
 import Edit from './edit';
 import metadata from './block.json';
+import pageHeadBlocks from './convert';
 
 //===> WordPress Modules <===//
 import { registerBlockType } from '@wordpress/blocks';
@@ -21,5 +22,8 @@ registerBlockType(metadata.name, {
 
     /**===> @see ./edit.js <===*/
     edit  : Edit,
-    save  : () => null
+    save  : () => null,
+
+    /**===> To Phenix Blocks: a Group with the Page Title and a Breadcrumb (PB-529) <===*/
+    transforms: {to: [{type: 'block', blocks: ['phenix/group'], transform: (attributes) => pageHeadBlocks(attributes)}]},
 });

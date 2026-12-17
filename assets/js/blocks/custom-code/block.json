@@ -31,6 +31,10 @@
       "type": "string",
       "default": ""
     },
+    "print_in": {
+      "type": "string",
+      "default": ""
+    },
     "code_preview": {
       "type": "boolean",
       "default": false
@@ -46,5 +50,5 @@
     }
   },
   "textdomain": "pds-blocks",
-  "editorScript": "custom-code"
+  "editorScript": "file:./index.js"
 }

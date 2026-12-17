@@ -11,6 +11,7 @@ import metadata from './block.json';
 
 //===> WordPress Modules <===//
 import { registerBlockType } from '@wordpress/blocks';
+import {POST_PARTS, postPartBlocks, registerPostPartVariations} from './post-parts';
 
 //===> Register Block <===//
 registerBlockType(metadata.name, {
@@ -21,5 +22,17 @@ registerBlockType(metadata.name, {
 
     /**===> @see ./edit.js <===*/
     edit  : Edit,
-    save  : () => null
+    save  : () => null,
+
+    /**===> post/info, post/tags, post/thumbnail to Phenix blocks (PB-520), from the block switcher <===*/
+    transforms: {to: Object.entries(POST_PARTS).map(([part, {title, blocks}]) => ({
+        type: 'block',
+        blocks: [blocks[0][0]],
+        isMatch: (attributes) => attributes.part_name === part,
+        transform: () => postPartBlocks(part),
+        __experimentalLabel: title,
+    }))},
 });
+
+//===> Inserter: the post parts as Group variations <===//
+registerPostPartVariations();

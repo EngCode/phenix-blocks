@@ -8,12 +8,9 @@
 /*==== Tables CSS ====*/
 .table,.wp-block-table table {
     /*==== Options ====*/
-    --table-background : inherit;
-    --table-head-bg    : inherit;
     --table-striped    : #f4f4f4;
     --table-border     : 1px solid rgba(0,0,0, 0.1);
     --table-padding    : #{REM(15)};
-    --table-radius     : #{REM(5)};
 
     /*==== Baseline ====*/
     width: 100%;

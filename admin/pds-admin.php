@@ -97,6 +97,7 @@
             array('countries_list', 'pds-data-collection', true),
             array('theme_templates', 'pds-data-collection', true),
             array('templates_meta', 'pds-data-collection', true),
+            array('pds_parts_meta', 'pds-data-collection', true),
             array('pds_custom_pallete', 'pds-data-collection', true),
     
             //===> General Settings <===//

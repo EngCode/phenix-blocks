@@ -12,7 +12,6 @@ import {Component} from '@wordpress/element';
 import PhenixInput from '../input';
 import PhenixSelect from '../select';
 import OptionControl from '../switch';
-import PhenixNumber from "../number";
 
 
 //===> Component <===//
@@ -27,17 +26,30 @@ export default class TemplateMeta extends Component {
         const metaFeatures = attributes['template_meta']['features'];
         const TemplateOptionsSet = [];
 
-        //===> Loop throgh the Options <===//
+        //===> Loop throgh the Options: text and number inputs, select and switch (PB-545: options added in Data Manager → Theme Parts) <===//
         if(metaOptions) Object.keys(metaOptions).map((key) => {
-            //===> Get the Option Type <===//
-            const optionType = metaOptions[key]['type'];
-            //===> Get Default Value <===//
-            const defaultValue = metaOptions[key]['value'] || '';
-            
-            //===> for Input Type <===//
-            if (optionType === "text") {
+            //===> Option Data: type, default value and label (the key when the option has none) <===//
+            const option       = metaOptions[key] || {},
+                  optionType   = option['type'] || 'text',
+                  defaultValue = option['value'] ?? '',
+                  label        = option['label'] || key.replace(/[-_]/g, ' '),
+                  current      = attributes['part_options'][key],
+                  value        = (current === undefined || current === null || current === '') ? defaultValue : current;
+
+            //===> Select <===//
+            if (optionType === "select") {
+                TemplateOptionsSet.push(<div key={key} className="mb-15"><PhenixSelect name={key} label={label} value={value} onChange={mainSetter} options={(option['choices'] || []).map(choice => ({label: choice.label || choice.value, value: choice.value}))} /></div>);
+            }
+            //===> Switch <===//
+            else if (optionType === "switch") {
+                TemplateOptionsSet.push(<OptionControl key={key} name={key} value="boolean" checked={value === true || value === 'true'} onChange={mainSetter} type="switch-checkbox" className="small mb-15">
+                    <span className="fs-13">{label}</span>
+                </OptionControl>);
+            }
+            //===> Text and Number Inputs <===//
+            else if (optionType === "text" || optionType === "number") {
                 TemplateOptionsSet.push(
-                    <PhenixInput key={key} name={key} label={key.replace('-', ' ')} value={attributes['part_options'][key] || defaultValue} onChange={mainSetter} className="mb-15" />
+                    <PhenixInput key={key} name={key} label={label} value={value} onChange={mainSetter} className="mb-15" />
                 );
             }
         });

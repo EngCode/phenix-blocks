@@ -363,7 +363,21 @@
     }
 
     //===> Theme Part Options (PB-545): a read-only table under each part <===//
-    .pds-parts-list .pds-dm-row {flex-direction: column; align-items: stretch;}
+    .pds-parts-rows {display: flex; flex-direction: column; gap: var(--pds-space-3); margin: 0 0 var(--pds-space-3);}
+    .pds-parts-option {
+        padding: var(--pds-space-3);
+        background: var(--pds-color-surface-alt);
+        border-radius: var(--pds-radius-lg);
+        .pds-dm-label {display: block; margin-block-end: var(--pds-space-1);}
+    }
+    .pds-parts-option-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+        gap: var(--pds-space-3);
+        align-items: end;
+        .pds-parts-switch {align-self: center;}
+    }
+    .pds-parts-choices {display: block; margin-block-start: var(--pds-space-3);}
     .pds-parts-options {
         width: 100%;
         margin-block-start: var(--pds-space-3);
@@ -417,6 +431,7 @@
     //===> Small Screens: rows stack <===//
     @media (max-width: 782px) {
         .pds-fb-layout, .pds-fb-grid {grid-template-columns: minmax(0, 1fr);}
+        .pds-parts-option-grid {grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);}
         .pds-fb-aside {position: static; order: -1;}
         .pds-dm-toolbar {flex-wrap: wrap;}
         .pds-dm-row-main {flex-wrap: wrap;}

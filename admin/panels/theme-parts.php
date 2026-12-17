@@ -1,8 +1,29 @@
 <?php
     if (!defined('ABSPATH')) : die('You are not allowed to call this page directly.'); endif;
 
-    //===> Theme Part and Card Options (PB-545): read from the theme's template-parts JSON files, shown read-only <===//
-    $pds_parts_meta = (array) get_option('templates_meta', array());
+    //===> Theme Part Options (PB-545): the theme's JSON options (read-only) and the options added here, for every part <===//
+    $pds_json_meta = function_exists('pds_templates_meta_files') ? pds_templates_meta_files() : array();
+    $pds_site_meta = (array) get_option('pds_parts_meta', array());
+
+    //===> Part Names: the theme's parts (folder/file, as the Theme Part block names them), then any name with options <===//
+    $pds_part_names = array();
+    foreach ((array) get_option('theme_parts', array()) as $pds_key => $pds_value) {
+        if (is_string($pds_value)) $pds_part_names[] = str_replace('.php', '', $pds_value);
+        else if (is_array($pds_value)) foreach ($pds_value as $pds_sub) if (is_string($pds_sub)) $pds_part_names[] = $pds_key.'/'.str_replace('.php', '', $pds_sub);
+    }
+    $pds_part_names = array_values(array_unique(array_merge($pds_part_names, array_keys($pds_json_meta), array_keys($pds_site_meta))));
+    sort($pds_part_names);
+
+    //===> Data for admin/parts-options.js <===//
+    $pds_parts_data = array();
+    foreach ($pds_part_names as $pds_name) {
+        $pds_json = (array) ($pds_json_meta[$pds_name] ?? array());
+        $pds_parts_data[$pds_name] = array(
+            'theme'    => is_array($pds_json['options'] ?? null) ? $pds_json['options'] : (object) array(),
+            'features' => is_array($pds_json['features'] ?? null) ? $pds_json['features'] : array(),
+            'site'     => (object) (function_exists('pds_parts_meta_clean') ? pds_parts_meta_clean(((array) ($pds_site_meta[$pds_name] ?? array()))['options'] ?? array()) : array()),
+        );
+    }
 ?>
 <!-- Head -->
 <div class="pds-dm-head">
@@ -10,59 +31,33 @@
         <h3 class="fs-16 mb-5 weight-medium"><?php echo esc_html__('Theme Part Options', 'pds-blocks'); ?></h3>
         <p class="fs-13 mb-0 color-gray"><?php
             /* translators: %s: the template-parts folder */
-            printf(esc_html__('Options of the Theme Part and Card blocks, read from the JSON file next to each part in the theme\'s %s folder (name, options, features). Edit them in that file; this list updates when the Data Manager opens.', 'pds-blocks'), '<code>template-parts</code>');
+            printf(esc_html__('Options of the Theme Part and Card blocks. The theme declares its own in a JSON file next to the part in its %s folder; add more here, to any part, without a JSON file. Options added here complete the theme\'s and never replace them.', 'pds-blocks'), '<code>template-parts</code>');
         ?></p>
+    </div>
+    <div class="pds-dm-toolbar">
+        <input type="search" class="pds-parts-search form-control small radius-sm fs-13" placeholder="<?php echo esc_attr__('Search', 'pds-blocks'); ?>" aria-label="<?php echo esc_attr__('Search theme parts', 'pds-blocks'); ?>" />
     </div>
 </div>
 
-<?php if (empty($pds_parts_meta)) : ?>
-    <!-- Empty State -->
-    <p class="pds-dm-empty"><?php echo esc_html__('The active theme has no template-parts JSON files.', 'pds-blocks'); ?></p>
+<?php if (empty($pds_part_names)) : ?>
+    <p class="pds-dm-empty"><?php echo esc_html__('The active theme has no template parts.', 'pds-blocks'); ?></p>
 <?php else : ?>
-    <!-- Parts List -->
-    <ul class="reset-list pds-dm-list pds-parts-list">
-        <?php foreach ($pds_parts_meta as $pds_part_name => $pds_part) :
-            $pds_part     = (array) $pds_part;
-            $pds_options  = is_array($pds_part['options'] ?? null) ? $pds_part['options'] : array();
-            $pds_features = is_array($pds_part['features'] ?? null) ? $pds_part['features'] : array();
-        ?>
-        <li class="pds-dm-row">
-            <div class="pds-dm-row-main">
-                <span class="pds-dm-icon pxi-box" aria-hidden="true"></span>
-                <div class="pds-dm-title">
-                    <strong class="item-label"><?php echo esc_html($pds_part_name); ?></strong>
-                    <code class="item-name">template-parts/<?php echo esc_html($pds_part_name); ?>.json</code>
-                </div>
-                <div class="pds-dm-meta">
-                    <span class="pds-dm-chip is-count"><?php echo esc_html(sprintf(_n('%d option', '%d options', count($pds_options), 'pds-blocks'), count($pds_options))); ?></span>
-                    <?php foreach ($pds_features as $pds_feature) : if (!is_scalar($pds_feature)) continue; ?>
-                        <span class="pds-dm-chip"><?php echo esc_html($pds_feature); ?></span>
-                    <?php endforeach; ?>
-                </div>
-            </div>
-            <?php if ($pds_options) : ?>
-            <!-- Options Table -->
-            <table class="pds-parts-options">
-                <thead><tr>
-                    <th scope="col"><?php echo esc_html__('Option', 'pds-blocks'); ?></th>
-                    <th scope="col"><?php echo esc_html__('Type', 'pds-blocks'); ?></th>
-                    <th scope="col"><?php echo esc_html__('Default', 'pds-blocks'); ?></th>
-                </tr></thead>
-                <tbody>
-                <?php foreach ($pds_options as $pds_key => $pds_option) :
-                    $pds_option = is_array($pds_option) ? $pds_option : array('value' => $pds_option);
-                    $pds_value  = $pds_option['value'] ?? '';
-                ?>
-                    <tr>
-                        <td><code><?php echo esc_html($pds_key); ?></code></td>
-                        <td><?php echo esc_html(is_scalar($pds_option['type'] ?? null) ? $pds_option['type'] : 'text'); ?></td>
-                        <td class="pds-parts-value"><?php echo esc_html(is_scalar($pds_value) ? (string) $pds_value : wp_json_encode($pds_value)); ?></td>
-                    </tr>
-                <?php endforeach; ?>
-                </tbody>
-            </table>
-            <?php endif; ?>
-        </li>
-        <?php endforeach; ?>
-    </ul>
+    <!-- Parts List: rendered by admin/parts-options.js -->
+    <ul class="reset-list pds-dm-list pds-parts-list"></ul>
+    <script type="application/json" id="pds-parts-data"><?php echo wp_json_encode((object) $pds_parts_data); ?></script>
 <?php endif; ?>
+
+<!-- Part Options Form -->
+<div class="px-modal hidden align-center" id="pds_parts_form" role="dialog" aria-modal="true" aria-labelledby="pds_parts_form_title">
+    <div class="modal-content pds-dm-form is-wide bg-white radius-md">
+        <div class="pds-dm-form-head">
+            <h4 id="pds_parts_form_title" class="fs-15 mb-0 weight-medium"><?php echo esc_html__('Part Options', 'pds-blocks'); ?></h4>
+            <button type="button" class="modal-close pxi-close btn small square bg-transparent" aria-label="<?php echo esc_attr__('Close', 'pds-blocks'); ?>"></button>
+        </div>
+        <div class="pds-dm-form-body pds-parts-form-body"></div>
+        <div class="pds-dm-form-foot">
+            <button type="button" class="modal-close btn small light radius-sm"><?php echo esc_html__('Cancel', 'pds-blocks'); ?></button>
+            <button type="button" class="pds-parts-save btn small primary radius-sm"><?php echo esc_html__('Save', 'pds-blocks'); ?></button>
+        </div>
+    </div>
+</div>

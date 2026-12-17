@@ -64,7 +64,16 @@ A part declares its options in a JSON file next to it in the theme's `template-p
 }
 ```
 
-**Data Manager → Theme Parts** lists every part with options: its options, their type and default value, and its features. The list is read-only: edit the JSON file.
+**Data Manager → Theme Parts** lists every template part of the theme. **Options** on a part shows the theme's options (read-only: edit them in the JSON file) and lets you add more, saved in the site (`pds_parts_meta`), also for parts that have no JSON file. Each added option has a key, a label, a type and a default:
+
+| Type | In the Theme Part sidebar | Value the part gets |
+|---|---|---|
+| Text | a text field | the text |
+| Number | a text field | the number as text |
+| Select | a select with the choices (one per line: `value` or `value : label`) | the chosen value |
+| Switch | a switch (on or off by default) | `true` or `false` |
+
+Added options complete the theme's: an option with a key the theme already declares is refused. The part reads every option from `$args['part_options']`. The sidebar also shows a JSON option's `label` when the file has one.
 - No toolbar options.
 
 ## Output

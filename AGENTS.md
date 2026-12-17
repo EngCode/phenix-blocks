@@ -110,6 +110,7 @@ Before saying a change is done (details in `wiki/Testing.md`):
 - [ ] `npm run docs:check`.
 - [ ] `npm run test:blocks` (with `npm run test:server` running) after a change to a block's `save()`, its attributes or the JS renderer.
 - [ ] Test in the block editor (the canvas is an iframe), on the front end, and in RTL for layout, spacing or icons. Test with WooCommerce active for `inc/woo-*`.
+- [ ] Run the checks on the current WordPress only. Don't run WordPress 6.x checks (6.8, 6.9): the maintainer dropped them on 2026-12-17, they cost time without finding real problems.
 - [ ] Render real content before and after a renderer or dynamic-block change, and compare.
 - [ ] No generated file edited by hand.
 - [ ] Update the Axiom task with what changed, the commits and how it was verified.
@@ -144,7 +145,7 @@ Finished work is in `changelog.md` and `info-private/history.md`.
 
 ### Gotchas
 
-- **1.x updater and WordPress versions.** The 1.6.0 updater does not pass the new release's minimum WordPress version, so 1.x sites on older WordPress are offered new releases anyway. Keep 1.x releases working on WordPress 6.8 and test them there (`--wp=6.8` on the Playground CLI).
+- **1.x updater and WordPress versions.** The 1.6.0 updater does not pass the new release's minimum WordPress version, so 1.x sites on older WordPress are offered new releases anyway. Keep 1.x code working on WordPress 6.8 (no 7.0-only APIs without a fallback), but don't run 6.x test servers (maintainer, 2026-12-17).
 - **Saved menus.** Dynamic Menu Custom Items (and menus copied with Edit the Items Here) are saved in the page; changes to the WordPress menu show only after Refresh from Menu and a save. Open/close still uses the Phenix menu script (PB-534 moves it to the Interactivity API).
 
 - **3D viewer.** The Media Element 3D viewer needs a `three-utils.js` from a 3D add-on (`pds_three_utils_url` filter). Without it, the viewer does nothing.

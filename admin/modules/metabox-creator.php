@@ -26,8 +26,18 @@ if (!function_exists('pds_metabox_create')) :
             $options = array();
             if (!isset($metabox["options"])) return $options;
 
-            //===> Static options array <===//
-            if (is_array($metabox["options"]) || is_object($metabox["options"])) return (array) $metabox["options"];
+            //===> Static Options: rows of value and label (the builder, PB-545), or an older value => label array <===//
+            if (is_array($metabox["options"]) || is_object($metabox["options"])) {
+                foreach ((array) $metabox["options"] as $key => $row) {
+                    $row = is_object($row) ? (array) $row : $row;
+                    if (is_array($row) && isset($row["value"])) {
+                        $options[(string) $row["value"]] = (isset($row["label"]) && $row["label"] !== '') ? $row["label"] : $row["value"];
+                    } else if (is_scalar($row)) {
+                        $options[$key] = $row;
+                    }
+                }
+                return $options;
+            }
 
             //===> Dynamic options from post types <===//
             if (is_string($metabox["options"]) && strpos($metabox["options"], 'post_type:') === 0) {
@@ -79,12 +89,22 @@ if (!function_exists('pds_metabox_create')) :
                 $current_value;
                 $metabox = (array) $metabox;
 
-                //===> Get Current Value <===//
+                //===> Get Current Value: the field's default until a value is saved <===//
                 if ($term && isset($term->term_id)) {
+                    $has_value     = metadata_exists('term', $term->term_id, $metabox["name"]);
                     $current_value = get_term_meta($term->term_id, $metabox["name"], true);
                 } else {
-                    $current_value = get_post_meta(get_the_ID(), $metabox["name"], true);
+                    $has_value     = get_the_ID() && metadata_exists('post', get_the_ID(), $metabox["name"]);
+                    $current_value = $has_value ? get_post_meta(get_the_ID(), $metabox["name"], true) : '';
                 }
+                if (!$has_value && isset($metabox["default"]) && $metabox["default"] !== '') $current_value = $metabox["default"];
+
+                //===> Builder Settings (PB-545): help text, placeholder, required and width <===//
+                $is_required = !empty($metabox["required"]);
+                $placeholder = isset($metabox["placeholder"]) && $metabox["placeholder"] !== '' ? ' placeholder="'.esc_attr($metabox["placeholder"]).'"' : '';
+                $required    = $is_required ? ' required aria-required="true"' : '';
+                $help_html   = !empty($metabox["help"]) ? '<p class="pds-field-help">'.esc_html($metabox["help"]).'</p>' : '';
+                $width_class = array('half' => ' is-half', 'third' => ' is-third')[$metabox["width"] ?? ''] ?? '';
 
                 //===> Type Check Points <===//
                 $type_checkpoints = array(
@@ -98,7 +118,7 @@ if (!function_exists('pds_metabox_create')) :
                 );
 
                 //===> Create Field Label <===//
-                $label_html = '<label class="fs-14 mb-5">' . esc_html($metabox["label"]) . '</label>';
+                $label_html = '<label class="fs-14 mb-5">' . esc_html($metabox["label"]) . ($is_required ? ' <span class="pds-field-required" aria-hidden="true">*</span>' : '') . '</label>';
                 $input_classes = "form-control radius-sm fs-13 mb-20 tx-nowrap";
                 $textarea_classes = "form-control radius-sm fs-13 mb-20";
                 $field_html = '';
@@ -106,7 +126,7 @@ if (!function_exists('pds_metabox_create')) :
                 //===> for Textarea Type <===//
                 if ($type_checkpoints["isTextarea"]) {
                     $field_html = $label_html;
-                    $field_html .= '<textarea name="'.esc_attr($metabox["name"]).'" class="'.$textarea_classes.'">'.esc_textarea((string) $current_value).'</textarea>';
+                    $field_html .= '<textarea name="'.esc_attr($metabox["name"]).'" class="'.$textarea_classes.'"'.$placeholder.$required.'>'.esc_textarea((string) $current_value).'</textarea>';
                 }
 
                 //===> for Media Uploader Type <===//
@@ -227,7 +247,7 @@ if (!function_exists('pds_metabox_create')) :
                     $selected_values = $is_multiple ? array_map('strval', (array) ($current_value ?: array())) : array();
 
                     $field_html = $label_html;
-                    $field_html .= '<select name="'.esc_attr($metabox["name"]).($is_multiple ? '[]" multiple="multiple' : '').'" class="'.$input_classes.'">';
+                    $field_html .= '<select name="'.esc_attr($metabox["name"]).($is_multiple ? '[]" multiple="multiple' : '').'" class="'.$input_classes.'"'.$required.'>';
 
                     //===> Generate select options <===//
                     foreach (pds_metabox_field_options($metabox) as $option_value => $option_label) {
@@ -248,7 +268,7 @@ if (!function_exists('pds_metabox_create')) :
                     foreach ($options as $option_value => $option_label) {
                         if ($option_value === '') continue;
                         $checked = ((string) $current_value === (string) $option_value) ? 'checked' : '';
-                        $field_html .= '<label class="pds-choice"><input type="radio" name="'.esc_attr($metabox["name"]).'" value="'.esc_attr($option_value).'" '.$checked.' /> <span>'.esc_html($option_label).'</span></label>';
+                        $field_html .= '<label class="pds-choice"><input type="radio" name="'.esc_attr($metabox["name"]).'" value="'.esc_attr($option_value).'" '.$checked.$required.' /> <span>'.esc_html($option_label).'</span></label>';
                     }
                     $field_html .= '</div>';
                 }
@@ -284,11 +304,11 @@ if (!function_exists('pds_metabox_create')) :
                 //===> for Input Field Type <===//
                 else {
                     $field_html = $label_html;
-                    $field_html .= '<input type="'.esc_attr($metabox["type"]).'" name="'.esc_attr($metabox["name"]).'" value="'.esc_attr(is_scalar($current_value) ? (string) $current_value : '').'" class="'.$input_classes.'" />';
+                    $field_html .= '<input type="'.esc_attr($metabox["type"]).'" name="'.esc_attr($metabox["name"]).'" value="'.esc_attr(is_scalar($current_value) ? (string) $current_value : '').'" class="'.$input_classes.'"'.$placeholder.$required.' />';
                 }
 
                 //===> Return Final HTML <===//
-                $output .= '<div class="col col-12 '.esc_attr($metabox["type"]).'-field">'.$field_html.'</div>';
+                $output .= '<div class="col col-12 '.esc_attr($metabox["type"]).'-field'.$width_class.'">'.$field_html.$help_html.'</div>';
             }
 
             //===> .pds-ui.pds-fields: styled by pds-admin.css, so admin screens need no Phenix CSS <===//
@@ -328,8 +348,13 @@ if (!function_exists('pds_metabox_create')) :
     function pds_metabox_create ($metaboxes) {
         //===> for Each Metabox as Group <===//
         foreach($metaboxes as $metabox_group) {
-            //===> Check for Data <===//
+            //===> Check for Data: switched-off groups and groups without fields are skipped <===//
             $metabox_group = (array) $metabox_group;
+            if (isset($metabox_group["enable"]) && !filter_var($metabox_group["enable"], FILTER_VALIDATE_BOOLEAN)) continue;
+            if (empty($metabox_group["name"]) || empty($metabox_group["fields"])) continue;
+            $metabox_group["datatype"]   = (array) ($metabox_group["datatype"] ?? array("post_types"));
+            $metabox_group["post_types"] = (array) ($metabox_group["post_types"] ?? array());
+            $metabox_group["taxonomies"] = (array) ($metabox_group["taxonomies"] ?? array());
 
             //===> Register Post Types Metaboxes <===//
             if (in_array("post_types", $metabox_group["datatype"])) {
@@ -402,7 +427,9 @@ if (!function_exists('pds_metabox_create')) :
                         }
                         //===> Unchecked switch / checkbox, no radio or multi-select choice <===//
                         elseif (pds_metabox_clears_when_empty($metabox["type"] ?? "")) {
-                            delete_post_meta($post_id, $metabox["name"]);
+                            //===> A field with a default keeps an empty value, or the default would come back <===//
+                            if (isset($metabox["default"]) && $metabox["default"] !== '') update_post_meta($post_id, $metabox["name"], '');
+                            else delete_post_meta($post_id, $metabox["name"]);
                         }
                     }
                 });
@@ -478,8 +505,9 @@ if (!function_exists('pds_metabox_create')) :
                                 if (isset($_POST[$metabox["name"]])) {
                                     update_term_meta($term_id, $metabox["name"], pds_metabox_clean_value($metabox["type"] ?? "text", $_POST[$metabox["name"]]));
                                 } else if (pds_metabox_clears_when_empty($metabox["type"] ?? "")) {
-                                    //===> Unchecked switch / checkbox, no radio or multi-select choice <===//
-                                    delete_term_meta($term_id, $metabox["name"]);
+                                    //===> Unchecked switch / checkbox, no radio or multi-select choice (a field with a default keeps an empty value) <===//
+                                    if (isset($metabox["default"]) && $metabox["default"] !== '') update_term_meta($term_id, $metabox["name"], '');
+                                    else delete_term_meta($term_id, $metabox["name"]);
                                 }
                             }
                         }
@@ -535,8 +563,9 @@ if (!function_exists('pds_metabox_create')) :
                                 if (isset($_POST[$metabox["name"]])) {
                                     update_term_meta($term_id, $metabox["name"], pds_metabox_clean_value($metabox["type"] ?? "text", $_POST[$metabox["name"]]));
                                 } else if (pds_metabox_clears_when_empty($metabox["type"] ?? "")) {
-                                    //===> Unchecked switch / checkbox, no radio or multi-select choice <===//
-                                    delete_term_meta($term_id, $metabox["name"]);
+                                    //===> Unchecked switch / checkbox, no radio or multi-select choice (a field with a default keeps an empty value) <===//
+                                    if (isset($metabox["default"]) && $metabox["default"] !== '') update_term_meta($term_id, $metabox["name"], '');
+                                    else delete_term_meta($term_id, $metabox["name"]);
                                 }
                             }
                         }

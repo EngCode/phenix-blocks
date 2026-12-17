@@ -438,7 +438,9 @@ if (!function_exists('pds_admin_style') && is_admin()) :
         //===> Data Manager <===//
         $screen = get_current_screen();
         if ($screen && str_contains($screen->id, 'pds-data-collection')) {
-            wp_enqueue_script('phenix-data-collection', $url.'admin/data-collection.js', array('phenix-admin-pages-script', 'wp-i18n'), $version, true);
+            wp_enqueue_script('pds-field-builder', $url.'admin/field-builder.js', array('phenix-admin-pages-script', 'wp-i18n'), $version, true);
+            wp_set_script_translations('pds-field-builder', 'pds-blocks');
+            wp_enqueue_script('phenix-data-collection', $url.'admin/data-collection.js', array('phenix-admin-pages-script', 'wp-i18n', 'pds-field-builder'), $version, true);
             wp_set_script_translations('phenix-data-collection', 'pds-blocks');
         }
     }

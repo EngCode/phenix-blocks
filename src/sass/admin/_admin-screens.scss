@@ -220,6 +220,7 @@
     .pds-dm-form {
         max-width: 640px;
         &.is-wide {max-width: 760px;}
+        &.is-full {width: calc(100vw - 48px); max-width: 1240px;}
     }
     .pds-dm-form-head, .pds-dm-form-foot {
         position: sticky;
@@ -250,6 +251,110 @@
             color: var(--pds-color-muted);
             border-block-end: 1px solid var(--pds-color-border);
         }
+    }
+
+    //===> Custom Fields Builder (PB-545): fields list and group settings side by side <===//
+    .pds-fb-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 300px;
+        gap: var(--pds-space-6);
+        align-items: start;
+    }
+    .pds-fb-aside {
+        position: sticky;
+        inset-block-start: 0;
+        .pds-dm-section {padding: var(--pds-space-4); border: 1px solid var(--pds-color-border); border-radius: var(--pds-radius-lg);}
+        //===> The legend floats so it sits inside the bordered box, not on its border <===//
+        .pds-dm-section > legend {float: inline-start; width: 100%; padding: 0; margin-block-end: var(--pds-space-3);}
+        .pds-dm-section > legend + * {clear: both;}
+        .pds-dm-label {display: block; margin-block: var(--pds-space-3) var(--pds-space-1);}
+        .pds-dm-label:first-of-type {margin-block-start: 0;}
+        .pds-dm-switches {margin-block-start: var(--pds-space-3);}
+    }
+    .pds-fb-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--pds-space-3);
+        margin-block-end: var(--pds-space-3);
+    }
+    .pds-fb-title {display: flex; align-items: center; gap: var(--pds-space-2); margin: 0; font-size: var(--pds-font-size-lg, 15px); font-weight: 600;}
+    .pds-fb-list {display: flex; flex-direction: column; gap: var(--pds-space-2); margin: 0;}
+    .pds-fb-empty {
+        margin: 0;
+        padding: var(--pds-space-6);
+        text-align: center;
+        color: var(--pds-color-muted);
+        border: 1px dashed var(--pds-color-border);
+        border-radius: var(--pds-radius-lg);
+        &[hidden] {display: none;}
+    }
+    .pds-fb-field {
+        background: var(--pds-color-surface);
+        border: 1px solid var(--pds-color-border);
+        border-radius: var(--pds-radius-lg);
+        transition: border-color .15s ease, box-shadow .15s ease;
+        &.is-open {border-color: var(--pds-color-primary); box-shadow: 0 0 0 1px var(--pds-color-primary);}
+        &.is-dragging {opacity: .5;}
+        &.is-drop-target {box-shadow: 0 -3px 0 0 var(--pds-color-primary);}
+    }
+    .pds-fb-row {
+        display: flex;
+        align-items: center;
+        gap: var(--pds-space-2);
+        padding: var(--pds-space-2) var(--pds-space-3);
+    }
+    .pds-fb-handle {flex: 0 0 auto; color: var(--pds-color-muted); cursor: grab;}
+    .pds-fb-toggle {
+        display: flex;
+        flex: 1 1 auto;
+        align-items: baseline;
+        gap: var(--pds-space-2);
+        min-width: 0;
+        padding: var(--pds-space-1) 0;
+        text-align: start;
+        color: inherit;
+        background: none;
+        border: 0;
+        cursor: pointer;
+        &:focus-visible {outline: 2px solid var(--pds-color-primary); outline-offset: 2px; border-radius: 2px;}
+    }
+    .pds-fb-name {overflow: hidden; font-weight: 600; text-overflow: ellipsis; white-space: nowrap;}
+    .pds-fb-key {font-size: var(--pds-font-size-xs); color: var(--pds-color-muted); background: none;}
+    .pds-dm-chip.is-required {color: var(--pds-color-danger, #d63638);}
+    .pds-fb-actions {display: flex; flex: 0 0 auto; gap: 2px; .btn[disabled] {opacity: .3;}}
+    .pds-fb-body {
+        padding: var(--pds-space-4);
+        border-block-start: 1px solid var(--pds-color-border);
+        > * + * {margin-block-start: var(--pds-space-4);}
+    }
+    .pds-fb-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--pds-space-3) var(--pds-space-4);
+        .is-wide {grid-column: 1 / -1;}
+    }
+    .pds-fb-control {display: block; .pds-dm-label {display: block; margin-block-end: var(--pds-space-1);}}
+    .pds-fb-options {
+        margin: 0;
+        padding: var(--pds-space-3) var(--pds-space-4);
+        background: var(--pds-color-surface-alt);
+        border: 0;
+        border-radius: var(--pds-radius-lg);
+        > legend {display: block; width: 100%; padding: 0; margin-block-end: var(--pds-space-2);}
+        > .btn {margin-block-start: var(--pds-space-2);}
+        .pds-dm-help {margin-block: var(--pds-space-2) 0;}
+    }
+    .pds-fb-source, .pds-fb-post-types {display: flex; flex-wrap: wrap; gap: var(--pds-space-2) var(--pds-space-4); margin-block-end: var(--pds-space-2);}
+    .pds-fb-source label, .pds-fb-post-types label {display: inline-flex; align-items: center; gap: var(--pds-space-1); font-size: var(--pds-font-size);}
+    .pds-fb-source input, .pds-fb-post-types input {appearance: auto; width: 16px; height: 16px; margin: 0; accent-color: var(--pds-color-primary); &::before {display: none;}}
+    .pds-fb-option-rows {display: flex; flex-direction: column; gap: var(--pds-space-2); margin: 0;}
+    .pds-fb-option {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+        gap: var(--pds-space-2);
+        align-items: center;
+        &.is-sub {grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 140px auto;}
     }
 
     //===> Collapsed Form Sections (details): options most items keep at their defaults <===//
@@ -292,6 +397,9 @@
 
     //===> Small Screens: rows stack <===//
     @media (max-width: 782px) {
+        .pds-fb-layout, .pds-fb-grid {grid-template-columns: minmax(0, 1fr);}
+        .pds-fb-aside {position: static; order: -1;}
+        .pds-fb-option.is-sub {grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);}
         .pds-dm-toolbar {flex-wrap: wrap;}
         .pds-dm-row-main {flex-wrap: wrap;}
         .pds-dm-title {flex: 1 1 calc(100% - 44px);}

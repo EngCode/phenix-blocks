@@ -74,7 +74,7 @@ document.addEventListener('DOMContentLoaded', ready => {
             meta    : item => `<span class="pds-dm-chip is-count">${esc(asList(item.fields).length)} ${esc(__('fields', 'pds-blocks'))}</span>` + chips(asList(item.post_types).length ? item.post_types : item.taxonomies, __('No location', 'pds-blocks')),
             quick   : [['label', __('Group Title', 'pds-blocks')]],
             toggles : [],
-            status  : false,
+            status  : true,
         },
     };
 
@@ -108,7 +108,7 @@ document.addEventListener('DOMContentLoaded', ready => {
                 </div>
                 <div class="pds-dm-meta">${row.meta(item)}</div>
                 ${row.status ? `<label class="small option-control pds-dm-status" data-type="switch" title="${esc(__('Enabled', 'pds-blocks'))}">
-                    <input type="checkbox" name="item-status" aria-label="${esc(__('Enabled', 'pds-blocks'))}: ${label}" ${item.enable ? 'checked' : ''} /><span class="switch"></span>
+                    <input type="checkbox" name="item-status" aria-label="${esc(__('Enabled', 'pds-blocks'))}: ${label}" ${(type === 'pds_metabox' ? item.enable !== false : item.enable) ? 'checked' : ''} /><span class="switch"></span>
                 </label>` : ''}
                 <div class="pds-dm-actions">
                     <button type="button" class="quick-item btn tiny light radius-sm" aria-expanded="false">${esc(__('Quick Edit', 'pds-blocks'))}</button>
@@ -427,6 +427,9 @@ document.addEventListener('DOMContentLoaded', ready => {
         });
     };
 
+    //===> Form Controls: the named controls, without the icon search and the fields builder (it keeps its own state) <===//
+    const form_controls = (form) => [...form.querySelectorAll('input:not(.pds-icon-picker-search), select, textarea')].filter(control => !control.closest('[data-field-builder]'));
+
     //===> Row Data: its list type, name and item <===//
     const row_data = (trigger) => {
         const row  = trigger.closest('li[data-name]'),
@@ -440,12 +443,21 @@ document.addEventListener('DOMContentLoaded', ready => {
         //===> Define Elements and Data <===//
         const data_form     = trigger.closest(".collection-form"),
               data_type     = data_form.getAttribute('data-type'),
-              form_Controls = data_form.querySelectorAll("input:not(.pds-icon-picker-search), select, textarea");
+              form_Controls = form_controls(data_form);
 
         //===> Validate Form (native constraint checks, invalid controls get .error) <===//
         if (!PdsAdmin.validate(form_Controls)) return;
         const new_item = createNewItem(form_Controls);
         if (!new_item.name) return PdsAdmin.notify(__('The name (key) is required.', 'pds-blocks'), 'error');
+
+        delete new_item.null; //===> left by unnamed controls in older versions <===//
+
+        //===> Custom Fields: the fields come from the builder <===//
+        if (data_type === 'pds_metabox' && window.PdsFieldBuilder) {
+            const fields = window.PdsFieldBuilder.read(data_form);
+            if (!fields) return;
+            new_item.fields = fields;
+        }
 
         //===> Replace the Item With the Same Name, or Add It <===//
         save_items(data_type, items => [...items.filter(item => item.name !== new_item.name), new_item], __('Saved.', 'pds-blocks'), trigger);
@@ -501,7 +513,8 @@ document.addEventListener('DOMContentLoaded', ready => {
         const data_form = document.getElementById(`${type}_form`);
         if (!data_form) return;
         dataItem = {};
-        reset_controls(data_form.querySelectorAll('input:not(.pds-icon-picker-search), select, textarea'), data_form);
+        reset_controls(form_controls(data_form), data_form);
+        if (type === 'pds_metabox') window.PdsFieldBuilder?.load(data_form, []);
         refresh_icon_pickers(data_form);
         form_mode(data_form, false);
     };
@@ -514,31 +527,14 @@ document.addEventListener('DOMContentLoaded', ready => {
         if (!item || !data_form) return;
 
         //===> Reset Controls <===//
-        reset_controls(data_form.querySelectorAll('input:not(.pds-icon-picker-search), select, textarea'), data_form);
+        reset_controls(form_controls(data_form), data_form);
         dataItem = item;
 
-        //===> Custom Fields: one repeater row for each field <===//
-        if (type === "pds_metabox") {
-            const fields_row = data_form.querySelector('[data-fields-key="fields"] [data-item-key="0"]');
-            asList(item.fields).forEach((field, index) => {
-                //===> Skip the First Row <===//
-                if (index === 0 || !fields_row) return;
-
-                //===> Create New Row <===//
-                const newRow = fields_row.parentNode.appendChild(fields_row.cloneNode(true));
-                newRow.setAttribute("data-item-key", index);
-
-                //===> Set the Row Number in the Fields Name <===//
-                newRow.querySelectorAll("[name]").forEach(element => {
-                    const originalName = element.getAttribute('data-original-name');
-                    element.value = field[originalName] ?? '';
-                    element.setAttribute("name", `fields[${index}][${originalName}]`);
-                });
-            });
-        }
+        //===> Custom Fields: the builder shows the group's fields <===//
+        if (type === 'pds_metabox') window.PdsFieldBuilder?.load(data_form, item.fields);
 
         //===> Fill the Controls and Show the Form <===//
-        update_controls(data_form.querySelectorAll('input:not(.pds-icon-picker-search), select, textarea'));
+        update_controls(form_controls(data_form));
         refresh_icon_pickers(data_form);
         form_mode(data_form, true);
         PdsAdmin.modal.open(data_form);

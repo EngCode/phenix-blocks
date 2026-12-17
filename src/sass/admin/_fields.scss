@@ -2,6 +2,7 @@
 //===> The field markup still uses Phenix class names; these rules give it a native WordPress look <===//
 //===> without loading Phenix on admin screens. Scoped to .pds-ui.pds-fields only. <===//
 .pds-ui.pds-fields {
+    container-type: inline-size;
     display: flex;
     flex-wrap: wrap;
     gap: var(--pds-space-3);
@@ -10,6 +11,12 @@
 
     //===> One field per row <===//
     > .col {flex: 0 0 100%; max-width: 100%; box-sizing: border-box;}
+    //===> Field widths from the builder (PB-545): half and one third, full width in narrow boxes <===//
+    > .col.is-half {flex: 0 0 calc(50% - var(--pds-space-3) / 2); max-width: calc(50% - var(--pds-space-3) / 2);}
+    > .col.is-third {flex: 0 0 calc(33.333% - var(--pds-space-3) * 2 / 3); max-width: calc(33.333% - var(--pds-space-3) * 2 / 3);}
+    @container (max-width: 420px) {> .col.is-half, > .col.is-third {flex-basis: 100%; max-width: 100%;}}
+    .pds-field-help {margin: var(--pds-space-1) 0 0; font-size: var(--pds-font-size-xs); color: var(--pds-color-muted);}
+    .pds-field-required {color: var(--pds-color-danger, #d63638);}
 
     //===> Labels <===//
     label, .fs-14, .fs-12 {display: block; margin: 0 0 var(--pds-space-1); font-size: var(--pds-font-size); font-weight: 600;}
@@ -39,7 +46,8 @@
         margin: 0;
         font-weight: 400;
         cursor: pointer;
-        input {margin: 0;}
+        //===> Native radio and checkbox: the Phenix UI reset hides them otherwise (PB-234) <===//
+        input {appearance: auto; width: 16px; height: 16px; margin: 0; accent-color: var(--pds-color-primary); &::before {display: none;}}
     }
 
     //===> Media uploader row <===//

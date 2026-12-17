@@ -11,11 +11,25 @@ source_modified: 2025-01-10
 
 ![Meta fields](/images/2025/01/metafields-png.avif)
 
-A meta box is a group of fields:
+A meta box is a group of fields. **Add Field Group** and **Advanced** open the full-screen builder (PB-545):
 
-- **Group Title** and **Group Name/Key**.
-- **Data Location**: **Post Type** (the fields show in the post editor) or **Taxonomy** (on the term add/edit screens), and the types or taxonomies it applies to.
-- **Fields**, each with a **Name** (the meta key), a **Label** and a **Data Type**: Text, Date, Time, Email, Numbers, Textarea, Select, Multi-Select, Media File, Radio button, Checkbox or Switch button. Code can also create a repeater field.
+- **Group** (side column): **Group Title**, **Group Key** and **Enabled**. A switched-off group shows nowhere; its saved values stay.
+- **Show On**: **Posts** (the fields show in the post editor) and/or **Terms** (the term add/edit screens), the post types or taxonomies, and the **Box Position** on post screens (sidebar, or under the content).
+- **Fields** (main area): **Add Field**, then click a field to open its settings. Drag a field by its head, or use the arrows, to change the order; the copy button duplicates it under itself with a new key; the delete button asks first (saved values stay).
+
+Each field has:
+
+| Setting | What it does |
+|---|---|
+| **Label** / **Key** | the label editors see / the meta key (filled from the label; lowercase letters, numbers, `-` and `_`, unique in the group) |
+| **Type** | Text, Textarea, Number, Email, URL, Date, Time, Color; Select, Multi-Select, Radio Buttons, Checkboxes, Switch; Media File, Repeater |
+| **Width** | Full, Half or One third of the box (full width in a narrow box such as the sidebar) |
+| **Help Text** | a line under the field |
+| **Placeholder** | text-like fields |
+| **Default Value** | shown until a value is saved; for Select and Radio Buttons an option value. A Switch has **On by default** |
+| **Required** | marks the field with `*` and the browser asks for a value |
+| **Options** | Select, Multi-Select, Radio Buttons and Checkboxes: **A list I write** (rows of value and label; an empty label uses the value) or **Published posts of these post types** |
+| **Sub-Fields** | Repeater: the fields of each row (label, key and a text, textarea, number, email, URL or date type) |
 
 ![Add a meta box](/images/2025/01/metafields-add-png.avif)
 
@@ -23,8 +37,11 @@ The list works like the Post Types list: **Quick Edit** changes the group title 
 
 The values are stored as normal post or term meta under the field name, so they can be read with `get_post_meta()` / `get_term_meta()`, shown by Query blocks and theme parts, and used for filtering. Meta boxes can be exported and imported as JSON. For developers: `pds_metabox_create()`.
 
-The Data Manager has no place to enter a field's choices, so a field made here shows:
+How choice fields are saved:
 
-- **Checkbox**: one checkbox with the field's label, saved as `yes` (nothing when unchecked).
-- **Radio button**: **Yes** and **No**, saved as `yes` or `no`.
-- **Select** and **Multi-Select**: an empty list. Their choices, and the choices of radio and checkbox fields, are set in code (see `pds_metabox_create()`). **Multi-Select** saves an array of the chosen values.
+- **Checkboxes** with options: an array of the checked values; without options, one checkbox with the field's label, saved as `yes`.
+- **Radio Buttons** without options: **Yes** and **No**, saved as `yes` or `no`.
+- **Multi-Select**: an array of the chosen values.
+- **Switch**: `yes`, or nothing when off (an empty value when it is on by default, so the default does not come back).
+
+Options saved by the builder are rows of `value` and `label`; options set in code as `value => label` still work.

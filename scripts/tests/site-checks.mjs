@@ -375,6 +375,10 @@ else {
     }, menu.data.id);
     await page.getByRole('button', { name: 'Edit the Items Here' }).click({ timeout: 60000 });
     await page.waitForFunction((id) => wp.data.select('core/block-editor').getBlock(id)?.attributes.menu_type === 'custom', navId, { timeout: 60000 });
+    //===> Refresh from Menu: a new menu item comes in <===//
+    await api('/wp/v2/menu-items', { method: 'POST', data: { title: 'PB532 Late', url: 'https://example.com/late', menus: menu.data.id, status: 'publish' } });
+    await page.getByRole('button', { name: 'Refresh from Menu' }).click({ timeout: 60000 });
+    await page.waitForFunction((id) => wp.data.select('core/block-editor').getBlock(id)?.innerBlocks.length === 2, navId, { timeout: 60000 }).then(() => pass('custom items: Refresh from Menu reads the menu again'), () => fail('custom items: Refresh from Menu did not add the new item'));
     const nav = await page.evaluate((id) => {
         const block = wp.data.select('core/block-editor').getBlock(id);
         const content = wp.blocks.serialize([block]);
@@ -383,10 +387,22 @@ else {
         wp.data.dispatch('core/block-editor').resetBlocks([]);
         return {content, valid, tree};
     }, navId);
-    nav.tree === 'PB532 Top[PB532 Sub]' && nav.valid ? pass('custom items: a menu is copied into Menu Item blocks with its dropdown, saving valid') : fail(`custom items: tree "${nav.tree}" (valid ${nav.valid})`);
+    nav.tree === 'PB532 Top[PB532 Sub];PB532 Late[]' && nav.valid ? pass('custom items: a menu is copied into Menu Item blocks with its dropdown, saving valid') : fail(`custom items: tree "${nav.tree}" (valid ${nav.valid})`);
     const navPage = await publish('Custom Items', nav.content);
-    /<ul class="[^"]*flexbox[^"]*"[^>]*><li class="wp-block-phenix-menu-item menu-item-has-children"><a href="https:\/\/example\.com\/top">PB532 Top<\/a><ul class="sub-menu"><li class="wp-block-phenix-menu-item"><a href="https:\/\/example\.com\/sub">PB532 Sub<\/a><\/li><\/ul><\/li><\/ul>/.test((navPage.html || '').replace(/>\s+</g, '><')) ? pass('custom items: the front end prints li > a and li > ul.sub-menu in the menu list') : fail(`custom items: front end ${(navPage.html || '').match(/<nav class="px-navigation[\s\S]{0,400}/)?.[0] || navPage.error}`);
+    /<ul class="[^"]*flexbox[^"]*"[^>]*><li class="wp-block-phenix-menu-item menu-item-has-children"><a href="https:\/\/example\.com\/top">PB532 Top<\/a><ul class="sub-menu"><li class="wp-block-phenix-menu-item"><a href="https:\/\/example\.com\/sub">PB532 Sub<\/a><\/li><\/ul><\/li><li class="wp-block-phenix-menu-item"><a href="https:\/\/example\.com\/late">PB532 Late<\/a><\/li><\/ul>/.test((navPage.html || '').replace(/>\s+</g, '><')) ? pass('custom items: the front end prints li > a and li > ul.sub-menu in the menu list') : fail(`custom items: front end ${(navPage.html || '').match(/<nav class="px-navigation[\s\S]{0,400}/)?.[0] || navPage.error}`);
     await api(`/wp/v2/menus/${menu.data.id}?force=true`, { method: 'DELETE' });
+
+    //===> Taxonomies: the terms as saved items <===//
+    const termsNav = await page.evaluate(() => {
+        const block = wp.blocks.createBlock('phenix/navigation', {menu_type: 'taxonomies', menu_id: 'category', items_count: 5});
+        wp.data.dispatch('core/block-editor').resetBlocks([block]);
+        wp.data.dispatch('core/block-editor').selectBlock(block.clientId);
+        return block.clientId;
+    });
+    await page.getByRole('button', { name: 'Edit the Items Here' }).click({ timeout: 60000 });
+    await page.waitForFunction((id) => wp.data.select('core/block-editor').getBlock(id)?.attributes.menu_type === 'custom', termsNav, { timeout: 60000 }).catch(() => {});
+    const termsTree = await page.evaluate((id) => { const block = wp.data.select('core/block-editor').getBlock(id); const out = {type: block.attributes.menu_type, source: block.attributes.items_source, labels: block.innerBlocks.map(item => item.attributes.label)}; wp.data.dispatch('core/block-editor').resetBlocks([]); return out; }, termsNav);
+    termsTree.type === 'custom' && termsTree.source === 'taxonomies' && termsTree.labels.includes('TX Alpha') ? pass(`custom items: a Taxonomies menu becomes saved items (${termsTree.labels.length} terms)`) : fail(`custom items: taxonomies gave ${JSON.stringify(termsTree)}`);
 }
 
 //===> 13. Custom Code and the Core Blocks <===//

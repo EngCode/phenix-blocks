@@ -24,6 +24,7 @@ title: "Dynamic Menu"
 | `metadata` | object | `{}` |
 | `preview` | boolean | `false` |
 | `menu_type` | string | `"classic"` |
+| `items_source` | string | `""` |
 | `tagName` | string | `"nav"` |
 | `menu_id` | string | `""` |
 | `arrow_icon` | string | `"far fa-angle-down"` |
@@ -77,7 +78,9 @@ A menu built on the server: a WordPress menu location, a list of taxonomy terms,
 
 With **Menu Type: Custom Items** the menu is built in the block from [Menu Item](./menu-item) blocks: type each label in place, and select an item for its link, icon, new tab and **Add a Dropdown**. The links are saved in the page, so they are in the HTML for search engines and without JavaScript.
 
-On a Classic menu, **Edit the Items Here** copies the menu of the chosen location (with its dropdowns) into Custom Items. The WordPress menu itself is not changed; later changes to it are not picked up until you copy it again.
+On a Classic, Taxonomies or Posts List menu, **Edit the Items Here** saves its items in the block as Custom Items (PB-531): the menu of the chosen location with its dropdowns, the top terms (with their child terms as dropdowns when **With Terms** is on) or the latest posts, up to **Max Items**. Count badges are not copied. The WordPress menu, terms and posts are not changed.
+
+The block remembers the source (`items_source`): **Refresh from Menu** / **Terms** / **Posts** reads it again and replaces the items, including changes made in the block. Later changes to the source show on the site only after a refresh and a save; this keeps the links in the page HTML for search engines and without JavaScript (the owner's choice, 2026-12-17).
 
 ## Output
 

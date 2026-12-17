@@ -36,18 +36,36 @@ const CustomItems = ({attributes}) => {
     return <nav className={`px-navigation ${attributes.direction === 'px-vertical' ? 'px-vertical' : ''}`}><ul {...innerBlocksProps} /></nav>;
 };
 
-//====> A WordPress Menu as Menu Item Blocks (PB-533): from a menu location or a menu ID, nested by parent <====//
-export const menuItemBlocks = async (source) => {
+//====> Menu Item Blocks from a Source (PB-531, PB-533): a classic menu, the top terms of a taxonomy (with their children
+//====> when "With Terms" is on) or the latest posts of a post type, read from the core REST API <====//
+const item = (label, url, children = [], inNewTab = false) => createBlock('phenix/menu-item', {label, url, inNewTab, submenu: children.length > 0}, children);
+export const menuItemBlocks = async (attributes) => {
+    const type = attributes.items_source || attributes.menu_type, count = parseInt(attributes.items_count) || 10;
+    if (type === 'taxonomies') {
+        const base = (await apiFetch({path: `/wp/v2/taxonomies/${encodeURIComponent(attributes.menu_id)}`}).catch(() => ({})))?.rest_base;
+        if (!base) return null;
+        const terms = await apiFetch({path: `/wp/v2/${base}?parent=0&per_page=${Math.min(count, 100)}&hide_empty=false&_fields=id,name,link`});
+        return Promise.all(terms.map(async (term) => {
+            const children = attributes.withTerms ? await apiFetch({path: `/wp/v2/${base}?parent=${term.id}&per_page=100&hide_empty=false&_fields=name,link`}) : [];
+            return item(term.name, term.link, children.map(child => item(child.name, child.link)));
+        }));
+    }
+    if (type === 'posts') {
+        const base = (await apiFetch({path: `/wp/v2/types/${encodeURIComponent(attributes.menu_id)}`}).catch(() => ({})))?.rest_base;
+        if (!base) return null;
+        const posts = await apiFetch({path: `/wp/v2/${base}?per_page=${Math.min(count, 100)}&_fields=title,link`});
+        return posts.map(post => item(post.title?.rendered || '', post.link));
+    }
+    return classicMenuBlocks(attributes.menu_id);
+};
+
+//====> A WordPress Menu as Menu Item Blocks: from a menu location or a menu ID, nested by parent <====//
+const classicMenuBlocks = async (source) => {
     let menuId = parseInt(source) || 0;
     if (!menuId && source) menuId = (await apiFetch({path: `/wp/v2/menu-locations/${encodeURIComponent(source)}`}).catch(() => ({})))?.menu || 0;
     if (!menuId) return null;
     const items = await apiFetch({path: `/wp/v2/menu-items?menus=${menuId}&per_page=100&orderby=menu_order&order=asc&context=edit`});
-    const build = (parent) => items.filter(item => (item.parent || 0) === parent).map(item => {
-        const children = build(item.id);
-        return createBlock('phenix/menu-item', {
-            label: item.title?.rendered ?? item.title?.raw ?? '', url: item.url || '', inNewTab: item.target === '_blank', submenu: children.length > 0,
-        }, children);
-    });
+    const build = (parent) => items.filter(entry => (entry.parent || 0) === parent).map(entry => item(entry.title?.rendered ?? entry.title?.raw ?? '', entry.url || '', build(entry.id), entry.target === '_blank'));
     return build(0);
 };
 
@@ -111,13 +129,20 @@ export default function Edit(props) {
     //===> Copy the Menu into Custom Items (PB-533): the menu stays; this block keeps its own copy <===//
     const toCustomItems = () => {
         setImporting('loading');
-        menuItemBlocks(attributes.menu_id).then((blocks) => {
+        menuItemBlocks(attributes).then((blocks) => {
             if (!blocks) return setImporting('none');
             replaceInnerBlocks(clientId, blocks);
-            setAttributes({menu_type: 'custom'});
+            setAttributes({menu_type: 'custom', items_source: attributes.items_source || attributes.menu_type});
             setImporting('');
         }).catch(() => setImporting('none'));
     };
+
+    //===> The "Edit the Items Here" / "Refresh from …" Button and its Note <===//
+    const importButton = (label, note) => <div className='mt-10 mb-10'>
+        <Button variant="secondary" isBusy={importing === 'loading'} disabled={importing === 'loading'} onClick={toCustomItems}>{label}</Button>
+        <p className='fs-12 color-gray mt-5 mb-0'>{importing === 'none' ? __("Nothing was found for this source.", "pds-blocks") : note}</p>
+    </div>;
+    const sourceName = {classic: __("Menu", "pds-blocks"), taxonomies: __("Terms", "pds-blocks"), posts: __("Posts", "pds-blocks")}[attributes.items_source] || '';
     const blockProps = useBlockProps();
     const uniqueKey = blockProps.id;
 
@@ -185,12 +210,13 @@ export default function Edit(props) {
                         {attributes.menu_type === "taxonomies" ? <div><SelectFromData key={`data-type-${uniqueKey}`} options="post-types" name="post_type" label={__("Post Type", "pds-blocks")} value={attributes.post_type} valueSetter={set_value} /></div> : null}
                         <div><PhenixNumber name="items_count" label={__("Max Items", "pds-blocks")} value={attributes.items_count} onChange={set_value} min={0}></PhenixNumber></div>
                     </div>
-                </> : attributes.menu_type === "custom" ? <p className='fs-13 color-gray mb-10'>{__("Add and edit the items in the block. Select an item for its link, icon and dropdown.", "pds-blocks")}</p> : <div className='mb-10'>
+                    {attributes.menu_id ? importButton(__("Edit the Items Here", "pds-blocks"), __("Saves the items in this block as Custom Items, so the links are in the page. Count badges are not copied.", "pds-blocks")) : null}
+                </> : attributes.menu_type === "custom" ? <>
+                    <p className='fs-13 color-gray mb-10'>{__("Add and edit the items in the block. Select an item for its link, icon and dropdown.", "pds-blocks")}</p>
+                    {sourceName && attributes.menu_id ? importButton(__("Refresh from ", "pds-blocks") + sourceName, __("Reads the items again from their source and replaces the items in this block, with any changes made here.", "pds-blocks")) : null}
+                </> : <div className='mb-10'>
                     <SelectFromData key={`data-id-${uniqueKey}`} options="menu-locations" name="menu_id" label={__("Menu Location", "pds-blocks")} value={attributes.menu_id} valueSetter={set_value} />
-                    {attributes.menu_id ? <div className='mt-10'>
-                        <Button variant="secondary" isBusy={importing === 'loading'} disabled={importing === 'loading'} onClick={toCustomItems}>{__("Edit the Items Here", "pds-blocks")}</Button>
-                        <p className='fs-12 color-gray mt-5 mb-0'>{importing === 'none' ? __("No menu is assigned to this location.", "pds-blocks") : __("Copies the menu into Custom Items in this block. The menu itself is not changed.", "pds-blocks")}</p>
-                    </div> : null}
+                    {attributes.menu_id ? importButton(__("Edit the Items Here", "pds-blocks"), __("Copies the menu into Custom Items in this block, so the links are in the page. The menu itself is not changed.", "pds-blocks")) : null}
                 </div>}
                 {/*===> Direction <===*/}
                 <PhenixSelect name="direction" key={`direction-${attributes.direction}`} label={__("Direction", "pds-blocks")} value={attributes.direction} onChange={set_value} options={[

@@ -1025,6 +1025,10 @@ return array(
 				'type' => 'string',
 				'default' => 'classic'
 			),
+			'items_source' => array(
+				'type' => 'string',
+				'default' => ''
+			),
 			'tagName' => array(
 				'type' => 'string',
 				'default' => 'nav'

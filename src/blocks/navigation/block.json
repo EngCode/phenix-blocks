@@ -29,6 +29,10 @@
             "type": "string",
             "default": "classic"
         },
+        "items_source" : {
+            "type": "string",
+            "default": ""
+        },
 		
         "tagName" : {
             "type": "string",

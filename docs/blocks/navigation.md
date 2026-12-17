@@ -91,11 +91,4 @@ Dynamic (rendered in PHP by `px_navigation_render`): a `px-navigation` list with
 
 **Dropdowns** are set as CSS variables on the menu (`pds_navigation_dropdown_style()`), which the submenus read: `--dropdown-background`, `--dropdown-background-hvr`, `--dropdown-color`, `--dropdown-color-hvr`, `--dropdown-width`, `--dropdown-height`, `--dropdown-space`, `--dropdown-radius`, `--dropdown-border-width`, `--dropdown-border-color` and `--dropdown-shadow`. Colors must be palette names (`color-*`, `bg-*`) and sizes numbers; other values are dropped. A theme can set the same variables in its CSS.
 
-**Toggle Button** prints `<button class="menu-toggle hidden-md-up …" data-id="…">` before the menu (`hidden-lg-up` when it collapses below Desktop). A menu with no Menu Location gets an ID for it.
-
-**Open and close (PB-534).** Menus run on the WordPress Interactivity API (`src/blocks/navigation/view.js`, store `phenix/menu`). `pds_navigation_interactive()` adds the directives when the menu is printed, so saved pages are not changed:
-- a link with a submenu toggles it (the class `px-submenu-active` on its `li`); one submenu per level is open. With **Open on Hover**, screens 1100px and wider open submenus on hover and the link works as a link;
-- any `.menu-toggle` with `data-id="ID"` or `href="#ID"` (the Toggle Button, a Button with **Menu (ID)**) opens the mobile menu (`px-menu-active`) and sets `aria-expanded`; Escape closes it;
-- the offcanvas mode prints its panel (`nav.px-custom-menu[data-id="ID"]`) after the menu, with a copy of the list; its backdrop closes it.
-
-Menus with a mega menu (`mgh-*` items) or the unlocated-menu fallback, and menus printed by themes outside the block, keep the Phenix menu script.
+**Toggle Button** prints `<button class="menu-toggle hidden-md-up …" data-id="…">` before the menu (`hidden-lg-up` when it collapses below Desktop). It opens the menu with the same Phenix menu script as before; a menu with no Menu Location gets an ID for it.

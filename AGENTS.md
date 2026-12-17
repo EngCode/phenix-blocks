@@ -79,6 +79,9 @@ User and theme-developer docs are on the VitePress site in `docs/`; the referenc
 - Sanitise every input.
 - Pass content through `wp_slash()` before `wp_insert_post()` / `update_post_meta()`.
 
+**Front end**
+- Phenix front-end components and utilities (`window.Phenix` scripts, `phenix.css`) are the core of the design system: improve them in place, never replace or remove them (no switching menus, popups and the like to another runtime such as the Interactivity API). Maintainer, 2026-12-17, after such a switch regressed menus and popups and was reverted.
+
 **Styles and docs**
 - Admin CSS stays inside `.pds-ui` (`npm run check:admin-css`).
 - Use `REM()` and `$direction-start` / `$direction-end`.
@@ -146,7 +149,7 @@ Finished work is in `changelog.md` and `info-private/history.md`.
 ### Gotchas
 
 - **1.x updater and WordPress versions.** The 1.6.0 updater does not pass the new release's minimum WordPress version, so 1.x sites on older WordPress are offered new releases anyway. Keep 1.x code working on WordPress 6.8 (no 7.0-only APIs without a fallback), but don't run 6.x test servers (maintainer, 2026-12-17).
-- **Saved menus.** Dynamic Menu Custom Items (and menus copied with Edit the Items Here) are saved in the page; changes to the WordPress menu show only after Refresh from Menu and a save. Open/close still uses the Phenix menu script (PB-534 moves it to the Interactivity API).
+- **Saved menus.** Dynamic Menu Custom Items (and menus copied with Edit the Items Here) are saved in the page; changes to the WordPress menu show only after Refresh from Menu and a save. Open/close uses the Phenix menu script, and stays on it (see Front end in §3).
 
 - **3D viewer.** The Media Element 3D viewer needs a `three-utils.js` from a 3D add-on (`pds_three_utils_url` filter). Without it, the viewer does nothing.
 - **Custom spacing in the editor.** The collector prints on the front end only; the editor builds the same CSS in `PhenixBlocks.customSpacing()` (`src/blocks/pds-helpers.js`). Change both together.
@@ -162,10 +165,10 @@ v2 work happens on `v2.0.0-alpha` and is pushed to `main` too. v1 fixes go to `v
 - **Phase 4 — Modernise blocks:** dynamic values (`phenix/data`), Card and query blocks saved by the editor, Users Query, Taxonomies, post parts, Visibility option, Custom Code (Print In), Page Head as blocks (Page Title, Breadcrumb), Dynamic Menu Custom Items with saved links, editor grid and slider views: released in 1.7.0. Open:
   - `PB-110` theme.json presets
   - `PB-111` remove the deprecated PHP renderer in 2.0.0 (the Block Migration screen converts old blocks)
-  - `PB-112` Interactivity API
+  - `PB-112` Phenix popup: Escape closes it (inside the Phenix popup component)
   - `PB-123` animation sets
   - `PB-124` mixitup
-  - `PB-534` menu open/close on the Interactivity API
+  - `PB-534` Phenix menu: Escape closes it (inside the Phenix menu component)
 - **Phase 5 — Dynamic blocks to API-native blocks:** `PB-210` (planning only).
 - **Docs:** `PB-130` (the developer guide and wiki; the guide pages, wiki and reference are written). Theme how-tos (installing a theme, demo data, logo, menus, translating) belong to the theme's own docs, not this plugin's.
 - **Features:**

@@ -191,8 +191,6 @@
 }
 
 /*==== Phenix Modal ====*/
-.px-popup[data-wp-interactive].active {animation: pxPopupFade 0.5s ease;} //===> Interactivity API popups (PB-112) <===//
-@keyframes pxPopupFade {from {opacity: 0;} to {opacity: 1;}}
 .px-modal {
     overscroll-behavior: none;
     .backdrop-btn {z-index: 0;}

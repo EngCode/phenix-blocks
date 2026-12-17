@@ -76,12 +76,6 @@ The Media Element block is static, but its images get `width`, `height`, `srcset
 - `wp_filter_content_tags()` does the rest.
 - `pds_media_attachment_id()` finds the attachment from the image URL, including its `-WxH` and `-scaled` copies.
 
-## Interactivity API view modules
-
-A block can ship `src/blocks/<name>/view.js`, a script module built by `blocks:build` (`wp-scripts build --experimental-modules`; the second webpack config in `webpack.config.js`) to `assets/js/blocks/<name>/view.js`, and loaded through `viewScriptModule` in its `block.json`. Navigation (`phenix/menu`, PB-534) and Popup (`phenix/popup`, PB-112) use it.
-
-Their directives are added in PHP when the block is printed (`pds_navigation_interactive()`, `pds_popup_interactive()` with `WP_HTML_Tag_Processor`), not saved by the editor, so old saved markup works without a deprecation. Elements with `data-wp-interactive` are skipped by the Phenix runtime (`menu()`, `popup()`, the `.menu-toggle` handler in `src/scripts`). Mega menus, theme menus and lightbox popups still use the runtime.
-
 ## Changing a static block's markup
 
 WordPress compares each saved block with what `save()` produces now. If they differ, the editor shows "This block contains unexpected or invalid content". Before you change `save()` or the renderer's output for static blocks:

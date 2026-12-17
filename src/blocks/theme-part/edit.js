@@ -12,7 +12,6 @@ import PreviewImage from './preview.jpg';
 
 //====> Phenix Components <====//
 import TemplateMeta from '../px-controls/sets/template-meta';
-import AnimationsSet from '../px-controls/sets/animations';
 import SelectFromData from '../px-controls/select-data';
 import SectionBar from '../px-controls/section-bar';
 import {POST_PARTS, postPartBlocks} from './post-parts';
@@ -31,7 +30,6 @@ export default function Edit({ attributes, setAttributes, clientId }) {
     //===> Value Handler <===//
     const set_value = (target) => PhenixBlocks.set_value(target, attributes, setAttributes);
     const set_meta_options = (target, screen) => PhenixBlocks.setObject(target, screen, "part_options", false, attributes, setAttributes);
-    const set_style = (target, screen) => PhenixBlocks.setObject(target, screen, "style", false, attributes, setAttributes);
 
     //====> Clean Props <===//
     const { key, ...cleanProps } = blockProps;
@@ -82,10 +80,6 @@ export default function Edit({ attributes, setAttributes, clientId }) {
                 <p className='fs-13 color-gray mb-10'>{__("This part is also available as Phenix blocks bound to the post's fields, which you can style in the editor. The theme's file is not changed.", "pds-blocks")}</p>
                 <Button variant="secondary" onClick={() => replaceBlocks(clientId, postPartBlocks(attributes.part_name))}>{__("Replace with ", "pds-blocks") + postPart.title}</Button>
             </PanelBody> : null}
-            {/*===> Animations (PB-189): data-* on the part's first element, as the other blocks print them <===*/}
-            <PanelBody className="pds-ui" title={__("Animations", "pds-blocks")} initialOpen={false}>
-                <AnimationsSet attributes={attributes} mainSetter={set_style} />
-            </PanelBody>
         </InspectorControls>
 
         {/* //====> Edit Layout <====// */}

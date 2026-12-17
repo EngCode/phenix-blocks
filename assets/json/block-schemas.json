@@ -1241,9 +1241,6 @@
       "part_options": {
         "type": "object"
       },
-      "style": {
-        "$ref": "#/definitions/style"
-      },
       "template_meta": {
         "type": "object"
       }

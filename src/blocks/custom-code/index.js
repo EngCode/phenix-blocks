@@ -24,6 +24,11 @@ registerBlockType(metadata, {
 
     /**===> Opt-in Transforms to Core Blocks: HTML and Shortcode types only (CSS and JavaScript have no core block) <===*/
     transforms: {
+        //===> And back (PB-524): a core Custom HTML or Shortcode block becomes Custom Code of the same type <===//
+        from: [
+            {type: 'block', blocks: ['core/html'], transform: (attributes) => createBlock('phenix/custom-code', {type: 'html', code: attributes.content || ''})},
+            {type: 'block', blocks: ['core/shortcode'], transform: (attributes) => createBlock('phenix/custom-code', {type: 'shortcode', code: attributes.text || ''})},
+        ],
         to: [
             {
                 type: 'block',

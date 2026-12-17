@@ -1,8 +1,10 @@
 //====> WP Modules <====//
 import {__} from '@wordpress/i18n';
-import {PanelBody} from '@wordpress/components';
+import {PanelBody, Button} from '@wordpress/components';
+import {useDispatch, useSelect} from '@wordpress/data';
+import {switchToBlockType} from '@wordpress/blocks';
 import ServerSideRender from '@wordpress/server-side-render';
-import {InspectorControls, useBlockProps} from '@wordpress/block-editor';
+import {InspectorControls, useBlockProps, store as blockEditorStore} from '@wordpress/block-editor';
 
 //====> Phenix Modules <====//
 import PreviewImage from './preview.jpg';
@@ -12,7 +14,10 @@ import SectionBar from '../px-controls/section-bar';
 import PhenixTextarea from '../px-controls/textarea';
 
 //====> Edit Mode <====//
-export default function Edit({ attributes, setAttributes }) {
+export default function Edit({ attributes, setAttributes, clientId }) {
+    const {replaceBlocks} = useDispatch(blockEditorStore);
+    const block = useSelect((select) => select(blockEditorStore).getBlock(clientId), [clientId]);
+    const coreBlock = {html: ['core/html', __("Custom HTML", "pds-blocks")], shortcode: ['core/shortcode', __("Shortcode", "pds-blocks")]}[attributes.type || 'html'];
     //====> Attributes Renderers <====//
     const PhenixBlocks = window.PhenixBlocks;
     
@@ -46,6 +51,11 @@ export default function Edit({ attributes, setAttributes }) {
                     {name: "code_preview", value: "boolean", label: __("Preview", "pds-blocks"), checked: attributes.code_preview || false, onChange: set_value},
                     {name: "dev_preview", value: "boolean", label: __("Developer Mode", "pds-blocks"), checked: attributes.dev_preview || false, onChange: set_value},
                 ]} />
+                {/*===> HTML and Shortcode: the core block does the same (PB-524). Only users who may post unfiltered HTML (administrators) keep scripts. <===*/}
+                {coreBlock ? <>
+                    <p className='fs-13 color-gray mt-15 mb-10'>{attributes.type === 'shortcode' ? __("The core Shortcode block does the same.", "pds-blocks") : __("The core Custom HTML block does the same. Scripts (for example a Google tag) are kept only for users who may post unfiltered HTML, such as administrators.", "pds-blocks")}</p>
+                    <Button variant="secondary" onClick={() => block && replaceBlocks(clientId, switchToBlockType(block, coreBlock[0]))}>{__("Switch to ", "pds-blocks") + coreBlock[1]}</Button>
+                </> : null}
             </PanelBody>
         </InspectorControls>
         {/*===> Modal Component <===*/}

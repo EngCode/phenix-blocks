@@ -22,6 +22,8 @@
  *     post they show its date, author, share links and its own tags (Taxonomies with Current Post).
  * 12. Visibility option (PB-523): Group, Container and Grid Column with "Visible to" save the same markup as without it; a
  *     visitor sees the visitors-only blocks and not the logged-in ones; Logic Content transforms to a Group with the same rule.
+ * 13. Custom Code (PB-524): HTML and Shortcode turn into the core blocks and back with the same code; an HTML block with a
+ *     script saved by an administrator (a Google tag) prints the script.
  * Exit code 1 when any check fails.
  */
 import { chromium, request } from 'playwright-core';
@@ -315,6 +317,26 @@ else {
     JSON.stringify(before) === JSON.stringify(after) ? pass(`users query: the Grid Row has the same classes as the old wrapper (${before.classes.join(' ')})`) : fail(`users query: wrapper before ${JSON.stringify(before)} after ${JSON.stringify(after)}`);
     /<h3[^>]*>[^<]+<\/h3>/.test(uqNew.html.slice(uqNew.html.indexOf('id="pq-uq"'))) ? pass('users query: the Card inside the Grid Row repeats per user') : fail('users query: no user card inside the Grid Row');
     [uqOld, uqNew].forEach(({html}) => { const problem = html.match(phpProblems); problem ? fail(`users query: PHP problem: ${problem[0]}`) : null; });
+}
+
+//===> 13. Custom Code and the Core Blocks <===//
+const code = await page.evaluate(() => {
+    const {createBlock, switchToBlockType, serialize} = wp.blocks;
+    const round = (type, core, key) => {
+        const original = createBlock('phenix/custom-code', {type, code: type === 'html' ? '<b>PB524</b>' : '[gallery]'});
+        const [coreBlock] = switchToBlockType(original, core) || [];
+        const [back] = coreBlock ? switchToBlockType(coreBlock, 'phenix/custom-code') || [] : [];
+        return !!back && coreBlock.attributes[key] === original.attributes.code && back.attributes.type === type && back.attributes.code === original.attributes.code;
+    };
+    return {html: round('html', 'core/html', 'content'), shortcode: round('shortcode', 'core/shortcode', 'text'),
+        content: serialize([createBlock('phenix/custom-code', {type: 'html', code: '<script>window.dataLayer = window.dataLayer || []; /*PB524-GTAG*/</script>'})])};
+});
+code.html && code.shortcode ? pass('custom code: HTML and Shortcode go to the core blocks and back unchanged') : fail(`custom code: round trip failed (html ${code.html}, shortcode ${code.shortcode})`);
+const codePage = await api('/wp/v2/pages', { method: 'POST', data: { title: 'Custom Code', status: 'publish', content: code.content } });
+if (codePage.error) fail(`custom code: could not publish (${codePage.error})`);
+else {
+    const html = await (await visitor.get(`/?page_id=${codePage.data.id}`)).text();
+    /<script>window\.dataLayer = window\.dataLayer \|\| \[\]; \/\*PB524-GTAG\*\/<\/script>/.test(html) ? pass('custom code: an administrator\'s HTML script prints as saved') : fail('custom code: the HTML script did not print');
 }
 
 //===> 12. Visibility Option <===//

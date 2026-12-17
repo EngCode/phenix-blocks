@@ -51,7 +51,7 @@ Adds custom HTML, CSS, JavaScript or a shortcode to a page.
 
 ## Editor options
 
-- **Sidebar** (PB-500): **Code Type** (HTML, CSS, JS, Shortcode); chips **Preview** (render the code in the editor) and **Developer Mode**.
+- **Sidebar** (PB-500): **Code Type** (HTML, CSS, JS, Shortcode); chips **Preview** (render the code in the editor) and **Developer Mode**. For HTML and Shortcode, a note and a **Switch to Custom HTML** / **Switch to Shortcode** button (PB-524).
 - No toolbar options.
 - The code is typed in the block itself.
 
@@ -71,6 +71,8 @@ Like the core Custom HTML block, the code follows the `unfiltered_html` capabili
 - For users without it, WordPress filters the **HTML** and **Shortcode** types when the post is saved (scripts and unsafe attributes are removed).
 - New or changed **JS** is emptied when such a user saves. JavaScript an administrator already saved stays when they edit other parts of the post (since 2.0.0-alpha.2).
 
-## Change to a core block
+All four types stay (PB-524). The HTML type is the place for snippets such as a Google tag: an administrator's `<script>` is printed as saved, in the page body where the block is.
 
-The **HTML** and **Shortcode** types can be changed to the core **Custom HTML** and **Shortcode** blocks with the block's **Transform** menu (since 2.0.0-alpha.2). The code is copied as it is. Nothing changes until you pick the transform. CSS and JS have no core block, so they have no transform.
+## Change to a core block and back
+
+The **HTML** and **Shortcode** types can be changed to the core **Custom HTML** and **Shortcode** blocks with the block's **Transform** menu or the button in its sidebar (since 2.0.0-alpha.2), and a core Custom HTML or Shortcode block can be changed to Custom Code the same way (PB-524). The code is copied as it is, and both render it the same way. Nothing changes until you pick the transform. CSS and JS have no core block, so they have no transform.

@@ -51,6 +51,7 @@ export default function Edit({ attributes, setAttributes, clientId }) {
                 {attributes.type !== 'shortcode' ? <PhenixSelect key={`print-in-${attributes.print_in}`} label={__("Print In", "pds-blocks")} name="print_in" placeholder={__("Here (where the block is)", "pds-blocks")} value={attributes.print_in || ""} onChange={set_value} options={[
                     { label: __('Here', "pds-blocks"), value: '' },
                     { label: __('Page Head', "pds-blocks"), value: 'head' },
+                    { label: __('Body Open', "pds-blocks"), value: 'body' },
                     { label: __('Page Footer', "pds-blocks"), value: 'footer' },
                 ]} /> : null}
                 <OptionChips items={[

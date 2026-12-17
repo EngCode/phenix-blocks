@@ -52,7 +52,7 @@ Adds custom HTML, CSS, JavaScript or a shortcode to a page.
 
 ## Editor options
 
-- **Sidebar** (PB-500): **Code Type** (HTML, CSS, JS, Shortcode); chips **Preview** (render the code in the editor) and **Developer Mode**. **Print In** (HTML, CSS and JS; PB-524): **Here** (default, where the block is), **Page Head** or **Page Footer**. For HTML and Shortcode, a note and a **Switch to Custom HTML** / **Switch to Shortcode** button (PB-524).
+- **Sidebar** (PB-500): **Code Type** (HTML, CSS, JS, Shortcode); chips **Preview** (render the code in the editor) and **Developer Mode**. **Print In** (HTML, CSS and JS; PB-524): **Here** (default, where the block is), **Page Head**, **Body Open** (right after `<body>`) or **Page Footer**. For HTML and Shortcode, a note and a **Switch to Custom HTML** / **Switch to Shortcode** button (PB-524).
 - No toolbar options.
 - The code is typed in the block itself.
 
@@ -67,7 +67,7 @@ Dynamic (rendered in PHP by `px_custom_code_render`):
 
 ## Print In
 
-Snippets such as Google Tag Manager ask for part of their code in `<head>` and part after `<body>`. **Page Head** prints the code on `wp_head` and **Page Footer** on `wp_footer`, once each, and nothing where the block is. The editor preview still shows the code in place. With a classic theme the content renders after the head, so the head code of the viewed post or page is read from its content on `wp_head`; head code in other places that render later (a widget, for example) goes to the footer instead. Shortcodes always print in place.
+Snippets such as Google Tag Manager ask for part of their code in `<head>` and part after `<body>`. **Page Head** prints the code on `wp_head`, **Body Open** on `wp_body_open` (the top of `<body>`; the theme must call `wp_body_open()`, as block themes and current classic themes do) and **Page Footer** on `wp_footer`, once each, and nothing where the block is. The editor preview still shows the code in place. With a classic theme the content renders after the head, so the head and Body Open code of the viewed post or page is read from its content on `wp_head`; such code in other places that render later (a widget, for example) goes to the footer instead. Shortcodes always print in place.
 
 ## Who can add code
 

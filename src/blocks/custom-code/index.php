@@ -17,7 +17,7 @@ function px_custom_code_render($block_attributes, $content) {
 
     //===> Print In: the page head or footer (PB-524); the editor preview (a REST request) shows the code in place <===//
     $print_in = $block_attributes['print_in'] ?? '';
-    if (in_array($print_in, array('head', 'footer'), true) && ($block_attributes['type'] ?? 'html') !== 'shortcode' && !(function_exists('wp_is_serving_rest_request') && wp_is_serving_rest_request())) {
+    if (in_array($print_in, array('head', 'body', 'footer'), true) && ($block_attributes['type'] ?? 'html') !== 'shortcode' && !(function_exists('wp_is_serving_rest_request') && wp_is_serving_rest_request())) {
         pds_custom_code_queue($print_in, $markup);
         return '';
     }
@@ -68,10 +68,10 @@ if (!function_exists('pds_custom_code_queue')) :
      * @return void
     */
     function pds_custom_code_queue($place, $markup = null) {
-        static $queue = array('head' => array(), 'footer' => array(), 'printed' => array());
+        static $queue = array('head' => array(), 'body' => array(), 'footer' => array(), 'printed' => array());
         if ($markup === null) return $queue;
         if ($place === 'printed') { $queue['printed'][md5($markup)] = true; return; }
-        if ($place === 'head' && did_action('wp_head')) {
+        if (($place === 'head' && did_action('wp_head')) || ($place === 'body' && did_action('wp_body_open'))) {
             if (isset($queue['printed'][md5($markup)])) return;
             $place = 'footer';
         }
@@ -102,8 +102,8 @@ if (!function_exists('pds_custom_code_queue')) :
             $walk = function ($blocks) use (&$walk) {
                 foreach ($blocks as $block) {
                     $attrs = $block['attrs'] ?? array();
-                    if ($block['blockName'] === 'phenix/custom-code' && ($attrs['print_in'] ?? '') === 'head' && ($attrs['type'] ?? 'html') !== 'shortcode') {
-                        pds_custom_code_queue('head', pds_custom_code_markup($attrs));
+                    if ($block['blockName'] === 'phenix/custom-code' && in_array($attrs['print_in'] ?? '', array('head', 'body'), true) && ($attrs['type'] ?? 'html') !== 'shortcode') {
+                        pds_custom_code_queue($attrs['print_in'], pds_custom_code_markup($attrs));
                     }
                     if (!empty($block['innerBlocks'])) $walk($block['innerBlocks']);
                 }
@@ -115,6 +115,7 @@ if (!function_exists('pds_custom_code_queue')) :
     }
 
     add_action('wp_head', 'pds_custom_code_print_head', 1);
+    add_action('wp_body_open', function () { pds_custom_code_print('body'); }, 1); //===> Body Open: themes must call wp_body_open() <===//
     add_action('wp_footer', function () { pds_custom_code_print('footer'); }, 20);
 endif;
 

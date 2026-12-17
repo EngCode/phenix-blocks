@@ -428,6 +428,7 @@ else {
 const placed = await page.evaluate(() => wp.blocks.serialize([
     wp.blocks.createBlock('phenix/custom-code', {type: 'html', print_in: 'head', code: '<meta name="pb524-head" content="1">'}),
     wp.blocks.createBlock('phenix/custom-code', {type: 'javascript', print_in: 'footer', code: 'window.pb524Footer = 1;'}),
+    wp.blocks.createBlock('phenix/custom-code', {type: 'html', print_in: 'body', code: '<noscript id="pb524-body"></noscript>'}),
 ]));
 const placedPage = await api('/wp/v2/pages', { method: 'POST', data: { title: 'Custom Code Places', status: 'publish', content: placed } });
 if (placedPage.error) fail(`custom code: could not publish (${placedPage.error})`);
@@ -437,6 +438,8 @@ else {
     const footer = body.slice(body.lastIndexOf('</main>') > 0 ? body.lastIndexOf('</main>') : 0);
     const heads = (html.match(/pb524-head/g) || []).length, feet = (html.match(/pb524Footer/g) || []).length;
     heads === 1 && head.includes('pb524-head') ? pass('custom code: Print In Page Head prints once, in <head>') : fail(`custom code: head code found ${heads} times, in head: ${head.includes('pb524-head')}`);
+    const bodyAt = html.indexOf('pb524-body'), bodyStart = bodyAt > html.indexOf('<body') && bodyAt < html.indexOf('wp-skip-link') ? 'pb524-body' : html.slice(bodyAt - 200, bodyAt); //===> after <body> (and the admin bar), before the skip link and the page <===//
+    (html.match(/pb524-body/g) || []).length === 1 && bodyStart.includes('pb524-body') ? pass('custom code: Print In Body Open prints once, at the top of <body>') : fail(`custom code: body code ${(html.match(/pb524-body/g) || []).length} times; top of body: ${bodyStart.slice(0, 300)}`);
     feet === 1 && footer.includes('pb524Footer') ? pass('custom code: Print In Page Footer prints once, after the content') : fail(`custom code: footer code found ${feet} times`);
 }
 

@@ -255,9 +255,21 @@ if (!function_exists('pds_data_binding_render')) :
         $bindings = $parsed_block['attrs']['metadata']['bindings'] ?? null;
         if (!isset($map[$name]) || empty($bindings) || !is_array($bindings) || $block_content === '' || !($instance instanceof WP_Block)) return $block_content;
 
-        //===> The bound values core computed (attributes that changed, or the src/alt/icon ones) <===//
+        //===> WordPress 6.8: core binds only its own blocks, so the phenix/data values are read here <===//
         $values = array();
+        if (version_compare(get_bloginfo('version'), '6.9-alpha', '<')) {
+            foreach ($map[$name] as $attribute) {
+                $binding = $bindings[$attribute] ?? null;
+                if (!is_array($binding) || ($binding['source'] ?? '') !== 'phenix/data') continue;
+                $value = pds_data_binding_value((array) ($binding['args'] ?? array()), $instance, $attribute);
+                if ($value !== null) $values[$attribute] = (string) $value;
+            }
+            if (empty($values)) return $block_content;
+        }
+
+        //===> The bound values core computed (attributes that changed, or the src/alt/icon ones) <===//
         foreach ($map[$name] as $attribute) {
+            if (isset($values[$attribute])) continue;
             if (!isset($bindings[$attribute]) || !array_key_exists($attribute, $instance->attributes)) continue;
             $saved = $parsed_block['attrs'][$attribute] ?? null;
             if (in_array($attribute, array('src', 'alt', 'icon'), true) || $instance->attributes[$attribute] !== $saved) {

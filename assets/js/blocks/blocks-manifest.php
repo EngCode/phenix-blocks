@@ -190,6 +190,12 @@ return array(
 				'preview' => true
 			)
 		),
+		'usesContext' => array(
+			'postId',
+			'postType',
+			'phenix/userId',
+			'phenix/termId'
+		),
 		'textdomain' => 'pds-blocks',
 		'editorScript' => 'file:./index.js'
 	),
@@ -726,6 +732,12 @@ return array(
 				'preview' => true
 			)
 		),
+		'usesContext' => array(
+			'postId',
+			'postType',
+			'phenix/userId',
+			'phenix/termId'
+		),
 		'textdomain' => 'pds-blocks',
 		'editorScript' => 'file:./index.js'
 	),
@@ -935,6 +947,12 @@ return array(
 			'attributes' => array(
 				'preview' => true
 			)
+		),
+		'usesContext' => array(
+			'postId',
+			'postType',
+			'phenix/userId',
+			'phenix/termId'
 		),
 		'textdomain' => 'pds-blocks',
 		'editorScript' => 'file:./index.js'
@@ -1535,6 +1553,12 @@ return array(
 			'attributes' => array(
 				'preview' => true
 			)
+		),
+		'usesContext' => array(
+			'postId',
+			'postType',
+			'phenix/userId',
+			'phenix/termId'
 		),
 		'textdomain' => 'pds-blocks',
 		'editorScript' => 'file:./index.js'

@@ -4,12 +4,12 @@
 > How the code works is in the internals pages in `wiki/` (published as the GitHub wiki). Read the page
 > for the part you are about to change. The detailed style guide is `info-private/SKILL.md` (private).
 
-- **Last updated:** 2026-12-01
+- **Last updated:** 2026-12-17
 - **Axiom project:** Phenix Blocks (`PB`)
 - **Branches:**
   - `v2.0.0-alpha` is the v2 line (current version 2.0.0-alpha.2).
   - `main` is kept equal to it until 2.0.0 ships.
-  - `v1.x` carries every 1.x release (latest 1.5.14).
+  - `v1.x` carries every 1.x release. 1.7.0 (2026-12-17) is the v2.0.0-alpha.2 code merged into v1.x (one merge commit with v2's files), with Requires at least 6.8 / PHP 8.0, so 1.x sites get Phase 4 through the updater.
 - **Maintainer:** Abdullah Ramadan — https://phenixthemes.com
 
 ---
@@ -26,7 +26,7 @@ Phenix Blocks is the WordPress plugin half of the Phenix Design System. It ships
 
 **The plugin is the engine, the theme is the paint.** All logic, CSS, JS and backend tools live here. A theme supplies `theme.json`, template parts and colour values. Blocks must keep working when the theme changes.
 
-**v2 targets WordPress 7.0+ and PHP 8.0+.** Phenix CSS is front-end only: the front end and the editor canvas. The editor shell and admin screens use the plugin's own scoped admin styles.
+**v2 targets WordPress 7.0+ and PHP 8.0+.** The code itself runs on WordPress 6.8+ (1.7.0 ships it with that minimum; site checks pass on 6.8, 6.9 and 7.0). Dynamic Values in the editor need 6.9; on 6.8 the plugin binds the values itself on the front end. Phenix CSS is front-end only: the front end and the editor canvas. The editor shell and admin screens use the plugin's own scoped admin styles.
 
 | Item | Value |
 |---|---|
@@ -144,24 +144,27 @@ Finished work is in `changelog.md` and `info-private/history.md`.
 
 ### Gotchas
 
+- **1.x updater and WordPress versions.** The 1.6.0 updater does not pass the new release's minimum WordPress version, so 1.x sites on older WordPress are offered new releases anyway. Keep 1.x releases working on WordPress 6.8 and test them there (`--wp=6.8` on the Playground CLI).
+- **Saved menus.** Dynamic Menu Custom Items (and menus copied with Edit the Items Here) are saved in the page; changes to the WordPress menu show only after Refresh from Menu and a save. Open/close still uses the Phenix menu script (PB-534 moves it to the Interactivity API).
+
 - **3D viewer.** The Media Element 3D viewer needs a `three-utils.js` from a 3D add-on (`pds_three_utils_url` filter). Without it, the viewer does nothing.
 - **Custom spacing in the editor.** The collector prints on the front end only; the editor builds the same CSS in `PhenixBlocks.customSpacing()` (`src/blocks/pds-helpers.js`). Change both together.
 - **Old option values.** Block and core-block on/off options (`*_block`, `pds_core_*`) and `pds_admin_style` were removed in v2. Their stored values stay unused.
 - **Image sizes after a rollback.** Running 1.x on a site zeroes the core image sizes; v2 repairs them on the next request.
-- **Updates for old v1 sites.** Sites on 1.3–1.5.8 have no updater. They need one manual install of a current 1.5.x.
+- **Updates for old v1 sites.** Sites on 1.3–1.5.8 have no updater. They need one manual install of a current 1.x (1.7.0 or later).
 
 ## 6. Work queue (Axiom, open only)
 
 v2 work happens on `v2.0.0-alpha` and is pushed to `main` too. v1 fixes go to `v1.x`. Releases: bump the version, update the changelog, push the tag `v<version>`. `wiki/Build-and-Release.md` has the steps.
 
 - **Phase 3 — Separate Phenix from the backend.** Done. The editor shell and admin screens take the Phenix components they need from the scoped `pds-phenix-ui.css`, plus `phenix.js` where a screen needs it. The px-controls stay Phenix-based: rebuilding them on `@wordpress/components` (PB-105 to PB-107) was dropped by the maintainer on 2026-12-01.
-- **Phase 4 — Modernise blocks:**
+- **Phase 4 — Modernise blocks:** dynamic values (`phenix/data`), Card and query blocks saved by the editor, Users Query, Taxonomies, post parts, Visibility option, Custom Code (Print In), Page Head as blocks (Page Title, Breadcrumb), Dynamic Menu Custom Items with saved links, editor grid and slider views: released in 1.7.0. Open:
   - `PB-110` theme.json presets
   - `PB-111` renderer parity
   - `PB-112` Interactivity API
   - `PB-123` animation sets
   - `PB-124` mixitup
-  - `PB-125` users-query
+  - `PB-534` menu open/close on the Interactivity API
 - **Phase 5 — Dynamic blocks to API-native blocks:** `PB-210` (planning only).
 - **Docs:** `PB-130` (the developer guide and wiki; the guide pages, wiki and reference are written). Theme how-tos (installing a theme, demo data, logo, menus, translating) belong to the theme's own docs, not this plugin's.
 - **Features:**

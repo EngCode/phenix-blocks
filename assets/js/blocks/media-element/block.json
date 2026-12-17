@@ -68,6 +68,12 @@
       "preview": true
     }
   },
+  "usesContext": [
+    "postId",
+    "postType",
+    "phenix/userId",
+    "phenix/termId"
+  ],
   "textdomain": "pds-blocks",
   "editorScript": "file:./index.js"
 }

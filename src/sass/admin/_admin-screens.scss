@@ -362,6 +362,20 @@
         align-items: center;
     }
 
+    //===> Theme Part Options (PB-545): a read-only table under each part <===//
+    .pds-parts-list .pds-dm-row {flex-direction: column; align-items: stretch;}
+    .pds-parts-options {
+        width: 100%;
+        margin-block-start: var(--pds-space-3);
+        font-size: var(--pds-font-size);
+        border-collapse: collapse;
+        th, td {padding: var(--pds-space-2) var(--pds-space-3); text-align: start; vertical-align: top; border-block-start: 1px solid var(--pds-color-border);}
+        th {font-weight: 600; color: var(--pds-color-muted); border-block-start: 0;}
+        th:first-child {width: 30%;}
+        th:nth-child(2) {width: 15%;}
+        .pds-parts-value {word-break: break-word; color: var(--pds-color-muted);}
+    }
+
     //===> Collapsed Form Sections (details): options most items keep at their defaults <===//
     .pds-dm-more {
         margin-block-start: var(--pds-space-3);

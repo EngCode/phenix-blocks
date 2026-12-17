@@ -135,6 +135,15 @@
         }
     }
 
+    //===> Theme Part Options Panel (PB-545): read-only, from the theme's template-parts JSON files <===//
+    if (!function_exists('pds_theme_parts_panel')) {
+        function pds_theme_parts_panel() {
+            ob_start();
+            include(dirname(__FILE__) . '/panels/theme-parts.php');
+            return ob_get_clean();
+        }
+    }
+
     //===> Import / Export Panel <===//
     if (!function_exists('pds_import_export_panel')) {
         function pds_import_export_panel() {
@@ -152,6 +161,9 @@
 
     //====> Create Page <====//
     if (function_exists('pds_add_admin_page')) :
+        //===> Fresh Theme Parts and Their Options When the Page Opens <===//
+        if (function_exists('pds_update_theme_parts')) pds_update_theme_parts(true);
+
         //===> Create New Page <===//
         echo pds_add_admin_page(
             //==> Page Title <==//
@@ -165,6 +177,7 @@
                 array("title" => __('Post Types', 'pds-blocks'),     "slug" => "pds-types",         "icon" => "pxi-box",    "content" => 'pds_types_panel'),
                 array("title" => __('Taxonomies', 'pds-blocks'),     "slug" => "pds-taxonomy",      "icon" => "pxi-stack",  "content" => 'pds_taxonomies_panel'),
                 array("title" => __('Custom Fields', 'pds-blocks'),  "slug" => "pds-metabox",       "icon" => "pxi-pencil", "content" => 'pds_metabox_panel'),
+                array("title" => __('Theme Parts', 'pds-blocks'),    "slug" => "pds-theme-parts",   "icon" => "pxi-box",    "content" => 'pds_theme_parts_panel'),
                 array("title" => __('Menu Locations', 'pds-blocks'), "slug" => "pds-locations",     "icon" => "pxi-list",   "content" => 'pds_menus_locations_panel'),
                 array("title" => __('Import/Export', 'pds-blocks'),  "slug" => "pds-import-export", "icon" => "pxi-backup", "content" => 'pds_import_export_panel'),
             ),

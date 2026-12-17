@@ -48,7 +48,23 @@ Inserts a PHP template part from the active theme's `template-parts` folder: hea
 
 ## Editor options
 
-- **Sidebar** (PB-500): **Template Part**, a list of the theme's template parts, then the template part's own options when it declares any. The list is refreshed in the admin (at most every 5 minutes), when the theme changes and when the plugin updates.
+- **Sidebar** (PB-500): **Template Part**, a list of the theme's template parts, then the template part's own options when it declares any. The list is refreshed in the admin (at most every 5 minutes), when the theme changes, when the plugin updates and when **Design System → Data Manager** opens.
+
+### Part options (JSON file)
+
+A part declares its options in a JSON file next to it in the theme's `template-parts` folder, any folder depth (PB-545). The plugin reads these files itself; themes no longer need their own `pds_templates_meta_register()` (a theme's copy is skipped, the plugin's loads first). A child theme's file with the same `name` wins.
+
+```json
+{
+    "name": "buttons/user-menu",
+    "options": {
+        "button-label": {"type": "text", "value": "User Menu"}
+    },
+    "features": ["typography"]
+}
+```
+
+**Data Manager → Theme Parts** lists every part with options: its options, their type and default value, and its features. The list is read-only: edit the JSON file.
 - No toolbar options.
 
 ## Output

@@ -99,6 +99,51 @@
         });
     endif;
 
+    //====> Theme Part and Card Options: template-parts/**/*.json (PB-545) <====//
+    //===> Themes had this reader in their functions.php behind function_exists(), so the plugin's copy wins and theirs is skipped <===//
+    if (!function_exists('pds_templates_meta_register')) :
+        /**
+         * Read the theme's template-parts JSON files (name, options, features) into the templates_meta option,
+         * the options of Theme Part and Card blocks. A child theme's file with the same name wins.
+         * Runs with the theme parts scan (admin screens at most every 5 minutes, and when the Data Manager opens).
+         * @since Phenix Blocks 2.0.0-alpha.2
+         * @return array the templates meta
+        */
+        function pds_templates_meta_register() {
+            $templates_meta = array();
+            $folders = array_unique(array(get_template_directory().'/template-parts', get_stylesheet_directory().'/template-parts'));
+
+            foreach ($folders as $folder) {
+                if (!is_dir($folder)) continue;
+                $files = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($folder, FilesystemIterator::SKIP_DOTS));
+                foreach ($files as $file) {
+                    if (strtolower($file->getExtension()) !== 'json' || $file->getSize() > 512 * KB_IN_BYTES) continue;
+                    $json = json_decode((string) file_get_contents($file->getPathname()), true);
+                    if (!is_array($json) || empty($json['name']) || !is_string($json['name'])) continue;
+                    //===> Same shape as the themes' reader: the Theme Part block compares it as is <===//
+                    $templates_meta[$json['name']] = array(
+                        "features" => isset($json['features']) ? $json['features'] : null,
+                        "options"  => isset($json['options']) ? $json['options'] : null,
+                    );
+                }
+            }
+
+            ksort($templates_meta);
+            if (get_option('templates_meta') !== $templates_meta) update_option('templates_meta', $templates_meta);
+            return $templates_meta;
+        }
+    endif;
+
+    //===> The themes' copy also defined this one; the theme parts scan below replaces it <===//
+    if (!function_exists('pds_templates_parts_register')) :
+        /**
+         * Rescan the theme's template-parts folder now (kept for themes that call it)
+         * @since Phenix Blocks 2.0.0-alpha.2
+         * @return void
+        */
+        function pds_templates_parts_register() { if (function_exists('pds_update_theme_parts')) pds_update_theme_parts(true); }
+    endif;
+
     //====> Theme Template Parts List <====//
     if (!function_exists('pds_update_theme_parts')) :
         /**
@@ -113,6 +158,7 @@
 
             $current_theme_parts = pds_get_theme_parts(get_template_directory()."/template-parts", 'php');
             if (get_option('theme_parts') !== $current_theme_parts) update_option('theme_parts', $current_theme_parts);
+            pds_templates_meta_register();
             set_transient('pds_theme_parts_scanned', 1, 5 * MINUTE_IN_SECONDS);
         }
 

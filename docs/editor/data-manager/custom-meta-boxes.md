@@ -47,3 +47,15 @@ How choice fields are saved:
 - **Switch**: `yes`, or nothing when off (an empty value when it is on by default, so the default does not come back).
 
 Options saved by the builder are rows of `value` and `label`; options set in code as `value => label` still work.
+
+## REST API
+
+Every field is registered with `register_post_meta()` / `register_term_meta()` (PB-546). It shows under `meta` in the REST response of its post types and taxonomies, and the block editor and other REST clients can read and write it:
+
+- Text-like fields, Select, Radio, Switch and Media File are strings. Numbers are strings too, and an empty number stays `""`.
+- Multi-Select, and Checkboxes with options, are arrays of strings.
+- A repeater is an array of objects with its sub-field keys; nested repeaters are arrays inside the row.
+- Values are cleaned the same way as on the post screen: tags are removed, unsafe URLs are dropped and empty repeater rows are removed.
+- Only users who can edit the post or term can write a field. Fields whose key starts with `_` are not registered and stay out of REST.
+- A post type needs `custom-fields` support for its meta to show in REST, so the plugin adds it to the post types a group is shown on.
+

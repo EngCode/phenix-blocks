@@ -333,6 +333,95 @@ if (!function_exists('pds_metabox_create')) :
         }
     endif;
 
+    //===> REST Schema of One Field (PB-546): strings, arrays of strings for multiple choices, repeaters as arrays of objects <===//
+    if (!function_exists('pds_metabox_rest_schema')) :
+        /**
+         * The REST schema of a custom field, by its type; repeater rows follow their sub-fields
+         * @since Phenix Blocks 2.0.0-alpha.2
+         * @return array
+        */
+        function pds_metabox_rest_schema($field, $depth = 0) {
+            $field = (array) $field;
+            $type  = $field["type"] ?? 'text';
+
+            //===> Repeater: an array of rows, each row an object of its sub-fields <===//
+            if ($type === 'repeater') {
+                $properties = array();
+                if ($depth < 5) foreach ((array) ($field["sub_fields"] ?? array()) as $sub) {
+                    $sub = (array) $sub;
+                    if (!empty($sub["name"])) $properties[$sub["name"]] = pds_metabox_rest_schema($sub, $depth + 1);
+                }
+                return array('type' => 'array', 'items' => array('type' => 'object', 'properties' => $properties, 'additionalProperties' => false));
+            }
+
+            //===> Multiple Choices: multi-select, and checkboxes with options (a single checkbox saves "yes") <===//
+            if ($type === 'multi-select' || ($type === 'option-checkbox' && !empty($field["options"]))) {
+                return array('type' => 'array', 'items' => array('type' => 'string'));
+            }
+
+            //===> Everything Else Is Saved as Text (numbers too, an empty number stays "") <===//
+            return array('type' => 'string');
+        }
+    endif;
+
+    //===> Clean a Value Written Through the REST API (and any update of the meta), by the field's type <===//
+    if (!function_exists('pds_metabox_rest_clean')) :
+        /**
+         * Sanitise a custom field value: repeater rows by their sub-fields, other values by pds_metabox_clean_value()
+         * @since Phenix Blocks 2.0.0-alpha.2
+         * @return mixed
+        */
+        function pds_metabox_rest_clean($field, $value) {
+            $field = (array) $field;
+            $type  = $field["type"] ?? 'text';
+            if ($type === 'repeater') return pds_metabox_clean_rows($field["sub_fields"] ?? array(), is_array($value) ? $value : array());
+            if (is_array($value)) return array_values(array_map('sanitize_text_field', array_filter($value, 'is_scalar')));
+            return pds_metabox_clean_value($type, is_scalar($value) ? (string) $value : '');
+        }
+    endif;
+
+    //===> Register a Group's Fields in the REST API (PB-546): post and term meta, editable by who can edit the post or term <===//
+    if (!function_exists('pds_metabox_rest_register')) :
+        /**
+         * register_post_meta() / register_term_meta() for each field of a group; keys starting with _ stay private
+         * @since Phenix Blocks 2.0.0-alpha.2
+         * @return void
+        */
+        function pds_metabox_rest_register($metabox_group) {
+            $metabox_group = (array) $metabox_group;
+            $datatype      = (array) ($metabox_group["datatype"] ?? array("post_types"));
+
+            foreach ((array) ($metabox_group["fields"] ?? array()) as $field) {
+                $field = (array) $field;
+                $name  = $field["name"] ?? '';
+                if (!is_string($name) || $name === '' || $name[0] === '_') continue;
+
+                //===> Shared Arguments <===//
+                $schema = pds_metabox_rest_schema($field);
+                $args   = array(
+                    'type'              => $schema['type'],
+                    'single'            => true,
+                    'description'       => sanitize_text_field($field["label"] ?? $name),
+                    'show_in_rest'      => array('schema' => $schema),
+                    'sanitize_callback' => function ($value) use ($field) { return pds_metabox_rest_clean($field, $value); },
+                );
+
+                //===> Post Types: meta shows in REST only where the post type supports custom-fields <===//
+                if (in_array("post_types", $datatype, true)) foreach ((array) ($metabox_group["post_types"] ?? array()) as $post_type) {
+                    if (!is_string($post_type) || !post_type_exists($post_type)) continue;
+                    if (!post_type_supports($post_type, 'custom-fields')) add_post_type_support($post_type, 'custom-fields');
+                    register_post_meta($post_type, $name, $args + array('auth_callback' => function ($allowed, $meta_key, $object_id) { return current_user_can('edit_post', $object_id); }));
+                }
+
+                //===> Taxonomies <===//
+                if (in_array("taxonomies", $datatype, true)) foreach ((array) ($metabox_group["taxonomies"] ?? array()) as $taxonomy) {
+                    if (!is_string($taxonomy) || !taxonomy_exists($taxonomy)) continue;
+                    register_term_meta($taxonomy, $name, $args + array('auth_callback' => function ($allowed, $meta_key, $object_id) { return current_user_can('edit_term', $object_id); }));
+                }
+            }
+        }
+    endif;
+
     //===> Create Metaboxes <===//
     /**
      * Add meta boxes (post screens) and term fields (taxonomy screens) for a list of field groups, with their save handlers
@@ -349,6 +438,9 @@ if (!function_exists('pds_metabox_create')) :
             $metabox_group["datatype"]   = (array) ($metabox_group["datatype"] ?? array("post_types"));
             $metabox_group["post_types"] = (array) ($metabox_group["post_types"] ?? array());
             $metabox_group["taxonomies"] = (array) ($metabox_group["taxonomies"] ?? array());
+
+            //===> Fields in the REST API, after the post types and taxonomies are registered (PB-546) <===//
+            add_action('init', function () use ($metabox_group) { pds_metabox_rest_register($metabox_group); }, 99);
 
             //===> Register Post Types Metaboxes <===//
             if (in_array("post_types", $metabox_group["datatype"])) {

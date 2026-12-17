@@ -2,7 +2,10 @@
 import {__} from '@wordpress/i18n';
 import {useState} from '@wordpress/element';
 import ServerSideRender from '@wordpress/server-side-render';
-import {PanelBody} from '@wordpress/components';
+import {PanelBody, Button} from '@wordpress/components';
+import {useDispatch} from '@wordpress/data';
+import {store as blockEditorStore} from '@wordpress/block-editor';
+import pageHeadBlocks from './convert';
 import {BlockControls, InspectorControls, useBlockProps} from '@wordpress/block-editor';
 
 //====> Phenix Modules <====//
@@ -24,7 +27,8 @@ export default function Edit(props) {
     const set_value = (target) => PhenixBlocks.set_value(target, attributes, setAttributes);
 
     //===> Get Properties <===//
-    const {attributes, setAttributes} = props;
+    const {attributes, setAttributes, clientId} = props;
+    const {replaceBlocks} = useDispatch(blockEditorStore);
     const blockProps = useBlockProps();
     const uniqueKey = blockProps.id;
 
@@ -52,6 +56,9 @@ export default function Edit(props) {
                     { "label": __("Title Only", "pds-blocks"), "value": "title"},
                     { "label": __("Breadcrumb", "pds-blocks"), "value": "breadcrumb"},
                 ]} />
+                {/*===> To Phenix Blocks (PB-529) <===*/}
+                <p className='fs-13 color-gray mt-15 mb-10'>{__("Edit the title and the breadcrumb as their own blocks: a Group with a Text bound to the Page Title and a Breadcrumb block. The page looks the same.", "pds-blocks")}</p>
+                <Button variant="secondary" onClick={() => replaceBlocks(clientId, pageHeadBlocks(attributes))}>{__("Convert to Blocks", "pds-blocks")}</Button>
             </PanelBody>
             {/*===> Styling per Screen <===*/}
             <SectionBar label={__("Styling · Per Screen", "pds-blocks")} />

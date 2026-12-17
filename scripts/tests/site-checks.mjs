@@ -24,6 +24,9 @@
  *     visitor sees the visitors-only blocks and not the logged-in ones; Logic Content transforms to a Group with the same rule.
  * 13. Custom Code (PB-524): HTML and Shortcode turn into the core blocks and back with the same code; an HTML block with a
  *     script saved by an administrator (a Google tag) prints the script.
+ * 14. Page Head as blocks (PB-525): on a post in a category, Page Head and the Breadcrumb block print the same items
+ *     (Home, Posts, the category, the title); a custom separator; the Page Title field shows the post title; Page Head
+ *     converts to a Group with a Text and a Breadcrumb that save valid and print the same title and items.
  * Exit code 1 when any check fails.
  */
 import { chromium, request } from 'playwright-core';
@@ -317,6 +320,41 @@ else {
     JSON.stringify(before) === JSON.stringify(after) ? pass(`users query: the Grid Row has the same classes as the old wrapper (${before.classes.join(' ')})`) : fail(`users query: wrapper before ${JSON.stringify(before)} after ${JSON.stringify(after)}`);
     /<h3[^>]*>[^<]+<\/h3>/.test(uqNew.html.slice(uqNew.html.indexOf('id="pq-uq"'))) ? pass('users query: the Card inside the Grid Row repeats per user') : fail('users query: no user card inside the Grid Row');
     [uqOld, uqNew].forEach(({html}) => { const problem = html.match(phpProblems); problem ? fail(`users query: PHP problem: ${problem[0]}`) : null; });
+}
+
+//===> 14. Page Head as Blocks <===//
+const headCategory = await api('/wp/v2/categories', { method: 'POST', data: { name: 'PH Section' } });
+const headCategoryId = headCategory.data?.id || (await api('/wp/v2/categories?search=PH%20Section')).data?.[0]?.id;
+const head = await page.evaluate(() => {
+    const {createBlock, serialize, switchToBlockType, parse} = wp.blocks;
+    const pageHead = createBlock('phenix/page-head', {typography: {align: 'tx-align-center', size: 'fs-16'}});
+    const [group] = switchToBlockType(pageHead, 'phenix/group') || [];
+    const valid = group ? parse(serialize([group])).every(function check(block) { return block.isValid && block.innerBlocks.every(check); }) : false;
+    return {
+        pageHead: serialize([pageHead]),
+        group: group ? serialize([group]) : '',
+        valid, inner: group ? group.innerBlocks.map(block => block.name).join(',') : '',
+        custom: serialize([createBlock('phenix/breadcrumb', {setting: {separator: '›', hide_home: true}})]),
+    };
+});
+head.inner === 'phenix/text,phenix/breadcrumb' && head.valid ? pass('page head: converts to a Group with a Text and a Breadcrumb that save valid') : fail(`page head: conversion gave "${head.inner}" (valid ${head.valid})`);
+const headPost = await api(`/wp/v2/${postsBase}`, { method: 'POST', data: { title: 'Head & Post', status: 'publish', categories: headCategoryId ? [headCategoryId] : [], content: [head.pageHead, head.group, head.custom].join('\n\n') } });
+if (headPost.error) fail(`page head: could not publish (${headPost.error})`);
+else {
+    await page.goto(`${url}/wp-admin/options-permalink.php`); //===> refresh the rewrite rules, then back to the editor for the next checks <===//
+    await page.goto(`${url}/wp-admin/post-new.php`, { waitUntil: "domcontentloaded", timeout: 120000 });
+    await page.waitForFunction(() => window.wp?.blocks?.getBlockType("phenix/custom-code"), null, { timeout: 120000 });
+    const html = await (await visitor.get(headPost.data.link.replace(/^https?:\/\/[^/]+/, ''))).text();
+    const problem = html.match(phpProblems);
+    if (problem) fail(`page head: PHP ${problem[1] || problem[2]}`);
+    const lists = [...html.matchAll(/<ul class="px-breadcrumb[^"]*"[^>]*>([\s\S]*?)<\/ul>/g)].map(match => match[0]);
+    const items = list => [...list.matchAll(/<li[^>]*>([\s\S]*?)<\/li>/g)].map(match => match[1].replace(/<[^>]+>/g, '').trim()).join(' / ');
+    const expected = items(lists[0] || '');
+    lists.length === 3 && /^Home \/ .+ \/ PH Section \/ Head (&amp;|&#0?38;) Post$/.test(expected) && items(lists[1]) === expected ? pass(`page head: Page Head and the Breadcrumb block print the same items (${expected})`) : fail(`page head: items ${lists.map(items).join(' | ')}`);
+    if (headCategoryId) await api(`/wp/v2/categories/${headCategoryId}?force=true`, { method: 'DELETE' }); //===> keep the Taxonomies check's terms first <===//
+    lists[2] && items(lists[2]) === expected.replace(/^Home \/ /, '') && lists[2].includes('--divider-icon: &quot;›&quot;') ? pass('page head: a Breadcrumb with a custom separator and no home item') : fail(`page head: custom breadcrumb ${lists[2] || 'missing'}`);
+    const titles = (html.match(/<h1 class="(color-inherit|wp-block-phenix-text[^"]*)">\s*Head (&amp;|&#0?38;) Post\s*<\/h1>/g) || []).length;
+    titles === 2 ? pass('page head: the Page Title field prints the post title as Page Head did') : fail(`page head: ${titles} of 2 titles are the post title`);
 }
 
 //===> 13. Custom Code and the Core Blocks <===//

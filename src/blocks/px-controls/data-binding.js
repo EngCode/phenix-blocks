@@ -52,6 +52,7 @@ const featuredImage = (post, select) => post.featured_media ? select(coreStore).
 //===> Fields per Item Type: key, label, and the value from the REST record (when the editor can read it) <===//
 const POST_FIELDS = [
     {key: 'title',       label: __('Title', 'pds-blocks'),          value: (post) => post.title?.raw ?? post.title?.rendered ?? post.title},
+    {key: 'page_title',  label: __('Page Title', 'pds-blocks'),     value: (post) => post.title?.raw ?? post.title?.rendered ?? post.title}, //===> PB-527: the viewed page's title (archive title on archives) <===//
     {key: 'excerpt',     label: __('Excerpt', 'pds-blocks'),        value: (post) => post.excerpt?.raw ?? post.excerpt?.rendered ?? post.excerpt},
     {key: 'date',        label: __('Date', 'pds-blocks'),           value: (post) => post.date ? new Date(post.date).toLocaleDateString() : ''},
     {key: 'link',        label: __('Link', 'pds-blocks'),           value: (post) => post.link},
@@ -103,6 +104,12 @@ if (typeof registerBlockBindingsSource === 'function' && !getBlockBindingsSource
                 const args = binding?.args || {};
                 const field = fields.find(item => item.key === args.key);
                 let value = record && field?.value ? field.value(record, select, args) : '';
+                //===> Page Title: the post being edited, not the item in context (in a template: the field name) <===//
+                if (args.key === 'page_title') {
+                    const editor = select('core/editor'), editedType = editor?.getCurrentPostType?.();
+                    const edited = editedType && !['wp_template', 'wp_template_part', 'wp_block'].includes(editedType) ? select(coreStore).getEditedEntityRecord('postType', editedType, editor.getCurrentPostId()) : null;
+                    value = edited ? field.value(edited, select, args) : '';
+                }
                 value = value === undefined || value === null ? '' : String(value);
 
                 //===> Addresses: an empty icon takes the featured image, other empty addresses keep the saved one <===//

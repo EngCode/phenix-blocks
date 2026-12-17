@@ -58,6 +58,9 @@ if (!function_exists('pds_data_binding_value')) :
         list($type, $id) = pds_data_binding_item($block_instance);
         $key = isset($source_args['key']) ? sanitize_key($source_args['key']) : '';
         if ($key === '') return null;
+
+        //===> Page Title (PB-527): the title of the page being viewed, whatever the item in context <===//
+        if ($key === 'page_title') return pds_page_title();
         $value = $id ? pds_data_binding_field($type, $id, $key, $source_args, $block_instance, $attribute_name) : null;
         $value = is_null($value) ? '' : trim((string) $value);
 
@@ -76,6 +79,22 @@ if (!function_exists('pds_data_binding_value')) :
     }
 endif;
 
+//==== The Title of the Page Being Viewed ====//
+if (!function_exists('pds_page_title')) :
+    /**
+     * The title Page Head printed (PB-527): the archive title on archives, the post or page title on single views,
+     * else the document title. Filterable with pds_page_title.
+     * @since Phenix Blocks 2.0.0-alpha.2
+     * @return string
+    */
+    function pds_page_title() {
+        if (is_archive() || is_category()) $title = wp_kses_post(get_the_archive_title());
+        elseif (is_singular()) $title = wp_kses_post(get_the_title(get_queried_object_id()));
+        else $title = esc_html(wp_get_document_title());
+        return (string) apply_filters('pds_page_title', $title);
+    }
+endif;
+
 //==== Field Names (placeholders) ====//
 if (!function_exists('pds_data_binding_label')) :
     /**
@@ -90,7 +109,7 @@ if (!function_exists('pds_data_binding_label')) :
             'meta' => __('Meta Field', 'pds-blocks'), 'name' => $type === 'user' ? __('Display Name', 'pds-blocks') : __('Name', 'pds-blocks'),
             'first_name' => __('First Name', 'pds-blocks'), 'last_name' => __('Last Name', 'pds-blocks'),
             'description' => $type === 'user' ? __('Biography', 'pds-blocks') : __('Description', 'pds-blocks'),
-            'posts_count' => __('Posts Count', 'pds-blocks'), 'count' => __('Count', 'pds-blocks'),
+            'posts_count' => __('Posts Count', 'pds-blocks'), 'count' => __('Count', 'pds-blocks'), 'page_title' => __('Page Title', 'pds-blocks'),
         );
         return $labels[$key] ?? $key;
     }

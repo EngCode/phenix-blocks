@@ -1,6 +1,71 @@
 <?php
 // This file is generated. Do not modify it manually.
 return array(
+	'breadcrumb' => array(
+		'apiVersion' => 3,
+		'name' => 'phenix/breadcrumb',
+		'version' => '1.0.0',
+		'title' => 'Breadcrumb',
+		'category' => 'phenix-blocks',
+		'description' => 'The links from the home page to the page being viewed. The items come from the site; the separator, the home link and the styling are set here.',
+		'keywords' => array(
+			'breadcrumb',
+			'page head',
+			'navigation'
+		),
+		'supports' => array(
+			'html' => false,
+			'renaming' => true,
+			'__experimentalOnEnter' => true,
+			'__experimentalMetadata' => true,
+			'interactivity' => array(
+				'clientNavigation' => true
+			)
+		),
+		'attributes' => array(
+			'metadata' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'preview' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'setting' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'typography' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'style' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'responsive' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			)
+		),
+		'example' => array(
+			'attributes' => array(
+				'preview' => true
+			)
+		),
+		'textdomain' => 'pds-blocks',
+		'editorScript' => 'file:./index.js'
+	),
 	'button' => array(
 		'apiVersion' => 3,
 		'name' => 'phenix/button',

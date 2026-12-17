@@ -228,6 +228,7 @@ if (!function_exists('pds_blocks_list')) :
             'grid-row'       => null,
             'grid-column'    => null,
             'page-head'      => 'px_head_render',
+            'breadcrumb'     => 'pds_breadcrumb_render',
             'query'          => 'px_query_render',
             'taxonomies'     => 'pds_taxonomies_render',
             'theme-part'     => 'px_theme_part_render',

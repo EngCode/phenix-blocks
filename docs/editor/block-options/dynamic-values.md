@@ -36,6 +36,7 @@ The fields depend on where the block is:
 | Post | `terms` | term names, comma-separated, of the taxonomy picked under **Dynamic Values** (default Categories) |
 | Post | `share` | the post's address on a share page: Facebook, X, LinkedIn, WhatsApp, Telegram or email (the network picked under **Dynamic Values**; for a Button link) |
 | Post | `meta` | a post meta value (the key picked under **Dynamic Values**) |
+| Any | `page_title` | **Page Title** (PB-527): the title of the page being viewed, whatever the item in context: the archive title on archives, the post or page title on single views, else the document title (`pds_page_title()`, filter `pds_page_title`). The editor shows the title of the post being edited, or the field name in a template |
 | User | `name`, `first_name`, `last_name`, `description`, `avatar`, `posts_url`, `website`, `posts_count` | as in [User Template](../../blocks/user-template.md#user-data-fields) |
 | Term | `name`, `description`, `count`, `link`, `meta` | the term's fields, or a term meta value |
 

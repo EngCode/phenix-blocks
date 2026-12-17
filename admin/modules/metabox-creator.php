@@ -72,6 +72,151 @@ if (!function_exists('pds_metabox_create')) :
         }
     endif;
 
+    //===> One Field: label, control and help text (PB-545: also inside repeater rows, with the row's input name) <===//
+    if (!function_exists('pds_metabox_field_html')) :
+        /**
+         * Markup of one custom field with every value escaped; $name is the input name, $value its value
+         * @since Phenix Blocks 2.0.0-alpha.2
+         * @return string
+        */
+        function pds_metabox_field_html($field, $name, $value, $has_value = true, $depth = 0) {
+            //===> Field Data <===//
+            $field = (array) $field;
+            $type  = $field["type"] ?? "text";
+            $label = $field["label"] ?? ($field["name"] ?? '');
+            if (!$has_value && isset($field["default"]) && $field["default"] !== '') $value = $field["default"];
+
+            //===> Builder Settings: help text, placeholder, required and width <===//
+            $is_required = !empty($field["required"]);
+            $placeholder = isset($field["placeholder"]) && $field["placeholder"] !== '' ? ' placeholder="'.esc_attr($field["placeholder"]).'"' : '';
+            $required    = $is_required ? ' required aria-required="true"' : '';
+            $help_html   = !empty($field["help"]) ? '<p class="pds-field-help">'.esc_html($field["help"]).'</p>' : '';
+            $width_class = array('half' => ' is-half', 'third' => ' is-third')[$field["width"] ?? ''] ?? '';
+            $label_html  = '<label class="fs-14 mb-5">'.esc_html($label).($is_required ? ' <span class="pds-field-required" aria-hidden="true">*</span>' : '').'</label>';
+            $input_class = "form-control radius-sm fs-13 mb-20 tx-nowrap";
+            $scalar      = is_scalar($value) ? (string) $value : '';
+            $field_html  = '';
+
+            //===> Textarea <===//
+            if ($type === "textarea") {
+                $field_html = $label_html.'<textarea name="'.esc_attr($name).'" class="form-control radius-sm fs-13 mb-20"'.$placeholder.$required.'>'.esc_textarea($scalar).'</textarea>';
+            }
+
+            //===> Media File: the file name, a button for the media library and the URL in a hidden input <===//
+            else if ($type === "media-file") {
+                $field_html  = $label_html.'<div class="col-auto px-custom-uploader flexbox flow-nowrap align-between border-1 border-solid border-alpha-10 bg-white radius-sm pds-15 align-center-y mb-20">';
+                $field_html .= '<span class="input-value tx-nowrap">'.esc_html($scalar !== '' ? basename($scalar) : __("No file", "pds-blocks")).'</span>';
+                $field_html .= '<button type="button" class="uploader-btn btn gray small radius-sm radius-end" onClick="PxWpUploader(event)">'.esc_html($scalar !== '' ? __("Replace", "pds-blocks") : __("Choose", "pds-blocks")).'</button>';
+                $field_html .= '<input type="hidden" name="'.esc_attr($name).'" class="uploader-input" value="'.esc_attr($scalar).'" />';
+                $field_html .= '</div>';
+            }
+
+            //===> Repeater: rows of sub-fields, nested repeaters included <===//
+            else if ($type === "repeater") {
+                $field_html = $label_html.pds_metabox_repeater_html($field, $name, $value, $depth);
+            }
+
+            //===> Select and Multi-Select: name[] and multiple, the saved value is an array <===//
+            else if ($type === "select" || $type === "multi-select") {
+                $is_multiple = $type === "multi-select";
+                $selected_values = $is_multiple ? array_map('strval', (array) ($value ?: array())) : array();
+                $field_html = $label_html.'<select name="'.esc_attr($name).($is_multiple ? '[]" multiple="multiple' : '').'" class="'.$input_class.'"'.$required.'>';
+                foreach (pds_metabox_field_options($field) as $option_value => $option_label) {
+                    if ($is_multiple && $option_value === '') continue;
+                    $is_selected = $is_multiple ? in_array((string) $option_value, $selected_values, true) : $scalar === (string) $option_value;
+                    $field_html .= '<option value="'.esc_attr($option_value).'" '.($is_selected ? 'selected="selected"' : '').'>'.esc_html($option_label).'</option>';
+                }
+                $field_html .= '</select>';
+            }
+
+            //===> Radio Buttons: one input per option (Yes / No when the field has no options) <===//
+            else if ($type === "option-radio") {
+                $options = pds_metabox_field_options($field);
+                if (empty($options)) $options = array('yes' => __("Yes", "pds-blocks"), 'no' => __("No", "pds-blocks"));
+                $field_html = $label_html.'<div class="pds-choices mb-20">';
+                foreach ($options as $option_value => $option_label) {
+                    if ($option_value === '') continue;
+                    $checked = ($scalar === (string) $option_value) ? 'checked' : '';
+                    $field_html .= '<label class="pds-choice"><input type="radio" name="'.esc_attr($name).'" value="'.esc_attr($option_value).'" '.$checked.$required.' /> <span>'.esc_html($option_label).'</span></label>';
+                }
+                $field_html .= '</div>';
+            }
+
+            //===> Checkboxes: one per option (saved as an array), or a single yes/no checkbox without options <===//
+            else if ($type === "option-checkbox") {
+                $options = pds_metabox_field_options($field);
+                if (empty($options)) {
+                    $checked = ($value === 'yes' || $value === true) ? 'checked' : '';
+                    $field_html = '<label class="pds-choice mb-20"><input type="checkbox" name="'.esc_attr($name).'" value="yes" '.$checked.' /> <span>'.esc_html($label).'</span></label>';
+                } else {
+                    $checked_values = array_map('strval', (array) ($value ?: array()));
+                    $field_html = $label_html.'<div class="pds-choices mb-20">';
+                    foreach ($options as $option_value => $option_label) {
+                        if ($option_value === '') continue;
+                        $checked = in_array((string) $option_value, $checked_values, true) ? 'checked' : '';
+                        $field_html .= '<label class="pds-choice"><input type="checkbox" name="'.esc_attr($name).'[]" value="'.esc_attr($option_value).'" '.$checked.' /> <span>'.esc_html($option_label).'</span></label>';
+                    }
+                    $field_html .= '</div>';
+                }
+            }
+
+            //===> Switch <===//
+            else if ($type === "option-switch") {
+                $checked = ($value === 'yes' || $value === true) ? 'checked' : '';
+                $field_html  = '<label class="small option-control flexbox flow-reverse align-center-y align-between fs-14 weight-medium" data-type="switch">';
+                $field_html .= '<input type="checkbox" name="'.esc_attr($name).'" value="yes" '.$checked.' class="'.$input_class.'" /><span class="switch"></span>';
+                $field_html .= '<span>'.esc_html($label).'</span>';
+                $field_html .= '</label>';
+            }
+
+            //===> Inputs: text, number, email, url, date, time, color <===//
+            else {
+                $field_html = $label_html.'<input type="'.esc_attr($type).'" name="'.esc_attr($name).'" value="'.esc_attr($scalar).'" class="'.$input_class.'"'.$placeholder.$required.' />';
+            }
+
+            return '<div class="col col-12 '.esc_attr($type).'-field'.$width_class.'">'.$field_html.$help_html.'</div>';
+        }
+    endif;
+
+    //===> Repeater: saved rows, a <template> row for new ones and nested repeaters (PB-545) <===//
+    if (!function_exists('pds_metabox_repeater_html')) :
+        /**
+         * Rows of a repeater field; a new row is the template with its __rowN__ token replaced by a number (admin/fields.js)
+         * @since Phenix Blocks 2.0.0-alpha.2
+         * @return string
+        */
+        function pds_metabox_repeater_html($field, $name, $rows, $depth = 0) {
+            //===> Rows and Sub-Fields <===//
+            $sub_fields = array_map(function ($sub) { return (array) $sub; }, (array) ($field["sub_fields"] ?? array()));
+            $rows  = maybe_unserialize($rows);
+            $rows  = is_array($rows) ? array_values(array_filter($rows, 'is_array')) : array();
+            $token = '__row'.(int) $depth.'__';
+
+            //===> One Row: its sub-fields named name[row][key] <===//
+            $row_html = function ($index, $row) use ($sub_fields, $name, $depth) {
+                $html = '<div class="pds-repeater-row"><div class="pds-repeater-fields">';
+                foreach ($sub_fields as $sub) {
+                    if (empty($sub["name"])) continue;
+                    $has  = array_key_exists($sub["name"], $row);
+                    $html .= pds_metabox_field_html($sub, $name.'['.$index.']['.$sub["name"].']', $has ? $row[$sub["name"]] : '', $has, $depth + 1);
+                }
+                $html .= '</div><button type="button" class="pds-repeater-remove" title="'.esc_attr__("Remove row", "pds-blocks").'" aria-label="'.esc_attr__("Remove row", "pds-blocks").'"><span aria-hidden="true">&times;</span></button></div>';
+                return $html;
+            };
+
+            //===> Output: a marker so an empty repeater is saved as empty, the rows, the template and the add button <===//
+            $html  = '<div class="pds-repeater" data-token="'.esc_attr($token).'" data-next="'.count($rows).'">';
+            if ($depth === 0) $html .= '<input type="hidden" name="'.esc_attr($name).'_pds_rows" value="1" />';
+            $html .= '<div class="pds-repeater-rows">';
+            foreach ($rows as $index => $row) $html .= $row_html($index, $row);
+            $html .= '</div>';
+            $html .= '<template class="pds-repeater-template">'.$row_html($token, array()).'</template>';
+            $html .= '<button type="button" class="pds-repeater-add btn small light radius-sm pxi-plus">'.esc_html__("Add Row", "pds-blocks").'</button>';
+            $html .= '</div>';
+            return $html;
+        }
+    endif;
+
     //===> Create Fields <===//
     if (!function_exists('pds_metabox_fields_create')) :
         /**
@@ -80,235 +225,21 @@ if (!function_exists('pds_metabox_create')) :
          * @return string
         */
         function pds_metabox_fields_create($metabox_group, $term) {
-            //===> Output <===//
             $output = '';
+            foreach ($metabox_group["fields"] as $field) {
+                $field = (array) $field;
+                if (empty($field["name"])) continue;
 
-            //===> Create Fields <===//
-            foreach($metabox_group["fields"] as $metabox) {
-                //===> Define Value and Metabox name <===//
-                $current_value;
-                $metabox = (array) $metabox;
-
-                //===> Get Current Value: the field's default until a value is saved <===//
+                //===> Current Value: the field's default until a value is saved <===//
                 if ($term && isset($term->term_id)) {
-                    $has_value     = metadata_exists('term', $term->term_id, $metabox["name"]);
-                    $current_value = get_term_meta($term->term_id, $metabox["name"], true);
+                    $has_value = metadata_exists('term', $term->term_id, $field["name"]);
+                    $value     = $has_value ? get_term_meta($term->term_id, $field["name"], true) : '';
                 } else {
-                    $has_value     = get_the_ID() && metadata_exists('post', get_the_ID(), $metabox["name"]);
-                    $current_value = $has_value ? get_post_meta(get_the_ID(), $metabox["name"], true) : '';
-                }
-                if (!$has_value && isset($metabox["default"]) && $metabox["default"] !== '') $current_value = $metabox["default"];
-
-                //===> Builder Settings (PB-545): help text, placeholder, required and width <===//
-                $is_required = !empty($metabox["required"]);
-                $placeholder = isset($metabox["placeholder"]) && $metabox["placeholder"] !== '' ? ' placeholder="'.esc_attr($metabox["placeholder"]).'"' : '';
-                $required    = $is_required ? ' required aria-required="true"' : '';
-                $help_html   = !empty($metabox["help"]) ? '<p class="pds-field-help">'.esc_html($metabox["help"]).'</p>' : '';
-                $width_class = array('half' => ' is-half', 'third' => ' is-third')[$metabox["width"] ?? ''] ?? '';
-
-                //===> Type Check Points <===//
-                $type_checkpoints = array(
-                    "isMedia"    => $metabox["type"] === "media-file",
-                    "isSelect"   => $metabox["type"] === "select" || $metabox["type"] === "multi-select",
-                    "isTextarea" => $metabox["type"] === "textarea",
-                    "isRadio"    => $metabox["type"] === "option-radio",
-                    "isSwitch"   => $metabox["type"] === "option-switch",
-                    "isCheckbox" => $metabox["type"] === "option-checkbox",
-                    "isRepeater" => $metabox["type"] === "repeater",
-                );
-
-                //===> Create Field Label <===//
-                $label_html = '<label class="fs-14 mb-5">' . esc_html($metabox["label"]) . ($is_required ? ' <span class="pds-field-required" aria-hidden="true">*</span>' : '') . '</label>';
-                $input_classes = "form-control radius-sm fs-13 mb-20 tx-nowrap";
-                $textarea_classes = "form-control radius-sm fs-13 mb-20";
-                $field_html = '';
-
-                //===> for Textarea Type <===//
-                if ($type_checkpoints["isTextarea"]) {
-                    $field_html = $label_html;
-                    $field_html .= '<textarea name="'.esc_attr($metabox["name"]).'" class="'.$textarea_classes.'"'.$placeholder.$required.'>'.esc_textarea((string) $current_value).'</textarea>';
+                    $has_value = get_the_ID() && metadata_exists('post', get_the_ID(), $field["name"]);
+                    $value     = $has_value ? get_post_meta(get_the_ID(), $field["name"], true) : '';
                 }
 
-                //===> for Media Uploader Type <===//
-                else if ($type_checkpoints["isMedia"]) {
-                    //===> Get the File Name and Type <===//
-                    $file_name = basename($current_value);
-                    // $file_type = (array) wp_check_filetype($file_name);
-                    //===> Check Types <===//
-                    // if (strpos($file_type['type'], 'image') !== false) {$file_type = 'image';}
-                    // if (strpos($file_type['type'], 'video') !== false) {$file_type = 'video';}
-                    // if (strpos($file_type['type'], 'audio') !== false) {$file_type = 'audio';}
-                    //===> Generate Output <===//
-                    $field_html =  '<label class="fs-14 mb-5">'.esc_html($metabox["label"]).'</label>';
-                    $field_html .= '<div class="col-auto px-custom-uploader flexbox flow-nowrap align-between border-1 border-solid border-alpha-10 bg-white radius-sm pds-15 align-center-y mb-20">';
-                        $field_html .=  '<span class="input-value tx-nowrap">'.esc_html($file_name).'</span>';
-                        $field_html .=  '<button type="button" class="uploader-btn btn gray small radius-sm radius-end" onClick="PxWpUploader(event)">'.__("Replace", "pds-blocks").'</button>';
-                        $field_html .=  '<input type="hidden" name="'.esc_attr($metabox["name"]).'" class="uploader-input" value="'.esc_attr((string) $current_value).'" />';
-                    $field_html .= '</div>';
-                }
-
-                //===> for Repeater Type <===//
-                else if ($type_checkpoints["isRepeater"]) {
-                    $field_html = $label_html;
-                    $field_html .= '<div class="px-form-repeater" data-fields-key="'.esc_attr($metabox["name"]).'">';
-                    $field_html .= '<div class="px-repeater-items pdx-15 pdt-15 border-1 border-solid border-alpha-10 radius-sm">';
-
-                    //===> Get existing repeater data <===//
-                    $repeater_data = maybe_unserialize($current_value);
-                    if (!is_array($repeater_data)) $repeater_data = array();
-
-                    //===> Create the first row (template row) <===//
-                    $field_html .= '<div class="px-form-repeater-fields flexbox flow-nowrap align-stretch mb-10" data-item-key="0">';
-                    
-                    //===> Create sub-fields <===//
-                    if (isset($metabox["sub_fields"]) && is_array($metabox["sub_fields"])) {
-                        foreach ($metabox["sub_fields"] as $sub_field) {
-                            $sub_field = (array) $sub_field;
-                            $sub_value = isset($repeater_data[0][$sub_field["name"]]) ? esc_attr($repeater_data[0][$sub_field["name"]]) : '';
-                            
-                            $field_html .= '<div class="px-repeater-sub-field flex-1 mx-5">';
-                            $field_html .= '<label class="fs-12 mb-5 weight-bold">'.esc_html($sub_field["label"]).'</label>';
-                            
-                            //===> Handle different sub-field types <===//
-                            if ($sub_field["type"] === "select" && isset($sub_field["options"])) {
-                                $field_html .= '<select name="'.esc_attr($sub_field["name"]).'" class="form-control radius-sm fs-12">';
-                                foreach ($sub_field["options"] as $option_value => $option_label) {
-                                    $selected = ($sub_value === $option_value) ? 'selected="selected"' : '';
-                                    $field_html .= '<option value="'.esc_attr($option_value).'" '.$selected.'>'.esc_html($option_label).'</option>';
-                                }
-                                $field_html .= '</select>';
-                            } else if ($sub_field["type"] === "textarea") {
-                                $field_html .= '<textarea name="'.esc_attr($sub_field["name"]).'" class="form-control radius-sm fs-12" rows="2">'.$sub_value.'</textarea>';
-                            } else {
-                                $field_html .= '<input type="'.esc_attr($sub_field["type"]).'" name="'.esc_attr($sub_field["name"]).'" value="'.$sub_value.'" class="form-control radius-sm fs-12" />';
-                            }
-                            $field_html .= '</div>';
-                        }
-                    }
-                    
-                    $field_html .= '</div>'; // End first row
-
-                    //===> Create additional existing rows <===//
-                    if (!empty($repeater_data)) {
-                        for ($i = 1; $i < count($repeater_data); $i++) {
-                            $row_data = $repeater_data[$i];
-                            
-                            $field_html .= '<div class="px-form-repeater-fields flexbox flow-nowrap align-stretch mb-10 pd-10 border-1 border-solid border-alpha-10 radius-sm" data-item-key="'.$i.'">';
-                            
-                            //===> Create sub-fields for this row <===//
-                            if (isset($metabox["sub_fields"]) && is_array($metabox["sub_fields"])) {
-                                foreach ($metabox["sub_fields"] as $sub_field) {
-                                    $sub_field = (array) $sub_field;
-                                    $sub_value = isset($row_data[$sub_field["name"]]) ? esc_attr($row_data[$sub_field["name"]]) : '';
-                                    $sub_field_name = $metabox["name"].'['.$i.']['.$sub_field["name"].']';
-                                    
-                                    $field_html .= '<div class="px-repeater-sub-field flex-1 mx-5">';
-                                    $field_html .= '<label class="fs-12 mb-5 weight-bold">'.esc_html($sub_field["label"]).'</label>';
-                                    
-                                    //===> Handle different sub-field types <===//
-                                    if ($sub_field["type"] === "select" && isset($sub_field["options"])) {
-                                        $field_html .= '<select name="'.esc_attr($sub_field_name).'" class="form-control radius-sm fs-12">';
-                                        foreach ($sub_field["options"] as $option_value => $option_label) {
-                                            $selected = ($sub_value === $option_value) ? 'selected="selected"' : '';
-                                            $field_html .= '<option value="'.esc_attr($option_value).'" '.$selected.'>'.esc_html($option_label).'</option>';
-                                        }
-                                        $field_html .= '</select>';
-                                    } else if ($sub_field["type"] === "textarea") {
-                                        $field_html .= '<textarea name="'.esc_attr($sub_field_name).'" class="form-control radius-sm fs-12" rows="2">'.$sub_value.'</textarea>';
-                                    } else {
-                                        $field_html .= '<input type="'.esc_attr($sub_field["type"]).'" name="'.esc_attr($sub_field_name).'" value="'.$sub_value.'" class="form-control radius-sm fs-12" />';
-                                    }
-                                    $field_html .= '</div>';
-                                }
-                            }
-                            
-                            //===> Add remove button for existing rows <===//
-                            $field_html .= '<div class="px-repeater-actions align-self-end mx-5">';
-                            $field_html .= '<button type="button" class="btn danger square mb-15 tiny radius-sm px-repeater-remove pxi-line-solid" title="'.__("Remove", "pds-blocks").'"></button>';
-                            $field_html .= '</div>';
-                            $field_html .= '</div>';
-                        }
-                    }
-
-                    $field_html .= '</div>'; // End px-repeater-items
-
-                    //===> Add new row button <===//
-                    $field_html .= '<button type="button" class="btn btn-icon primary small radius-sm mt-10 px-repeater-add pxi-plus">';
-                    $field_html .= ' '.__("Add New", "pds-blocks");
-                    $field_html .= '</button>';
-
-                    $field_html .= '</div>'; // End px-form-repeater
-                }
-
-                //===> for Select and Multi-Select Types <===//
-                else if ($type_checkpoints["isSelect"]) {
-                    //===> Multi-Select: name[] and multiple, the saved value is an array <===//
-                    $is_multiple = $metabox["type"] === "multi-select";
-                    $selected_values = $is_multiple ? array_map('strval', (array) ($current_value ?: array())) : array();
-
-                    $field_html = $label_html;
-                    $field_html .= '<select name="'.esc_attr($metabox["name"]).($is_multiple ? '[]" multiple="multiple' : '').'" class="'.$input_classes.'"'.$required.'>';
-
-                    //===> Generate select options <===//
-                    foreach (pds_metabox_field_options($metabox) as $option_value => $option_label) {
-                        if ($is_multiple && $option_value === '') continue;
-                        $is_selected = $is_multiple ? in_array((string) $option_value, $selected_values, true) : $current_value == $option_value;
-                        $field_html .= '<option value="'.esc_attr($option_value).'" '.($is_selected ? 'selected="selected"' : '').'>'.esc_html($option_label).'</option>';
-                    }
-
-                    $field_html .= '</select>';
-                }
-
-                //===> for Radio Buttons: one input per option (Yes / No when the field has no options) <===//
-                else if ($type_checkpoints["isRadio"]) {
-                    $options = pds_metabox_field_options($metabox);
-                    if (empty($options)) $options = array('yes' => __("Yes", "pds-blocks"), 'no' => __("No", "pds-blocks"));
-
-                    $field_html = $label_html.'<div class="pds-choices mb-20">';
-                    foreach ($options as $option_value => $option_label) {
-                        if ($option_value === '') continue;
-                        $checked = ((string) $current_value === (string) $option_value) ? 'checked' : '';
-                        $field_html .= '<label class="pds-choice"><input type="radio" name="'.esc_attr($metabox["name"]).'" value="'.esc_attr($option_value).'" '.$checked.$required.' /> <span>'.esc_html($option_label).'</span></label>';
-                    }
-                    $field_html .= '</div>';
-                }
-
-                //===> for Checkboxes: one per option (saved as an array), or a single yes/no checkbox without options <===//
-                else if ($type_checkpoints["isCheckbox"]) {
-                    $options = pds_metabox_field_options($metabox);
-
-                    if (empty($options)) {
-                        $checked = ($current_value === 'yes' || $current_value === true) ? 'checked' : '';
-                        $field_html = '<label class="pds-choice mb-20"><input type="checkbox" name="'.esc_attr($metabox["name"]).'" value="yes" '.$checked.' /> <span>'.esc_html($metabox["label"]).'</span></label>';
-                    } else {
-                        $checked_values = array_map('strval', (array) ($current_value ?: array()));
-                        $field_html = $label_html.'<div class="pds-choices mb-20">';
-                        foreach ($options as $option_value => $option_label) {
-                            if ($option_value === '') continue;
-                            $checked = in_array((string) $option_value, $checked_values, true) ? 'checked' : '';
-                            $field_html .= '<label class="pds-choice"><input type="checkbox" name="'.esc_attr($metabox["name"]).'[]" value="'.esc_attr($option_value).'" '.$checked.' /> <span>'.esc_html($option_label).'</span></label>';
-                        }
-                        $field_html .= '</div>';
-                    }
-                }
-
-                //===> For Swutch Toggles <===//
-                else if ($type_checkpoints["isSwitch"]) {
-                    $checked = ($current_value === 'yes' || $current_value === true) ? 'checked' : '';
-                    $field_html .= '<label class="small option-control flexbox flow-reverse align-center-y align-between fs-14 weight-medium" data-type="switch">';
-                    $field_html .= '<input type="checkbox" name="'.esc_attr($metabox["name"]).'" value="yes" '.$checked.' class="'.$input_classes.'" /><span class="switch"></span>';
-                    $field_html .= '<span>'.esc_html($metabox["label"]).'</span>';
-                    $field_html .= '</label>';
-                }
-
-                //===> for Input Field Type <===//
-                else {
-                    $field_html = $label_html;
-                    $field_html .= '<input type="'.esc_attr($metabox["type"]).'" name="'.esc_attr($metabox["name"]).'" value="'.esc_attr(is_scalar($current_value) ? (string) $current_value : '').'" class="'.$input_classes.'"'.$placeholder.$required.' />';
-                }
-
-                //===> Return Final HTML <===//
-                $output .= '<div class="col col-12 '.esc_attr($metabox["type"]).'-field'.$width_class.'">'.$field_html.$help_html.'</div>';
+                $output .= pds_metabox_field_html($field, $field["name"], $value, $has_value);
             }
 
             //===> .pds-ui.pds-fields: styled by pds-admin.css, so admin screens need no Phenix CSS <===//
@@ -328,13 +259,76 @@ if (!function_exists('pds_metabox_create')) :
             switch ($type) {
                 case "textarea":
                 case "editor":   return sanitize_textarea_field($raw_value);
-                case "number":   return is_numeric($raw_value) ? $raw_value : 0;
+                case "number":   return $raw_value === '' ? '' : (is_numeric($raw_value) ? $raw_value : 0);
                 case "url":      return esc_url_raw($raw_value);
                 case "email":    return sanitize_email($raw_value);
-                case "color":    return sanitize_hex_color($raw_value);
+                case "color":    return (string) sanitize_hex_color($raw_value);
                 case "checkbox":
                 case "switch":   return $raw_value === "on" ? "on" : "";
                 default:         return sanitize_text_field($raw_value);
+            }
+        }
+    endif;
+
+    //===> Clean Repeater Rows: each row keeps its sub-fields (nested repeaters included), empty rows are dropped <===//
+    if (!function_exists('pds_metabox_clean_rows')) :
+        /**
+         * Sanitise posted repeater rows by their sub-field types
+         * @since Phenix Blocks 2.0.0-alpha.2
+         * @return array
+        */
+        function pds_metabox_clean_rows($sub_fields, $rows, $depth = 0) {
+            if (!is_array($rows) || $depth > 5) return array();
+            $clean = array();
+            foreach ($rows as $row) {
+                if (!is_array($row)) continue;
+                $item   = array();
+                $filled = false;
+                foreach ((array) $sub_fields as $sub) {
+                    $sub  = (array) $sub;
+                    $key  = $sub["name"] ?? '';
+                    $type = $sub["type"] ?? 'text';
+                    if ($key === '') continue;
+                    if ($type === 'repeater') $value = pds_metabox_clean_rows($sub["sub_fields"] ?? array(), $row[$key] ?? array(), $depth + 1);
+                    else $value = isset($row[$key]) ? pds_metabox_clean_value($type, $row[$key]) : '';
+                    if ($value !== '' && $value !== array() && $value !== null) $filled = true;
+                    $item[$key] = $value;
+                }
+                if ($filled) $clean[] = $item;
+            }
+            return $clean;
+        }
+    endif;
+
+    //===> Save One Field From the Posted Form: update, delete or leave it (posts and terms) <===//
+    if (!function_exists('pds_metabox_save_field')) :
+        /**
+         * Save a posted custom field as post or term meta ($meta_type is post or term)
+         * @since Phenix Blocks 2.0.0-alpha.2
+         * @return void
+        */
+        function pds_metabox_save_field($meta_type, $object_id, $field) {
+            $field = (array) $field;
+            $name  = $field["name"] ?? '';
+            $type  = $field["type"] ?? 'text';
+            if ($name === '') return;
+
+            //===> Repeater: the rows, or nothing when the form had the repeater and no rows <===//
+            if ($type === "repeater") {
+                if (!isset($_POST[$name]) && !isset($_POST[$name.'_pds_rows'])) return;
+                $rows = pds_metabox_clean_rows($field["sub_fields"] ?? array(), $_POST[$name] ?? array());
+                if ($rows) update_metadata($meta_type, $object_id, $name, $rows);
+                else delete_metadata($meta_type, $object_id, $name);
+                return;
+            }
+
+            //===> Other Fields <===//
+            if (isset($_POST[$name])) {
+                update_metadata($meta_type, $object_id, $name, pds_metabox_clean_value($type, $_POST[$name]));
+            } else if (pds_metabox_clears_when_empty($type)) {
+                //===> Unchecked switch or checkbox, no radio or multi-select choice: a field with a default keeps an empty value <===//
+                if (isset($field["default"]) && $field["default"] !== '') update_metadata($meta_type, $object_id, $name, '');
+                else delete_metadata($meta_type, $object_id, $name);
             }
         }
     endif;
@@ -383,55 +377,7 @@ if (!function_exists('pds_metabox_create')) :
                     if (!wp_verify_nonce($_POST[$metabox_group["name"] . '_nonce'], basename(__FILE__))) return $post_id;
 
                     //===> Save Fields <===//
-                    foreach($metabox_group["fields"] as $metabox) {
-                        $metabox = (array) $metabox;
-                        
-                        //===> Handle repeater fields differently <===//
-                        if ($metabox["type"] === "repeater") {
-                            $repeater_data = array();
-                            
-                            if (isset($_POST[$metabox["name"]]) && is_array($_POST[$metabox["name"]])) {
-                                foreach ($_POST[$metabox["name"]] as $index => $row_data) {
-                                    if (is_array($row_data)) {
-                                        $clean_row = array();
-                                        foreach ($row_data as $field_key => $field_value) {
-                                            $clean_row[$field_key] = sanitize_text_field($field_value);
-                                        }
-                                        
-                                        //===> Only save non-empty rows <===//
-                                        $has_content = false;
-                                        foreach ($clean_row as $value) {
-                                            if (!empty(trim($value))) {
-                                                $has_content = true;
-                                                break;
-                                            }
-                                        }
-                                        
-                                        if ($has_content) {
-                                            $repeater_data[] = $clean_row;
-                                        }
-                                    }
-                                }
-                            }
-                            
-                            //===> Save or delete meta <===//
-                            if (!empty($repeater_data)) {
-                                update_post_meta($post_id, $metabox["name"], $repeater_data);
-                            }
-                        } 
-                        //===> Handle regular fields <===//
-                        elseif (isset($_POST[$metabox["name"]])) {
-                            //===> Sanitize by field type <===//
-                            $clean_value = pds_metabox_clean_value($metabox["type"] ?? "text", $_POST[$metabox["name"]]);
-                            update_post_meta($post_id, $metabox["name"], $clean_value);
-                        }
-                        //===> Unchecked switch / checkbox, no radio or multi-select choice <===//
-                        elseif (pds_metabox_clears_when_empty($metabox["type"] ?? "")) {
-                            //===> A field with a default keeps an empty value, or the default would come back <===//
-                            if (isset($metabox["default"]) && $metabox["default"] !== '') update_post_meta($post_id, $metabox["name"], '');
-                            else delete_post_meta($post_id, $metabox["name"]);
-                        }
-                    }
+                    foreach ($metabox_group["fields"] as $field) pds_metabox_save_field('post', $post_id, $field);
                 });
             } 
 
@@ -465,52 +411,7 @@ if (!function_exists('pds_metabox_create')) :
                         if (!wp_verify_nonce($_POST[$metabox_group["name"] . '_nonce'], basename(__FILE__))) return $term_id;
         
                         //===> Save Fields <===//
-                        foreach($metabox_group["fields"] as $metabox) {
-                            $metabox = (array) $metabox;
-                            
-                            //===> Handle repeater fields differently <===//
-                            if ($metabox["type"] === "repeater") {
-                                $repeater_data = array();
-                                
-                                if (isset($_POST[$metabox["name"]]) && is_array($_POST[$metabox["name"]])) {
-                                    foreach ($_POST[$metabox["name"]] as $index => $row_data) {
-                                        if (is_array($row_data)) {
-                                            $clean_row = array();
-                                            foreach ($row_data as $field_key => $field_value) {
-                                                $clean_row[$field_key] = sanitize_text_field($field_value);
-                                            }
-                                            
-                                            //===> Only save non-empty rows <===//
-                                            $has_content = false;
-                                            foreach ($clean_row as $value) {
-                                                if (!empty(trim($value))) {
-                                                    $has_content = true;
-                                                    break;
-                                                }
-                                            }
-                                            
-                                            if ($has_content) {
-                                                $repeater_data[] = $clean_row;
-                                            }
-                                        }
-                                    }
-                                }
-                                
-                                //===> Save or delete meta <===//
-                                if (!empty($repeater_data)) {
-                                    update_term_meta($term_id, $metabox["name"], $repeater_data);
-                                }
-                            } else {
-                                //===> Handle regular fields <===//
-                                if (isset($_POST[$metabox["name"]])) {
-                                    update_term_meta($term_id, $metabox["name"], pds_metabox_clean_value($metabox["type"] ?? "text", $_POST[$metabox["name"]]));
-                                } else if (pds_metabox_clears_when_empty($metabox["type"] ?? "")) {
-                                    //===> Unchecked switch / checkbox, no radio or multi-select choice (a field with a default keeps an empty value) <===//
-                                    if (isset($metabox["default"]) && $metabox["default"] !== '') update_term_meta($term_id, $metabox["name"], '');
-                                    else delete_term_meta($term_id, $metabox["name"]);
-                                }
-                            }
-                        }
+                        foreach ($metabox_group["fields"] as $field) pds_metabox_save_field('term', $term_id, $field);
                     });
 
                     //====> Save Metaboxes in Creating Mode <=====//
@@ -521,54 +422,7 @@ if (!function_exists('pds_metabox_create')) :
                         if (!wp_verify_nonce($_POST[$metabox_group["name"] . '_nonce'], basename(__FILE__))) return $term_id;
         
                         //===> Save Fields <===//
-                        foreach($metabox_group["fields"] as $metabox) {
-                            $metabox = (array) $metabox;
-                            
-                            //===> Handle repeater fields differently <===//
-                            if ($metabox["type"] === "repeater") {
-                                $repeater_data = array();
-                                
-                                if (isset($_POST[$metabox["name"]]) && is_array($_POST[$metabox["name"]])) {
-                                    foreach ($_POST[$metabox["name"]] as $index => $row_data) {
-                                        if (is_array($row_data)) {
-                                            $clean_row = array();
-                                            foreach ($row_data as $field_key => $field_value) {
-                                                $clean_row[$field_key] = sanitize_text_field($field_value);
-                                            }
-                                            
-                                            //===> Only save non-empty rows <===//
-                                            $has_content = false;
-                                            foreach ($clean_row as $value) {
-                                                if (!empty(trim($value))) {
-                                                    $has_content = true;
-                                                    break;
-                                                }
-                                            }
-                                            
-                                            if ($has_content) {
-                                                $repeater_data[] = $clean_row;
-                                            }
-                                        }
-                                    }
-                                }
-                                
-                                //===> Save or delete meta <===//
-                                if (!empty($repeater_data)) {
-                                    update_term_meta($term_id, $metabox["name"], $repeater_data);
-                                } else {
-                                    delete_term_meta($term_id, $metabox["name"]);
-                                }
-                            } else {
-                                //===> Handle regular fields <===//
-                                if (isset($_POST[$metabox["name"]])) {
-                                    update_term_meta($term_id, $metabox["name"], pds_metabox_clean_value($metabox["type"] ?? "text", $_POST[$metabox["name"]]));
-                                } else if (pds_metabox_clears_when_empty($metabox["type"] ?? "")) {
-                                    //===> Unchecked switch / checkbox, no radio or multi-select choice (a field with a default keeps an empty value) <===//
-                                    if (isset($metabox["default"]) && $metabox["default"] !== '') update_term_meta($term_id, $metabox["name"], '');
-                                    else delete_term_meta($term_id, $metabox["name"]);
-                                }
-                            }
-                        }
+                        foreach ($metabox_group["fields"] as $field) pds_metabox_save_field('term', $term_id, $field);
                     });
                 }
             }

@@ -29,13 +29,15 @@ Each field has:
 | **Default Value** | shown until a value is saved; for Select and Radio Buttons an option value. A Switch has **On by default** |
 | **Required** | marks the field with `*` and the browser asks for a value |
 | **Options** | Select, Multi-Select, Radio Buttons and Checkboxes: **A list I write** (rows of value and label; an empty label uses the value) or **Published posts of these post types** |
-| **Sub-Fields** | Repeater: the fields of each row (label, key and a text, textarea, number, email, URL or date type) |
+| **Sub-Fields** | Repeater: the fields of each row, set up like any field (every type, Media File and Select included). A sub-field can be a repeater too, three levels deep at most. In a row, fields set to **Auto** width share the line |
 
 ![Add a meta box](/images/2025/01/metafields-add-png.avif)
 
 The list works like the Post Types list: **Quick Edit** changes the group title in the row, **Advanced** opens the full form, **Delete** asks first, and **Search** filters by title or key. Saved values stay in the database when a group is deleted.
 
 The values are stored as normal post or term meta under the field name, so they can be read with `get_post_meta()` / `get_term_meta()`, shown by Query blocks and theme parts, and used for filtering. Meta boxes can be exported and imported as JSON. For developers: `pds_metabox_create()`.
+
+On the post or term screen, **Add Row** adds a row to a repeater and **×** removes it. Rows left empty are not saved, and removing every row clears the value. A repeater is saved as an array of rows, each row an array of its sub-field keys (a nested repeater is an array of rows inside the row).
 
 How choice fields are saved:
 

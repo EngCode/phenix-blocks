@@ -638,6 +638,7 @@ if (!function_exists('pds_metabox_screen_assets')) :
 		if (!is_array($metaboxes) || count($metaboxes) === 0) return;
 
 		pds_phenix_admin_ui();
+		wp_enqueue_script('pds-fields', PDS_BLOCKS_URL.'admin/fields.js', array(), PDS_BLOCKS_VERSION, true);
 	}
 
 	add_action('admin_enqueue_scripts', 'pds_metabox_screen_assets', 20);

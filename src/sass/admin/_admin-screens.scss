@@ -345,6 +345,12 @@
         > .btn {margin-block-start: var(--pds-space-2);}
         .pds-dm-help {margin-block: var(--pds-space-2) 0;}
     }
+    //===> Repeater sub-fields: the same rows, one level in <===//
+    .pds-fb-subs {
+        > .pds-fb-list {margin-block-end: var(--pds-space-2);}
+        .pds-fb-row {padding-block: var(--pds-space-1);}
+        .pds-fb-body {background: var(--pds-color-surface);}
+    }
     .pds-fb-source, .pds-fb-post-types {display: flex; flex-wrap: wrap; gap: var(--pds-space-2) var(--pds-space-4); margin-block-end: var(--pds-space-2);}
     .pds-fb-source label, .pds-fb-post-types label {display: inline-flex; align-items: center; gap: var(--pds-space-1); font-size: var(--pds-font-size);}
     .pds-fb-source input, .pds-fb-post-types input {appearance: auto; width: 16px; height: 16px; margin: 0; accent-color: var(--pds-color-primary); &::before {display: none;}}
@@ -354,7 +360,6 @@
         grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
         gap: var(--pds-space-2);
         align-items: center;
-        &.is-sub {grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 140px auto;}
     }
 
     //===> Collapsed Form Sections (details): options most items keep at their defaults <===//
@@ -399,7 +404,6 @@
     @media (max-width: 782px) {
         .pds-fb-layout, .pds-fb-grid {grid-template-columns: minmax(0, 1fr);}
         .pds-fb-aside {position: static; order: -1;}
-        .pds-fb-option.is-sub {grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);}
         .pds-dm-toolbar {flex-wrap: wrap;}
         .pds-dm-row-main {flex-wrap: wrap;}
         .pds-dm-title {flex: 1 1 calc(100% - 44px);}

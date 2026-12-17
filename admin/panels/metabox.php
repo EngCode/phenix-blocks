@@ -31,7 +31,7 @@
                     <h5 class="pds-fb-title"><?php echo esc_html__('Fields', 'pds-blocks'); ?> <span class="pds-dm-chip is-count pds-fb-count">0</span></h5>
                     <button type="button" class="pds-fb-add btn small primary radius-sm pxi-plus"><?php echo esc_html__('Add Field', 'pds-blocks'); ?></button>
                 </div>
-                <ol class="pds-fb-list reset-list"></ol>
+                <div class="pds-fb-main"></div>
                 <p class="pds-fb-empty"><?php echo esc_html__('No fields yet. Add the first one.', 'pds-blocks'); ?></p>
             </div>
 

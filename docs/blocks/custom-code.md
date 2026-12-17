@@ -26,6 +26,7 @@ title: "Custom Code"
 | `preview` | boolean | `false` |
 | `type` | string | `"html"` |
 | `code` | string | `""` |
+| `print_in` | string | `""` |
 | `code_preview` | boolean | `false` |
 | `dev_preview` | boolean | `false` |
 
@@ -51,7 +52,7 @@ Adds custom HTML, CSS, JavaScript or a shortcode to a page.
 
 ## Editor options
 
-- **Sidebar** (PB-500): **Code Type** (HTML, CSS, JS, Shortcode); chips **Preview** (render the code in the editor) and **Developer Mode**. For HTML and Shortcode, a note and a **Switch to Custom HTML** / **Switch to Shortcode** button (PB-524).
+- **Sidebar** (PB-500): **Code Type** (HTML, CSS, JS, Shortcode); chips **Preview** (render the code in the editor) and **Developer Mode**. **Print In** (HTML, CSS and JS; PB-524): **Here** (default, where the block is), **Page Head** or **Page Footer**. For HTML and Shortcode, a note and a **Switch to Custom HTML** / **Switch to Shortcode** button (PB-524).
 - No toolbar options.
 - The code is typed in the block itself.
 
@@ -63,6 +64,10 @@ Dynamic (rendered in PHP by `px_custom_code_render`):
 - **CSS** goes into a `<style>` tag (tags are stripped).
 - **JS** goes into a `<script>` that runs after `DOMContentLoaded` (tags are stripped).
 - **Shortcode** is run through `do_shortcode()`: type one or more shortcodes, such as `[contact-form-7 id="123"]`. **Preview** shows the shortcode's output in the editor.
+
+## Print In
+
+Snippets such as Google Tag Manager ask for part of their code in `<head>` and part after `<body>`. **Page Head** prints the code on `wp_head` and **Page Footer** on `wp_footer`, once each, and nothing where the block is. The editor preview still shows the code in place. With a classic theme the content renders after the head, so the head code of the viewed post or page is read from its content on `wp_head`; head code in other places that render later (a widget, for example) goes to the footer instead. Shortcodes always print in place.
 
 ## Who can add code
 

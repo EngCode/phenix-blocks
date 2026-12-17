@@ -13,7 +13,26 @@ if (!defined('ABSPATH')) : die('You are not allowed to call this page directly.'
  * @return string
 */
 function px_custom_code_render($block_attributes, $content) {
+    $markup = pds_custom_code_markup($block_attributes);
+
+    //===> Print In: the page head or footer (PB-524); the editor preview (a REST request) shows the code in place <===//
+    $print_in = $block_attributes['print_in'] ?? '';
+    if (in_array($print_in, array('head', 'footer'), true) && ($block_attributes['type'] ?? 'html') !== 'shortcode' && !(function_exists('wp_is_serving_rest_request') && wp_is_serving_rest_request())) {
+        pds_custom_code_queue($print_in, $markup);
+        return '';
+    }
+    return $markup;
+}
+
+//==== The Code of a Custom Code Block ====//
+/**
+ * The markup a Custom Code block prints: HTML as saved, CSS in <style>, JS in a <script> run on DOMContentLoaded, or the shortcode output.
+ * @since Phenix Blocks 2.0.0-alpha.2
+ * @return string
+*/
+function pds_custom_code_markup($block_attributes) {
     //===> Start Collecting Data <===//
+    $block_attributes = array_merge(array('type' => 'html', 'code' => ''), (array) $block_attributes);
     $markup = '';ob_start();
 
     //===> Render [HTML] Code <===//
@@ -38,6 +57,66 @@ function px_custom_code_render($block_attributes, $content) {
     $markup  .= $blockOutput;
     return "{$markup}";
 }
+
+//==== Print In: Head and Footer (PB-524) ====//
+if (!function_exists('pds_custom_code_queue')) :
+    /**
+     * Queue code for the page head or footer. The head is printed on wp_head; code that renders after wp_head
+     * (classic themes render the content later) is printed by pds_custom_code_print_head() from the post content first,
+     * so it is skipped here, else it goes to the footer instead.
+     * @since Phenix Blocks 2.0.0-alpha.2
+     * @return void
+    */
+    function pds_custom_code_queue($place, $markup = null) {
+        static $queue = array('head' => array(), 'footer' => array(), 'printed' => array());
+        if ($markup === null) return $queue;
+        if ($place === 'printed') { $queue['printed'][md5($markup)] = true; return; }
+        if ($place === 'head' && did_action('wp_head')) {
+            if (isset($queue['printed'][md5($markup)])) return;
+            $place = 'footer';
+        }
+        $queue[$place][] = $markup;
+    }
+
+    /**
+     * Print the queued code of one place, and empty it.
+     * @since Phenix Blocks 2.0.0-alpha.2
+     * @return void
+    */
+    function pds_custom_code_print($place) {
+        $queue = pds_custom_code_queue($place, null);
+        foreach (array_unique($queue[$place] ?? array()) as $markup) {
+            if (isset($queue['printed'][md5($markup)])) continue;
+            echo $markup; //===> already built by pds_custom_code_markup(); the save guard limits JavaScript to unfiltered_html users <===//
+            pds_custom_code_queue('printed', $markup);
+        }
+    }
+
+    /**
+     * wp_head: the head code of the viewed post (classic themes render it after wp_head), then what block templates queued.
+     * @since Phenix Blocks 2.0.0-alpha.2
+     * @return void
+    */
+    function pds_custom_code_print_head() {
+        if (is_singular()) {
+            $walk = function ($blocks) use (&$walk) {
+                foreach ($blocks as $block) {
+                    $attrs = $block['attrs'] ?? array();
+                    if ($block['blockName'] === 'phenix/custom-code' && ($attrs['print_in'] ?? '') === 'head' && ($attrs['type'] ?? 'html') !== 'shortcode') {
+                        pds_custom_code_queue('head', pds_custom_code_markup($attrs));
+                    }
+                    if (!empty($block['innerBlocks'])) $walk($block['innerBlocks']);
+                }
+            };
+            $post = get_queried_object();
+            if ($post instanceof WP_Post && has_block('phenix/custom-code', $post)) $walk(parse_blocks($post->post_content));
+        }
+        pds_custom_code_print('head');
+    }
+
+    add_action('wp_head', 'pds_custom_code_print_head', 1);
+    add_action('wp_footer', function () { pds_custom_code_print('footer'); }, 20);
+endif;
 
 //==== Save Guard: only users with unfiltered_html can add or change JavaScript ====//
 if (!function_exists('pds_custom_code_js_list')) :

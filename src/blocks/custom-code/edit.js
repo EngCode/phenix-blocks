@@ -47,6 +47,12 @@ export default function Edit({ attributes, setAttributes, clientId }) {
                     { label: __('JS', "pds-blocks"),  value: 'javascript' },
                     { label: __('Shortcode', "pds-blocks"), value: 'shortcode' },
                 ]} />
+                {/*===> Print In (PB-524): where the code goes on the front end; shortcodes print in place <===*/}
+                {attributes.type !== 'shortcode' ? <PhenixSelect key={`print-in-${attributes.print_in}`} label={__("Print In", "pds-blocks")} name="print_in" placeholder={__("Here (where the block is)", "pds-blocks")} value={attributes.print_in || ""} onChange={set_value} options={[
+                    { label: __('Here', "pds-blocks"), value: '' },
+                    { label: __('Page Head', "pds-blocks"), value: 'head' },
+                    { label: __('Page Footer', "pds-blocks"), value: 'footer' },
+                ]} /> : null}
                 <OptionChips items={[
                     {name: "code_preview", value: "boolean", label: __("Preview", "pds-blocks"), checked: attributes.code_preview || false, onChange: set_value},
                     {name: "dev_preview", value: "boolean", label: __("Developer Mode", "pds-blocks"), checked: attributes.dev_preview || false, onChange: set_value},

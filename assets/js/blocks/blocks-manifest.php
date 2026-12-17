@@ -365,6 +365,10 @@ return array(
 				'type' => 'string',
 				'default' => ''
 			),
+			'print_in' => array(
+				'type' => 'string',
+				'default' => ''
+			),
 			'code_preview' => array(
 				'type' => 'boolean',
 				'default' => false

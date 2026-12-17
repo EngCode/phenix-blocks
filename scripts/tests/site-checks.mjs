@@ -408,6 +408,21 @@ else {
     const html = await (await visitor.get(`/?page_id=${codePage.data.id}`)).text();
     /<script>window\.dataLayer = window\.dataLayer \|\| \[\]; \/\*PB524-GTAG\*\/<\/script>/.test(html) ? pass('custom code: an administrator\'s HTML script prints as saved') : fail('custom code: the HTML script did not print');
 }
+//===> Print In: the head and the footer, once each, not in the content <===//
+const placed = await page.evaluate(() => wp.blocks.serialize([
+    wp.blocks.createBlock('phenix/custom-code', {type: 'html', print_in: 'head', code: '<meta name="pb524-head" content="1">'}),
+    wp.blocks.createBlock('phenix/custom-code', {type: 'javascript', print_in: 'footer', code: 'window.pb524Footer = 1;'}),
+]));
+const placedPage = await api('/wp/v2/pages', { method: 'POST', data: { title: 'Custom Code Places', status: 'publish', content: placed } });
+if (placedPage.error) fail(`custom code: could not publish (${placedPage.error})`);
+else {
+    const html = await (await visitor.get(`/?page_id=${placedPage.data.id}`)).text();
+    const head = html.split('</head>')[0], body = html.split('</head>')[1] || '';
+    const footer = body.slice(body.lastIndexOf('</main>') > 0 ? body.lastIndexOf('</main>') : 0);
+    const heads = (html.match(/pb524-head/g) || []).length, feet = (html.match(/pb524Footer/g) || []).length;
+    heads === 1 && head.includes('pb524-head') ? pass('custom code: Print In Page Head prints once, in <head>') : fail(`custom code: head code found ${heads} times, in head: ${head.includes('pb524-head')}`);
+    feet === 1 && footer.includes('pb524Footer') ? pass('custom code: Print In Page Footer prints once, after the content') : fail(`custom code: footer code found ${feet} times`);
+}
 
 //===> 12. Visibility Option <===//
 const vis = await page.evaluate(() => {

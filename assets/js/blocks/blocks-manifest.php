@@ -1706,6 +1706,12 @@ return array(
 				'default' => array(
 					
 				)
+			),
+			'style' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
 			)
 		),
 		'example' => array(

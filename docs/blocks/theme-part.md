@@ -27,6 +27,7 @@ title: "Theme Part"
 | `part_name` | string | `"_placeholder"` |
 | `part_options` | object | `{}` |
 | `template_meta` | object | `{}` |
+| `style` | object | `{}` |
 
 ### Supports
 
@@ -49,6 +50,7 @@ Inserts a PHP template part from the active theme's `template-parts` folder: hea
 ## Editor options
 
 - **Sidebar** (PB-500): **Template Part**, a list of the theme's template parts, then the template part's own options when it declares any. The list is refreshed in the admin (at most every 5 minutes), when the theme changes and when the plugin updates.
+- **Animations** (PB-189): the same panel as the other blocks (entrance and exit animation, speed, delay, offset, group and more). The part has no wrapper, so the animation's `data-*` attributes go on the first element of the part's output.
 - No toolbar options.
 
 ## Output

@@ -39,6 +39,11 @@
         "template_meta" : {
             "type": "object",
             "default": {}
+        },
+
+        "style" : {
+            "type": "object",
+            "default": {}
         }
     },
 

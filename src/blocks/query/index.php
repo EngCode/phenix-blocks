@@ -82,6 +82,15 @@ function pds_posts_query_args($query) {
         unset($query[$taxonomy.'-terms']);
     }
 
+    /*===> Sort by a Custom Field (PB-189): the meta key goes with a Meta Value order only, since a meta key alone also filters the posts <===*/
+    $orderby = is_string($query['orderby'] ?? null) ? $query['orderby'] : '';
+    if (in_array($orderby, array('meta_value', 'meta_value_num'), true) && is_string($query['meta_key'] ?? null) && trim($query['meta_key']) !== '') {
+        $query['meta_key'] = sanitize_text_field($query['meta_key']);
+    } else {
+        unset($query['meta_key']);
+        if ($orderby === 'meta_value' || $orderby === 'meta_value_num') unset($query['orderby']);
+    }
+
     /*===> Query Items <===*/
     $posts_per_page = isset($query['per_page']) ? (int) $query['per_page'] : get_option('posts_per_page', 12);
     $query['posts_per_page'] = $posts_per_page;

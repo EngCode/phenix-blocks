@@ -83,7 +83,7 @@ document.addEventListener('DOMContentLoaded', ready => {
         <div class="pds-dm-quick-fields">
             ${row.quick.map(([key, label]) => `<label class="pds-dm-quick-field">
                 <span class="pds-dm-label">${esc(label)}</span>
-                <input type="text" class="form-control small radius-sm fs-13" data-quick="${esc(key)}" value="${esc(item[key])}" ${key === 'label' ? 'required' : ''} />
+                <input type="text" class="form-control small radius-sm fs-13" data-quick="${esc(key)}" value="${esc(item[key])}" ${key === 'label' ? 'required' : ''} ${key === 'menu_icon' ? 'data-icon-picker placeholder="category"' : ''} />
             </label>`).join('')}
             ${row.toggles.map(([key, label]) => `<label class="small option-control pds-dm-quick-toggle" data-type="switch">
                 <input type="checkbox" data-quick="${esc(key)}" ${item[key] ? 'checked' : ''} /><span class="switch"></span>
@@ -220,7 +220,7 @@ document.addEventListener('DOMContentLoaded', ready => {
         }
 
         //===> Checkboxes Take the Item's Value Even When It Is Off (reset_controls restores the defaults) <===//
-        if (control_name && control_type === 'checkbox') return control.checked = Boolean(control_data);
+        if (control_name && control_type === 'checkbox') return control.checked = control_data === undefined || control_data === '' ? control.defaultChecked : Boolean(control_data);
 
         //===> Check for Data <===//
         if (control_name && control_data) {
@@ -293,6 +293,80 @@ document.addEventListener('DOMContentLoaded', ready => {
         });
     }
 
+    //====> Menu Icon Picker (PB-543): a Dashicons panel on any input[data-icon-picker]; the input stays editable <====//
+    const DASHICONS = (() => { try { return JSON.parse(document.getElementById('pds-dashicons')?.textContent || '[]'); } catch (error) { return []; } })();
+
+    //===> Preview: the input's icon next to it <===//
+    const icon_preview = (input) => {
+        const preview = input.closest('.pds-icon-picker')?.querySelector('.pds-icon-picker-preview');
+        if (preview) preview.className = `pds-icon-picker-preview dashicons dashicons-${(input.value || input.placeholder || 'category').replace(/^dashicons-/, '').replace(/[^a-z0-9-]/g, '')}`;
+    };
+    const refresh_icon_pickers = (scope) => scope.querySelectorAll('input[data-icon-picker]').forEach(icon_preview);
+
+    //===> Panel: drawn on the first open, filtered by its search <===//
+    const icon_panel_open = (picker, open) => {
+        const panel  = picker.querySelector('.pds-icon-picker-panel'),
+              toggle = picker.querySelector('.pds-icon-picker-toggle'),
+              input  = picker.querySelector('input[data-icon-picker]');
+        document.querySelectorAll('.pds-icon-picker.is-open').forEach(other => other !== picker && icon_panel_open(other, false));
+        if (open && !panel.dataset.ready) {
+            panel.querySelector('.pds-icon-picker-grid').innerHTML = DASHICONS.map(name => `<button type="button" class="pds-icon-picker-item dashicons dashicons-${esc(name)}" data-icon="${esc(name)}" title="${esc(name)}" aria-label="${esc(name)}"></button>`).join('');
+            panel.dataset.ready = '1';
+        }
+        panel.hidden = !open;
+        picker.classList.toggle('is-open', open);
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (open) {
+            panel.querySelectorAll('.pds-icon-picker-item').forEach(item => item.classList.toggle('is-active', item.dataset.icon === input.value));
+            panel.querySelector('.pds-icon-picker-search').focus();
+        }
+    };
+
+    //===> Enhance the Inputs: preview, toggle and panel around each one <===//
+    const icon_pickers = (scope) => scope.querySelectorAll('input[data-icon-picker]:not([data-icon-ready])').forEach(input => {
+        input.setAttribute('data-icon-ready', '1');
+        const picker = document.createElement('div');
+        picker.className = 'pds-icon-picker';
+        input.parentNode.insertBefore(picker, input);
+        picker.insertAdjacentHTML('afterbegin', '<span class="pds-icon-picker-preview" aria-hidden="true"></span>');
+        picker.appendChild(input);
+        picker.insertAdjacentHTML('beforeend', `<button type="button" class="pds-icon-picker-toggle btn small light radius-sm" aria-expanded="false" aria-label="${esc(__('Choose an icon', 'pds-blocks'))}">${esc(__('Choose', 'pds-blocks'))}</button>
+            <div class="pds-icon-picker-panel" hidden>
+                <input type="search" class="pds-icon-picker-search form-control small radius-sm fs-13" placeholder="${esc(__('Search icons', 'pds-blocks'))}" aria-label="${esc(__('Search icons', 'pds-blocks'))}" />
+                <div class="pds-icon-picker-grid" role="listbox" aria-label="${esc(__('Dashicons', 'pds-blocks'))}"></div>
+            </div>`);
+        input.addEventListener('input', () => icon_preview(input));
+        icon_preview(input);
+    });
+
+    //===> Picker Events: toggle, pick, search, outside click and Escape <===//
+    document.addEventListener('click', event => {
+        const picker = event.target.closest('.pds-icon-picker');
+        if (!picker) return document.querySelectorAll('.pds-icon-picker.is-open').forEach(open => icon_panel_open(open, false));
+        if (event.target.closest('.pds-icon-picker-toggle')) return icon_panel_open(picker, !picker.classList.contains('is-open'));
+        const item = event.target.closest('.pds-icon-picker-item');
+        if (!item) return;
+        const input = picker.querySelector('input[data-icon-picker]');
+        input.value = item.dataset.icon;
+        input.dispatchEvent(new Event('input', {bubbles: true}));
+        icon_panel_open(picker, false);
+        input.focus();
+    });
+
+    document.addEventListener('input', event => {
+        if (!event.target.matches('.pds-icon-picker-search')) return;
+        const query = event.target.value.trim().toLowerCase();
+        event.target.nextElementSibling.querySelectorAll('.pds-icon-picker-item').forEach(item => item.hidden = query !== '' && !item.dataset.icon.includes(query));
+    });
+
+    document.addEventListener('keydown', event => {
+        const picker = event.target.closest?.('.pds-icon-picker.is-open');
+        if (!picker || event.key !== 'Escape') return;
+        event.stopImmediatePropagation();
+        icon_panel_open(picker, false);
+        picker.querySelector('.pds-icon-picker-toggle').focus();
+    }, true);
+
     //====> Lists State: the items of each list, its page and search (PB-542) <====//
     const PER_PAGE = 10,
           LISTS    = {};
@@ -313,6 +387,7 @@ document.addEventListener('DOMContentLoaded', ready => {
         state.page = Math.min(state.page, pages);
         const template = type === 'menu_locations' ? location_template : (item) => item_row(type, item);
         list.innerHTML = items.slice((state.page - 1) * PER_PAGE, state.page * PER_PAGE).map(template).join('');
+        icon_pickers(list);
 
         //===> Empty State: no items, or none found <===//
         const empty = panel.querySelector('.pds-dm-empty');
@@ -365,7 +440,7 @@ document.addEventListener('DOMContentLoaded', ready => {
         //===> Define Elements and Data <===//
         const data_form     = trigger.closest(".collection-form"),
               data_type     = data_form.getAttribute('data-type'),
-              form_Controls = data_form.querySelectorAll("input, select, textarea");
+              form_Controls = data_form.querySelectorAll("input:not(.pds-icon-picker-search), select, textarea");
 
         //===> Validate Form (native constraint checks, invalid controls get .error) <===//
         if (!PdsAdmin.validate(form_Controls)) return;
@@ -426,7 +501,8 @@ document.addEventListener('DOMContentLoaded', ready => {
         const data_form = document.getElementById(`${type}_form`);
         if (!data_form) return;
         dataItem = {};
-        reset_controls(data_form.querySelectorAll('input, select, textarea'), data_form);
+        reset_controls(data_form.querySelectorAll('input:not(.pds-icon-picker-search), select, textarea'), data_form);
+        refresh_icon_pickers(data_form);
         form_mode(data_form, false);
     };
 
@@ -438,7 +514,7 @@ document.addEventListener('DOMContentLoaded', ready => {
         if (!item || !data_form) return;
 
         //===> Reset Controls <===//
-        reset_controls(data_form.querySelectorAll('input, select, textarea'), data_form);
+        reset_controls(data_form.querySelectorAll('input:not(.pds-icon-picker-search), select, textarea'), data_form);
         dataItem = item;
 
         //===> Custom Fields: one repeater row for each field <===//
@@ -462,7 +538,8 @@ document.addEventListener('DOMContentLoaded', ready => {
         }
 
         //===> Fill the Controls and Show the Form <===//
-        update_controls(data_form.querySelectorAll('input, select, textarea'));
+        update_controls(data_form.querySelectorAll('input:not(.pds-icon-picker-search), select, textarea'));
+        refresh_icon_pickers(data_form);
         form_mode(data_form, true);
         PdsAdmin.modal.open(data_form);
     };
@@ -515,7 +592,7 @@ document.addEventListener('DOMContentLoaded', ready => {
     //===> Quick Options: Enter saves, Escape closes <===//
     document.addEventListener('keydown', event => {
         const field = event.target.closest?.('.pds-dm-quick');
-        if (!field) return;
+        if (!field || event.target.matches('.pds-icon-picker-search')) return;
         if (event.key === 'Enter' && event.target.tagName === 'INPUT') { event.preventDefault(); quick_save(event.target); }
         if (event.key === 'Escape') { event.stopPropagation(); quick_item(event.target, false); }
     }, true);
@@ -529,6 +606,7 @@ document.addEventListener('DOMContentLoaded', ready => {
         render_list(type);
     });
     //===> Initial Data <===//
+    icon_pickers(document);
     load_lists();
 
     //===> Add Item Trigger <===//

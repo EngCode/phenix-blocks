@@ -124,6 +124,7 @@
     }
     .pds-dm-quick-fields {display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--pds-space-3);}
     .pds-dm-quick-field {display: flex; flex-direction: column; width: 180px;}
+    .pds-dm-quick-field:has(.pds-icon-picker) {width: 300px;}
     .pds-dm-quick-toggle {margin-block-end: 6px;}
     .pds-dm-quick-actions {display: flex; gap: var(--pds-space-2);}
 
@@ -152,6 +153,68 @@
     .pds-dm-key[readonly] {color: var(--pds-color-muted); background: var(--pds-color-surface-alt); cursor: not-allowed;}
     .pds-dm-switches {display: flex; flex-wrap: wrap; gap: var(--pds-space-3) var(--pds-space-6);}
     .pds-dm-switches .option-control, .pds-dm-quick-toggle {display: inline-flex; align-items: center; gap: var(--pds-space-2);}
+    .pds-dm-switches.is-grid {display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--pds-space-3) var(--pds-space-4);}
+    .pds-dm-switches .option-control {flex-wrap: wrap;}
+    .pds-dm-switches .option-control .pds-dm-help {flex-basis: 100%; margin: 0;}
+
+    //===> Menu Icon Picker (PB-543): preview, input, toggle and a panel of Dashicons <===//
+    .pds-icon-picker {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: var(--pds-space-2);
+        > input {flex: 1 1 auto; min-width: 0;}
+    }
+    .pds-icon-picker-preview {
+        flex: 0 0 36px;
+        width: 36px;
+        height: 36px;
+        font-size: 20px;
+        line-height: 36px;
+        text-align: center;
+        color: var(--pds-color-primary);
+        background: var(--pds-color-surface-alt);
+        border-radius: var(--pds-radius-lg);
+        &::before {line-height: 36px;}
+    }
+    .pds-icon-picker-toggle {flex: 0 0 auto; white-space: nowrap;}
+    .pds-icon-picker-panel {
+        position: absolute;
+        inset-block-start: calc(100% + 4px);
+        inset-inline-start: 0;
+        z-index: 10;
+        width: min(360px, 90vw);
+        padding: var(--pds-space-3);
+        background: var(--pds-color-surface);
+        border: 1px solid var(--pds-color-border);
+        border-radius: var(--pds-radius-lg);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, .15);
+        &[hidden] {display: none;}
+    }
+    .pds-icon-picker-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(36px, 1fr));
+        gap: 4px;
+        max-height: 220px;
+        margin-block-start: var(--pds-space-2);
+        overflow-y: auto;
+    }
+    .pds-icon-picker-item {
+        width: 36px;
+        height: 36px;
+        padding: 0;
+        font-size: 20px;
+        color: var(--pds-color-text);
+        background: transparent;
+        border: 1px solid transparent;
+        border-radius: var(--pds-radius-lg);
+        cursor: pointer;
+        &::before {line-height: 34px;}
+        &[hidden] {display: none;}
+        &:hover, &:focus-visible {color: var(--pds-color-primary); border-color: var(--pds-color-border); outline: 0;}
+        &.is-active {color: #fff; background: var(--pds-color-primary);}
+    }
+    .pds-dm-quick-field .pds-icon-picker-preview {flex-basis: 32px; width: 32px; height: 32px; line-height: 32px;}
 
     //===> Form Modal: head, body sections and footer <===//
     .pds-dm-form {

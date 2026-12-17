@@ -50,6 +50,31 @@
         <?php }
     endif;
 
+    //===> Dashicons List (PB-543): the menu icon picker's icons, read from WordPress's own dashicons.css <===//
+    if (!function_exists('pds_dashicons_list')) :
+        /**
+         * The Dashicons names (without "dashicons-"), cached until WordPress updates
+         * @since Phenix Blocks 2.0.0-alpha.2
+         * @return array
+        */
+        function pds_dashicons_list() {
+            //===> Cached for This WordPress Version <===//
+            $cache_key = 'pds_dashicons_' . md5(get_bloginfo('version'));
+            $icons     = get_transient($cache_key);
+            if (is_array($icons)) return $icons;
+
+            //===> Read the Icon Names <===//
+            $icons = array();
+            $file  = ABSPATH . WPINC . '/css/dashicons.css';
+            if (is_readable($file) && preg_match_all('/\.dashicons-([a-z0-9-]+)::?before\s*\{/', (string) file_get_contents($file), $matches)) {
+                $icons = array_values(array_diff(array_unique($matches[1]), array('before')));
+            }
+
+            set_transient($cache_key, $icons, MONTH_IN_SECONDS);
+            return $icons;
+        }
+    endif;
+
     //===> Types Panel <===//
     if (!function_exists('pds_types_panel')) {
         function pds_types_panel() {
@@ -146,5 +171,8 @@
             //==> Hide Submit Button <==//
             false
         );
+
+        //===> Icons for the Menu Icon Picker (data-collection.js) <===//
+        echo '<script type="application/json" id="pds-dashicons">' . wp_json_encode(pds_dashicons_list()) . '</script>';
     endif;
 ?>

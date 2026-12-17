@@ -88,8 +88,8 @@ if (!function_exists('pds_data_labels')) :
             'not_found_in_trash' => sprintf(__('No %s found in Trash.', 'pds-blocks'), $plural),
             /* translators: %s: singular name */
             'parent_item_colon'  => sprintf(__('Parent %s:', 'pds-blocks'), $singular),
-            /* translators: %s: singular name */
-            'archives'           => sprintf(__('%s Archives', 'pds-blocks'), $singular),
+            //===> Archive links and titles (menus, the Query and archive titles) use the plain plural name, as before PB-543 <===//
+            'archives'           => $plural,
             /* translators: %s: singular name */
             'item_published'     => sprintf(__('%s published.', 'pds-blocks'), $singular),
             /* translators: %s: singular name */

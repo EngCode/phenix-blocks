@@ -344,3 +344,38 @@ body .wp-site-blocks {padding-top: 4rem;}
 	background-color: rgba(#000, 0.75);
 	.modal-content {pointer-events: none;}
 }
+
+/*==== Query Cards in a Grid Row (PB-522) ====*/
+//===> In the editor a Card adds its block wrapper and one wrapper per item between the Grid Row and the card's Column.
+// They take no box (display: contents), so the Columns are the row's flex items; Phenix grid rules select the row's
+// direct children, so the column widths and gutters are repeated here for the Column under the Card. Editor only:
+// on the front end the Card prints no wrapper. <===//
+$pds-card-items: '> .wp-block-phenix-card > * > :not(style, svg)';
+.wp-block-phenix-card, .wp-block-phenix-card > .pds-card-item {display: contents;}
+
+@mixin pds_card_gap($size, $flow:'both') {
+    @if ($flow == 'y' or $flow == 'both') { #{$pds-card-items} { @include margin_block(#{$size}, 'end'); } }
+    @if ($flow == 'x' or $flow == 'both') { #{$pds-card-items} { @include padding_inline(calc(#{$size} / 2)); } }
+}
+
+@mixin pds_card_grid($infix:'') {
+    @each $size in 0, 10, 15, 20, 25, 30, 35, 40, 45, 50, 60, 70 {
+        .gp#{$infix}-#{$size} {@include pds_card_gap(REM($size))}
+        .gpx#{$infix}-#{$size} {@include pds_card_gap(REM($size), 'x')}
+        .gpy#{$infix}-#{$size} {@include pds_card_gap(REM($size), 'y')}
+    }
+    @for $i from 1 through 12 {
+        .row-cols#{$infix}-#{$i}:not(.row-cols#{$infix}-auto) { #{$pds-card-items} {width: (100% / $i);} }
+    }
+    .row > .wp-block-phenix-card > * > .col#{$infix}-no-gap {@include padding_inline(0);}
+}
+
+.row {
+    @include pds_card_gap(REM(30), 'x');
+    #{$pds-card-items} {flex-shrink: 0;}
+}
+@include pds_card_grid();
+@include small() {@include pds_card_grid('-sm');}
+@include medium() {@include pds_card_grid('-md');}
+@include large() {@include pds_card_grid('-lg');}
+@include xlarge() {@include pds_card_grid('-xl');}

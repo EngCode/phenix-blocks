@@ -72,6 +72,7 @@ Phase 3: separate the editor and admin from the Phenix front-end design system.
 - `src/sass/admin/_admin-pages.scss` (unused).
 
 ### Fixed
+- **Query cards in the editor** (PB-522): in Posts Query, Taxonomies and Users Query, the Card and its per-item wrappers sat between the Grid Row and the card's Column in the editor, so the column widths (`row-cols-*`) and gutters (`gp*`) did not apply and the cards stacked full width. The wrappers now take no box and the editor canvas styles repeat the grid rules for the Column under a Card (`pds-editor-canvas.css`). Editor only: the front-end markup is unchanged.
 - **Bound alt text as classes in the editor** (PB-520): a Media Element with its alt text bound to Phenix Data showed the alt text as class names in the editor. The renderer now skips `alt` (a binding-only name); saved markup is unchanged.
 - **Slider arrows and dots set to "true"** (PB-504): the slider reads `data-controls` and `data-pagination` as the classes of the arrows and dots unless the value is "1". The editor writes the switches as "true" and "false", so a Grid Row slider with arrows got the class `true` in place of the default arrow position, and pagination "false" turned the dots on. "1" and "true" now keep the default classes and "0" and "false" turn them off; saved markup is unchanged.
 - **Slider navigation set to "true"** (PB-505): the slider read `data-is-navigation` as a number, so the editor's "true" (a Grid Row thumbnails slider synced to another) did nothing. "1" and "true" now both turn it on; saved markup is unchanged.

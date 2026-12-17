@@ -13,22 +13,23 @@ source_modified: 2025-01-10
 
 | Field | What it sets |
 |---|---|
-The full form (**Advanced**) has five sections (PB-543):
+The full form (**Advanced**) shows **Names** and **Settings**; **Editor**, **URLs**, **Visibility** and **Admin** are collapsed, since most types keep their defaults there (PB-543):
 
 | Field | What it sets |
 |---|---|
 | **Names:** Label / Singular Label | the menu and plural label / the singular name |
 | **Names:** Name (key) | the post type key: lowercase letters, numbers, `-` and `_`, 20 at most |
 | **Names:** Singular Name | the singular key (defaults to the name) |
-| **Visibility:** Enabled | register it or keep it switched off |
+| **Settings:** Taxonomies | taxonomies attached to the type (default: tags) |
+| **Settings:** Menu Icon | a Dashicons icon for the admin menu: **Choose** opens a searchable panel, or type the name without `dashicons-` (default `category`) |
+| **Settings:** Template | a block pattern every new post starts with |
+| **Settings:** Enabled / Hierarchical | register it or keep it switched off / parent and child posts, like pages |
 | **Visibility:** Public, Front-end pages, Hide from site search, Admin screens, In the admin menu, Available in menus, In the admin bar "New" menu, REST API | `public`, `publicly_queryable`, `exclude_from_search`, `show_ui`, `show_in_menu`, `show_in_nav_menus`, `show_in_admin_bar`, `show_in_rest` (the block editor needs the REST API) |
 | **URLs:** URL Slug / Archive Slug | the single post slug (defaults to the name) / the archive slug (defaults to the URL slug) |
 | **URLs:** Archive page, Start with the permalink base, RSS feeds, Paged archives | `has_archive` and the `rewrite` options `with_front`, `feeds`, `pages` |
 | **Editor:** Supports | title, content, featured image, excerpt, revisions, comments, page attributes, author, trackbacks, custom fields, post formats |
-| **Editor:** Taxonomies | taxonomies attached to the type (default: tags) |
-| **Editor:** Template / Template Lock | a block pattern every new post starts with / whether its blocks can be added, removed or moved |
-| **Editor:** Hierarchical / Classic editor | parent/child posts, like pages / the classic editor instead of the block editor |
-| **Admin:** Menu Icon | a Dashicons icon for the admin menu: **Choose** opens a searchable panel, or type the name without `dashicons-` (default `category`) |
+| **Editor:** Template Lock | whether the template's blocks can be added, removed or moved |
+| **Editor:** Classic editor | the classic editor instead of the block editor |
 | **Admin:** Menu Position | where it sits in the admin menu (default 17) |
 | **Admin:** Permissions Like | Posts or Pages: the roles that can edit those can edit this type |
 | **Admin:** REST Base / Description | the REST route (`/wp-json/wp/v2/(base)`, defaults to the name) / a short description |

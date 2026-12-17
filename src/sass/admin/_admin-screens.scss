@@ -252,6 +252,44 @@
         }
     }
 
+    //===> Collapsed Form Sections (details): options most items keep at their defaults <===//
+    .pds-dm-more {
+        margin-block-start: var(--pds-space-3);
+        border: 1px solid var(--pds-color-border);
+        border-radius: var(--pds-radius-lg);
+        > summary {
+            display: flex;
+            align-items: baseline;
+            gap: var(--pds-space-2);
+            padding: var(--pds-space-3) var(--pds-space-4);
+            cursor: pointer;
+            list-style: none;
+            &::-webkit-details-marker {display: none;}
+            &::before {
+                content: "";
+                flex: 0 0 auto;
+                width: 6px;
+                height: 6px;
+                //===> A physical corner, turned for each direction below <===//
+                border-bottom: 1.5px solid currentColor;
+                border-right: 1.5px solid currentColor;
+                transform: rotate(-45deg) translateY(-2px);
+                transition: transform .15s ease;
+            }
+            &:hover {background: var(--pds-color-surface-alt);}
+            &:focus-visible {outline: 2px solid var(--pds-color-primary); outline-offset: -2px;}
+        }
+        &[open] > summary {border-block-end: 1px solid var(--pds-color-border);}
+        &[open] > summary::before {transform: rotate(45deg) translateY(-2px);}
+        > .row {padding: var(--pds-space-4);}
+    }
+    //===> RTL: closed points left; open points down as in LTR <===//
+    .pds-dm-more:not([open]) > summary::before {
+        [dir="rtl"] &, .rtl & {transform: rotate(135deg) translateY(2px);}
+    }
+    .pds-dm-more-title {font-size: var(--pds-font-size); font-weight: 600;}
+    .pds-dm-more-hint {font-size: var(--pds-font-size-xs); color: var(--pds-color-muted);}
+
     //===> Small Screens: rows stack <===//
     @media (max-width: 782px) {
         .pds-dm-toolbar {flex-wrap: wrap;}

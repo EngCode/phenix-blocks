@@ -11,18 +11,18 @@ source_modified: 2025-01-10
 
 ![Taxonomies](/images/2025/01/taxonomies.avif)
 
-The full form (**Advanced**) has four sections (PB-544). A taxonomy saved before keeps what it had; its labels are made from the Label and Singular Label.
+The full form (**Advanced**) shows **Names** and **Settings**; **Terms**, **Visibility** and **URLs** are collapsed, since most taxonomies keep their defaults there (PB-544). A taxonomy saved before keeps what it had; its labels are made from the Label and Singular Label.
 
 | Field | What it sets |
 |---|---|
 | **Names:** Label / Singular Label | the plural and singular names |
 | **Names:** Name (key) | the taxonomy key: lowercase letters, numbers, `-` and `_`, 32 at most |
 | **Names:** Singular Name | the singular key |
-| **Content:** Post Types | the content types it applies to |
-| **Content:** Default Term | a term given to posts saved without one (empty for none) |
-| **Content:** REST Base / Description | the REST route (defaults to the name) / a short description |
-| **Content:** Hierarchical / Keep the order terms are added in | parent/child terms like categories (off for tags) / `sort` |
-| **Visibility:** Enabled | register it or keep it switched off |
+| **Settings:** Post Types | the content types it applies to |
+| **Settings:** Enabled / Hierarchical | register it or keep it switched off / parent and child terms like categories (off for tags) |
+| **Terms:** Default Term | a term given to posts saved without one (empty for none) |
+| **Terms:** REST Base / Description | the REST route (defaults to the name) / a short description |
+| **Terms:** Keep the order terms are added in | `sort` |
 | **Visibility:** Public, Front-end archive pages, Admin screens, In the admin menu, Available in menus, Column in the posts list, In Quick Edit, In the Tag Cloud widget, REST API | `public`, `publicly_queryable`, `show_ui`, `show_in_menu`, `show_in_nav_menus`, `show_admin_column`, `show_in_quick_edit`, `show_tagcloud`, `show_in_rest` |
 | **URLs:** URL Slug | the term URL slug (defaults to the name) |
 | **URLs:** Start with the permalink base, Parent terms in child URLs | the `rewrite` options `with_front` and `hierarchical` |

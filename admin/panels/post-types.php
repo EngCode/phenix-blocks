@@ -41,87 +41,56 @@
                 </div>
             </fieldset>
 
-            <!-- Visibility -->
+            <!-- Settings -->
             <fieldset class="pds-dm-section">
-                <legend><?php echo esc_html__('Visibility', 'pds-blocks'); ?></legend>
-                <div class="pds-dm-switches is-grid">
-                        <label class="small option-control" data-type="switch">
-                            <input type="checkbox" name="enable" checked /><span class="switch"></span>
-                            <span class="fs-13"><?php echo esc_html__('Enabled', 'pds-blocks'); ?></span>
-                        </label>
-                        <label class="small option-control" data-type="switch">
-                            <input type="checkbox" name="public" checked /><span class="switch"></span>
-                            <span class="fs-13"><?php echo esc_html__('Public', 'pds-blocks'); ?></span>
-                        </label>
-                        <label class="small option-control" data-type="switch">
-                            <input type="checkbox" name="publicly_queryable" checked /><span class="switch"></span>
-                            <span class="fs-13"><?php echo esc_html__('Front-end pages (single and archive)', 'pds-blocks'); ?></span>
-                        </label>
-                        <label class="small option-control" data-type="switch">
-                            <input type="checkbox" name="exclude_from_search" /><span class="switch"></span>
-                            <span class="fs-13"><?php echo esc_html__('Hide from site search', 'pds-blocks'); ?></span>
-                        </label>
-                        <label class="small option-control" data-type="switch">
-                            <input type="checkbox" name="show_ui" checked /><span class="switch"></span>
-                            <span class="fs-13"><?php echo esc_html__('Admin screens', 'pds-blocks'); ?></span>
-                        </label>
-                        <label class="small option-control" data-type="switch">
-                            <input type="checkbox" name="show_in_menu" checked /><span class="switch"></span>
-                            <span class="fs-13"><?php echo esc_html__('In the admin menu', 'pds-blocks'); ?></span>
-                        </label>
-                        <label class="small option-control" data-type="switch">
-                            <input type="checkbox" name="show_in_nav_menus" checked /><span class="switch"></span>
-                            <span class="fs-13"><?php echo esc_html__('Available in menus', 'pds-blocks'); ?></span>
-                        </label>
-                        <label class="small option-control" data-type="switch">
-                            <input type="checkbox" name="show_in_admin_bar" checked /><span class="switch"></span>
-                            <span class="fs-13"><?php echo esc_html__('In the admin bar "New" menu', 'pds-blocks'); ?></span>
-                        </label>
-                        <label class="small option-control" data-type="switch">
-                            <input type="checkbox" name="show_in_rest" checked /><span class="switch"></span>
-                            <span class="fs-13"><?php echo esc_html__('REST API (needed for the block editor)', 'pds-blocks'); ?></span>
-                        </label>
-                </div>
-            </fieldset>
-
-            <!-- URLs -->
-            <fieldset class="pds-dm-section">
-                <legend><?php echo esc_html__('URLs', 'pds-blocks'); ?></legend>
+                <legend><?php echo esc_html__('Settings', 'pds-blocks'); ?></legend>
                 <div class="row gpx-15 gpy-10">
-                    <div class="col-12 col-md-6">
-                        <label class="pds-dm-label" for="pds_types_rewrite"><?php echo esc_html__('URL Slug', 'pds-blocks'); ?></label>
-                        <input id="pds_types_rewrite" type="text" name="rewrite" class="form-control small radius-sm fs-13" placeholder="projects">
-                        <p class="pds-dm-help"><?php echo esc_html__('Empty uses the name.', 'pds-blocks'); ?></p>
+                    <div class="col-12">
+                        <label class="pds-dm-label"><?php echo esc_html__('Taxonomies', 'pds-blocks'); ?></label>
+                        <select name="taxonomies" class="px-select form-control small radius-sm fs-13" data-placeholder="<?php echo esc_attr__('Tags', 'pds-blocks'); ?>" multiple>
+                            <?php
+                                //===> Public Taxonomies, Without Post Formats <===//
+                                foreach (get_taxonomies(array('public' => true), 'objects') as $taxonomy) {
+                                    if ($taxonomy->name === 'post_format') continue;
+                                    echo '<option value="' . esc_attr($taxonomy->name) . '">' . esc_html($taxonomy->labels->name) . '</option>';
+                                }
+                            ?>
+                        </select>
+                        <p class="pds-dm-help"><?php echo esc_html__('None picked uses Tags.', 'pds-blocks'); ?></p>
                     </div>
                     <div class="col-12 col-md-6">
-                        <label class="pds-dm-label" for="pds_types_archive_slug"><?php echo esc_html__('Archive Slug', 'pds-blocks'); ?></label>
-                        <input id="pds_types_archive_slug" type="text" name="archive_slug" class="form-control small radius-sm fs-13" placeholder="projects">
-                        <p class="pds-dm-help"><?php echo esc_html__('Empty uses the URL slug.', 'pds-blocks'); ?></p>
+                        <label class="pds-dm-label" for="pds_types_menu_icon"><?php echo esc_html__('Menu Icon', 'pds-blocks'); ?></label>
+                        <input id="pds_types_menu_icon" type="text" name="menu_icon" class="form-control small radius-sm fs-13" placeholder="category" data-icon-picker>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label class="pds-dm-label"><?php echo esc_html__('Template', 'pds-blocks'); ?></label>
+                        <select name="template" class="px-select form-control small radius-sm fs-13" data-placeholder="<?php echo esc_attr__('Default', 'pds-blocks'); ?>">
+                            <option value=""><?php echo esc_html__('Default', 'pds-blocks'); ?></option>
+                            <?php
+                                //===> Editor Patterns and the Inserter's Registered Patterns (PB-315) <===//
+                                foreach (pds_get_template_choices() as $value => $title) {
+                                    echo '<option value="' . esc_attr($value) . '">' . esc_html($title) . '</option>';
+                                }
+                            ?>
+                        </select>
+                        <p class="pds-dm-help"><?php echo esc_html__('The blocks a new post starts with.', 'pds-blocks'); ?></p>
                     </div>
                     <div class="col-12 pds-dm-switches is-grid">
                         <label class="small option-control" data-type="switch">
-                            <input type="checkbox" name="has_archive" checked /><span class="switch"></span>
-                            <span class="fs-13"><?php echo esc_html__('Archive page', 'pds-blocks'); ?></span>
-                        </label>
+                                                    <input type="checkbox" name="enable" checked /><span class="switch"></span>
+                                                    <span class="fs-13"><?php echo esc_html__('Enabled', 'pds-blocks'); ?></span>
+                                                </label>
                         <label class="small option-control" data-type="switch">
-                            <input type="checkbox" name="with_front" checked /><span class="switch"></span>
-                            <span class="fs-13"><?php echo esc_html__('Start with the permalink base', 'pds-blocks'); ?></span>
-                        </label>
-                        <label class="small option-control" data-type="switch">
-                            <input type="checkbox" name="feeds" checked /><span class="switch"></span>
-                            <span class="fs-13"><?php echo esc_html__('RSS feeds', 'pds-blocks'); ?></span>
-                        </label>
-                        <label class="small option-control" data-type="switch">
-                            <input type="checkbox" name="pages" checked /><span class="switch"></span>
-                            <span class="fs-13"><?php echo esc_html__('Paged archives', 'pds-blocks'); ?></span>
-                        </label>
+                                                    <input type="checkbox" name="hierarchical" /><span class="switch"></span>
+                                                    <span class="fs-13"><?php echo esc_html__('Hierarchical (parent and child posts)', 'pds-blocks'); ?></span>
+                                                </label>
                     </div>
                 </div>
             </fieldset>
 
-            <!-- Editor -->
-            <fieldset class="pds-dm-section">
-                <legend><?php echo esc_html__('Editor', 'pds-blocks'); ?></legend>
+            <!-- Editor (collapsed: options most items keep at their defaults) -->
+            <details class="pds-dm-more">
+                <summary><span class="pds-dm-more-title"><?php echo esc_html__('Editor', 'pds-blocks'); ?></span><span class="pds-dm-more-hint"><?php echo esc_html__('Supports, template lock, classic editor', 'pds-blocks'); ?></span></summary>
                 <div class="row gpx-15 gpy-10">
                     <div class="col-12">
                         <label class="pds-dm-label"><?php echo esc_html__('Supports', 'pds-blocks'); ?></label>
@@ -147,33 +116,7 @@
                             ?>
                         </select>
                     </div>
-                    <div class="col-12">
-                        <label class="pds-dm-label"><?php echo esc_html__('Taxonomies', 'pds-blocks'); ?></label>
-                        <select name="taxonomies" class="px-select form-control small radius-sm fs-13" data-placeholder="<?php echo esc_attr__('Tags', 'pds-blocks'); ?>" multiple>
-                            <?php
-                                //===> Public Taxonomies, Without Post Formats <===//
-                                foreach (get_taxonomies(array('public' => true), 'objects') as $taxonomy) {
-                                    if ($taxonomy->name === 'post_format') continue;
-                                    echo '<option value="' . esc_attr($taxonomy->name) . '">' . esc_html($taxonomy->labels->name) . '</option>';
-                                }
-                            ?>
-                        </select>
-                        <p class="pds-dm-help"><?php echo esc_html__('None picked uses Tags.', 'pds-blocks'); ?></p>
-                    </div>
-                    <div class="col-12 col-md-8">
-                        <label class="pds-dm-label"><?php echo esc_html__('Template', 'pds-blocks'); ?></label>
-                        <select name="template" class="px-select form-control small radius-sm fs-13" data-placeholder="<?php echo esc_attr__('Default', 'pds-blocks'); ?>">
-                            <option value=""><?php echo esc_html__('Default', 'pds-blocks'); ?></option>
-                            <?php
-                                //===> Editor Patterns and the Inserter's Registered Patterns (PB-315) <===//
-                                foreach (pds_get_template_choices() as $value => $title) {
-                                    echo '<option value="' . esc_attr($value) . '">' . esc_html($title) . '</option>';
-                                }
-                            ?>
-                        </select>
-                        <p class="pds-dm-help"><?php echo esc_html__('The blocks a new post starts with.', 'pds-blocks'); ?></p>
-                    </div>
-                    <div class="col-12 col-md-4">
+                    <div class="col-12 col-md-6">
                         <label class="pds-dm-label" for="pds_types_template_lock"><?php echo esc_html__('Template Lock', 'pds-blocks'); ?></label>
                         <select id="pds_types_template_lock" name="template_lock" class="form-control small radius-sm fs-13">
                             <option value=""><?php echo esc_html__('None', 'pds-blocks'); ?></option>
@@ -184,25 +127,93 @@
                     </div>
                     <div class="col-12 pds-dm-switches is-grid">
                         <label class="small option-control" data-type="switch">
-                            <input type="checkbox" name="hierarchical" /><span class="switch"></span>
-                            <span class="fs-13"><?php echo esc_html__('Hierarchical (parent and child posts)', 'pds-blocks'); ?></span>
-                        </label>
-                        <label class="small option-control" data-type="switch">
-                            <input type="checkbox" name="disable-editor" /><span class="switch"></span>
-                            <span class="fs-13"><?php echo esc_html__('Classic editor', 'pds-blocks'); ?></span>
-                        </label>
+                                                    <input type="checkbox" name="disable-editor" /><span class="switch"></span>
+                                                    <span class="fs-13"><?php echo esc_html__('Classic editor', 'pds-blocks'); ?></span>
+                                                </label>
                     </div>
                 </div>
-            </fieldset>
+            </details>
 
-            <!-- Admin -->
-            <fieldset class="pds-dm-section">
-                <legend><?php echo esc_html__('Admin', 'pds-blocks'); ?></legend>
+            <!-- URLs (collapsed: options most items keep at their defaults) -->
+            <details class="pds-dm-more">
+                <summary><span class="pds-dm-more-title"><?php echo esc_html__('URLs', 'pds-blocks'); ?></span><span class="pds-dm-more-hint"><?php echo esc_html__('Slugs, archive, feeds', 'pds-blocks'); ?></span></summary>
                 <div class="row gpx-15 gpy-10">
                     <div class="col-12 col-md-6">
-                        <label class="pds-dm-label" for="pds_types_menu_icon"><?php echo esc_html__('Menu Icon', 'pds-blocks'); ?></label>
-                        <input id="pds_types_menu_icon" type="text" name="menu_icon" class="form-control small radius-sm fs-13" placeholder="category" data-icon-picker>
+                        <label class="pds-dm-label" for="pds_types_rewrite"><?php echo esc_html__('URL Slug', 'pds-blocks'); ?></label>
+                        <input id="pds_types_rewrite" type="text" name="rewrite" class="form-control small radius-sm fs-13" placeholder="projects">
+                        <p class="pds-dm-help"><?php echo esc_html__('Empty uses the name.', 'pds-blocks'); ?></p>
                     </div>
+                    <div class="col-12 col-md-6">
+                        <label class="pds-dm-label" for="pds_types_archive_slug"><?php echo esc_html__('Archive Slug', 'pds-blocks'); ?></label>
+                        <input id="pds_types_archive_slug" type="text" name="archive_slug" class="form-control small radius-sm fs-13" placeholder="projects">
+                        <p class="pds-dm-help"><?php echo esc_html__('Empty uses the URL slug.', 'pds-blocks'); ?></p>
+                    </div>
+                    <div class="col-12 pds-dm-switches is-grid">
+                        <label class="small option-control" data-type="switch">
+                                                    <input type="checkbox" name="has_archive" checked /><span class="switch"></span>
+                                                    <span class="fs-13"><?php echo esc_html__('Archive page', 'pds-blocks'); ?></span>
+                                                </label>
+                        <label class="small option-control" data-type="switch">
+                                                    <input type="checkbox" name="with_front" checked /><span class="switch"></span>
+                                                    <span class="fs-13"><?php echo esc_html__('Start with the permalink base', 'pds-blocks'); ?></span>
+                                                </label>
+                        <label class="small option-control" data-type="switch">
+                                                    <input type="checkbox" name="feeds" checked /><span class="switch"></span>
+                                                    <span class="fs-13"><?php echo esc_html__('RSS feeds', 'pds-blocks'); ?></span>
+                                                </label>
+                        <label class="small option-control" data-type="switch">
+                                                    <input type="checkbox" name="pages" checked /><span class="switch"></span>
+                                                    <span class="fs-13"><?php echo esc_html__('Paged archives', 'pds-blocks'); ?></span>
+                                                </label>
+                    </div>
+                </div>
+            </details>
+
+            <!-- Visibility (collapsed: options most items keep at their defaults) -->
+            <details class="pds-dm-more">
+                <summary><span class="pds-dm-more-title"><?php echo esc_html__('Visibility', 'pds-blocks'); ?></span><span class="pds-dm-more-hint"><?php echo esc_html__('Public, admin, menus, REST API', 'pds-blocks'); ?></span></summary>
+                <div class="row gpx-15 gpy-10">
+                    <div class="col-12 pds-dm-switches is-grid">
+                        <label class="small option-control" data-type="switch">
+                                                    <input type="checkbox" name="public" checked /><span class="switch"></span>
+                                                    <span class="fs-13"><?php echo esc_html__('Public', 'pds-blocks'); ?></span>
+                                                </label>
+                        <label class="small option-control" data-type="switch">
+                                                    <input type="checkbox" name="publicly_queryable" checked /><span class="switch"></span>
+                                                    <span class="fs-13"><?php echo esc_html__('Front-end pages (single and archive)', 'pds-blocks'); ?></span>
+                                                </label>
+                        <label class="small option-control" data-type="switch">
+                                                    <input type="checkbox" name="exclude_from_search" /><span class="switch"></span>
+                                                    <span class="fs-13"><?php echo esc_html__('Hide from site search', 'pds-blocks'); ?></span>
+                                                </label>
+                        <label class="small option-control" data-type="switch">
+                                                    <input type="checkbox" name="show_ui" checked /><span class="switch"></span>
+                                                    <span class="fs-13"><?php echo esc_html__('Admin screens', 'pds-blocks'); ?></span>
+                                                </label>
+                        <label class="small option-control" data-type="switch">
+                                                    <input type="checkbox" name="show_in_menu" checked /><span class="switch"></span>
+                                                    <span class="fs-13"><?php echo esc_html__('In the admin menu', 'pds-blocks'); ?></span>
+                                                </label>
+                        <label class="small option-control" data-type="switch">
+                                                    <input type="checkbox" name="show_in_nav_menus" checked /><span class="switch"></span>
+                                                    <span class="fs-13"><?php echo esc_html__('Available in menus', 'pds-blocks'); ?></span>
+                                                </label>
+                        <label class="small option-control" data-type="switch">
+                                                    <input type="checkbox" name="show_in_admin_bar" checked /><span class="switch"></span>
+                                                    <span class="fs-13"><?php echo esc_html__('In the admin bar "New" menu', 'pds-blocks'); ?></span>
+                                                </label>
+                        <label class="small option-control" data-type="switch">
+                                                    <input type="checkbox" name="show_in_rest" checked /><span class="switch"></span>
+                                                    <span class="fs-13"><?php echo esc_html__('REST API (needed for the block editor)', 'pds-blocks'); ?></span>
+                                                </label>
+                    </div>
+                </div>
+            </details>
+
+            <!-- Admin (collapsed: options most items keep at their defaults) -->
+            <details class="pds-dm-more">
+                <summary><span class="pds-dm-more-title"><?php echo esc_html__('Admin', 'pds-blocks'); ?></span><span class="pds-dm-more-hint"><?php echo esc_html__('Menu position, permissions, REST base', 'pds-blocks'); ?></span></summary>
+                <div class="row gpx-15 gpy-10">
                     <div class="col-12 col-md-6">
                         <label class="pds-dm-label" for="pds_types_menu_position"><?php echo esc_html__('Menu Position', 'pds-blocks'); ?></label>
                         <input id="pds_types_menu_position" type="number" name="menu_position" class="form-control small radius-sm fs-13" placeholder="17" min="0" max="200" step="1">
@@ -227,16 +238,16 @@
                     </div>
                     <div class="col-12 pds-dm-switches is-grid">
                         <label class="small option-control" data-type="switch">
-                            <input type="checkbox" name="can_export" checked /><span class="switch"></span>
-                            <span class="fs-13"><?php echo esc_html__('Included in Tools → Export', 'pds-blocks'); ?></span>
-                        </label>
+                                                    <input type="checkbox" name="can_export" checked /><span class="switch"></span>
+                                                    <span class="fs-13"><?php echo esc_html__('Included in Tools → Export', 'pds-blocks'); ?></span>
+                                                </label>
                         <label class="small option-control" data-type="switch">
-                            <input type="checkbox" name="delete_with_user" /><span class="switch"></span>
-                            <span class="fs-13"><?php echo esc_html__('Delete with its author', 'pds-blocks'); ?></span>
-                        </label>
+                                                    <input type="checkbox" name="delete_with_user" /><span class="switch"></span>
+                                                    <span class="fs-13"><?php echo esc_html__('Delete with its author', 'pds-blocks'); ?></span>
+                                                </label>
                     </div>
                 </div>
-            </fieldset>
+            </details>
         </div>
 
         <!-- Footer -->

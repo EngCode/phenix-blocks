@@ -67,6 +67,8 @@ window.PhenixBlocks = {
             },
             //===> Slider Options: data-* in save() only; autoplay is on by default, so only "off" is written <===//
             slider : (option, sub, value) => {
+                //===> Editor: only the slides per view (older saves keep them here), so the canvas CSS shows the slider's view <===//
+                if (!isSave && attributes.flexbox?.slider && ['items', 'sm', 'md', 'lg', 'xl'].includes(sub) && value && !container[`data-${sub}`]) container[`data-${sub}`] = `${value}`;
                 if (!isSave || !attributes.flexbox.slider) return 'stop';
                 if (sub === "autoplay" && value) return 'stop';
                 container[`data-${sub}`] = `${value}`;

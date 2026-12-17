@@ -408,3 +408,30 @@ $pds-card-items: '> .wp-block-phenix-card > * > :not(style, svg)';
     &.pds-visibility-users-only::after {content: "Logged-in only"!important;}
     &.pds-visibility-visitors-only::after {content: "Visitors only"!important;}
 }
+
+/*==== Slider Mode in the Editor: the slides per view of each screen, as the running slider shows them ====*/
+//===> The editor does not start the slider; the Grid Row (or query) keeps data-items / data-sm … data-xl. <===//
+//===> One line of slides, the rest reached by scrolling; each slide takes 100% / N like row-cols-N. <===//
+.block-editor-block-list__block[data-items], .block-editor-block-list__block[data-sm], .block-editor-block-list__block[data-md], .block-editor-block-list__block[data-lg], .block-editor-block-list__block[data-xl] {
+    &.row, > .row {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        > *:not(style, svg), #{$pds-card-items} {flex-shrink: 0;}
+    }
+}
+
+@mixin pds_slider_view($key) {
+    @for $n from 1 through 12 {
+        .block-editor-block-list__block[#{$key}="#{$n}"] {
+            &.row, > .row {
+                > *:not(style, svg), #{$pds-card-items} {flex: 0 0 calc(100% / #{$n}); max-width: calc(100% / #{$n});}
+            }
+        }
+    }
+}
+
+@include pds_slider_view('data-items');
+@include small() {@include pds_slider_view('data-sm');}
+@include medium() {@include pds_slider_view('data-md');}
+@include large() {@include pds_slider_view('data-lg');}
+@include xlarge() {@include pds_slider_view('data-xl');}

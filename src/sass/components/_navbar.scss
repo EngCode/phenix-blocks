@@ -155,6 +155,24 @@
     }
 }
 
+/*==== Menus on the Interactivity API (PB-534): the open states the store sets ====*/
+.px-navigation[data-wp-interactive] {
+    .px-submenu-active > .submenu, .px-submenu-active > .megamenu {
+        display: block;
+        animation: fadeInUpShort 0.3s ease-in-out;
+    }
+    &[data-effect="slide"] .px-submenu-active > .submenu {animation: pxSubmenuSlide 0.3s ease-in-out;}
+    &[data-effect="custom"] .px-submenu-active > .submenu {animation: none;}
+    &.px-menu-active {display: block; animation: pxSubmenuSlide 0.3s ease-in-out;}
+}
+
+.px-custom-menu[data-wp-interactive] .menu-wrapper .px-submenu-active > .submenu {display: block;}
+
+@keyframes pxSubmenuSlide {
+    from {opacity: 0; transform: scaleY(0.6); transform-origin: top;}
+    to {opacity: 1; transform: scaleY(1); transform-origin: top;}
+}
+
 /*==== Phenix Custom Menu ====*/
 .px-custom-menu {
     /*==== CSS Options ====*/

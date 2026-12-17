@@ -1138,7 +1138,8 @@ return array(
 			)
 		),
 		'textdomain' => 'pds-blocks',
-		'editorScript' => 'file:./index.js'
+		'editorScript' => 'file:./index.js',
+		'viewScriptModule' => 'file:./view.js'
 	),
 	'page-head' => array(
 		'apiVersion' => 3,
@@ -1287,7 +1288,8 @@ return array(
 			)
 		),
 		'textdomain' => 'pds-blocks',
-		'editorScript' => 'file:./index.js'
+		'editorScript' => 'file:./index.js',
+		'viewScriptModule' => 'file:./view.js'
 	),
 	'query' => array(
 		'apiVersion' => 3,

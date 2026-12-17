@@ -65,4 +65,6 @@ The shared option sets (Sizes, Style, Typography, Animation, Padding, Margin, Po
 
 ## Output
 
-A static `<div class="px-modal hidden …">` with the inner blocks. The Phenix popup script on the front end shows and hides it. In the editor the popup is shown in place with a dark backdrop so its content can be edited.
+A static `<div class="px-modal hidden …">` with the inner blocks.
+
+**Open and close (PB-112).** Popups with a **Modal ID** run on the WordPress Interactivity API (`src/blocks/popup/view.js`, store `phenix/popup`). `pds_popup_interactive()` adds the directives, the popup classes and the backdrop button when the popup is printed, so saved pages are not changed. One popup is open at a time. It opens from any `[data-modal="ID"]` or link to `#ID`, on load, from the URL hash or when the Trigger ID element scrolls into view (after **Duration**); it closes from `.modal-close`, the backdrop or Escape. Put the content in an element with `modal-content` so it sits above the backdrop. The `modal-showed` and `modal-hidden` events still fire on the popup. Lightbox popups and popups without an ID keep the Phenix popup script. In the editor the popup is shown in place with a dark backdrop so its content can be edited.

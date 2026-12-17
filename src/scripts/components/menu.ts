@@ -162,6 +162,9 @@ PhenixElements.prototype.menu = function (options?:{
     /*====> Toggle Button (one handler per button, however many times menu() runs) <====*/
     const toggles = Array.from(document.querySelectorAll('.menu-toggle')).filter((toggle:any) => {
         if (toggle.pxMenuToggle) return false;
+        //===> Toggles of a menu on the Interactivity API (PB-534) are handled by its store <===//
+        const target = toggle.getAttribute('data-id') || (toggle.getAttribute('href') || '').replace(/^#/, '');
+        if (target && document.querySelector(`[data-wp-interactive="phenix/menu"][data-id="${target}"], [data-wp-interactive="phenix/menu"]#${CSS.escape(target)}`)) return false;
         toggle.pxMenuToggle = true;
         return true;
     });

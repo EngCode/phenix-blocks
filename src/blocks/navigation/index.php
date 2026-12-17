@@ -250,7 +250,7 @@ function px_navigation_render($block_attributes, $content) {
     //===> End Navigation Wrapper <===//
 
     //===> Stop Collecting Data <===//
-    $blockOutput = ob_get_clean();
+    $blockOutput = pds_navigation_interactive(ob_get_clean(), (array) $block_attributes);
     $markup  .= $blockOutput;
     return "{$markup}";
 }
@@ -288,5 +288,115 @@ if (!function_exists('pds_navigation_dropdown_style')) :
         $shadows = array('none' => 'none', 'small' => '0 2px 6px rgba(0,0,0,.08)', 'medium' => '0 6px 18px rgba(0,0,0,.12)', 'large' => '0 12px 32px rgba(0,0,0,.18)');
         if (isset($dropdown['shadow']) && is_string($dropdown['shadow']) && isset($shadows[$dropdown['shadow']])) $style .= '--dropdown-shadow:'.$shadows[$dropdown['shadow']].';';
         return $style;
+    }
+endif;
+
+//==== Interactivity API Directives (PB-534) ====//
+if (!function_exists('pds_navigation_interactive')) :
+    /**
+     * Add the phenix/menu directives to a printed menu (src/blocks/navigation/view.js), on the front end only: submenu
+     * items get a context and their toggle link, the classes the Phenix menu script used to add are printed here, and
+     * the offcanvas mode prints its panel. Menus with mega menus or the unlocated-menu fallback keep the Phenix script.
+     * @since Phenix Blocks 2.0.0-alpha.2
+     * @return string
+    */
+    function pds_navigation_interactive($html, $attributes) {
+        if ((function_exists('wp_is_serving_rest_request') && wp_is_serving_rest_request()) || is_admin() || !class_exists('WP_HTML_Tag_Processor')) return $html;
+        if (strpos($html, 'mgh-') !== false || preg_match('#<div[^>]+class="[^"]*reset-list#', $html)) return $html;
+
+        $responsive = !empty($attributes['responsive']);
+        $mode = $responsive ? (string) ($attributes['mobile_mode'] ?? 'dropdown') : '';
+        $arrow = isset($attributes['arrow_icon']) && is_string($attributes['arrow_icon']) ? trim($attributes['arrow_icon']) : '';
+        $id = isset($attributes['menu_id']) ? sanitize_html_class((string) $attributes['menu_id']) : '';
+        if ($id === '' && preg_match('#class="menu-toggle[^"]*" data-id="([^"]+)"#', $html, $found)) $id = $found[1];
+
+        //===> Pass 1: the submenu items (an LI whose direct child is a UL), their level, and the open ones <===//
+        $scan = new WP_HTML_Tag_Processor($html);
+        $stack = array(); $ordinal = 0; $parents = array(); $active = array();
+        while ($scan->next_tag(array('tag_closers' => 'visit'))) {
+            $tag = $scan->get_tag();
+            if (!in_array($tag, array('LI', 'UL', 'DIV', 'NAV'), true)) continue;
+            if ($scan->is_tag_closer()) { array_pop($stack); continue; }
+            if ($tag === 'LI') {
+                $ordinal++;
+                $classes = (string) $scan->get_attribute('class');
+                if (preg_match('/\bcurrent-menu-(?:item|parent|ancestor)\b/', $classes)) $active[$ordinal] = true;
+                $stack[] = array('LI', $ordinal);
+                continue;
+            }
+            $top = end($stack);
+            if ($tag === 'UL' && $top && $top[0] === 'LI') {
+                $level = count(array_filter($stack, function ($entry) { return $entry[0] === 'LI'; }));
+                $parents[$top[1]] = $level;
+            }
+            $stack[] = array($tag, 0);
+        }
+
+        //===> Pass 2: directives and classes <===//
+        $opened = array();
+        $nav_classes = '';
+        $tags = new WP_HTML_Tag_Processor($html);
+        $ordinal = 0; $toggle_next = false; $submenu_next = false; $root_done = false;
+        while ($tags->next_tag()) {
+            $tag = $tags->get_tag();
+            $classes = (string) $tags->get_attribute('class');
+            if (!$root_done && preg_match('/\bpx-navigation\b/', $classes)) {
+                $root_done = true;
+                $nav_classes = $classes;
+                $tags->set_bookmark('nav');
+                continue;
+            }
+            if ($tag === 'LI') {
+                $ordinal++;
+                if (!empty($active[$ordinal])) $tags->add_class('px-item-active');
+                if (isset($parents[$ordinal])) {
+                    $tags->add_class('submenu-item');
+                    $tags->set_attribute('data-wp-context', wp_json_encode(array('key' => (string) $ordinal, 'level' => $parents[$ordinal])));
+                    $tags->set_attribute('data-wp-class--px-submenu-active', 'state.itemOpen');
+                    if (!empty($active[$ordinal]) && strpos($nav_classes, 'has-active-submenu') !== false && !isset($opened[$parents[$ordinal]])) $opened[$parents[$ordinal]] = (string) $ordinal;
+                    $toggle_next = true; $submenu_next = true;
+                }
+                continue;
+            }
+            if ($tag === 'A' && $toggle_next) {
+                $toggle_next = false;
+                $tags->add_class('submenu-toggle');
+                if ($arrow !== '') { $tags->add_class('arrow-icon'); foreach (preg_split('/\s+/', $arrow) as $icon) $tags->add_class($icon); }
+                $tags->set_attribute('data-wp-on--click', 'actions.toggleItem');
+                $tags->set_attribute('aria-haspopup', 'true');
+                $tags->set_attribute('data-wp-bind--aria-expanded', 'state.itemOpen');
+                continue;
+            }
+            if ($tag === 'UL' && $submenu_next) { $submenu_next = false; $toggle_next = false; $tags->add_class('submenu'); }
+        }
+        if (!$root_done) return $html;
+
+        //===> The menu: its context, the mobile toggles and Escape <===//
+        $tags->seek('nav');
+        $tags->set_attribute('data-wp-interactive', 'phenix/menu');
+        $tags->set_attribute('data-wp-context', wp_json_encode(array('id' => $id, 'hover' => !empty($attributes['hover']), 'opened' => (object) $opened)));
+        if ($id !== '' && $mode !== 'custom') {
+            $tags->set_attribute('data-wp-on-document--click', 'actions.documentClick');
+            $tags->set_attribute('data-wp-on-document--keydown', 'actions.keydown');
+            $tags->set_attribute('data-wp-watch', 'callbacks.syncToggles');
+            if ($mode !== 'custom') $tags->set_attribute('data-wp-class--px-menu-active', 'state.isOpen');
+            if ($mode === 'dropdown' && $tags->get_attribute('id') === null && strpos($html, 'id="'.$id.'"') === false) $tags->set_attribute('id', $id);
+        }
+        $tags->release_bookmark('nav');
+        $html = $tags->get_updated_html();
+
+        //===> Offcanvas Mode: the panel the Phenix script used to build, printed here with the same list <===//
+        if ($mode === 'custom' && $id !== '' && preg_match('#<ul\b[\s\S]*</ul>#', $html, $list)) {
+            $panel_list = preg_replace('#\sid="[^"]*"#', '', $list[0]);
+            $panel_list = preg_replace('#(<ul\b[^>]*class="[^"]*)\bflexbox\b#', '$1', $panel_list, 1);
+            $effect = isset($attributes['effect']) && is_string($attributes['effect']) ? $attributes['effect'] : '';
+            //===> The panel answers to data-id (the menu list may already hold the ID) and handles the toggles <===//
+            $html .= '<nav data-id="'.esc_attr($id).'" class="px-custom-menu"'.($effect !== '' ? ' data-effect="'.esc_attr($effect).'"' : '')
+                .' data-wp-interactive="phenix/menu" data-wp-context="'.esc_attr(wp_json_encode(array('id' => $id, 'hover' => false, 'opened' => (object) array()))).'"'
+                .' data-wp-class--px-menu-active="state.isOpen" data-wp-on-document--click="actions.documentClick" data-wp-on-document--keydown="actions.keydown" data-wp-watch="callbacks.syncToggles"><div class="menu-wrapper">'.$panel_list.'</div>'
+                .'<a href="#'.esc_attr($id).'" class="menu-toggle" data-id="'.esc_attr($id).'" role="button" aria-label="'.esc_attr__('Close Menu', 'pds-blocks').'"></a></nav>';
+        }
+
+        return $html;
     }
 endif;

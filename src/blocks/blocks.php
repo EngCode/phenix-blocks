@@ -379,6 +379,59 @@ if (!function_exists('pds_media_attachment_id')) :
     add_filter('render_block_phenix/media-element', 'pds_media_element_image_class');
 endif;
 
+//====> Popup on the Interactivity API (PB-112) <====//
+if (!function_exists('pds_popup_interactive')) :
+    /**
+     * Add the phenix/popup directives to a saved Popup on the front end (src/blocks/popup/view.js): its context from the
+     * data-* options, the classes and the backdrop the Phenix popup script used to add. The saved markup is not changed.
+     * Lightbox popups and popups without an ID keep the Phenix script.
+     * @since Phenix Blocks 2.0.0-alpha.2
+     * @return string
+    */
+    function pds_popup_interactive($content) {
+        if ((function_exists('wp_is_serving_rest_request') && wp_is_serving_rest_request()) || is_admin() || !class_exists('WP_HTML_Tag_Processor')) return $content;
+        $tags = new WP_HTML_Tag_Processor($content);
+        if (!$tags->next_tag() || !$tags->has_class('px-modal')) return $content;
+        $id = (string) $tags->get_attribute('id');
+        if ($id === '' || $tags->get_attribute('data-type') === 'lightbox' || $tags->get_attribute('data-wp-interactive') !== null) return $content;
+
+        $flag = function ($name) use ($tags) { $value = $tags->get_attribute($name); return $value === true || in_array(strtolower((string) $value), array('1', 'true', 'on', 'yes'), true); };
+        $backdrop = $tags->get_attribute('data-backdrop');
+        $backdrop = $backdrop === null || $flag('data-backdrop');
+        $context = array(
+            'id' => $id,
+            'hash' => $flag('data-hash') || $flag('data-hash_url'),
+            'onload' => $flag('data-onload'),
+            'timeout' => absint($tags->get_attribute('data-timeout')),
+            'showon' => (string) $tags->get_attribute('data-showon'),
+            'shown' => false,
+        );
+        foreach (array('w-fluid', 'h-100vh', 'flexbox', 'px-popup', 'pos-top-0', 'position-fx', 'pos-start-0', 'px-scrollbar', 'z-index-modal', 'overflow-y-auto') as $class) $tags->add_class($class);
+        $tags->set_attribute('data-wp-interactive', 'phenix/popup');
+        $tags->set_attribute('data-wp-context', wp_json_encode($context));
+        $tags->set_attribute('data-wp-class--active', 'state.isOpen');
+        $tags->set_attribute('data-wp-class--hidden', '!state.isOpen');
+        $tags->set_attribute('data-wp-class--has-shown', 'context.shown');
+        $tags->set_attribute('data-wp-on-document--click', 'actions.documentClick');
+        $tags->set_attribute('data-wp-on-document--keydown', 'actions.keydown');
+        $tags->set_attribute('data-wp-init', 'callbacks.init');
+        $tags->set_attribute('data-wp-watch', 'callbacks.sync');
+        $tags->set_attribute('role', 'dialog');
+        $tags->set_attribute('aria-modal', 'true');
+        if ($tags->next_tag(array('class_name' => 'modal-content'))) { $tags->add_class('position-rv'); $tags->add_class('z-index-header'); }
+        $content = $tags->get_updated_html();
+
+        //===> Backdrop: the last child, as the Phenix script added it <===//
+        if ($backdrop && strpos($content, 'backdrop-btn') === false) {
+            $end = strrpos($content, '</div>');
+            if ($end !== false) $content = substr($content, 0, $end).'<button type="button" class="reset-button backdrop-btn modal-close position-fx fluid h-100vh pos-start-0 pos-top-0 bg-alpha-75" title="'.esc_attr__('Close Window', 'pds-blocks').'"></button>'.substr($content, $end);
+        }
+        return $content;
+    }
+
+    add_filter('render_block_phenix/popup', 'pds_popup_interactive');
+endif;
+
 //====> Dynamic Blocks Render Callbacks <====//
 foreach (pds_blocks_list() as $folder => $render_callback) {
     if ($render_callback) {

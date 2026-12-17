@@ -41,6 +41,8 @@ const phpProblems = /<b>(Fatal error|Warning|Notice|Deprecated|Parse error)<\/b>
 let failures = 0;
 const pass = text => console.log(`ok    ${text}`);
 const fail = text => { failures++; console.log(`FAIL  ${text}`); };
+//===> Menu markup without what the Interactivity API version adds when it prints (PB-534): directives, ARIA, toggle classes <===//
+const withoutDirectives = html => html.replace(/ data-wp-[a-z-]+="[^"]*"/g, '').replace(/ (aria-haspopup|aria-expanded)="[^"]*"/g, '').replace(/ class="submenu-toggle[^"]*"/g, '').replace(/ (submenu-item|submenu)(?=[" ])/g, '').replace(/<nav ([^>]*?)(class="px-navigation[^"]*")/g, '<nav $2 $1');
 
 //===> Open the Editor as the Administrator (wp.apiFetch carries the REST nonce) <===//
 const browser = await chromium.launch(process.env.PX_CHROME ? { executablePath: process.env.PX_CHROME } : { channel: 'chrome' });
@@ -370,6 +372,7 @@ else {
         const block = wp.blocks.createBlock('phenix/navigation', {menu_type: 'classic', menu_id: String(menuId), direction: 'flexbox'});
         dispatch('core/block-editor').resetBlocks([block]);
         dispatch('core/block-editor').selectBlock(block.clientId);
+        dispatch('core/preferences')?.set?.('core/edit-post', 'welcomeGuide', false); //===> a fresh site shows the Welcome Guide, which hides the sidebar from role queries <===//
         dispatch('core/edit-post')?.openGeneralSidebar?.('edit-post/block');
         return block.clientId;
     }, menu.data.id);
@@ -389,7 +392,7 @@ else {
     }, navId);
     nav.tree === 'PB532 Top[PB532 Sub];PB532 Late[]' && nav.valid ? pass('custom items: a menu is copied into Menu Item blocks with its dropdown, saving valid') : fail(`custom items: tree "${nav.tree}" (valid ${nav.valid})`);
     const navPage = await publish('Custom Items', nav.content);
-    /<ul class="[^"]*flexbox[^"]*"[^>]*><li class="wp-block-phenix-menu-item menu-item-has-children"><a href="https:\/\/example\.com\/top">PB532 Top<\/a><ul class="sub-menu"><li class="wp-block-phenix-menu-item"><a href="https:\/\/example\.com\/sub">PB532 Sub<\/a><\/li><\/ul><\/li><li class="wp-block-phenix-menu-item"><a href="https:\/\/example\.com\/late">PB532 Late<\/a><\/li><\/ul>/.test((navPage.html || '').replace(/>\s+</g, '><')) ? pass('custom items: the front end prints li > a and li > ul.sub-menu in the menu list') : fail(`custom items: front end ${(navPage.html || '').match(/<nav class="px-navigation[\s\S]{0,400}/)?.[0] || navPage.error}`);
+    /<ul class="[^"]*flexbox[^"]*"[^>]*><li class="wp-block-phenix-menu-item menu-item-has-children"><a href="https:\/\/example\.com\/top">PB532 Top<\/a><ul class="sub-menu"><li class="wp-block-phenix-menu-item"><a href="https:\/\/example\.com\/sub">PB532 Sub<\/a><\/li><\/ul><\/li><li class="wp-block-phenix-menu-item"><a href="https:\/\/example\.com\/late">PB532 Late<\/a><\/li><\/ul>/.test(withoutDirectives(navPage.html || '').replace(/>\s+</g, '><')) ? pass('custom items: the front end prints li > a and li > ul.sub-menu in the menu list') : fail(`custom items: front end ${withoutDirectives(navPage.html || '').match(/<nav class="px-navigation[\s\S]{0,400}/)?.[0] || navPage.error}`);
     await api(`/wp/v2/menus/${menu.data.id}?force=true`, { method: 'DELETE' });
 
     //===> Taxonomies: the terms as saved items <===//
@@ -524,12 +527,91 @@ else {
     const result = await publish('PB-190 Dropdowns', markup);
     if (result.error) fail(`menu dropdowns: could not publish (${result.error})`);
     else {
-        const nav = (result.html.match(/<nav class="px-navigation[^"]*"[^>]*>/) || [''])[0];
+        const nav = (result.html.match(/<nav [^>]*class="px-navigation[^"]*"[^>]*>/) || [''])[0];
         const vars = ['--dropdown-background:var(--wp--preset--color--primary)', '--dropdown-color-hvr:var(--wp--preset--color--secondary)', '--dropdown-width:', '--dropdown-radius:', '--dropdown-border-width:', '--dropdown-shadow:0 12px 32px'];
         vars.every(value => nav.includes(value)) && !nav.includes('alert') && !nav.includes('--dropdown-height') ? pass('menu dropdowns: the options are CSS variables on the menu; a value that is not a number is dropped') : fail(`menu dropdowns: ${nav}`);
         const button = (result.html.match(/<button type="button" class="menu-toggle[^>]*>[\s\S]*?<\/button>/) || [''])[0];
         const target = (nav.match(/data-id="([^"]+)"/) || [])[1];
         button.includes('hidden-lg-up') && nav.includes('hidden-lg-down') && target && button.includes(`data-id="${target}"`) && button.includes('>Menu<') ? pass('menu dropdowns: the Toggle Button shows below Desktop and opens the menu by its ID') : fail(`menu dropdowns: button ${button} / nav ${nav}`);
+    }
+}
+
+//===> 18. Menus and Popups on the Interactivity API (PB-534, PB-112): directives are added when printed; submenus,
+// the mobile menu, the offcanvas panel and popups open and close in a visitor's browser, and the Phenix script leaves them <===//
+{
+    await page.goto(`${url}/wp-admin/post-new.php`, { waitUntil: 'domcontentloaded' });
+    await page.waitForFunction(() => window.wp?.blocks?.getBlockType?.('phenix/popup'), null, { timeout: 120000 });
+    const markup = await page.evaluate(() => {
+        const {createBlock: block, serialize} = wp.blocks;
+        const items = () => [block('phenix/menu-item', {label: 'Shop', url: '/shop', submenu: true}, [block('phenix/menu-item', {label: 'Bags', url: '/bags'})]), block('phenix/menu-item', {label: 'About', url: '/about'})];
+        return serialize([
+            block('phenix/navigation', {menu_type: 'custom', menu_id: 'pbmenu', direction: 'flexbox', responsive: true, mobile_mode: 'dropdown', toggle: {show: true, label: 'Menu'}}, items()),
+            block('phenix/navigation', {menu_type: 'custom', menu_id: 'pbcanvas', direction: 'flexbox', responsive: true, mobile_mode: 'custom', toggle: {show: true, label: 'Panel'}}, items()),
+            block('phenix/button', {label: 'Open Popup', url: '#', data_modal: 'pbpop'}),
+            block('core/paragraph', {content: '<a href="#pbpop" id="pblink">Link to popup</a>'}),
+            block('phenix/popup', {id: 'pbpop'}, [block('core/group', {className: 'modal-content bg-white'}, [block('core/paragraph', {content: 'Popup body <a href="#" class="modal-close" id="pbclose">Close</a>'})])]),
+        ]);
+    });
+    const created = await api('/wp/v2/pages', { method: 'POST', data: { title: 'PB-534 Menus and Popups', content: markup, status: 'publish' } });
+    if (created.error) fail(`interactivity: could not publish (${created.error})`);
+    else {
+        const guest = await browser.newPage({ viewport: { width: 600, height: 900 } });
+        const errors = [];
+        guest.on('pageerror', error => errors.push(error.message));
+        await guest.goto(`${url}/?page_id=${created.data.id}`, { waitUntil: 'load' });
+        await guest.waitForTimeout(1500);
+        const look = () => guest.evaluate(() => {
+            const nav = document.querySelector('nav.px-navigation[data-id="pbmenu"]');
+            const li = nav?.querySelector('li.submenu-item');
+            const panel = document.querySelector('nav.px-custom-menu[data-id="pbcanvas"]');
+            const popup = document.getElementById('pbpop');
+            return {
+                interactive: !!nav?.hasAttribute('data-wp-interactive') && !!popup?.hasAttribute('data-wp-interactive'),
+                navShown: nav ? getComputedStyle(nav).display !== 'none' : false,
+                itemOpen: !!li?.classList.contains('px-submenu-active') && getComputedStyle(li.querySelector(':scope > ul')).display !== 'none',
+                panelOpen: !!panel?.classList.contains('px-menu-active') && getComputedStyle(panel).display !== 'none',
+                popupOpen: !!popup && popup.classList.contains('active') && !popup.classList.contains('hidden') && getComputedStyle(popup).display !== 'none',
+                locked: document.body.classList.contains('overflow-hidden'),
+                arrow: !!li?.querySelector(':scope > a.submenu-toggle.arrow-icon'),
+            };
+        });
+        let state = await look();
+        state.interactive && !state.navShown && !state.popupOpen && state.arrow ? pass('interactivity: menus and the popup have their directives, start closed, and submenu links get the arrow') : fail(`interactivity: start ${JSON.stringify(state)}`);
+        await guest.click('button.menu-toggle[data-id="pbmenu"]'); await guest.waitForTimeout(400);
+        state = await look();
+        state.navShown ? pass('interactivity: the Toggle Button opens the mobile menu') : fail(`interactivity: toggle ${JSON.stringify(state)}`);
+        const pageUrl = guest.url();
+        await guest.click('nav.px-navigation[data-id="pbmenu"] li.submenu-item > a'); await guest.waitForTimeout(400);
+        state = await look();
+        const stayed = guest.url() === pageUrl;
+        state.itemOpen && stayed ? pass('interactivity: a parent link opens its submenu (no navigation)') : fail(`interactivity: submenu ${JSON.stringify(state)} stayed ${stayed}`);
+        await guest.click('nav.px-navigation[data-id="pbmenu"] li.submenu-item > a'); await guest.waitForTimeout(300);
+        state = await look();
+        !state.itemOpen ? pass('interactivity: clicking it again closes the submenu') : fail('interactivity: the submenu stayed open');
+        await guest.click('button.menu-toggle[data-id="pbcanvas"]'); await guest.waitForTimeout(400);
+        state = await look();
+        state.panelOpen ? pass('interactivity: the offcanvas panel opens from its Toggle Button') : fail(`interactivity: panel ${JSON.stringify(state)}`);
+        await guest.mouse.click(590, 450); // the backdrop, outside the panel await guest.waitForTimeout(400);
+        state = await look();
+        !state.panelOpen ? pass('interactivity: the panel backdrop closes it') : fail('interactivity: the panel stayed open');
+        await guest.click('[data-modal="pbpop"]'); await guest.waitForTimeout(700);
+        state = await look();
+        state.popupOpen && state.locked ? pass('interactivity: a Button with Modal (ID) opens the popup and locks the page scroll') : fail(`interactivity: popup ${JSON.stringify(state)}`);
+        await guest.click('#pbclose'); await guest.waitForTimeout(500);
+        state = await look();
+        !state.popupOpen && !state.locked ? pass('interactivity: .modal-close closes the popup') : fail(`interactivity: close ${JSON.stringify(state)}`);
+        await guest.click('#pblink'); await guest.waitForTimeout(600);
+        state = await look();
+        const opened = state.popupOpen;
+        await guest.keyboard.press('Escape'); await guest.waitForTimeout(400);
+        state = await look();
+        opened && !state.popupOpen ? pass('interactivity: a link to #ID opens it and Escape closes it') : fail(`interactivity: link/escape opened ${opened} ${JSON.stringify(state)}`);
+        await guest.click('[data-modal="pbpop"]'); await guest.waitForTimeout(600);
+        await guest.mouse.click(300, 8); // the backdrop, above the centred content await guest.waitForTimeout(500);
+        state = await look();
+        !state.popupOpen ? pass('interactivity: the backdrop closes the popup') : fail('interactivity: the backdrop did not close the popup');
+        errors.length ? fail(`interactivity: script errors: ${errors.join(' | ')}`) : pass('interactivity: no script errors');
+        await guest.close();
     }
 }
 

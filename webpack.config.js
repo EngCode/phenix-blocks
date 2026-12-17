@@ -1,4 +1,6 @@
-const defaultConfig = require("@wordpress/scripts/config/webpack.config");
+//===> Built with WP_EXPERIMENTAL_MODULES=true (see blocks:build): [scripts, script modules] <===//
+const defaultConfigs = require("@wordpress/scripts/config/webpack.config");
+const [defaultConfig, defaultModuleConfig] = Array.isArray(defaultConfigs) ? defaultConfigs : [defaultConfigs, null];
 const path = require('path');
 const glob = require('glob');
 
@@ -29,7 +31,7 @@ const plugins = defaultConfig.plugins.map(plugin => {
     return plugin;
 });
 
-module.exports = {
+const scriptConfig = {
     ...defaultConfig,
     mode: "production",
     entry: blockEntries,
@@ -39,3 +41,15 @@ module.exports = {
         filename: 'blocks/[name]/index.js'
     }
 };
+
+//===> Interactivity API view modules: src/blocks/<name>/view.js → assets/js/blocks/<name>/view.js (viewScriptModule) <===//
+const moduleEntries = {};
+glob.sync('./src/blocks/*/view.js').forEach(file => { moduleEntries[path.basename(path.dirname(file)) + '/view'] = './' + file; });
+
+module.exports = defaultModuleConfig && Object.keys(moduleEntries).length ? [scriptConfig, {
+    ...defaultModuleConfig,
+    mode: "production",
+    entry: moduleEntries,
+    plugins: defaultModuleConfig.plugins.filter(plugin => plugin.constructor.name !== 'CopyPlugin'),
+    output: {...defaultModuleConfig.output, path: path.join(__dirname, './assets/js/blocks/'), filename: '[name].js'},
+}] : scriptConfig;

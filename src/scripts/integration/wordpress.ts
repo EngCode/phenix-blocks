@@ -90,7 +90,7 @@ if (PhenixElements) PhenixElements.prototype.init = function (scripts?:[]) {
     Phenix('.px-tabs').tabs();
     
     //====> Popups <====//
-    Phenix('.px-modal').popup();
+    Phenix('.px-modal:not([data-wp-interactive])').popup(); //===> Popups with directives run on the Interactivity API (PB-112) <===//
 
     //====> Activate Select <====//
     Phenix('select.px-select').forEach((select:HTMLElement) => {
@@ -126,7 +126,7 @@ if (PhenixElements) PhenixElements.prototype.init = function (scripts?:[]) {
     });
 
     //===> Phenix Menu <===//
-    Phenix('.px-navigation').menu();
+    Phenix('.px-navigation:not([data-wp-interactive])').menu(); //===> Menus with directives run on the Interactivity API (PB-534) <===//
 
     //====> Multimedia <====//
     Phenix('.px-media').multimedia({lazyloading: true});

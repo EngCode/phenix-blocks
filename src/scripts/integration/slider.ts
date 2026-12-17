@@ -86,7 +86,7 @@ PhenixElements.prototype.slider = function (options?:{
 
             //====> Popup Modals <====//
             const modalTriggers = slider.querySelectorAll(".px-lightbox, [data-modal]");
-            if (modalTriggers.length > 0) Phenix('.px-modal').popup();
+            if (modalTriggers.length > 0) Phenix('.px-modal:not([data-wp-interactive])').popup();
             
             //====> Audio Buttons <====//
             // const audioTriggers = slider.querySelectorAll("button[data-audio]");

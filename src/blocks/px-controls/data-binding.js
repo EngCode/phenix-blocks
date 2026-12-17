@@ -19,6 +19,12 @@ import {PanelBody, SelectControl, TextControl} from '@wordpress/components';
 import {registerBlockBindingsSource, getBlockBindingsSource} from '@wordpress/blocks';
 import {USER_FIELDS} from '../user-template/bindings';
 
+//===> The Core Bindings Panel ("Attributes", Arabic "السمات") is Called "Dynamic Values" (owner, 2026-12-17) <===//
+//===> "Attributes" is used once in the default domain of the editor: the title of that panel. <===//
+if (!hasFilter('i18n.gettext_default', 'pds-blocks/dynamic-values-title')) {
+    addFilter('i18n.gettext_default', 'pds-blocks/dynamic-values-title', (translation, text) => text === 'Attributes' ? __('Dynamic Values', 'pds-blocks') : translation);
+}
+
 //===> Blocks that can be bound, and the attributes that hold an address <===//
 const BOUND_BLOCKS = ['phenix/text', 'phenix/button', 'phenix/media-element', 'phenix/icon-element'];
 const URL_ATTRIBUTES = ['src', 'url', 'icon'];
@@ -171,7 +177,7 @@ const DynamicValuesPanel = ({attributes, setAttributes}) => {
         {label: __('Other key…', 'pds-blocks'), value: CUSTOM},
     ];
 
-    return (<PanelBody className="pds-ui" title={__('Dynamic Values', 'pds-blocks')} initialOpen={true}><div style={{display: "grid", gap: "16px"}}>
+    return (<PanelBody className="pds-ui" title={__('Dynamic Value Options', 'pds-blocks')} initialOpen={true}><div style={{display: "grid", gap: "16px"}}>
         {editable.map(([attribute, binding]) => {
             const args = binding.args || {};
             const label = `${ATTRIBUTE_NAMES[attribute] || attribute} · ${args.key === 'meta' ? __('Meta field', 'pds-blocks') : args.key === 'share' ? __('Network', 'pds-blocks') : __('Taxonomy', 'pds-blocks')}`;

@@ -265,7 +265,7 @@ function px_query_render_legacy($block_attributes) {
     }
 
     //===> Render Options <===//
-    $renderedProps = pds_blocks_options_render($block_attributes, $slider_attrs, $grid_classes);
+    $renderedProps = pds_blocks_options_render($block_attributes, $slider_attrs, $grid_classes, true);
 
     //===> Get Rendered Attributes <===//
     $slider_attrs = $renderedProps["slider_attrs"];

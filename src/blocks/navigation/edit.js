@@ -14,6 +14,7 @@ import PreviewImage from './preview.jpg';
 import PxDropDown from '../px-controls/dropdown';
 import PhenixNumber from "../px-controls/number";
 import PhenixSelect from '../px-controls/select';
+import PhenixInput from '../px-controls/input';
 import OptionChips from '../px-controls/option-chips';
 import SectionBar from '../px-controls/section-bar';
 
@@ -78,6 +79,12 @@ export default function Edit(props) {
     const set_value = (target) => PhenixBlocks.set_value(target, attributes, setAttributes);
     const set_style = (target, screen) => PhenixBlocks.setObject(target, screen, "style", false, attributes, setAttributes);
     const set_typography = (target, screen) => PhenixBlocks.setObject(target, screen, "typography", false, attributes, setAttributes);
+
+    //===> Dropdown and Toggle Button Options (PB-190) <===//
+    const set_dropdown = (target) => PhenixBlocks.setObject(target, "", "dropdown", false, attributes, setAttributes);
+    const set_dropdown_value = (key, value) => setAttributes({dropdown: {...(attributes.dropdown || {}), [key]: value}});
+    const set_toggle = (target) => PhenixBlocks.setObject(target, "", "toggle", false, attributes, setAttributes);
+    const set_toggle_icon = icon => setAttributes({toggle: {...(attributes.toggle || {}), icon: `${icon.type} ${icon.value}`}});
 
     //===> Set icons <===//
     const set_arrow_icon = icon => setAttributes({ arrow_icon: `${icon.type} ${icon.value}`});
@@ -145,6 +152,8 @@ export default function Edit(props) {
     const sourceName = {classic: __("Menu", "pds-blocks"), taxonomies: __("Terms", "pds-blocks"), posts: __("Posts", "pds-blocks")}[attributes.items_source] || '';
     const blockProps = useBlockProps();
     const uniqueKey = blockProps.id;
+    const dropdown = attributes.dropdown || {};
+    const dropdownToggle = attributes.toggle || {};
 
     //====> Clean Props <===//
     const { key, ...cleanProps } = blockProps;
@@ -251,12 +260,55 @@ export default function Edit(props) {
                         { label: 'Custom', value: 'custom' },
                     ]}/></div>
                 </div>
-                <OptionChips items={[{name: "trigger", value: "boolean", label: __("Trigger Button", "pds-blocks"), checked: attributes.trigger || false, onChange: set_value}]} />
+                <PhenixSelect name="collapse" key={`collapse-${attributes.collapse}`} label={__("Collapse Below", "pds-blocks")} value={attributes.collapse || "md"} onChange={set_value} options={[
+                    { label: __('Tablet (md)', 'pds-blocks'), value: 'md' },
+                    { label: __('Desktop (lg)', 'pds-blocks'), value: 'lg' },
+                ]}/>
+                <OptionChips items={[{name: "show", value: "boolean", label: __("Toggle Button", "pds-blocks"), checked: dropdownToggle.show || false, onChange: set_toggle}]} />
+                {dropdownToggle.show ? <>
+                    <div className='pds-field-pair'>
+                        <div><PhenixInput name="label" label={__("Button Text", "pds-blocks")} placeholder={__("None", "pds-blocks")} value={dropdownToggle.label || ""} onChange={set_toggle} /></div>
+                        <div><PhenixInput name="className" label={__("Button Classes", "pds-blocks")} placeholder="btn square small primary" value={dropdownToggle.className ?? ""} onChange={set_toggle} /></div>
+                    </div>
+                    <PhenixIcons key="toggle_icon" label={__("Button Icon", "pds-blocks")} value={dropdownToggle.icon || "far fa-bars"} onChange={set_toggle_icon} />
+                    <p className='fs-12 color-gray mt-5 mb-0'>{__("The button shows only where the menu is collapsed, and opens it.", "pds-blocks")}</p>
+                </> : null}
             </PanelBody> : null}
             {/*===> Styling: one set for the whole menu <===*/}
             <SectionBar label={__("Styling", "pds-blocks")} />
             <PanelBody className="pds-ui" title={__("Typography", "pds-blocks")} initialOpen={false}>{typographyFields}</PanelBody>
             <PanelBody className="pds-ui" title={__("Colors & Background", "pds-blocks")} initialOpen={false}>{colorsFields}</PanelBody>
+            <PanelBody className="pds-ui" title={__("Dropdowns", "pds-blocks")} initialOpen={false}>
+                <label className='mb-5'>{__("Text Color", "pds-blocks")}</label>
+                <div className='pds-field-pair'>
+                    <div><PhenixColor key="dd-color" placeholder={__("Normal","pds-blocks")} isSmall={true} onChange={value => set_dropdown_value('color', value)} value={dropdown.color || ""} /></div>
+                    <div><PhenixColor key="dd-color-hvr" placeholder={__("Hover","pds-blocks")} isSmall={true} onChange={value => set_dropdown_value('color_hvr', value)} value={dropdown.color_hvr || ""} /></div>
+                </div>
+                <label className='mb-5'>{__("Background Color", "pds-blocks")}</label>
+                <div className='pds-field-pair'>
+                    <div><PhenixBackground key="dd-bg" placeholder={__("Normal","pds-blocks")} isSmall={true} colorsOnly={true} onChange={value => set_dropdown_value('background', value?.value ?? value)} type="color" value={dropdown.background || ""} /></div>
+                    <div><PhenixBackground key="dd-bg-hvr" placeholder={__("Item Hover","pds-blocks")} isSmall={true} colorsOnly={true} onChange={value => set_dropdown_value('background_hvr', value?.value ?? value)} type="color" value={dropdown.background_hvr || ""} /></div>
+                </div>
+                <div className='pds-field-pair'>
+                    <div><PhenixNumber name="width" label={__("Min Width (px)", "pds-blocks")} value={dropdown.width ?? 190} onChange={set_dropdown} min={0}></PhenixNumber></div>
+                    <div><PhenixNumber name="height" label={__("Item Height (px)", "pds-blocks")} value={dropdown.height ?? 30} onChange={set_dropdown} min={0}></PhenixNumber></div>
+                </div>
+                <div className='pds-field-pair'>
+                    <div><PhenixNumber name="padding" label={__("Item Padding (px)", "pds-blocks")} value={dropdown.padding ?? 15} onChange={set_dropdown} min={0}></PhenixNumber></div>
+                    <div><PhenixNumber name="radius" label={__("Radius (px)", "pds-blocks")} value={dropdown.radius ?? 5} onChange={set_dropdown} min={0}></PhenixNumber></div>
+                </div>
+                <div className='pds-field-pair'>
+                    <div><PhenixNumber name="border" label={__("Border (px)", "pds-blocks")} value={dropdown.border ?? 0} onChange={set_dropdown} min={0}></PhenixNumber></div>
+                    <div><PhenixSelect name="shadow" key={`dd-shadow-${dropdown.shadow}`} label={__("Shadow", "pds-blocks")} placeholder={__("Default", "pds-blocks")} value={dropdown.shadow || ""} onChange={set_dropdown} options={[
+                        { label: __('None', 'pds-blocks'), value: 'none' },
+                        { label: __('Small', 'pds-blocks'), value: 'small' },
+                        { label: __('Medium', 'pds-blocks'), value: 'medium' },
+                        { label: __('Large', 'pds-blocks'), value: 'large' },
+                    ]}/></div>
+                </div>
+                {dropdown.border > 0 ? <><label className='mb-5'>{__("Border Color", "pds-blocks")}</label>
+                    <PhenixColor key="dd-border" placeholder={__("Color","pds-blocks")} isSmall={true} onChange={value => set_dropdown_value('border_color', value)} value={dropdown.border_color || ""} /></> : null}
+            </PanelBody>
         </InspectorControls>
 
         {/* //====> Edit Layout <====// */}

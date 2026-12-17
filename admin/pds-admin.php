@@ -70,6 +70,7 @@
     include(dirname(__FILE__) . '/modules/metabox-creator.php');
     include(dirname(__FILE__) . '/modules/pattern-creator.php');
     include(dirname(__FILE__) . '/modules/patterns-migration.php');
+    include(dirname(__FILE__) . '/modules/block-migration.php');
 
     /**===> Options List { properties by order }
      *** option_name,

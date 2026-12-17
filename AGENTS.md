@@ -135,7 +135,7 @@ Finished work is in `changelog.md` and `info-private/history.md`.
 
 | Area | Issue | Task |
 |---|---|---|
-| Renderer | JS and PHP renderers differ (see `wiki/Renderer.md`) | PB-111 |
+| Renderer | The PHP renderer is deprecated: only old Posts Query, Taxonomies and Breadcrumbs use it; remove it in 2.0.0 after sites run Design System → Block Migration | PB-111 |
 | Optimizer | Archive titles have no option | PB-197 |
 | Custom fields | Radio, Checkbox and Multi-Select types render as plain inputs | PB-234 |
 | Front-end JS | Option checks, menus, popups, slider autoplay, … (each has a docs "Known issue" box) | PB-148 … PB-175 |
@@ -160,7 +160,7 @@ v2 work happens on `v2.0.0-alpha` and is pushed to `main` too. v1 fixes go to `v
 - **Phase 3 — Separate Phenix from the backend.** Done. The editor shell and admin screens take the Phenix components they need from the scoped `pds-phenix-ui.css`, plus `phenix.js` where a screen needs it. The px-controls stay Phenix-based: rebuilding them on `@wordpress/components` (PB-105 to PB-107) was dropped by the maintainer on 2026-12-01.
 - **Phase 4 — Modernise blocks:** dynamic values (`phenix/data`), Card and query blocks saved by the editor, Users Query, Taxonomies, post parts, Visibility option, Custom Code (Print In), Page Head as blocks (Page Title, Breadcrumb), Dynamic Menu Custom Items with saved links, editor grid and slider views: released in 1.7.0. Open:
   - `PB-110` theme.json presets
-  - `PB-111` renderer parity
+  - `PB-111` remove the deprecated PHP renderer in 2.0.0 (the Block Migration screen converts old blocks)
   - `PB-112` Interactivity API
   - `PB-123` animation sets
   - `PB-124` mixitup

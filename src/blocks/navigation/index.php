@@ -60,7 +60,7 @@ function px_navigation_render($block_attributes, $content) {
         elseif (isBooleanVal($option_value) && $block_attributes[$option_name]) {
             //===> Dropdown Hover <===//
             if ($option_name === "hover") { $hover_mode = 'data-hover="'.esc_attr($option_value).'"'; }
-            elseif ($option_name === "responsive") { $classNames = $classNames . " hidden-md-down"; }
+            elseif ($option_name === "responsive") { $classNames = $classNames . (($block_attributes['collapse'] ?? 'md') === 'lg' ? " hidden-lg-down" : " hidden-md-down"); }
         }
 
         //===> if its object[group] Option like [style, typography, responsive] <===//
@@ -129,12 +129,29 @@ function px_navigation_render($block_attributes, $content) {
         };
     }
 
+    //===> Dropdown Styling (PB-190): CSS variables the submenus read <===//
+    $nav_style .= pds_navigation_dropdown_style($block_attributes['dropdown'] ?? array());
+
+    //===> Toggle Button (PB-190): shown where the responsive menu is collapsed; opens the menu by its ID <===//
+    $toggle_button = '';
+    $toggle = isset($block_attributes['toggle']) && is_array($block_attributes['toggle']) ? $block_attributes['toggle'] : array();
+    if (!empty($block_attributes['responsive']) && !empty($toggle['show'])) {
+        if (empty($block_attributes['menu_id'])) $menu_id = 'data-id="'.esc_attr(wp_unique_id('px-menu-')).'"';
+        $target = preg_match('/data-id="([^"]*)"/', $menu_id, $found) ? $found[1] : '';
+        $icon = isset($toggle['icon']) && is_string($toggle['icon']) && trim($toggle['icon']) !== '' ? $toggle['icon'] : 'far fa-bars';
+        $label = isset($toggle['label']) && is_string($toggle['label']) ? trim($toggle['label']) : '';
+        $classes = isset($toggle['className']) && is_string($toggle['className']) ? $toggle['className'] : 'btn square small primary';
+        $shown = ($block_attributes['collapse'] ?? 'md') === 'lg' ? 'hidden-lg-up' : 'hidden-md-up';
+        $toggle_button = '<button type="button" class="'.esc_attr(trim("menu-toggle {$shown} {$classes} {$icon}")).'" data-id="'.esc_attr($target).'" aria-controls="'.esc_attr($target).'" aria-label="'.esc_attr($label !== '' ? $label : __('Menu', 'pds-blocks')).'">'.($label !== '' ? '<span class="'.($icon !== '' ? 'ms-5' : '').'">'.esc_html($label).'</span>' : '').'</button>';
+    }
+
     //===> Wrapper Tag: only the tags the editor offers <===//
     $tag_name = isset($block_attributes['tagName']) && in_array($block_attributes['tagName'], array('nav', 'div', 'main', 'aside'), true) ? $block_attributes['tagName'] : 'nav';
     $list_id = esc_attr($block_attributes['menu_id'] ?? '');
     $menuClasses = esc_attr(trim($menuClasses));
 
     //===> Start Navigation Wrapper <===//
+    echo $toggle_button; // escaped above
     echo '<'.$tag_name.' class="'.esc_attr(trim("{$classNames} {$text_align}")).'" style="'.esc_attr($nav_style).'" '."{$menu_attrs} {$menu_id} {$mobile_mode} {$effect_type} {$hover_mode} {$arrow_icon}>";
         //===> Get Taxonomies Menu <===//
         if ($block_attributes['menu_type'] === "taxonomies") {
@@ -237,3 +254,39 @@ function px_navigation_render($block_attributes, $content) {
     $markup  .= $blockOutput;
     return "{$markup}";
 }
+
+//==== Dropdown Styling ====//
+if (!function_exists('pds_navigation_dropdown_style')) :
+    /**
+     * Dropdown options of the Navigation block (PB-190) as CSS variables for its submenus: colors are theme palette
+     * names (color-* / bg-*), sizes are numbers in px, shadow is none / small / medium / large
+     * @since Phenix Blocks 2.0.0-alpha.2
+     * @return string
+    */
+    function pds_navigation_dropdown_style($dropdown) {
+        if (!is_array($dropdown) || !$dropdown) return '';
+        $style = '';
+        $palette = function ($value) {
+            $value = is_array($value) ? ($value['value'] ?? '') : $value;
+            return is_string($value) && preg_match('/^(?:color|bg)-([a-z0-9-]+)$/', $value, $found) ? 'var(--wp--preset--color--'.$found[1].')' : '';
+        };
+        $size = function ($value) {
+            return is_numeric($value) && (float) $value >= 0 ? PxToREM((float) $value) : '';
+        };
+        $map = array(
+            'background' => array('--dropdown-background', $palette), 'background_hvr' => array('--dropdown-background-hvr', $palette),
+            'color' => array('--dropdown-color', $palette), 'color_hvr' => array('--dropdown-color-hvr', $palette),
+            'border_color' => array('--dropdown-border-color', $palette), 'border' => array('--dropdown-border-width', $size),
+            'width' => array('--dropdown-width', $size), 'padding' => array('--dropdown-space', $size),
+            'height' => array('--dropdown-height', $size), 'radius' => array('--dropdown-radius', $size),
+        );
+        foreach ($map as $key => $entry) {
+            if (!isset($dropdown[$key]) || $dropdown[$key] === '') continue;
+            $value = $entry[1]($dropdown[$key]);
+            if ($value !== '') $style .= $entry[0].':'.$value.';';
+        }
+        $shadows = array('none' => 'none', 'small' => '0 2px 6px rgba(0,0,0,.08)', 'medium' => '0 6px 18px rgba(0,0,0,.12)', 'large' => '0 12px 32px rgba(0,0,0,.18)');
+        if (isset($dropdown['shadow']) && is_string($dropdown['shadow']) && isset($shadows[$dropdown['shadow']])) $style .= '--dropdown-shadow:'.$shadows[$dropdown['shadow']].';';
+        return $style;
+    }
+endif;

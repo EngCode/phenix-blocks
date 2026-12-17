@@ -511,6 +511,68 @@ else {
     /far fa-user[^>]*>admin</.test(html) || /fa-user[\s\S]{0,200}>admin</.test(html) ? pass('post parts: Post Info shows the author') : fail('post parts: no author in Post Info');
 }
 
+//===> 17. Dynamic Menu Dropdowns and Toggle Button (PB-190): the dropdown options become CSS variables the submenus read;
+// a responsive menu with the Toggle Button prints a button, shown where the menu is collapsed, that opens it by its ID <===//
+{
+    await page.goto(`${url}/wp-admin/post-new.php`, { waitUntil: 'domcontentloaded' });
+    await page.waitForFunction(() => window.wp?.apiFetch && window.wp?.blocks?.getBlockType?.('phenix/navigation'), null, { timeout: 120000 });
+    const markup = await page.evaluate(() => wp.blocks.serialize([wp.blocks.createBlock('phenix/navigation', {
+        menu_type: 'custom', direction: 'flexbox', hover: true, responsive: true, collapse: 'lg',
+        toggle: {show: true, label: 'Menu', icon: 'far fa-bars'},
+        dropdown: {background: 'bg-primary', color: 'color-white', color_hvr: 'color-secondary', width: '240', padding: '20', radius: '8', border: '1', border_color: 'color-secondary', shadow: 'large', height: 'x" onload="alert(1)'},
+    }, [wp.blocks.createBlock('phenix/menu-item', {label: 'Shop', url: '/shop', submenu: true}, [wp.blocks.createBlock('phenix/menu-item', {label: 'Bags', url: '/bags'})])])]));
+    const result = await publish('PB-190 Dropdowns', markup);
+    if (result.error) fail(`menu dropdowns: could not publish (${result.error})`);
+    else {
+        const nav = (result.html.match(/<nav class="px-navigation[^"]*"[^>]*>/) || [''])[0];
+        const vars = ['--dropdown-background:var(--wp--preset--color--primary)', '--dropdown-color-hvr:var(--wp--preset--color--secondary)', '--dropdown-width:', '--dropdown-radius:', '--dropdown-border-width:', '--dropdown-shadow:0 12px 32px'];
+        vars.every(value => nav.includes(value)) && !nav.includes('alert') && !nav.includes('--dropdown-height') ? pass('menu dropdowns: the options are CSS variables on the menu; a value that is not a number is dropped') : fail(`menu dropdowns: ${nav}`);
+        const button = (result.html.match(/<button type="button" class="menu-toggle[^>]*>[\s\S]*?<\/button>/) || [''])[0];
+        const target = (nav.match(/data-id="([^"]+)"/) || [])[1];
+        button.includes('hidden-lg-up') && nav.includes('hidden-lg-down') && target && button.includes(`data-id="${target}"`) && button.includes('>Menu<') ? pass('menu dropdowns: the Toggle Button shows below Desktop and opens the menu by its ID') : fail(`menu dropdowns: button ${button} / nav ${nav}`);
+    }
+}
+
+//===> 16. Block Migration (PB-111): Design System → Block Migration converts old Posts Query, Taxonomies and Breadcrumb
+// blocks with their deprecations, keeps the rest of the content as it was, and the converted page renders the same <===//
+{
+    const oldQuery = '<!-- wp:phenix/query {"query":{"post_type":["post"],"per_page":"3"},"template_part":"_placeholder","isFlexbox":true,"flexbox":{"equals":"on","cols":"1","cols-md":"3"}} /-->';
+    const oldTerms = '<!-- wp:phenix/taxonomies {"query":{"taxonomy":"category"},"isFlexbox":true,"flexbox":{"equals":"on","cols":"2"}} /-->';
+    const oldCrumb = '<!-- wp:phenix/breadcrumb {"setting":{"separator":"»"},"style":{"color":"color-primary"}} /-->';
+    const keep = '<!-- wp:paragraph -->\n<p>Keep me &amp; my <em>markup</em></p>\n<!-- /wp:paragraph -->';
+    const content = [keep, oldQuery, oldTerms, oldCrumb, keep].join('\n\n');
+    const created = await api('/wp/v2/pages', { method: 'POST', data: { title: 'PB-111 Migration', content, status: 'publish' } });
+    if (created.error) fail(`migration: could not publish (${created.error})`);
+    else {
+        const before = await (await visitor.get(`/?page_id=${created.data.id}`)).text();
+        await page.goto(`${url}/wp-admin/admin.php?page=pds-block-migration`, { waitUntil: 'domcontentloaded' });
+        await page.waitForFunction(() => window.wp?.blocks?.getBlockType?.('phenix/query') && document.getElementById('pds-migration-run'), null, { timeout: 60000 });
+        const listed = await page.evaluate(() => [...document.querySelectorAll('#pds-migration-list tbody tr')].some(row => row.textContent.includes('PB-111 Migration') && /Posts Query × 1/.test(row.textContent) && /Taxonomies × 1/.test(row.textContent) && /Breadcrumb × 1/.test(row.textContent)));
+        listed ? pass('migration: the screen lists the page with its old blocks (dry run)') : fail('migration: the page is not listed with its 3 old blocks');
+        await page.click('#pds-migration-run');
+        await page.waitForFunction(() => /items left/.test(document.getElementById('pds-migration-summary').textContent), null, { timeout: 900000 });
+        const raw = (await api(`/wp/v2/pages/${created.data.id}?context=edit`)).data?.content?.raw || '';
+        const left = (raw.match(/<!--\s+wp:phenix\/(query|taxonomies|breadcrumb)(\s+\{(?:(?!-->)[\s\S])*?\})?\s+\/-->/g) || []).length;
+        const kept = raw.split(keep).length === 3;
+        const converted = /wp:phenix\/query[\s\S]*wp:phenix\/row[\s\S]*wp:phenix\/card/.test(raw) && /wp:phenix\/taxonomies[\s\S]*wp:phenix\/row/.test(raw) && /<nav [^>]*class="[^"]*color-primary[^"]*pds-breadcrumb[^"]*"[^>]*><\/nav>/.test(raw);
+        left === 0 && kept && converted ? pass('migration: the old blocks are converted and the rest of the content is kept as it was') : fail(`migration: ${left} old blocks left, content kept ${kept}, converted ${converted}: ${raw.slice(0, 600)}`);
+        const blocksValid = await page.evaluate((raw) => { const walk = list => list.every(block => block.isValid && walk(block.innerBlocks)); return walk(wp.blocks.parse(raw)); }, raw);
+        blocksValid ? pass('migration: the converted content is valid in the editor') : fail('migration: the converted content has invalid blocks');
+        const revisions = await api(`/wp/v2/pages/${created.data.id}/revisions`);
+        (revisions.data || []).length >= 1 ? pass('migration: a revision was kept') : fail('migration: no revision');
+        const after = await (await visitor.get(`/?page_id=${created.data.id}`)).text();
+        const problem = after.match(phpProblems);
+        problem ? fail(`migration: PHP problem: ${problem[0]}`) : null;
+        const crumb = html => (html.match(/<nav [^>]*pds-breadcrumb[^>]*>[\s\S]*?<\/nav>/) || [''])[0].replace(/\s+/g, ' ');
+        const crumbAfter = crumb(after);
+        crumbAfter.includes('color-primary') && crumbAfter.includes('--divider-icon: &quot;»&quot;') && (after.match(/pds-breadcrumb/g) || []).length === 1 ? pass('migration: the Breadcrumb renders once, with its saved classes and separator') : fail(`migration: breadcrumb after: ${crumbAfter} / before: ${crumb(before)}`);
+        const cols = html => (html.match(/row-cols-md-3/g) || []).length;
+        cols(after) >= 1 && cols(before) >= 1 ? pass('migration: the Posts Query grid keeps its columns') : fail(`migration: row-cols-md-3 before ${cols(before)}, after ${cols(after)}`);
+        await page.goto(`${url}/wp-admin/post-new.php`, { waitUntil: 'domcontentloaded' });
+        await page.waitForFunction(() => window.wp?.apiFetch && window.wp?.blocks?.getBlockType?.('phenix/group'), null, { timeout: 120000 });
+    }
+}
+
 await visitor.dispose();
 await browser.close();
 console.log(`\n${failures ? `${failures} failed` : 'all checks passed'}`);

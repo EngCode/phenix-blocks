@@ -14,6 +14,7 @@ import OptionChips from '../px-controls/option-chips';
 import PhenixInput from '../px-controls/input';
 import SuggestionsUrl from "../px-controls/dynamic-url";
 import SectionBar from '../px-controls/section-bar';
+import VisibilityControl from '../px-controls/visibility';
 import ScreensBar, {screenTitle} from '../px-controls/screens-bar';
 
 //====> Phenix Options Sets <=====//
@@ -103,6 +104,7 @@ export default function Edit({ attributes, setAttributes }) {
                     <div><PhenixSelect key={`tag-${attributes.tagName}`} name="tagName" label={__("HTML Tag", "pds-blocks")} placeholder={__("div", "pds-blocks")} value={attributes.tagName} onChange={set_value} options={PhenixBlocks.dataLists.html_tags} /></div>
                     <div><PhenixInput name="id" label={__("HTML ID", "pds-blocks")} value={attributes.id} onChange={set_value} /></div>
                 </div>
+                <VisibilityControl attributes={attributes} onChange={set_value} />
                 <OptionChips items={[
                     {name: "isFlexbox", value: "boolean", label: __("Flexbox Layout", "pds-blocks"), checked: attributes.isFlexbox || false, onChange: set_value},
                     {name: "isLink", value: "boolean", label: __("Link", "pds-blocks"), checked: attributes.style.isLink || false, onChange: set_style},

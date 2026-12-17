@@ -22,6 +22,7 @@ title: "Container"
 | Attribute | Type | Default |
 |---|---|---|
 | `htmlAttributes` | array | — |
+| `visibility` | string | `""` |
 | `metadata` | object | `{}` |
 | `id` | string | `""` |
 | `tagName` | string | `"div"` |
@@ -61,10 +62,15 @@ The outer wrapper of a page section. It centres its content inside a maximum wid
 
 - **Toolbar:** shortcuts to **Sizes**, **Typography** and **Colors & Background** (each with its own screen tabs, the same options as the sidebar panels). Every other option is in the sidebar (PB-500).
 - **Sidebar** (the Phase 4 layout, PB-500):
-  - **Container Options:** **HTML Tag** and **Container Size** side by side; chips **Container Wrapper** (the outer element keeps the section styles and an inner `<div>` gets the container size) and **Flexbox Layout**; **HTML ID** last.
+  - **Container Options:** **HTML Tag** and **Container Size** side by side; chips **Container Wrapper** (the outer element keeps the section styles and an inner `<div>` gets the container size) and **Flexbox Layout**; **HTML ID**, then **Visible to** (see Visibility below).
   - **Styling · Per Screen:** the screen tabs, then **Layout** (direction, alignment, wrapping and gaps; when Flexbox Layout is on), Sizes, Typography (everything on Mobile; size and alignment per screen), Colors & Background, and the **Optional panels** turned on with the **Panels** button (Padding, Margin, Position, Border, Effects, Animations).
 
 The shared option sets (Sizes, Style, Typography, Animation, Padding, Margin, Position, Border, Effects) are described in [Blocks → Common options](/blocks/#common-options).
+
+
+## Visibility
+
+**Visible to** (PB-523): Everyone (default), **Logged-in users** or **Visitors (logged out)**. On the front end the block and everything inside it print nothing for the others (`pds_blocks_visibility_render()`, a `render_block` filter). The choice is stored in the block comment only (`"visibility":"users-only"`), so the saved HTML is the same as without it. In the editor the block stays visible with a "Logged-in only" or "Visitors only" label. It replaces the [Logic Content](/blocks/logical-block) block. A page cache that serves the same HTML to everyone shows one version to all visitors: exclude such pages from the cache.
 
 ## Output
 

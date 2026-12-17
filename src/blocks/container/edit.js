@@ -10,6 +10,7 @@ import PhenixSelect from '../px-controls/select';
 import OptionChips from '../px-controls/option-chips';
 import PhenixInput from "../px-controls/input";
 import SectionBar from '../px-controls/section-bar';
+import VisibilityControl from '../px-controls/visibility';
 import ScreensBar, {screenTitle} from '../px-controls/screens-bar';
 
 //====> Phenix Options Sets <=====//
@@ -75,6 +76,7 @@ export default function Edit({ attributes, setAttributes}) {
                 <div className='pds-field-end'>
                     <PhenixInput name="id" label={__("HTML ID", "pds-blocks")} value={attributes.id} onChange={set_value} />
                 </div>
+                <VisibilityControl attributes={attributes} onChange={set_value} />
             </PanelBody>
 
             {/*===> Styling per Screen <===*/}

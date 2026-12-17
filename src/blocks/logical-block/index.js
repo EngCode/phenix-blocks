@@ -10,7 +10,7 @@ import Edit from './edit';
 import metadata from './block.json';
 
 //===> WordPress Modules <===//
-import { registerBlockType } from '@wordpress/blocks';
+import { registerBlockType, createBlock } from '@wordpress/blocks';
 import {InnerBlocks, useBlockProps} from '@wordpress/block-editor';
 
 //===> Register Block <===//
@@ -22,6 +22,13 @@ registerBlockType(metadata.name, {
 
     /**===> @see ./edit.js <===*/
     edit : Edit,
+
+    /**===> To a Group with the same Visibility option (PB-523); the inner blocks move as they are <===*/
+    transforms: {to: [{
+        type: 'block',
+        blocks: ['phenix/group'],
+        transform: (attributes, innerBlocks) => createBlock('phenix/group', {visibility: attributes.logic?.visibility || '', metadata: attributes.metadata?.name ? {name: attributes.metadata.name} : {}}, innerBlocks),
+    }]},
 
     /**===> Block Output <===*/
     save : ({attributes}) => {

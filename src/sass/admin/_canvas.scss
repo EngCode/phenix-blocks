@@ -379,3 +379,32 @@ $pds-card-items: '> .wp-block-phenix-card > * > :not(style, svg)';
 @include medium() {@include pds_card_grid('-md');}
 @include large() {@include pds_card_grid('-lg');}
 @include xlarge() {@include pds_card_grid('-xl');}
+
+/*==== Visibility Option (PB-523): blocks shown to logged-in users or visitors only ====*/
+//===> A label in the corner. The editor draws its selection outline with ::after on every block, so the label
+// needs a higher specificity and resets that box. <===//
+.block-editor-block-list__block {
+    &.pds-visibility-users-only, &.pds-visibility-visitors-only {
+        &:not([class*="position-"]) {position: relative;}
+        &::after {
+            position: absolute!important;
+            inset: auto!important;
+            inset-block-start: 0!important;
+            inset-inline-end: 0!important;
+            width: auto!important;
+            height: auto!important;
+            z-index: 2;
+            padding: 0 6px;
+            border: 0!important;
+            border-radius: 0!important;
+            box-shadow: none!important;
+            outline: 0!important;
+            font: 500 10px/18px sans-serif;
+            color: #fff;
+            background: rgba(#7c3aed, 0.85)!important;
+            pointer-events: none;
+        }
+    }
+    &.pds-visibility-users-only::after {content: "Logged-in only"!important;}
+    &.pds-visibility-visitors-only::after {content: "Visitors only"!important;}
+}

@@ -20,6 +20,8 @@
  *     Grid Row > Card with the same wrapper; the new structure repeats the card per user.
  * 11. Post parts (PB-520): Theme Part post/info, post/tags and post/thumbnail turn into Phenix blocks that save valid; on a
  *     post they show its date, author, share links and its own tags (Taxonomies with Current Post).
+ * 12. Visibility option (PB-523): Group, Container and Grid Column with "Visible to" save the same markup as without it; a
+ *     visitor sees the visitors-only blocks and not the logged-in ones; Logic Content transforms to a Group with the same rule.
  * Exit code 1 when any check fails.
  */
 import { chromium, request } from 'playwright-core';
@@ -313,6 +315,39 @@ else {
     JSON.stringify(before) === JSON.stringify(after) ? pass(`users query: the Grid Row has the same classes as the old wrapper (${before.classes.join(' ')})`) : fail(`users query: wrapper before ${JSON.stringify(before)} after ${JSON.stringify(after)}`);
     /<h3[^>]*>[^<]+<\/h3>/.test(uqNew.html.slice(uqNew.html.indexOf('id="pq-uq"'))) ? pass('users query: the Card inside the Grid Row repeats per user') : fail('users query: no user card inside the Grid Row');
     [uqOld, uqNew].forEach(({html}) => { const problem = html.match(phpProblems); problem ? fail(`users query: PHP problem: ${problem[0]}`) : null; });
+}
+
+//===> 12. Visibility Option <===//
+const vis = await page.evaluate(() => {
+    const {createBlock, serialize, parse, switchToBlockType} = wp.blocks;
+    const text = (content) => createBlock('phenix/text', {content, tagName: 'p'});
+    const strip = (html) => html.replace(/<!--.*?-->/g, '').trim();
+    const same = ['phenix/group', 'phenix/container', 'phenix/column'].every(name => strip(serialize([createBlock(name, {visibility: 'users-only'})])) === strip(serialize([createBlock(name, {})])));
+    const blocks = [
+        createBlock('phenix/group', {visibility: 'users-only'}, [text('VIS-USERS-GROUP')]),
+        createBlock('phenix/container', {visibility: 'visitors-only'}, [text('VIS-VISITORS-CONTAINER')]),
+        createBlock('phenix/row', {}, [createBlock('phenix/column', {visibility: 'users-only'}, [text('VIS-USERS-COLUMN')]), createBlock('phenix/column', {}, [text('VIS-ALL-COLUMN')])]),
+    ];
+    const logic = createBlock('phenix/logical-block', {logic: {visibility: 'visitors-only'}}, [text('VIS-LOGIC')]);
+    const converted = switchToBlockType(logic, 'phenix/group') || [];
+    const content = serialize([...blocks, ...converted]);
+    const walk = list => list.some(item => !item.isValid || walk(item.innerBlocks));
+    return {same, content, invalid: walk(parse(content)), converted: converted[0]?.name === 'phenix/group' && converted[0].attributes.visibility === 'visitors-only' && converted[0].innerBlocks.length === 1};
+});
+vis.same ? pass('visibility: the option does not change the saved markup') : fail('visibility: a block with the option saves different markup');
+!vis.invalid ? pass('visibility: the blocks save valid') : fail('visibility: invalid blocks after save');
+vis.converted ? pass('visibility: Logic Content transforms to a Group with the same rule') : fail('visibility: Logic Content did not transform to a Group with its rule');
+const visPage = await api('/wp/v2/pages', { method: 'POST', data: { title: 'Visibility', status: 'publish', content: vis.content } });
+if (visPage.error) fail(`visibility: could not publish (${visPage.error})`);
+else {
+    //===> Logged out: the Playground server (--login) keeps one cookie jar that signs in every page request, so the visitor view is
+    // the REST response without a nonce (REST then runs as a logged-out user) and its rendered content <===//
+    const html = (await (await visitor.get(`/?rest_route=/wp/v2/pages/${visPage.data.id}`)).json())?.content?.rendered || '';
+    const shown = ['VIS-VISITORS-CONTAINER', 'VIS-ALL-COLUMN', 'VIS-LOGIC'].every(text => html.includes(text));
+    const hidden = ['VIS-USERS-GROUP', 'VIS-USERS-COLUMN'].every(text => !html.includes(text));
+    shown && hidden ? pass('visibility: a visitor sees the visitors-only blocks only') : fail(`visibility: visitor view wrong (shown ${shown}, hidden ${hidden})`);
+    const admin = await page.evaluate(async (id) => (await fetch(`/?page_id=${id}`)).text(), visPage.data.id);
+    admin.includes('VIS-USERS-GROUP') && admin.includes('VIS-USERS-COLUMN') && !admin.includes('VIS-VISITORS-CONTAINER') ? pass('visibility: a logged-in user sees the logged-in blocks only') : fail('visibility: logged-in view wrong');
 }
 
 //===> 11. Post Parts as Phenix Blocks <===//

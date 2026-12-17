@@ -29,6 +29,7 @@ title: "Logic Content"
 ### Supports
 
 - `html`: `false`
+- `inserter`: `false`
 - `renaming`: `true`
 - `__experimentalOnEnter`: `true`
 - `__experimentalMetadata`: `true`
@@ -37,6 +38,10 @@ title: "Logic Content"
 <!-- generated:end -->
 
 <!-- hand-written: usage notes go below this line -->
+
+::: info Replaced by the Visibility option (PB-523)
+Group, Container and Grid Column have a **Visible to** option with the same rule ([Group → Visibility](/blocks/group#visibility)). Logic Content is no longer in the inserter; saved blocks keep working. To move one, select it and click **Convert to Group** in its sidebar (or use the block toolbar's Transform menu): its inner blocks go into a Group with the same rule. The Group adds a wrapper element, which matters if the Logic Content sat directly in a Grid Row.
+:::
 
 ## What it is for
 

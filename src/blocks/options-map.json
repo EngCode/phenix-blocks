@@ -7,7 +7,7 @@
     },
 
     "skip": {
-        "attributes": ["tagName", "className", "align", "metadata", "content", "lightbox_type", "url", "label", "alt"],
+        "attributes": ["tagName", "className", "align", "metadata", "content", "lightbox_type", "url", "label", "alt", "visibility"],
         "attributePrefixes": ["name-"],
         "values": ["null", "on", "undefined"],
         "fallbackValues": ["null", "on", "undefined", "true", "false"],

@@ -19,6 +19,7 @@
 
     "attributes" : {
         "htmlAttributes": {"type": "array"},
+        "visibility": {"type": "string", "default": ""},
         "metadata": {
             "type": "object",
             "default": {}

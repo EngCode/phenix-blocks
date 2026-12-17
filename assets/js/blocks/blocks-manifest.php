@@ -198,6 +198,10 @@ return array(
 			'htmlAttributes' => array(
 				'type' => 'array'
 			),
+			'visibility' => array(
+				'type' => 'string',
+				'default' => ''
+			),
 			'metadata' => array(
 				'type' => 'object',
 				'default' => array(
@@ -347,6 +351,10 @@ return array(
 		'attributes' => array(
 			'htmlAttributes' => array(
 				'type' => 'array'
+			),
+			'visibility' => array(
+				'type' => 'string',
+				'default' => ''
 			),
 			'metadata' => array(
 				'type' => 'object',
@@ -526,6 +534,10 @@ return array(
 			'htmlAttributes' => array(
 				'type' => 'array'
 			),
+			'visibility' => array(
+				'type' => 'string',
+				'default' => ''
+			),
 			'metadata' => array(
 				'type' => 'object',
 				'default' => array(
@@ -657,6 +669,7 @@ return array(
 		'description' => 'Show and Hide Blocks with Logical Conditions',
 		'supports' => array(
 			'html' => false,
+			'inserter' => false,
 			'renaming' => true,
 			'__experimentalOnEnter' => true,
 			'__experimentalMetadata' => true,

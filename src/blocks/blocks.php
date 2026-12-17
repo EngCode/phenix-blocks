@@ -225,6 +225,7 @@ if (!function_exists('pds_blocks_list')) :
             'group'          => null,
             'logo'           => null,
             'navigation'     => 'px_navigation_render',
+            'menu-item'      => null,
             'grid-row'       => null,
             'grid-column'    => null,
             'page-head'      => 'px_head_render',

@@ -1089,6 +1089,11 @@
         "$ref": "#/definitions/typography"
       }
     },
+    "phenix/menu-item": {
+      "metadata": {
+        "type": "object"
+      }
+    },
     "phenix/navigation": {
       "metadata": {
         "type": "object"

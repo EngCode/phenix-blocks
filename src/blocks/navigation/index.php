@@ -215,6 +215,10 @@ function px_navigation_render($block_attributes, $content) {
                 //==== End Query =====//
             echo '</ul>';
         } 
+        //===> Custom Items: the saved Menu Item blocks (PB-532) <===//
+        elseif ($block_attributes['menu_type'] === "custom") {
+            echo '<ul class="'.$menuClasses.'" id="'.$list_id.'">'.$content.'</ul>';
+        }
         //===> Get Classic Menu <===//
         else {
             echo wp_nav_menu(array(

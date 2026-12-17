@@ -935,6 +935,57 @@ return array(
 		'textdomain' => 'pds-blocks',
 		'editorScript' => 'file:./index.js'
 	),
+	'menu-item' => array(
+		'apiVersion' => 3,
+		'name' => 'phenix/menu-item',
+		'version' => '1.0.0',
+		'title' => 'Menu Item',
+		'category' => 'phenix-blocks',
+		'description' => 'A link in a Dynamic Menu set to Custom Items. Menu Items inside it make a dropdown.',
+		'parent' => array(
+			'phenix/navigation',
+			'phenix/menu-item'
+		),
+		'supports' => array(
+			'html' => false,
+			'renaming' => true,
+			'reusable' => false,
+			'__experimentalMetadata' => true,
+			'interactivity' => array(
+				'clientNavigation' => true
+			)
+		),
+		'attributes' => array(
+			'metadata' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'label' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'url' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'inNewTab' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'icon' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'submenu' => array(
+				'type' => 'boolean',
+				'default' => false
+			)
+		),
+		'textdomain' => 'pds-blocks',
+		'editorScript' => 'file:./index.js'
+	),
 	'navigation' => array(
 		'apiVersion' => 3,
 		'name' => 'phenix/navigation',

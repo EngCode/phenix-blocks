@@ -2,7 +2,12 @@
 import {__} from '@wordpress/i18n';
 import ServerSideRender from '@wordpress/server-side-render';
 import {PanelBody, ToolbarGroup} from '@wordpress/components';
-import {BlockControls, InspectorControls, useBlockProps} from '@wordpress/block-editor';
+import {BlockControls, InspectorControls, useBlockProps, useInnerBlocksProps, store as blockEditorStore} from '@wordpress/block-editor';
+import {useDispatch} from '@wordpress/data';
+import {useState} from '@wordpress/element';
+import apiFetch from '@wordpress/api-fetch';
+import {createBlock} from '@wordpress/blocks';
+import {Button} from '@wordpress/components';
 
 //====> Phenix Modules <====//
 import PreviewImage from './preview.jpg';
@@ -20,6 +25,31 @@ import TypographySet from '../px-controls/sets/typography';
 import PhenixIcons from '../px-controls/icons';
 import PhenixColor from '../px-controls/colors/text';
 import PhenixBackground from '../px-controls/colors/background';
+
+//====> Custom Items (PB-532): the Menu Item blocks, edited in place <====//
+const CustomItems = ({attributes}) => {
+    const innerBlocksProps = useInnerBlocksProps({className: `reset-list ${attributes.direction === 'flexbox' ? 'flexbox' : ''}`}, {
+        allowedBlocks: ['phenix/menu-item'],
+        template: [['phenix/menu-item', {label: __('Home', 'pds-blocks'), url: '/'}]],
+        orientation: attributes.direction === 'flexbox' ? 'horizontal' : 'vertical',
+    });
+    return <nav className={`px-navigation ${attributes.direction === 'px-vertical' ? 'px-vertical' : ''}`}><ul {...innerBlocksProps} /></nav>;
+};
+
+//====> A WordPress Menu as Menu Item Blocks (PB-533): from a menu location or a menu ID, nested by parent <====//
+export const menuItemBlocks = async (source) => {
+    let menuId = parseInt(source) || 0;
+    if (!menuId && source) menuId = (await apiFetch({path: `/wp/v2/menu-locations/${encodeURIComponent(source)}`}).catch(() => ({})))?.menu || 0;
+    if (!menuId) return null;
+    const items = await apiFetch({path: `/wp/v2/menu-items?menus=${menuId}&per_page=100&orderby=menu_order&order=asc&context=edit`});
+    const build = (parent) => items.filter(item => (item.parent || 0) === parent).map(item => {
+        const children = build(item.id);
+        return createBlock('phenix/menu-item', {
+            label: item.title?.rendered ?? item.title?.raw ?? '', url: item.url || '', inNewTab: item.target === '_blank', submenu: children.length > 0,
+        }, children);
+    });
+    return build(0);
+};
 
 //====> Edit Mode <====//
 export default function Edit(props) {
@@ -74,7 +104,20 @@ export default function Edit(props) {
     };
     
     //===> Get Properties <===//
-    const {attributes, setAttributes} = props;
+    const {attributes, setAttributes, clientId} = props;
+    const {replaceInnerBlocks} = useDispatch(blockEditorStore);
+    const [importing, setImporting] = useState('');
+
+    //===> Copy the Menu into Custom Items (PB-533): the menu stays; this block keeps its own copy <===//
+    const toCustomItems = () => {
+        setImporting('loading');
+        menuItemBlocks(attributes.menu_id).then((blocks) => {
+            if (!blocks) return setImporting('none');
+            replaceInnerBlocks(clientId, blocks);
+            setAttributes({menu_type: 'custom'});
+            setImporting('');
+        }).catch(() => setImporting('none'));
+    };
     const blockProps = useBlockProps();
     const uniqueKey = blockProps.id;
 
@@ -129,6 +172,7 @@ export default function Edit(props) {
                         { label: 'Classic',  value: 'classic' },
                         { label: 'Taxonomies',  value: 'taxonomies' },
                         { label: 'Posts List',  value: 'posts' },
+                        { label: 'Custom Items',  value: 'custom' },
                     ]} /></div>
                 </div>
                 {/*===> Menu Source: a menu location, or a taxonomy / post type <===*/}
@@ -141,8 +185,12 @@ export default function Edit(props) {
                         {attributes.menu_type === "taxonomies" ? <div><SelectFromData key={`data-type-${uniqueKey}`} options="post-types" name="post_type" label={__("Post Type", "pds-blocks")} value={attributes.post_type} valueSetter={set_value} /></div> : null}
                         <div><PhenixNumber name="items_count" label={__("Max Items", "pds-blocks")} value={attributes.items_count} onChange={set_value} min={0}></PhenixNumber></div>
                     </div>
-                </> : <div className='mb-10'>
+                </> : attributes.menu_type === "custom" ? <p className='fs-13 color-gray mb-10'>{__("Add and edit the items in the block. Select an item for its link, icon and dropdown.", "pds-blocks")}</p> : <div className='mb-10'>
                     <SelectFromData key={`data-id-${uniqueKey}`} options="menu-locations" name="menu_id" label={__("Menu Location", "pds-blocks")} value={attributes.menu_id} valueSetter={set_value} />
+                    {attributes.menu_id ? <div className='mt-10'>
+                        <Button variant="secondary" isBusy={importing === 'loading'} disabled={importing === 'loading'} onClick={toCustomItems}>{__("Edit the Items Here", "pds-blocks")}</Button>
+                        <p className='fs-12 color-gray mt-5 mb-0'>{importing === 'none' ? __("No menu is assigned to this location.", "pds-blocks") : __("Copies the menu into Custom Items in this block. The menu itself is not changed.", "pds-blocks")}</p>
+                    </div> : null}
                 </div>}
                 {/*===> Direction <===*/}
                 <PhenixSelect name="direction" key={`direction-${attributes.direction}`} label={__("Direction", "pds-blocks")} value={attributes.direction} onChange={set_value} options={[
@@ -187,7 +235,7 @@ export default function Edit(props) {
 
         {/* //====> Edit Layout <====// */}
         {attributes.preview ? <img src={PreviewImage} alt="" className="fluid" /> : <div {...cleanProps} key={`${uniqueKey}`}>
-            <ServerSideRender block="phenix/navigation" attributes={attributes} />
+            {attributes.menu_type === "custom" ? <CustomItems attributes={attributes} /> : <ServerSideRender block="phenix/navigation" attributes={attributes} />}
         </div>}
     </>);
 }

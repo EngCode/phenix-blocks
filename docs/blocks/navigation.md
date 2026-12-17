@@ -14,7 +14,7 @@ title: "Dynamic Menu"
 | Rendering | dynamic (PHP: `px_navigation_render` in `src/blocks/navigation/index.php`) |
 | API version | 3 |
 | Parent | any |
-| Inner blocks | none |
+| Inner blocks | [Menu Item](./menu-item.md) |
 | Source | `src/blocks/navigation/` |
 
 ### Attributes
@@ -67,12 +67,18 @@ A menu built on the server: a WordPress menu location, a list of taxonomy terms,
 
 - **Toolbar:** shortcuts to **Typography** (with the item line height and padding) and **Colors & Background** (text and background, normal and hover). Every other option is in the sidebar (PB-500).
 - **Sidebar** (PB-500; not per screen, the menu has one set of styles):
-  - **Navigation:** **HTML Wrapper** and **Menu Type** (Classic, Taxonomies, Posts List) side by side; **Menu Location** for Classic menus, or the taxonomy or post type and **Max Items**; **Direction** (Vertical, Horizontal); chips **Open on Hover**, **Responsive**, **Item Icons**, **Count Items**, **With Terms**.
+  - **Navigation:** **HTML Wrapper** and **Menu Type** (Classic, Taxonomies, Posts List, Custom Items) side by side; **Menu Location** for Classic menus (with **Edit the Items Here**, see below), or the taxonomy or post type and **Max Items**; **Direction** (Vertical, Horizontal); chips **Open on Hover**, **Responsive**, **Item Icons**, **Count Items**, **With Terms**.
   - **Icons:** **Dropdown Icon**, and **Items Icon** when Item Icons is on.
   - **Responsive** (when Responsive is on): **Mode** (Default, Dropdown, Offcanvas) and **Effect** side by side; chip **Trigger Button**.
   - **Styling:** Typography and Colors & Background, the same as the toolbar.
 - **Mega menus:** give a [Container](./container) an ID and the classes `pds-megamenu`, then add the class `mgh-(that ID)` to the menu item it belongs to. The front-end script moves the container into that item.
 
+## Custom Items (PB-532, PB-533)
+
+With **Menu Type: Custom Items** the menu is built in the block from [Menu Item](./menu-item) blocks: type each label in place, and select an item for its link, icon, new tab and **Add a Dropdown**. The links are saved in the page, so they are in the HTML for search engines and without JavaScript.
+
+On a Classic menu, **Edit the Items Here** copies the menu of the chosen location (with its dropdowns) into Custom Items. The WordPress menu itself is not changed; later changes to it are not picked up until you copy it again.
+
 ## Output
 
-Dynamic (rendered in PHP by `px_navigation_render`): a `px-navigation` list with the chosen items. A [Button](./button) with **Menu (ID)** opens it on small screens.
+Dynamic (rendered in PHP by `px_navigation_render`): a `px-navigation` list with the chosen items. For Custom Items the saved Menu Item blocks are printed inside that list. A [Button](./button) with **Menu (ID)** opens it on small screens.

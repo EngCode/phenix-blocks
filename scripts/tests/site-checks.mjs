@@ -27,6 +27,8 @@
  * 14. Page Head as blocks (PB-525): on a post in a category, Page Head and the Breadcrumb block print the same items
  *     (Home, Posts, the category, the title); a custom separator; the Page Title field shows the post title; Page Head
  *     converts to a Group with a Text and a Breadcrumb that save valid and print the same title and items.
+ * 15. Dynamic Menu Custom Items (PB-532, PB-533): "Edit the Items Here" copies a WordPress menu into Menu Item blocks
+ *     (a dropdown for a child item) that save valid and print as li > a and li > ul.sub-menu in the menu list.
  * Exit code 1 when any check fails.
  */
 import { chromium, request } from 'playwright-core';
@@ -355,6 +357,36 @@ else {
     lists[2] && items(lists[2]) === expected.replace(/^Home \/ /, '') && lists[2].includes('--divider-icon: &quot;›&quot;') ? pass('page head: a Breadcrumb with a custom separator and no home item') : fail(`page head: custom breadcrumb ${lists[2] || 'missing'}`);
     const titles = (html.match(/<h1 class="(color-inherit|wp-block-phenix-text[^"]*)">\s*Head (&amp;|&#0?38;) Post\s*<\/h1>/g) || []).length;
     titles === 2 ? pass('page head: the Page Title field prints the post title as Page Head did') : fail(`page head: ${titles} of 2 titles are the post title`);
+}
+
+//===> 15. Dynamic Menu Custom Items <===//
+const menu = await api('/wp/v2/menus', { method: 'POST', data: { name: `PB532 Menu ${Date.now()}` } });
+const topItem = menu.data ? await api('/wp/v2/menu-items', { method: 'POST', data: { title: 'PB532 Top', url: 'https://example.com/top', menus: menu.data.id, status: 'publish' } }) : {};
+const subItem = topItem.data ? await api('/wp/v2/menu-items', { method: 'POST', data: { title: 'PB532 Sub', url: 'https://example.com/sub', menus: menu.data.id, parent: topItem.data.id, status: 'publish' } }) : {};
+if (!subItem.data) fail(`custom items: could not create a menu (${menu.error || topItem.error || subItem.error})`);
+else {
+    const navId = await page.evaluate((menuId) => {
+        const {dispatch} = wp.data;
+        const block = wp.blocks.createBlock('phenix/navigation', {menu_type: 'classic', menu_id: String(menuId), direction: 'flexbox'});
+        dispatch('core/block-editor').resetBlocks([block]);
+        dispatch('core/block-editor').selectBlock(block.clientId);
+        dispatch('core/edit-post')?.openGeneralSidebar?.('edit-post/block');
+        return block.clientId;
+    }, menu.data.id);
+    await page.getByRole('button', { name: 'Edit the Items Here' }).click({ timeout: 60000 });
+    await page.waitForFunction((id) => wp.data.select('core/block-editor').getBlock(id)?.attributes.menu_type === 'custom', navId, { timeout: 60000 });
+    const nav = await page.evaluate((id) => {
+        const block = wp.data.select('core/block-editor').getBlock(id);
+        const content = wp.blocks.serialize([block]);
+        const valid = wp.blocks.parse(content).every(function check(item) { return item.isValid && item.innerBlocks.every(check); });
+        const tree = block.innerBlocks.map(item => `${item.attributes.label}[${item.innerBlocks.map(child => child.attributes.label).join(',')}]`).join(';');
+        wp.data.dispatch('core/block-editor').resetBlocks([]);
+        return {content, valid, tree};
+    }, navId);
+    nav.tree === 'PB532 Top[PB532 Sub]' && nav.valid ? pass('custom items: a menu is copied into Menu Item blocks with its dropdown, saving valid') : fail(`custom items: tree "${nav.tree}" (valid ${nav.valid})`);
+    const navPage = await publish('Custom Items', nav.content);
+    /<ul class="[^"]*flexbox[^"]*"[^>]*><li class="wp-block-phenix-menu-item menu-item-has-children"><a href="https:\/\/example\.com\/top">PB532 Top<\/a><ul class="sub-menu"><li class="wp-block-phenix-menu-item"><a href="https:\/\/example\.com\/sub">PB532 Sub<\/a><\/li><\/ul><\/li><\/ul>/.test((navPage.html || '').replace(/>\s+</g, '><')) ? pass('custom items: the front end prints li > a and li > ul.sub-menu in the menu list') : fail(`custom items: front end ${(navPage.html || '').match(/<nav class="px-navigation[\s\S]{0,400}/)?.[0] || navPage.error}`);
+    await api(`/wp/v2/menus/${menu.data.id}?force=true`, { method: 'DELETE' });
 }
 
 //===> 13. Custom Code and the Core Blocks <===//

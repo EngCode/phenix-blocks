@@ -438,7 +438,8 @@ if (!function_exists('pds_admin_style') && is_admin()) :
         //===> Data Manager <===//
         $screen = get_current_screen();
         if ($screen && str_contains($screen->id, 'pds-data-collection')) {
-            wp_enqueue_script('phenix-data-collection', $url.'admin/data-collection.js', array('phenix-admin-pages-script'), $version, true);
+            wp_enqueue_script('phenix-data-collection', $url.'admin/data-collection.js', array('phenix-admin-pages-script', 'wp-i18n'), $version, true);
+            wp_set_script_translations('phenix-data-collection', 'pds-blocks');
         }
     }
 

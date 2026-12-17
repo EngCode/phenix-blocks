@@ -13,6 +13,8 @@ Both need `manage_options`. The same function also changes the core admin menu:
 
 The screens are built with `pds_add_admin_page()`. Each tab's content is a panel file in `admin/panels/`. A page whose slug starts with `pds-` gets the plugin's admin UI: `pds-phenix-ui.css`, `pds-admin.css`, `phenix.js` and `admin/scripts.js`. The Data Manager also gets `admin/data-collection.js`.
 
+Data Manager lists (PB-542): each panel prints its head with `pds_data_panel_head()` (title, search, import, export, Add) and an empty list with `pds_data_panel_list()` (`admin/data-collection.php`). `data-collection.js` loads the options once into `LISTS`, draws rows (`item_row()`, the per-list columns and quick options in `ROWS`), and handles every row action with one delegated listener. Text from the options is escaped (`esc()`) before it goes into the markup. A save changes one list with `save_items()`, posts the options back and reloads the page, since registrations change on the next request. The full form locks the key (`.pds-dm-key`) when it edits an item.
+
 ## Options
 
 `get_pds_options_list()` is the master list. Each entry is `array(name, settings group, api)`:

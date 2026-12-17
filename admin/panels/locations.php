@@ -33,12 +33,7 @@
             </div>
         </div>
         <!-- Locations List -->
-        <ul class="reset-list border-1 border-solid border-alpha-15 radius-sm menu_locations_list fs-14" data-type="menu_locations">
-            <li class="list-head flexbox divider-b align-center-y pdy-10 pds-15 pde-10 mb-0 weight-medium bg-offwhite-smoke radius-sm radius-top">
-                <span class="col-5"><?php echo esc_html__('Location Title', "pds-blocks"); ?></span>
-                <span class="col-5"><?php echo esc_html__('Location Name', "pds-blocks"); ?></span>
-            </li>
-        </ul>
+        <?php pds_data_panel_list('menu_locations', __('No menu locations yet.', 'pds-blocks')); ?>
     </div>
 </div>
 <!-- // Grid Layout -->

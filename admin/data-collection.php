@@ -4,6 +4,52 @@
     $assets_url = plugin_dir_url(__FILE__);
     $icons_url = str_replace('admin/', 'assets/img/blocks/core/', $assets_url);
 
+    //===> Data Panel Head (PB-542): title, description, search, import, export and Add New <===//
+    if (!function_exists('pds_data_panel_head')) :
+        /**
+         * The head of a Data Manager list: its title and the toolbar the lists share
+         * @since Phenix Blocks 2.0.0-alpha.2
+         * @return void
+        */
+        function pds_data_panel_head($type, $title, $description, $add_label) { ?>
+            <div class="pds-dm-head">
+                <!-- Title -->
+                <div class="pds-dm-head-text">
+                    <h3 class="fs-16 mb-5 weight-medium"><?php echo esc_html($title); ?></h3>
+                    <p class="fs-13 mb-0 color-gray"><?php echo esc_html($description); ?></p>
+                </div>
+                <!-- Toolbar -->
+                <div class="pds-dm-toolbar">
+                    <input type="search" class="pds-dm-search form-control small radius-sm fs-13" data-target="<?php echo esc_attr($type); ?>" placeholder="<?php echo esc_attr__('Search', 'pds-blocks'); ?>" aria-label="<?php echo esc_attr(sprintf(__('Search %s', 'pds-blocks'), $title)); ?>" />
+                    <label class="pds-data-importer-wrapper btn small light radius-sm tx-icon pxi-upload">
+                        <?php echo esc_html__('Import', 'pds-blocks'); ?>
+                        <input type="file" accept=".json,application/json" class="hidden pds-data-importer" data-target="<?php echo esc_attr($type); ?>" />
+                    </label>
+                    <button type="button" class="pds-data-exporter btn small light radius-sm tx-icon pxi-backup" data-target="<?php echo esc_attr($type); ?>"><?php echo esc_html__('Export', 'pds-blocks'); ?></button>
+                    <button type="button" class="pds-dm-add btn small primary radius-sm tx-icon pxi-plus" data-modal="<?php echo esc_attr($type); ?>_form"><?php echo esc_html($add_label); ?></button>
+                </div>
+            </div>
+        <?php }
+    endif;
+
+    //===> Data List (PB-542): rows from data-collection.js, an empty state and the pages <===//
+    if (!function_exists('pds_data_panel_list')) :
+        /**
+         * A Data Manager list: rows filled by data-collection.js, with an empty state and pagination
+         * @since Phenix Blocks 2.0.0-alpha.2
+         * @return void
+        */
+        function pds_data_panel_list($type, $empty_text) { ?>
+            <ul class="reset-list pds-dm-list <?php echo esc_attr($type); ?>_list" data-type="<?php echo esc_attr($type); ?>"></ul>
+            <p class="pds-dm-empty" hidden><?php echo esc_html($empty_text); ?></p>
+            <div class="pds-dm-pages data-pagination hidden">
+                <button type="button" data-page="previous" class="btn small light radius-sm prev-btn"><?php echo esc_html__('Previous', 'pds-blocks'); ?></button>
+                <span class="pagination-info fs-13 weight-medium">1/1</span>
+                <button type="button" data-page="next" class="btn small light radius-sm next-btn"><?php echo esc_html__('Next', 'pds-blocks'); ?></button>
+            </div>
+        <?php }
+    endif;
+
     //===> Types Panel <===//
     if (!function_exists('pds_types_panel')) {
         function pds_types_panel() {
@@ -84,48 +130,18 @@
         //===> Create New Page <===//
         echo pds_add_admin_page(
             //==> Page Title <==//
-            'Custom Data Collection',
+            __('Data Manager', 'pds-blocks'),
             //==> Page Description <==//
-            'here you can add and remove Dynamic Custom Data like Post Types, Taxonomies, Menu Locations, Metaboxes for your data.',
+            __('Post types, taxonomies, custom fields and menu locations registered by Phenix Blocks.', 'pds-blocks'),
             //==> Options Form Slug <==//
             'pds-data-collection',
-            //==> Tabs List <==//
+            //==> Tabs List: the data first, then menu locations and the site-wide import and export (PB-542) <==//
             array(
-                //==> Locations Panel <==//
-                array(
-                    "title" => "Menu Locations",
-                    "slug"  => "pds-locations",
-                    "icon"  => "pxi-list",
-                    "content" => 'pds_menus_locations_panel',
-                ),
-                //==> Types Panel <==//
-                array(
-                    "title" => "Post Types",
-                    "slug"  => "pds-types",
-                    "icon"  => "pxi-box",
-                    "content" => 'pds_types_panel',
-                ),
-                //==> Taxonomies Panel <==//
-                array(
-                    "title" => "Taxonomies",
-                    "slug"  => "pds-taxonomy",
-                    "icon"  => "pxi-stack",
-                    "content" => 'pds_taxonomies_panel',
-                ),
-                //==> Meta Boxes Panel <==//
-                array(
-                    "title" => "Metaboxes",
-                    "slug"  => "pds-metabox",
-                    "icon"  => "pxi-pencil",
-                    "content" => 'pds_metabox_panel',
-                ),
-                //==> Import/Export Panel <==//
-                array(
-                    "title" => "Import/Export",
-                    "slug"  => "pds-import-export",
-                    "icon"  => "pxi-backup",
-                    "content" => 'pds_import_export_panel',
-                ),
+                array("title" => __('Post Types', 'pds-blocks'),     "slug" => "pds-types",         "icon" => "pxi-box",    "content" => 'pds_types_panel'),
+                array("title" => __('Taxonomies', 'pds-blocks'),     "slug" => "pds-taxonomy",      "icon" => "pxi-stack",  "content" => 'pds_taxonomies_panel'),
+                array("title" => __('Custom Fields', 'pds-blocks'),  "slug" => "pds-metabox",       "icon" => "pxi-pencil", "content" => 'pds_metabox_panel'),
+                array("title" => __('Menu Locations', 'pds-blocks'), "slug" => "pds-locations",     "icon" => "pxi-list",   "content" => 'pds_menus_locations_panel'),
+                array("title" => __('Import/Export', 'pds-blocks'),  "slug" => "pds-import-export", "icon" => "pxi-backup", "content" => 'pds_import_export_panel'),
             ),
             //==> Hide Submit Button <==//
             false

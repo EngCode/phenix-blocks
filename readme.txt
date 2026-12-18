@@ -2,7 +2,7 @@
 Contributors: abdullahramadan
 Tags: blocks, design system, rtl, custom post types, utility classes
 Requires at least: 7.0
-Tested up to: 7.0
+Tested up to: 7.2
 Requires PHP: 8.0
 Stable tag: 2.0.0-alpha.2
 License: GPLv2 or later

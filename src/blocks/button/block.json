@@ -71,7 +71,7 @@
 
 		"icon": {
 			"type": "string",
-			"default": "far fa-icons"
+			"default": "fas fa-icons"
 		},
 
 		"size": {

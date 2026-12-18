@@ -11,7 +11,7 @@
     <!-- Container -->
     <div class="modal-content bg-transparent radius-sm px-scrollbar w-max-1100 col-md-8" style="max-height: calc(100vh - 50px);">
         <!-- Close Button -->
-        <button class="modal-close far fa-times btn square ms-15 radius-circle tiny danger position-ab pos-top-10 pos-end-10"></button>
+        <button class="modal-close fas fa-times btn square ms-15 radius-circle tiny danger position-ab pos-top-10 pos-end-10"></button>
         
         <!-- Lightbox Media will be here -->
     </div>

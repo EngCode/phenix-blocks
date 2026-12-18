@@ -53,7 +53,7 @@ export default function Edit({attributes, setAttributes}) {
                     <div><PhenixSelect key={`separator-${setting.separator}`} name="separator" label={__("Separator", "pds-blocks")} placeholder={__("Theme default", "pds-blocks")} value={SEPARATORS.includes(setting.separator) ? setting.separator : ""} onChange={set_setting} options={SEPARATORS.map(item => ({label: item, value: item}))} /></div>
                     <div><PhenixInput key={`separator-text-${setting.separator}`} name="separator" label={__("Or Custom", "pds-blocks")} value={setting.separator || ""} onChange={set_setting} /></div>
                 </div>
-                <PhenixInput name="home_icon" label={__("Home Icon (classes)", "pds-blocks")} placeholder="far fa-home" value={setting.home_icon ?? ""} onChange={set_setting} />
+                <PhenixInput name="home_icon" label={__("Home Icon (classes)", "pds-blocks")} placeholder="fas fa-home" value={setting.home_icon ?? ""} onChange={set_setting} />
                 <OptionChips items={[
                     {name: "hide_home", value: "boolean", label: __("Hide Home", "pds-blocks"), checked: setting.hide_home || false, onChange: set_setting},
                     {name: "hide_current", value: "boolean", label: __("Hide Current Page", "pds-blocks"), checked: setting.hide_current || false, onChange: set_setting},

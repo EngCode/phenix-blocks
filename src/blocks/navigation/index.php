@@ -138,7 +138,7 @@ function px_navigation_render($block_attributes, $content) {
     if (!empty($block_attributes['responsive']) && !empty($toggle['show'])) {
         if (empty($block_attributes['menu_id'])) $menu_id = 'data-id="'.esc_attr(wp_unique_id('px-menu-')).'"';
         $target = preg_match('/data-id="([^"]*)"/', $menu_id, $found) ? $found[1] : '';
-        $icon = isset($toggle['icon']) && is_string($toggle['icon']) && trim($toggle['icon']) !== '' ? $toggle['icon'] : 'far fa-bars';
+        $icon = isset($toggle['icon']) && is_string($toggle['icon']) && trim($toggle['icon']) !== '' ? $toggle['icon'] : 'fas fa-bars';
         $label = isset($toggle['label']) && is_string($toggle['label']) ? trim($toggle['label']) : '';
         $classes = isset($toggle['className']) && is_string($toggle['className']) ? $toggle['className'] : 'btn square small primary';
         $shown = ($block_attributes['collapse'] ?? 'md') === 'lg' ? 'hidden-lg-up' : 'hidden-md-up';

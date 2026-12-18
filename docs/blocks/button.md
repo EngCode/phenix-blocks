@@ -33,7 +33,7 @@ title: "Button"
 | `label` | string | `"Button"` |
 | `url` | string | `"#none"` |
 | `type` | string | `"btn"` |
-| `icon` | string | `"far fa-icons"` |
+| `icon` | string | `"fas fa-icons"` |
 | `size` | string | `"normal"` |
 | `outline` | string | `""` |
 | `data_id` | string | `""` |

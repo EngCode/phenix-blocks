@@ -270,7 +270,7 @@ export default function Edit(props) {
                         <div><PhenixInput name="label" label={__("Button Text", "pds-blocks")} placeholder={__("None", "pds-blocks")} value={dropdownToggle.label || ""} onChange={set_toggle} /></div>
                         <div><PhenixInput name="className" label={__("Button Classes", "pds-blocks")} placeholder="btn square small primary" value={dropdownToggle.className ?? ""} onChange={set_toggle} /></div>
                     </div>
-                    <PhenixIcons key="toggle_icon" label={__("Button Icon", "pds-blocks")} value={dropdownToggle.icon || "far fa-bars"} onChange={set_toggle_icon} />
+                    <PhenixIcons key="toggle_icon" label={__("Button Icon", "pds-blocks")} value={dropdownToggle.icon || "fas fa-bars"} onChange={set_toggle_icon} />
                     <p className='fs-12 color-gray mt-5 mb-0'>{__("The button shows only where the menu is collapsed, and opens it.", "pds-blocks")}</p>
                 </> : null}
             </PanelBody> : null}

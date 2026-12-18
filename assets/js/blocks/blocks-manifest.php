@@ -136,7 +136,7 @@ return array(
 			),
 			'icon' => array(
 				'type' => 'string',
-				'default' => 'far fa-icons'
+				'default' => 'fas fa-icons'
 			),
 			'size' => array(
 				'type' => 'string',
@@ -1057,7 +1057,7 @@ return array(
 			),
 			'arrow_icon' => array(
 				'type' => 'string',
-				'default' => 'far fa-angle-down'
+				'default' => 'fas fa-angle-down'
 			),
 			'responsive' => array(
 				'type' => 'boolean',
@@ -1117,7 +1117,7 @@ return array(
 			),
 			'items_icon' => array(
 				'type' => 'string',
-				'default' => 'far fa-link'
+				'default' => 'fas fa-link'
 			),
 			'items_count' => array(
 				'type' => 'string',

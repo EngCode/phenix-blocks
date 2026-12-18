@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- **Post content keeps the theme's padding**: Phenix CSS no longer sets `.entry-content { padding: 0 !important }`, a reset that removed block themes' root padding from the post content. Themes that need no padding there set it themselves (owner, 2026-12-18).
 - **Themes can keep the core block layouts** (Phenix Starter): a theme that declares `add_theme_support('pds-core-layout')` keeps WordPress's layout and elements styles (Group, Row, Stack, Grid, columns) when **Remove Core Layout Styles** is on. The switch is now applied after the theme loads.
 - **Full-width core sections stay full width with Phenix Blocks active**: the front-end script removed every `alignfull` class on the page, so block themes' full-width groups and covers shrank to the content width. Now only Phenix blocks drop the class, each from its own wrapper, on the server (`pds_blocks_front_alignfull()`).
 

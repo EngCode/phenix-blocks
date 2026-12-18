@@ -79,7 +79,6 @@ body:not(.wp-admin):not([class*="login"]), body.block-editor-page, .phenix-wp-de
 }
 
 /*==== Helpers Fixes ====*/
-.entry-content {padding: 0!important;}
 .wp-block-image > a {display: block;width: inherit;}
 .wp-block-phenix-icon-element img {border-radius: inherit;}
 .wp-block-phenix-popup .modal-content {pointer-events: none;}

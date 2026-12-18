@@ -12,7 +12,8 @@
  * ===> 11 - Lightbox Mode
  * ===> 12 - Active Triggers
  * ===> 13 - Close Triggers
- * ===> 14 - Return Phenix Elements
+ * ===> 14 - Close by Escape
+ * ===> 15 - Return Phenix Elements
 */
 
 /*====> Phenix Object <====*/
@@ -68,13 +69,16 @@ PhenixElements.prototype.popup = function (options?:{
               hidden = new Event('modal-hidden');
 
         //====> Show and Hide Modal <====//
-        let show_modal = () => {
+        let opener:any = null,
+            show_modal = () => {
             //=====> Close Other Modals <=====//
             let current_active = document.querySelector('.px-popup.active');
             if (current_active && current_active != popup) {
                 hide_modal('.px-popup.active > *');
             }
 
+            //==== Remember the Focused Trigger ====//
+            opener = document.activeElement;
             //==== Prevent Scroll ====//
             document.body.classList.add('overflow-hidden');
             //==== Open the Modal ====//
@@ -96,6 +100,9 @@ PhenixElements.prototype.popup = function (options?:{
             popup.dispatchEvent(hidden);
             //===> Cleanup Lightbox <===//
             popup.querySelectorAll('.px-lightbox-media, .lightbox-slider').forEach(element => element.remove());
+            //===> Return Focus to the Trigger <===//
+            if (opener && opener !== document.body && document.contains(opener)) opener.focus({preventScroll: true});
+            opener = null;
         };
 
         //=====> Lightbox Mode <=====//
@@ -239,6 +246,17 @@ PhenixElements.prototype.popup = function (options?:{
             //====> Set Accessibility Options <====//
             trigger.setAttribute('role', 'button');
             trigger.setAttribute('tabIndex', '0');
+        });
+
+        //=====> Close by Escape <=====//
+        document.addEventListener('keydown', event => {
+            //===> Only the Open Popup, and Only When it has a Close Control <===//
+            if (event.key !== 'Escape' || !popup.classList.contains('active')) return;
+            let close_control = popup.querySelector('.modal-close');
+            if (!close_control) return;
+            //===> Close the Popup <===//
+            event.preventDefault();
+            hide_modal(close_control);
         });
     });
 

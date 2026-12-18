@@ -36,6 +36,7 @@ In WordPress the plugin already runs `Phenix('.px-modal').popup()` on every page
 - Start it with `.hidden`. Opening fades it in, adds `active` and `has-shown`, and adds `overflow-hidden` to `<body>` so the page doesn't scroll behind it. Opening a modal closes any other open one.
 - A backdrop button (75% black, full screen) is added behind the content: a click on it closes the modal.
 - Any element with `.modal-close` inside the modal closes it.
+- <kbd>Escape</kbd> closes the open modal when it has a close control (the backdrop button or a `.modal-close`). Closing moves the focus back to the element that opened it.
 - Place modals near the end of `<body>`: a modal inside another fixed or transformed element may not cover the screen.
 
 ## Opening

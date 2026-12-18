@@ -10,7 +10,10 @@
  * ===> 09 - Submenus Handler 
  * ===> 10 - Active Submenus
  * ===> 11 - Responsive Toggle
- * ===> 12 - Phenix Selecting Method
+ * ===> 12 - Toggle Button
+ * ===> 13 - Close by Escape
+ * ===> 14 - Offcanvas Swipe to Close
+ * ===> 15 - Phenix Selecting Method
 */
 
 /*====> Phenix Object <====*/
@@ -182,15 +185,137 @@ PhenixElements.prototype.menu = function (options?:{
         if (!target) return;
 
         //===> Toggle Menu <====//
-        //===> Effects run while the menu is still shown by its inline style: on open before the active class, on close after it is removed <===//
-        const opening = !target.classList.contains('px-menu-active');
-        let effect = target.getAttribute('data-effect');
-        if (!opening) target.classList.remove('px-menu-active');
-        if (effect === 'slide') opening ? Phenix(target).slideDown() : Phenix(target).slideUp();
-        else if (effect === 'fade') opening ? Phenix(target).fadeIn(500, 0, 'flex') : Phenix(target).fadeOut(500);
-        if (opening) target.classList.add('px-menu-active');
+        toggle_menu(target, !target.classList.contains('px-menu-active'));
     });
 
-    //====> Return Phenix Query <====//
+    /*====> Close by Escape and Swipe (bound once for the page) <====*/
+    if (!(window as any).pxMenuKeys) {
+        (window as any).pxMenuKeys = true;
+        document.addEventListener('keydown', menu_escape);
+        document.addEventListener('touchstart', menu_swipe, {passive: true});
+    }
+
+        //====> Return Phenix Query <====//
     return this;
 }
+
+/*====> Toggle Menu: opens or closes a responsive menu by its .px-menu-active class <====*/
+const toggle_menu = (target:any, opening:boolean) => {
+    //===> Effects run while the menu is still shown by its inline style: on open before the active class, on close after it is removed <===//
+    let effect = target.getAttribute('data-effect');
+    if (!opening) target.classList.remove('px-menu-active');
+    if (effect === 'slide') opening ? Phenix(target).slideDown() : Phenix(target).slideUp();
+    else if (effect === 'fade') opening ? Phenix(target).fadeIn(500, 0, 'flex') : Phenix(target).fadeOut(500);
+    if (opening) target.classList.add('px-menu-active');
+
+    //===> Toggle Buttons State <===//
+    let menu_id = target.getAttribute('id');
+    if (menu_id) document.querySelectorAll(`.menu-toggle[data-id="${menu_id}"], .menu-toggle[href="#${menu_id}"]`).forEach(toggle => {
+        toggle.setAttribute('aria-expanded', opening ? 'true' : 'false');
+    });
+};
+
+/*====> Focus the Toggle Button of a Closed Menu (the one outside the menu) <====*/
+const focus_toggle = (target:any) => {
+    let menu_id = target.getAttribute('id');
+    if (!menu_id) return;
+    let toggles = Array.from(document.querySelectorAll(`.menu-toggle[data-id="${menu_id}"], .menu-toggle[href="#${menu_id}"]`)),
+        outside = toggles.find((toggle:any) => !target.contains(toggle) && toggle.offsetParent !== null) as any;
+    outside?.focus({preventScroll: true});
+};
+
+/*====> Close Submenu: hides an open submenu with its menu's effect <====*/
+const close_submenu = (item:any) => {
+    let active_class = item.closest('[data-sub-active]')?.getAttribute('data-sub-active') || 'px-submenu-active',
+        effect  = item.closest('.px-custom-menu') ? 'slide' : item.closest('[data-effect]')?.getAttribute('data-effect'),
+        submenu = item.querySelector(':scope > .submenu, :scope > .megamenu');
+
+    if (effect === 'slide') Phenix(submenu).slideUp();
+    else if (effect === 'fade') Phenix(submenu).fadeOut();
+    item.classList.remove(active_class);
+    item.classList.add(active_class.replace('active', 'deactivate'));
+};
+
+/*====> Close by Escape: the submenu that has the focus, then an open responsive menu, then any open submenu <====*/
+const menu_escape = (event:KeyboardEvent) => {
+    if (event.key !== 'Escape') return;
+
+    //===> Open Submenus <===//
+    let focused  = document.activeElement,
+        open_items = Array.from(document.querySelectorAll('.submenu-item')).filter((item:any) => {
+            let active_class = item.closest('[data-sub-active]')?.getAttribute('data-sub-active') || 'px-submenu-active';
+            return item.classList.contains(active_class);
+        }) as any[];
+
+    //===> 1. The Submenu that has the Focus <===//
+    let focused_item = open_items.filter(item => item.contains(focused)).pop();
+    if (focused_item) {
+        close_submenu(focused_item);
+        focused_item.querySelector(':scope > a')?.focus({preventScroll: true});
+        return;
+    }
+
+    //===> 2. An Open Responsive Menu <===//
+    let open_menus = document.querySelectorAll('.px-menu-active');
+    if (open_menus.length) {
+        let target = open_menus[open_menus.length - 1];
+        toggle_menu(target, false);
+        focus_toggle(target);
+        return;
+    }
+
+    //===> 3. Any Open Submenu <===//
+    open_items.forEach(item => close_submenu(item));
+};
+
+/*====> Offcanvas Swipe to Close: a sideways swipe on an open .px-custom-menu panel closes it <====*/
+const menu_swipe = (start:TouchEvent) => {
+    //===> Only Open Offcanvas Panels <===//
+    let target  = (start.target as any)?.closest?.('.px-custom-menu.px-menu-active'),
+        wrapper = target?.querySelector('.menu-wrapper');
+    if (!target || !wrapper || start.touches.length !== 1) return;
+
+    //===> Swipe Data <===//
+    let start_x  = start.touches[0].clientX,
+        start_y  = start.touches[0].clientY,
+        distance = 0,
+        sideways = null;
+
+    //===> Follow the Finger <===//
+    const move = (event:TouchEvent) => {
+        let delta_x = event.touches[0].clientX - start_x,
+            delta_y = event.touches[0].clientY - start_y;
+
+        //===> Decide the Direction Once: vertical moves keep scrolling the panel <===//
+        if (sideways === null && (Math.abs(delta_x) > 8 || Math.abs(delta_y) > 8)) sideways = Math.abs(delta_x) > Math.abs(delta_y);
+        if (!sideways) return;
+
+        distance = delta_x;
+        wrapper.style.transition = 'none';
+        wrapper.style.transform  = `translateX(${distance}px)`;
+        wrapper.style.opacity    = `${Math.max(0.3, 1 - Math.abs(distance) / wrapper.offsetWidth)}`;
+    },
+
+    //===> Close or Snap Back <===//
+    end = () => {
+        document.removeEventListener('touchmove', move);
+        document.removeEventListener('touchend', end);
+        document.removeEventListener('touchcancel', end);
+        if (!sideways) return;
+
+        let passed = Math.abs(distance) > Math.min(80, wrapper.offsetWidth / 3);
+        wrapper.style.transition = 'transform 0.2s ease, opacity 0.2s ease';
+        wrapper.style.transform  = passed ? `translateX(${distance > 0 ? 100 : -100}%)` : '';
+        wrapper.style.opacity    = passed ? '0' : '';
+
+        //===> Reset the Panel after it Closes <===//
+        setTimeout(() => {
+            if (passed) toggle_menu(target, false);
+            ['transition', 'transform', 'opacity'].forEach(property => wrapper.style.removeProperty(property));
+        }, 200);
+    };
+
+    document.addEventListener('touchmove', move, {passive: true});
+    document.addEventListener('touchend', end);
+    document.addEventListener('touchcancel', end);
+};

@@ -1,0 +1,495 @@
+{
+ "name": "phenix/container",
+ "attributes": {
+  "metadata": {
+   "name": "Process: four steps"
+  },
+  "size": "container-xl",
+  "isSection": true,
+  "align": "full",
+  "style": {
+   "support": [
+    "enable-padding"
+   ],
+   "pdt": 50,
+   "pdb": 50,
+   "pdt-md": 100,
+   "pdb-md": 100,
+   "background": {
+    "type": "color",
+    "value": "bg-white"
+   }
+  }
+ },
+ "innerBlocks": [
+  {
+   "name": "phenix/group",
+   "attributes": {
+    "metadata": {
+     "name": "Section head"
+    },
+    "style": {
+     "support": [
+      "enable-margin"
+     ],
+     "mb": 50,
+     "max_size": "w-max-640"
+    },
+    "typography": {
+     "align": "tx-align-center"
+    },
+    "className": "mgx-auto"
+   },
+   "innerBlocks": [
+    {
+     "name": "phenix/text",
+     "attributes": {
+      "content": "How we work",
+      "typography": {
+       "size": "fs-14",
+       "weight": "weight-bold",
+       "color": "color-primary",
+       "tx-uppercase": "tx-uppercase"
+      },
+      "style": {
+       "support": [
+        "enable-margin"
+       ],
+       "mb": 10
+      }
+     }
+    },
+    {
+     "name": "phenix/text",
+     "attributes": {
+      "type": "headline",
+      "tagName": "h2",
+      "content": "Four steps to a new website",
+      "typography": {
+       "size": "fs-24",
+       "weight": "weight-bold",
+       "lineheight": "lineheight-130",
+       "size-lg": "display-lg-h5"
+      },
+      "style": {
+       "support": [
+        "enable-margin"
+       ],
+       "mb": 15
+      }
+     }
+    },
+    {
+     "name": "phenix/text",
+     "attributes": {
+      "content": "A short, predictable path with a review at every step.",
+      "typography": {
+       "size": "fs-16",
+       "lineheight": "lineheight-150",
+       "color": "color-gray"
+      },
+      "style": {
+       "support": [
+        "enable-margin"
+       ],
+       "mb": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "phenix/row",
+   "attributes": {
+    "flexbox": {
+     "equals": "on",
+     "cols": "1",
+     "cols-md": "2",
+     "cols-lg": "4",
+     "gpy": 30
+    }
+   },
+   "innerBlocks": [
+    {
+     "name": "phenix/column",
+     "attributes": {
+      "style": {
+       "support": [
+        "enable-animations"
+       ],
+       "animation": {
+        "name": "fadeInUp"
+       }
+      }
+     },
+     "innerBlocks": [
+      {
+       "name": "phenix/group",
+       "attributes": {
+        "style": {
+         "support": [
+          "enable-padding",
+          "enable-radius"
+         ],
+         "pdt": 30,
+         "pdb": 30,
+         "pds": 25,
+         "pde": 25,
+         "radius": "radius-lg",
+         "background": {
+          "type": "color",
+          "value": "bg-component-lvl-2"
+         },
+         "height_size": "h-100"
+        }
+       },
+       "innerBlocks": [
+        {
+         "name": "phenix/text",
+         "attributes": {
+          "type": "headline",
+          "tagName": "span",
+          "content": "01",
+          "typography": {
+           "size": "display-h5",
+           "weight": "weight-bold",
+           "color": "color-primary",
+           "lineheight": "lineheight-100"
+          },
+          "style": {
+           "support": [
+            "enable-margin"
+           ],
+           "mb": 15
+          }
+         }
+        },
+        {
+         "name": "phenix/text",
+         "attributes": {
+          "type": "headline",
+          "tagName": "h3",
+          "content": "Discover",
+          "typography": {
+           "size": "fs-18",
+           "weight": "weight-bold",
+           "lineheight": "lineheight-130"
+          },
+          "style": {
+           "support": [
+            "enable-margin"
+           ],
+           "mb": 10
+          }
+         }
+        },
+        {
+         "name": "phenix/text",
+         "attributes": {
+          "content": "We learn your goals, audience and the pages you need.",
+          "typography": {
+           "size": "fs-15",
+           "lineheight": "lineheight-150",
+           "color": "color-gray"
+          },
+          "style": {
+           "support": [
+            "enable-margin"
+           ],
+           "mb": 0
+          }
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "phenix/column",
+     "attributes": {
+      "style": {
+       "support": [
+        "enable-animations"
+       ],
+       "animation": {
+        "name": "fadeInUp",
+        "delay": "150"
+       }
+      }
+     },
+     "innerBlocks": [
+      {
+       "name": "phenix/group",
+       "attributes": {
+        "style": {
+         "support": [
+          "enable-padding",
+          "enable-radius"
+         ],
+         "pdt": 30,
+         "pdb": 30,
+         "pds": 25,
+         "pde": 25,
+         "radius": "radius-lg",
+         "background": {
+          "type": "color",
+          "value": "bg-component-lvl-2"
+         },
+         "height_size": "h-100"
+        }
+       },
+       "innerBlocks": [
+        {
+         "name": "phenix/text",
+         "attributes": {
+          "type": "headline",
+          "tagName": "span",
+          "content": "02",
+          "typography": {
+           "size": "display-h5",
+           "weight": "weight-bold",
+           "color": "color-primary",
+           "lineheight": "lineheight-100"
+          },
+          "style": {
+           "support": [
+            "enable-margin"
+           ],
+           "mb": 15
+          }
+         }
+        },
+        {
+         "name": "phenix/text",
+         "attributes": {
+          "type": "headline",
+          "tagName": "h3",
+          "content": "Design",
+          "typography": {
+           "size": "fs-18",
+           "weight": "weight-bold",
+           "lineheight": "lineheight-130"
+          },
+          "style": {
+           "support": [
+            "enable-margin"
+           ],
+           "mb": 10
+          }
+         }
+        },
+        {
+         "name": "phenix/text",
+         "attributes": {
+          "content": "We design the key pages with your real content.",
+          "typography": {
+           "size": "fs-15",
+           "lineheight": "lineheight-150",
+           "color": "color-gray"
+          },
+          "style": {
+           "support": [
+            "enable-margin"
+           ],
+           "mb": 0
+          }
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "phenix/column",
+     "attributes": {
+      "style": {
+       "support": [
+        "enable-animations"
+       ],
+       "animation": {
+        "name": "fadeInUp",
+        "delay": "300"
+       }
+      }
+     },
+     "innerBlocks": [
+      {
+       "name": "phenix/group",
+       "attributes": {
+        "style": {
+         "support": [
+          "enable-padding",
+          "enable-radius"
+         ],
+         "pdt": 30,
+         "pdb": 30,
+         "pds": 25,
+         "pde": 25,
+         "radius": "radius-lg",
+         "background": {
+          "type": "color",
+          "value": "bg-component-lvl-2"
+         },
+         "height_size": "h-100"
+        }
+       },
+       "innerBlocks": [
+        {
+         "name": "phenix/text",
+         "attributes": {
+          "type": "headline",
+          "tagName": "span",
+          "content": "03",
+          "typography": {
+           "size": "display-h5",
+           "weight": "weight-bold",
+           "color": "color-primary",
+           "lineheight": "lineheight-100"
+          },
+          "style": {
+           "support": [
+            "enable-margin"
+           ],
+           "mb": 15
+          }
+         }
+        },
+        {
+         "name": "phenix/text",
+         "attributes": {
+          "type": "headline",
+          "tagName": "h3",
+          "content": "Build",
+          "typography": {
+           "size": "fs-18",
+           "weight": "weight-bold",
+           "lineheight": "lineheight-130"
+          },
+          "style": {
+           "support": [
+            "enable-margin"
+           ],
+           "mb": 10
+          }
+         }
+        },
+        {
+         "name": "phenix/text",
+         "attributes": {
+          "content": "We build the site on blocks you can edit later.",
+          "typography": {
+           "size": "fs-15",
+           "lineheight": "lineheight-150",
+           "color": "color-gray"
+          },
+          "style": {
+           "support": [
+            "enable-margin"
+           ],
+           "mb": 0
+          }
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "phenix/column",
+     "attributes": {
+      "style": {
+       "support": [
+        "enable-animations"
+       ],
+       "animation": {
+        "name": "fadeInUp",
+        "delay": "450"
+       }
+      }
+     },
+     "innerBlocks": [
+      {
+       "name": "phenix/group",
+       "attributes": {
+        "style": {
+         "support": [
+          "enable-padding",
+          "enable-radius"
+         ],
+         "pdt": 30,
+         "pdb": 30,
+         "pds": 25,
+         "pde": 25,
+         "radius": "radius-lg",
+         "background": {
+          "type": "color",
+          "value": "bg-component-lvl-2"
+         },
+         "height_size": "h-100"
+        }
+       },
+       "innerBlocks": [
+        {
+         "name": "phenix/text",
+         "attributes": {
+          "type": "headline",
+          "tagName": "span",
+          "content": "04",
+          "typography": {
+           "size": "display-h5",
+           "weight": "weight-bold",
+           "color": "color-primary",
+           "lineheight": "lineheight-100"
+          },
+          "style": {
+           "support": [
+            "enable-margin"
+           ],
+           "mb": 15
+          }
+         }
+        },
+        {
+         "name": "phenix/text",
+         "attributes": {
+          "type": "headline",
+          "tagName": "h3",
+          "content": "Launch",
+          "typography": {
+           "size": "fs-18",
+           "weight": "weight-bold",
+           "lineheight": "lineheight-130"
+          },
+          "style": {
+           "support": [
+            "enable-margin"
+           ],
+           "mb": 10
+          }
+         }
+        },
+        {
+         "name": "phenix/text",
+         "attributes": {
+          "content": "We test, launch and show your team how to edit.",
+          "typography": {
+           "size": "fs-15",
+           "lineheight": "lineheight-150",
+           "color": "color-gray"
+          },
+          "style": {
+           "support": [
+            "enable-margin"
+           ],
+           "mb": 0
+          }
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

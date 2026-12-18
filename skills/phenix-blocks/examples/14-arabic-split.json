@@ -1,0 +1,23 @@
+{
+  "name": "phenix/container",
+  "attributes": {
+    "metadata": {"name": "Arabic: text and image (RTL)"},
+    "size": "container-xl", "isSection": true, "align": "full",
+    "style": {"support": ["enable-padding"], "pdt": 50, "pdb": 50, "pdt-md": 100, "pdb-md": 100}
+  },
+  "innerBlocks": [{
+    "name": "phenix/row",
+    "attributes": {"flexbox": {"align": "align-center-y align-between", "gpy": 30}},
+    "innerBlocks": [
+      {"name": "phenix/column", "attributes": {"size": "12", "responsive": {"size-lg": "6"}}, "innerBlocks": [
+        {"name": "phenix/text", "attributes": {"type": "headline", "tagName": "h2", "content": "نبني مواقع سهلة الإدارة", "typography": {"size": "fs-24", "size-lg": "display-lg-h5", "weight": "weight-bold", "lineheight": "lineheight-150"}, "style": {"support": ["enable-margin", "enable-animations"], "mb": 20, "animation": {"name": "fadeInStart"}}}},
+        {"name": "phenix/text", "attributes": {"content": "فقرة قصيرة تشرح العرض في جملتين أو ثلاث جمل للزائر.", "typography": {"size": "fs-16", "color": "color-gray", "lineheight": "lineheight-170"}, "style": {"support": ["enable-margin"], "mb": 25}}},
+        {"name": "phenix/text", "attributes": {"content": "+20 100 000 0000", "typography": {"size": "fs-15", "tx-direction": "ltr"}, "style": {"support": ["enable-margin"], "mb": 25, "hasIcon": true, "icon": "fas fa-phone"}}},
+        {"name": "phenix/button", "attributes": {"label": "تواصل معنا", "type": "btn btn-icon", "icon": "fas fa-arrow-left", "iconEnd": true, "isLink": true, "url": "/contact/", "style": {"background": {"type": "color", "value": "bg-primary"}, "support": ["enable-radius", "enable-margin"], "radius": "radius-md", "me": 10}}}
+      ]},
+      {"name": "phenix/column", "attributes": {"size": "12", "responsive": {"size-lg": "5"}}, "innerBlocks": [
+        {"name": "phenix/media-element", "attributes": {"setting": {"size": "4x3", "src": "https://placehold.co/960x720.webp"}, "style": {"support": ["enable-radius"], "radius": "radius-xl", "radius-direction": "radius-top-start"}}}
+      ]}
+    ]
+  }]
+}

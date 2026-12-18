@@ -37,6 +37,7 @@
     "test:blocks": "node scripts/tests/validate-blocks.mjs --baseline tests/fixtures/blocks-baseline.json tests/fixtures/blocks tests/fixtures/blocks-legacy",
     "blocks:validate": "node scripts/blocks-cli.mjs validate",
     "blocks:serialize": "node scripts/blocks-cli.mjs serialize",
+    "patterns": "node scripts/build-patterns.mjs",
     "ui-icons": "node scripts/build-ui-icons.mjs",
     "dist:wporg": "node scripts/build-wporg.mjs",
     "check:wporg": "node scripts/plugin-check.mjs"

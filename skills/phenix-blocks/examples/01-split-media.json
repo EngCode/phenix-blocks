@@ -1,0 +1,34 @@
+{
+  "name": "phenix/container",
+  "attributes": {
+    "metadata": {"name": "About: text and image"},
+    "size": "container-xl", "isSection": true, "align": "full",
+    "style": {"support": ["enable-padding"], "pdt": 50, "pdb": 50, "pdt-md": 100, "pdb-md": 100}
+  },
+  "innerBlocks": [{
+    "name": "phenix/row",
+    "attributes": {"flexbox": {"align": "align-center-y align-between", "gpy": 30}},
+    "innerBlocks": [
+      {
+        "name": "phenix/column",
+        "attributes": {"size": "12", "responsive": {"size-lg": "6"}, "style": {"support": ["enable-animations"], "animation": {"group": true}}},
+        "innerBlocks": [
+          {"name": "phenix/text", "attributes": {"content": "About us", "typography": {"size": "fs-14", "weight": "weight-bold", "color": "color-primary", "tx-uppercase": "tx-uppercase"}, "style": {"support": ["enable-margin", "enable-animations"], "mb": 10, "animation": {"name": "fadeInUp"}}}},
+          {"name": "phenix/text", "attributes": {"type": "headline", "tagName": "h2", "content": "We build sites that are easy to run", "typography": {"size": "fs-24", "size-lg": "display-lg-h5", "weight": "weight-bold", "lineheight": "lineheight-130"}, "style": {"support": ["enable-margin", "enable-animations"], "mb": 20, "animation": {"name": "fadeInUp"}}}},
+          {"name": "phenix/text", "attributes": {"content": "A short paragraph that explains the offer in two or three sentences, written for the visitor and not for search engines.", "typography": {"size": "fs-16", "color": "color-gray", "lineheight": "lineheight-150"}, "style": {"support": ["enable-margin", "enable-animations"], "mb": 30, "animation": {"name": "fadeInUp"}}}},
+          {"name": "phenix/group", "attributes": {"isFlexbox": true, "flexbox": {"align": "align-center-y", "gpx": 15, "gpy": 15}}, "innerBlocks": [
+            {"name": "phenix/button", "attributes": {"label": "Start a project", "isLink": true, "url": "/contact/", "size": "small", "style": {"background": {"type": "color", "value": "bg-primary"}, "support": ["enable-radius"], "radius": "radius-md"}}},
+            {"name": "phenix/button", "attributes": {"label": "Our work", "isLink": true, "url": "/portfolio/", "size": "small", "outline": "outline", "style": {"background": {"type": "color", "value": "bg-primary"}, "support": ["enable-radius"], "radius": "radius-md"}}}
+          ]}
+        ]
+      },
+      {
+        "name": "phenix/column",
+        "attributes": {"size": "12", "responsive": {"size-lg": "5"}, "style": {"support": ["enable-animations"], "animation": {"name": "fadeInEnd"}}},
+        "innerBlocks": [
+          {"name": "phenix/media-element", "attributes": {"setting": {"size": "4x3", "src": "https://placehold.co/960x720.webp"}, "style": {"support": ["enable-radius"], "radius": "radius-xl"}}}
+        ]
+      }
+    ]
+  }]
+}

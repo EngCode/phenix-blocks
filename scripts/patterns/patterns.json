@@ -1,0 +1,123 @@
+{
+ "sections": {
+  "hero-split": {
+   "title": "Hero: Text and Image",
+   "description": "A two-column hero with a heading, text, two buttons and an image.",
+   "keywords": "hero, banner, intro"
+  },
+  "features-grid": {
+   "title": "Features: Six Cards",
+   "description": "A section head and six feature cards with icons.",
+   "keywords": "features, cards, icons"
+  },
+  "about-split": {
+   "title": "About: Image and Checklist",
+   "description": "An image beside a heading, text, a checklist and a button.",
+   "keywords": "about, story, checklist"
+  },
+  "stats": {
+   "title": "Stats: Four Numbers",
+   "description": "Four counters on the primary colour.",
+   "keywords": "stats, numbers, counters"
+  },
+  "services-cards": {
+   "title": "Services: Three Cards",
+   "description": "Three service cards with an icon, a short text and a link.",
+   "keywords": "services, cards"
+  },
+  "process-steps": {
+   "title": "Process: Four Steps",
+   "description": "Four numbered steps in a row.",
+   "keywords": "process, steps, how it works"
+  },
+  "pricing": {
+   "title": "Pricing: Three Plans",
+   "description": "Three pricing plans, the middle one highlighted.",
+   "keywords": "pricing, plans, prices"
+  },
+  "testimonials": {
+   "title": "Testimonials: Three Quotes",
+   "description": "Three client quotes with names and avatars.",
+   "keywords": "testimonials, quotes, reviews"
+  },
+  "team-grid": {
+   "title": "Team: Four Members",
+   "description": "Four team members with a photo, name and role.",
+   "keywords": "team, people, staff"
+  },
+  "faq": {
+   "title": "FAQ: Accordion",
+   "description": "Questions and answers that open on click.",
+   "keywords": "faq, questions, accordion"
+  },
+  "cta-band": {
+   "title": "Call to Action: Band",
+   "description": "A gradient band with a heading, text and a button.",
+   "keywords": "call to action, cta, banner"
+  },
+  "latest-posts": {
+   "title": "Posts: Latest Three",
+   "description": "A section head and the three latest posts as cards.",
+   "keywords": "blog, posts, news"
+  },
+  "contact-info": {
+   "title": "Contact: Three Cards",
+   "description": "Email, phone and address cards with a short intro.",
+   "keywords": "contact, email, phone, address"
+  },
+  "page-head": {
+   "title": "Page Head: Title and Breadcrumb",
+   "description": "The title of the page being viewed and a breadcrumb.",
+   "keywords": "page head, title, breadcrumb"
+  }
+ },
+ "pages": {
+  "page-home": {
+   "title": "Home Page",
+   "description": "A home page: hero, features, about, numbers, testimonials, latest posts and a call to action.",
+   "sections": [
+    "hero-split",
+    "features-grid",
+    "about-split",
+    "stats",
+    "testimonials",
+    "latest-posts",
+    "cta-band"
+   ]
+  },
+  "page-about": {
+   "title": "About Page",
+   "description": "An about page: page head, story, numbers, team, testimonials and a call to action.",
+   "sections": [
+    "page-head",
+    "about-split",
+    "stats",
+    "team-grid",
+    "testimonials",
+    "cta-band"
+   ]
+  },
+  "page-services": {
+   "title": "Services Page",
+   "description": "A services page: page head, services, process, pricing, FAQ and a call to action.",
+   "sections": [
+    "page-head",
+    "services-cards",
+    "process-steps",
+    "pricing",
+    "faq",
+    "cta-band"
+   ]
+  },
+  "page-contact": {
+   "title": "Contact Page",
+   "description": "A contact page: page head, contact cards, FAQ and a call to action.",
+   "sections": [
+    "page-head",
+    "contact-info",
+    "faq",
+    "cta-band"
+   ]
+  }
+ }
+}

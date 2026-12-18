@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 Phase 3: separate the editor and admin from the Phenix front-end design system.
 
 ### Added
+- **Post content keeps the theme's padding**: Phenix CSS no longer sets `.entry-content { padding: 0 !important }`, a reset that removed block themes' root padding from the post content. Themes that need no padding there set it themselves (owner, 2026-12-18).
 - **Themes can keep the core block layouts** (Phenix Starter): a theme that declares `add_theme_support('pds-core-layout')` keeps WordPress's layout and elements styles (Group, Row, Stack, Grid, columns) when **Remove Core Layout Styles** is on. The switch is now applied after the theme loads.
 - **Full-width core sections stay full width with Phenix Blocks active**: the front-end script removed every `alignfull` class on the page, so block themes' full-width groups and covers shrank to the content width. Now only Phenix blocks drop the class, each from its own wrapper, on the server (`pds_blocks_front_alignfull()`).
 - **Posts Query Filter Bar and the Phenix Grid Filter** (PB-124): **Filter Bar → Filter by** a taxonomy prints buttons of the terms of the posts on the page above the posts; a click shows only that term's posts, without reloading. It runs on `Phenix('.px-filter').gridFilter()`, Phenix's own filter (no MixItUp, which needs a commercial licence), which also works from markup alone. Not used in slider mode.

@@ -73,12 +73,18 @@ if (!function_exists('pds_import_posts')) :
             if (!is_wp_error($post_id)) {
                 $imported_posts++;
 
-                if (is_array($post_data['meta'])) {
-					//===> Add Meta Data <====//
-                    foreach ($post_data['meta'] as $key => $value) {
-                        update_post_meta($post_id, $key, wp_slash($value));
-                    }
-                }
+				//===> Exported files carry post_meta (each key holds a list of values); older files carry meta (one value per key) <===//
+				$has_meta_lists = isset($post_data['post_meta']) && is_array($post_data['post_meta']);
+				$post_meta = $has_meta_lists ? $post_data['post_meta'] : (isset($post_data['meta']) && is_array($post_data['meta']) ? $post_data['meta'] : array());
+
+				//===> Add Meta Data, without the edit locks and the attachment IDs of the source site <====//
+				foreach ($post_meta as $key => $values) {
+					if (in_array($key, array('_edit_lock', '_edit_last', '_thumbnail_id'), true)) { continue; }
+					if (!$has_meta_lists) { update_post_meta($post_id, $key, wp_slash($values)); continue; }
+					foreach ((array) $values as $value) {
+						add_post_meta($post_id, $key, wp_slash(maybe_unserialize($value)));
+					}
+				}
             }
         }
 
@@ -171,10 +177,19 @@ if (!function_exists('pds_posts_exporter')) :
             return;
         }
 
+        //===> Post Type: "all" means every public post type but attachments, as the exporter list shows them <===//
+        $post_type = isset($response_data["post_type"]) ? sanitize_key($response_data["post_type"]) : '';
+        if ($post_type === 'all') {
+            $post_type = array_values(array_diff(get_post_types(array('public' => true)), array('attachment')));
+        } elseif (!$post_type || !post_type_exists($post_type)) {
+            wp_send_json_error(['message' => 'Invalid post type.']);
+            return;
+        }
+
         //===> Get Options <===//
         $options = array(
             'posts_per_page' => -1,
-            'post_type' => $response_data["post_type"], 
+            'post_type' => $post_type,
         );
 
         //===> Get Posts <===//

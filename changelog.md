@@ -5,6 +5,12 @@ All notable changes to Phenix Blocks will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.8.6] — Unreleased
+
+### Fixed
+- **Post Exporter, All Post Types** (PB-564): exported nothing, because "all" went to the query as a post type name; it now exports every public post type. An unknown post type returns an error.
+- **Posts Import keeps custom fields** (PB-565): import read `meta` while the exporter writes `post_meta`, so fields were lost on a round trip. It reads both now, unserialises the values and skips edit locks and the source site's featured image ID.
+
 ## [1.8.5] — 2026-12-18
 
 The WordPress.org package, from 2.0.0-alpha.2 (v2 commits a99bbf3f, 67c7decf). Requires WordPress 6.8 or later and PHP 8.0 or later.

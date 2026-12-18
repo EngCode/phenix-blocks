@@ -91,3 +91,8 @@ The options themselves are exported and imported as JSON in the browser (`pds-op
 ## Public PHP helpers
 
 The helpers in `admin/modules/` are the same ones the Data Manager uses. Theme developers call them directly: `pds_cpt_create()`, `pds_tax_create()`, `pds_metabox_create()`, `pds_add_pattern()`, `pds_add_api()`, `pds_add_admin_page()`, `pds_toggle_controls()`. Their arguments are documented on the docs site under **Developer**.
+
+## Data Manager in the Site Editor (PB-547)
+
+`pds_data_manager_editor_assets()` (inc/pds-assets.php) enqueues `assets/js/editor/data-manager.js` on `enqueue_block_editor_assets` when the screen is `site-editor` and the user has `manage_options`. Source: `src/editor/data-manager/index.js`, built by `npm run blocks:build` (webpack.config.js adds every `src/editor/*/index.js` as `assets/js/editor/<name>.js`). It registers a `PluginSidebar` whose buttons open a full-screen `Modal` with an iframe of `admin.php?page=pds-data-collection&pds-embed=1#<tab>`. `pds_data_manager_embed()` hides the admin chrome on that URL and prints a small script that posts `{source: 'pds-data-manager', type: 'saved' | 'escape'}` to the parent. The Site Editor runs with Document-Isolation-Policy, so the parent cannot reach into the frame directly. The parent accepts only messages from its own origin and frame.
+

@@ -14,7 +14,7 @@
 | `cf7_optimizer` | front end | `wpc7_cleaner`, and only when `WPCF7_VERSION` is defined (checked on `plugins_loaded`): unwraps fields, no autop, no enum validation for selects/checkboxes |
 | `navigation_optimizer` | front end | `pds_remove_menu_ids` (on by default): strips `id` attributes from menus and menu items |
 | `gutenberg_optimizer` | front end (hooked on `wp_enqueue_scripts`) | `blocks_optimizer`: core block library and block styles |
-| `layout_optimizer` | everywhere | `pds_remove_layout_support` (on unless set to something else): removes the core layout and elements `render_block` filters |
+| `layout_optimizer` | everywhere | `pds_remove_layout_support` (on unless set to something else): removes the core layout and elements `render_block` filters on `after_setup_theme`, unless the theme declares `add_theme_support('pds-core-layout')` (Phenix Starter does) |
 | `image_metadata_optimizer` | everywhere | `pds_image_metadata` (on by default): on upload, cleans the image title and copies it to alt, caption and description |
 | `thumbnail_optimizer` | everywhere | `pds_image_sizes`, `pds_enable_thumbnails_sizes`, `pds_keep_original_images`, and the v1 size repair (below) |
 | `cdn_optimizer` | everywhere | **always**: `crossorigin` / `referrerpolicy` on assets from `cdn.`, `fonts.` and Cloudflare URLs |

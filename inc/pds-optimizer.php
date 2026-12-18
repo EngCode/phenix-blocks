@@ -180,10 +180,15 @@ if (!class_exists('PDS_Optimizer')) :
         private static function layout_optimizer() {
             if (!self::is_on('pds_remove_layout_support')) return;
 
-            remove_filter('render_block', 'wp_render_layout_support_flag', 10, 2);
-            remove_filter('render_block', 'gutenberg_render_layout_support_flag', 10, 2);
-            remove_filter('render_block', 'wp_render_elements_support', 10, 2);
-            remove_filter('render_block', 'gutenberg_render_elements_support', 10, 2);
+            //===> After the theme loads: a theme built on core layouts (Phenix Starter) keeps them with add_theme_support('pds-core-layout') <===//
+            add_action('after_setup_theme', function() {
+                if (current_theme_supports('pds-core-layout')) return;
+
+                remove_filter('render_block', 'wp_render_layout_support_flag', 10, 2);
+                remove_filter('render_block', 'gutenberg_render_layout_support_flag', 10, 2);
+                remove_filter('render_block', 'wp_render_elements_support', 10, 2);
+                remove_filter('render_block', 'gutenberg_render_elements_support', 10, 2);
+            }, 99);
         }
 
         //=====> Image Metadata Optimizer <=====//

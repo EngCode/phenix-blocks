@@ -7,10 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [1.8.5] — Unreleased
 
-The WordPress.org package, from 2.0.0-alpha.2 (v2 commit a99bbf3f). Requires WordPress 6.8 or later and PHP 8.0 or later.
+The WordPress.org package, from 2.0.0-alpha.2 (v2 commits a99bbf3f, 67c7decf). Requires WordPress 6.8 or later and PHP 8.0 or later.
 
 ### Changed
-- **WordPress.org package** (PB-554): `LICENSE` is the GPL-2.0-or-later text (it was the Phenix Themes premium licence) and the plugin header says GPLv2 or later. `readme.txt` follows the WordPress.org format with an External services section (Google Fonts, jsDelivr flags) and the bundled libraries' licences. `npm run dist:wporg` builds the package without the GitHub updater; the updater loads only when its file is present, and the Updates section of the Optimization page shows only then.
+- **WordPress.org package** (PB-554): `LICENSE` is the GPL-2.0-or-later text (it was the Phenix Themes premium licence) and the plugin header says GPLv2 or later. `readme.txt` follows the WordPress.org format with an External services section (Google Fonts) and the bundled libraries' licences. `npm run dist:wporg` builds the package without the GitHub updater and without the country flag images from jsDelivr (`PDS_BLOCKS_FLAGS_URL`, defined only in the GitHub package; owner, 2026-12-18); the updater loads only when its file is present, and the Updates section of the Optimization page shows only then.
 - **Escaping for Plugin Check** (PB-554): the WooCommerce variation select escapes the attribute names, labels, values and image URLs (they were printed as they were); Page Head escapes the page title; the switches of the settings pages and the menu lists escape at output; the options REST route checks its nonce before the capability; the font placeholders use the plugin's text domain.
 
 ### Removed

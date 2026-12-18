@@ -22,6 +22,7 @@ if (!defined('ABSPATH')) : die('You are not allowed to call this page directly.'
 if (!defined('PDS_BLOCKS_VERSION')) define('PDS_BLOCKS_VERSION', '1.8.5');
 if (!defined('PDS_BLOCKS_URL')) define('PDS_BLOCKS_URL', plugin_dir_url(__FILE__));
 if (!defined('PDS_BLOCKS_PATH')) define('PDS_BLOCKS_PATH', plugin_dir_path(__FILE__));
+if (!defined('PDS_BLOCKS_FLAGS_URL')) define('PDS_BLOCKS_FLAGS_URL', 'https://cdn.jsdelivr.net/gh/EngCode/pdb-assets'); // GitHub package only: npm run dist:wporg removes this line
 
 //===> Activation <===//
 /**

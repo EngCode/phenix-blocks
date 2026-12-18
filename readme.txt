@@ -65,13 +65,6 @@ When you choose a Google font on the Design System screen (font settings, with *
 * Terms of service: https://developers.google.com/fonts/terms
 * Privacy policy: https://policies.google.com/privacy
 
-= jsDelivr (country flags) =
-
-The country list used by the country and phone form fields stores flag image addresses on jsDelivr (cdn.jsdelivr.net, files from the github.com/EngCode/pdb-assets repository). A browser that shows a flag requests the image from jsDelivr, sending its IP address and user agent. No other data is sent.
-
-* Terms of service: https://www.jsdelivr.com/terms
-* Privacy policy: https://www.jsdelivr.com/terms/privacy-policy-jsdelivr-net
-
 == Installation ==
 
 1. In WordPress, go to Plugins → Add New Plugin, search for "Phenix Blocks" and install it. Or upload the plugin folder to `/wp-content/plugins/`.
@@ -91,7 +84,7 @@ Yes. RTL stylesheets load automatically on RTL sites, and the plugin ships Arabi
 
 = Does the plugin send data anywhere? =
 
-Only in the cases listed under External services: Google Fonts when you choose a Google font, and flag images from jsDelivr. It has no tracking.
+Only when you choose a Google font (see External services). It has no tracking.
 
 = What happens to my content if I deactivate the plugin? =
 

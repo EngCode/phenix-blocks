@@ -437,8 +437,8 @@
         function pds_countries_register() {
             //===> Bundled JSON + Flags Location <===//
             $json_path = PDS_BLOCKS_PATH.'assets/json/';
-            //===> Flag images are not bundled with the plugin; they stay in the pdb-assets repo <===//
-            $flags_url = "https://cdn.jsdelivr.net/gh/EngCode/pdb-assets";
+            //===> Flag images are not bundled; the GitHub package points to the pdb-assets repo (PDS_BLOCKS_FLAGS_URL), the WordPress.org package has no flags <===//
+            $flags_url = defined('PDS_BLOCKS_FLAGS_URL') ? (string) PDS_BLOCKS_FLAGS_URL : '';
 
             if (!get_option("countries_list") && !get_transient('pds_countries_fetching')) {
                 //====> Set Transient to Prevent Concurrent Requests <====//
@@ -468,8 +468,8 @@
                             "code" => $country->code,
                             "dial_code" => $country_phone,
                             "capital" => isset($country->capital) ? $country->capital : $country->name,
-                            "flag" => $flags_url."/img/countries/".$country->flag_4x3,
-                            "flag_1x1" => $flags_url."/img/countries/".$country->flag_1x1,
+                            "flag" => $flags_url !== '' ? $flags_url."/img/countries/".$country->flag_4x3 : '',
+                            "flag_1x1" => $flags_url !== '' ? $flags_url."/img/countries/".$country->flag_1x1 : '',
                         );
                     }
         

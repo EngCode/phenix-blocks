@@ -57,7 +57,7 @@ flowchart TD
 1. **`plugins_loaded`**: the text domain loads, the loader option migrates (`pds_loader_migrate`), and the WooCommerce files load if they are enabled.
 2. **`init`**: the plugin registers its blocks (`pds_blocks_register()`), the Data Manager post types and taxonomies, the menu locations, the user roles list and the pattern categories. Defaults are added if the version changed.
 3. **`wp_enqueue_scripts`** (front end) and **`enqueue_block_assets`** (editor shell and canvas): `phenix_core()` and `pds_optimized_asset()` load the framework and the fonts.
-4. **Rendering**: static blocks print their saved HTML. Dynamic blocks call their render callback, which calls `pds_blocks_options_render()`. For every `phenix/*` block, `render_block` hands the attributes to the spacing collector.
+4. **Rendering**: static blocks print their saved HTML. Dynamic blocks call their render callback, which calls `pds_blocks_options_render()`. For every `phenix/*` block, `render_block` hands the attributes to the spacing collector. On the front end `pds_blocks_front_alignfull()` also drops their `alignfull` class.
 5. **`wp_head`** prints the collected spacing CSS. **`wp_footer`** prints it again for blocks rendered after the head, and also prints the lightbox.
 
 ## What loads where

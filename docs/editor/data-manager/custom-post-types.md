@@ -32,7 +32,7 @@ The full form (**Advanced**) shows **Names** and **Settings**; **Editor**, **URL
 | **Editor:** Classic editor | the classic editor instead of the block editor |
 | **Admin:** Menu Position | where it sits in the admin menu (default 17) |
 | **Admin:** Permissions Like | Posts or Pages: the roles that can edit those can edit this type |
-| **Admin:** REST Base / Description | the REST route (`/wp-json/wp/v2/(base)`, defaults to the name) / a short description |
+| **Admin:** REST Base / Description | the REST route (`/wp-json/wp/v2/(base)`, defaults to the name; `posts` and `pages` for the core `post` and `page`) / a short description |
 | **Admin:** Included in Tools → Export, Delete with its author | `can_export`, `delete_with_user` |
 
 A change to the post types or taxonomies flushes the rewrite rules once on the next request, so new slugs and archives work without saving Settings → Permalinks.

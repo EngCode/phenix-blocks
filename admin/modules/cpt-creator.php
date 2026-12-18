@@ -176,7 +176,8 @@ if (!function_exists('pds_cpt_create')) :
                 'show_in_nav_menus'   => pds_data_flag($options, 'show_in_nav_menus', $is_public),
                 'show_in_admin_bar'   => pds_data_flag($options, 'show_in_admin_bar', true),
                 'show_in_rest'        => pds_data_flag($options, 'show_in_rest', true),
-                'rest_base'           => pds_data_text($options, 'rest_base', $name),
+                //===> Core types keep their REST routes (/wp/v2/posts, /wp/v2/pages) when the Data Manager replaces them <===//
+                'rest_base'           => pds_data_text($options, 'rest_base', array('post' => 'posts', 'page' => 'pages')[$name] ?? $name),
                 'menu_position'       => $menu_position,
                 'menu_icon'           => 'dashicons-'.$menu_icon,
                 'capability_type'     => $capability_type,

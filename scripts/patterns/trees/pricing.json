@@ -172,8 +172,6 @@
         {
          "name": "phenix/text",
          "attributes": {
-          "type": "headline",
-          "tagName": "p",
           "content": "$490",
           "typography": {
            "size": "display-h4",
@@ -485,13 +483,12 @@
         {
          "name": "phenix/text",
          "attributes": {
-          "type": "headline",
-          "tagName": "p",
           "content": "$1,490",
           "typography": {
            "size": "display-h4",
            "weight": "weight-bold",
-           "lineheight": "lineheight-100"
+           "lineheight": "lineheight-100",
+           "color": "color-white"
           },
           "style": {
            "support": [
@@ -803,8 +800,6 @@
         {
          "name": "phenix/text",
          "attributes": {
-          "type": "headline",
-          "tagName": "p",
           "content": "Quote",
           "typography": {
            "size": "display-h4",

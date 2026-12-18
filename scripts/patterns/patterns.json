@@ -60,6 +60,12 @@
    "description": "A section head and the three latest posts as cards.",
    "keywords": "blog, posts, news"
   },
+  "services-query": {
+   "title": "Services: Query Grid",
+   "description": "The Services post type as cards (Phenix Blocks demo content).",
+   "keywords": "services, query",
+   "inserter": false
+  },
   "contact-info": {
    "title": "Contact: Three Cards",
    "description": "Email, phone and address cards with a short intro.",
@@ -96,6 +102,19 @@
     "testimonials",
     "cta-band"
    ]
+  },
+  "demo-services": {
+   "title": "Services Page (demo)",
+   "description": "The demo Services page: page head, the Services query, process, pricing, FAQ and a call to action.",
+   "sections": [
+    "page-head",
+    "services-query",
+    "process-steps",
+    "pricing",
+    "faq",
+    "cta-band"
+   ],
+   "inserter": false
   },
   "page-services": {
    "title": "Services Page",

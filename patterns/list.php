@@ -23,6 +23,14 @@ return array(
 		'blockTypes' => array('core/post-content'),
 		'postTypes' => array('page'),
 	),
+	'demo-services' => array(
+		'title' => __('Services Page (demo)', 'pds-blocks'),
+		'description' => __('The demo Services page: page head, the Services query, process, pricing, FAQ and a call to action.', 'pds-blocks'),
+		'categories' => array('phenix', 'pages'),
+		'blockTypes' => array('core/post-content'),
+		'postTypes' => array('page'),
+		'inserter' => false,
+	),
 	'page-services' => array(
 		'title' => __('Services Page', 'pds-blocks'),
 		'description' => __('A services page: page head, services, process, pricing, FAQ and a call to action.', 'pds-blocks'),
@@ -108,6 +116,13 @@ return array(
 		'description' => __('A section head and the three latest posts as cards.', 'pds-blocks'),
 		'categories' => array('phenix', 'sections'),
 		'keywords' => array('blog', 'posts', 'news'),
+	),
+	'services-query' => array(
+		'title' => __('Services: Query Grid', 'pds-blocks'),
+		'description' => __('The Services post type as cards (Phenix Blocks demo content).', 'pds-blocks'),
+		'categories' => array('phenix', 'sections'),
+		'keywords' => array('services', 'query'),
+		'inserter' => false,
 	),
 	'contact-info' => array(
 		'title' => __('Contact: Three Cards', 'pds-blocks'),

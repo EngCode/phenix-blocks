@@ -55,8 +55,8 @@ echo pds_blocks_pattern_markup(<<<'PDS_PATTERN'
 <h3 class="wp-block-phenix-text headline fs-18 weight-bold lineheight-130 mb-10">Starter</h3>
 <!-- /wp:phenix/text -->
 
-<!-- wp:phenix/text {"type":"headline","content":"$490","typography":{"size":"display-h4","weight":"weight-bold","lineheight":"lineheight-100"},"style":{"support":["enable-margin"],"mb":10}} -->
-<h2 class="wp-block-phenix-text headline display-h4 weight-bold lineheight-100 mb-10">$490</h2>
+<!-- wp:phenix/text {"content":"$490","typography":{"size":"display-h4","weight":"weight-bold","lineheight":"lineheight-100"},"style":{"support":["enable-margin"],"mb":10}} -->
+<p class="wp-block-phenix-text paragraph display-h4 weight-bold lineheight-100 mb-10">$490</p>
 <!-- /wp:phenix/text -->
 
 <!-- wp:phenix/text {"content":"One-page site for a launch or an event.","typography":{"size":"fs-15","lineheight":"lineheight-150","color":"color-gray"},"style":{"support":["enable-margin"],"mb":20}} -->
@@ -107,8 +107,8 @@ echo pds_blocks_pattern_markup(<<<'PDS_PATTERN'
 <h3 class="wp-block-phenix-text headline fs-18 weight-bold lineheight-130 color-white mb-10">Business</h3>
 <!-- /wp:phenix/text -->
 
-<!-- wp:phenix/text {"type":"headline","content":"$1,490","typography":{"size":"display-h4","weight":"weight-bold","lineheight":"lineheight-100"},"style":{"support":["enable-margin"],"mb":10}} -->
-<h2 class="wp-block-phenix-text headline display-h4 weight-bold lineheight-100 mb-10">$1,490</h2>
+<!-- wp:phenix/text {"content":"$1,490","typography":{"size":"display-h4","weight":"weight-bold","lineheight":"lineheight-100","color":"color-white"},"style":{"support":["enable-margin"],"mb":10}} -->
+<p class="wp-block-phenix-text paragraph display-h4 weight-bold lineheight-100 color-white mb-10">$1,490</p>
 <!-- /wp:phenix/text -->
 
 <!-- wp:phenix/text {"content":"A full site for a small business.","typography":{"size":"fs-15","lineheight":"lineheight-150"},"style":{"support":["enable-margin"],"mb":20}} -->
@@ -159,8 +159,8 @@ echo pds_blocks_pattern_markup(<<<'PDS_PATTERN'
 <h3 class="wp-block-phenix-text headline fs-18 weight-bold lineheight-130 mb-10">Custom</h3>
 <!-- /wp:phenix/text -->
 
-<!-- wp:phenix/text {"type":"headline","content":"Quote","typography":{"size":"display-h4","weight":"weight-bold","lineheight":"lineheight-100"},"style":{"support":["enable-margin"],"mb":10}} -->
-<h2 class="wp-block-phenix-text headline display-h4 weight-bold lineheight-100 mb-10">Quote</h2>
+<!-- wp:phenix/text {"content":"Quote","typography":{"size":"display-h4","weight":"weight-bold","lineheight":"lineheight-100"},"style":{"support":["enable-margin"],"mb":10}} -->
+<p class="wp-block-phenix-text paragraph display-h4 weight-bold lineheight-100 mb-10">Quote</p>
 <!-- /wp:phenix/text -->
 
 <!-- wp:phenix/text {"content":"Larger sites, shops and custom features.","typography":{"size":"fs-15","lineheight":"lineheight-150","color":"color-gray"},"style":{"support":["enable-margin"],"mb":20}} -->

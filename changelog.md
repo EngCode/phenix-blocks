@@ -5,7 +5,7 @@ All notable changes to Phenix Blocks will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.8.6] — Unreleased
+## [1.8.6] — 2026-12-18
 
 ### Fixed
 - **Plugin Check report from the WordPress.org upload**: `inc/import-export.php` exits when loaded directly (the one error); request values are unslashed before they are sanitized (Posts Query search and filters, shop sorting and filters, admin page checks, the REST route check, the custom field nonces); the `error_log()` calls are gone; checks that need no nonce (public GET filters, admin page slugs, fields saved after the caller's nonce check) say why. `readme.txt` uses the plugin header name, Phenix Design System - Blocks. `npm run check:wporg` runs the official Plugin Check on the WordPress.org package.

@@ -328,6 +328,29 @@ if (!function_exists('pds_blocks_register')) :
     add_action('init', 'pds_blocks_register');
 endif;
 
+//====> Phenix Blocks Drop alignfull on the Front End <====//
+if (!function_exists('pds_blocks_front_alignfull')) :
+    /**
+     * Phenix blocks use the alignfull class in the editor only (their containers make full-width sections on their own).
+     * On the front end each Phenix block removes it from its own wrapper, so core layouts of the theme never see it;
+     * core and theme blocks keep theirs. Replaces the front-end script that removed every alignfull class on the page.
+     * @since Phenix Blocks 2.0.0-alpha.2
+     * @return string
+    */
+    function pds_blocks_front_alignfull($block_content, $block) {
+        if (!str_starts_with((string) ($block['blockName'] ?? ''), 'phenix/') || !str_contains($block_content, 'alignfull')) return $block_content;
+        //===> Editor previews (REST) keep the class, as before <===//
+        if (is_admin() || (defined('REST_REQUEST') && REST_REQUEST)) return $block_content;
+
+        $tags = new WP_HTML_Tag_Processor($block_content);
+        if (!$tags->next_tag()) return $block_content;
+        $tags->remove_class('alignfull');
+        return $tags->get_updated_html();
+    }
+
+    add_filter('render_block', 'pds_blocks_front_alignfull', 10, 2);
+endif;
+
 //=====> Enqueue Phenix Blocks Editor Helpers <=====//
 if (!function_exists('phenix_blocks')) :
     /**

@@ -1,0 +1,178 @@
+---
+name: phenix-blocks
+description: Build WordPress pages, patterns and templates with Phenix Blocks (the phenix/* blocks) and the Phenix design system. Use it whenever you write or change block markup that uses phenix/ blocks, a Phenix theme's templates, parts or patterns, or pick Phenix utility classes, so the result opens in the editor without "invalid content" and looks right on the front end in LTR and RTL.
+---
+
+# Building with Phenix Blocks
+
+Phenix Blocks is a WordPress plugin. It provides a utility-first CSS framework (`phenix.css`), 23 blocks in the `phenix/` namespace and a front-end script (`window.Phenix`). Each block option is saved as an attribute, and a shared renderer turns attributes into Phenix classes. The plugin is the engine and the theme is the paint: the theme supplies colours, fonts and template files.
+
+This skill was built from about 900 pages and template parts on 23 sites the maintainer built with Phenix, and from the plugin's code. Every example here passes the block validator and renders on the front end.
+
+Files in this skill:
+
+- `references/attributes.md`: the attribute grammar of every block. Read it before you set an attribute you haven't used.
+- `references/classes.md`: every class Phenix CSS defines, generated from the stylesheets.
+- `references/dynamic.md`: Posts Query, Taxonomies, Users Query, Card, Dynamic Values, Theme Part and Custom Code.
+- `examples/*.json`: 14 checked sections, ordered by how often the maintainer builds each one. Start from the closest one.
+- `scripts/check.mjs`: serializes and checks block trees or markup. `scripts/build-classes.mjs` rebuilds `classes.md`.
+
+## 1. The workflow: never hand-write saved HTML
+
+Phenix layout blocks are **static**. The editor rebuilds each block's HTML from its attributes and compares it with the saved HTML. A single difference, such as a class in another order or a missing space, makes the editor show "This block contains unexpected or invalid content". So write attributes and let the blocks' own `save()` write the HTML.
+
+1. **Plan the page as sections.** Each section is one `phenix/container`. Pick the closest file in `examples/`.
+2. **Write a block tree as JSON.** Use the same shape the examples use: `{ "name", "attributes", "innerBlocks" }`. A file can hold one block or a list.
+3. **Check it** from the plugin folder. Start the test site once with `npm run test:server` (WordPress Playground on port 9400), then run:
+   ```
+   node skills/phenix-blocks/scripts/check.mjs my-page.json --out build/
+   ```
+   The script serializes the tree with the real `save()` (`npm run blocks:serialize`), parses it again in the editor, and reports four kinds of problem: invalid blocks, attributes the block doesn't have, classes no Phenix stylesheet defines, and Font Awesome icons missing from the free fonts. Add `--css path/to/theme.css` when the theme defines classes you use. Fix every problem it reports.
+4. **Use the markup** it wrote to `build/my-page.html`: post content, a block theme's `templates/` and `parts/`, or a pattern file.
+5. **Look at it on the front end**, in LTR and in RTL (an Arabic site, or `dir="rtl"`), at mobile and desktop widths. Phenix entrance animations start when an element scrolls into view, so scroll the page before a full-page screenshot.
+
+To check markup that already exists (a theme's `parts/header.html`, for example), pass the `.html` file to `check.mjs`. With no test site, `npm run blocks:validate -- file.html --offline` checks the attributes only, not the HTML.
+
+Dynamic blocks (Posts Query, Taxonomies, Dynamic Menu, Page Head, Breadcrumb, Theme Part, Custom Code, Card) render in PHP on each request. Their saved content is the block comment plus inner blocks, so the serializer handles them too.
+
+## 2. How a page is built
+
+```
+phenix/container    one per section: background, padding, max width
+└── phenix/row      12-column flex grid, or a slider
+    └── phenix/column   width per screen
+        └── phenix/group    flex box or a card: icon + text, buttons, card content
+            └── phenix/text, phenix/button, phenix/icon-element, phenix/media-element …
+```
+
+On the maintainer's sites, 222 sections on 22 of 23 sites are this exact shape (Container > Row > two Columns). The next most common are a section head (a Group with two Texts) followed by a Posts Query or a Row of cards.
+
+### Container
+
+- `size`: `container` (1200px), `container-xl` (1400px on wide screens; the maintainer's default, 878 of 1118 uses), `container-md`, `container-sm`, `container-fluid` (full width). An empty size means no width limit.
+- `isSection: true` writes two elements. The outer element takes the section's background, padding and borders across the whole width; an inner `<div>` takes the size and the layout classes. Use it for every page section.
+- `align: "full"` (as every section on the maintainer's sites does) lets the section span the editor canvas. The plugin removes `alignfull` from every Phenix block on the front end (`pds_blocks_front_alignfull()`), so a Phenix section takes its width from the Container, not from the theme's alignment rules.
+- `tagName`: `div` (default), `section`, `header`, `footer`, `main`, `aside`, `article`.
+- `isFlexbox: true` makes the inner element a flex box, so `flexbox.align` places the content (a header row: logo, menu, buttons).
+
+**Full width in a theme.** A Phenix section is full width because its parent doesn't limit it. That holds in Phenix themes: the optimizer option **Remove Core Layout Styles** (on by default) stops WordPress from adding its constrained-layout CSS. A theme that keeps the core layouts with `add_theme_support('pds-core-layout')` (Phenix Starter does) limits every child of a constrained Group or Post Content to the content width. In such a theme, put Phenix sections where the layout is `default`, not `constrained`. Don't add CSS that strips `alignfull` or widens blocks to fight this.
+
+### Row and Column
+
+- A Row is `row`: flex, wrapping, with a 30px gutter by default. Gaps: `flexbox.gpx` / `flexbox.gpy` (0–70; `gpy: 30` is the maintainer's default between wrapped rows).
+- **Column widths:** `size` is the mobile width, `responsive.size-sm|md|lg|xl` the width from that screen up. Values: `"1"`–`"12"` (twelfths, `col-6`), `"0"` (as wide as its content, `col-auto`; the default), `"13"` (fill the remaining space, `col`). Typical: `"size": "12", "responsive": {"size-lg": "6"}`.
+- **Equal columns:** `flexbox.equals: "on"` with `flexbox.cols`, `cols-md`, `cols-lg`, `cols-xl` (`row-cols-*`). The columns then need no size. Use it for card grids.
+- **Slider:** `flexbox.slider: true` with `flexbox.cols*` as slides per view, and `slider.*` for the carousel (`type`: `slide`, `loop`, `fade`; `speed`, `duration`, `controls`, `pagination`, `autoplay`). Each Column is a slide. See `examples/09-testimonials-slider.json`.
+- `flexbox.align`: one string of classes, such as `"align-center-y align-between"`. Per screen: `flexbox.align-md: "align-md-start-x"`.
+
+### Group
+
+A plain wrapper, or a flex box with `isFlexbox: true` and `flexbox.*`. Use it for cards, button rows, icon + text pairs and section heads. It becomes a link with `style.isLink: true` and `style.url`.
+
+### Breakpoints and the spacing scale
+
+| Screen | Key | From |
+|---|---|---|
+| Mobile | (none) | 0 |
+| Small | `sm` | 500px |
+| Tablet | `md` | 768px |
+| Desktop | `lg` | 1200px |
+| Wide | `xl` | 1400px |
+
+Write the mobile value first, then larger screens only where they change. Padding, margin and gaps have classes for 0–100 in steps of 5. Another value (`pdt: 17`, `mt-md: -50`) still works: the spacing collector prints its CSS on the front end. Prefer the scale.
+
+## 3. Attributes become classes
+
+Most attributes are objects: `style`, `typography`, `flexbox`, `responsive`, `slider` and `setting`. For each sub-key the renderer writes a class, a `data-*` attribute or an inline style. **For most sub-keys the value is written as a class name as it is.** This has three consequences:
+
+- A value must be a real class: `"typography": {"size": "fs-18"}`, not `18`. Check `references/classes.md`.
+- A sub-key the renderer doesn't know still writes its value as a class: `"style": {"pdy": 20}` writes the class `20`. Use only the keys in `references/attributes.md`.
+- A colour is either a Phenix class (`bg-primary`, `color-white`) or a CSS value (`var(--wp--preset--color--primary)`), which becomes an inline style.
+
+The sub-keys used most, with the values the maintainer uses most:
+
+| Attribute | Example | Writes |
+|---|---|---|
+| `style.pdt`, `pdb`, `pds`, `pde` (+ `-md`, `-lg`, `-xl`) | `"pdt": 50, "pdt-md": 100` | `pdt-50 pdt-md-100` |
+| `style.mt`, `mb`, `ms`, `me` (+ breakpoints) | `"mb": 20` | `mb-20` |
+| `style.background` | `{"type": "color", "value": "bg-white"}` | `bg-white` |
+| | `{"type": "gradient", "rotate": "bg-grade-45", "value": "bg-grade-primary-secondary"}` | both classes |
+| | `{"type": "image", "value": "https://…"}` | `px-media` + `data-src` (lazy) |
+| `style.radius` | `"radius-lg"` | `radius-lg` |
+| `style.support` | `["enable-padding", "enable-margin"]` | nothing: it only opens editor panels, except `enable-border`, which adds `border-reset` |
+| `style.animation` | `{"name": "fadeInUp", "delay": "300"}` | `data-animation` (on scroll) |
+| `typography.size` (+ `size-md` …) | `"fs-16"`, `"display-h5"`, `"size-lg": "display-lg-h4"` | the class |
+| `typography.weight`, `color`, `align`, `lineheight` | `"weight-bold"`, `"color-primary"`, `"tx-align-center"` | the class |
+| `flexbox.align`, `gpx`, `gpy` | `"align-center-y align-between"`, `30` | the classes |
+| `responsive.size-md` (Column) | `"6"` | `col-md-6` |
+
+Set `style.support` to the panels you use, as the editor does (`enable-padding`, `enable-margin`, `enable-radius`, `enable-border`, `enable-position`, `enable-animations`, `enable-display`, `enable-effects`, `enable-marquee`). It keeps the block editable in the same panels later.
+
+`className` adds classes as they are. Use it for classes that no attribute writes (`mgx-auto`, `overflow-hidden`, component hooks such as `px-accordion`), and for the theme's own classes.
+
+## 4. Design tokens
+
+- **Colours** come from the theme. Phenix reads the `theme.json` colour presets `primary`, `primary-hvr`, `primary-dark`, `primary-txt`, `primary-offwhite`, the same five for `secondary`, and `background`, `text`, `info`, `gray`, `dark`, `links`, `success`, `danger`, `warning`, `disable` (`src/sass/integration/_wp-themes.scss`). Use the classes built on them: `color-primary`, `bg-primary`, `bg-primary-dark`, `bg-offwhite-primary`, `bg-grade-primary`. Don't hard-code hex values in blocks: a theme change would miss them.
+- **Surfaces:** `bg-white`, `bg-component-lvl-1|2|3` (light greys that follow the theme), `bg-dark`, `bg-alpha-05` … `bg-alpha-75` (dark transparent layers).
+- **Type scale:** `fs-10` … `fs-30` for body text and small headings, `h1`–`h6` and `display-h1`–`display-h6` for large titles. Weights `weight-light` … `weight-black`. Fonts `primary-font`, `secondary-font`, `style-font`.
+- **Radius:** `radius-sm`, `radius-md`, `radius-lg`, `radius-xl`, `radius-xxl`, `radius-circle`, `radius-height` (a pill on buttons, which set `--height`). Shadows `bx-shadow-dp-1` … `dp-5`, `bx-shadow-gls-dp-*`.
+- **Icons:** Font Awesome classes. New sites load **Font Awesome 6 Free** (the free set only, even when a Pro option was saved). In the free fonts `far` (regular) has about 200 icons and `fas` (solid) has all of them, so `far fa-phone` shows an empty box. Use `fas` unless the name is in `assets/json/fa6-regular.json`; `check.mjs` reports these.
+
+The maintainer's usual choices, as defaults when a design doesn't say otherwise:
+
+- Section: `container-xl`, `pdt`/`pdb` 50 on mobile and 100 from `md`.
+- Section head: centred Group, `mb: 50`; a small uppercase line (`fs-14`, `weight-bold`, `color-primary`, `tx-uppercase`) over an `h2` (`fs-24`, `size-lg: display-lg-h5`, `weight-bold`).
+- Cards: `bg-white`, `radius-lg` or `radius-xl`, padding 20–30, a 1px `border-alpha-10` border or `bx-shadow-dp-1`, `height_size: h-100` so the cards in a row are the same height.
+- Text: `mb` 10–30 between blocks; `fs-14`–`fs-16` for body text; `lineheight-150` for paragraphs.
+- Buttons: `size: small` or `normal`, `radius-md` or `radius-sm`, colour from `style.background` (`bg-primary` gives `btn primary`).
+- Animations: `fadeInUp` on text, `fadeInStart` / `fadeInEnd` on side content.
+
+## 5. RTL
+
+Phenix builds the same classes twice; on an RTL site the plugin loads `phenix-rtl.css` instead of `phenix.css`. Markup does not change between languages. To make that work:
+
+- Use start/end, never left/right: `ms`/`me`, `pds`/`pde`, `tx-align-start`/`tx-align-end`, `pos-start`/`pos-end`, `radius-top-start`, animations `fadeInStart`/`fadeInEnd` (the script picks Left or Right from the page direction).
+- `tx-align-left`, `tx-align-right` and `fadeInLeft`/`fadeInRight` stay physical. Use them only when the side must not flip.
+- Phone numbers, code and Latin brand names in Arabic text: `typography.tx-direction: "ltr"` on that block.
+- Directional icons don't flip by themselves: an arrow that means "next" is `fa-arrow-left` on an Arabic page.
+- Arabic needs more line height: `lineheight-150` to `lineheight-170` for paragraphs.
+
+See `examples/14-arabic-split.json`.
+
+## 6. Dynamic data
+
+- **Posts Query** (`phenix/query`) > Row > **Card** > Column > Group > blocks. The Card repeats for each post. Bind its blocks to the post with `metadata.bindings` and the `phenix/data` source: `{"content": {"source": "phenix/data", "args": {"key": "title"}}}`. Or set the query's `template_part` to a theme card (`cards/blog`) and leave the Card empty.
+- **Taxonomies** (`phenix/taxonomies`) and **Users Query** (`phenix/users-query`) work the same way, for terms and users.
+- **Dynamic Values** also work outside a query: a Text bound to `page_title` in a template shows the title of the page being viewed.
+- **Theme Part** (`phenix/theme-part`, `part_name`) prints a PHP file from the theme's `template-parts/`.
+
+Fields, query keys and the rules are in `references/dynamic.md`. See `examples/02-heading-posts-grid.json` and `examples/12-taxonomies-grid.json`.
+
+## 7. Interactive parts
+
+All of these use the Phenix front-end script. Keep using it; don't add another library or the Interactivity API for these.
+
+| Part | How |
+|---|---|
+| Popup | `phenix/popup` with an `id`; a Button with `data_modal` set to that id opens it; a Button with the class `modal-close` inside closes it. `examples/11-popup-form.json` |
+| Mobile menu | `phenix/navigation` with `menu_id` (a menu location) and `responsive: true`, and a Button with `data_id` set to the same `menu_id`. `examples/06-header.json` |
+| Accordion | a Group with the class `px-accordion`; in each item a Text with `accordion-btn` and a Group with `accordion-content hidden`. `examples/10-faq-accordion.json` |
+| Slider | a Row with `flexbox.slider: true`. `examples/09-testimonials-slider.json` |
+| Counter | `typography.animated-num: "px-counter"` on a Text whose content is a number; a suffix such as `+` or `%` is kept. `examples/08-stats-counters.json` |
+| Lightbox | a Button with `isLink`, `isLightBox: true`, `lightbox_type` (`image`, `video`, `embed`) and `url` |
+| Tabs | classes on Groups and Texts: `px-tabs` > `tabs-navigation` (items with `data-tab`, written with the block's `htmlAttributes` list: `[{"name": "data-tab", "value": "tab-1"}]`) and `tab-panel` elements with matching ids. See `docs/design-system/js-components/tabs-panels.md` |
+
+## 8. Mistakes to avoid
+
+These came up while building and checking this skill. `check.mjs` catches the first five.
+
+1. **Writing the HTML by hand, or copying it from an old page.** Old pages were saved by older renderers (they have classes such as `dimensions-75` that today's renderer no longer writes). Copy the block comment's attributes, then serialize.
+2. **Classes that don't exist.** `mx-auto` is not Phenix; centring a block is `mgx-auto`. `bgs-cover` doesn't exist; an image background already covers. `className` and attribute values are written as they are, so a typo is silent. Values are whole class names: `weight-bold`, `display-h3`, not `bold` or `h3`.
+3. **Unknown sub-keys.** `"style": {"pdy": 20}` writes a class named `20`. Use `pdt` and `pdb`. Spacing keys sit directly in `style` (`"style": {"pdt": 50, "mb": 30}`), not in a nested object.
+4. **Attributes the block doesn't have.** `flexbox` on a Breadcrumb is saved and ignored.
+5. **`far` icons that the free font lacks** (`far fa-phone`, `far fa-bars`, `far fa-arrow-right`): they show an empty box.
+6. **A Media Element ratio inside a flex row** is measured against the row, so a small "1x1" avatar becomes a tall oval. For a small round image use an Icon Element with `type: "custom"`, `style.icon` set to the image URL, and `style.dimensions`.
+7. **Fighting `alignfull`.** Don't add CSS or scripts that remove it or widen blocks; see "Full width in a theme" above.
+8. **Replacing Phenix parts.** Menus, popups, sliders, accordions and animations run on the Phenix script. Don't switch them to core blocks, another library or the Interactivity API.
+9. **Hard-coded colours, left/right classes and px values** where a token, a start/end class or the spacing scale exists.
+10. **A Posts Query without a Card.** Since 2.0 the query renders its inner blocks: Row > Card > (Column > …). A query with no inner blocks falls back to the old PHP render.

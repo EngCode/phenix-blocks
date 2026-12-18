@@ -1,0 +1,35 @@
+{
+  "name": "phenix/container",
+  "attributes": {
+    "metadata": {"name": "Testimonials slider"},
+    "size": "container-xl", "isSection": true, "align": "full",
+    "style": {"support": ["enable-padding"], "pdt": 50, "pdb": 50, "pdt-md": 100, "pdb-md": 100}
+  },
+  "innerBlocks": [
+    {"name": "phenix/text", "attributes": {"type": "headline", "tagName": "h2", "content": "What clients say", "typography": {"size": "fs-24", "size-lg": "display-lg-h5", "weight": "weight-bold", "align": "tx-align-center"}, "style": {"support": ["enable-margin"], "mb": 40}}},
+    {
+      "name": "phenix/row",
+      "attributes": {"flexbox": {"slider": true, "cols": "1", "cols-md": "2", "cols-lg": "3"}, "slider": {"type": "loop", "speed": "1000", "duration": "6000", "pagination": true}},
+      "innerBlocks": [
+        {"name": "phenix/column", "attributes": {}, "innerBlocks": [
+          {"name": "phenix/group", "attributes": {"style": {"support": ["enable-padding", "enable-radius"], "pdt": 30, "pdb": 30, "pds": 25, "pde": 25, "radius": "radius-lg", "background": {"type": "color", "value": "bg-component-lvl-2"}, "height_size": "h-100"}}, "innerBlocks": [
+            {"name": "phenix/text", "attributes": {"content": "A quote from the client about the result, in their own words.", "typography": {"size": "fs-16", "lineheight": "lineheight-150"}, "style": {"support": ["enable-margin"], "mb": 20}}},
+            {"name": "phenix/group", "attributes": {"isFlexbox": true, "flexbox": {"align": "align-center-y", "gpx": 15, "nowrap": "flow-nowrap"}}, "innerBlocks": [
+              {"name": "phenix/icon-element", "attributes": {"type": "custom", "style": {"icon": "https://placehold.co/96x96.webp", "dimensions": "50", "support": ["enable-radius"], "radius": "radius-circle", "other-effects": ["flex-shrink-off"]}, "className": "overflow-hidden"}},
+              {"name": "phenix/group", "attributes": {}, "innerBlocks": [
+                {"name": "phenix/text", "attributes": {"type": "headline", "tagName": "h3", "content": "Client name", "typography": {"size": "fs-16", "weight": "weight-bold"}, "style": {"support": ["enable-margin"], "mb": 0}}},
+                {"name": "phenix/text", "attributes": {"content": "Role, Company", "typography": {"size": "fs-13", "color": "color-gray"}, "style": {"support": ["enable-margin"], "mb": 0}}}
+              ]}
+            ]}
+          ]}
+        ]},
+        {"name": "phenix/column", "attributes": {}, "innerBlocks": [
+          {"name": "phenix/group", "attributes": {"style": {"support": ["enable-padding", "enable-radius"], "pdt": 30, "pdb": 30, "pds": 25, "pde": 25, "radius": "radius-lg", "background": {"type": "color", "value": "bg-component-lvl-2"}, "height_size": "h-100"}}, "innerBlocks": [
+            {"name": "phenix/text", "attributes": {"content": "A second quote, short and specific about what changed.", "typography": {"size": "fs-16", "lineheight": "lineheight-150"}, "style": {"support": ["enable-margin"], "mb": 20}}},
+            {"name": "phenix/text", "attributes": {"type": "headline", "tagName": "h3", "content": "Client name", "typography": {"size": "fs-16", "weight": "weight-bold"}, "style": {"support": ["enable-margin"], "mb": 0}}}
+          ]}
+        ]}
+      ]
+    }
+  ]
+}

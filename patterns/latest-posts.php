@@ -35,8 +35,8 @@ echo pds_blocks_pattern_markup(<<<'PDS_PATTERN'
 <div class="wp-block-phenix-media-element ratio-16x9 ratio-16x9 radius-md mb-20  px-media" style="background-image:https://placehold.co/1024x768.webp" data-type="image" data-src="https://placehold.co/1024x768.webp"><img src="https://placehold.co/1024x768.webp" class="px-media-img" alt=""/></div>
 <!-- /wp:phenix/media-element -->
 
-<!-- wp:phenix/text {"metadata":{"bindings":{"content":{"source":"phenix/data","args":{"key":"date"}}}},"content":"Post date","typography":{"size":"fs-13","color":"color-gray"},"style":{"support":["enable-margin"],"mb":5,"hasIcon":true,"icon":"far fa-calendar"}} -->
-<p class="wp-block-phenix-text paragraph fs-13 color-gray mb-5 tx-icon far fa-calendar">Post date</p>
+<!-- wp:phenix/text {"metadata":{"bindings":{"content":{"source":"phenix/data","args":{"key":"date"}}}},"content":"Post date","typography":{"size":"fs-13","color":"color-gray"},"style":{"support":["enable-margin"],"mb":5,"hasIcon":true,"icon":"fas fa-calendar"}} -->
+<p class="wp-block-phenix-text paragraph fs-13 color-gray mb-5 tx-icon fas fa-calendar">Post date</p>
 <!-- /wp:phenix/text -->
 
 <!-- wp:phenix/text {"metadata":{"bindings":{"content":{"source":"phenix/data","args":{"key":"title"}}}},"type":"headline","tagName":"h3","content":"Post title","typography":{"size":"fs-18","weight":"weight-bold","lineheight":"lineheight-130"},"style":{"support":["enable-margin"],"mb":10}} -->

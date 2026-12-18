@@ -1,22 +1,151 @@
 {
   "name": "phenix/container",
   "attributes": {
-    "metadata": {"name": "Hero: image background"},
-    "size": "container", "isSection": true, "align": "full", "isFlexbox": true,
-    "flexbox": {"align": "align-center-y align-center-x"},
-    "typography": {"align": "tx-align-center", "color": "color-white"},
-    "style": {"support": ["enable-padding"], "pdt": 100, "pdb": 100, "min_height_size": "h-min-75vh", "background": {"type": "image", "value": "https://placehold.co/1920x1080.webp"}, "bg-position": "bgp-cc", "overly": "overlay-dark"}
+    "metadata": {
+      "name": "Hero: image background"
+    },
+    "size": "container",
+    "isSection": true,
+    "align": "full",
+    "isFlexbox": true,
+    "flexbox": {
+      "align": "align-center-y align-center-x"
+    },
+    "typography": {
+      "align": "tx-align-center",
+      "color": "color-white"
+    },
+    "style": {
+      "support": [
+        "enable-padding"
+      ],
+      "pdt": 100,
+      "pdb": 100,
+      "min_height_size": "h-min-75vh",
+      "background": {
+        "type": "image",
+        "value": "https://placehold.co/1920x1080.webp"
+      },
+      "bg-position": "bgp-cc",
+      "overly": "overlay-dark"
+    }
   },
-  "innerBlocks": [{
-    "name": "phenix/group",
-    "attributes": {"style": {"max_size": "w-max-768", "support": ["enable-animations"], "animation": {"group": true}}, "className": "mgx-auto"},
-    "innerBlocks": [
-      {"name": "phenix/text", "attributes": {"type": "headline", "tagName": "h1", "content": "A clear promise in one line", "typography": {"size": "fs-30", "size-md": "display-md-h3", "size-lg": "display-lg-h2", "weight": "weight-bold", "lineheight": "lineheight-120"}, "style": {"support": ["enable-margin", "enable-animations"], "mb": 20, "animation": {"name": "fadeInUp"}}}},
-      {"name": "phenix/text", "attributes": {"content": "Who it is for and what they get, in a sentence or two.", "typography": {"size": "fs-17", "size-lg": "fs-lg-19"}, "style": {"support": ["enable-margin", "enable-animations"], "mb": 30, "animation": {"name": "fadeInUp"}}}},
-      {"name": "phenix/group", "attributes": {"isFlexbox": true, "flexbox": {"align": "align-center-x", "gpx": 15, "gpy": 15}}, "innerBlocks": [
-        {"name": "phenix/button", "attributes": {"label": "Get a quote", "isLink": true, "url": "/contact/", "style": {"background": {"type": "color", "value": "bg-primary"}, "support": ["enable-radius"], "radius": "radius-md"}}},
-        {"name": "phenix/button", "attributes": {"label": "Watch the video", "type": "btn btn-icon", "icon": "fas fa-play", "isLink": true, "isLightBox": true, "lightbox_type": "embed", "url": "https://www.youtube.com/watch?v=VIDEO_ID", "style": {"background": {"type": "color", "value": "bg-white"}, "support": ["enable-radius"], "radius": "radius-md"}}}
-      ]}
-    ]
-  }]
+  "innerBlocks": [
+    {
+      "name": "phenix/group",
+      "attributes": {
+        "style": {
+          "max_size": "w-max-768",
+          "support": [
+            "enable-animations"
+          ],
+          "animation": {
+            "group": true
+          }
+        },
+        "className": "mgx-auto"
+      },
+      "innerBlocks": [
+        {
+          "name": "phenix/text",
+          "attributes": {
+            "type": "headline",
+            "tagName": "h1",
+            "content": "A clear promise in one line",
+            "typography": {
+              "size": "fs-30",
+              "size-md": "display-md-h3",
+              "size-lg": "display-lg-h2",
+              "weight": "weight-bold",
+              "lineheight": "lineheight-120"
+            },
+            "style": {
+              "support": [
+                "enable-margin",
+                "enable-animations"
+              ],
+              "mb": 20,
+              "animation": {
+                "name": "fadeInUp"
+              }
+            }
+          }
+        },
+        {
+          "name": "phenix/text",
+          "attributes": {
+            "content": "Who it is for and what they get, in a sentence or two.",
+            "typography": {
+              "size": "fs-17",
+              "size-lg": "fs-lg-19"
+            },
+            "style": {
+              "support": [
+                "enable-margin",
+                "enable-animations"
+              ],
+              "mb": 30,
+              "animation": {
+                "name": "fadeInUp"
+              }
+            }
+          }
+        },
+        {
+          "name": "phenix/group",
+          "attributes": {
+            "isFlexbox": true,
+            "flexbox": {
+              "align": "align-center-x"
+            }
+          },
+          "innerBlocks": [
+            {
+              "name": "phenix/button",
+              "attributes": {
+                "label": "Get a quote",
+                "isLink": true,
+                "url": "/contact/",
+                "style": {
+                  "background": {
+                    "type": "color",
+                    "value": "bg-primary"
+                  },
+                  "support": [
+                    "enable-radius",
+                    "enable-margin"
+                  ],
+                  "radius": "radius-md",
+                  "me": 15,
+                  "mb": 15
+                }
+              }
+            },
+            {
+              "name": "phenix/button",
+              "attributes": {
+                "label": "Watch the video",
+                "type": "btn btn-icon",
+                "icon": "fas fa-play",
+                "isLink": true,
+                "isLightBox": true,
+                "lightbox_type": "embed",
+                "url": "https://www.youtube.com/watch?v=VIDEO_ID",
+                "style": {
+                  "background": {
+                    "type": "color",
+                    "value": "bg-white"
+                  },
+                  "support": [
+                    "enable-radius"
+                  ],
+                  "radius": "radius-md"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

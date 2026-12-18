@@ -324,7 +324,7 @@ Every named PHP function and class method of the plugin, read from the source by
 | Function | Description |
 |---|---|
 | `pds_breadcrumb_items()` | The breadcrumb items, from the home page to the page being viewed. Page Head and the Breadcrumb block print them. |
-| `pds_breadcrumb_list_items($items, $home_icon = 'far fa-home tx-icon', $hide_home = false, $hide_current = false)` | The items as &lt;li&gt; elements. $home_icon is the class list of the home item (empty for none). |
+| `pds_breadcrumb_list_items($items, $home_icon = 'fas fa-home tx-icon', $hide_home = false, $hide_current = false)` | The items as &lt;li&gt; elements. $home_icon is the class list of the home item (empty for none). |
 | `pds_breadcrumb_render($block_attributes, $content)` | Breadcrumb block: a &lt;nav&gt; with the items. In the editor (a REST request) sample items stand in for the page's. |
 
 ### `src/blocks/card/index.php`

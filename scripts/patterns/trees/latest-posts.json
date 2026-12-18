@@ -181,7 +181,7 @@
                ],
                "mb": 5,
                "hasIcon": true,
-               "icon": "far fa-calendar"
+               "icon": "fas fa-calendar"
               },
               "metadata": {
                "bindings": {

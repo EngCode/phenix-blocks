@@ -1,17 +1,118 @@
 {
   "name": "phenix/container",
   "attributes": {
-    "metadata": {"name": "Header"},
-    "tagName": "header", "size": "container-xl", "isSection": true, "align": "full", "isFlexbox": true,
-    "flexbox": {"align": "align-between align-center-y"},
-    "style": {"support": ["enable-padding", "enable-position"], "pdt": 15, "pdb": 15, "background": {"type": "color", "value": "bg-white"}, "z-index": "z-index-header", "position": "sticky-absolute"}
+    "metadata": {
+      "name": "Header"
+    },
+    "tagName": "header",
+    "size": "container-xl",
+    "isSection": true,
+    "align": "full",
+    "isFlexbox": true,
+    "flexbox": {
+      "align": "align-between align-center-y"
+    },
+    "style": {
+      "support": [
+        "enable-padding",
+        "enable-position"
+      ],
+      "pdt": 15,
+      "pdb": 15,
+      "background": {
+        "type": "color",
+        "value": "bg-white"
+      },
+      "z-index": "z-index-header",
+      "position": "sticky-absolute"
+    }
   },
   "innerBlocks": [
-    {"name": "phenix/logo", "attributes": {"site_title": "Site name", "size": "42", "site_link": "/"}},
-    {"name": "phenix/navigation", "attributes": {"menu_id": "main-menu", "responsive": true, "mobile_mode": "custom", "effect": "fade", "direction": "flexbox", "hover": true, "typography": {"size": "fs-15", "weight": "weight-medium"}, "style": {"padding": 15}}},
-    {"name": "phenix/group", "attributes": {"isFlexbox": true, "flexbox": {"align": "align-center-y", "gpx": 10}}, "innerBlocks": [
-      {"name": "phenix/button", "attributes": {"label": "Menu", "type": "btn square", "icon": "fas fa-bars", "size": "small", "data_id": "main-menu", "style": {"background": {"type": "color", "value": "bg-primary"}, "support": ["enable-radius", "enable-display"], "radius": "radius-sm", "display": ["hidden-lg-up"]}}},
-      {"name": "phenix/button", "attributes": {"label": "Get a quote", "isLink": true, "url": "/contact/", "size": "small", "style": {"background": {"type": "color", "value": "bg-primary"}, "support": ["enable-radius", "enable-display"], "radius": "radius-sm", "display": ["hidden-md-down"]}}}
-    ]}
+    {
+      "name": "phenix/logo",
+      "attributes": {
+        "site_title": "Site name",
+        "size": "42",
+        "site_link": "/"
+      }
+    },
+    {
+      "name": "phenix/navigation",
+      "attributes": {
+        "menu_id": "main-menu",
+        "responsive": true,
+        "mobile_mode": "custom",
+        "effect": "fade",
+        "direction": "flexbox",
+        "hover": true,
+        "typography": {
+          "size": "fs-15",
+          "weight": "weight-medium"
+        },
+        "style": {
+          "padding": 15
+        }
+      }
+    },
+    {
+      "name": "phenix/group",
+      "attributes": {
+        "isFlexbox": true,
+        "flexbox": {
+          "align": "align-center-y"
+        }
+      },
+      "innerBlocks": [
+        {
+          "name": "phenix/button",
+          "attributes": {
+            "label": "Menu",
+            "type": "btn square",
+            "icon": "fas fa-bars",
+            "size": "small",
+            "data_id": "main-menu",
+            "style": {
+              "background": {
+                "type": "color",
+                "value": "bg-primary"
+              },
+              "support": [
+                "enable-radius",
+                "enable-display",
+                "enable-margin"
+              ],
+              "radius": "radius-sm",
+              "display": [
+                "hidden-lg-up"
+              ],
+              "me": 10
+            }
+          }
+        },
+        {
+          "name": "phenix/button",
+          "attributes": {
+            "label": "Get a quote",
+            "isLink": true,
+            "url": "/contact/",
+            "size": "small",
+            "style": {
+              "background": {
+                "type": "color",
+                "value": "bg-primary"
+              },
+              "support": [
+                "enable-radius",
+                "enable-display"
+              ],
+              "radius": "radius-sm",
+              "display": [
+                "hidden-md-down"
+              ]
+            }
+          }
+        }
+      ]
+    }
   ]
 }

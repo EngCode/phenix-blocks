@@ -1,19 +1,123 @@
 {
   "name": "phenix/container",
   "attributes": {
-    "metadata": {"name": "Call to action band"},
-    "size": "container-xl", "isSection": true, "align": "full",
-    "style": {"support": ["enable-padding"], "pdt": 50, "pdb": 50}
+    "metadata": {
+      "name": "Call to action band"
+    },
+    "size": "container-xl",
+    "isSection": true,
+    "align": "full",
+    "style": {
+      "support": [
+        "enable-padding"
+      ],
+      "pdt": 50,
+      "pdb": 50
+    }
   },
-  "innerBlocks": [{
-    "name": "phenix/group",
-    "attributes": {"isFlexbox": true, "flexbox": {"align": "align-center-y align-between", "gpy": 20, "gpx": 30}, "typography": {"color": "color-white"}, "style": {"support": ["enable-padding", "enable-radius"], "pdt": 40, "pdb": 40, "pds": 30, "pde": 30, "pds-md": 50, "pde-md": 50, "radius": "radius-xl", "background": {"type": "gradient", "rotate": "bg-grade-45", "value": "bg-grade-primary-secondary"}}},
-    "innerBlocks": [
-      {"name": "phenix/group", "attributes": {}, "innerBlocks": [
-        {"name": "phenix/text", "attributes": {"type": "headline", "tagName": "h2", "content": "Ready to start?", "typography": {"size": "fs-24", "size-lg": "display-lg-h5", "weight": "weight-bold"}, "style": {"support": ["enable-margin"], "mb": 10}}},
-        {"name": "phenix/text", "attributes": {"content": "Tell us about the project and we reply within one working day.", "typography": {"size": "fs-16"}, "style": {"support": ["enable-margin"], "mb": 0}}}
-      ]},
-      {"name": "phenix/button", "attributes": {"label": "Contact us", "isLink": true, "url": "/contact/", "size": "large", "style": {"background": {"type": "color", "value": "bg-white"}, "support": ["enable-radius"], "radius": "radius-md"}, "typography": {"color": "color-primary", "weight": "weight-bold"}}}
-    ]
-  }]
+  "innerBlocks": [
+    {
+      "name": "phenix/group",
+      "attributes": {
+        "isFlexbox": true,
+        "flexbox": {
+          "align": "align-center-y align-between"
+        },
+        "typography": {
+          "color": "color-white"
+        },
+        "style": {
+          "support": [
+            "enable-padding",
+            "enable-radius"
+          ],
+          "pdt": 40,
+          "pdb": 40,
+          "pds": 30,
+          "pde": 30,
+          "pds-md": 50,
+          "pde-md": 50,
+          "radius": "radius-xl",
+          "background": {
+            "type": "gradient",
+            "rotate": "bg-grade-45",
+            "value": "bg-grade-primary-secondary"
+          }
+        }
+      },
+      "innerBlocks": [
+        {
+          "name": "phenix/group",
+          "attributes": {
+            "style": {
+              "me": 30,
+              "mb": 20,
+              "support": [
+                "enable-margin"
+              ]
+            }
+          },
+          "innerBlocks": [
+            {
+              "name": "phenix/text",
+              "attributes": {
+                "type": "headline",
+                "tagName": "h2",
+                "content": "Ready to start?",
+                "typography": {
+                  "size": "fs-24",
+                  "size-lg": "display-lg-h5",
+                  "weight": "weight-bold"
+                },
+                "style": {
+                  "support": [
+                    "enable-margin"
+                  ],
+                  "mb": 10
+                }
+              }
+            },
+            {
+              "name": "phenix/text",
+              "attributes": {
+                "content": "Tell us about the project and we reply within one working day.",
+                "typography": {
+                  "size": "fs-16"
+                },
+                "style": {
+                  "support": [
+                    "enable-margin"
+                  ],
+                  "mb": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "phenix/button",
+          "attributes": {
+            "label": "Contact us",
+            "isLink": true,
+            "url": "/contact/",
+            "size": "large",
+            "style": {
+              "background": {
+                "type": "color",
+                "value": "bg-white"
+              },
+              "support": [
+                "enable-radius"
+              ],
+              "radius": "radius-md"
+            },
+            "typography": {
+              "color": "color-primary",
+              "weight": "weight-bold"
+            }
+          }
+        }
+      ]
+    }
+  ]
 }

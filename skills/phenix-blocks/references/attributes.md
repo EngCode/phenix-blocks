@@ -78,7 +78,7 @@ These objects are shared by most blocks. Screen variants add `-sm`, `-md`, `-lg`
 | Key | Value |
 |---|---|
 | `align` (+ screens) | one string of classes: `"align-center-y align-between"`; per screen `"align-md": "align-md-start-x"` |
-| `gpx`, `gpy` (+ screens) | 0–70: `gpx-20`, `gpy-30` (on the inner element) |
+| `gpx`, `gpy` (+ screens) | 0–70: `gpx-20`, `gpy-30` (on the inner element). Rows and sliders only: they space the columns or slides, and do nothing on a Group |
 | `gpy-fix` | `gpy-fix`: removes the bottom margin `gpy` leaves under the last row |
 | `equals` + `cols`, `cols-sm`, `cols-md`, `cols-lg`, `cols-xl` | `"on"` + numbers: `row-cols-3` … (equal columns) |
 | `slider` + `cols*` | `true` + slides per view: `px-slider`, `data-items`, `data-md` … |

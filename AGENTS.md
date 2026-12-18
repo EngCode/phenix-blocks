@@ -4,12 +4,12 @@
 > How the code works is in the internals pages in `wiki/` (published as the GitHub wiki). Read the page
 > for the part you are about to change. The detailed style guide is `info-private/SKILL.md` (private).
 
-- **Last updated:** 2026-12-17
+- **Last updated:** 2026-12-18
 - **Axiom project:** Phenix Blocks (`PB`)
 - **Branches:**
   - `v2.0.0-alpha` is the v2 line (current version 2.0.0-alpha.2).
   - `main` is kept equal to it until 2.0.0 ships.
-  - `v1.x` carries every 1.x release. 1.7.0 (2026-12-17) is the v2.0.0-alpha.2 code merged into v1.x (one merge commit with v2's files), with Requires at least 6.8 / PHP 8.0, so 1.x sites get Phase 4 through the updater.
+  - `v1.x` carries every 1.x release. 1.7.0 (2026-12-17) and 1.8.0 (2026-12-18, the Data Manager release) are the v2.0.0-alpha code merged into v1.x (one merge commit each, version files and changelog kept on v1.x), with Requires at least 6.8 / PHP 8.0, so 1.x sites get v2 work through the updater.
 - **Maintainer:** Abdullah Ramadan — https://phenixthemes.com
 
 ---

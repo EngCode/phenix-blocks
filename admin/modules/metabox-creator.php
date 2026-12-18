@@ -308,6 +308,7 @@ if (!function_exists('pds_metabox_create')) :
          * @return void
         */
         function pds_metabox_save_field($meta_type, $object_id, $field) {
+            // phpcs:disable WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput -- the callers verify the group nonce and capability; values go through pds_metabox_clean_value()/pds_metabox_clean_rows(), and stay slashed because update_metadata() unslashes them
             $field = (array) $field;
             $name  = $field["name"] ?? '';
             $type  = $field["type"] ?? 'text';
@@ -330,6 +331,7 @@ if (!function_exists('pds_metabox_create')) :
                 if (isset($field["default"]) && $field["default"] !== '') update_metadata($meta_type, $object_id, $name, '');
                 else delete_metadata($meta_type, $object_id, $name);
             }
+            // phpcs:enable
         }
     endif;
 
@@ -466,7 +468,7 @@ if (!function_exists('pds_metabox_create')) :
                     if (!current_user_can('edit_post', $post_id)) return $post_id;
                     if (defined('DOING_AUTOSAVE') && DOING_AUTOSAVE) return $post_id;
                     if (!isset($_POST[$metabox_group["name"] . '_nonce'])) return $post_id;
-                    if (!wp_verify_nonce($_POST[$metabox_group["name"] . '_nonce'], basename(__FILE__))) return $post_id;
+                    if (!wp_verify_nonce(sanitize_text_field(wp_unslash($_POST[$metabox_group["name"] . '_nonce'])), basename(__FILE__))) return $post_id;
 
                     //===> Save Fields <===//
                     foreach ($metabox_group["fields"] as $field) pds_metabox_save_field('post', $post_id, $field);
@@ -500,7 +502,7 @@ if (!function_exists('pds_metabox_create')) :
                         //===> Check Points <===//
                         if (!current_user_can('edit_term', $term_id)) return $term_id;
                         if (!isset($_POST[$metabox_group["name"] . '_nonce'])) return $term_id;
-                        if (!wp_verify_nonce($_POST[$metabox_group["name"] . '_nonce'], basename(__FILE__))) return $term_id;
+                        if (!wp_verify_nonce(sanitize_text_field(wp_unslash($_POST[$metabox_group["name"] . '_nonce'])), basename(__FILE__))) return $term_id;
         
                         //===> Save Fields <===//
                         foreach ($metabox_group["fields"] as $field) pds_metabox_save_field('term', $term_id, $field);
@@ -511,7 +513,7 @@ if (!function_exists('pds_metabox_create')) :
                         //===> Check Points <===//
                         if (!current_user_can('edit_term', $term_id)) return $term_id;
                         if (!isset($_POST[$metabox_group["name"] . '_nonce'])) return $term_id;
-                        if (!wp_verify_nonce($_POST[$metabox_group["name"] . '_nonce'], basename(__FILE__))) return $term_id;
+                        if (!wp_verify_nonce(sanitize_text_field(wp_unslash($_POST[$metabox_group["name"] . '_nonce'])), basename(__FILE__))) return $term_id;
         
                         //===> Save Fields <===//
                         foreach ($metabox_group["fields"] as $field) pds_metabox_save_field('term', $term_id, $field);

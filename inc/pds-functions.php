@@ -149,7 +149,6 @@ if (!function_exists('pds_get_theme_parts')) :
 			try {
 				$path = new DirectoryIterator($path);
 			} catch (Exception $e) {
-				error_log("Error creating DirectoryIterator: " . $e->getMessage());
 				return $result;
 			}
 		}
@@ -176,8 +175,7 @@ if (!function_exists('pds_get_theme_parts')) :
 						//===> add the Files List to the Result <===//
 						$result[$name] = pds_get_theme_parts($sub_directory, $extenstion);
 					} catch (UnexpectedValueException $e) {
-						// Log error but continue execution
-						error_log("Error accessing subdirectory {$name}: " . $e->getMessage());
+						//===> Skip a folder that cannot be read <===//
 						continue;
 					}
 				}
@@ -190,7 +188,6 @@ if (!function_exists('pds_get_theme_parts')) :
 				}
 			}
 		} catch (Exception $e) {
-			error_log("Error scanning directory: " . $e->getMessage());
 			return $result;
 		}
 

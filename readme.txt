@@ -1,4 +1,4 @@
-=== Phenix Blocks ===
+=== Phenix Design System - Blocks ===
 Contributors: abdullahramadan
 Tags: blocks, design system, rtl, custom post types, utility classes
 Requires at least: 7.0
@@ -67,7 +67,7 @@ When you choose a Google font on the Design System screen (font settings, with *
 
 == Installation ==
 
-1. In WordPress, go to Plugins → Add New Plugin, search for "Phenix Blocks" and install it. Or upload the plugin folder to `/wp-content/plugins/`.
+1. In WordPress, go to Plugins → Add New Plugin, search for "Phenix Design System" and install it. Or upload the plugin folder to `/wp-content/plugins/`.
 2. Activate the plugin.
 3. Open **Design System** in the admin menu to choose fonts, icons and the features you need.
 4. Add Phenix blocks from the block inserter. They are grouped under "Phenix".

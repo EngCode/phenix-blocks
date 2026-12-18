@@ -445,7 +445,8 @@ if (!function_exists('pds_admin_style') && is_admin()) :
 
     //===> Editor shell, and the plugin's admin pages (also pages other code builds with pds_add_admin_page() under a pds-* slug) <===//
     add_action('enqueue_block_editor_assets', 'pds_admin_style');
-    if (is_admin() && isset($_GET['page']) && strpos(sanitize_key($_GET['page']), 'pds-') === 0) {
+    // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- reads the admin page slug to load assets; no action is taken
+    if (is_admin() && isset($_GET['page']) && strpos(sanitize_key(wp_unslash($_GET['page'])), 'pds-') === 0) {
         add_action('admin_enqueue_scripts', 'pds_admin_style');
     }
 endif;
@@ -484,7 +485,8 @@ if (!function_exists('pds_data_manager_embed')) :
         //===> Tell the Site Editor about saves and Escape (no form open), by postMessage to the same origin <===//
         echo "<script id=\"pds-data-manager-embed-js\">(function(){if(window.parent===window)return;var send=function(type){window.parent.postMessage({source:'pds-data-manager',type:type},window.location.origin);},original=window.fetch;window.fetch=function(url,options){if(options&&options.method&&String(options.method).toUpperCase()!=='GET')send('saved');return original.apply(this,arguments);};document.addEventListener('keydown',function(event){if(event.key==='Escape'&&!document.querySelector('.px-modal.active'))send('escape');},true);})();</script>";
     }
-    if (is_admin() && isset($_GET['page'], $_GET['pds-embed']) && sanitize_key($_GET['page']) === 'pds-data-collection') {
+    // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- reads the admin page slug to load assets; no action is taken
+    if (is_admin() && isset($_GET['page'], $_GET['pds-embed']) && sanitize_key(wp_unslash($_GET['page'])) === 'pds-data-collection') {
         add_action('admin_head', 'pds_data_manager_embed');
         add_filter('admin_body_class', function ($classes) { return $classes.' pds-embed'; });
     }
@@ -627,7 +629,8 @@ endif;
 
 //===> Loading Media Library Scripts (Phenix admin pages, post and term screens with uploaders) <===//
 add_action('admin_enqueue_scripts', function ($hook) {
-    $is_plugin_page = isset($_GET['page']) && strpos(sanitize_key($_GET['page']), 'pds-') === 0;
+    // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- reads the admin page slug to load assets; no action is taken
+    $is_plugin_page = isset($_GET['page']) && strpos(sanitize_key(wp_unslash($_GET['page'])), 'pds-') === 0;
     if ($is_plugin_page || in_array($hook, array('post.php', 'post-new.php', 'edit-tags.php', 'term.php'), true)) {
         wp_enqueue_media();
     }

@@ -14,6 +14,9 @@
  ** - Extract Posts as JSON
 */
 
+//===> Exit if accessed directly <===//
+if (!defined('ABSPATH')) exit;
+
 //====> Create Posts from a Json File <====//
 if (!function_exists('pds_import_posts')) :
     function pds_import_posts() {
@@ -36,7 +39,8 @@ if (!function_exists('pds_import_posts')) :
         }
 
         //====> Decode JSON data <====//
-        $posts_data = json_decode(stripslashes($_POST['posts_data']), true);
+        // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- JSON of posts (block markup): each field is handled below (wp_strip_all_tags title, wp_insert_post/update_post_meta sanitize the rest)
+        $posts_data = json_decode(wp_unslash($_POST['posts_data']), true);
 
         //====> Check if JSON decoding was successful <====//
         if (!$posts_data) {
@@ -49,7 +53,6 @@ if (!function_exists('pds_import_posts')) :
 
 		//====> Check the Post Data Schema <====//
 		if (empty($posts_data) || !is_array($posts_data)) {
-			error_log("posts_data is unexpectedly empty or not an array before foreach.");
 			wp_send_json_error(['message' => 'posts_data is unexpectedly empty or invalid.']);
 			return;
 		}
@@ -114,6 +117,7 @@ if (!function_exists('pds_posts_remover')) :
 		}
 
 		//====> Decode and check the request <====//
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- JSON object; its post_type is passed through sanitize_key() below
 		$response_data = isset($_POST['data']) ? json_decode(wp_unslash($_POST['data']), true) : null;
 		$post_type = is_array($response_data) && isset($response_data['post_type']) ? sanitize_key($response_data['post_type']) : '';
 		if (!$post_type || !post_type_exists($post_type)) {
@@ -169,7 +173,8 @@ if (!function_exists('pds_posts_exporter')) :
         }
 
         //====> Decode JSON data <====//
-        $response_data = json_decode(stripslashes($_POST['data']), true);
+        // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- JSON object; its post_type is passed through sanitize_key() below
+        $response_data = json_decode(wp_unslash($_POST['data']), true);
 
         //====> Check if JSON decoding was successful <====//
         if (!$response_data) {

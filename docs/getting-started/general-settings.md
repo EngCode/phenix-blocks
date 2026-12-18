@@ -7,7 +7,7 @@ source_modified: 2025-01-10
 
 # General Settings
 
-The plugin's settings are under **Design System** in the dashboard menu, in two tabs: **Design Fonts** and **Optimization**. The content tools (post types, taxonomies, meta boxes, patterns, import/export) are under **Design System → Data Manager**, described in [Editor → Data Manager](/editor/data-manager/custom-post-types).
+The plugin's settings are under **Design System** in the dashboard menu, in two tabs: **Design Fonts** and **Loading Screen**. The optimization switches, image sizes and updates have their own page, **Design System → Optimization**; each page is saved on its own. The content tools (post types, taxonomies, meta boxes, patterns, import/export) are under **Design System → Data Manager**, described in [Editor → Data Manager](/editor/data-manager/custom-post-types).
 
 ![Design System](/images/2025/01/01-png.avif)
 
@@ -24,14 +24,19 @@ The choices set the `--primary-font`, `--secondary-font`, `--style-font` and `--
 
 ![Design Fonts](/images/2025/01/design-fonts-png.avif)
 
+## Loading Screen
+
+**Enable Loading Screen**, then an image or your own code, text, size, background and a progress bar, with a live preview. See [Page Loader](/design-system/helpers/page-loader).
+
 ## Optimization
 
+The **Design System → Optimization** page has two tabs. **Optimization**:
 - **Core Optimization:** Remove jQuery, Header Optimizer, GB Blocks Optimizer (core block styles), Remove Core Layout Styles, Remove Admin Bar Top Spacing, Remove Menu IDs, Image Title, Alt and Caption from File Name, Post Title as Missing Image Alt.
 - **Plugins Optimization:** Contact Form 7, Newsletter CSS, and Enable WooCommerce with WooCommerce JS / CSS (WooCommerce options work only when WooCommerce is active).
 - **Updates:** "Include pre-releases (alpha, beta)" and **Check for updates now**. Updates come from the plugin's GitHub releases.
-- **Loading Screen:** **Enable Loading Screen**, then an image or your own code, text, size, background and a progress bar, with a live preview. See [Page Loader](/design-system/helpers/page-loader).
 - **Other Options:** post excerpt length.
-- **Image Sizes:** which sizes are generated on upload, **Generate all image sizes**, and **Keep large originals as uploaded**.
+
+**Image Sizes**: which sizes are generated on upload, **Generate all image sizes**, and **Keep large originals as uploaded**.
 
 What each switch does, its default and when to turn it off: [Optimization Settings](/editor/optimization).
 

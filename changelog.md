@@ -5,6 +5,21 @@ All notable changes to Phenix Blocks will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.8.1] — Unreleased
+
+Fixes and improvements from 2.0.0-alpha.2 (v2 commits f8cfa752, 28fc630b, 9c1f5ffc, b7610735).
+
+### Added
+- **Escape and swipe close Phenix menus and popups** (PB-112, PB-534, PB-185): Escape closes the open popup (when it has a close control) and gives the focus back to its trigger; for menus it closes the focused submenu, then an open mobile menu (focus back on the toggle button), then any open submenu. A sideways swipe closes an open Offcanvas menu panel on touch screens. Menu toggle buttons get `aria-expanded`.
+- **Posts Query Filter Bar and the Phenix Grid Filter** (PB-124): **Filter Bar → Filter by** a taxonomy prints buttons of the terms of the posts on the page above the posts; a click shows only that term's posts, without reloading. It runs on `Phenix('.px-filter').gridFilter()`, Phenix's own filter (no MixItUp, which needs a commercial licence), which also works from markup alone. Not used in slider mode.
+
+### Changed
+- **Optimization has its own page, Loading Screen its own tab**: **Design System → Optimization** holds the optimization switches, updates, excerpt length and image sizes (two tabs); **Design System** keeps Design Fonts and a new **Loading Screen** tab. Each page saves only its own options, so a save on one never clears the other's. After a save the page opens the tab you were on.
+
+### Fixed
+- **`/wp/v2/posts` and `/wp/v2/pages` REST routes**: a Data Manager item that replaces the core `post` or `page` type (the bundled Blog Posts item does) moved the route to `/wp/v2/post`, which broke apps and plugins that read posts over the REST API. Core types and taxonomies (`category`, `post_tag`) keep their core REST base unless one is set.
+- **Image size checkboxes are visible**: the Image Sizes list showed only the size names, with no box to tick.
+
 ## [1.8.0] — 2026-12-18
 
 The Data Manager release: lists with quick options and full forms for post types and taxonomies, a custom fields builder with repeaters, Theme Part options, fields in the REST API and the Data Manager in the Site Editor; plus the Block Migration screen. Requires WordPress 6.8 or later and PHP 8.0 or later.

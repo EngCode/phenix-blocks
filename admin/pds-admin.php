@@ -10,7 +10,7 @@
     //=====> Phenix Blocks Admin <=====//
     if (!function_exists('pds_admin_menu')) :
         /**
-         * Add the Design System and Data Manager admin pages, and move Comments and Core Updates in the admin menu
+         * Add the Design System, Data Manager and Optimization admin pages, and move Comments and Core Updates in the admin menu
          * @since Phenix Blocks 1.0
          * @return void
         */
@@ -34,6 +34,15 @@
                 'manage_options',
                 'pds-data-collection',
                 'pds_data_collection'
+            );
+
+            //===> Optimization <===//
+            add_submenu_page('pds-admin',
+                __('Phenix Optimization', "pds-blocks"),
+                __('Optimization', "pds-blocks"),
+                'manage_options',
+                'pds-optimization',
+                'pds_optimization_page'
             );
 
             
@@ -107,30 +116,32 @@
             array('pds_custom_fonts', 'pds-admin', true, array('type' => 'array', 'sanitize_callback' => 'pds_sanitize_custom_fonts', 'default' => array())),
             array('pds_icon_font', 'pds-admin', true),
             array('pds_icon_font_key', 'pds-admin', true),
+            array('pds_gfonts_api_key', 'pds-admin', true),
             array('pds_reset', 'pds-data-collection', true),
-    
-            //===> Optimization <===//
-            array('head_cleaner', 'pds-admin', true),
-            array('wpc7_cleaner', 'pds-admin', true),
-            array('newsletter_css', 'pds-admin', true),
-            array('jquery_remove', 'pds-admin', true),
-            array('blocks_optimizer', 'pds-admin', true),
-            array('pds_remove_layout_support', 'pds-admin', true),
+
+            //===> Loading Screen (Design System page) <===//
             array('pds_loading', 'pds-admin', true),
             array('pds_loading_enable', 'pds-admin', true),
-            array('excerpt_length', 'pds-admin', true),
-            array('pds_woo_css', 'pds-admin', true),
-            array('pds_woo_js', 'pds-admin', true),
-            array('pds_woo_status', 'pds-admin', true),
-            array('pds_gfonts_api_key', 'pds-admin', true),
-            array('pds_enable_thumbnails_sizes', 'pds-admin', true),
-            array('pds_image_sizes', 'pds-admin', true),
-            array('pds_keep_original_images', 'pds-admin', true),
-            array('pds_remove_adminbar_spacing', 'pds-admin', true),
-            array('pds_image_metadata', 'pds-admin', true),
-            array('pds_remove_menu_ids', 'pds-admin', true),
-            array('pds_missing_image_alt', 'pds-admin', true),
-            array('pds_update_prerelease', 'pds-admin', true),
+    
+            //===> Optimization (Optimization page, its own form: a save on one page leaves the other page's options alone) <===//
+            array('head_cleaner', 'pds-optimization', true),
+            array('wpc7_cleaner', 'pds-optimization', true),
+            array('newsletter_css', 'pds-optimization', true),
+            array('jquery_remove', 'pds-optimization', true),
+            array('blocks_optimizer', 'pds-optimization', true),
+            array('pds_remove_layout_support', 'pds-optimization', true),
+            array('excerpt_length', 'pds-optimization', true),
+            array('pds_woo_css', 'pds-optimization', true),
+            array('pds_woo_js', 'pds-optimization', true),
+            array('pds_woo_status', 'pds-optimization', true),
+            array('pds_enable_thumbnails_sizes', 'pds-optimization', true),
+            array('pds_image_sizes', 'pds-optimization', true),
+            array('pds_keep_original_images', 'pds-optimization', true),
+            array('pds_remove_adminbar_spacing', 'pds-optimization', true),
+            array('pds_image_metadata', 'pds-optimization', true),
+            array('pds_remove_menu_ids', 'pds-optimization', true),
+            array('pds_missing_image_alt', 'pds-optimization', true),
+            array('pds_update_prerelease', 'pds-optimization', true),
         );
 
         //===> Return Options <===//
@@ -170,6 +181,18 @@
 
         function pds_admin_page () {
             include(dirname(__FILE__) . '/main.php');
+        };
+    endif;
+
+    //====> Phenix Admin [Optimization] <====//
+    if (!function_exists('pds_optimization_page')) :
+        /**
+         * Optimization screen (admin/optimization.php)
+         * @since Phenix Blocks 1.8.1
+         * @return void
+        */
+        function pds_optimization_page () {
+            include(dirname(__FILE__) . '/optimization.php');
         };
     endif;
 

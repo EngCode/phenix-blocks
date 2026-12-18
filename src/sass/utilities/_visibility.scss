@@ -44,6 +44,9 @@
     .display#{$infix}-flex  {display: flex;}
 }
 
+/*==== Grid Filter: items the Phenix gridFilter() hides (PB-124) ====*/
+.px-filter-hidden {display: none !important;}
+
 /*==== Hidden ====*/
 .hidden {
     display: none;

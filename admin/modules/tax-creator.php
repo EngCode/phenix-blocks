@@ -48,7 +48,8 @@ if (!function_exists('pds_tax_create')) :
                 'show_in_quick_edit' => pds_data_flag($options, 'show_in_quick_edit', true),
                 'show_admin_column'  => pds_data_flag($options, 'show_admin_column', true),
                 'show_in_rest'       => pds_data_flag($options, 'show_in_rest', true),
-                'rest_base'          => pds_data_text($options, 'rest_base', $name),
+                //===> Core taxonomies keep their REST routes (/wp/v2/categories, /wp/v2/tags) when the Data Manager replaces them <===//
+                'rest_base'          => pds_data_text($options, 'rest_base', array('category' => 'categories', 'post_tag' => 'tags')[$name] ?? $name),
                 'query_var'          => true,
                 'sort'               => pds_data_flag($options, 'sort', false),
                 'default_term'       => $default_term !== '' ? array('name' => $default_term) : null,

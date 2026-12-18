@@ -50,6 +50,8 @@ In WordPress the plugin already runs `Phenix('.px-navigation').menu()` on every 
 - **`data-mobile="dropdown"`** (default): `data-id` becomes the menu's `id` (if it has none), and the toggle slides or fades the menu itself. Show the menu on small screens with your own classes, as it is hidden with `hidden-md-down` in the example.
 - **`data-mobile="custom"`**: a copy of the menu is added before `</body>` as `<nav id="{data-id}" class="px-custom-menu">`: a centred, 300px wide panel (`--width`) over a dark backdrop. A click on the backdrop closes it. Submenus in the copy always slide. `data-effect="fade"` fades the panel in; without an effect it shows at once.
 
+**Closing.** <kbd>Escape</kbd> closes, in this order: the open submenu that has the focus (the focus moves to its link), then an open mobile menu (the focus moves back to its toggle button), then every open submenu. On touch screens, a sideways swipe on an open `data-mobile="custom"` panel closes it; the panel follows the finger and snaps back on a short swipe. Toggle buttons get `aria-expanded`.
+
 ```html
 <nav class="px-navigation hidden-md-down" data-id="main-menu" data-mobile="custom" data-effect="fade" data-hover="true">…</nav>
 <button class="btn primary menu-toggle hidden-lg-up fas fa-bars" data-id="main-menu" aria-label="Menu"></button>

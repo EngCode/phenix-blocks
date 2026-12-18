@@ -22,14 +22,71 @@ function px_query_render($block_attributes, $content, $block = null) {
         return px_query_render_legacy($block_attributes);
     }
 
-    //===> Pagination After the Posts <===//
+    //===> Filter Bar Before the Posts (PB-124) <===//
     $query = (array) ($block_attributes['query'] ?? array());
+    $content = pds_posts_query_filter_bar($query, $content);
+
+    //===> Pagination After the Posts <===//
     if (!isset($query['pagination']) || $query['pagination'] !== true) return $content;
     $run = pds_posts_query_run($query);
     if (!$run['query'] || !$run['query']->have_posts()) return $content;
     ob_start();
     pagination($run['query'], $run['pagination']);
     return $content . ob_get_clean();
+}
+
+//==== Filter Bar Taxonomy ====//
+/**
+ * The taxonomy of a Posts Query's Filter Bar (PB-124), or '' when it has none or the taxonomy doesn't exist.
+ * @since Phenix Blocks 1.8.1
+ * @return string
+*/
+function pds_posts_query_filter_taxonomy($query) {
+    $taxonomy = is_string($query['filter_taxonomy'] ?? null) ? sanitize_key($query['filter_taxonomy']) : '';
+    if ($taxonomy === '' || $taxonomy === 'none' || !taxonomy_exists($taxonomy)) return '';
+    return $taxonomy;
+}
+
+//==== Filter Bar ====//
+/**
+ * Wraps the posts in a .px-filter with a bar of the terms the posts on the page have (PB-124). The Card marks each post
+ * with .px-filter-item and .px-term-{id} (pds_posts_query_cards()), and the Phenix gridFilter() shows the matching ones.
+ * Sliders are left as they are: hiding slides would break the slider.
+ * @since Phenix Blocks 1.8.1
+ * @return string
+*/
+function pds_posts_query_filter_bar($query, $content) {
+    //===> Only with a Taxonomy, Posts and no Slider <===//
+    $taxonomy = pds_posts_query_filter_taxonomy($query);
+    if ($taxonomy === '' || strpos($content, 'px-slider') !== false) return $content;
+    $run = pds_posts_query_run($query);
+    if (!$run['query'] || !$run['query']->have_posts()) return $content;
+
+    //===> Terms of the Posts on the Page <===//
+    $post_ids = wp_list_pluck($run['query']->posts, 'ID');
+    $terms    = wp_get_object_terms($post_ids, $taxonomy, array('orderby' => 'name'));
+    if (is_wp_error($terms) || empty($terms)) return $content;
+
+    //===> Classes: the bar, the buttons, and the normal and active button states <===//
+    $text = function ($key, $default) use ($query) {
+        return is_string($query[$key] ?? null) && trim($query[$key]) !== '' ? sanitize_text_field($query[$key]) : $default;
+    };
+    $container = $text('filter_container', 'flexbox flow-wrap align-center mb-20');
+    $button    = $text('filter_button', 'btn small radius-sm me-10 mb-10');
+    $normal    = $text('filter_normal', 'light');
+    $active    = $text('filter_active', 'primary');
+    $all_label = $text('filter_all', __('All', 'pds-blocks'));
+
+    //===> Buttons: All, then each term <===//
+    $buttons = '<button type="button" class="' . esc_attr("{$button} {$active}") . '" data-filter="all">' . esc_html($all_label) . '</button>';
+    foreach ($terms as $term) {
+        $buttons .= '<button type="button" class="' . esc_attr("{$button} {$normal}") . '" data-filter=".px-term-' . (int) $term->term_id . '">' . esc_html($term->name) . '</button>';
+    }
+
+    //===> The Bar Before the Posts <===//
+    return '<div class="px-filter" data-normal="' . esc_attr($normal) . '" data-active="' . esc_attr($active) . '">'
+        . '<div class="' . esc_attr($container) . '" role="group" aria-label="' . esc_attr__('Filter', 'pds-blocks') . '">' . $buttons . '</div>'
+        . $content . '</div>';
 }
 
 //==== Query Arguments ====//
@@ -50,6 +107,8 @@ function pds_posts_query_args($query) {
         }
         unset($query["pagination_{$option}"]);
     }
+    //===> Filter Bar Settings (PB-124): not WP_Query arguments <===//
+    foreach (array_keys($query) as $key) { if (strpos((string) $key, 'filter_') === 0) unset($query[$key]); }
 
     //===> Generate Taxonomies Query <===//
     if (isset($query['taxonomies-types']) && count($query['taxonomies-types']) > 0) {
@@ -196,6 +255,7 @@ function pds_posts_query_cards($block) {
     $the_query = $run['query'];
     if (!$the_query || !$the_query->have_posts()) return '';
     $template_part = pds_blocks_template_slug($block->context['phenix/postsTemplatePart'] ?? '');
+    $filter_taxonomy = pds_posts_query_filter_taxonomy($block->context['phenix/postsQuery'] ?? array());
 
     $markup = '';
     while ($the_query->have_posts()) {
@@ -203,16 +263,51 @@ function pds_posts_query_cards($block) {
         if ($template_part !== '') {
             ob_start();
             get_template_part('template-parts/' . $template_part);
-            $markup .= ob_get_clean();
+            $markup .= pds_posts_query_filter_item(ob_get_clean(), $filter_taxonomy);
             continue;
         }
         $block_instance = $block->parsed_block;
         $block_instance['blockName'] = 'core/null';
-        $markup .= (new WP_Block($block_instance, array('postId' => get_the_ID(), 'postType' => get_post_type())))->render(array('dynamic' => false));
+        $markup .= pds_posts_query_filter_item((new WP_Block($block_instance, array('postId' => get_the_ID(), 'postType' => get_post_type())))->render(array('dynamic' => false)), $filter_taxonomy);
     }
     $the_query->rewind_posts();
     wp_reset_postdata();
     return $markup;
+}
+
+//==== Filter Item ====//
+/**
+ * Marks the top-level elements of a post's card for the Filter Bar (PB-124): .px-filter-item and a .px-term-{id} class
+ * for each term the current post has in the taxonomy. Without a taxonomy the markup is returned as it is.
+ * @since Phenix Blocks 1.8.1
+ * @return string
+*/
+function pds_posts_query_filter_item($markup, $taxonomy) {
+    if ($taxonomy === '' || trim($markup) === '') return $markup;
+
+    //===> The Classes of the Current Post <===//
+    $classes = array('px-filter-item');
+    $terms   = get_the_terms(get_the_ID(), $taxonomy);
+    if (is_array($terms)) foreach ($terms as $term) $classes[] = 'px-term-' . (int) $term->term_id;
+
+    //===> Every Top-Level Element: the HTML Processor knows the depth <===//
+    $html = class_exists('WP_HTML_Processor') && method_exists('WP_HTML_Processor', 'get_current_depth') ? WP_HTML_Processor::create_fragment($markup) : null;
+    if ($html) {
+        $top = null;
+        while ($html->next_tag()) {
+            if ($html->is_tag_closer()) continue;
+            $depth = $html->get_current_depth();
+            if ($top === null) $top = $depth;
+            if ($depth === $top) foreach ($classes as $class) $html->add_class($class);
+        }
+        if ($top !== null && !$html->get_last_error()) return $html->get_updated_html();
+    }
+
+    //===> Markup the HTML Processor doesn't support: the first element only <===//
+    $tags = new WP_HTML_Tag_Processor($markup);
+    if (!$tags->next_tag()) return $markup;
+    foreach ($classes as $class) $tags->add_class($class);
+    return $tags->get_updated_html();
 }
 
 //==== Posts Query Saved Before PB-504 ====//

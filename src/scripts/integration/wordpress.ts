@@ -92,6 +92,9 @@ if (PhenixElements) PhenixElements.prototype.init = function (scripts?:[]) {
     //====> Popups <====//
     Phenix('.px-modal').popup();
 
+    //====> Grid Filters <====//
+    Phenix('.px-filter').gridFilter();
+
     //====> Activate Select <====//
     Phenix('select.px-select').forEach((select:HTMLElement) => {
         if (!select.querySelector('option')) Phenix(select).insert('prepend', `<option value="" selected>${select.getAttribute('data-placeholder') || 'Default'}</option>`);

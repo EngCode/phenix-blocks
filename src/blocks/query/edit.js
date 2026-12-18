@@ -108,6 +108,29 @@ export default function Edit(props) {
                 </div>
             </PanelBody> : null}
 
+            {/*===> Filter Bar (PB-124): buttons of a taxonomy's terms above the posts, filtered on the page by the Phenix grid filter <===*/}
+            <PanelBody className="pds-ui" title={__("Filter Bar", "pds-blocks")} initialOpen={false}>
+                <SelectFromData key={`filter-taxonomy-${query.filter_taxonomy}`} name="filter_taxonomy" options="taxonomies" label={__("Filter by", "pds-blocks")} value={query.filter_taxonomy || ""} valueSetter={(target) => set_query(target, false)} />
+                <p className='fs-12 color-gray mt-5 mb-10'>{__("Shows the terms of the posts on the page as buttons; a click shows only that term's posts, without reloading. Not shown in slider mode.", "pds-blocks")}</p>
+                {query.filter_taxonomy && query.filter_taxonomy !== "none" ? <div className='row gpx-10'>
+                    <div className='col-12 mb-10'>
+                        <PhenixInput name="filter_all" label={__("All Button Text", "pds-blocks")} placeholder={__("All", "pds-blocks")} value={query.filter_all} onChange={set_query} />
+                    </div>
+                    <div className='col-12 mb-10'>
+                        <PhenixInput name="filter_container" label={__("Bar Classes", "pds-blocks")} placeholder="flexbox flow-wrap align-center mb-20" value={query.filter_container} onChange={set_query} />
+                    </div>
+                    <div className='col-12 mb-10'>
+                        <PhenixInput name="filter_button" label={__("Button Classes", "pds-blocks")} placeholder="btn small radius-sm me-10 mb-10" value={query.filter_button} onChange={set_query} />
+                    </div>
+                    <div className='col-12 mb-10'>
+                        <div className='pds-field-pair'>
+                            <div><PhenixInput name="filter_normal" label={__("Button", "pds-blocks")} placeholder="light" value={query.filter_normal} onChange={set_query} /></div>
+                            <div><PhenixInput name="filter_active" label={__("Active Button", "pds-blocks")} placeholder="primary" value={query.filter_active} onChange={set_query} /></div>
+                        </div>
+                    </div>
+                </div> : null}
+            </PanelBody>
+
             {/*===> Query by Taxonomies <===*/}
             <PanelBody className="pds-ui" title={__("Query by Taxonomies", "pds-blocks")} initialOpen={false}>
                 <div className='mb-15' key={`taxonomies-types-wrapper`}>

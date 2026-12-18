@@ -30,7 +30,7 @@ At the bottom, `index.ts` imports every module in order: features, components, i
 | Folder | Modules |
 |---|---|
 | `features/` | `get-info`, `viewport`, `counter`, `effects`, `animations`, `validation`, `collapse`, `notifications`, `smooth-scroll`, `sticky-elements`, `scroll-spy` |
-| `components/` | `menu`, `media` (`multimedia()`), `timer`, `dropdown`, `tabs`, `popup`, `progress`, `select`, `uploader`, `rating` |
+| `components/` | `menu`, `media` (`multimedia()`), `timer`, `dropdown`, `tabs`, `popup`, `filter` (`gridFilter()`), `progress`, `select`, `uploader`, `rating` |
 | `integration/` | `slider` (Splide), `utilities` (`utilities()`: forms, repeater, rating, remove buttons, counters, icon lists, SEO helpers, library loaders), `wordpress` (`init()` and page setup) |
 
 ## Page setup (`integration/wordpress.ts`)

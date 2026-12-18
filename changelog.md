@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 Phase 3: separate the editor and admin from the Phenix front-end design system.
 
 ### Added
+- **Posts Query Filter Bar and the Phenix Grid Filter** (PB-124): **Filter Bar → Filter by** a taxonomy prints buttons of the terms of the posts on the page above the posts; a click shows only that term's posts, without reloading. It runs on `Phenix('.px-filter').gridFilter()`, Phenix's own filter (no MixItUp, which needs a commercial licence), which also works from markup alone. Not used in slider mode.
 - **Escape and swipe close Phenix menus and popups** (PB-112, PB-534, PB-185): Escape closes the open popup (when it has a close control) and gives the focus back to its trigger; for menus it closes the focused submenu, then an open mobile menu (focus back on the toggle button), then any open submenu. A sideways swipe closes an open Offcanvas menu panel on touch screens. Menu toggle buttons get `aria-expanded`.
 - **Data Manager in the Site Editor** (PB-547): administrators get a Data Manager sidebar in the Site Editor (not the post editor); each section opens the Data Manager page in a full-screen window, with a Reload notice after a save.
 - **Custom fields in the REST API** (PB-546): every Data Manager field is registered as post or term meta with a schema (repeaters as arrays of objects), cleaned like the meta box save, writable only by users who can edit the post or term. Keys starting with `_` stay private.
@@ -93,6 +94,7 @@ Phase 3: separate the editor and admin from the Phenix front-end design system.
 - **`pds_blocks_options_render()`** (PB-111): deprecated, removed in 2.0.0. It stays only as the fallback for Posts Query, Taxonomies and Breadcrumbs saved before 2.0.0-alpha.2; convert them in Design System → Block Migration. Other callers get a `_deprecated_function` notice.
 
 ### Fixed
+- **`/wp/v2/posts` and `/wp/v2/pages` REST routes**: a Data Manager item that replaces the core `post` or `page` type (the bundled Blog Posts item does) moved the route to `/wp/v2/post`, which broke apps and plugins that read posts over the REST API. Core types and taxonomies (`category`, `post_tag`) keep their core REST base unless one is set.
 - **Image size checkboxes are visible**: the Image Sizes list showed only the size names, with no box to tick.
 - **Mobile menu toggle**: opening the offcanvas or mobile menu ran its fade or slide backwards (the menu faded out, then appeared at once), so it looked like it flashed. The Phenix menu now fades or slides in on open and out on close.
 - **Dynamic Values on WordPress 6.8**: WordPress 6.8 binds only its own blocks, so the `phenix/data` values of Text, Button, Media Element and Icon Element are now read by the plugin there (`pds_data_binding_render()`), and the four blocks declare the `postId`, `postType`, `phenix/userId` and `phenix/termId` context. Front-end output is the same on 6.8, 6.9 and 7.0; the editor shows bound values from 6.9.

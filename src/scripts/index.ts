@@ -741,7 +741,7 @@ export class PhenixElements extends Array<HTMLElement | Record <string, any>> {
 
     /*====> Define Components <====*/
     dropdown; tabs; collapse;
-    popup; lightbox; menu;
+    popup; lightbox; menu; gridFilter;
     validation; uploader; progress; rebuildSelect
     select; repeater; rating; seo; loader;
     slider; utilities; notifications; init;
@@ -821,6 +821,7 @@ import './components/timer';     //==> Time Counter
 import './components/dropdown';  //==> Dropdown
 import './components/tabs';      //==> Tabs System
 import './components/popup';     //==> Popups
+import './components/filter';    //==> Grid Filter
 import './components/progress';  //==> Progress
 import './components/select';    //==> Advanced Select
 import './components/uploader';  //==> File Uploader

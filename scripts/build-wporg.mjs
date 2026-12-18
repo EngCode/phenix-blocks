@@ -2,7 +2,8 @@
  * Builds the WordPress.org package: dist/pds-blocks-<version>-wporg.zip with a pds-blocks/ root folder.
  * Takes the committed files (git ls-files, with their working-tree content), leaves out the dev files the
  * GitHub release also leaves out, plus the GitHub updater, the "Update URI" header and source maps
- * (WordPress.org updates the plugin itself and does not allow a plugin updater of its own).
+ * (WordPress.org updates the plugin itself and does not allow a plugin updater of its own), and the
+ * PDS_BLOCKS_FLAGS_URL line, so the WordPress.org package loads no flag images from jsDelivr.
  * Usage: npm run dist:wporg
  */
 import fs from 'node:fs';
@@ -33,11 +34,11 @@ const files = execFileSync('git', ['ls-files', '-z'], { encoding: 'utf8', maxBuf
     .filter(file => !excluded.some(item => item.endsWith('/') ? file.startsWith(item) : file === item))
     .filter(file => !file.endsWith('.map'));
 
-//===> Zip them under pds-blocks/, without the Update URI header line <===//
+//===> Zip them under pds-blocks/, without the Update URI header line and the flags URL <===//
 const zip = new AdmZip();
 for (const file of files) {
     let content = fs.readFileSync(file);
-    if (file === 'pds-blocks.php') content = Buffer.from(content.toString('utf8').replace(/^[ \t]*\*?[ \t]*Update URI:.*\r?\n/m, ''));
+    if (file === 'pds-blocks.php') content = Buffer.from(content.toString('utf8').replace(/^[ \t]*\*?[ \t]*Update URI:.*\r?\n/m, '').replace(/^if \(!defined\('PDS_BLOCKS_FLAGS_URL'\)\).*\r?\n/m, ''));
     zip.addFile(`pds-blocks/${file}`, content);
 }
 

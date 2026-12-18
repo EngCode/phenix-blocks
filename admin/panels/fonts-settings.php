@@ -23,7 +23,6 @@
         "none" => "None (Disable Icon Font)",
         "ui-icons-straight" => "UI Icons Straight",
         "ui-icons-rounded" => "UI Icons Rounded",
-        "fontawesome-5-free" => "Font Awesome v5 Free",
         "fontawesome-6-free" => "Font Awesome v6 Free",
         "fontawesome-7-free" => "Font Awesome v7 Free",
     ];
@@ -72,12 +71,12 @@
             <label class="mb-10 weight-medium fs-14"><?php echo esc_html__("Primary Font","pds-blocks"); ?> (LTR)</label>
             <!-- Form Control -->
             <div class="control-icon pxi-typography mb-5">
-                <select name="pds_fonts[primary]" value="<?php echo esc_attr($current_fonts["primary"]);?>" class="px-select form-control radius-sm fs-13" data-search="1" data-placeholder="<?php echo esc_html__('Primary Font' ,'phenix'); ?>">
+                <select name="pds_fonts[primary]" value="<?php echo esc_attr($current_fonts["primary"]);?>" class="px-select form-control radius-sm fs-13" data-search="1" data-placeholder="<?php echo esc_attr__('Primary Font', 'pds-blocks'); ?>">
                     <?php 
                         foreach ($fonts_list as $key => $value) {
                             $is_selected = "";
                             if ($current_fonts["primary"] === $key) { $is_selected = "selected"; }
-                            echo '<option value="' . esc_attr($key) . '" ' . $is_selected . '>' . esc_html($value) . '</option>';
+                            echo '<option value="' . esc_attr($key) . '"' . selected($is_selected, 'selected', false) . '>' . esc_html($value) . '</option>';
                         }
                     ?>
                 </select>
@@ -88,12 +87,12 @@
             <label class="mb-10 weight-medium fs-14"><?php echo esc_html__("Secondary Font","pds-blocks"); ?> (LTR)</label>
             <!-- Form Control -->
             <div class="control-icon pxi-typography mb-5">
-                <select name="pds_fonts[secondary]" value="<?php echo esc_attr($current_fonts["secondary"]);?>" class="px-select form-control radius-sm fs-13" data-search="1" data-placeholder="<?php echo esc_html__('Secondary Font' ,'phenix'); ?>">
+                <select name="pds_fonts[secondary]" value="<?php echo esc_attr($current_fonts["secondary"]);?>" class="px-select form-control radius-sm fs-13" data-search="1" data-placeholder="<?php echo esc_attr__('Secondary Font', 'pds-blocks'); ?>">
                     <?php 
                         foreach ($fonts_list as $key => $value) {
                             $is_selected = "";
                             if ($current_fonts["secondary"] === $key) { $is_selected = "selected"; }
-                            echo '<option value="' . esc_attr($key) . '" ' . $is_selected . '>' . esc_html($value) . '</option>';
+                            echo '<option value="' . esc_attr($key) . '"' . selected($is_selected, 'selected', false) . '>' . esc_html($value) . '</option>';
                         }
                     ?>
                 </select>
@@ -104,12 +103,12 @@
             <label class="mb-10 weight-medium fs-14"><?php echo esc_html__("Style Font","pds-blocks"); ?> (LTR)</label>
             <!-- Form Control -->
             <div class="control-icon pxi-typography mb-5">
-                <select name="pds_fonts[style]" class="px-select form-control radius-sm fs-13" data-search="1" data-placeholder="<?php echo esc_html__('Style Font' ,'phenix'); ?>">
+                <select name="pds_fonts[style]" class="px-select form-control radius-sm fs-13" data-search="1" data-placeholder="<?php echo esc_attr__('Style Font', 'pds-blocks'); ?>">
                     <?php 
                         foreach ($fonts_list as $key => $value) {
                             $is_selected = "";
                             if (isset($current_fonts["style"]) && $current_fonts["style"] === $key || $current_fonts["primary"] === $key) { $is_selected = "selected"; }
-                            echo '<option value="' . esc_attr($key) . '" ' . $is_selected . '>' . esc_html($value) . '</option>';
+                            echo '<option value="' . esc_attr($key) . '"' . selected($is_selected, 'selected', false) . '>' . esc_html($value) . '</option>';
                         }
                     ?>
                 </select>
@@ -124,12 +123,12 @@
             <label class="mb-10 weight-medium fs-14"><?php echo esc_html__("Primary Font","pds-blocks"); ?> (RTL)</label>
             <!-- Form Control -->
             <div class="control-icon pxi-typography mb-5">
-                <select name="pds_fonts[primary_rtl]" value="<?php echo esc_attr($current_fonts["primary_rtl"]);?>" class="px-select form-control radius-sm fs-13" data-search="1" data-placeholder="<?php echo esc_html__('Primary Font' ,'phenix'); ?>">
+                <select name="pds_fonts[primary_rtl]" value="<?php echo esc_attr($current_fonts["primary_rtl"]);?>" class="px-select form-control radius-sm fs-13" data-search="1" data-placeholder="<?php echo esc_attr__('Primary Font', 'pds-blocks'); ?>">
                     <?php 
                         foreach ($fonts_list as $key => $value) {
                             $is_selected = "";
                             if ($current_fonts["primary_rtl"] === $key) { $is_selected = "selected"; }
-                            echo '<option value="' . esc_attr($key) . '" ' . $is_selected . '>' . esc_html($value) . '</option>';
+                            echo '<option value="' . esc_attr($key) . '"' . selected($is_selected, 'selected', false) . '>' . esc_html($value) . '</option>';
                         }
                     ?>
                 </select>
@@ -140,12 +139,12 @@
             <label class="mb-10 weight-medium fs-14"><?php echo esc_html__("Secondary Font","pds-blocks"); ?> (RTL)</label>
             <!-- Form Control -->
             <div class="control-icon pxi-typography mb-5">
-                <select name="pds_fonts[secondary_rtl]" value="<?php echo esc_attr($current_fonts["secondary_rtl"]);?>" class="px-select form-control radius-sm fs-13" data-search="1" data-placeholder="<?php echo esc_html__('Secondary Font' ,'phenix'); ?>">
+                <select name="pds_fonts[secondary_rtl]" value="<?php echo esc_attr($current_fonts["secondary_rtl"]);?>" class="px-select form-control radius-sm fs-13" data-search="1" data-placeholder="<?php echo esc_attr__('Secondary Font', 'pds-blocks'); ?>">
                     <?php 
                         foreach ($fonts_list as $key => $value) {
                             $is_selected = "";
                             if ($current_fonts["secondary_rtl"] === $key) { $is_selected = "selected"; }
-                            echo '<option value="' . esc_attr($key) . '" ' . $is_selected . '>' . esc_html($value) . '</option>';
+                            echo '<option value="' . esc_attr($key) . '"' . selected($is_selected, 'selected', false) . '>' . esc_html($value) . '</option>';
                         }
                     ?>
                 </select>
@@ -156,12 +155,12 @@
             <label class="mb-10 weight-medium fs-14"><?php echo esc_html__("Style Font","pds-blocks"); ?> (RTL)</label>
             <!-- Form Control -->
             <div class="control-icon pxi-typography mb-5">
-                <select name="pds_fonts[style_rtl]" class="px-select form-control radius-sm fs-13" data-search="1" data-placeholder="<?php echo esc_html__('Style Font' ,'phenix'); ?>">
+                <select name="pds_fonts[style_rtl]" class="px-select form-control radius-sm fs-13" data-search="1" data-placeholder="<?php echo esc_attr__('Style Font', 'pds-blocks'); ?>">
                     <?php 
                         foreach ($fonts_list as $key => $value) {
                             $is_selected = "";
                             if (isset($current_fonts["style_rtl"]) && $current_fonts["style_rtl"] === $key || $current_fonts["primary_rtl"] === $key) { $is_selected = "selected"; }
-                            echo '<option value="' . esc_attr($key) . '" ' . $is_selected . '>' . esc_html($value) . '</option>';
+                            echo '<option value="' . esc_attr($key) . '"' . selected($is_selected, 'selected', false) . '>' . esc_html($value) . '</option>';
                         }
                     ?>
                 </select>
@@ -175,17 +174,17 @@
         <label class="mb-10 weight-medium fs-14"><?php echo esc_html__("Icons Font","pds-blocks"); ?></label>
         <!-- Form Control -->
         <div class="control-icon pxi-star-half mb-15">
-            <select name="pds_icon_font" value="<?php echo esc_attr(get_option("pds_icon_font"));?>" class="px-select form-control radius-sm fs-13" data-placeholder="<?php echo esc_html__('Icons Font' ,'phenix'); ?>">
+            <select name="pds_icon_font" value="<?php echo esc_attr(get_option("pds_icon_font"));?>" class="px-select form-control radius-sm fs-13" data-placeholder="<?php echo esc_attr__('Icons Font', 'pds-blocks'); ?>">
                 <?php
                     //===> Saved font is selected; old names map like phenix_assets() does; anything else shows the default (fontawesome-7-free) <===//
                     $current_icon_font = (string) get_option("pds_icon_font");
-                    $legacy_icon_fonts = array('fontawesome-5' => 'fontawesome-5-free', 'fontawesome-6' => 'fontawesome-6-free', 'fontawesome-5-pro' => 'fontawesome-5-free', 'fontawesome-6-pro' => 'fontawesome-6-free', 'fontawesome-7-pro' => 'fontawesome-7-free', 'ui-icons' => 'ui-icons-straight');
+                    $legacy_icon_fonts = array('fontawesome-5' => 'fontawesome-6-free', 'fontawesome-5-free' => 'fontawesome-6-free', 'fontawesome-6' => 'fontawesome-6-free', 'fontawesome-5-pro' => 'fontawesome-6-free', 'fontawesome-6-pro' => 'fontawesome-6-free', 'fontawesome-7-pro' => 'fontawesome-7-free', 'ui-icons' => 'ui-icons-straight');
                     if (isset($legacy_icon_fonts[$current_icon_font])) { $current_icon_font = $legacy_icon_fonts[$current_icon_font]; }
                     if (!isset($fonts_list_icon[$current_icon_font])) { $current_icon_font = "fontawesome-7-free"; }
                     foreach ($fonts_list_icon as $key => $value) {
                         $is_selected = "";
                         if ($key === $current_icon_font) { $is_selected = "selected"; }
-                        echo '<option value="' . esc_attr($key) . '" ' . $is_selected . '>' . esc_html($value) . '</option>';
+                        echo '<option value="' . esc_attr($key) . '"' . selected($is_selected, 'selected', false) . '>' . esc_html($value) . '</option>';
                     }
                 ?>
             </select>
@@ -193,7 +192,7 @@
         <!-- Divider -->
         <div class="pdt-10 mb-10 divider-b"></div>
         <?php
-            echo pds_toggle_controls(array(
+            pds_toggle_controls(array(
                 array(
                     "name"  => 'pds_gfonts',
                     "title" => 'Enable Google Fonts',

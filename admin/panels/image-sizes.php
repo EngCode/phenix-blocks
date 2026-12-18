@@ -5,7 +5,7 @@
 <h3 class="fs-16 mb-10"><?php echo esc_html__("Image Sizes", "pds-blocks");?></h3>
 <p class="fs-13 color-gray mb-15"><?php echo esc_html__("Only the checked sizes are generated when an image is uploaded, so unused copies don't fill the disk. Images uploaded earlier keep the files they already have.", "pds-blocks"); ?></p>
 <?php
-    echo pds_toggle_controls(array(
+    pds_toggle_controls(array(
         array("name" => 'pds_enable_thumbnails_sizes', "title" => __('Generate all image sizes', 'pds-blocks')),
         array("name" => 'pds_keep_original_images', "title" => __('Keep large originals as uploaded (no "-scaled" copy)', 'pds-blocks')),
     ));

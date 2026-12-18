@@ -232,7 +232,9 @@
             },
             //===> Editing Permission <===//
             "write_prem" => function () {
-                return current_user_can('manage_options') && wp_verify_nonce($_SERVER['HTTP_X_WP_NONCE'] ?? '', 'wp_rest');
+                $nonce = isset($_SERVER['HTTP_X_WP_NONCE']) ? sanitize_text_field(wp_unslash($_SERVER['HTTP_X_WP_NONCE'])) : '';
+                if (!wp_verify_nonce($nonce, 'wp_rest')) return false;
+                return current_user_can('manage_options');
             },
             //===> Get Option Method <===//
             "get_method" => function($request) {

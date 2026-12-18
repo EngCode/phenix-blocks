@@ -455,7 +455,7 @@ if (!function_exists('pds_metabox_create')) :
                             //===> Create Nonce Field <===//
                             wp_nonce_field(basename(__FILE__), $metabox_group["name"] . '_nonce');
                             //===> Create Fields <===//
-                            echo pds_metabox_fields_create($metabox_group, false);
+                            echo pds_metabox_fields_create($metabox_group, false); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- field markup built by pds_metabox_fields_create(), escaped where it prints values
                         }, $post_type, $position, 'high', 0);
                     }
                 });
@@ -482,7 +482,7 @@ if (!function_exists('pds_metabox_create')) :
                         wp_nonce_field(basename(__FILE__), $metabox_group["name"] . '_nonce');
                         //===> Create Fields <===//
                         echo '<tr class="form-field term-group-wrap"><th scope="row"><label for="custom_field">' . esc_html($metabox_group["label"]) . '</label></th>';
-                        echo '<td>'. pds_metabox_fields_create($metabox_group, $term) . '</td></tr>';
+                        echo '<td>'. pds_metabox_fields_create($metabox_group, $term) . '</td></tr>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- field markup built by pds_metabox_fields_create(), escaped where it prints values
                     });
         
                     //====> Display Metaboxes in Creating Mode<=====//
@@ -491,7 +491,7 @@ if (!function_exists('pds_metabox_create')) :
                         wp_nonce_field(basename(__FILE__), $metabox_group["name"] . '_nonce');
                         //===> Create Fields <===//
                         echo '<div class="form-field fluid ">';
-                            echo pds_metabox_fields_create($metabox_group, $term);
+                            echo pds_metabox_fields_create($metabox_group, $term); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- field markup built by pds_metabox_fields_create(), escaped where it prints values
                         echo '</div>';
                     });
         

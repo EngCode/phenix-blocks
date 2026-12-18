@@ -104,7 +104,7 @@ class PDS_Spacing_Collector {
             foreach (self::$companions[$class] ?? [] as $companion) { $pending[$companion] = self::$rules[$companion]; }
         }
 
-        echo '<style class="pds-custom-spacing">' . wp_strip_all_tags(self::build_css($pending)) . '</style>';
+        echo '<style class="pds-custom-spacing">' . wp_strip_all_tags(self::build_css($pending)) . '</style>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- CSS built from validated spacing classes, tags stripped
     }
 
     //=====> Walk Blocks Recursively (used by tools/tests) <=====//

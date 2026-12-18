@@ -83,13 +83,13 @@ Keep the palette in step with `_theme.scss` and `_wordpress.scss` when a colour 
 ## Icon fonts
 
 `pds_icon_font` picks one of the following:
-- `fontawesome-5-free`, `fontawesome-6-free` or `fontawesome-7-free`
+- `fontawesome-6-free` or `fontawesome-7-free`
 - `ui-icons-rounded` or `ui-icons-straight`
 - `none`
 
 `phenix_assets()`:
 
-- **Migrates old values.** `fontawesome-5`/`-6` and every `*-pro` value map to `-free`; `ui-icons` maps to `ui-icons-straight`.
+- **Migrates old values.** `fontawesome-6` and every `*-pro` value map to `-free`; every Font Awesome 5 value maps to `fontawesome-6-free` (Font Awesome 5 was removed in 1.8.5); `ui-icons` maps to `ui-icons-straight`.
 - **Falls back.** An empty value becomes `fontawesome-7-free`. New sites get `fontawesome-6` from the bundled defaults, and that maps to Font Awesome 6 Free.
 - **Loads the font.** It loads `assets/webfonts/<value>.css` and sets `--icons-font`.
 

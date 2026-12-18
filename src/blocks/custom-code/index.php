@@ -87,7 +87,7 @@ if (!function_exists('pds_custom_code_queue')) :
         $queue = pds_custom_code_queue($place, null);
         foreach (array_unique($queue[$place] ?? array()) as $markup) {
             if (isset($queue['printed'][md5($markup)])) continue;
-            echo $markup; //===> already built by pds_custom_code_markup(); the save guard limits JavaScript to unfiltered_html users <===//
+            echo $markup; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built by pds_custom_code_markup(); the save guard limits JavaScript to unfiltered_html users
             pds_custom_code_queue('printed', $markup);
         }
     }

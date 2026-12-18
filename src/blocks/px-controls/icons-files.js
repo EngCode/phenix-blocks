@@ -2,10 +2,11 @@
  * Icon font -> icon list mapping for the icon picker (no JSX, so it can be tested in Node).
  */
 
-//===> Font Awesome version key ("fa5" | "fa6" | "fa7") from the icon font option <===//
+//===> Font Awesome version key ("fa6" | "fa7") from the icon font option; Font Awesome 5 (removed in 1.8.5) uses fa6 <===//
 export const faVersion = (iconFont) => {
     let version = String(iconFont || "").replace("fontawesome-", "fa").replace("-free", "").replace("-pro", "");
-    return /^fa[567]$/.test(version) ? version : "fa7";
+    if (version === "fa5") return "fa6";
+    return /^fa[67]$/.test(version) ? version : "fa7";
 };
 
 //===> Which family an icon font option belongs to <===//

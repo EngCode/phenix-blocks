@@ -6,7 +6,7 @@
 ?>
 <!-- Loading Screen -->
 <h3 class="fs-16 mb-10"><?php echo esc_html__("Loading Screen", "pds-blocks");?></h3>
-<?php echo pds_toggle_controls(array(array("name" => 'pds_loading_enable', "title" => __('Enable Loading Screen', 'pds-blocks')))); ?>
+<?php pds_toggle_controls(array(array("name" => 'pds_loading_enable', "title" => __('Enable Loading Screen', 'pds-blocks')))); ?>
 <p class="fs-12 color-gray mb-15"><?php echo esc_html__("Shows a full-screen overlay until the page is ready. It always disappears after 2.5 seconds, and never shows in the editor.", "pds-blocks"); ?></p>
 <div class="row gpy-30">
     <!-- Preview -->

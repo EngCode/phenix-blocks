@@ -7,7 +7,7 @@ source_modified: 2025-01-10
 
 # General Settings
 
-The plugin's settings are under **Design System** in the dashboard menu, in two tabs: **Design Fonts** and **Loading Screen**. The optimization switches, image sizes and updates have their own page, **Design System → Optimization**; each page is saved on its own. The content tools (post types, taxonomies, meta boxes, patterns, import/export) are under **Design System → Data Manager**, described in [Editor → Data Manager](/editor/data-manager/custom-post-types).
+The plugin's settings are under **Design System** in the dashboard menu, in two tabs: **Design Fonts** and **Loading Screen**. The optimization switches, image sizes and updates have their own page, **Design System → Optimization**; each page is saved on its own. The content tools (post types, taxonomies, custom fields, theme parts, menu locations, import/export) are under **Design System → Data Manager**, described in [Data Manager](/editor/data-manager/).
 
 ![Design System](/images/2025/01/01-png.avif)
 

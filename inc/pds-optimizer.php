@@ -272,6 +272,7 @@ if (!class_exists('PDS_Optimizer')) :
          * @return string
         */
         public static function cdn_cookies_style($tag, $handle, $src) {
+            // phpcs:ignore PluginCheck.CodeAnalysis.Offloading.OffloadedContent -- detects host names in other code's asset URLs; loads nothing
             if (strpos($src, 'cdn.') !== false || strpos($src, 'fonts.') !== false || strpos($src, 'cloudflare.com')) {
                 if (strpos($tag, ' media=') === false) {
                     $tag = str_replace('>', ' crossorigin="anonymous" referrerpolicy="strict-origin-when-cross-origin">', $tag);

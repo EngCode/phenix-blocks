@@ -52,7 +52,7 @@ if (!function_exists('pds_add_admin_page')) :
                         echo '<p class="pds-tab-description">' . esc_html($tab['description']) . '</p>';
                     }
                     //===> Panel End <===//
-                    echo $content() . '</div>';
+                    echo $content() . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the panel callbacks return the plugin's own templates, escaped where they print values
                 }
             ?>
         </div>

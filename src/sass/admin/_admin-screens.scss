@@ -423,7 +423,7 @@
     }
     //===> RTL: closed points left; open points down as in LTR <===//
     .pds-dm-more:not([open]) > summary::before {
-        [dir="rtl"] &, .rtl & {transform: rotate(135deg) translateY(2px);}
+        .rtl & {transform: rotate(135deg) translateY(2px);}
     }
     .pds-dm-more-title {font-size: var(--pds-font-size); font-weight: 600;}
     .pds-dm-more-hint {font-size: var(--pds-font-size-xs); color: var(--pds-color-muted);}

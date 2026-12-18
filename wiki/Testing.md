@@ -12,7 +12,7 @@ The editor is tested automatically by the saved-block check (PB-263) and the edi
 | Build | `npm run build`, or the part you changed (`build:ts`, `build:sass`, `blocks:build`) |
 | Admin CSS scope | runs inside `build:sass` (`check:admin-css`) |
 | Icon lists | `npm run icons -- --check` |
-| Docs | `npm run docs:check`; after changing a block, option, hook or control, run `npm run docs:ref` first |
+| Docs | `npm run docs:check`; after changing a block, option, hook or control, run `npm run docs:ref` first. After changing a page or `changelog.md`, `npx vitepress build docs` must pass |
 | No generated file edited by hand | `git diff -- assets` only shows rebuilt files |
 
 ## By area

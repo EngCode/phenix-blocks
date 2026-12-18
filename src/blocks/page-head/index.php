@@ -68,14 +68,14 @@ function px_head_render($block_attributes, $content) {
     <h1 class="color-inherit">
         <?php
             if (is_archive() || is_category()) {
-                echo get_the_archive_title();
+                echo wp_kses_post(get_the_archive_title());
             }
             //===> Get Single Title <===//
             elseif (is_single() || is_page()) {
                 //===> Get Single Title <===//
-                echo get_the_title();
+                echo wp_kses_post(get_the_title());
             } else {
-                echo wp_get_document_title();
+                echo esc_html(wp_get_document_title());
             }
         ?>
     </h1>
@@ -88,7 +88,7 @@ function px_head_render($block_attributes, $content) {
         <ul class="px-breadcrumb reset-list flexbox custom-icon links-inherit" data-type="font-icon" itemprop="breadcrumb">
             <?php
                 //===> The Items: the same as the Breadcrumb block (PB-528, src/blocks/breadcrumb/index.php) <===//
-                echo pds_breadcrumb_list_items(pds_breadcrumb_items());
+                echo pds_breadcrumb_list_items(pds_breadcrumb_items()); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the items are escaped where they are built
             ?>
         </ul>
         <?php endif; ?>

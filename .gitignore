@@ -10,3 +10,6 @@ dev.code-workspace
 docs/.vitepress/dist
 docs/.vitepress/cache
 info-private
+
+# WordPress.org package (npm run dist:wporg)
+/dist/

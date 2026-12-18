@@ -9,7 +9,7 @@
 - **Branches:**
   - `v2.0.0-alpha` is the v2 line (current version 2.0.0-alpha.2).
   - `main` is kept equal to it until 2.0.0 ships.
-  - `v1.x` carries every 1.x release. 1.7.0 (2026-12-17) and 1.8.0 (2026-12-18, the Data Manager release) are the v2.0.0-alpha code merged into v1.x (one merge commit each, version files and changelog kept on v1.x), with Requires at least 6.8 / PHP 8.0, so 1.x sites get v2 work through the updater.
+  - `v1.x` carries every 1.x release. 1.7.0 (2026-12-17) 1.8.0 (2026-12-18, the Data Manager release) and 1.8.1 (2026-12-18: Optimization page, Escape/swipe close, Posts Query Filter Bar) are the v2.0.0-alpha code merged into v1.x (one merge commit each, version files and changelog kept on v1.x), with Requires at least 6.8 / PHP 8.0, so 1.x sites get v2 work through the updater.
 - **Maintainer:** Abdullah Ramadan — https://phenixthemes.com
 
 ---
@@ -166,7 +166,6 @@ v2 work happens on `v2.0.0-alpha` and is pushed to `main` too. v1 fixes go to `v
 - **Phase 4 — Modernise blocks:** dynamic values (`phenix/data`), Card and query blocks saved by the editor, Users Query, Taxonomies, post parts, Visibility option, Custom Code (Print In), Page Head as blocks (Page Title, Breadcrumb), Dynamic Menu Custom Items with saved links, editor grid and slider views: released in 1.7.0. Open:
   - `PB-110` theme.json presets
   - `PB-111` remove the deprecated PHP renderer in 2.0.0 (the Block Migration screen converts old blocks)
-  - `PB-112`, `PB-534`, `PB-185` Escape closes Phenix popups and menus, swipe closes the offcanvas; `PB-124` grid filter (Posts Query Filter Bar, own `gridFilter()`, no MixItUp): in Testing QA, for 1.8.1
 - **Phase 5 — Dynamic blocks to API-native blocks:** `PB-210` (planning only).
 - **Docs:** `PB-130` (the developer guide and wiki; the guide pages, wiki and reference are written). Theme how-tos (installing a theme, demo data, logo, menus, translating) belong to the theme's own docs, not this plugin's.
 - **Features:**

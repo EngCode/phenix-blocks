@@ -33,6 +33,7 @@
     //====> Create the Page <====//
     if (function_exists('pds_add_admin_page')) :
         //===> Create New Page <===//
+        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- pds_add_admin_page() returns the admin page markup, escaped where it prints values
         echo pds_add_admin_page(
             //==> Page Title <==//
             'Optimization',

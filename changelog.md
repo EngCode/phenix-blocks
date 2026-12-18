@@ -5,6 +5,18 @@ All notable changes to Phenix Blocks will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.8.5] — Unreleased
+
+The WordPress.org package, from 2.0.0-alpha.2 (v2 commit a99bbf3f). Requires WordPress 6.8 or later and PHP 8.0 or later.
+
+### Changed
+- **WordPress.org package** (PB-554): `LICENSE` is the GPL-2.0-or-later text (it was the Phenix Themes premium licence) and the plugin header says GPLv2 or later. `readme.txt` follows the WordPress.org format with an External services section (Google Fonts, jsDelivr flags) and the bundled libraries' licences. `npm run dist:wporg` builds the package without the GitHub updater; the updater loads only when its file is present, and the Updates section of the Optimization page shows only then.
+- **Escaping for Plugin Check** (PB-554): the WooCommerce variation select escapes the attribute names, labels, values and image URLs (they were printed as they were); Page Head escapes the page title; the switches of the settings pages and the menu lists escape at output; the options REST route checks its nonce before the capability; the font placeholders use the plugin's text domain.
+
+### Removed
+- **Font Awesome 5** (owner, 2026-12-18): its font files and icon lists are gone (about 0.6 MB). A site with Font Awesome 5 selected gets Font Awesome 6 Free, whose stylesheet keeps the 5.x icon names as aliases.
+- **MixItUp** (`assets/lib/mixitup.min.js`): nothing loaded it since the Phenix Grid Filter, and it needs a commercial licence.
+
 ## [1.8.1] — 2026-12-18
 
 Fixes and improvements from 2.0.0-alpha.2 (v2 commits f8cfa752, 28fc630b, 9c1f5ffc, b7610735).

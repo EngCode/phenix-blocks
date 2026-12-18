@@ -459,7 +459,7 @@ function px_query_render_legacy($block_attributes) {
     if (isset($the_query) && $the_query->have_posts() || have_posts()) {
         //===> Grid Wrapper <===//
         if (!empty($block_attributes['isFlexbox']) || isset($block_attributes['flexbox']['slider']) && $block_attributes['flexbox']['slider']) {
-            echo '<div class="'.esc_attr($grid_classes).'" '.$slider_attrs. '>';
+            echo '<div class="'.esc_attr($grid_classes).'" '.$slider_attrs. '>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $slider_attrs is built with esc_attr()
         }
 
         //===> Custom Loop <===//

@@ -54,7 +54,7 @@ if (!function_exists('pds_breadcrumb_list_items')) :
      * @since Phenix Blocks 2.0.0-alpha.2
      * @return string
     */
-    function pds_breadcrumb_list_items($items, $home_icon = 'far fa-home tx-icon', $hide_home = false, $hide_current = false) {
+    function pds_breadcrumb_list_items($items, $home_icon = 'fas fa-home tx-icon', $hide_home = false, $hide_current = false) {
         $html = '';
         foreach ($items as $item) {
             if (($hide_home && !empty($item['home'])) || ($hide_current && !empty($item['current']))) continue;
@@ -93,7 +93,7 @@ if (!function_exists('pds_breadcrumb_render')) :
         $list_attrs = $separator !== '' ? ' style="--divider-icon: &quot;'.esc_attr(str_replace('\\', '\\\\', $separator)).'&quot;"' : ' data-type="font-icon"';
 
         //===> Items <===//
-        $home_icon = !empty($setting['no_home_icon']) ? '' : trim((isset($setting['home_icon']) && is_string($setting['home_icon']) && trim($setting['home_icon']) !== '' ? $setting['home_icon'] : 'far fa-home').' tx-icon');
+        $home_icon = !empty($setting['no_home_icon']) ? '' : trim((isset($setting['home_icon']) && is_string($setting['home_icon']) && trim($setting['home_icon']) !== '' ? $setting['home_icon'] : 'fas fa-home').' tx-icon');
         $items = $in_editor ? array(
             array('label' => is_rtl() ? __('الرئيسية', 'pds-blocks') : __('Home', 'pds-blocks'), 'url' => '#', 'home' => true),
             array('label' => esc_html__('Section', 'pds-blocks'), 'url' => '#'),

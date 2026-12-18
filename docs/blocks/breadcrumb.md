@@ -49,7 +49,7 @@ The links from the home page to the page being viewed, as its own block (PB-528)
 
 - **Toolbar:** shortcuts to **Typography** and **Colors & Background**.
 - **Sidebar:**
-  - **Breadcrumb Options:** **Separator** (theme default, or `/ \ › » → • | -`) and **Or Custom** (up to 3 characters of plain text), **Home Icon (classes)** (default `far fa-home`), chips **Hide Home**, **Hide Current Page** and **No Home Icon**.
+  - **Breadcrumb Options:** **Separator** (theme default, or `/ \ › » → • | -`) and **Or Custom** (up to 3 characters of plain text), **Home Icon (classes)** (default `fas fa-home`), chips **Hide Home**, **Hide Current Page** and **No Home Icon**.
   - **Styling · Per Screen:** Typography (alignment moves the items too), Colors & Background, Padding, Margin, Border, and the optional Effects and Animations panels.
 
 The editor shows sample items (Home / Section / Current Page); the real items are printed on the front end.

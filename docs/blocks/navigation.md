@@ -27,7 +27,7 @@ title: "Dynamic Menu"
 | `items_source` | string | `""` |
 | `tagName` | string | `"nav"` |
 | `menu_id` | string | `""` |
-| `arrow_icon` | string | `"far fa-angle-down"` |
+| `arrow_icon` | string | `"fas fa-angle-down"` |
 | `responsive` | boolean | `false` |
 | `collapse` | string | `"md"` |
 | `toggle` | object | `{}` |
@@ -40,7 +40,7 @@ title: "Dynamic Menu"
 | `style` | object | `{}` |
 | `items_icon_op` | boolean | `false` |
 | `count_badge` | boolean | `false` |
-| `items_icon` | string | `"far fa-link"` |
+| `items_icon` | string | `"fas fa-link"` |
 | `items_count` | string | `"8"` |
 | `post_type` | string | `"post"` |
 | `withTerms` | boolean | `false` |
@@ -73,7 +73,7 @@ A menu built on the server: a WordPress menu location, a list of taxonomy terms,
 - **Sidebar** (PB-500; not per screen, the menu has one set of styles):
   - **Navigation:** **HTML Wrapper** and **Menu Type** (Classic, Taxonomies, Posts List, Custom Items) side by side; **Menu Location** for Classic menus (with **Edit the Items Here**, see below), or the taxonomy or post type and **Max Items**; **Direction** (Vertical, Horizontal); chips **Open on Hover**, **Responsive**, **Item Icons**, **Count Items**, **With Terms**.
   - **Icons:** **Dropdown Icon**, and **Items Icon** when Item Icons is on.
-  - **Responsive** (when Responsive is on): **Mode** (Default, Dropdown, Offcanvas) and **Effect** side by side; **Collapse Below** (Tablet `md`, the default, or Desktop `lg`: the menu gets `hidden-md-down` or `hidden-lg-down`); chip **Toggle Button** with **Button Text**, **Button Classes** (default `btn square small primary`) and **Button Icon** (default `far fa-bars`).
+  - **Responsive** (when Responsive is on): **Mode** (Default, Dropdown, Offcanvas) and **Effect** side by side; **Collapse Below** (Tablet `md`, the default, or Desktop `lg`: the menu gets `hidden-md-down` or `hidden-lg-down`); chip **Toggle Button** with **Button Text**, **Button Classes** (default `btn square small primary`) and **Button Icon** (default `fas fa-bars`).
   - **Styling:** Typography and Colors & Background, the same as the toolbar, and **Dropdowns** (PB-190): text color (normal, hover), background (normal, item hover), **Min Width**, **Item Height**, **Item Padding**, **Radius**, **Border** (width, then its color) in px, and **Shadow** (None, Small, Medium, Large). Empty fields keep the theme's dropdown style.
 - **Mega menus:** give a [Container](./container) an ID and the classes `pds-megamenu`, then add the class `mgh-(that ID)` to the menu item it belongs to. The front-end script moves the container into that item.
 

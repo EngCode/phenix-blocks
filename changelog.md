@@ -12,6 +12,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Themes can keep the core block layouts** (Phenix Starter): a theme that declares `add_theme_support('pds-core-layout')` keeps WordPress's layout and elements styles (Group, Row, Stack, Grid, columns) when **Remove Core Layout Styles** is on. The switch is now applied after the theme loads.
 - **Full-width core sections stay full width with Phenix Blocks active**: the front-end script removed every `alignfull` class on the page, so block themes' full-width groups and covers shrank to the content width. Now only Phenix blocks drop the class, each from its own wrapper, on the server (`pds_blocks_front_alignfull()`).
 
+### Fixed
+- **Default icons showed empty boxes** (owner, 2026-12-18): the far (regular) defaults are not in the free Font Awesome regular set, so they are fas now: Icon Element (`fas fa-icons`; Icon Elements saved with `far fa-icons` still validate through a deprecation), Button icon, Dynamic Menu arrow, items and toggle icons, Breadcrumb home icon, Post Parts date and author icons, the lightbox close button and the bundled default content.
+
 ## [1.8.6] — 2026-12-18
 
 ### Fixed

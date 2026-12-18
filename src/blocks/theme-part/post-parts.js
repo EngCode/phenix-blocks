@@ -29,8 +29,8 @@ export const POST_PARTS = {
         description: __('The post date and author, and share buttons, as Phenix blocks.', 'pds-blocks'),
         blocks: [['phenix/group', {isFlexbox: true, flexbox: {align: 'align-center-y align-between'}, typography: {size: 'fs-14'}, metadata: {name: __('Post Info', 'pds-blocks')}}, [
             ['phenix/group', {isFlexbox: true, flexbox: {align: 'align-center-y'}}, [
-                ['phenix/text', {tagName: 'span', style: {hasIcon: true, icon: 'far fa-calendar-day', me: 15}, typography: {color: 'color-primary', weight: 'weight-bold'}, ...bind({content: 'date'})}],
-                ['phenix/text', {tagName: 'span', style: {hasIcon: true, icon: 'far fa-user'}, typography: {color: 'color-primary', weight: 'weight-bold'}, ...bind({content: 'author'})}],
+                ['phenix/text', {tagName: 'span', style: {hasIcon: true, icon: 'fas fa-calendar-day', me: 15}, typography: {color: 'color-primary', weight: 'weight-bold'}, ...bind({content: 'date'})}],
+                ['phenix/text', {tagName: 'span', style: {hasIcon: true, icon: 'fas fa-user'}, typography: {color: 'color-primary', weight: 'weight-bold'}, ...bind({content: 'author'})}],
             ]],
             ['phenix/group', {isFlexbox: true, flexbox: {align: 'align-center-y'}}, [
                 ['phenix/text', {tagName: 'span', content: __('Share', 'pds-blocks')}],

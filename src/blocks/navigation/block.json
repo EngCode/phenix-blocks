@@ -46,7 +46,7 @@
 
         "arrow_icon" : {
             "type": "string",
-            "default": "far fa-angle-down"
+            "default": "fas fa-angle-down"
         },
 
         "responsive" : {
@@ -111,7 +111,7 @@
 
         "items_icon" : {
             "type": "string",
-            "default": "far fa-link"
+            "default": "fas fa-link"
         },
 
         "items_count" : {

@@ -388,7 +388,8 @@ if (!function_exists('pds_data_binding_icon')) :
             return $tags->get_updated_html();
         }
         if (!$tags->next_tag()) return $html;
-        $saved = trim((string) ($parsed_block['attrs']['style']['icon'] ?? 'far fa-icons'));
+        //===> The Saved Default Icon: fas since 2.0.0-alpha.2, far before <===//
+        $saved = trim((string) ($parsed_block['attrs']['style']['icon'] ?? 'far fas fa-icons'));
         foreach (preg_split('/\s+/', $saved) as $class) if ($class !== '') $tags->remove_class($class);
 
         //===> An image in place of a font icon <===//

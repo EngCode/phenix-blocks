@@ -5,6 +5,11 @@ All notable changes to Phenix Blocks will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+- **Themes can keep the core block layouts** (Phenix Starter): a theme that declares `add_theme_support('pds-core-layout')` keeps WordPress's layout and elements styles (Group, Row, Stack, Grid, columns) when **Remove Core Layout Styles** is on. The switch is now applied after the theme loads.
+
 ## [1.8.6] — 2026-12-18
 
 ### Fixed

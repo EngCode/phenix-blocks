@@ -15,14 +15,14 @@
         }
     }
 
-    //===> Optimization Panel <===//
-    if (!function_exists('pds_optimization_panel')) {
-        function pds_optimization_panel() {
+    //===> Loading Screen Panel <===//
+    if (!function_exists('pds_loading_panel')) {
+        function pds_loading_panel() {
             //===> Start Data <===//
             $template_markup = '';
             ob_start();
             //===> Get Panel Template <===//
-            include(dirname(__FILE__) . '/panels/optimization.php');
+            include(dirname(__FILE__) . '/panels/loading.php');
             //===> Stop Data <===//
             $template_output = ob_get_clean();
             $template_markup .= $template_output;
@@ -51,10 +51,10 @@
                 ),
                 //==> Tabs Panel <==//
                 array(
-                    "title" => "Optimization",
-                    "slug"  => "pds-optimization",
-                    "icon"  => "pxi-trending-up",
-                    "content" => 'pds_optimization_panel',
+                    "title" => "Loading Screen",
+                    "slug"  => "pds-loading",
+                    "icon"  => "pxi-reset",
+                    "content" => 'pds_loading_panel',
                 ),
             ),
             //==> Show Submit Button <==//

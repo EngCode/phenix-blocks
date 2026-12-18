@@ -6,7 +6,7 @@ source: https://phenix-projects.test/blog/design-docs/performance-optimize/
 
 # Optimization Settings
 
-These settings are under **Design System → Optimization**. Each switch is a plugin option (listed in [Options](/developer/options)), and the code behind most of them is `PDS_Optimizer` in `inc/pds-optimizer.php`. Unless a section says otherwise, an option only changes the front end: the admin and the editor are left alone.
+These settings are on the **Design System → Optimization** page (the loading screen is the **Loading Screen** tab of **Design System**). Each switch is a plugin option (listed in [Options](/developer/options)), and the code behind most of them is `PDS_Optimizer` in `inc/pds-optimizer.php`. Unless a section says otherwise, an option only changes the front end: the admin and the editor are left alone.
 
 ## Core optimization
 

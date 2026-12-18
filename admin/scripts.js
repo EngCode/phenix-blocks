@@ -20,6 +20,9 @@
             });
             panels.forEach(panel => panel.hidden = panel.id !== slug);
             if (updateHash) history.replaceState(null, '', `#${slug}`);
+            //===> Settings forms return to the open tab after a save (options.php redirects to the referer) <===//
+            const referer = page.querySelector('input[name="_wp_http_referer"]');
+            if (referer) referer.value = `${referer.value.split('#')[0]}#${slug}`;
         };
 
         links.forEach(link => link.addEventListener('click', event => {

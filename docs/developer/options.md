@@ -28,28 +28,28 @@ title: "Options"
 | `pds_fonts` | Design System | yes | object, 6 keys |
 | `pds_icon_font` | Design System | yes | `"fontawesome-6"` |
 | `pds_icon_font_key` | Design System | yes | `""` |
+| `pds_gfonts_api_key` | Design System | yes | — |
 | `pds_reset` | Data Manager | yes | `"off"` |
-| `head_cleaner` | Design System | yes | `"on"` |
-| `wpc7_cleaner` | Design System | yes | `"on"` |
-| `newsletter_css` | Design System | yes | `""` |
-| `jquery_remove` | Design System | yes | `"on"` |
-| `blocks_optimizer` | Design System | yes | `"on"` |
-| `pds_remove_layout_support` | Design System | yes | — |
 | `pds_loading` | Design System | yes | object, 7 keys |
 | `pds_loading_enable` | Design System | yes | `""` |
-| `excerpt_length` | Design System | yes | `"175"` |
-| `pds_woo_css` | Design System | yes | `""` |
-| `pds_woo_js` | Design System | yes | `""` |
-| `pds_woo_status` | Design System | yes | `false` |
-| `pds_gfonts_api_key` | Design System | yes | — |
-| `pds_enable_thumbnails_sizes` | Design System | yes | — |
-| `pds_image_sizes` | Design System | yes | — |
-| `pds_keep_original_images` | Design System | yes | — |
-| `pds_remove_adminbar_spacing` | Design System | yes | — |
-| `pds_image_metadata` | Design System | yes | — |
-| `pds_remove_menu_ids` | Design System | yes | — |
-| `pds_missing_image_alt` | Design System | yes | — |
-| `pds_update_prerelease` | Design System | yes | — |
+| `head_cleaner` | Optimization | yes | `"on"` |
+| `wpc7_cleaner` | Optimization | yes | `"on"` |
+| `newsletter_css` | Optimization | yes | `""` |
+| `jquery_remove` | Optimization | yes | `"on"` |
+| `blocks_optimizer` | Optimization | yes | `"on"` |
+| `pds_remove_layout_support` | Optimization | yes | — |
+| `excerpt_length` | Optimization | yes | `"175"` |
+| `pds_woo_css` | Optimization | yes | `""` |
+| `pds_woo_js` | Optimization | yes | `""` |
+| `pds_woo_status` | Optimization | yes | `false` |
+| `pds_enable_thumbnails_sizes` | Optimization | yes | — |
+| `pds_image_sizes` | Optimization | yes | — |
+| `pds_keep_original_images` | Optimization | yes | — |
+| `pds_remove_adminbar_spacing` | Optimization | yes | — |
+| `pds_image_metadata` | Optimization | yes | — |
+| `pds_remove_menu_ids` | Optimization | yes | — |
+| `pds_missing_image_alt` | Optimization | yes | — |
+| `pds_update_prerelease` | Optimization | yes | — |
 
 <!-- generated:end -->
 

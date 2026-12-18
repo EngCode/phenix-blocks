@@ -2,11 +2,12 @@
 
 ## Admin menu
 
-`pds_admin_menu()` (`admin/pds-admin.php`, on `admin_menu` priority 99) adds two screens:
-- **Design System** (`?page=pds-admin`, `admin/main.php`): the Design Fonts and Optimization tabs.
+`pds_admin_menu()` (`admin/pds-admin.php`, on `admin_menu` priority 99) adds three screens:
+- **Design System** (`?page=pds-admin`, `admin/main.php`): the Design Fonts and Loading Screen tabs (`panels/fonts-settings.php`, `panels/loading.php`), settings group `pds-admin`.
 - **Design System → Data Manager** (`?page=pds-data-collection`, `admin/data-collection.php`).
+- **Design System → Optimization** (`?page=pds-optimization`, `admin/optimization.php`): the Optimization and Image Sizes tabs (`panels/optimization.php`, `panels/image-sizes.php`), settings group `pds-optimization`.
 
-Both need `manage_options`. The same function also changes the core admin menu:
+All need `manage_options`. Each settings page posts to `options.php` with its own group. `options.php` sets every option of the posted group that is missing from the form to empty (an unchecked switch), so an option must be in the group of the page that shows it: a page never touches another page's options. The same function also changes the core admin menu:
 - **Comments** moves under **Users**.
 - **Core Updates** moves under **Settings**.
 - A WooCommerce submenu item is removed.

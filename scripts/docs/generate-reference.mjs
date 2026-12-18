@@ -114,7 +114,7 @@ const adminPhp = read('admin/pds-admin.php');
 const listBody = adminPhp.slice(adminPhp.indexOf('function get_pds_options_list'), adminPhp.indexOf('return $pds_options;'));
 const options = [...listBody.matchAll(/array\('([a-z0-9_]+)',\s*'([a-z0-9-]+)'(?:,\s*(true|false))?\)/g)].map(m => ({ name: m[1], page: m[2], rest: m[3] === 'true' }));
 const defaults = JSON.parse(read('assets/json/default-options.json'));
-const screens = { 'pds-admin': 'Design System', 'pds-data-collection': 'Data Manager', 'pds-general': '—' };
+const screens = { 'pds-admin': 'Design System', 'pds-data-collection': 'Data Manager', 'pds-optimization': 'Optimization', 'pds-general': '—' };
 writeGenerated('developer/options.md', 'Options', [
     `${options.length} options, registered with \`register_setting()\` from \`get_pds_options_list()\` in \`admin/pds-admin.php\`. Defaults come from \`assets/json/default-options.json\`; they are added once per plugin version, and an option that isn't stored reads its default.`, '',
     '| Option | Screen | REST | Bundled default |', '|---|---|---|---|',

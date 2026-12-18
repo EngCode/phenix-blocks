@@ -98,6 +98,8 @@ Phase 3: separate the editor and admin from the Phenix front-end design system.
 - **`pds_blocks_options_render()`** (PB-111): deprecated, removed in 2.0.0. It stays only as the fallback for Posts Query, Taxonomies and Breadcrumbs saved before 2.0.0-alpha.2; convert them in Design System → Block Migration. Other callers get a `_deprecated_function` notice.
 
 ### Fixed
+- **Post Exporter, All Post Types** (PB-564): exported nothing, because "all" went to the query as a post type name; it now exports every public post type. An unknown post type returns an error.
+- **Posts Import keeps custom fields** (PB-565): import read `meta` while the exporter writes `post_meta`, so fields were lost on a round trip. It reads both now, unserialises the values and skips edit locks and the source site's featured image ID.
 - **Docs site builds again**: since 8 December the GitHub Pages build stopped on two `<Name>` placeholders in the changelog (read as unclosed HTML) and on changelog links to `docs/…` paths. They are fixed, CI now builds the site, and the Data Manager has an overview page with its Import/Export tab.
 - **`/wp/v2/posts` and `/wp/v2/pages` REST routes**: a Data Manager item that replaces the core `post` or `page` type (the bundled Blog Posts item does) moved the route to `/wp/v2/post`, which broke apps and plugins that read posts over the REST API. Core types and taxonomies (`category`, `post_tag`) keep their core REST base unless one is set.
 - **Image size checkboxes are visible**: the Image Sizes list showed only the size names, with no box to tick.

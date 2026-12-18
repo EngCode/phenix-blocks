@@ -23,8 +23,8 @@ The Data Manager saves through the plugin's `/options` REST endpoint: the page h
 ## Import/Export
 
 - **Import/Export Phenix Options**: **Export** downloads `pds-options.json`, every Phenix Blocks option with the Data Manager data (post types, taxonomies, fields, theme part options, menu locations). **Import** replaces the options with the ones in the file, then reloads the page.
-- **Post Exporter**: downloads the posts of one post type as JSON, with each post's featured image URL, excerpt and meta (in `post_meta`). Needs the `export` capability.
-- **Posts Import**: creates a published post for each entry of a JSON file: `post_type`, `post_title`, `post_content`, and `meta` (an object of meta key: value). Needs the `import` capability. It does not read the exporter's `post_meta`, so a file from the Post Exporter comes in without its meta.
+- **Post Exporter**: downloads the published posts of one post type, or of every public post type with **All Post Types**, as JSON, with each post's featured image URL, excerpt and meta (in `post_meta`). Needs the `export` capability.
+- **Posts Import**: creates a published post for each entry of a JSON file: `post_type`, `post_title`, `post_content`, and the meta, either the exporter's `post_meta` (each key with its list of values) or `meta` (an object of meta key: value, the older format). Edit locks and the featured image ID are skipped, because the IDs belong to the other site. Needs the `import` capability.
 - **Posts Remover**: moves every post of a post type to the trash after a confirmation, or deletes them for good with **Delete permanently (skip the trash)**. Administrators only.
 
 To move a whole site, use **Tools → Export** and **Tools → Import** for the content, and the options export above for the Phenix settings.

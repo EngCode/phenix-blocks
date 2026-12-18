@@ -7,7 +7,7 @@
     <div class="col-12 col-md-6 col-lg-5 divider-e">
         <h3 class="fs-16 mb-10"><?php echo esc_html__("Core Optimization", "pds-blocks");?></h3>
         <?php
-            echo pds_toggle_controls(array(
+            pds_toggle_controls(array(
                 array(
                     "name"  => 'jquery_remove',
                     "title" => 'Remove jQuery',
@@ -56,7 +56,7 @@
     <div class="col-12 col-md-6 col-lg-5">
         <h3 class="fs-16 mb-10"><?php echo esc_html__("Plugins Optimization", "pds-blocks");?></h3>
         <?php
-            echo pds_toggle_controls(array(
+            pds_toggle_controls(array(
                 array(
                     "name"  => 'wpc7_cleaner',
                     "title" => 'Contact Form 7',
@@ -84,19 +84,22 @@
             }
         ?>
 
+        <?php //===> Updates: only in the GitHub package, which ships the updater <===// ?>
+        <?php if (class_exists('PDS_Updater')) : ?>
         <h3 class="fs-16 mb-10 mt-30"><?php echo esc_html__("Updates", "pds-blocks");?></h3>
         <?php
-            echo pds_toggle_controls(array(
+            pds_toggle_controls(array(
                 array(
                     "name"  => 'pds_update_prerelease',
                     "title" => __('Include pre-releases (alpha, beta)', 'pds-blocks'),
-                    "value" => class_exists('PDS_Updater') && PDS_Updater::includePrereleases(),
+                    "value" => PDS_Updater::includePrereleases(),
                 ),
             ));
             if (current_user_can('update_plugins')) {
                 echo '<p class="fs-12 color-gray mt-5">' . esc_html__('Updates come from the plugin\'s GitHub releases.', 'pds-blocks') . ' <a href="' . esc_url(wp_nonce_url(admin_url('admin-post.php?action=pds_check_updates'), 'pds_check_updates')) . '">' . esc_html__('Check for updates now', 'pds-blocks') . '</a></p>';
             }
         ?>
+        <?php endif; ?>
 
         <!-- Other Options -->
         <h3 class="fs-16 mb-10 mt-30"><?php echo esc_html__("Other Options", "pds-blocks");?></h3>

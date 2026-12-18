@@ -12,13 +12,12 @@ The plugin bundles six icon fonts in `assets/webfonts/`. Choose the site's font 
 |---|---|---|
 | Font Awesome 7 Free (`fontawesome-7-free`) | `fas fa-house`, `far fa-bell`, `fab fa-github` | solid, regular, brands |
 | Font Awesome 6 Free (`fontawesome-6-free`) | the same | solid, regular, brands |
-| Font Awesome 5 Free (`fontawesome-5-free`) | the same, with 5.x names (`fa-home`) | solid, regular, brands |
 | UI Icons Rounded (`ui-icons-rounded`) | `fi fi-rounded fi-bold fi-add` | regular, bold, solid |
 | UI Icons Straight (`ui-icons-straight`) | `fi fi-straight fi-bold fi-add` | regular, bold, solid |
 | None (`none`) | no icon font is loaded | |
 
 - **Default.** A new site starts with Font Awesome 6 Free, the value in the bundled default options. If the option is empty, the code falls back to Font Awesome 7 Free.
-- **Old values.** Values saved by earlier versions still work: `fontawesome-5` and `fontawesome-6` map to the free version, any `*-pro` value maps to the free one, and `ui-icons` maps to UI Icons Straight.
+- **Old values.** Values saved by earlier versions still work: `fontawesome-6` maps to the free version, every Font Awesome 5 value (`fontawesome-5`, `fontawesome-5-free`, `fontawesome-5-pro`) maps to Font Awesome 6 Free (Font Awesome 5 was removed in 1.8.5), any `*-pro` value maps to the free one, and `ui-icons` maps to UI Icons Straight.
 - **How the fonts apply.** Every font sets its family, weight and glyph on `::before`, so text inside an icon element keeps the normal text font.
 - **UI Icons.** The style class (`fi-rounded` / `fi-straight`) and the weight class (`fi-regular`, `fi-bold`, `fi-solid`) go on the same element as the icon name.
 

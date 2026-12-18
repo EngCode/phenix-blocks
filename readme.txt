@@ -1,208 +1,131 @@
 === Phenix Blocks ===
-Contributors: abdullah.ramadan, abdullahramadan, EngCode
-Tags: phenix, phenix themes, phenix blocks, block, blocks, gutenberg blocks, gutenberg, block editor, metaboxes, post-types, taxonomies, optimizing, admin style, design system
-Version: 2.0.0-alpha.2
-Author: Abdullah.Ramadan
-Author URI:https://phenixthemes.com/en/abdullah-ramadan
+Contributors: abdullahramadan
+Tags: blocks, design system, rtl, custom post types, utility classes
 Requires at least: 7.0
 Tested up to: 7.0
 Requires PHP: 8.0
 Stable tag: 2.0.0-alpha.2
 License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-# Phenix
+A design system for the block editor: blocks that share one set of utility classes, RTL support, and tools for post types and custom fields.
 
-A UI framework for building WordPress sites with a unified design language.
+== Description ==
 
-## What it does
+Phenix Blocks brings the Phenix Design System to the block editor. Every block speaks the same utility classes (`pd-15`, `col-md-6`, `flexbox`), so layouts stay consistent from page to page, survive a theme switch, and are easy to read, reuse and generate.
 
-- **Front-end framework:** Utility-based CSS (padding, margin, grid, flexbox) with built-in RTL support. JavaScript components for animations, popups, sliders, and 3D viewers.
-- **Block system:** Custom Gutenberg blocks that share a single rendering engine. One vocabulary (`pd-15`, `flexbox`, `col-6`) across all blocks.
-- **Backend tools:** CPT creator, taxonomy creator, meta boxes, import/export, admin columns. Reduces the need for multiple plugins.
-- **Design system:** Consistent class naming and spacing scale that works across themes.
+The plugin is the engine and the theme is the paint: the plugin holds the blocks, the CSS framework, the front-end scripts and the admin tools; a theme only supplies `theme.json`, template parts and colours.
 
-## Requirements
+= Blocks =
 
-- WordPress 6.0+
-- PHP 7.4+
-- Node 20+ (for building from source)
+* **Layout:** Container, Grid Row, Grid Column, Group.
+* **Content:** Text Element, Button, Icon Element, Multimedia (images, video, sliders), Phenix Logo, List Item, Card.
+* **Navigation:** Dynamic Menu, Menu Item, Breadcrumb, Page Head.
+* **Dynamic content:** Posts Query, Users Query, Taxonomies, User Template, Theme Part, Logic Content, Custom Code.
+* **Interactive:** Popup/Modal.
 
-## Install from source
+Every block has the same options: spacing, sizes, colours, typography, borders, flexbox, grid, position, effects, animations, sliders, and values per screen size with visibility toggles.
 
-```bash
-git clone https://gitlab.com/EngCode/pds-blocks-pro.git
-cd pds-blocks-pro
-npm install
-npm run watch
-```
+= Dynamic values =
 
-## Build commands
+Bind block text, links and images to post fields, custom fields and site data.
 
-| Command | What it does |
-|---------|-------------|
-| `npm run watch` | Runs the SASS, TypeScript, extension and blocks watchers in parallel |
-| `npm run sass` | Watches the CSS framework (`assets/css/`) |
-| `npm run ts` | Watches the front-end JavaScript (`assets/js/phenix.js`) |
-| `npm run ext` | Watches the WooCommerce extension (`assets/js/woocommerce.js`) |
-| `npm run blocks` | Watches the Gutenberg blocks |
-| `npm run animate` | Watches the animation CSS |
-| `npm run blocks:build` | Builds the blocks once and regenerates `blocks-manifest.php` |
-| `npm run build` | Builds everything once (TS, extension, SASS, animations, blocks) |
+= CSS framework and front-end runtime =
 
-### Plugin Installation
+* Utility classes on a 0 to 100 spacing scale, a 12-column grid and breakpoints (`sm`, `md`, `lg`, `xl`).
+* Right-to-left stylesheets built in, with Arabic translations included.
+* `window.Phenix`, a small library for menus, dropdowns, popups, tabs, sliders, sticky headers, counters, scroll animations and form validation. Extra libraries load only on pages that use them.
 
-1. Download the plugin from [GitHub](https://github.com/EngCode/phenix-blocks)
-2. Upload to `/wp-content/plugins/pds-blocks`
-3. Activate through the WordPress Plugins menu
+= Data Manager =
 
-### Theme Installation
+Create custom post types, taxonomies, custom fields, meta boxes, block patterns, menu locations and admin columns from one screen, and move them between sites with JSON import and export.
 
-1. Download the [PDS Starter Theme](https://github.com/EngCode/pds-starter-free)
-2. Upload to `/wp-content/themes/`
-3. Activate through the WordPress Appearance menu
+= Optimization =
 
-## Architecture
+Optional clean-up of head tags, scripts, styles, images and core features, a page loading screen, and a spacing collector that turns custom spacing values into one small stylesheet.
 
-The plugin contains all blocks, CSS, JavaScript, and backend tools. The theme provides `theme.json` colors and optional template parts. Switching themes does not break the blocks because the design system lives in the plugin.
+= WooCommerce =
 
-Blocks use a shared renderer (`OptionsRenderer`) that reads block attributes and outputs CSS classes. This keeps the logic centralized rather than duplicated across 20+ block files.
+Theme support, product query and cart helpers, and a separate WooCommerce script, loaded only when WooCommerce is active.
 
-## Key Features
+= Documentation and source =
 
-- **Custom Gutenberg Blocks:** 20+ blocks for layout, content, dynamic queries, and interactive components
-- **Animation System:** Scroll-driven animations with progress tracking and exit animations
-- **3D Media Viewer:** Three.js integration for embedding interactive 3D models
-- **Third-Party Controls:** Slider, typewriter, parallax, and other JavaScript components
-- **Block Controls:** Per-device styling, spacing, colors, typography, borders, and positioning
-- **Theme Customization:** Modular SASS, JavaScript hooks, and dynamic template parts
-- **Developer Tools:** APIs for custom post types, taxonomies, meta boxes, and admin columns
-- **WooCommerce Integration:** Blocks and controls for e-commerce sites
-- **RTL Support:** Right-to-left layouts built into the framework, not added as an afterthought
-- **Translation Ready:** WordPress standard `.pot` file for localization
+* Documentation: https://engcode.github.io/phenix-blocks/
+* Source code (TypeScript, Sass and block sources, build scripts): https://github.com/EngCode/phenix-blocks
+* Build from source: `npm install`, then `npm run build`.
 
-## Documentation
+== External services ==
 
-- [Getting Started](https://engcode.github.io/phenix-blocks/getting-started/)
-- [Block Library](https://engcode.github.io/phenix-blocks/blocks/)
-- [Theme Customizing](https://engcode.github.io/phenix-blocks/getting-started/theme-customizing)
-- [Design System (CSS and JavaScript)](https://engcode.github.io/phenix-blocks/design-system/)
-- [Developer](https://engcode.github.io/phenix-blocks/developer/)
+The plugin connects to these services only in the cases listed.
 
-## Developer Tools
+= Google Fonts =
 
-### Post Management
-- **Bulk Operations:** Edit or delete multiple posts at once
-- **Import/Export:** Transfer posts between sites as JSON
+When you choose a Google font on the Design System screen (font settings, with **Enable Google Fonts** on), the site's pages load that font's stylesheet from fonts.googleapis.com and its files from fonts.gstatic.com. The visitor's browser sends its IP address and user agent to Google. When you also enter a Google Fonts API key, the settings screen asks the Google Fonts Developer API (www.googleapis.com) for the current font list, sending that key.
 
-### Custom Post Types & Taxonomies
-- **CPT Creator:** Build custom post types with UI, no code required
-- **Taxonomy Creator:** Build custom taxonomies, including hierarchical types
-- **Meta Boxes:** Add custom fields to any post type
+* Terms of service: https://developers.google.com/fonts/terms
+* Privacy policy: https://policies.google.com/privacy
 
-### Admin Enhancements
-- **Custom Admin Columns:** Add columns to the post list in the WordPress admin
-- **Asset Management:** Control which CSS and JavaScript files load on each page
-- **Developer Utilities:** Helper functions for common WordPress tasks
+= jsDelivr (country flags) =
 
-## Block Library
+The country list used by the country and phone form fields stores flag image addresses on jsDelivr (cdn.jsdelivr.net, files from the github.com/EngCode/pdb-assets repository). A browser that shows a flag requests the image from jsDelivr, sending its IP address and user agent. No other data is sent.
 
-### Layout
-- **Container:** Boxed or full-width content areas
-- **Grid Row:** Rows with responsive gap and alignment controls
-- **Grid Column:** Columns with per-device width controls
-- **Group:** Content grouping with background, border, and spacing options
-- **Theme Part:** Reusable template parts inside the block editor
+* Terms of service: https://www.jsdelivr.com/terms
+* Privacy policy: https://www.jsdelivr.com/terms/privacy-policy-jsdelivr-net
 
-### Content
-- **Text:** Typography controls (font, size, weight, color, line height)
-- **Media Element:** Images and video with responsive sizing and lazy loading
-- **Icon Element:** SVG icons from multiple libraries with color and size controls
-- **Button:** Styled links with hover states, icons, and sizing
-- **Logo:** Site logo with responsive width controls
-- **Page Head:** Page title and breadcrumb display
+== Installation ==
 
-### Interactive
-- **Popup:** Modal overlays with custom triggers, animations, and positioning
-- **Navigation:** Responsive menus with mobile toggle and dropdown support
-- **Custom Code:** HTML, CSS, and JavaScript injection inside the editor
-- **3D Viewer:** Interactive 3D models with camera controls and lighting
+1. In WordPress, go to Plugins → Add New Plugin, search for "Phenix Blocks" and install it. Or upload the plugin folder to `/wp-content/plugins/`.
+2. Activate the plugin.
+3. Open **Design System** in the admin menu to choose fonts, icons and the features you need.
+4. Add Phenix blocks from the block inserter. They are grouped under "Phenix".
 
-### Dynamic
-- **Query:** Post lists with filtering, sorting, and pagination
-- **Taxonomies:** Category and tag lists with custom styling
-- **Users Query:** User lists with filtering and avatar display
+== Frequently Asked Questions ==
 
-### Utility
-- **Logical Content:** Conditional display based on user role, device, or language
-- **PX Controls:** Form elements and interactive components for custom layouts
+= Do I need a special theme? =
 
-## Block Controls
+No. The blocks work with any block theme. A theme can map its own colours and fonts through `theme.json`, and the PDS Starter Theme (https://github.com/EngCode/pds-starter-free) shows a full site built with the plugin.
 
-Every block includes the same set of controls, organized by category:
+= Does it support right-to-left languages? =
 
-### Layout
-- Alignment (horizontal and vertical)
-- Dimensions (width, height, max-width, max-height)
-- Spacing (margin and padding with per-device values)
-- Position (static, relative, absolute, fixed)
-- Display (block, flex, grid, inline, none)
+Yes. RTL stylesheets load automatically on RTL sites, and the plugin ships Arabic translations.
 
-### Style
-- Colors (text, background, border, overlay)
-- Typography (font family, size, weight, style, line height, letter spacing)
-- Borders (width, style, color, radius)
-- Effects (shadows, opacity, blur, transform)
-- Animations (entrance, hover, scroll-driven)
+= Does the plugin send data anywhere? =
 
-### Responsive
-- Per-device settings (mobile, tablet, desktop)
-- Visibility toggles (hide on specific screen sizes)
-- Adaptive spacing and sizing per breakpoint
+Only in the cases listed under External services: Google Fonts when you choose a Google font, and flag images from jsDelivr. It has no tracking.
 
-## Theme Customization
+= What happens to my content if I deactivate the plugin? =
 
-The PDS Starter Theme uses a modular SASS structure:
+Static blocks keep their saved HTML, but their styles and scripts stop loading, so the layout loses its styling. Dynamic blocks (queries, menus, Theme Part) print nothing without the plugin.
 
-```
-sass/
-├── _theme-info.scss     # Theme metadata
-├── _theme-style.scss    # Main styles
-├── assets/              # Fonts, icons
-├── elements/            # Component overrides
-└── patches/             # Fixes and overrides
-```
+= Where do I report a bug? =
 
-Template parts for dynamic blocks are stored in `template-parts/`:
+In the support forum here, or on GitHub: https://github.com/EngCode/phenix-blocks/issues
 
-```
-template-parts/
-├── cards/             # Post card layouts for Query Block
-├── cards-taxonomies/  # Layouts for Taxonomies Block
-└── dynamic/           # Custom layouts for dynamic content
-```
+== Screenshots ==
 
-JavaScript customizations go in `style.js`, which runs alongside the Phenix front-end library.
+1. Phenix blocks in the block editor, with the shared block options.
+2. The Design System settings screen.
+3. The Data Manager: post types, taxonomies and custom fields.
+4. A page built with Phenix blocks on the front end, in English and Arabic.
 
-## Version History
+== Changelog ==
 
-### v1.5.5 — Build System Cleanup
-- Replaced deprecated `node-sass` with Dart `sass`
-- Upgraded `ts-loader`, `webpack`, `typescript` for Node 20+ compatibility
-- Removed babel packages that `@wordpress/scripts` already bundles
-- Removed `@wordpress/server-side-render` and `@wordpress/blocks` from explicit dependencies (WordPress provides them at runtime)
-- Added `.npmrc` so `npm install` works without flags on modern Node versions
-- Block build auto-discovers blocks from `src/blocks/` instead of using a manual entry list
+= 2.0.0-alpha.2 =
+* See the full changelog: https://github.com/EngCode/phenix-blocks/blob/main/changelog.md
 
-### v2.0.0 — Core Fixes
-- **CSS variable trap removed:** Replaced nested CSS variable fallbacks (`var(--pdt-md, var(--pdt-lg, var(--pdt)))`) with flat generated classes. A PHP collector generates the exact CSS needed on `save_post` and outputs it in `wp_head`. No inline style bloat. Better browser performance on complex pages.
-- **JavaScript core opened:** Added `Phenix.register()`, `Phenix.extend()`, and `Phenix.PhenixElements` access so external code can add methods without modifying the source. Added `.init()` and `.destroy()` lifecycle hooks for SPA framework integration.
-- **SASS cleanup:** Removed `.pdt-custom`, `.pdb-custom`, `.pds-custom`, `.pde-custom` and margin equivalents. Custom spacing values are handled by the collector, not CSS variables.
-- **Extension build support:** Multiple webpack entry points for compiling add-on files (e.g., `woocommerce.js`, `select.js`) as separate files that share the core global without duplicating it.
+== Upgrade Notice ==
 
-## License
+= 2.0.0-alpha.2 =
+Requires WordPress 7.0 and PHP 8.0.
 
-GPL-2.0-or-later
+== Credits ==
 
-## Author
+Bundled libraries, each under its own GPL-compatible licence:
 
-Abdullah Ramadan — https://phenixthemes.com
+* Splide 4.1.4, MIT, https://splidejs.com
+* Masonry 4.2.2, MIT, https://masonry.desandro.com
+* noUiSlider 14.5.0, MIT, https://refreshless.com/nouislider/
+* marqueee 1.4.8, https://www.npmjs.com/package/marqueee
+* tiny-typewriter, https://www.npmjs.com/package/tiny-typewriter
+* Font Awesome Free: icons CC BY 4.0, fonts SIL OFL 1.1, code MIT, https://fontawesome.com/license/free
+* Somar Sans and Somar Rounded fonts by Baianat Type Design

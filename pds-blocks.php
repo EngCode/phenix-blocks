@@ -9,7 +9,7 @@
   * Requires PHP: 8.0
   * Author: Abdullah.Ramadan
   * Author URI: https://phenixthemes.com
-  * License: GPL2
+  * License: GPLv2 or later
   * License URI: https://www.gnu.org/licenses/gpl-2.0.html
   * Text Domain: pds-blocks
   * Domain Path: /languages
@@ -60,7 +60,8 @@ require_once(PDS_BLOCKS_PATH . 'inc/pds-functions.php');
 require_once(PDS_BLOCKS_PATH . 'inc/pds-svg-sanitizer.php');
 require_once(PDS_BLOCKS_PATH . 'inc/pds-optimizer.php');
 require_once(PDS_BLOCKS_PATH . 'inc/pds-spacing-collector.php');
-require_once(PDS_BLOCKS_PATH . 'inc/pds-updater.php');
+//===> GitHub updater: left out of the WordPress.org package <===//
+if (file_exists(PDS_BLOCKS_PATH . 'inc/pds-updater.php')) require_once(PDS_BLOCKS_PATH . 'inc/pds-updater.php');
 //====> Assets and Blocks <====//
 require_once(PDS_BLOCKS_PATH . 'inc/pds-assets.php');
 require_once(PDS_BLOCKS_PATH . 'inc/pds-theme-json.php');

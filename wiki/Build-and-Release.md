@@ -17,6 +17,7 @@ Node 20 or newer, then `npm install`. `.npmrc` sets `engine-strict=false`; don't
 | `build:animate` / `animate` | `src/animations` | `assets/css/animations/*.css` |
 | `blocks:build` / `blocks` | `wp-scripts build` with `webpack.config.js`, then `wp-scripts build-blocks-manifest` | `assets/js/blocks/<folder>/index.js`, `index.asset.php`, the copied `block.json`, and `assets/js/blocks/blocks-manifest.php` |
 | `icons` | `scripts/build-icon-json.mjs`: the icon picker lists from the font CSS and woff2 files (`-- --check` only reports) | `assets/json/fa*-*.json`, `ui-icons.json` |
+| `dist:wporg` | `scripts/build-wporg.mjs`: the WordPress.org package. The committed files minus the same dev files as the release ZIP, minus `inc/pds-updater.php`, the `Update URI` header line, `README.md` and the `.map` files. Fails if `readme.txt`'s `Stable tag` differs from the plugin header | `dist/pds-blocks-<version>-wporg.zip` (not committed) |
 | `docs:ref` | `scripts/docs/generate-reference.mjs`: rewrites the generated parts of the docs | `docs/blocks/*.md`, `docs/developer/*.md`, utility tables |
 | `docs:check` | The same in check mode: fails if a block, option, hook or control has no page, a generated part is stale, a block page has no usage notes, or a page is still `status: unverified` | — |
 | `docs:dev` / `docs:build` / `docs:preview` | VitePress | the `dist` folder under `docs/.vitepress` (not committed) |

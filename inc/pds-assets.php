@@ -203,13 +203,9 @@ if (!function_exists('phenix_assets')) :
             $icons_font = "fontawesome-7-free";
         }
         
-        // Migrate old icon font values to new naming (remove pro, default to free)
-        if ($icons_font === 'fontawesome-5') {
-            $icons_font = 'fontawesome-5-free';
-        } else if ($icons_font === 'fontawesome-6') {
+        // Migrate old icon font values to new naming (remove pro, default to free); Font Awesome 5 was removed in 1.8.5, its sites get Font Awesome 6
+        if (in_array($icons_font, array('fontawesome-5', 'fontawesome-5-free', 'fontawesome-5-pro', 'fontawesome-6'), true)) {
             $icons_font = 'fontawesome-6-free';
-        } else if ($icons_font === 'fontawesome-5-pro') {
-            $icons_font = 'fontawesome-5-free';
         } else if ($icons_font === 'fontawesome-6-pro') {
             $icons_font = 'fontawesome-6-free';
         } else if ($icons_font === 'fontawesome-7-pro') {

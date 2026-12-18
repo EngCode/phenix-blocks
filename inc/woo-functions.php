@@ -262,10 +262,10 @@ if (!function_exists("pds_woo_attributes_select")):
             if (in_array($option_name, $exeptions)) { continue; }
 
             //===> Create Select Field <===//
-            echo '<div class="'.$wrapper_style.'">';
+            echo '<div class="'.esc_attr($wrapper_style).'">';
                 //===> Label <===//
-                if ($label && !empty($label)) { echo '<label for="'.$option_name.'" class="'.$label.'">'.str_replace("pa_", " ", $attribute_name).'</label>'; }
-                echo '<select name="attribute_'.$option_name.'" value="'.$selected_attr.'" id="'.$option_name.'" class="variation-control px-select form-control '.$style.'"  data-placeholder="'.__($attribute_name, 'woocommerce').'">';
+                if ($label && !empty($label)) { echo '<label for="'.esc_attr($option_name).'" class="'.esc_attr($label).'">'.esc_html(str_replace("pa_", " ", $attribute_name)).'</label>'; }
+                echo '<select name="attribute_'.esc_attr($option_name).'" value="'.esc_attr($selected_attr).'" id="'.esc_attr($option_name).'" class="variation-control px-select form-control '.esc_attr($style).'"  data-placeholder="'.esc_attr(wc_attribute_label($attribute_name)).'">';
                 //===> Create Options <===//
                 foreach ($options as $option) {
                     //===> Create Variation ID Holder <===//
@@ -296,11 +296,11 @@ if (!function_exists("pds_woo_attributes_select")):
 
                     //===> Default Select the First Option if not selected <===//
                     if (!$selected) {
-                        $selected = $available_variations[0]['attributes']['attribute_' . $option_name] == $option ? 'selected' : '';
+                        $selected = selected($available_variations[0]['attributes']['attribute_' . $option_name] == $option, true, false);
                     }
 
                     //===> Create the Option <===//
-                    echo '<option data-price="'.esc_attr(number_format($variation_price, 2, '.', '')).'" value="'.esc_attr($variation_id).'" data-product-image="'.$variation_image.'"'  .$selected.'>'.esc_html(str_replace("-", ".", $option)).'</option>';
+                    echo '<option data-price="'.esc_attr(number_format($variation_price, 2, '.', '')).'" value="'.esc_attr($variation_id).'" data-product-image="'.esc_url((string) $variation_image).'"' . $selected . '>'.esc_html(str_replace("-", ".", $option)).'</option>';  // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $selected comes from selected()
                 }
                 //====> End Select Field <====//
                 echo '</select>';
@@ -430,8 +430,8 @@ if (!function_exists('pds_get_product_callback')) :
         //===> Get the HTML <===//
         $html = ob_get_clean();
 
-        //===> Return the HTML <===//
-        echo $html;
+        //===> Return the HTML (the theme's template part) <===//
+        echo $html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- markup of the theme's quick-view template part
         wp_die();
     }
 

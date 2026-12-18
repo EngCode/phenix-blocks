@@ -4,6 +4,8 @@
 
 ## How WordPress finds it
 
+- `pds-blocks.php` loads `inc/pds-updater.php` only when the file exists. The WordPress.org package (`npm run dist:wporg`) leaves the file and the `Update URI` header out, so wordpress.org updates those sites; the Optimization page shows the Updates section only when `PDS_Updater` is loaded.
+
 - The plugin header has `Update URI: https://github.com/EngCode/phenix-blocks`. WordPress then never compares the plugin with wordpress.org; it calls the `update_plugins_github.com` filter instead. `checkUpdate()` answers that filter.
 - **`latestRelease()`** reads `https://api.github.com/repos/EngCode/phenix-blocks/releases?per_page=30` without a token:
   - The result is cached for 12 hours in the site transient `pds_updater_release`, or `pds_updater_release_pre` when pre-releases are on.

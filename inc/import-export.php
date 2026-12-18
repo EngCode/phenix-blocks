@@ -190,7 +190,7 @@ if (!function_exists('pds_posts_exporter')) :
 
             //===> Add Featured Image URL <===//
             $post_data->post_thumbnail = get_the_post_thumbnail_url($post->ID, 'full');
-            $post_data->post_excerpt = strip_tags(get_the_excerpt($post->ID));
+            $post_data->post_excerpt = wp_strip_all_tags(get_the_excerpt($post->ID));
             $post_data->post_meta = get_post_meta($post->ID);
 
             //===> Add Post the Extractor <===//

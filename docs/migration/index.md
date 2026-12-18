@@ -24,7 +24,7 @@ The update needs no manual step. On the first request, 2.x does the following:
 - **Default options.** Defaults for any new options are added once per version, tracked in `pds_defaults_version`. Values you already saved are never overwritten.
 - **Image sizes.** v1 set the core image sizes (thumbnail, medium, medium_large, large) to 0. While all four are still 0, they are restored to 150×150, 300×300, 768 and 1024×1024, and **Keep large originals as uploaded** is turned on, because v1 always behaved that way. Images uploaded under v1 have no smaller sizes until you regenerate them, for example with `wp media regenerate`.
 - **Loading screen.** **Enable Loading Screen** is turned on if the site had loading screen settings in v1; new sites start with it off.
-- **Icon font names.** Old names keep working: `fontawesome-5` and `fontawesome-6` map to their free versions, every `*-pro` value maps to the free one, and `ui-icons` maps to UI Icons Straight.
+- **Icon font names.** Old names keep working: `fontawesome-6` maps to its free version, every Font Awesome 5 value maps to Font Awesome 6 Free (Font Awesome 5 was removed in 1.8.5), every `*-pro` value maps to the free one, and `ui-icons` maps to UI Icons Straight.
 
 ## Content
 

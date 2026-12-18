@@ -21,9 +21,6 @@ const checkOnly = process.argv.includes('--check');
 
 //===> Icon sets: output file, CSS file, class prefix, font file(s) the glyph must exist in <===//
 const sets = [
-    { out: 'fa5-solid.json',   css: 'fontawesome-5-free.css', prefix: 'fa-', fonts: ['font-awesome-5-free/fa-solid-900.woff2'] },
-    { out: 'fa5-regular.json', css: 'fontawesome-5-free.css', prefix: 'fa-', fonts: ['font-awesome-5-free/fa-regular-400.woff2'] },
-    { out: 'fa5-brands.json',  css: 'fontawesome-5-free.css', prefix: 'fa-', fonts: ['font-awesome-5-free/fa-brands-400.woff2'] },
     { out: 'fa6-solid.json',   css: 'fontawesome-6-free.css', prefix: 'fa-', fonts: ['font-awesome-6-free/fa-solid-900.woff2'] },
     { out: 'fa6-regular.json', css: 'fontawesome-6-free.css', prefix: 'fa-', fonts: ['font-awesome-6-free/fa-regular-400.woff2'] },
     { out: 'fa6-brands.json',  css: 'fontawesome-6-free.css', prefix: 'fa-', fonts: ['font-awesome-6-free/fa-brands-400.woff2'] },

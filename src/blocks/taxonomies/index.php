@@ -125,7 +125,7 @@ function pds_taxonomies_render_legacy($block_attributes) {
     $template_part = pds_blocks_template_slug($block_attributes['template_part'] ?? '');
 
     //===> Grid Wrapper <===//
-    if (!empty($block_attributes['isFlexbox']) || isset($block_attributes['flexbox']['slider']) && $block_attributes['flexbox']['slider']) { echo '<div class="'.esc_attr($grid_classes).'" '.$slider_attrs.'>'; }
+    if (!empty($block_attributes['isFlexbox']) || isset($block_attributes['flexbox']['slider']) && $block_attributes['flexbox']['slider']) { echo '<div class="'.esc_attr($grid_classes).'" '.$slider_attrs.'>'; } // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $slider_attrs is built with esc_attr()
 
     //===> Loop Through Categories <===//
     foreach ($categories as $category) :

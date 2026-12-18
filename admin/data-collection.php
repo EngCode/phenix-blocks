@@ -20,7 +20,7 @@
                 </div>
                 <!-- Toolbar -->
                 <div class="pds-dm-toolbar">
-                    <input type="search" class="pds-dm-search form-control small radius-sm fs-13" data-target="<?php echo esc_attr($type); ?>" placeholder="<?php echo esc_attr__('Search', 'pds-blocks'); ?>" aria-label="<?php echo esc_attr(sprintf(__('Search %s', 'pds-blocks'), $title)); ?>" />
+                    <input type="search" class="pds-dm-search form-control small radius-sm fs-13" data-target="<?php echo esc_attr($type); ?>" placeholder="<?php echo esc_attr__('Search', 'pds-blocks'); ?>" aria-label="<?php /* translators: %s: data type name, such as Post Types */ echo esc_attr(sprintf(__('Search %s', 'pds-blocks'), $title)); ?>" />
                     <label class="pds-data-importer-wrapper btn small light radius-sm tx-icon pxi-upload">
                         <?php echo esc_html__('Import', 'pds-blocks'); ?>
                         <input type="file" accept=".json,application/json" class="hidden pds-data-importer" data-target="<?php echo esc_attr($type); ?>" />
@@ -165,6 +165,7 @@
         if (function_exists('pds_update_theme_parts')) pds_update_theme_parts(true);
 
         //===> Create New Page <===//
+        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- pds_add_admin_page() returns the admin page markup, escaped where it prints values
         echo pds_add_admin_page(
             //==> Page Title <==//
             __('Data Manager', 'pds-blocks'),

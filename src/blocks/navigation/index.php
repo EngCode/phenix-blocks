@@ -147,16 +147,17 @@ function px_navigation_render($block_attributes, $content) {
 
     //===> Wrapper Tag: only the tags the editor offers <===//
     $tag_name = isset($block_attributes['tagName']) && in_array($block_attributes['tagName'], array('nav', 'div', 'main', 'aside'), true) ? $block_attributes['tagName'] : 'nav';
-    $list_id = esc_attr($block_attributes['menu_id'] ?? '');
-    $menuClasses = esc_attr(trim($menuClasses));
+    $list_id = (string) ($block_attributes['menu_id'] ?? '');
+    $menuClasses = trim($menuClasses);
 
     //===> Start Navigation Wrapper <===//
-    echo $toggle_button; // escaped above
+    echo $toggle_button; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built above from escaped parts
+    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $tag_name is one of four allowed tags; the data attributes are built with esc_attr() above
     echo '<'.$tag_name.' class="'.esc_attr(trim("{$classNames} {$text_align}")).'" style="'.esc_attr($nav_style).'" '."{$menu_attrs} {$menu_id} {$mobile_mode} {$effect_type} {$hover_mode} {$arrow_icon}>";
         //===> Get Taxonomies Menu <===//
         if ($block_attributes['menu_type'] === "taxonomies") {
             //===> Create Menu <===//
-            echo '<ul class="'.$menuClasses.'" id="'.$list_id.'">';
+            echo '<ul class="'.esc_attr($menuClasses).'" id="'.esc_attr($list_id).'">';
                 //===> Get Categories List <===//
                 $categories = get_terms(array(
                     "parent" => 0,
@@ -175,7 +176,7 @@ function px_navigation_render($block_attributes, $content) {
                     };
 
                     //===> Create Item <===//
-                    echo '<li><a href="'.esc_url(get_category_link($category->term_id)).'">'.esc_html($category->name).$count_badge.'</a>';
+                    echo '<li><a href="'.esc_url(get_category_link($category->term_id)).'">'.esc_html($category->name).wp_kses_post($count_badge).'</a>';
 
                     //===> Check for Sub Terms as Dropdown Menu <===//
                     if ($block_attributes["withTerms"]) {
@@ -214,7 +215,7 @@ function px_navigation_render($block_attributes, $content) {
             ));
             
             //===> Create Menu <===//
-            echo '<ul class="'.$menuClasses.'" id="'.$list_id.'">';
+            echo '<ul class="'.esc_attr($menuClasses).'" id="'.esc_attr($list_id).'">';
                 //==== Start Query =====//
                 if ($menu_query->have_posts()) :
                     //==== Loop Start ====//
@@ -224,7 +225,7 @@ function px_navigation_render($block_attributes, $content) {
                             $count_badge = '<span class="posts-count float-end">'.absint(get_post_views($post->ID)).'</span>';
                         };
                         //===> Create Item <===//
-                        echo '<li><a href="'.esc_url(get_permalink($post->ID)).'">'.esc_html(get_the_title($post->ID)).$count_badge.'</a></li>';
+                        echo '<li><a href="'.esc_url(get_permalink($post->ID)).'">'.esc_html(get_the_title($post->ID)).wp_kses_post($count_badge).'</a></li>';
                     }
                     //=== Reset Query Data ===//
                     wp_reset_postdata();
@@ -234,11 +235,11 @@ function px_navigation_render($block_attributes, $content) {
         } 
         //===> Custom Items: the saved Menu Item blocks (PB-532) <===//
         elseif ($block_attributes['menu_type'] === "custom") {
-            echo '<ul class="'.$menuClasses.'" id="'.$list_id.'">'.$content.'</ul>';
+            echo '<ul class="'.esc_attr($menuClasses).'" id="'.esc_attr($list_id).'">'.$content.'</ul>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $content is the rendered inner Menu Item blocks
         }
         //===> Get Classic Menu <===//
         else {
-            echo wp_nav_menu(array(
+            wp_nav_menu(array(
                 'menu' => $block_attributes['menu_id'],
                 'menu_class' => $menuClasses,
                 'theme_location' => $block_attributes['menu_id'],
@@ -246,7 +247,7 @@ function px_navigation_render($block_attributes, $content) {
                 'container_class' => false,
             ));
         }
-    echo '</'.$tag_name.'>';
+    echo '</'.$tag_name.'>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- one of four allowed tags
     //===> End Navigation Wrapper <===//
 
     //===> Stop Collecting Data <===//

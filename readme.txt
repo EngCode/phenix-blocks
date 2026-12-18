@@ -4,7 +4,7 @@ Tags: blocks, design system, rtl, custom post types, utility classes
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.8.5
+Stable tag: 1.8.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -103,6 +103,12 @@ In the support forum here, or on GitHub: https://github.com/EngCode/phenix-block
 
 == Changelog ==
 
+= 1.8.6 =
+* Post Exporter: All Post Types exports every public post type.
+* Posts Import keeps the custom fields of exported posts.
+* Product quick view shows published products only.
+* Plugin Check fixes: input unslashed before sanitizing, direct file access guard.
+
 = 1.8.5 =
 * WordPress.org package: GPL licence, readme in the WordPress.org format, external services listed.
 * Escaping fixes in the WooCommerce variation select, Page Head, the settings switches and the menu lists.
@@ -110,6 +116,9 @@ In the support forum here, or on GitHub: https://github.com/EngCode/phenix-block
 * Full changelog: https://github.com/EngCode/phenix-blocks/blob/v1.x/changelog.md
 
 == Upgrade Notice ==
+
+= 1.8.6 =
+Security: the product quick view no longer renders drafts or private posts. Import/export fixes.
 
 = 1.8.5 =
 Font Awesome 5 is removed; sites that used it switch to Font Awesome 6 Free. Requires WordPress 6.8 and PHP 8.0.

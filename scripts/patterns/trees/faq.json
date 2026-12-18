@@ -1,0 +1,473 @@
+{
+ "name": "phenix/container",
+ "attributes": {
+  "metadata": {
+   "name": "FAQ: accordion"
+  },
+  "size": "container-md",
+  "isSection": true,
+  "align": "full",
+  "style": {
+   "support": [
+    "enable-padding"
+   ],
+   "pdt": 50,
+   "pdb": 50,
+   "pdt-md": 100,
+   "pdb-md": 100,
+   "background": {
+    "type": "color",
+    "value": "bg-white"
+   }
+  }
+ },
+ "innerBlocks": [
+  {
+   "name": "phenix/group",
+   "attributes": {
+    "metadata": {
+     "name": "Section head"
+    },
+    "style": {
+     "support": [
+      "enable-margin"
+     ],
+     "mb": 40,
+     "max_size": "w-max-640"
+    },
+    "typography": {
+     "align": "tx-align-center"
+    },
+    "className": "mgx-auto"
+   },
+   "innerBlocks": [
+    {
+     "name": "phenix/text",
+     "attributes": {
+      "content": "FAQ",
+      "typography": {
+       "size": "fs-14",
+       "weight": "weight-bold",
+       "color": "color-primary",
+       "tx-uppercase": "tx-uppercase"
+      },
+      "style": {
+       "support": [
+        "enable-margin"
+       ],
+       "mb": 10
+      }
+     }
+    },
+    {
+     "name": "phenix/text",
+     "attributes": {
+      "type": "headline",
+      "tagName": "h2",
+      "content": "Questions people ask",
+      "typography": {
+       "size": "fs-24",
+       "weight": "weight-bold",
+       "lineheight": "lineheight-130",
+       "size-lg": "display-lg-h5"
+      },
+      "style": {
+       "support": [
+        "enable-margin"
+       ],
+       "mb": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "phenix/group",
+   "attributes": {
+    "className": "px-accordion"
+   },
+   "innerBlocks": [
+    {
+     "name": "phenix/group",
+     "attributes": {
+      "style": {
+       "support": [
+        "enable-margin",
+        "enable-radius",
+        "enable-border"
+       ],
+       "mb": 15,
+       "radius": "radius-md",
+       "background": {
+        "type": "color",
+        "value": "bg-white"
+       },
+       "border-top": 1,
+       "border-bottom": 1,
+       "border-start": 1,
+       "border-end": 1,
+       "border-style": "border-solid",
+       "border-color": {
+        "type": "color",
+        "value": "border-alpha-10"
+       }
+      }
+     },
+     "innerBlocks": [
+      {
+       "name": "phenix/text",
+       "attributes": {
+        "type": "headline",
+        "tagName": "h3",
+        "content": "How long does a project take?",
+        "typography": {
+         "size": "fs-16",
+         "weight": "weight-medium"
+        },
+        "style": {
+         "hasIcon": true,
+         "icon": "fas fa-square-plus",
+         "icon-large": "icon-lg",
+         "support": [
+          "enable-padding",
+          "enable-margin"
+         ],
+         "pdt": 15,
+         "pdb": 15,
+         "pds": 20,
+         "pde": 15,
+         "mb": 0
+        },
+        "className": "display-flex flow-reverse align-center-y align-between icon-end accordion-btn mouse-pointer",
+        "metadata": {
+         "name": "Accordion Trigger"
+        }
+       }
+      },
+      {
+       "name": "phenix/group",
+       "attributes": {
+        "style": {
+         "support": [
+          "enable-padding"
+         ],
+         "pdt": 15,
+         "pdb": 20,
+         "pds": 20,
+         "pde": 20
+        },
+        "typography": {
+         "size": "fs-15",
+         "color": "color-gray"
+        },
+        "className": "accordion-content hidden divider-t",
+        "metadata": {
+         "name": "Accordion Content"
+        }
+       },
+       "innerBlocks": [
+        {
+         "name": "phenix/text",
+         "attributes": {
+          "content": "Most sites take four to eight weeks, from the first call to launch.",
+          "style": {
+           "support": [
+            "enable-margin"
+           ],
+           "mb": 0
+          }
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "phenix/group",
+     "attributes": {
+      "style": {
+       "support": [
+        "enable-margin",
+        "enable-radius",
+        "enable-border"
+       ],
+       "mb": 15,
+       "radius": "radius-md",
+       "background": {
+        "type": "color",
+        "value": "bg-white"
+       },
+       "border-top": 1,
+       "border-bottom": 1,
+       "border-start": 1,
+       "border-end": 1,
+       "border-style": "border-solid",
+       "border-color": {
+        "type": "color",
+        "value": "border-alpha-10"
+       }
+      }
+     },
+     "innerBlocks": [
+      {
+       "name": "phenix/text",
+       "attributes": {
+        "type": "headline",
+        "tagName": "h3",
+        "content": "Can my team edit the site?",
+        "typography": {
+         "size": "fs-16",
+         "weight": "weight-medium"
+        },
+        "style": {
+         "hasIcon": true,
+         "icon": "fas fa-square-plus",
+         "icon-large": "icon-lg",
+         "support": [
+          "enable-padding",
+          "enable-margin"
+         ],
+         "pdt": 15,
+         "pdb": 15,
+         "pds": 20,
+         "pde": 15,
+         "mb": 0
+        },
+        "className": "display-flex flow-reverse align-center-y align-between icon-end accordion-btn mouse-pointer",
+        "metadata": {
+         "name": "Accordion Trigger"
+        }
+       }
+      },
+      {
+       "name": "phenix/group",
+       "attributes": {
+        "style": {
+         "support": [
+          "enable-padding"
+         ],
+         "pdt": 15,
+         "pdb": 20,
+         "pds": 20,
+         "pde": 20
+        },
+        "typography": {
+         "size": "fs-15",
+         "color": "color-gray"
+        },
+        "className": "accordion-content hidden divider-t",
+        "metadata": {
+         "name": "Accordion Content"
+        }
+       },
+       "innerBlocks": [
+        {
+         "name": "phenix/text",
+         "attributes": {
+          "content": "Yes. Every page is built from blocks your team can change in the editor.",
+          "style": {
+           "support": [
+            "enable-margin"
+           ],
+           "mb": 0
+          }
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "phenix/group",
+     "attributes": {
+      "style": {
+       "support": [
+        "enable-margin",
+        "enable-radius",
+        "enable-border"
+       ],
+       "mb": 15,
+       "radius": "radius-md",
+       "background": {
+        "type": "color",
+        "value": "bg-white"
+       },
+       "border-top": 1,
+       "border-bottom": 1,
+       "border-start": 1,
+       "border-end": 1,
+       "border-style": "border-solid",
+       "border-color": {
+        "type": "color",
+        "value": "border-alpha-10"
+       }
+      }
+     },
+     "innerBlocks": [
+      {
+       "name": "phenix/text",
+       "attributes": {
+        "type": "headline",
+        "tagName": "h3",
+        "content": "Do you work with right-to-left languages?",
+        "typography": {
+         "size": "fs-16",
+         "weight": "weight-medium"
+        },
+        "style": {
+         "hasIcon": true,
+         "icon": "fas fa-square-plus",
+         "icon-large": "icon-lg",
+         "support": [
+          "enable-padding",
+          "enable-margin"
+         ],
+         "pdt": 15,
+         "pdb": 15,
+         "pds": 20,
+         "pde": 15,
+         "mb": 0
+        },
+        "className": "display-flex flow-reverse align-center-y align-between icon-end accordion-btn mouse-pointer",
+        "metadata": {
+         "name": "Accordion Trigger"
+        }
+       }
+      },
+      {
+       "name": "phenix/group",
+       "attributes": {
+        "style": {
+         "support": [
+          "enable-padding"
+         ],
+         "pdt": 15,
+         "pdb": 20,
+         "pds": 20,
+         "pde": 20
+        },
+        "typography": {
+         "size": "fs-15",
+         "color": "color-gray"
+        },
+        "className": "accordion-content hidden divider-t",
+        "metadata": {
+         "name": "Accordion Content"
+        }
+       },
+       "innerBlocks": [
+        {
+         "name": "phenix/text",
+         "attributes": {
+          "content": "Yes. Layouts mirror for Arabic and other right-to-left languages.",
+          "style": {
+           "support": [
+            "enable-margin"
+           ],
+           "mb": 0
+          }
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "phenix/group",
+     "attributes": {
+      "style": {
+       "support": [
+        "enable-margin",
+        "enable-radius",
+        "enable-border"
+       ],
+       "mb": 15,
+       "radius": "radius-md",
+       "background": {
+        "type": "color",
+        "value": "bg-white"
+       },
+       "border-top": 1,
+       "border-bottom": 1,
+       "border-start": 1,
+       "border-end": 1,
+       "border-style": "border-solid",
+       "border-color": {
+        "type": "color",
+        "value": "border-alpha-10"
+       }
+      }
+     },
+     "innerBlocks": [
+      {
+       "name": "phenix/text",
+       "attributes": {
+        "type": "headline",
+        "tagName": "h3",
+        "content": "What happens after launch?",
+        "typography": {
+         "size": "fs-16",
+         "weight": "weight-medium"
+        },
+        "style": {
+         "hasIcon": true,
+         "icon": "fas fa-square-plus",
+         "icon-large": "icon-lg",
+         "support": [
+          "enable-padding",
+          "enable-margin"
+         ],
+         "pdt": 15,
+         "pdb": 15,
+         "pds": 20,
+         "pde": 15,
+         "mb": 0
+        },
+        "className": "display-flex flow-reverse align-center-y align-between icon-end accordion-btn mouse-pointer",
+        "metadata": {
+         "name": "Accordion Trigger"
+        }
+       }
+      },
+      {
+       "name": "phenix/group",
+       "attributes": {
+        "style": {
+         "support": [
+          "enable-padding"
+         ],
+         "pdt": 15,
+         "pdb": 20,
+         "pds": 20,
+         "pde": 20
+        },
+        "typography": {
+         "size": "fs-15",
+         "color": "color-gray"
+        },
+        "className": "accordion-content hidden divider-t",
+        "metadata": {
+         "name": "Accordion Content"
+        }
+       },
+       "innerBlocks": [
+        {
+         "name": "phenix/text",
+         "attributes": {
+          "content": "We stay available for questions, updates and new pages.",
+          "style": {
+           "support": [
+            "enable-margin"
+           ],
+           "mb": 0
+          }
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

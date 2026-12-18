@@ -1,0 +1,205 @@
+{
+ "name": "phenix/container",
+ "attributes": {
+  "metadata": {
+   "name": "Hero: text and image"
+  },
+  "size": "container-xl",
+  "isSection": true,
+  "align": "full",
+  "style": {
+   "support": [
+    "enable-padding"
+   ],
+   "pdt": 50,
+   "pdb": 50,
+   "pdt-md": 100,
+   "pdb-md": 100,
+   "background": {
+    "type": "color",
+    "value": "bg-offwhite-primary"
+   }
+  }
+ },
+ "innerBlocks": [
+  {
+   "name": "phenix/row",
+   "attributes": {
+    "flexbox": {
+     "align": "align-center-y align-between",
+     "gpy": 30
+    }
+   },
+   "innerBlocks": [
+    {
+     "name": "phenix/column",
+     "attributes": {
+      "size": "12",
+      "responsive": {
+       "size-lg": "6"
+      },
+      "style": {
+       "support": [
+        "enable-animations"
+       ],
+       "animation": {
+        "group": true
+       }
+      }
+     },
+     "innerBlocks": [
+      {
+       "name": "phenix/text",
+       "attributes": {
+        "content": "Phenix Blocks",
+        "typography": {
+         "size": "fs-14",
+         "weight": "weight-bold",
+         "color": "color-primary",
+         "tx-uppercase": "tx-uppercase"
+        },
+        "style": {
+         "support": [
+          "enable-margin"
+         ],
+         "mb": 15
+        }
+       }
+      },
+      {
+       "name": "phenix/text",
+       "attributes": {
+        "type": "headline",
+        "tagName": "h1",
+        "content": "Build a site your visitors remember",
+        "typography": {
+         "size": "fs-30",
+         "size-md": "display-md-h3",
+         "size-lg": "display-lg-h2",
+         "weight": "weight-bold",
+         "lineheight": "lineheight-120"
+        },
+        "style": {
+         "support": [
+          "enable-margin",
+          "enable-animations"
+         ],
+         "mb": 20,
+         "animation": {
+          "name": "fadeInUp"
+         }
+        }
+       }
+      },
+      {
+       "name": "phenix/text",
+       "attributes": {
+        "content": "Ready-made pages and sections, clean typography and colours you set once. Launch a business site in an afternoon and keep improving it from the editor.",
+        "typography": {
+         "size": "fs-17",
+         "lineheight": "lineheight-150",
+         "color": "color-gray"
+        },
+        "style": {
+         "support": [
+          "enable-margin"
+         ],
+         "mb": 30
+        }
+       }
+      },
+      {
+       "name": "phenix/group",
+       "attributes": {
+        "isFlexbox": true,
+        "flexbox": {
+         "align": "align-center-y"
+        }
+       },
+       "innerBlocks": [
+        {
+         "name": "phenix/button",
+         "attributes": {
+          "label": "Get started",
+          "isLink": true,
+          "url": "https://pds-pattern-home.invalid/contact/",
+          "size": "normal",
+          "style": {
+           "background": {
+            "type": "color",
+            "value": "bg-primary"
+           },
+           "support": [
+            "enable-radius",
+            "enable-margin"
+           ],
+           "radius": "radius-md",
+           "me": 10,
+           "mb": 10
+          }
+         }
+        },
+        {
+         "name": "phenix/button",
+         "attributes": {
+          "label": "Our services",
+          "isLink": true,
+          "url": "https://pds-pattern-home.invalid/services/",
+          "size": "normal",
+          "style": {
+           "background": {
+            "type": "color",
+            "value": "bg-primary"
+           },
+           "support": [
+            "enable-radius",
+            "enable-margin"
+           ],
+           "radius": "radius-md",
+           "mb": 10
+          },
+          "outline": "outline"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "phenix/column",
+     "attributes": {
+      "style": {
+       "support": [
+        "enable-animations"
+       ],
+       "animation": {
+        "name": "fadeInEnd"
+       }
+      },
+      "size": "12",
+      "responsive": {
+       "size-lg": "5"
+      }
+     },
+     "innerBlocks": [
+      {
+       "name": "phenix/media-element",
+       "attributes": {
+        "setting": {
+         "size": "4x3",
+         "src": "https://pds-pattern-images.invalid/hero.svg"
+        },
+        "style": {
+         "support": [
+          "enable-radius"
+         ],
+         "radius": "radius-xl"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

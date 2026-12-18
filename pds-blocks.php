@@ -68,6 +68,7 @@ require_once(PDS_BLOCKS_PATH . 'inc/pds-assets.php');
 require_once(PDS_BLOCKS_PATH . 'inc/pds-theme-json.php');
 require_once(PDS_BLOCKS_PATH . 'src/blocks/blocks.php');
 require_once(PDS_BLOCKS_PATH . 'inc/pds-block-bindings.php');
+require_once(PDS_BLOCKS_PATH . 'inc/pds-patterns.php');
 //====> Other Features <====//
 require_once(PDS_BLOCKS_PATH . 'inc/import-export.php');
 

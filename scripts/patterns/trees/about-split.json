@@ -1,0 +1,405 @@
+{
+ "name": "phenix/container",
+ "attributes": {
+  "metadata": {
+   "name": "About: image and checklist"
+  },
+  "size": "container-xl",
+  "isSection": true,
+  "align": "full",
+  "style": {
+   "support": [
+    "enable-padding"
+   ],
+   "pdt": 50,
+   "pdb": 50,
+   "pdt-md": 100,
+   "pdb-md": 100
+  }
+ },
+ "innerBlocks": [
+  {
+   "name": "phenix/row",
+   "attributes": {
+    "flexbox": {
+     "align": "align-center-y align-between",
+     "gpy": 30
+    }
+   },
+   "innerBlocks": [
+    {
+     "name": "phenix/column",
+     "attributes": {
+      "style": {
+       "support": [
+        "enable-animations"
+       ],
+       "animation": {
+        "name": "fadeInStart"
+       }
+      },
+      "size": "12",
+      "responsive": {
+       "size-lg": "5"
+      }
+     },
+     "innerBlocks": [
+      {
+       "name": "phenix/media-element",
+       "attributes": {
+        "setting": {
+         "size": "4x3",
+         "src": "https://pds-pattern-images.invalid/about.svg"
+        },
+        "style": {
+         "support": [
+          "enable-radius"
+         ],
+         "radius": "radius-xl"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "phenix/column",
+     "attributes": {
+      "size": "12",
+      "responsive": {
+       "size-lg": "6"
+      }
+     },
+     "innerBlocks": [
+      {
+       "name": "phenix/text",
+       "attributes": {
+        "content": "About us",
+        "typography": {
+         "size": "fs-14",
+         "weight": "weight-bold",
+         "color": "color-primary",
+         "tx-uppercase": "tx-uppercase"
+        },
+        "style": {
+         "support": [
+          "enable-margin"
+         ],
+         "mb": 10
+        }
+       }
+      },
+      {
+       "name": "phenix/text",
+       "attributes": {
+        "type": "headline",
+        "tagName": "h2",
+        "content": "A clear process from first call to launch",
+        "typography": {
+         "size": "fs-24",
+         "weight": "weight-bold",
+         "lineheight": "lineheight-130",
+         "size-lg": "display-lg-h5"
+        },
+        "style": {
+         "support": [
+          "enable-margin"
+         ],
+         "mb": 20
+        }
+       }
+      },
+      {
+       "name": "phenix/text",
+       "attributes": {
+        "content": "We agree on goals and pages first, then design with your real content. You see progress every week and can edit the site yourself from day one.",
+        "typography": {
+         "size": "fs-16",
+         "lineheight": "lineheight-150",
+         "color": "color-gray"
+        },
+        "style": {
+         "support": [
+          "enable-margin"
+         ],
+         "mb": 25
+        }
+       }
+      },
+      {
+       "name": "phenix/group",
+       "attributes": {
+        "isFlexbox": true,
+        "flexbox": {
+         "align": "align-center-y",
+         "nowrap": "flow-nowrap"
+        },
+        "style": {
+         "support": [
+          "enable-margin"
+         ],
+         "mb": 10
+        }
+       },
+       "innerBlocks": [
+        {
+         "name": "phenix/icon-element",
+         "attributes": {
+          "style": {
+           "icon": "fas fa-check",
+           "dimensions": "24",
+           "support": [
+            "enable-radius",
+            "enable-margin"
+           ],
+           "me": 10,
+           "radius": "radius-circle",
+           "background": {
+            "type": "color",
+            "value": "bg-primary"
+           },
+           "other-effects": [
+            "flex-shrink-off"
+           ]
+          },
+          "typography": {
+           "color": "color-white",
+           "size": "fs-12"
+          }
+         }
+        },
+        {
+         "name": "phenix/text",
+         "attributes": {
+          "content": "Plan the pages and the message",
+          "typography": {
+           "size": "fs-15",
+           "lineheight": "lineheight-150"
+          },
+          "style": {
+           "support": [
+            "enable-margin"
+           ],
+           "mb": 0
+          }
+         }
+        }
+       ]
+      },
+      {
+       "name": "phenix/group",
+       "attributes": {
+        "isFlexbox": true,
+        "flexbox": {
+         "align": "align-center-y",
+         "nowrap": "flow-nowrap"
+        },
+        "style": {
+         "support": [
+          "enable-margin"
+         ],
+         "mb": 10
+        }
+       },
+       "innerBlocks": [
+        {
+         "name": "phenix/icon-element",
+         "attributes": {
+          "style": {
+           "icon": "fas fa-check",
+           "dimensions": "24",
+           "support": [
+            "enable-radius",
+            "enable-margin"
+           ],
+           "me": 10,
+           "radius": "radius-circle",
+           "background": {
+            "type": "color",
+            "value": "bg-primary"
+           },
+           "other-effects": [
+            "flex-shrink-off"
+           ]
+          },
+          "typography": {
+           "color": "color-white",
+           "size": "fs-12"
+          }
+         }
+        },
+        {
+         "name": "phenix/text",
+         "attributes": {
+          "content": "Design with your brand colours and fonts",
+          "typography": {
+           "size": "fs-15",
+           "lineheight": "lineheight-150"
+          },
+          "style": {
+           "support": [
+            "enable-margin"
+           ],
+           "mb": 0
+          }
+         }
+        }
+       ]
+      },
+      {
+       "name": "phenix/group",
+       "attributes": {
+        "isFlexbox": true,
+        "flexbox": {
+         "align": "align-center-y",
+         "nowrap": "flow-nowrap"
+        },
+        "style": {
+         "support": [
+          "enable-margin"
+         ],
+         "mb": 10
+        }
+       },
+       "innerBlocks": [
+        {
+         "name": "phenix/icon-element",
+         "attributes": {
+          "style": {
+           "icon": "fas fa-check",
+           "dimensions": "24",
+           "support": [
+            "enable-radius",
+            "enable-margin"
+           ],
+           "me": 10,
+           "radius": "radius-circle",
+           "background": {
+            "type": "color",
+            "value": "bg-primary"
+           },
+           "other-effects": [
+            "flex-shrink-off"
+           ]
+          },
+          "typography": {
+           "color": "color-white",
+           "size": "fs-12"
+          }
+         }
+        },
+        {
+         "name": "phenix/text",
+         "attributes": {
+          "content": "Build on the WordPress block editor",
+          "typography": {
+           "size": "fs-15",
+           "lineheight": "lineheight-150"
+          },
+          "style": {
+           "support": [
+            "enable-margin"
+           ],
+           "mb": 0
+          }
+         }
+        }
+       ]
+      },
+      {
+       "name": "phenix/group",
+       "attributes": {
+        "isFlexbox": true,
+        "flexbox": {
+         "align": "align-center-y",
+         "nowrap": "flow-nowrap"
+        },
+        "style": {
+         "support": [
+          "enable-margin"
+         ],
+         "mb": 10
+        }
+       },
+       "innerBlocks": [
+        {
+         "name": "phenix/icon-element",
+         "attributes": {
+          "style": {
+           "icon": "fas fa-check",
+           "dimensions": "24",
+           "support": [
+            "enable-radius",
+            "enable-margin"
+           ],
+           "me": 10,
+           "radius": "radius-circle",
+           "background": {
+            "type": "color",
+            "value": "bg-primary"
+           },
+           "other-effects": [
+            "flex-shrink-off"
+           ]
+          },
+          "typography": {
+           "color": "color-white",
+           "size": "fs-12"
+          }
+         }
+        },
+        {
+         "name": "phenix/text",
+         "attributes": {
+          "content": "Train your team to edit and publish",
+          "typography": {
+           "size": "fs-15",
+           "lineheight": "lineheight-150"
+          },
+          "style": {
+           "support": [
+            "enable-margin"
+           ],
+           "mb": 0
+          }
+         }
+        }
+       ]
+      },
+      {
+       "name": "phenix/group",
+       "attributes": {
+        "style": {
+         "support": [
+          "enable-margin"
+         ],
+         "mt": 30
+        }
+       },
+       "innerBlocks": [
+        {
+         "name": "phenix/button",
+         "attributes": {
+          "label": "Learn more",
+          "isLink": true,
+          "url": "https://pds-pattern-home.invalid/about/",
+          "size": "small",
+          "style": {
+           "background": {
+            "type": "color",
+            "value": "bg-primary"
+           },
+           "support": [
+            "enable-radius"
+           ],
+           "radius": "radius-md"
+          }
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

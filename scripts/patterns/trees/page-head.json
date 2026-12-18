@@ -1,0 +1,63 @@
+{
+ "name": "phenix/container",
+ "attributes": {
+  "metadata": {
+   "name": "Page head: title and breadcrumb"
+  },
+  "size": "container-xl",
+  "isSection": true,
+  "align": "full",
+  "style": {
+   "support": [
+    "enable-padding"
+   ],
+   "pdt": 50,
+   "pdb": 50,
+   "pdt-md": 70,
+   "pdb-md": 70,
+   "background": {
+    "type": "color",
+    "value": "bg-offwhite-primary"
+   }
+  }
+ },
+ "innerBlocks": [
+  {
+   "name": "phenix/text",
+   "attributes": {
+    "type": "headline",
+    "tagName": "h1",
+    "content": "Page title",
+    "typography": {
+     "size": "fs-28",
+     "size-lg": "display-lg-h4",
+     "weight": "weight-bold"
+    },
+    "style": {
+     "support": [
+      "enable-margin"
+     ],
+     "mb": 10
+    },
+    "metadata": {
+     "bindings": {
+      "content": {
+       "source": "phenix/data",
+       "args": {
+        "key": "page_title"
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "phenix/breadcrumb",
+   "attributes": {
+    "typography": {
+     "size": "fs-14"
+    }
+   }
+  }
+ ]
+}

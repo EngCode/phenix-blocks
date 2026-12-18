@@ -1,0 +1,40 @@
+{
+  "name": "phenix/container",
+  "attributes": {
+    "metadata": {"name": "Footer"},
+    "tagName": "footer", "size": "container-xl", "isSection": true, "align": "full",
+    "typography": {"color": "color-white"},
+    "style": {"support": ["enable-padding"], "pdt": 50, "pdt-md": 70, "background": {"type": "color", "value": "bg-dark"}}
+  },
+  "innerBlocks": [
+    {"name": "phenix/row", "attributes": {"flexbox": {"gpy": 30}, "style": {"support": ["enable-margin"], "mb": 40}}, "innerBlocks": [
+      {"name": "phenix/column", "attributes": {"size": "12", "responsive": {"size-lg": "4"}}, "innerBlocks": [
+        {"name": "phenix/logo", "attributes": {"site_title": "Site name", "size": "42", "site_link": "/"}},
+        {"name": "phenix/text", "attributes": {"content": "Two lines about the company: what it does and where.", "typography": {"size": "fs-14", "lineheight": "lineheight-150"}, "style": {"support": ["enable-margin"], "mt": 15, "mb": 20}}},
+        {"name": "phenix/group", "attributes": {"isFlexbox": true, "flexbox": {"gpx": 10}}, "innerBlocks": [
+          {"name": "phenix/button", "attributes": {"label": "Facebook", "type": "btn square tooltip-bottom", "icon": "fab fa-facebook-f", "size": "small", "isLink": true, "inNewTab": true, "url": "https://facebook.com/", "typography": {"color": "color-white"}, "style": {"background": {"type": "color", "value": "bg-facebook"}, "support": ["enable-radius"], "radius": "radius-circle"}}},
+          {"name": "phenix/button", "attributes": {"label": "LinkedIn", "type": "btn square tooltip-bottom", "icon": "fab fa-linkedin-in", "size": "small", "isLink": true, "inNewTab": true, "url": "https://linkedin.com/", "typography": {"color": "color-white"}, "style": {"background": {"type": "color", "value": "bg-linkedin"}, "support": ["enable-radius"], "radius": "radius-circle"}}},
+          {"name": "phenix/button", "attributes": {"label": "WhatsApp", "type": "btn square tooltip-bottom", "icon": "fab fa-whatsapp", "size": "small", "isLink": true, "inNewTab": true, "url": "https://wa.me/", "typography": {"color": "color-white"}, "style": {"background": {"type": "color", "value": "bg-whatsapp"}, "support": ["enable-radius"], "radius": "radius-circle"}}}
+        ]}
+      ]},
+      {"name": "phenix/column", "attributes": {"size": "6", "responsive": {"size-lg": "2"}}, "innerBlocks": [
+        {"name": "phenix/text", "attributes": {"type": "headline", "tagName": "h3", "content": "Company", "typography": {"size": "fs-17", "weight": "weight-bold"}, "style": {"support": ["enable-margin"], "mb": 15}}},
+        {"name": "phenix/navigation", "attributes": {"menu_id": "footer-menu", "typography": {"size": "fs-14"}}}
+      ]},
+      {"name": "phenix/column", "attributes": {"size": "6", "responsive": {"size-lg": "2"}}, "innerBlocks": [
+        {"name": "phenix/text", "attributes": {"type": "headline", "tagName": "h3", "content": "Services", "typography": {"size": "fs-17", "weight": "weight-bold"}, "style": {"support": ["enable-margin"], "mb": 15}}},
+        {"name": "phenix/text", "attributes": {"type": "list", "tagName": "ul", "content": "<li><a href=\"/services/strategy/\">Strategy</a></li><li><a href=\"/services/design/\">Design</a></li><li><a href=\"/services/development/\">Development</a></li>", "typography": {"size": "fs-14"}, "className": "reset-list"}}
+      ]},
+      {"name": "phenix/column", "attributes": {"size": "12", "responsive": {"size-lg": "4"}}, "innerBlocks": [
+        {"name": "phenix/text", "attributes": {"type": "headline", "tagName": "h3", "content": "Contact", "typography": {"size": "fs-17", "weight": "weight-bold"}, "style": {"support": ["enable-margin"], "mb": 15}}},
+        {"name": "phenix/text", "attributes": {"content": "+20 100 000 0000", "typography": {"size": "fs-14", "tx-direction": "ltr"}, "style": {"support": ["enable-margin"], "mb": 10, "hasIcon": true, "icon": "fas fa-phone"}}},
+        {"name": "phenix/text", "attributes": {"content": "hello@example.com", "typography": {"size": "fs-14"}, "style": {"support": ["enable-margin"], "mb": 10, "hasIcon": true, "icon": "far fa-envelope"}}},
+        {"name": "phenix/text", "attributes": {"content": "Street, City, Country", "typography": {"size": "fs-14"}, "style": {"support": ["enable-margin"], "mb": 0, "hasIcon": true, "icon": "fas fa-location-dot"}}}
+      ]}
+    ]},
+    {"name": "phenix/group", "attributes": {"metadata": {"name": "Copyright bar"}, "isFlexbox": true, "flexbox": {"align": "align-between align-center-y", "gpy": 10}, "typography": {"size": "fs-13"}, "style": {"support": ["enable-padding", "enable-border"], "pdt": 20, "pdb": 20, "border-top": 1, "border-style": "border-solid", "border-color": {"type": "color", "value": "border-alpha-15"}}}, "innerBlocks": [
+      {"name": "phenix/text", "attributes": {"content": "© 2026 Site name. All rights reserved.", "style": {"support": ["enable-margin"], "mb": 0}}},
+      {"name": "phenix/text", "attributes": {"content": "<a href=\"/privacy/\">Privacy policy</a>", "style": {"support": ["enable-margin"], "mb": 0}}}
+    ]}
+  ]
+}

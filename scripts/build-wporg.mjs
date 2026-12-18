@@ -14,7 +14,7 @@ import AdmZip from 'adm-zip';
 //===> Dev-only paths (same list as the release workflow) + the updater <===//
 const excluded = [
     '.github/', '.gitignore', '.gitattributes', '.npmrc', '.vscode/', '.distignore', 'dev.code-workspace',
-    'docs/', 'scripts/', 'wiki/', 'tests/', 'info-private/', 'node_modules/',
+    'docs/', 'scripts/', 'skills/', 'wiki/', 'tests/', 'info-private/', 'node_modules/',
     'package.json', 'package-lock.json', 'webpack.config.js', 'typescript.webpack.js', 'typescript.webpack.ext.js',
     'AGENTS.md', 'README.md', 'src/scripts/', 'src/sass/', 'src/animations/',
     'inc/pds-updater.php',

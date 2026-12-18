@@ -1,0 +1,46 @@
+{
+  "name": "phenix/container",
+  "attributes": {
+    "metadata": {"name": "Services: icon cards"},
+    "size": "container-xl", "isSection": true, "align": "full",
+    "style": {"support": ["enable-padding"], "pdt": 50, "pdb": 50, "pdt-md": 100, "pdb-md": 100}
+  },
+  "innerBlocks": [
+    {
+      "name": "phenix/group",
+      "attributes": {"metadata": {"name": "Section head"}, "typography": {"align": "tx-align-center"}, "style": {"support": ["enable-margin"], "mb": 50, "max_size": "w-max-640"}, "className": "mgx-auto"},
+      "innerBlocks": [
+        {"name": "phenix/text", "attributes": {"content": "What we do", "typography": {"size": "fs-14", "weight": "weight-bold", "color": "color-primary", "tx-uppercase": "tx-uppercase"}, "style": {"support": ["enable-margin"], "mb": 10}}},
+        {"name": "phenix/text", "attributes": {"type": "headline", "tagName": "h2", "content": "Services built around your goals", "typography": {"size": "fs-24", "size-lg": "display-lg-h5", "weight": "weight-bold"}, "style": {"support": ["enable-margin"], "mb": 15}}},
+        {"name": "phenix/text", "attributes": {"content": "One sentence that tells the visitor what the cards below have in common.", "typography": {"size": "fs-16", "color": "color-gray"}}}
+      ]
+    },
+    {
+      "name": "phenix/row",
+      "attributes": {"flexbox": {"equals": "on", "cols": "1", "cols-md": "2", "cols-lg": "3", "gpy": 30}},
+      "innerBlocks": [
+        {"name": "phenix/column", "attributes": {"style": {"support": ["enable-animations"], "animation": {"name": "fadeInUp"}}}, "innerBlocks": [
+          {"name": "phenix/group", "attributes": {"style": {"support": ["enable-padding", "enable-radius", "enable-border"], "pdt": 30, "pdb": 30, "pds": 25, "pde": 25, "radius": "radius-lg", "background": {"type": "color", "value": "bg-white"}, "border-top": 1, "border-bottom": 1, "border-start": 1, "border-end": 1, "border-style": "border-solid", "border-color": {"type": "color", "value": "border-alpha-10"}, "height_size": "h-100", "hover-effect": ["pds-hvr-floating"]}}, "innerBlocks": [
+            {"name": "phenix/icon-element", "attributes": {"style": {"icon": "far fa-lightbulb", "dimensions": "62", "support": ["enable-radius", "enable-margin"], "radius": "radius-circle", "mb": 20, "background": {"type": "color", "value": "bg-primary"}}, "typography": {"color": "color-white", "size": "fs-24"}}},
+            {"name": "phenix/text", "attributes": {"type": "headline", "tagName": "h3", "content": "Strategy", "typography": {"size": "fs-18", "weight": "weight-bold"}, "style": {"support": ["enable-margin"], "mb": 10}}},
+            {"name": "phenix/text", "attributes": {"content": "A plan for the next twelve months, with the numbers to check it against.", "typography": {"size": "fs-15", "color": "color-gray", "lineheight": "lineheight-150"}, "style": {"support": ["enable-margin"], "mb": 0}}}
+          ]}
+        ]},
+        {"name": "phenix/column", "attributes": {"style": {"support": ["enable-animations"], "animation": {"name": "fadeInUp", "delay": "300"}}}, "innerBlocks": [
+          {"name": "phenix/group", "attributes": {"style": {"support": ["enable-padding", "enable-radius", "enable-border"], "pdt": 30, "pdb": 30, "pds": 25, "pde": 25, "radius": "radius-lg", "background": {"type": "color", "value": "bg-white"}, "border-top": 1, "border-bottom": 1, "border-start": 1, "border-end": 1, "border-style": "border-solid", "border-color": {"type": "color", "value": "border-alpha-10"}, "height_size": "h-100", "hover-effect": ["pds-hvr-floating"]}}, "innerBlocks": [
+            {"name": "phenix/icon-element", "attributes": {"style": {"icon": "fas fa-pen-ruler", "dimensions": "62", "support": ["enable-radius", "enable-margin"], "radius": "radius-circle", "mb": 20, "background": {"type": "color", "value": "bg-primary"}}, "typography": {"color": "color-white", "size": "fs-24"}}},
+            {"name": "phenix/text", "attributes": {"type": "headline", "tagName": "h3", "content": "Design", "typography": {"size": "fs-18", "weight": "weight-bold"}, "style": {"support": ["enable-margin"], "mb": 10}}},
+            {"name": "phenix/text", "attributes": {"content": "Pages and components in one design system, ready for the build.", "typography": {"size": "fs-15", "color": "color-gray", "lineheight": "lineheight-150"}, "style": {"support": ["enable-margin"], "mb": 0}}}
+          ]}
+        ]},
+        {"name": "phenix/column", "attributes": {"style": {"support": ["enable-animations"], "animation": {"name": "fadeInUp", "delay": "500"}}}, "innerBlocks": [
+          {"name": "phenix/group", "attributes": {"style": {"support": ["enable-padding", "enable-radius", "enable-border"], "pdt": 30, "pdb": 30, "pds": 25, "pde": 25, "radius": "radius-lg", "background": {"type": "color", "value": "bg-white"}, "border-top": 1, "border-bottom": 1, "border-start": 1, "border-end": 1, "border-style": "border-solid", "border-color": {"type": "color", "value": "border-alpha-10"}, "height_size": "h-100", "hover-effect": ["pds-hvr-floating"]}}, "innerBlocks": [
+            {"name": "phenix/icon-element", "attributes": {"style": {"icon": "fas fa-code", "dimensions": "62", "support": ["enable-radius", "enable-margin"], "radius": "radius-circle", "mb": 20, "background": {"type": "color", "value": "bg-primary"}}, "typography": {"color": "color-white", "size": "fs-24"}}},
+            {"name": "phenix/text", "attributes": {"type": "headline", "tagName": "h3", "content": "Development", "typography": {"size": "fs-18", "weight": "weight-bold"}, "style": {"support": ["enable-margin"], "mb": 10}}},
+            {"name": "phenix/text", "attributes": {"content": "A fast WordPress site that your team can edit without a developer.", "typography": {"size": "fs-15", "color": "color-gray", "lineheight": "lineheight-150"}, "style": {"support": ["enable-margin"], "mb": 0}}}
+          ]}
+        ]}
+      ]
+    }
+  ]
+}

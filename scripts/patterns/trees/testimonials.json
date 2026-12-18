@@ -1,0 +1,576 @@
+{
+ "name": "phenix/container",
+ "attributes": {
+  "metadata": {
+   "name": "Testimonials: three quotes"
+  },
+  "size": "container-xl",
+  "isSection": true,
+  "align": "full",
+  "style": {
+   "support": [
+    "enable-padding"
+   ],
+   "pdt": 50,
+   "pdb": 50,
+   "pdt-md": 100,
+   "pdb-md": 100
+  }
+ },
+ "innerBlocks": [
+  {
+   "name": "phenix/group",
+   "attributes": {
+    "metadata": {
+     "name": "Section head"
+    },
+    "style": {
+     "support": [
+      "enable-margin"
+     ],
+     "mb": 50,
+     "max_size": "w-max-640"
+    },
+    "typography": {
+     "align": "tx-align-center"
+    },
+    "className": "mgx-auto"
+   },
+   "innerBlocks": [
+    {
+     "name": "phenix/text",
+     "attributes": {
+      "content": "Testimonials",
+      "typography": {
+       "size": "fs-14",
+       "weight": "weight-bold",
+       "color": "color-primary",
+       "tx-uppercase": "tx-uppercase"
+      },
+      "style": {
+       "support": [
+        "enable-margin"
+       ],
+       "mb": 10
+      }
+     }
+    },
+    {
+     "name": "phenix/text",
+     "attributes": {
+      "type": "headline",
+      "tagName": "h2",
+      "content": "What our clients say",
+      "typography": {
+       "size": "fs-24",
+       "weight": "weight-bold",
+       "lineheight": "lineheight-130",
+       "size-lg": "display-lg-h5"
+      },
+      "style": {
+       "support": [
+        "enable-margin"
+       ],
+       "mb": 15
+      }
+     }
+    },
+    {
+     "name": "phenix/text",
+     "attributes": {
+      "content": "Real projects, real results.",
+      "typography": {
+       "size": "fs-16",
+       "lineheight": "lineheight-150",
+       "color": "color-gray"
+      },
+      "style": {
+       "support": [
+        "enable-margin"
+       ],
+       "mb": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "phenix/row",
+   "attributes": {
+    "flexbox": {
+     "equals": "on",
+     "cols": "1",
+     "cols-md": "2",
+     "cols-lg": "3",
+     "gpy": 30
+    }
+   },
+   "innerBlocks": [
+    {
+     "name": "phenix/column",
+     "attributes": {
+      "style": {
+       "support": [
+        "enable-animations"
+       ],
+       "animation": {
+        "name": "fadeInUp"
+       }
+      }
+     },
+     "innerBlocks": [
+      {
+       "name": "phenix/group",
+       "attributes": {
+        "style": {
+         "support": [
+          "enable-padding",
+          "enable-radius",
+          "enable-border"
+         ],
+         "pdt": 30,
+         "pdb": 30,
+         "pds": 25,
+         "pde": 25,
+         "radius": "radius-lg",
+         "background": {
+          "type": "color",
+          "value": "bg-white"
+         },
+         "height_size": "h-100",
+         "border-top": 1,
+         "border-bottom": 1,
+         "border-start": 1,
+         "border-end": 1,
+         "border-style": "border-solid",
+         "border-color": {
+          "type": "color",
+          "value": "border-alpha-10"
+         }
+        }
+       },
+       "innerBlocks": [
+        {
+         "name": "phenix/icon-element",
+         "attributes": {
+          "style": {
+           "icon": "fas fa-quote-left",
+           "support": [
+            "enable-margin"
+           ],
+           "mb": 15
+          },
+          "typography": {
+           "color": "color-primary",
+           "size": "fs-24"
+          }
+         }
+        },
+        {
+         "name": "phenix/text",
+         "attributes": {
+          "content": "The new site took two weeks and our enquiries doubled in the first month.",
+          "typography": {
+           "size": "fs-16",
+           "lineheight": "lineheight-150"
+          },
+          "style": {
+           "support": [
+            "enable-margin"
+           ],
+           "mb": 25
+          }
+         }
+        },
+        {
+         "name": "phenix/group",
+         "attributes": {
+          "isFlexbox": true,
+          "flexbox": {
+           "align": "align-center-y",
+           "nowrap": "flow-nowrap"
+          }
+         },
+         "innerBlocks": [
+          {
+           "name": "phenix/icon-element",
+           "attributes": {
+            "type": "custom",
+            "style": {
+             "icon": "https://pds-pattern-images.invalid/avatar-1.svg",
+             "dimensions": "50",
+             "support": [
+              "enable-radius",
+              "enable-margin"
+             ],
+             "radius": "radius-circle",
+             "other-effects": [
+              "flex-shrink-off"
+             ],
+             "me": 15
+            },
+            "className": "overflow-hidden"
+           }
+          },
+          {
+           "name": "phenix/group",
+           "attributes": {},
+           "innerBlocks": [
+            {
+             "name": "phenix/text",
+             "attributes": {
+              "type": "headline",
+              "tagName": "h3",
+              "content": "Sara Ahmed",
+              "typography": {
+               "size": "fs-16",
+               "weight": "weight-bold",
+               "lineheight": "lineheight-130"
+              },
+              "style": {
+               "support": [
+                "enable-margin"
+               ],
+               "mb": 0
+              }
+             }
+            },
+            {
+             "name": "phenix/text",
+             "attributes": {
+              "content": "Founder, Bloom Studio",
+              "typography": {
+               "size": "fs-13",
+               "lineheight": "lineheight-150",
+               "color": "color-gray"
+              },
+              "style": {
+               "support": [
+                "enable-margin"
+               ],
+               "mb": 0
+              }
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "phenix/column",
+     "attributes": {
+      "style": {
+       "support": [
+        "enable-animations"
+       ],
+       "animation": {
+        "name": "fadeInUp",
+        "delay": "200"
+       }
+      }
+     },
+     "innerBlocks": [
+      {
+       "name": "phenix/group",
+       "attributes": {
+        "style": {
+         "support": [
+          "enable-padding",
+          "enable-radius",
+          "enable-border"
+         ],
+         "pdt": 30,
+         "pdb": 30,
+         "pds": 25,
+         "pde": 25,
+         "radius": "radius-lg",
+         "background": {
+          "type": "color",
+          "value": "bg-white"
+         },
+         "height_size": "h-100",
+         "border-top": 1,
+         "border-bottom": 1,
+         "border-start": 1,
+         "border-end": 1,
+         "border-style": "border-solid",
+         "border-color": {
+          "type": "color",
+          "value": "border-alpha-10"
+         }
+        }
+       },
+       "innerBlocks": [
+        {
+         "name": "phenix/icon-element",
+         "attributes": {
+          "style": {
+           "icon": "fas fa-quote-left",
+           "support": [
+            "enable-margin"
+           ],
+           "mb": 15
+          },
+          "typography": {
+           "color": "color-primary",
+           "size": "fs-24"
+          }
+         }
+        },
+        {
+         "name": "phenix/text",
+         "attributes": {
+          "content": "We edit every page ourselves now. No more waiting for a developer for a small change.",
+          "typography": {
+           "size": "fs-16",
+           "lineheight": "lineheight-150"
+          },
+          "style": {
+           "support": [
+            "enable-margin"
+           ],
+           "mb": 25
+          }
+         }
+        },
+        {
+         "name": "phenix/group",
+         "attributes": {
+          "isFlexbox": true,
+          "flexbox": {
+           "align": "align-center-y",
+           "nowrap": "flow-nowrap"
+          }
+         },
+         "innerBlocks": [
+          {
+           "name": "phenix/icon-element",
+           "attributes": {
+            "type": "custom",
+            "style": {
+             "icon": "https://pds-pattern-images.invalid/avatar-2.svg",
+             "dimensions": "50",
+             "support": [
+              "enable-radius",
+              "enable-margin"
+             ],
+             "radius": "radius-circle",
+             "other-effects": [
+              "flex-shrink-off"
+             ],
+             "me": 15
+            },
+            "className": "overflow-hidden"
+           }
+          },
+          {
+           "name": "phenix/group",
+           "attributes": {},
+           "innerBlocks": [
+            {
+             "name": "phenix/text",
+             "attributes": {
+              "type": "headline",
+              "tagName": "h3",
+              "content": "Omar Khaled",
+              "typography": {
+               "size": "fs-16",
+               "weight": "weight-bold",
+               "lineheight": "lineheight-130"
+              },
+              "style": {
+               "support": [
+                "enable-margin"
+               ],
+               "mb": 0
+              }
+             }
+            },
+            {
+             "name": "phenix/text",
+             "attributes": {
+              "content": "Marketing Lead, Northwind",
+              "typography": {
+               "size": "fs-13",
+               "lineheight": "lineheight-150",
+               "color": "color-gray"
+              },
+              "style": {
+               "support": [
+                "enable-margin"
+               ],
+               "mb": 0
+              }
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "phenix/column",
+     "attributes": {
+      "style": {
+       "support": [
+        "enable-animations"
+       ],
+       "animation": {
+        "name": "fadeInUp",
+        "delay": "400"
+       }
+      }
+     },
+     "innerBlocks": [
+      {
+       "name": "phenix/group",
+       "attributes": {
+        "style": {
+         "support": [
+          "enable-padding",
+          "enable-radius",
+          "enable-border"
+         ],
+         "pdt": 30,
+         "pdb": 30,
+         "pds": 25,
+         "pde": 25,
+         "radius": "radius-lg",
+         "background": {
+          "type": "color",
+          "value": "bg-white"
+         },
+         "height_size": "h-100",
+         "border-top": 1,
+         "border-bottom": 1,
+         "border-start": 1,
+         "border-end": 1,
+         "border-style": "border-solid",
+         "border-color": {
+          "type": "color",
+          "value": "border-alpha-10"
+         }
+        }
+       },
+       "innerBlocks": [
+        {
+         "name": "phenix/icon-element",
+         "attributes": {
+          "style": {
+           "icon": "fas fa-quote-left",
+           "support": [
+            "enable-margin"
+           ],
+           "mb": 15
+          },
+          "typography": {
+           "color": "color-primary",
+           "size": "fs-24"
+          }
+         }
+        },
+        {
+         "name": "phenix/text",
+         "attributes": {
+          "content": "Clean, fast and easy to keep consistent. Exactly what our team needed.",
+          "typography": {
+           "size": "fs-16",
+           "lineheight": "lineheight-150"
+          },
+          "style": {
+           "support": [
+            "enable-margin"
+           ],
+           "mb": 25
+          }
+         }
+        },
+        {
+         "name": "phenix/group",
+         "attributes": {
+          "isFlexbox": true,
+          "flexbox": {
+           "align": "align-center-y",
+           "nowrap": "flow-nowrap"
+          }
+         },
+         "innerBlocks": [
+          {
+           "name": "phenix/icon-element",
+           "attributes": {
+            "type": "custom",
+            "style": {
+             "icon": "https://pds-pattern-images.invalid/avatar-3.svg",
+             "dimensions": "50",
+             "support": [
+              "enable-radius",
+              "enable-margin"
+             ],
+             "radius": "radius-circle",
+             "other-effects": [
+              "flex-shrink-off"
+             ],
+             "me": 15
+            },
+            "className": "overflow-hidden"
+           }
+          },
+          {
+           "name": "phenix/group",
+           "attributes": {},
+           "innerBlocks": [
+            {
+             "name": "phenix/text",
+             "attributes": {
+              "type": "headline",
+              "tagName": "h3",
+              "content": "Lina Haddad",
+              "typography": {
+               "size": "fs-16",
+               "weight": "weight-bold",
+               "lineheight": "lineheight-130"
+              },
+              "style": {
+               "support": [
+                "enable-margin"
+               ],
+               "mb": 0
+              }
+             }
+            },
+            {
+             "name": "phenix/text",
+             "attributes": {
+              "content": "Operations, Cedar Clinic",
+              "typography": {
+               "size": "fs-13",
+               "lineheight": "lineheight-150",
+               "color": "color-gray"
+              },
+              "style": {
+               "support": [
+                "enable-margin"
+               ],
+               "mb": 0
+              }
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "name": "phenix/button",
+    "attributes": {"label": "Request a call", "data_modal": "request-call", "style": {"background": {"type": "color", "value": "bg-primary"}, "support": ["enable-radius"], "radius": "radius-md"}}
+  },
+  {
+    "name": "phenix/popup",
+    "attributes": {"metadata": {"name": "Request a call popup"}, "id": "request-call", "setting": {"hash_url": "true"}, "flexbox": {"align": "align-center-y"}, "className": "bg-alpha-75"},
+    "innerBlocks": [{
+      "name": "phenix/group",
+      "attributes": {"style": {"max_size": "w-max-640", "support": ["enable-padding", "enable-position", "enable-radius"], "pdt": 30, "pdb": 30, "pds": 30, "pde": 30, "position": "position-rv", "radius": "radius-lg", "background": {"type": "color", "value": "bg-white"}}, "className": "mgx-auto"},
+      "innerBlocks": [
+        {"name": "phenix/button", "attributes": {"label": "Close", "type": "btn square tooltip-bottom", "icon": "fas fa-xmark", "size": "small", "typography": {"size": "fs-20", "color": "color-dark"}, "style": {"background": {"type": "color", "value": "bg-transparent"}, "support": ["enable-position"], "position": "position-ab", "pos-top": 10, "pos-end": 10, "z-index": "z-index-modal"}, "className": "modal-close"}},
+        {"name": "phenix/text", "attributes": {"type": "headline", "tagName": "h3", "content": "Request a call", "typography": {"size": "fs-22", "weight": "weight-bold"}, "style": {"support": ["enable-margin"], "mb": 10}}},
+        {"name": "phenix/text", "attributes": {"content": "Leave your number and we call you back today.", "typography": {"size": "fs-15", "color": "color-gray"}, "style": {"support": ["enable-margin"], "mb": 20}}},
+        {"name": "phenix/custom-code", "attributes": {"type": "shortcode", "code": "[contact-form-7 id=\"FORM_ID\"]"}}
+      ]
+    }]
+  }
+]

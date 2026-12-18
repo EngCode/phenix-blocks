@@ -1,0 +1,31 @@
+{
+  "name": "phenix/container",
+  "attributes": {
+    "metadata": {"name": "Categories"},
+    "size": "container-xl", "isSection": true, "align": "full",
+    "style": {"support": ["enable-padding"], "pdt": 50, "pdb": 50}
+  },
+  "innerBlocks": [{
+    "name": "phenix/taxonomies",
+    "attributes": {"query": {"taxonomy": "category", "hide_empty": true, "orderby": "count", "order": "DESC", "number": "8"}},
+    "innerBlocks": [{
+      "name": "phenix/row",
+      "attributes": {"flexbox": {"equals": "on", "cols": "2", "cols-md": "3", "cols-lg": "4", "gpy": "30"}},
+      "innerBlocks": [{
+        "name": "phenix/card",
+        "innerBlocks": [{
+          "name": "phenix/column", "attributes": {},
+          "innerBlocks": [{
+            "name": "phenix/group",
+            "attributes": {"typography": {"align": "tx-align-center"}, "style": {"support": ["enable-padding", "enable-radius"], "pdt": 25, "pdb": 25, "pds": 15, "pde": 15, "radius": "radius-lg", "background": {"type": "color", "value": "bg-component-lvl-2"}, "height_size": "h-100"}},
+            "innerBlocks": [
+              {"name": "phenix/text", "attributes": {"type": "headline", "tagName": "h3", "content": "Term name", "typography": {"size": "fs-17", "weight": "weight-bold"}, "style": {"support": ["enable-margin"], "mb": 5}, "metadata": {"bindings": {"content": {"source": "phenix/data", "args": {"key": "name"}}}}}},
+              {"name": "phenix/text", "attributes": {"content": "0", "typography": {"size": "fs-13", "color": "color-gray"}, "style": {"support": ["enable-margin"], "mb": 15}, "metadata": {"bindings": {"content": {"source": "phenix/data", "args": {"key": "count"}}}}}},
+              {"name": "phenix/button", "attributes": {"label": "Browse", "isLink": true, "url": "#", "size": "tiny", "outline": "outline", "style": {"background": {"type": "color", "value": "bg-primary"}, "support": ["enable-radius"], "radius": "radius-sm"}, "metadata": {"bindings": {"url": {"source": "phenix/data", "args": {"key": "link"}}}}}}
+            ]
+          }]
+        }]
+      }]
+    }]
+  }]
+}

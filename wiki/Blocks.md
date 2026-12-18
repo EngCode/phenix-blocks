@@ -106,6 +106,19 @@ The static blocks get their classes, `data-*` attributes and styles from the sha
   - `withRepair()` wraps every entry: it repairs attributes an import damaged before 1.5.11 (`u002d` instead of `-`, PB-211) in `save()` and `migrate()`. It does nothing to clean attributes.
 - Releases 1.5.6 to 2.0.0-alpha.2 save the same markup. When a change to the renderer or a `save()` changes saved markup, tag the release, add the tag to `TAGS` in the build script and run it, and add saved content from before the change to `tests/fixtures/blocks-legacy/`.
 
+## Patterns
+
+The plugin registers 14 section patterns and 4 page patterns built from Phenix blocks (slugs `pds-blocks/<name>`, categories `phenix` + `sections` or `pages`).
+
+- **Source:** `scripts/patterns/trees/<name>.json`, one block tree per section in the shape of the Phenix skill (`skills/phenix-blocks/`), and `scripts/patterns/patterns.json` with the titles, descriptions, keywords and the sections of each page. Edit these, never `patterns/`.
+- **Build:** `npm run patterns` (`scripts/build-patterns.mjs`, with `npm run test:server` running). It serializes and checks every tree with `skills/phenix-blocks/scripts/check.mjs` (so the markup is what the blocks' `save()` writes) and writes:
+  - `patterns/<name>.php`: the markup in a nowdoc, passed through `pds_blocks_pattern_markup()` with a table of its strings (`'English' => __('English', 'pds-blocks')`). Every Text content and Button label with letters is in the table; the script stops if a string is not a whole JSON value in a block comment and whole element text in the HTML.
+  - `patterns/page-<name>.php`: `core/pattern` references to the sections. The editor replaces them with the sections when the page pattern is inserted.
+  - `patterns/list.php`: slug => registration arguments, with translated titles and descriptions.
+- **Registration:** `pds_blocks_patterns()` (`inc/pds-patterns.php`, `init` priority 20) registers each entry with `filePath`, so a pattern file is read only when its content is needed (the inserter, the REST API). Page patterns have `blockTypes: core/post-content` and `postTypes: page`, which puts them in the new-page pattern window.
+- **`pds_blocks_pattern_markup($markup, $strings)`** writes each translation into the block comments (encoded as `serialize_block_attributes()` does) and, escaped, into the HTML, longest string first. It replaces `https://pds-pattern-home.invalid/` with the home URL and `https://pds-pattern-images.invalid/` with `assets/img/patterns/`.
+- **Flex groups:** `gpx`/`gpy` are Row gutters; they space columns, not the children of a flex Group. Buttons and icons in a flex Group get their own `me`/`mb` margins.
+
 ## Adding a block
 
 1. **Folder.** Copy a similar block into `src/blocks/<folder>/`: Text or Group for a static block, Custom Code for a small dynamic one.

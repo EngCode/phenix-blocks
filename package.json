@@ -38,7 +38,8 @@
     "blocks:validate": "node scripts/blocks-cli.mjs validate",
     "blocks:serialize": "node scripts/blocks-cli.mjs serialize",
     "ui-icons": "node scripts/build-ui-icons.mjs",
-    "dist:wporg": "node scripts/build-wporg.mjs"
+    "dist:wporg": "node scripts/build-wporg.mjs",
+    "check:wporg": "node scripts/plugin-check.mjs"
   },
   "devDependencies": {
     "@wordpress/icons": "^21.1.0",

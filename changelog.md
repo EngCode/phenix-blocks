@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [1.8.6] — Unreleased
 
 ### Fixed
+- **Plugin Check report from the WordPress.org upload**: `inc/import-export.php` exits when loaded directly (the one error); request values are unslashed before they are sanitized (Posts Query search and filters, shop sorting and filters, admin page checks, the REST route check, the custom field nonces); the `error_log()` calls are gone; checks that need no nonce (public GET filters, admin page slugs, fields saved after the caller's nonce check) say why. `readme.txt` uses the plugin header name, Phenix Design System - Blocks. `npm run check:wporg` runs the official Plugin Check on the WordPress.org package.
+- **Product quick view shows published products only**: the public `pds_get_product` request rendered any post ID through the theme's quick-view part, drafts and private posts included. It now accepts published products only.
 - **Post Exporter, All Post Types** (PB-564): exported nothing, because "all" went to the query as a post type name; it now exports every public post type. An unknown post type returns an error.
 - **Posts Import keeps custom fields** (PB-565): import read `meta` while the exporter writes `post_meta`, so fields were lost on a round trip. It reads both now, unserialises the values and skips edit locks and the source site's featured image ID.
 

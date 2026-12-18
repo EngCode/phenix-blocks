@@ -133,7 +133,7 @@ if (!function_exists('pds_is_editor_context')) :
 		//====> Inside REST request (covers Gutenberg and Site Editor) <====//
 		if (defined('REST_REQUEST') && REST_REQUEST) {
 			//===> Get Route <====//
-			$route = $_SERVER['REQUEST_URI'] ?? '';
+			$route = isset($_SERVER['REQUEST_URI']) ? esc_url_raw(wp_unslash($_SERVER['REQUEST_URI'])) : '';
 
 			//===> Block editor rendering (Gutenberg) <===//
 			if (strpos($route, '/wp/v2/block-renderer/') !== false) { return true; }

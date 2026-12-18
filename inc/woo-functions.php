@@ -137,9 +137,10 @@ if (!function_exists('pds_woo_products_sorting')):
         }
 
         //====> Check if the URL has a Sorting Value and it is a Products Post Type <====//
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- public shop sorting/filter links (GET), read only
         if (isset($_GET['orderby']) && $post_type === "product") {
             //===> Get the Current Sorting Type <===//
-            $orderby = sanitize_text_field($_GET['orderby']);
+            $orderby = sanitize_text_field(wp_unslash($_GET['orderby'])); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 
             //===> Adjust the Query Based on the Value <===//
             switch ($orderby) {
@@ -336,8 +337,9 @@ if (!function_exists('pds_woo_advanced_filters')):
         $has_filters = false;
 
         //===> Occasion Filter <===//
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- public shop sorting/filter links (GET), read only
         if (!empty($_GET['filter_occasion'])) {
-            $occasions = array_map('sanitize_text_field', (array) $_GET['filter_occasion']);
+            $occasions = array_map('sanitize_text_field', (array) wp_unslash($_GET['filter_occasion'])); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
             $tax_query[] = array(
                 'taxonomy' => 'product_cat',
                 'field'    => 'slug',
@@ -348,8 +350,9 @@ if (!function_exists('pds_woo_advanced_filters')):
         }
 
         //===> Color Filter <===//
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- public shop sorting/filter links (GET), read only
         if (!empty($_GET['filter_color'])) {
-            $colors = array_map('sanitize_text_field', (array) $_GET['filter_color']);
+            $colors = array_map('sanitize_text_field', (array) wp_unslash($_GET['filter_color'])); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
             $tax_query[] = array(
                 'taxonomy' => 'pa_color',
                 'field'    => 'slug',
@@ -360,8 +363,9 @@ if (!function_exists('pds_woo_advanced_filters')):
         }
 
         //===> Weight Filter <===//
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- public shop sorting/filter links (GET), read only
         if (!empty($_GET['filter_weight'])) {
-            $weights = array_map('sanitize_text_field', (array) $_GET['filter_weight']);
+            $weights = array_map('sanitize_text_field', (array) wp_unslash($_GET['filter_weight'])); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
             $tax_query[] = array(
                 'taxonomy' => 'pa_weight',
                 'field'    => 'slug',
@@ -372,8 +376,9 @@ if (!function_exists('pds_woo_advanced_filters')):
         }
 
         //===> Pieces Filter <===//
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- public shop sorting/filter links (GET), read only
         if (!empty($_GET['filter_piece'])) {
-            $pieces = array_map('sanitize_text_field', (array) $_GET['filter_piece']);
+            $pieces = array_map('sanitize_text_field', (array) wp_unslash($_GET['filter_piece'])); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
             $tax_query[] = array(
                 'taxonomy' => 'pa_piece',
                 'field'    => 'slug',
@@ -411,18 +416,15 @@ endif;
 //===> Get Product Data for Quick View <====//
 if (!function_exists('pds_get_product_callback')) :
     function pds_get_product_callback() {
-        //===> Check for Product ID <===//
-        if ( empty($_POST['product_id']) ) {
+        //===> Product ID: a public quick view of a published product, so no nonce (cached shop pages must keep working) <===//
+        $product_id = isset($_POST['product_id']) ? absint(wp_unslash($_POST['product_id'])) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Missing
+        if (!$product_id) {
             wp_send_json_error('No product ID');
-            wp_die();
         }
 
-        //===> Get the Product Object <===//
-        // $product = wc_get_product($_POST['product_id']);
-        $product = get_post ($_POST['product_id']);
-
-        //===> Check for Product <===//
-        if (!$product) { wp_send_json_error('Invalid product ID'); }
+        //===> Get the Product: published products only, so drafts and private posts are never rendered <===//
+        $product = get_post($product_id);
+        if (!$product || $product->post_type !== 'product' || !is_post_publicly_viewable($product)) { wp_send_json_error('Invalid product ID'); }
 
         //====> Load the Template Part with Product Data <===//
         ob_start(); get_template_part('template-parts/woo/quick-view', null, $product);

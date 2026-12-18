@@ -46,6 +46,7 @@ if (!function_exists('pds_block_migration_items')) :
         };
 
         //===> Posts, Pages, Patterns, Custom Types (templates are read below) <===//
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- one scan of post content on an admin screen; WP_Query cannot search post_content with LIKE on several block names
         $rows = $wpdb->get_results(
             "SELECT ID, post_type, post_title, post_content FROM {$wpdb->posts}
              WHERE post_status NOT IN ('trash', 'auto-draft', 'inherit')
@@ -171,7 +172,8 @@ if (!function_exists('pds_block_migration_scripts')) :
      * @return void
     */
     function pds_block_migration_scripts($hook) {
-        if (!isset($_GET['page']) || sanitize_key($_GET['page']) !== 'pds-block-migration') return;
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- reads the admin page slug to load scripts; no action is taken
+        if (!isset($_GET['page']) || sanitize_key(wp_unslash($_GET['page'])) !== 'pds-block-migration') return;
 
         $handles = array('wp-blocks', 'wp-block-library', 'wp-api-fetch', 'wp-dom-ready', 'pds-blocks-logic', 'pds-blocks-legacy', 'pds-blocks-data');
         foreach (WP_Block_Type_Registry::get_instance()->get_all_registered() as $name => $block_type) {

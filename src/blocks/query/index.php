@@ -167,11 +167,11 @@ function pds_posts_query_args($query) {
         //===> if Search is Enable <===//
         if ($query['s'] === true) {
             //===> Get Search Keywords <===//
-            $query['s'] = sanitize_text_field($_GET["s"] ?? '');
+            $query['s'] = isset($_GET["s"]) ? sanitize_text_field(wp_unslash($_GET["s"])) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- public search links (GET), read only
 
             //===> Get the Post Type <===//
-            if (isset($_GET["post_type"])) {
-                $query['post_type'] = sanitize_text_field($_GET["post_type"]);
+            if (isset($_GET["post_type"])) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+                $query['post_type'] = sanitize_text_field(wp_unslash($_GET["post_type"])); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
             }
 
             //===> Set Default Type <===//
@@ -187,10 +187,11 @@ function pds_posts_query_args($query) {
             //===> for Each Taxonomy of the Post Type <===//
             foreach (get_object_taxonomies($query['post_type']) as $taxonomy) {
                 //===> Skip Taxonomies Not Present in the URL <===//
-                if (!isset($_GET[$taxonomy]) || $_GET[$taxonomy] === '') continue;
+                if (!isset($_GET[$taxonomy]) || $_GET[$taxonomy] === '') continue; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 
-                //===> Support Comma Separated & Array Params <===//
-                $url_terms = is_array($_GET[$taxonomy]) ? $_GET[$taxonomy] : array_map('trim', explode(',', $_GET[$taxonomy]));
+                //===> Support Comma Separated & Array Params, each term sanitized <===//
+                $url_value = wp_unslash($_GET[$taxonomy]); // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- each term is sanitized on the next line
+                $url_terms = array_map('sanitize_text_field', is_array($url_value) ? $url_value : explode(',', (string) $url_value));
                 $url_terms = array_values(array_filter($url_terms, function($term) { return $term !== ''; }));
 
                 //===> Add the Taxonomy to the Query <===//
@@ -236,7 +237,7 @@ function pds_posts_query_run($query_attribute) {
         $current_query = $wp_query->query;
         $current_query['posts_per_page'] = $query['posts_per_page'];
         $current_query['paged'] = $query['paged'];
-        query_posts($current_query);
+        query_posts($current_query); // phpcs:ignore WordPress.WP.DiscouragedFunctions.query_posts_query_posts -- the block pages the main query on archives, so pagination links follow it (as since 1.0)
         $the_query = $GLOBALS['wp_query'];
     }
 
@@ -395,11 +396,11 @@ function px_query_render_legacy($block_attributes) {
         //===> if Search is Enable <===//
         if ($query['s'] === true) {
             //===> Get Search Keywords <===//
-            $query['s'] = sanitize_text_field($_GET["s"] ?? '');
+            $query['s'] = isset($_GET["s"]) ? sanitize_text_field(wp_unslash($_GET["s"])) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- public search links (GET), read only
 
             //===> Get the Post Type <===//
-            if (isset($_GET["post_type"])) {
-                $query['post_type'] = sanitize_text_field($_GET["post_type"]);
+            if (isset($_GET["post_type"])) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+                $query['post_type'] = sanitize_text_field(wp_unslash($_GET["post_type"])); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
             }
 
             //===> Set Default Type <===//
@@ -415,10 +416,11 @@ function px_query_render_legacy($block_attributes) {
             //===> for Each Taxonomy of the Post Type <===//
             foreach (get_object_taxonomies($query['post_type']) as $taxonomy) {
                 //===> Skip Taxonomies Not Present in the URL <===//
-                if (!isset($_GET[$taxonomy]) || $_GET[$taxonomy] === '') continue;
+                if (!isset($_GET[$taxonomy]) || $_GET[$taxonomy] === '') continue; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 
-                //===> Support Comma Separated & Array Params <===//
-                $url_terms = is_array($_GET[$taxonomy]) ? $_GET[$taxonomy] : array_map('trim', explode(',', $_GET[$taxonomy]));
+                //===> Support Comma Separated & Array Params, each term sanitized <===//
+                $url_value = wp_unslash($_GET[$taxonomy]); // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- each term is sanitized on the next line
+                $url_terms = array_map('sanitize_text_field', is_array($url_value) ? $url_value : explode(',', (string) $url_value));
                 $url_terms = array_values(array_filter($url_terms, function($term) { return $term !== ''; }));
 
                 //===> Add the Taxonomy to the Query <===//
@@ -452,7 +454,7 @@ function px_query_render_legacy($block_attributes) {
         $current_query['paged'] = $paged;
 
         //===> Reset Query with New Parameters <====//
-        query_posts($current_query);
+        query_posts($current_query); // phpcs:ignore WordPress.WP.DiscouragedFunctions.query_posts_query_posts -- the block pages the main query on archives, so pagination links follow it (as since 1.0)
     }
 
     //==== Start Query =====//

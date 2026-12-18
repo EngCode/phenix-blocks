@@ -77,12 +77,12 @@
     .submenu {
         @extend %reset-list;
         /*==== CSS Options ====*/
-        --height : #{REM(30)};
-        --radius : #{REM(5)};
-        --background : var(--component-bg-lvl-1);
-        --space-in : #{REM(15)};
-        --color : var(--component-tx-lvl-1);
-        --box-shadow : #{REM(3)} #{REM(3)} #{REM(8)} 0 rgba(0,0,0, 0.05);
+        --height : var(--dropdown-height, #{REM(30)});
+        --radius : var(--dropdown-radius, #{REM(5)});
+        --background : var(--dropdown-background, var(--component-bg-lvl-1));
+        --space-in : var(--dropdown-space, #{REM(15)});
+        --color : var(--dropdown-color, var(--component-tx-lvl-1));
+        --box-shadow : var(--dropdown-shadow, #{REM(3)} #{REM(3)} #{REM(8)} 0 rgba(0,0,0, 0.05));
         /*==== ... ====*/
         color: var(--color);
         font-weight : normal;
@@ -92,6 +92,7 @@
         background-color: var(--background);
         @include padding-block(#{calc(var(--space-in)/1.5)});
         border-radius: 0 0 var(--radius) var(--radius);
+        border: var(--dropdown-border-width, 0) solid var(--dropdown-border-color, transparent);
         /*==== items ====*/
         &:not(.megamenu) li {
             position: relative;
@@ -102,8 +103,9 @@
         }
         /*==== hover ====*/
         li:hover, li.px-item-active {
-            color: var(--color-hvr);
-            > a {color: var(--color-hvr);}
+            color: var(--dropdown-color-hvr, var(--color-hvr));
+            > a {color: var(--dropdown-color-hvr, var(--color-hvr));}
+            background-color: var(--dropdown-background-hvr, transparent);
         }
     }
 
@@ -122,7 +124,7 @@
                 display: none;
                 margin-top: -#{REM(2)};
                 position: absolute;
-                min-width: REM(190);
+                min-width: var(--dropdown-width, #{REM(190)});
                 #{$direction-start}: 0;
                 /*==== Level-3+ ====*/
                 .submenu {top: 0;#{$direction-start}: 100%;}

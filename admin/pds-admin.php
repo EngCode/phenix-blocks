@@ -70,6 +70,7 @@
     include(dirname(__FILE__) . '/modules/metabox-creator.php');
     include(dirname(__FILE__) . '/modules/pattern-creator.php');
     include(dirname(__FILE__) . '/modules/patterns-migration.php');
+    include(dirname(__FILE__) . '/modules/block-migration.php');
 
     /**===> Options List { properties by order }
      *** option_name,
@@ -96,6 +97,7 @@
             array('countries_list', 'pds-data-collection', true),
             array('theme_templates', 'pds-data-collection', true),
             array('templates_meta', 'pds-data-collection', true),
+            array('pds_parts_meta', 'pds-data-collection', true),
             array('pds_custom_pallete', 'pds-data-collection', true),
     
             //===> General Settings <===//
@@ -350,6 +352,33 @@
                 if (pds_data_label_singular($taxonomy)) pll_register_string("pds-blocks", pds_data_label_singular($taxonomy));
             }
         }
+    endif;
+
+    //===> Rewrite Rules (PB-543): a change to the post types or taxonomies flushes them once, on the next request, after the new registrations <===//
+    if (!function_exists('pds_data_rewrite_flag')) :
+        /**
+         * Mark the rewrite rules for a flush when a Data Manager post type or taxonomy list changes
+         * @since Phenix Blocks 2.0.0-alpha.2
+         * @return void
+        */
+        function pds_data_rewrite_flag() { update_option('pds_flush_rewrite', 1, false); }
+
+        /**
+         * Flush the rewrite rules once after a Data Manager change (slugs, archives and feeds apply without visiting Permalinks)
+         * @since Phenix Blocks 2.0.0-alpha.2
+         * @return void
+        */
+        function pds_data_rewrite_flush() {
+            if (!get_option('pds_flush_rewrite')) return;
+            delete_option('pds_flush_rewrite');
+            flush_rewrite_rules(false);
+        }
+
+        foreach (array('pds_types', 'pds_taxonomies') as $pds_data_option) {
+            add_action("add_option_{$pds_data_option}", 'pds_data_rewrite_flag');
+            add_action("update_option_{$pds_data_option}", 'pds_data_rewrite_flag');
+        }
+        add_action('init', 'pds_data_rewrite_flush', 99);
     endif;
 
     //===> Patterns (PB-199, PB-315): registered by admin/modules/patterns-migration.php <===//

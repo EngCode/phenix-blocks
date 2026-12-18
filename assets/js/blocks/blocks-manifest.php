@@ -1063,6 +1063,22 @@ return array(
 				'type' => 'boolean',
 				'default' => false
 			),
+			'collapse' => array(
+				'type' => 'string',
+				'default' => 'md'
+			),
+			'toggle' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'dropdown' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
 			'mobile_mode' => array(
 				'type' => 'string',
 				'default' => 'dropdown'

@@ -48,7 +48,32 @@ Inserts a PHP template part from the active theme's `template-parts` folder: hea
 
 ## Editor options
 
-- **Sidebar** (PB-500): **Template Part**, a list of the theme's template parts, then the template part's own options when it declares any. The list is refreshed in the admin (at most every 5 minutes), when the theme changes and when the plugin updates.
+- **Sidebar** (PB-500): **Template Part**, a list of the theme's template parts, then the template part's own options when it declares any. The list is refreshed in the admin (at most every 5 minutes), when the theme changes, when the plugin updates and when **Design System → Data Manager** opens.
+
+### Part options (JSON file)
+
+A part declares its options in a JSON file next to it in the theme's `template-parts` folder, any folder depth (PB-545). The plugin reads these files itself; themes no longer need their own `pds_templates_meta_register()` (a theme's copy is skipped, the plugin's loads first). A child theme's file with the same `name` wins.
+
+```json
+{
+    "name": "buttons/user-menu",
+    "options": {
+        "button-label": {"type": "text", "value": "User Menu"}
+    },
+    "features": ["typography"]
+}
+```
+
+**Data Manager → Theme Parts** lists every template part of the theme. **Options** on a part shows the theme's options (read-only: edit them in the JSON file) and lets you add more, saved in the site (`pds_parts_meta`), also for parts that have no JSON file. Each added option has a key, a label, a type and a default:
+
+| Type | In the Theme Part sidebar | Value the part gets |
+|---|---|---|
+| Text | a text field | the text |
+| Number | a text field | the number as text |
+| Select | a select with the choices (one per line: `value` or `value : label`) | the chosen value |
+| Switch | a switch (on or off by default) | `true` or `false` |
+
+Added options complete the theme's: an option with a key the theme already declares is refused. The part reads every option from `$args['part_options']`. The sidebar also shows a JSON option's `label` when the file has one.
 - No toolbar options.
 
 ## Output

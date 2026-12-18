@@ -2,172 +2,98 @@
     if (!defined('ABSPATH')) : die('You are not allowed to call this page directly.'); endif;
 ?>
 
-<!-- Layouts -->
-<div class="flexbox align-between align-center-y mb-20">
-    <!-- Area Head -->
-    <div class="col">
-        <h3 class="fs-16 mb-0 weight-medium"><?php echo esc_html__('Metaboxes List', "pds-blocks"); ?></h3>
-        <p class="fs-14"><?php echo esc_html__('in here you can manage the metaboxes created by phenix-blocks.', "pds-blocks"); ?></p>
-    </div>
-    <!-- Buttons -->
-    <div class="flexbox px-group radius-sm">
-        <!-- Import File -->
-        <label class="pds-data-importer-wrapper px-uploader fs-14 radius-md col-auto w-100 tx-align-center" data-btn="<?php echo esc_html__('Import', "pds-blocks"); ?>">
-            <input type="file" class="hidden pds-data-importer" data-target="pds_metabox" />
-        </label>
-        <!-- Button -->
-        <button data-target="pds_metabox" type="button" class="pds-data-exporter btn dark radius-sm"><?php echo esc_html__('Export', "pds-blocks"); ?></button>
-        <!-- Button -->
-        <button type="button" class="btn success radius-sm" data-modal="pds_metabox_form"><?php echo esc_html__('Add New', "pds-blocks"); ?></button>
-    </div>
-</div>
-<!-- metabox List -->
-<ul class="reset-list border-1 border-solid border-alpha-15 radius-sm fs-14 pds_metabox_list" data-type="pds_metabox">
-    <li class="list-head flexbox divider-b align-center-y pdy-10 pds-15 pde-10 mb-0 weight-medium bg-offwhite-smoke radius-sm radius-top">
-        <span class="col-3"><?php echo esc_html__('Label', "pds-blocks"); ?></span>
-        <span class="col-3 w-max-200"><?php echo esc_html__('Name', "pds-blocks"); ?></span>
-        <span class="w-100 pds-15"><?php echo esc_html__('Fields', "pds-blocks"); ?></span>
-        <span class="w-150"><?php echo esc_html__('Data', "pds-blocks"); ?></span>
-        <span class="col col-3"><?php echo esc_html__('Locations', "pds-blocks"); ?></span>
-    </li>
-</ul>
-<!-- Pagination Buttons -->
-<div class="flexbox align-between pdt-15 hidden data-pagination">
-    <button type="button" data-page="next" class="btn small primary radius-sm border-1 border-solid border-alpha-15 next-btn">Next Page</button>
-    <span class="pagination-info fs-14 weight-bold">1/1</span>
-    <button type="button" data-page="previous" class="btn small gray radius-sm border-1 border-solid border-alpha-15 prev-btn">Previous Page</button>
-</div>
-<!-- /// Pagination Buttons -->
+<!-- Head and List (PB-542) -->
+<?php
+    pds_data_panel_head('pds_metabox', __('Custom Fields', 'pds-blocks'), __('Groups of custom fields shown on posts and terms. Each group is a box with its own fields.', 'pds-blocks'), __('Add Field Group', 'pds-blocks'));
+    pds_data_panel_list('pds_metabox', __('No field groups yet. Add one to get started.', 'pds-blocks'));
+?>
 
-<!-- Modal Component -->
-<div class="px-modal hidden align-center" id="pds_metabox_form">
-    <!-- Container -->
-    <div class="modal-content w-max-640 bg-white radius-sm collection-form" data-type="pds_metabox">
-        <!-- Headline -->
-        <h4 class="fs-15 pdx-20 pdy-10 divider-b"><?php echo esc_html__('Add New Metabox', "pds-blocks"); ?></h4>
-        <!-- Close Button -->
-        <button class="modal-close pxi-close btn square ms-15 bg-transparent color-danger position-ab pos-top-0 pos-end-0"></button>
-        <!-- Modal Body -->
-        <div class="pdx-20 pdt-10">
-            <!-- Description -->
-            <p class="fs-14"><?php echo esc_html__('you can add/edit metaboxes from the next form.', "pds-blocks"); ?></p>
-            <!-- Grid -->
-            <div class="row gpx-15 gpy-15">
-                <!-- Column -->
-                <div class="col-12 col-md-6">
-                    <label class="fs-13 mb-5 weight-bold"><?php echo esc_html__("Group Title", "pds-blocks"); ?></label>
-                    <!-- Form Control -->
-                    <div class="control-icon pxi-title">
-                        <input type="text" name="label" class="form-control radius-sm fs-13" placeholder="<?php echo esc_html__('Label', "pds-blocks");?>">
-                    </div>
-                </div>
-                <!-- Column -->
-                <div class="col-12 col-md-6">
-                    <label class="fs-13 mb-5 weight-bold"><?php echo esc_html__("Group Name/Key", "pds-blocks"); ?></label>
-                    <!-- Form Control -->
-                    <div class="control-icon pxi-link">
-                        <input type="text" name="name" class="form-control radius-sm fs-13" placeholder="<?php echo esc_html__('Name', "pds-blocks");?>">
-                    </div>
-                </div>
-                <!-- Column -->
-                <div class="col-12">
-                    <label class="fs-13 mb-5 weight-bold"><?php echo esc_html__("Data Types", "pds-blocks"); ?></label>
-                    <!-- Form Control -->
-                    <div class="control-icon pxi-box">
-                        <select name="datatype" class="px-select form-control radius-sm fs-13" data-placeholder="<?php echo esc_html__('Data Location', "pds-blocks");?>" multiple>
-                            <option value="post_types" selected>Post Type</option>
-                            <option value="taxonomies">Taxonomy</option>
-                        </select>
-                    </div>
-                </div>
-                <!-- Column -->
-                <div class="col post-types-select">
-                    <!-- Form Control -->
-                    <div class="control-icon pxi-pin">
-                        <select name="post_types" class="px-select form-control radius-sm fs-13" data-placeholder="<?php echo esc_html__('Post Types', "pds-blocks");?>" multiple>
-                            <?php
-                                $post_types = get_post_types(array('public'=> true), 'objects');
-                                foreach ($post_types as $post_type) {
-                                    if ($post_type->name !== "attachment") {
-                                        echo '<option value="' . esc_attr($post_type->name) . '">' . esc_html($post_type->labels->name) . '</option>';
-                                    }
-                                };
-                            ?>
-                        </select>
-                    </div>
-                </div>
-                <!-- Column -->
-                <div class="col taxonomies-select">
-                    <!-- Form Control -->
-                    <div class="control-icon pxi-pin">
-                        <select name="taxonomies" class="px-select form-control radius-sm fs-13" data-placeholder="<?php echo esc_html__('Taxonomies', "pds-blocks");?>" multiple>
-                            <?php
-                                $taxonomies = get_taxonomies(array('public'=> true), 'objects');
-                                foreach ($taxonomies as $taxonomy) {
-                                    if ($taxonomy->name !== "post_format") {
-                                        echo '<option value="' . esc_attr($taxonomy->name) . '">' . esc_html($taxonomy->labels->name) . '</option>';
-                                    }
-                                };
-                            ?>
-                        </select>
-                    </div>
-                    <!-- // Form Control -->
-                </div>
-                <!-- // Column -->
+<!-- Field Group Builder (PB-545): a full-screen form, group settings on the side and the fields list in the main area -->
+<div class="px-modal hidden align-center" id="pds_metabox_form" role="dialog" aria-modal="true" aria-labelledby="pds_metabox_form_title">
+    <div class="modal-content pds-dm-form is-full bg-white radius-md collection-form" data-type="pds_metabox">
+        <!-- Head -->
+        <div class="pds-dm-form-head">
+            <h4 id="pds_metabox_form_title" class="fs-15 mb-0 weight-medium" data-add="<?php echo esc_attr__('Add Field Group', 'pds-blocks'); ?>" data-edit="<?php echo esc_attr__('Edit Field Group', 'pds-blocks'); ?>"><?php echo esc_html__('Add Field Group', 'pds-blocks'); ?></h4>
+            <button type="button" class="modal-close pxi-close btn small square bg-transparent" aria-label="<?php echo esc_attr__('Close', 'pds-blocks'); ?>"></button>
+        </div>
 
-                <!-- Column -->
-                <div class="col-12 px-form-repeater" data-fields-key="fields">
-                    <!-- Headline -->
-                    <h5 class="fs-13 mb-10 weight-bold flexbox align-center-y align-between bg-offwhite-primary border-1 border-alpha-05 pd-10 pds-20 radius-sm">
-                        <?php echo esc_html__("Custom Fields List", "pds-blocks"); ?>
-                        <button type="button" class="btn tiny primary square radius-sm px-repeater-add pxi-plus"></button>
-                    </h5>
-                    <!-- Repeater Items -->
-                    <div class="px-repeater-items gpy-15">
-                        <!-- Repeater Row -->
-                        <div class="px-form-repeater-fields px-group flow-nowrap" data-item-key="0">
-                            <!-- Form Control -->
-                            <div class="col-4 control-icon pxi-title">
-                                <input type="text" name="label" class="form-control radius-sm fs-13" placeholder="<?php echo esc_html__('Label', "pds-blocks");?>">
-                            </div>
-                            <!-- Form Control -->
-                            <div class="col-4 control-icon pxi-link">
-                                <input type="text" name="name" class="form-control radius-sm fs-13" placeholder="<?php echo esc_html__('Name', "pds-blocks");?>">
-                            </div>
-                            <!-- Form Control -->
-                            <div class="col-4 control-icon pxi-form-input">
-                                <select name="type" class="px-select form-control radius-sm fs-13" data-placeholder="<?php echo esc_html__('Data Type', "pds-blocks");?>">
-                                    <option value="text">Text</option>
-                                    <option value="date">Date</option>
-                                    <option value="time">Time</option>
-                                    <option value="email">Email</option>
-                                    <option value="number">Numbers</option>
-                                    <option value="textarea">Textarea</option>
-                                    <option value="select">Select</option>
-                                    <option value="media-file">Media File</option>
-                                    <option value="multi-select">Multi-Select</option>
-                                    <option value="option-radio">Radio button</option>
-                                    <option value="option-checkbox">Checkbox</option>
-                                    <option value="option-switch">Switch button</option>
-                                </select>
-                            </div>
-                            <!-- // Form Control -->
-                        </div>
-                        <!-- // Repeater Row -->
-                    </div>
-                    <!-- // Repeater Items -->
+        <!-- Body -->
+        <div class="pds-dm-form-body pds-fb-layout">
+            <!-- Fields List: rendered by admin/field-builder.js -->
+            <?php
+                $pds_fb_post_types = array();
+                foreach (get_post_types(array('public' => true), 'objects') as $post_type) {
+                    if ($post_type->name !== 'attachment') $pds_fb_post_types[] = array($post_type->name, $post_type->labels->name);
+                }
+            ?>
+            <div class="pds-fb" data-field-builder data-post-types="<?php echo esc_attr(wp_json_encode($pds_fb_post_types)); ?>">
+                <div class="pds-fb-head">
+                    <h5 class="pds-fb-title"><?php echo esc_html__('Fields', 'pds-blocks'); ?> <span class="pds-dm-chip is-count pds-fb-count">0</span></h5>
+                    <button type="button" class="pds-fb-add btn small primary radius-sm pxi-plus"><?php echo esc_html__('Add Field', 'pds-blocks'); ?></button>
                 </div>
-                <!-- // Column -->
+                <div class="pds-fb-main"></div>
+                <p class="pds-fb-empty"><?php echo esc_html__('No fields yet. Add the first one.', 'pds-blocks'); ?></p>
             </div>
-            <!-- // Grid -->
+
+            <!-- Group Settings -->
+            <aside class="pds-fb-aside">
+                <!-- Names -->
+                <fieldset class="pds-dm-section">
+                    <legend><?php echo esc_html__('Group', 'pds-blocks'); ?></legend>
+                    <label class="pds-dm-label" for="pds_metabox_label"><?php echo esc_html__('Group Title', 'pds-blocks'); ?></label>
+                    <input type="text" id="pds_metabox_label" name="label" class="form-control radius-sm fs-13" required>
+                    <label class="pds-dm-label" for="pds_metabox_name"><?php echo esc_html__('Group Key', 'pds-blocks'); ?></label>
+                    <input type="text" id="pds_metabox_name" name="name" class="form-control radius-sm fs-13 pds-dm-key" required pattern="[a-z0-9_\-]+" maxlength="40">
+                    <p class="pds-dm-help"><?php echo esc_html__('Lowercase letters, numbers, - and _. It cannot change after the group is saved.', 'pds-blocks'); ?></p>
+                    <div class="pds-dm-switches">
+                        <label class="small option-control" data-type="switch">
+                            <input type="checkbox" name="enable" checked><span class="switch"></span>
+                            <span class="fs-13"><?php echo esc_html__('Enabled', 'pds-blocks'); ?></span>
+                        </label>
+                    </div>
+                </fieldset>
+
+                <!-- Location -->
+                <fieldset class="pds-dm-section">
+                    <legend><?php echo esc_html__('Show On', 'pds-blocks'); ?></legend>
+                    <label class="pds-dm-label"><?php echo esc_html__('Screens', 'pds-blocks'); ?></label>
+                    <select name="datatype" class="px-select form-control radius-sm fs-13" data-placeholder="<?php echo esc_attr__('Screens', 'pds-blocks'); ?>" multiple>
+                        <option value="post_types" selected data-default><?php echo esc_html__('Posts', 'pds-blocks'); ?></option>
+                        <option value="taxonomies"><?php echo esc_html__('Terms', 'pds-blocks'); ?></option>
+                    </select>
+                    <label class="pds-dm-label"><?php echo esc_html__('Post Types', 'pds-blocks'); ?></label>
+                    <select name="post_types" class="px-select form-control radius-sm fs-13" data-placeholder="<?php echo esc_attr__('Post Types', 'pds-blocks'); ?>" multiple>
+                        <?php
+                            foreach (get_post_types(array('public' => true), 'objects') as $post_type) {
+                                if ($post_type->name === 'attachment') continue;
+                                echo '<option value="'.esc_attr($post_type->name).'">'.esc_html($post_type->labels->name).'</option>';
+                            }
+                        ?>
+                    </select>
+                    <label class="pds-dm-label"><?php echo esc_html__('Taxonomies', 'pds-blocks'); ?></label>
+                    <select name="taxonomies" class="px-select form-control radius-sm fs-13" data-placeholder="<?php echo esc_attr__('Taxonomies', 'pds-blocks'); ?>" multiple>
+                        <?php
+                            foreach (get_taxonomies(array('public' => true), 'objects') as $taxonomy) {
+                                if ($taxonomy->name === 'post_format') continue;
+                                echo '<option value="'.esc_attr($taxonomy->name).'">'.esc_html($taxonomy->labels->name).'</option>';
+                            }
+                        ?>
+                    </select>
+                    <label class="pds-dm-label" for="pds_metabox_position"><?php echo esc_html__('Box Position', 'pds-blocks'); ?></label>
+                    <select id="pds_metabox_position" name="position" class="form-control radius-sm fs-13">
+                        <option value="side" selected data-default><?php echo esc_html__('Sidebar', 'pds-blocks'); ?></option>
+                        <option value="normal"><?php echo esc_html__('Under the content', 'pds-blocks'); ?></option>
+                        <option value="advanced"><?php echo esc_html__('Under the content, after other boxes', 'pds-blocks'); ?></option>
+                    </select>
+                    <p class="pds-dm-help"><?php echo esc_html__('Where the box sits on post screens. Term screens list the fields under the term form.', 'pds-blocks'); ?></p>
+                </fieldset>
+            </aside>
         </div>
-        <!-- Modal Footer -->
-        <div class="pdx-20 pdy-10 divider-t flexbox align-between">
-            <button class="add-item btn success small radius-sm"><?php echo esc_html__('Save', "pds-blocks"); ?></button>
-            <button class="modal-close btn danger small radius-sm"><?php echo esc_html__('Cancel', "pds-blocks"); ?></button>
+
+        <!-- Footer -->
+        <div class="pds-dm-form-foot">
+            <button type="button" class="modal-close btn small light radius-sm"><?php echo esc_html__('Cancel', 'pds-blocks'); ?></button>
+            <button type="button" class="add-item btn small primary radius-sm"><?php echo esc_html__('Save', 'pds-blocks'); ?></button>
         </div>
-        <!-- // Modal Footer -->
     </div>
-    <!-- Container -->
 </div>
-<!-- // Modal Component -->

@@ -81,9 +81,12 @@ if (!function_exists('pds_breadcrumb_render')) :
         $in_editor = function_exists('wp_is_serving_rest_request') && wp_is_serving_rest_request();
         if (is_front_page() && !$in_editor) return '';
 
-        //===> Classes from the Styling Options <===//
-        $rendered = pds_blocks_options_render(array_diff_key($block_attributes, array('setting' => 1)), '', 'wp-block-phenix-breadcrumb pds-breadcrumb ');
-        $classes = $rendered['grid_classes'];
+        //===> Wrapper: saved by the editor since 2.0.0-alpha.2; Breadcrumbs saved before it get their classes from the deprecated PHP renderer <===//
+        $wrapper = trim((string) $content);
+        if ($wrapper === '' || !preg_match('#^<nav\b[^>]*>\s*</nav>$#i', $wrapper)) {
+            $rendered = pds_blocks_options_render(array_diff_key($block_attributes, array('setting' => 1)), '', 'wp-block-phenix-breadcrumb pds-breadcrumb ', true);
+            $wrapper = '<nav class="'.esc_attr(trim($rendered['grid_classes'])).'" aria-label="'.esc_attr__('Breadcrumb', 'pds-blocks').'"></nav>';
+        }
 
         //===> Separator: plain text, no quotes, backslashes or markup <===//
         $separator = isset($setting['separator']) && is_scalar($setting['separator']) ? mb_substr(trim(preg_replace('/["\'<>;{}]/', '', (string) $setting['separator'])), 0, 3) : '';
@@ -103,6 +106,6 @@ if (!function_exists('pds_breadcrumb_render')) :
             $list = '<ul class="px-breadcrumb reset-list flexbox custom-icon links-inherit"'.$list_attrs.'>'.pds_breadcrumb_list_items($items, $home_icon, !empty($setting['hide_home']), !empty($setting['hide_current'])).'</ul>';
         }
 
-        return '<nav class="'.$classes.'" aria-label="'.esc_attr__('Breadcrumb', 'pds-blocks').'">'.$list.'</nav>';
+        return preg_replace('#\s*</nav>$#i', $list.'</nav>', $wrapper, 1);
     }
 endif;

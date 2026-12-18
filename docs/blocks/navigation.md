@@ -29,6 +29,9 @@ title: "Dynamic Menu"
 | `menu_id` | string | `""` |
 | `arrow_icon` | string | `"far fa-angle-down"` |
 | `responsive` | boolean | `false` |
+| `collapse` | string | `"md"` |
+| `toggle` | object | `{}` |
+| `dropdown` | object | `{}` |
 | `mobile_mode` | string | `"dropdown"` |
 | `effect` | string | `"slide"` |
 | `direction` | string | `"vertical"` |
@@ -70,8 +73,8 @@ A menu built on the server: a WordPress menu location, a list of taxonomy terms,
 - **Sidebar** (PB-500; not per screen, the menu has one set of styles):
   - **Navigation:** **HTML Wrapper** and **Menu Type** (Classic, Taxonomies, Posts List, Custom Items) side by side; **Menu Location** for Classic menus (with **Edit the Items Here**, see below), or the taxonomy or post type and **Max Items**; **Direction** (Vertical, Horizontal); chips **Open on Hover**, **Responsive**, **Item Icons**, **Count Items**, **With Terms**.
   - **Icons:** **Dropdown Icon**, and **Items Icon** when Item Icons is on.
-  - **Responsive** (when Responsive is on): **Mode** (Default, Dropdown, Offcanvas) and **Effect** side by side; chip **Trigger Button**.
-  - **Styling:** Typography and Colors & Background, the same as the toolbar.
+  - **Responsive** (when Responsive is on): **Mode** (Default, Dropdown, Offcanvas) and **Effect** side by side; **Collapse Below** (Tablet `md`, the default, or Desktop `lg`: the menu gets `hidden-md-down` or `hidden-lg-down`); chip **Toggle Button** with **Button Text**, **Button Classes** (default `btn square small primary`) and **Button Icon** (default `far fa-bars`).
+  - **Styling:** Typography and Colors & Background, the same as the toolbar, and **Dropdowns** (PB-190): text color (normal, hover), background (normal, item hover), **Min Width**, **Item Height**, **Item Padding**, **Radius**, **Border** (width, then its color) in px, and **Shadow** (None, Small, Medium, Large). Empty fields keep the theme's dropdown style.
 - **Mega menus:** give a [Container](./container) an ID and the classes `pds-megamenu`, then add the class `mgh-(that ID)` to the menu item it belongs to. The front-end script moves the container into that item.
 
 ## Custom Items (PB-532, PB-533)
@@ -84,4 +87,8 @@ The block remembers the source (`items_source`): **Refresh from Menu** / **Terms
 
 ## Output
 
-Dynamic (rendered in PHP by `px_navigation_render`): a `px-navigation` list with the chosen items. For Custom Items the saved Menu Item blocks are printed inside that list. A [Button](./button) with **Menu (ID)** opens it on small screens.
+Dynamic (rendered in PHP by `px_navigation_render`): a `px-navigation` list with the chosen items. For Custom Items the saved Menu Item blocks are printed inside that list. A [Button](./button) with **Menu (ID)** opens it on small screens, or turn on **Toggle Button**.
+
+**Dropdowns** are set as CSS variables on the menu (`pds_navigation_dropdown_style()`), which the submenus read: `--dropdown-background`, `--dropdown-background-hvr`, `--dropdown-color`, `--dropdown-color-hvr`, `--dropdown-width`, `--dropdown-height`, `--dropdown-space`, `--dropdown-radius`, `--dropdown-border-width`, `--dropdown-border-color` and `--dropdown-shadow`. Colors must be palette names (`color-*`, `bg-*`) and sizes numbers; other values are dropped. A theme can set the same variables in its CSS.
+
+**Toggle Button** prints `<button class="menu-toggle hidden-md-up …" data-id="…">` before the menu (`hidden-lg-up` when it collapses below Desktop). It opens the menu with the same Phenix menu script as before; a menu with no Menu Location gets an ID for it.

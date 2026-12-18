@@ -115,11 +115,17 @@ endif;
 //====> Helper Functions [Block Options Renderer] <====//
 if (!function_exists("pds_blocks_options_render")) :
     /**
-     * Block attributes to classes and data attributes for dynamic blocks; both returned values are escaped
+     * Block attributes to classes and data attributes for dynamic blocks; both returned values are escaped.
+     * Deprecated (PB-111): blocks save their classes in the editor now (JS OptionsRenderer). It stays only as the fallback for
+     * Posts Query, Taxonomies and Breadcrumb blocks saved before that, and is removed in 2.0.0; Tools → Phenix Migration converts them.
+     * $internal: true for those fallbacks (no deprecation notice).
      * @since Phenix Blocks 1.0
+     * @deprecated 2.0.0-alpha.2 Save the classes with window.PhenixBlocks.OptionsRenderer in the block's save().
      * @return array
     */
-    function pds_blocks_options_render($block_attributes, $slider_attrs, $grid_classes) {
+    function pds_blocks_options_render($block_attributes, $slider_attrs, $grid_classes, $internal = false) {
+        if (!$internal) _deprecated_function(__FUNCTION__, '2.0.0-alpha.2', 'window.PhenixBlocks.OptionsRenderer');
+
         //===> PHP 8.2 Fixes <===//
         $block_attributes = (array) $block_attributes;
 

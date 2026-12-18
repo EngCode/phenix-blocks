@@ -115,4 +115,4 @@ Keep these scripts outside the repository, and clean up any users or posts they 
 1. Run CI on the branch, and run `npm run build` with the result committed.
 2. Install the release ZIP on a test site.
 3. Check the update notice ([Updater](Updater)), activate the plugin, open the editor and look at the front end.
-4. For a v1.x release, test on PHP 8 / WordPress 6.8, and install it over 1.3–1.5.x.
+4. For a v1.x release, install it over 1.3–1.5.x. Checks run on the current WordPress only; WordPress 6.x test servers are not used (maintainer, 2026-12-17).

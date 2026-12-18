@@ -182,10 +182,13 @@ PhenixElements.prototype.menu = function (options?:{
         if (!target) return;
 
         //===> Toggle Menu <====//
-        target.classList.toggle('px-menu-active');
+        //===> Effects run while the menu is still shown by its inline style: on open before the active class, on close after it is removed <===//
+        const opening = !target.classList.contains('px-menu-active');
         let effect = target.getAttribute('data-effect');
-        if (effect === 'slide') Phenix(target).slideToggle();
-        else if (effect === 'fade') Phenix(target).fadeToggle(500, 0, 'flex');
+        if (!opening) target.classList.remove('px-menu-active');
+        if (effect === 'slide') opening ? Phenix(target).slideDown() : Phenix(target).slideUp();
+        else if (effect === 'fade') opening ? Phenix(target).fadeIn(500, 0, 'flex') : Phenix(target).fadeOut(500);
+        if (opening) target.classList.add('px-menu-active');
     });
 
     //====> Return Phenix Query <====//

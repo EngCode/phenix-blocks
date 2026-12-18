@@ -1095,11 +1095,17 @@
       }
     },
     "phenix/navigation": {
+      "dropdown": {
+        "type": "object"
+      },
       "metadata": {
         "type": "object"
       },
       "style": {
         "$ref": "#/definitions/style"
+      },
+      "toggle": {
+        "type": "object"
       },
       "typography": {
         "$ref": "#/definitions/typography"

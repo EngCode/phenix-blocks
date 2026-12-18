@@ -51,6 +51,18 @@
       "type": "boolean",
       "default": false
     },
+    "collapse": {
+      "type": "string",
+      "default": "md"
+    },
+    "toggle": {
+      "type": "object",
+      "default": {}
+    },
+    "dropdown": {
+      "type": "object",
+      "default": {}
+    },
     "mobile_mode": {
       "type": "string",
       "default": "dropdown"

@@ -13,6 +13,11 @@ glob.sync('./src/blocks/*/index.js').forEach(file => {
     blockEntries[name] = './' + file;
 });
 
+//===> Editor Scripts That Are Not Blocks: src/editor/<name>/index.js → assets/js/editor/<name>.js (PB-547) <===//
+glob.sync('./src/editor/*/index.js').forEach(file => {
+    blockEntries[`editor-${path.basename(path.dirname(file))}`] = './' + file;
+});
+
 //===> Keep excluded folders' block.json out of the copied metadata <===//
 const plugins = defaultConfig.plugins.map(plugin => {
     if (plugin.constructor.name !== 'CopyPlugin' || !Array.isArray(plugin.patterns)) return plugin;
@@ -36,6 +41,6 @@ module.exports = {
     plugins,
     output: {
         path: path.join(__dirname, './assets/js/'),
-        filename: 'blocks/[name]/index.js'
+        filename: (pathData) => pathData.chunk.name.startsWith('editor-') ? `editor/${pathData.chunk.name.replace('editor-', '')}.js` : 'blocks/[name]/index.js'
     }
 };

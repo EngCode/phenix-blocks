@@ -62,6 +62,11 @@ export default function Edit(props) {
                             <div><PhenixSelect key={`orderby-${query.orderby}`} label={__("OrderBy", "pds-blocks")} name="orderby" value={query.orderby} onChange={set_query} options={PhenixBlocks.dataLists.queries.orderBy} /></div>
                         </div>
                     </div>
+                    {/*===> Meta Key: the custom field a Meta Value order sorts by (PB-189) <===*/}
+                    {query.orderby === 'meta_value' || query.orderby === 'meta_value_num' ? <div className='col-12 mb-10'>
+                        <PhenixInput name="meta_key" label={__("Meta Key", "pds-blocks")} placeholder="price" value={query.meta_key || ''} onChange={set_query} />
+                        <p className='fs-12 color-gray mt-5 mb-0'>{__("Posts without this field are left out. Meta Value Num sorts the values as numbers.", "pds-blocks")}</p>
+                    </div> : null}
                     {/*===> Per Page <===*/}
                     <div className='col-12 mb-10'>
                         <PhenixNumber name="per_page" label={__("Per Page", "pds-blocks")} value={query.per_page || 5} onChange={set_query} />

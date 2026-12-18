@@ -438,7 +438,12 @@ if (!function_exists('pds_admin_style') && is_admin()) :
         //===> Data Manager <===//
         $screen = get_current_screen();
         if ($screen && str_contains($screen->id, 'pds-data-collection')) {
-            wp_enqueue_script('phenix-data-collection', $url.'admin/data-collection.js', array('phenix-admin-pages-script'), $version, true);
+            wp_enqueue_script('pds-parts-options', $url.'admin/parts-options.js', array('phenix-admin-pages-script', 'wp-i18n'), $version, true);
+            wp_set_script_translations('pds-parts-options', 'pds-blocks');
+            wp_enqueue_script('pds-field-builder', $url.'admin/field-builder.js', array('phenix-admin-pages-script', 'wp-i18n'), $version, true);
+            wp_set_script_translations('pds-field-builder', 'pds-blocks');
+            wp_enqueue_script('phenix-data-collection', $url.'admin/data-collection.js', array('phenix-admin-pages-script', 'wp-i18n', 'pds-field-builder'), $version, true);
+            wp_set_script_translations('phenix-data-collection', 'pds-blocks');
         }
     }
 
@@ -446,6 +451,46 @@ if (!function_exists('pds_admin_style') && is_admin()) :
     add_action('enqueue_block_editor_assets', 'pds_admin_style');
     if (is_admin() && isset($_GET['page']) && strpos(sanitize_key($_GET['page']), 'pds-') === 0) {
         add_action('admin_enqueue_scripts', 'pds_admin_style');
+    }
+endif;
+
+//====> Data Manager in the Site Editor (PB-547) <====//
+if (!function_exists('pds_data_manager_editor_assets')) :
+    /**
+     * The Data Manager sidebar: Site Editor only (not the post editor), for users who can manage options
+     * @since Phenix Blocks 2.0.0-alpha.2
+     * @return void
+    */
+    function pds_data_manager_editor_assets() {
+        $screen = function_exists('get_current_screen') ? get_current_screen() : null;
+        if (!$screen || $screen->id !== 'site-editor' || !current_user_can('manage_options')) return;
+
+        $file = plugin_dir_path(__DIR__).'assets/js/editor/data-manager.asset.php';
+        if (!file_exists($file)) return;
+        $asset = require $file;
+
+        wp_enqueue_script('pds-data-manager-editor', plugin_dir_url(__DIR__).'assets/js/editor/data-manager.js', $asset['dependencies'], $asset['version'], true);
+        wp_set_script_translations('pds-data-manager-editor', 'pds-blocks');
+        wp_localize_script('pds-data-manager-editor', 'PdsDataManager', array('url' => esc_url_raw(admin_url('admin.php?page=pds-data-collection&pds-embed=1', 'relative'))));
+    }
+    add_action('enqueue_block_editor_assets', 'pds_data_manager_editor_assets');
+endif;
+
+//====> Data Manager Embed View: the page without the admin menu, bar and footer, inside the Site Editor window <====//
+if (!function_exists('pds_data_manager_embed')) :
+    /**
+     * Admin chrome hidden on admin.php?page=pds-data-collection&pds-embed=1 (the Site Editor's Data Manager window)
+     * @since Phenix Blocks 2.0.0-alpha.2
+     * @return void
+    */
+    function pds_data_manager_embed() {
+        echo '<style id="pds-data-manager-embed">html.wp-toolbar{padding-top:0}#wpadminbar,#adminmenumain,#wpfooter,#screen-meta-links,.update-nag,.notice:not(.pds-notice){display:none!important}#wpcontent,#wpbody-content{margin-inline-start:0!important;padding-inline-start:0}#wpbody-content{padding-bottom:20px}.pds-admin-page{margin:0;padding:20px}</style>';
+        //===> Tell the Site Editor about saves and Escape (no form open), by postMessage to the same origin <===//
+        echo "<script id=\"pds-data-manager-embed-js\">(function(){if(window.parent===window)return;var send=function(type){window.parent.postMessage({source:'pds-data-manager',type:type},window.location.origin);},original=window.fetch;window.fetch=function(url,options){if(options&&options.method&&String(options.method).toUpperCase()!=='GET')send('saved');return original.apply(this,arguments);};document.addEventListener('keydown',function(event){if(event.key==='Escape'&&!document.querySelector('.px-modal.active'))send('escape');},true);})();</script>";
+    }
+    if (is_admin() && isset($_GET['page'], $_GET['pds-embed']) && sanitize_key($_GET['page']) === 'pds-data-collection') {
+        add_action('admin_head', 'pds_data_manager_embed');
+        add_filter('admin_body_class', function ($classes) { return $classes.' pds-embed'; });
     }
 endif;
 
@@ -635,6 +680,7 @@ if (!function_exists('pds_metabox_screen_assets')) :
 		if (!is_array($metaboxes) || count($metaboxes) === 0) return;
 
 		pds_phenix_admin_ui();
+		wp_enqueue_script('pds-fields', PDS_BLOCKS_URL.'admin/fields.js', array(), PDS_BLOCKS_VERSION, true);
 	}
 
 	add_action('admin_enqueue_scripts', 'pds_metabox_screen_assets', 20);

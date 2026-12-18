@@ -38,112 +38,108 @@ document.addEventListener('DOMContentLoaded', ready => {
         return await response;
     }
 
-    //===> Data Templates <===//
-    const location_template = (item) => {
-        return (`<li class="flexbox divider-b align-center-y ${item.name !== "main-menu" ? 'pdy-5' : 'pdy-10'} pds-15 pde-10 mb-0">
-            <!-- Location Title -->
-            <span class="tx-icon pxi-list col-5 item-title">${item.title}</span>
+    //====> Translations and Escaping <====//
+    const __  = window.wp?.i18n?.__ || (text => text),
+          esc = (value) => String(value ?? '').replace(/[&<>"']/g, char => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[char]),
+          asList = (value) => Array.isArray(value) ? value : (value ? [value] : []);
 
-            <!-- Location Name -->
-            <span class="tx-icon pxi-pin col-5 item-name">${item.name}</span>
+    //===> The Item an Edit Form Is Showing (read by update_controls) <===//
+    let dataItem = {};
 
-            <!-- Action Buttons -->
-            ${item.name !== "main-menu" ? `<div class="col-auto ms-auto flexbox">
-                <button type="button" class="remove-item btn light tiny square color-danger pxi-close fs-18" data-target="li"></button>
-            </div>` : ""}
-        </li>`)
-    },
-
-    //===> Types Template <===//
-    type_template = (type) => {
-        return (`<li class="flexbox divider-b align-center-y pdy-5 pds-15 pde-10 mb-0">
-            <!-- Label -->
-            <span class="col w-max-260 tx-icon dashicons-before dashicons-${type.menu_icon ? type.menu_icon : "category"} col-4 item-label">${type.label}</span>
-
-            <!-- Name -->
-            <span class="col w-max-200 tx-icon pxi-link col-3 item-name">${type.name}</span>
-
-            <!-- Singular -->
-            <span class="col w-max-200 tx-icon pxi-link col-2 item-singular">${type.singular ? type.singular : type.name}</span>
-
-            <!-- Taxonomies -->
-            <span class="col tx-icon pxi-link col-2 item-taxonomies">${type.taxonomies?.length > 0 ? type.taxonomies : 'None'}</span>
-
-            <!-- Buttons -->
-            <div class="col-auto ms-auto flexbox align-center-y">
-                <!-- Status -->
-                <label class="small option-control me-5" data-type="switch">
-                    <input type="checkbox" name="item-status" ${type.enable ? 'checked' : null}><span class="switch"></span>
-                </label>
-                <!-- Edit -->
-                <button type="button" class="edit-item me-5 btn bg-transparent tiny square color-primary pxi-pencil fs-18" data-target="li"></button>
-                <!-- Remove -->
-                <button type="button" class="remove-item btn bg-transparent tiny square color-danger pxi-close fs-18" data-target="li"></button>
-            </div>
-        </li>`);
-    },
-
-    //===> Taxonomies Template <===//
-    taxonomy_template = (taxonomy) => {
-        return (`<li class="flexbox divider-b align-center-y pdy-5 pds-15 pde-10 mb-0">
-            <!-- Label -->
-            <span class="tx-icon pxi-stack col-4 item-label">${taxonomy.label}</span>
-
-            <!-- Name -->
-            <span class="tx-icon pxi-link col-3 item-name">${taxonomy.name}</span>
-
-            <!-- Types -->
-            <span class="tx-icon pxi-link col-2 item-types tx-nowrap">${taxonomy.post_types?.length > 0 ? taxonomy.post_types : 'None'}</span>
-
-            <!-- Buttons -->
-            <div class="col-auto ms-auto flexbox align-center-y">
-                <!-- Status -->
-                <label class="small option-control me-5" data-type="switch">
-                    <input type="checkbox" name="item-status" ${taxonomy.enable ? 'checked' : null}><span class="switch"></span>
-                </label>
-                <!-- Edit -->
-                <button type="button" class="edit-item me-5 btn bg-transparent tiny square color-primary pxi-pencil fs-18" data-target="li"></button>
-                <!-- Remove -->
-                <button type="button" class="remove-item btn bg-transparent tiny square color-danger pxi-close fs-18" data-target="li"></button>
-            </div>
-        </li>`);
-    },
-
-    //===> Metabox Template <===//
-    metabox_template = (metabox) => {
-        return (`<li class="flexbox divider-b align-center-y pdy-5 pds-15 pde-10 mb-0 flow-nowrap">
-            <!-- Label -->
-            <span class="tx-icon pxi-stack col-3 tx-nowrap item-label">${metabox.label}</span>
-
-            <!-- Name -->
-            <span class="tx-icon pxi-link col-3 w-max-200 tx-nowrap item-name">${metabox.name}</span>
-            
-            <!-- Fields -->
-            <span class="tx-icon pxi-link w-100 item-name pds-15">${metabox.fields.length}</span>
-
-            <!-- Data Type -->
-            <span class="tx-icon pxi-link w-150 item-name">${metabox.datatype}</span>
-
-            <!-- Data Locations -->
-            <span class="col tx-icon pxi-link col-3 item-name">${metabox.post_types.length > 0 ? metabox.post_types : metabox.taxonomies}</span>
-
-            <!-- Buttons -->
-            <div class="col-auto ms-auto flexbox align-center-y">
-                <!-- Edit -->
-                <button type="button" class="edit-item me-5 btn bg-transparent tiny square color-primary pxi-pencil fs-18" data-target="li"></button>
-                <!-- Remove -->
-                <button type="button" class="remove-item btn bg-transparent tiny square color-danger pxi-close fs-18" data-target="li"></button>
-            </div>
-        </li>`);
+    //====> Chips: the names an item links to <====//
+    const chips = (items, empty) => {
+        const list = asList(items);
+        if (!list.length) return `<span class="pds-dm-chip is-empty">${esc(empty)}</span>`;
+        return list.map(item => `<span class="pds-dm-chip">${esc(item)}</span>`).join('');
     };
 
+    //====> Data Lists (PB-542): what each row shows and which quick options it has <====//
+    const ROWS = {
+        pds_types: {
+            icon    : item => `dashicons dashicons-${esc(item.menu_icon || 'admin-post')}`,
+            meta    : item => chips(item.taxonomies, __('No taxonomies', 'pds-blocks')),
+            quick   : [['label', __('Label', 'pds-blocks')], ['label-singular', __('Singular Label', 'pds-blocks')], ['menu_icon', __('Menu Icon', 'pds-blocks')]],
+            toggles : [['hierarchical', __('Hierarchical', 'pds-blocks')]],
+            status  : true,
+        },
+        pds_taxonomies: {
+            icon    : () => 'pxi-stack',
+            meta    : item => chips(item.post_types, __('No post types', 'pds-blocks')),
+            quick   : [['label', __('Label', 'pds-blocks')], ['label-singular', __('Singular Label', 'pds-blocks')]],
+            toggles : [['hierarchical', __('Hierarchical', 'pds-blocks')]],
+            status  : true,
+        },
+        pds_metabox: {
+            icon    : () => 'pxi-pencil',
+            meta    : item => `<span class="pds-dm-chip is-count">${esc(asList(item.fields).length)} ${esc(__('fields', 'pds-blocks'))}</span>` + chips(asList(item.post_types).length ? item.post_types : item.taxonomies, __('No location', 'pds-blocks')),
+            quick   : [['label', __('Group Title', 'pds-blocks')]],
+            toggles : [],
+            status  : true,
+        },
+    };
+
+    //===> Quick Options: the row's own small form <===//
+    const quick_form = (row, item) => `<div class="pds-dm-quick" hidden>
+        <div class="pds-dm-quick-fields">
+            ${row.quick.map(([key, label]) => `<label class="pds-dm-quick-field">
+                <span class="pds-dm-label">${esc(label)}</span>
+                <input type="text" class="form-control small radius-sm fs-13" data-quick="${esc(key)}" value="${esc(item[key])}" ${key === 'label' ? 'required' : ''} ${key === 'menu_icon' ? 'data-icon-picker placeholder="category"' : ''} />
+            </label>`).join('')}
+            ${row.toggles.map(([key, label]) => `<label class="small option-control pds-dm-quick-toggle" data-type="switch">
+                <input type="checkbox" data-quick="${esc(key)}" ${item[key] ? 'checked' : ''} /><span class="switch"></span>
+                <span class="fs-13">${esc(label)}</span>
+            </label>`).join('')}
+        </div>
+        <div class="pds-dm-quick-actions">
+            <button type="button" class="quick-cancel btn tiny light radius-sm">${esc(__('Cancel', 'pds-blocks'))}</button>
+            <button type="button" class="quick-save btn tiny primary radius-sm">${esc(__('Save', 'pds-blocks'))}</button>
+        </div>
+    </div>`;
+
+    //===> Data Row: icon, label and key, links, status, actions and quick options <===//
+    const item_row = (type, item) => {
+        const row = ROWS[type], label = esc(item.label || item.name);
+        return `<li class="pds-dm-row" data-name="${esc(item.name)}">
+            <div class="pds-dm-row-main">
+                <span class="pds-dm-icon ${row.icon(item)}" aria-hidden="true"></span>
+                <div class="pds-dm-title">
+                    <strong class="item-label">${label}</strong>
+                    <code class="item-name">${esc(item.name)}</code>
+                </div>
+                <div class="pds-dm-meta">${row.meta(item)}</div>
+                ${row.status ? `<label class="small option-control pds-dm-status" data-type="switch" title="${esc(__('Enabled', 'pds-blocks'))}">
+                    <input type="checkbox" name="item-status" aria-label="${esc(__('Enabled', 'pds-blocks'))}: ${label}" ${(type === 'pds_metabox' ? item.enable !== false : item.enable) ? 'checked' : ''} /><span class="switch"></span>
+                </label>` : ''}
+                <div class="pds-dm-actions">
+                    <button type="button" class="quick-item btn tiny light radius-sm" aria-expanded="false">${esc(__('Quick Edit', 'pds-blocks'))}</button>
+                    <button type="button" class="edit-item btn tiny light radius-sm">${esc(__('Advanced', 'pds-blocks'))}</button>
+                    <button type="button" class="remove-item btn tiny square bg-transparent color-danger pxi-close" title="${esc(__('Delete', 'pds-blocks'))}" aria-label="${esc(__('Delete', 'pds-blocks'))}: ${label}"></button>
+                </div>
+            </div>
+            ${quick_form(row, item)}
+        </li>`;
+    };
+
+    //===> Menu Location Row <===//
+    const location_template = (item) => `<li class="pds-dm-row" data-name="${esc(item.name)}">
+        <div class="pds-dm-row-main">
+            <span class="pds-dm-icon pxi-list" aria-hidden="true"></span>
+            <div class="pds-dm-title">
+                <strong class="item-label">${esc(item.title)}</strong>
+                <code class="item-name">${esc(item.name)}</code>
+            </div>
+            ${item.name !== "main-menu" ? `<div class="pds-dm-actions">
+                <button type="button" class="remove-item btn tiny square bg-transparent color-danger pxi-close" title="${esc(__('Delete', 'pds-blocks'))}" aria-label="${esc(__('Delete', 'pds-blocks'))}: ${esc(item.title)}"></button>
+            </div>` : ''}
+        </div>
+    </li>`;
     //===> Success Notification <===//
     const data_success = (message) => {
         PdsAdmin.notify(message, "success");
     };
 
     //===> Create New Item Method <===//
-    createNewItem = (form_Controls) => {
+    const createNewItem = (form_Controls) => {
         //===> Define Data <===//
         let new_item = {};
 
@@ -161,8 +157,6 @@ document.addEventListener('DOMContentLoaded', ready => {
             if (isFormRepeater) {
                 //===> Convert to Keys <===//
                 let control_keys = control_name.split('[').map(key => key.replace(']', ''));
-
-                console.log(control_keys);
 
                 //===> Create the keys if not exist <===//
                 let fields_key = control_keys[0],
@@ -225,6 +219,9 @@ document.addEventListener('DOMContentLoaded', ready => {
             control_data = dataItem[repeaterKey][parseInt(repeaterRow)][real_name];
         }
 
+        //===> Checkboxes Take the Item's Value Even When It Is Off (reset_controls restores the defaults) <===//
+        if (control_name && control_type === 'checkbox') return control.checked = control_data === undefined || control_data === '' ? control.defaultChecked : Boolean(control_data);
+
         //===> Check for Data <===//
         if (control_name && control_data) {
             //===> Select Controls <===//
@@ -275,8 +272,13 @@ document.addEventListener('DOMContentLoaded', ready => {
             //===> Reset Value <===//
             if (control_tag === 'SELECT') {
                 //===> Unselect the Options <===//
-                control.querySelectorAll('option').forEach(option => { option.removeAttribute('selected'); option.selected = false; });
-                if (!control.multiple) control.value = "";
+                //===> Options Marked data-default Are Selected Again <===//
+                control.querySelectorAll('option').forEach(option => {
+                    const isDefault = option.hasAttribute('data-default');
+                    isDefault ? option.setAttribute('selected', true) : option.removeAttribute('selected');
+                    option.selected = isDefault;
+                });
+                if (!control.multiple && !control.querySelector('option[data-default]')) control.value = "";
                 PdsAdmin.refreshSelect(control);
             }
     
@@ -287,328 +289,321 @@ document.addEventListener('DOMContentLoaded', ready => {
             }
     
             //===> Other Controls <===//
-            else control.getAttribute('type') === 'checkbox' ?  control.checked = false : control.value = "";
+            else control.getAttribute('type') === 'checkbox' ? control.checked = control.defaultChecked : control.value = "";
         });
     }
 
-    //===> Update List Method <===//
-    const update_list = (type, list, template) => {
-        //===> Get Data from Rest-API <===//
-        get_options().then(options => {
-            //===> Define Data <===//
-            let current = options,
-                theData  = current[type],
-                dataList = document.querySelector(list),
-                pagesInfo = dataList.parentNode.querySelector('.pagination-info'),
-                currentPage = parseInt(dataList.getAttribute('data-current-page')) || 1,
-                dataPages   = {},
-                itemsShows  = theData.length > 10 ? 10 : theData.length;
+    //====> Menu Icon Picker (PB-543): a Dashicons panel on any input[data-icon-picker]; the input stays editable <====//
+    const DASHICONS = (() => { try { return JSON.parse(document.getElementById('pds-dashicons')?.textContent || '[]'); } catch (error) { return []; } })();
 
-            //===> Create Pagination from the Data <===//
-            for(let item = 0; item < theData.length; item += itemsShows) {
-                //===> Define Page Number <===//
-                let pageNumber = Math.floor(item / itemsShows) + 1;
+    //===> Preview: the input's icon next to it <===//
+    const icon_preview = (input) => {
+        const preview = input.closest('.pds-icon-picker')?.querySelector('.pds-icon-picker-preview');
+        if (preview) preview.className = `pds-icon-picker-preview dashicons dashicons-${(input.value || input.placeholder || 'category').replace(/^dashicons-/, '').replace(/[^a-z0-9-]/g, '')}`;
+    };
+    const refresh_icon_pickers = (scope) => scope.querySelectorAll('input[data-icon-picker]').forEach(icon_preview);
 
-                //===> Add item to Pages Object <===//
-                dataPages[pageNumber] = theData.slice(item, item + itemsShows);
-            }
-            
-            //===> Update Pagination Info <===//
-            if (pagesInfo) pagesInfo.textContent = `1/${Object.keys(dataPages).length}`;
+    //===> Panel: drawn on the first open, filtered by its search <===//
+    const icon_panel_open = (picker, open) => {
+        const panel  = picker.querySelector('.pds-icon-picker-panel'),
+              toggle = picker.querySelector('.pds-icon-picker-toggle'),
+              input  = picker.querySelector('input[data-icon-picker]');
+        document.querySelectorAll('.pds-icon-picker.is-open').forEach(other => other !== picker && icon_panel_open(other, false));
+        if (open && !panel.dataset.ready) {
+            panel.querySelector('.pds-icon-picker-grid').innerHTML = DASHICONS.map(name => `<button type="button" class="pds-icon-picker-item dashicons dashicons-${esc(name)}" data-icon="${esc(name)}" title="${esc(name)}" aria-label="${esc(name)}"></button>`).join('');
+            panel.dataset.ready = '1';
+        }
+        panel.hidden = !open;
+        picker.classList.toggle('is-open', open);
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (open) {
+            panel.querySelectorAll('.pds-icon-picker-item').forEach(item => item.classList.toggle('is-active', item.dataset.icon === input.value));
+            panel.querySelector('.pds-icon-picker-search').focus();
+        }
+    };
 
-            //===> if it is only one page hide the pagination <===//
-            if (Object.keys(dataPages).length === 1) dataList.parentNode.querySelector('.data-pagination')?.classList.add('hidden');
+    //===> Enhance the Inputs: preview, toggle and panel around each one <===//
+    const icon_pickers = (scope) => scope.querySelectorAll('input[data-icon-picker]:not([data-icon-ready])').forEach(input => {
+        input.setAttribute('data-icon-ready', '1');
+        const picker = document.createElement('div');
+        picker.className = 'pds-icon-picker';
+        input.parentNode.insertBefore(picker, input);
+        picker.insertAdjacentHTML('afterbegin', '<span class="pds-icon-picker-preview" aria-hidden="true"></span>');
+        picker.appendChild(input);
+        picker.insertAdjacentHTML('beforeend', `<button type="button" class="pds-icon-picker-toggle btn small light radius-sm" aria-expanded="false" aria-label="${esc(__('Choose an icon', 'pds-blocks'))}">${esc(__('Choose', 'pds-blocks'))}</button>
+            <div class="pds-icon-picker-panel" hidden>
+                <input type="search" class="pds-icon-picker-search form-control small radius-sm fs-13" placeholder="${esc(__('Search icons', 'pds-blocks'))}" aria-label="${esc(__('Search icons', 'pds-blocks'))}" />
+                <div class="pds-icon-picker-grid" role="listbox" aria-label="${esc(__('Dashicons', 'pds-blocks'))}"></div>
+            </div>`);
+        input.addEventListener('input', () => icon_preview(input));
+        icon_preview(input);
+    });
 
-            //===> show pagination if its more then one page <===//
-            else if (Object.keys(dataPages).length > 1) dataList.parentNode.querySelector('.data-pagination')?.classList.remove('hidden');
+    //===> Picker Events: toggle, pick, search, outside click and Escape <===//
+    document.addEventListener('click', event => {
+        const picker = event.target.closest('.pds-icon-picker');
+        if (!picker) return document.querySelectorAll('.pds-icon-picker.is-open').forEach(open => icon_panel_open(open, false));
+        if (event.target.closest('.pds-icon-picker-toggle')) return icon_panel_open(picker, !picker.classList.contains('is-open'));
+        const item = event.target.closest('.pds-icon-picker-item');
+        if (!item) return;
+        const input = picker.querySelector('input[data-icon-picker]');
+        input.value = item.dataset.icon;
+        input.dispatchEvent(new Event('input', {bubbles: true}));
+        icon_panel_open(picker, false);
+        input.focus();
+    });
 
-            //===> Set Current Page to the List <===//
-            dataList.setAttribute('data-current-page', currentPage);
+    document.addEventListener('input', event => {
+        if (!event.target.matches('.pds-icon-picker-search')) return;
+        const query = event.target.value.trim().toLowerCase();
+        event.target.nextElementSibling.querySelectorAll('.pds-icon-picker-item').forEach(item => item.hidden = query !== '' && !item.dataset.icon.includes(query));
+    });
 
-            //===> Pagination Method <===//
-            const paginationButton = (event) => {
-                //===> Get the icons List Wrapper <====//
-                let element = event.target,
-                    buttonTarget = element.getAttribute('data-page');
+    document.addEventListener('keydown', event => {
+        const picker = event.target.closest?.('.pds-icon-picker.is-open');
+        if (!picker || event.key !== 'Escape') return;
+        event.stopImmediatePropagation();
+        icon_panel_open(picker, false);
+        picker.querySelector('.pds-icon-picker-toggle').focus();
+    }, true);
 
-                //===> Get Next Page <===//
-                if (buttonTarget === 'next') {
-                    //===> Exit if Last Page <===//
-                    if (currentPage === Object.keys(dataPages).length) return;
+    //====> Lists State: the items of each list, its page and search (PB-542) <====//
+    const PER_PAGE = 10,
+          LISTS    = {};
 
-                    //===> Change to Next Page <===//
-                    currentPage = currentPage + 1;
+    //===> Render a List: the search, the current page, the empty state and the pages <===//
+    const render_list = (type) => {
+        const list = document.querySelector(`.${type}_list`);
+        if (!list || !LISTS[type]) return;
 
-                    //===> Clear Current Page <===//
-                    dataList?.querySelectorAll(':scope > li:not(.list-head)').forEach(item => item.remove());
+        //===> Filter by the Search <===//
+        const state = LISTS[type],
+              query = state.query.trim().toLowerCase(),
+              items = state.items.filter(item => !query || `${item.label || item.title || ''} ${item.name || ''}`.toLowerCase().includes(query)),
+              pages = Math.max(1, Math.ceil(items.length / PER_PAGE)),
+              panel = list.closest('.pds-tab-panel') || list.parentNode;
 
-                    //===> Create Page <===//
-                    dataPages[currentPage].forEach(item => dataList.insertAdjacentHTML('beforeend', template(item)));
-                }
-    
-                //===> Get Previous Page <===//
-                else if (buttonTarget === 'previous') {
-                    //===> Exit if First Page <===//
-                    if (currentPage === 1) return;
-                    //===> Change to Previous Page <===//
-                    currentPage = currentPage - 1;
-                    //===> Clear Current Page <===//
-                    dataList?.querySelectorAll(':scope > li:not(.list-head)').forEach(item => item.remove());
-                    //===> Create Page <===//
-                    dataPages[currentPage].forEach(item => dataList.insertAdjacentHTML('beforeend', template(item)));
-                }
+        //===> Draw the Page <===//
+        state.page = Math.min(state.page, pages);
+        const template = type === 'menu_locations' ? location_template : (item) => item_row(type, item);
+        list.innerHTML = items.slice((state.page - 1) * PER_PAGE, state.page * PER_PAGE).map(template).join('');
+        icon_pickers(list);
 
-                //===> Update Pagination Info <===//
-                if (pagesInfo) pagesInfo.textContent = `${currentPage}/${Object.keys(dataPages).length}`;
+        //===> Empty State: no items, or none found <===//
+        const empty = panel.querySelector('.pds-dm-empty');
+        if (empty) {
+            if (!empty.dataset.text) empty.dataset.text = empty.textContent;
+            empty.textContent = query ? __('Nothing matches the search.', 'pds-blocks') : empty.dataset.text;
+            empty.hidden = items.length > 0;
+        }
 
-                //===> Activate Edit Method <===//
-                dataList.querySelectorAll(".edit-item").forEach(item => item.addEventListener('click', event => edit_item(event.target)));
-                //===> Activate Remove Method <===//
-                dataList.querySelectorAll(".remove-item").forEach(item => item.addEventListener('click', event => remove_item(event.target)));
-                //===> Activate Toggle Method <===//
-                dataList.querySelectorAll("input[name='item-status']").forEach(item => item.addEventListener('change', event => toggle_item(event.target)));
-            };
+        //===> Pages <===//
+        panel.querySelector('.data-pagination')?.classList.toggle('hidden', pages < 2);
+        const info = panel.querySelector('.pagination-info');
+        if (info) info.textContent = `${state.page}/${pages}`;
+    };
 
-            //===> Clear Current Data List <===//
-            dataList?.querySelectorAll(':scope > li:not(.list-head)').forEach(item => item.remove());
+    //===> Load the Lists from the Options <===//
+    const load_lists = () => get_options().then(options => {
+        ['pds_types', 'pds_taxonomies', 'pds_metabox', 'menu_locations'].forEach(type => {
+            LISTS[type] = {items: asList(options[type]).filter(item => item && typeof item === 'object'), page: LISTS[type]?.page || 1, query: LISTS[type]?.query || ''};
+            render_list(type);
+        });
+    }).catch(error => console.error('PDS Data Manager:', error));
 
-            //===> Create First Page <===//
-            dataPages[currentPage].forEach(item => dataList.insertAdjacentHTML('beforeend', template(item)));
+    //===> Save a List: change it with a function, save the options, then reload (registrations change on the next request) <===//
+    const save_items = (type, change, message, busy) => {
+        busy?.classList.add('px-loading-inline');
+        return get_options().then(options => {
+            options[type] = change(asList(options[type]));
+            return update_options(options);
+        }).then(response => {
+            if (!response.ok) throw new Error(`${response.status}`);
+            data_success(message);
+            setTimeout(() => window.location.reload(), 400);
+        }).catch(error => {
+            busy?.classList.remove('px-loading-inline');
+            PdsAdmin.notify(`${__('The data was not saved.', 'pds-blocks')} (${error.message})`, 'error');
+        });
+    };
 
-            //===> Activate Next Page Button <===//
-            dataList.parentNode.querySelector('.next-btn')?.addEventListener('click', paginationButton);
+    //===> Form Controls: the named controls, without the icon search and the fields builder (it keeps its own state) <===//
+    const form_controls = (form) => [...form.querySelectorAll('input:not(.pds-icon-picker-search), select, textarea')].filter(control => !control.closest('[data-field-builder]'));
 
-            //===> Activate Prev Page Button <===//
-            dataList.parentNode.querySelector('.prev-btn')?.addEventListener('click', paginationButton);
-
-            //===> Activate Edit Method <===//
-            onAll(`${list} .edit-item`, 'click', event => edit_item(event.target));
-            //===> Activate Remove Method <===//
-            onAll(`${list} .remove-item`, 'click', event => remove_item(event.target));
-            //===> Activate Toggle Method <===//
-            onAll(`${list} input[name="item-status"]`, 'change', event => toggle_item(event.target));
-        }).then(response => {}).catch(error => {error.message});
-    },
+    //===> Row Data: its list type, name and item <===//
+    const row_data = (trigger) => {
+        const row  = trigger.closest('li[data-name]'),
+              type = row?.closest('ul[data-type]')?.getAttribute('data-type'),
+              name = row?.getAttribute('data-name');
+        return {row, type, name, item: LISTS[type]?.items.find(item => item.name === name)};
+    };
 
     //===> Add Items Method <===//
-    add_item = (trigger) => {
-        //===> define Elements and Data <===//
-        let data_form = trigger.parentElement.closest(".collection-form"),
-            data_type = data_form.getAttribute('data-type'),
-            form_Controls = data_form.querySelectorAll("input, select, textarea");
+    const add_item = (trigger) => {
+        //===> Define Elements and Data <===//
+        const data_form     = trigger.closest(".collection-form"),
+              data_type     = data_form.getAttribute('data-type'),
+              form_Controls = form_controls(data_form);
 
         //===> Validate Form (native constraint checks, invalid controls get .error) <===//
-        if (PdsAdmin.validate(form_Controls)) {
-            //===> Create New Item <===//
-            let new_item = createNewItem(form_Controls);
+        if (!PdsAdmin.validate(form_Controls)) return;
+        const new_item = createNewItem(form_Controls);
+        if (!new_item.name) return PdsAdmin.notify(__('The name (key) is required.', 'pds-blocks'), 'error');
 
-            //===> Set Loading Mode <===//
-            trigger.classList.add('px-loading-inline');
+        delete new_item.null; //===> left by unnamed controls in older versions <===//
 
-            //===> Get Data from Rest-API <===//
-            get_options().then(options => {
-                //===> Define Data <===//
-                let current = options;
-
-                //===> Fix Empty Array <===//
-                if (typeof(current[data_type]) === "string") current[data_type] = [];
-
-                //===> Find the item and Excluded from the new List <===//
-                current[data_type] = current[data_type].filter(item => item['name'] !== new_item['name']);
-                //===> Add the new Item <===//
-                current[data_type].push(new_item);
-
-                //===> Update Options <===//
-                update_options(current).then(response => {
-                    //===> Reset Loading Mode <===//
-                    trigger.classList.remove('px-loading-inline');
-
-                    //===> Show Notification <===//
-                    data_success("Success : the Data has been Updated.");
-
-                    //===> Update the List <===//
-                    if (new_item['name'] && !new_item['enable']) {
-                        //===> Get the Correct Template <===//
-                        let correct_template = location_template;
-                        if (current[data_type] === "pds_taxonomies") correct_template = taxonomy_template;
-                        else if (current[data_type] === "pds_metabox") correct_template = metabox_template;
-                        else if (current[data_type] === "pds_types") correct_template = type_template;
-                        
-                        //===> Update the List <===//
-                        update_list(current[data_type], `.${data_type}_list`, correct_template);
-
-                        //===> Close the Form <===//
-                        PdsAdmin.modal.close();
-                        //===> Refresh <===//
-                        setTimeout(()=>window.location.reload(), 500);
-                    } else if (new_item['enable']) {
-                        window.location.reload();
-                    }
-                });
-            }).catch(error => {error.message});
+        //===> Custom Fields: the fields come from the builder <===//
+        if (data_type === 'pds_metabox' && window.PdsFieldBuilder) {
+            const fields = window.PdsFieldBuilder.read(data_form);
+            if (!fields) return;
+            new_item.fields = fields;
         }
-    },
 
-    //===> Remove Item Method <===//
-    remove_item = (trigger) => {
+        //===> Replace the Item With the Same Name, or Add It <===//
+        save_items(data_type, items => [...items.filter(item => item.name !== new_item.name), new_item], __('Saved.', 'pds-blocks'), trigger);
+    };
+
+    //===> Remove Item Method: after a confirmation <===//
+    const remove_item = (trigger) => {
+        const {row, type, name, item} = row_data(trigger);
+        if (!type || !name) return;
+        const label = item?.label || item?.title || name;
+        if (!window.confirm(`${__('Delete', 'pds-blocks')} "${label}"?\n${__('Its posts, terms and saved values stay in the database.', 'pds-blocks')}`)) return;
+        save_items(type, items => items.filter(entry => entry.name !== name), __('Deleted.', 'pds-blocks'), row);
+    };
+
+    //===> Toggle Item Method: the Enabled switch <===//
+    const toggle_item = (trigger) => {
+        const {row, type, name} = row_data(trigger);
+        if (!type || !name) return;
+        save_items(type, items => items.map(item => item.name === name ? {...item, enable: trigger.checked} : item), trigger.checked ? __('Enabled.', 'pds-blocks') : __('Disabled.', 'pds-blocks'), row);
+    };
+
+    //===> Quick Options: open, cancel and save the row's form <===//
+    const quick_item = (trigger, open) => {
+        const {row} = row_data(trigger),
+              form  = row?.querySelector('.pds-dm-quick'),
+              opener = row?.querySelector('.quick-item');
+        if (!form) return;
+        form.hidden = !open;
+        opener?.setAttribute('aria-expanded', open ? 'true' : 'false');
+        row.classList.toggle('is-open', open);
+        if (open) form.querySelector('input')?.focus();
+        else opener?.focus();
+    };
+
+    const quick_save = (trigger) => {
+        const {row, type, name} = row_data(trigger),
+              controls = row.querySelectorAll('[data-quick]');
+        if (!PdsAdmin.validate(controls)) return;
+        const changes = {};
+        controls.forEach(control => changes[control.getAttribute('data-quick')] = control.type === 'checkbox' ? control.checked : control.value.trim());
+        save_items(type, items => items.map(item => item.name === name ? {...item, ...changes} : item), __('Saved.', 'pds-blocks'), row);
+    };
+
+    //===> Form Title and Key: "Add" with an editable key, "Edit" with the key locked (a new key would add a second item) <===//
+    const form_mode = (data_form, editing) => {
+        const title = data_form.querySelector('[data-add]');
+        if (title) title.textContent = title.getAttribute(editing ? 'data-edit' : 'data-add');
+        data_form.querySelectorAll('.pds-dm-key').forEach(input => input.readOnly = editing);
+    };
+
+    //===> New Item: an empty form <===//
+    const new_item_form = (type) => {
+        const data_form = document.getElementById(`${type}_form`);
+        if (!data_form) return;
+        dataItem = {};
+        reset_controls(form_controls(data_form), data_form);
+        if (type === 'pds_metabox') window.PdsFieldBuilder?.load(data_form, []);
+        refresh_icon_pickers(data_form);
+        form_mode(data_form, false);
+    };
+
+    //===> Edit Item Method (Advanced): the full form with the item's values <===//
+    const edit_item = (trigger) => {
         //===> Define Elements <===//
-        let menu_item = trigger.parentElement.closest('li'),
-            item_stats = menu_item.querySelector(`[name="item-status"]`)?.checked || false,
-            item_name = trigger.parentElement.closest('li').querySelector('.item-name')?.textContent;
+        const {type, item} = row_data(trigger),
+              data_form = document.getElementById(`${type}_form`);
+        if (!item || !data_form) return;
 
-        //===> Set Loading Mode <===//
-        menu_item.classList.add('px-loading-inline');
+        //===> Reset Controls <===//
+        reset_controls(form_controls(data_form), data_form);
+        dataItem = item;
 
-        //===> Get Data from Rest-API <===//
-        get_options().then(options => {
-            //===> Define Data <===//
-            let data_type = menu_item.parentElement.closest('ul').getAttribute('data-type'),
-                current = options;
+        //===> Custom Fields: the builder shows the group's fields <===//
+        if (type === 'pds_metabox') window.PdsFieldBuilder?.load(data_form, item.fields);
 
-            //===> Find the item and Excluded from the new List <===//
-            current[data_type] = current[data_type].filter(type => type.name !== item_name);
-
-            //===> Update Options <===//
-            update_options(current).then(succuss => {
-                //===> Show Notification <===//
-                data_success("the Item has been Deleted.");
-                //===> Get the Correct Template <===//
-                let correct_template = location_template;
-                if (current[data_type] === "pds_taxonomies") correct_template = taxonomy_template;
-                else if (current[data_type] === "pds_metabox") correct_template = metabox_template;
-                else if (current[data_type] === "pds_types") correct_template = type_template;
-
-                //===> Update the List <===//
-                item_stats ? location.reload() : update_list(data_type, `.${data_type}_list`, correct_template);
-            }).catch(error => {error.message});
-        });
-    },
+        //===> Fill the Controls and Show the Form <===//
+        update_controls(form_controls(data_form));
+        refresh_icon_pickers(data_form);
+        form_mode(data_form, true);
+        PdsAdmin.modal.open(data_form);
+    };
 
     //===> Reset Item Method <===//
-    reset_item = (trigger) => {
+    const reset_item = (trigger) => {
         //===> Define Elements <===//
-        let data_target = trigger.getAttribute('data-reset');
+        const data_target = trigger.getAttribute('data-reset');
 
         //===> Set Loading Mode <===//
         trigger.classList.add('px-loading-inline');
 
         //===> Get Data from Rest-API <===//
         get_options().then(options => {
-            //===> Define Data <===//
-            let current = options;
-
-            //===> Set Data <===//
-            current.pds_reset = data_target;
-
-            //===> Update Options <===//
-            update_options(current).then(succuss => {
-                //===> Show Notification <===//
-                data_success("the Data has been Reset.");
-                //===> Reload Page <===//
-                location.reload();
-            }).catch(error => {error.message});
-        });
-    },
-
-    //===> Toggle Item Method <===//
-    toggle_item = (trigger) => {
-        //===> Define Elements <===//
-        let item_stats = trigger.checked,
-            menu_item = trigger.parentElement.closest('li'),
-            dataType = menu_item.parentElement.closest('ul').getAttribute('data-type'),
-            item_name = trigger.parentElement.closest('li').querySelector('.item-name')?.textContent;
-
-        //===> Set Loading Mode <===//
-        menu_item.classList.add('px-loading-inline');
-
-        //===> Get Data from Rest-API <===//
-        get_options().then(options => {
-            //===> Define Data <===//
-            let current = options;
-            //===> Find the item and change its status <===//
-            current[dataType] = current[dataType].map(item => item.name === item_name ? {...item, enable: item_stats} : item);
-            //===> Update Options <===//
-            update_options(current).then(succuss => {
-                //===> Show Notification <===//
-                data_success("the Item has been Disabled.");
-                //===> Reload Page <===//
-                location.reload();
-            }).catch(error => {error.message});
-        });
-    },
-
-    //===> Edit Item Method <===//
-    edit_item = (trigger) => {
-        //===> Define Elements <===//
-        let menu_item = trigger.parentElement.closest('li'),
-            dataType  = menu_item.parentElement.closest('ul').getAttribute('data-type'),
-            data_form = document.getElementById(`${dataType}_form`),
-            item_name = trigger.parentElement.closest('li').querySelector('.item-name')?.textContent;
-
-        //===> Define Data and Get Controls <===//
-        let FormControls = data_form.querySelectorAll('input, select, textarea');
-
-        //===> Reset Controls <===//
-        reset_controls(FormControls, data_form);
-
-        //===> Get Data from Rest-API <===//
-        get_options().then(options => {
-            //===> Define Data <===//
-            let current = options
-            //===> Get the Required Item <===//
-            dataItem = current[dataType].find(item => item.name === item_name);
-
-            //===> Metaboxes Repeater Pre-Set Data <===//
-            if (dataType === "pds_metabox") {
-                //===> Get the Fields List <===//
-                let fields = dataItem.fields;
-                //===> Get the First Row of the Repeater <===//
-                let fields_row = document.querySelector('[data-fields-key="fields"] [data-item-key="0"]');
-
-                //===> Clone the Row as much as Fields <===//
-                fields.forEach((field, index) => {
-                    //===> Skip the First Row <===//
-                    if (index === 0) return;
-
-                    //===> Create New Row <===//
-                    let newRow = fields_row.parentNode.appendChild(fields_row.cloneNode(true));
-
-                    //===> Increase the Row Number <===//
-                    newRow.setAttribute("data-item-key", index);
-
-                    //===> Set the Row Number in the Fields Name <===//
-                    newRow.querySelectorAll("[name]").forEach((element) => {
-                        //====> Get the Row Field Name <====//
-                        let name = element.getAttribute("name");
-                        //====> Get the Original Name <====//
-                        let originalName = element.getAttribute('data-original-name');
-                        //====> Set the Value <====//
-                        element.value = field[originalName];
-                        //====> Set the Name <====//
-                        element.setAttribute("name", `fields[${index}][${originalName}]`);
-                    });
-                });
-            };
-
-            //===> Check for Data Item <===//
-            if (dataItem) {
-                //====> Re-Select Controls <====//
-                FormControls = data_form.querySelectorAll('input, select, textarea');
-
-                //====> Update Controls Values <===//
-                update_controls(FormControls);
-
-                //===> Show the Form <===//
-                PdsAdmin.modal.open(data_form);
-            }
-        });
+            options.pds_reset = data_target;
+            return update_options(options);
+        }).then(() => {
+            data_success(__('The data has been reset.', 'pds-blocks'));
+            location.reload();
+        }).catch(error => console.error('PDS Data Manager:', error));
     };
 
+    //====> List Events: one listener for every row, so redrawn pages need no rebinding <====//
+    document.addEventListener('click', event => {
+        const target = event.target.closest('button');
+        if (!target) return;
+        if (target.matches('.pds-dm-add')) return new_item_form(target.getAttribute('data-modal').replace(/_form$/, ''));
+        if (!target.closest('.pds-dm-list, .menu_locations_list, .data-pagination')) return;
+        if (target.matches('.remove-item')) return remove_item(target);
+        if (target.matches('.edit-item')) return edit_item(target);
+        if (target.matches('.quick-item')) return quick_item(target, target.getAttribute('aria-expanded') !== 'true');
+        if (target.matches('.quick-cancel')) return quick_item(target, false);
+        if (target.matches('.quick-save')) return quick_save(target);
+
+        //===> Pages <===//
+        if (target.matches('[data-page]')) {
+            const type = target.closest('.pds-tab-panel')?.querySelector('ul[data-type]')?.getAttribute('data-type');
+            if (!LISTS[type]) return;
+            LISTS[type].page += target.getAttribute('data-page') === 'next' ? 1 : -1;
+            LISTS[type].page = Math.max(1, LISTS[type].page);
+            render_list(type);
+        }
+    });
+
+    //===> Enabled Switches <===//
+    document.addEventListener('change', event => {
+        if (event.target.matches('.pds-dm-list input[name="item-status"]')) toggle_item(event.target);
+    });
+
+    //===> Quick Options: Enter saves, Escape closes <===//
+    document.addEventListener('keydown', event => {
+        const field = event.target.closest?.('.pds-dm-quick');
+        if (!field || event.target.matches('.pds-icon-picker-search')) return;
+        if (event.key === 'Enter' && event.target.tagName === 'INPUT') { event.preventDefault(); quick_save(event.target); }
+        if (event.key === 'Escape') { event.stopPropagation(); quick_item(event.target, false); }
+    }, true);
+
+    //===> Search <===//
+    onAll('.pds-dm-search', 'input', event => {
+        const type = event.target.getAttribute('data-target');
+        if (!LISTS[type]) return;
+        LISTS[type].query = event.target.value;
+        LISTS[type].page  = 1;
+        render_list(type);
+    });
     //===> Initial Data <===//
-    update_list("pds_types", ".pds_types_list", type_template);
-    update_list("menu_locations", ".menu_locations_list", location_template);
-    update_list("pds_taxonomies", ".pds_taxonomies_list", taxonomy_template);
-    update_list("pds_metabox", ".pds_metabox_list", metabox_template);
+    icon_pickers(document);
+    load_lists();
 
     //===> Add Item Trigger <===//
     onAll('.collection-form .add-item', 'click', event => add_item(event.target));

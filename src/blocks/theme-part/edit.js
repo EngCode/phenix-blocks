@@ -53,10 +53,12 @@ export default function Edit({ attributes, setAttributes, clientId }) {
                 //===> Loop through the Meta Options <===//
                 Object.keys(templates_meta_list[`${attributes.part_name}`]['options']).forEach((key) => {
                     //===> Get Default Value <===//
-                    const defaultValue = templates_meta_list[`${attributes.part_name}`]['options'][key]['value'] || '';
+                    const defaultValue = templates_meta_list[`${attributes.part_name}`]['options'][key]['value'] ?? '';
 
                     //===> Set the Default Value <===//
-                    part_options[key] = attributes.part_options[key] || defaultValue;
+                    //===> An empty value takes the default (as before); a switch turned off (false) stays off <===//
+                    const current = attributes.part_options[key];
+                    part_options[key] = (current === undefined || current === null || current === '') ? defaultValue : current;
                 });
 
                 //===> Set the Attributes <===//

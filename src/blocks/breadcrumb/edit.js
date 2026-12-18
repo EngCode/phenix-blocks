@@ -30,9 +30,11 @@ export default function Edit({attributes, setAttributes}) {
     const set_setting = (target) => PhenixBlocks.setObject(target, "", "setting", false, attributes, setAttributes);
 
     //===> Get Properties <===//
-    const blockProps = useBlockProps();
+    const renderProps = PhenixBlocks.OptionsRenderer({attributes: attributes, blockProps: useBlockProps()});
+    const blockProps = renderProps.blockProps;
     const uniqueKey = blockProps.id;
     const {key, ...cleanProps} = blockProps;
+    cleanProps.className = `${cleanProps.className || ''} pds-breadcrumb`.trim();
 
     //===> Sidebar State: the screen the per-screen panels edit <===//
     const [screen, setScreen] = useState("");
@@ -66,7 +68,7 @@ export default function Edit({attributes, setAttributes}) {
 
         {/* //====> Edit Layout <====// */}
         {attributes.preview ? <img src={PreviewImage} alt="" className="fluid" /> : <div {...cleanProps} key={`${uniqueKey}`}>
-            <ServerSideRender block="phenix/breadcrumb" attributes={attributes} />
+            <ServerSideRender block="phenix/breadcrumb" attributes={{setting: attributes.setting}} />
         </div>}
     </>);
 }

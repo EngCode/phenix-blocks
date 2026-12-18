@@ -33,6 +33,16 @@ The update needs no manual step. On the first request, 2.x does the following:
 - **Imports.** The Data Manager import no longer strips backslashes. Content imported with 1.x may have broken blocks (`u003c` in the text). Text blocks repair themselves; other blocks need a new import from the original export file.
 - **Logic Content.** Blocks saved with the condition set to **All** after another value used to be hidden from everyone. They show again.
 
+## Block Migration: old queries and breadcrumbs
+
+Posts Query and Taxonomies blocks saved before 1.7.0 / 2.0.0-alpha.2 (with no Grid Row and Card inside), and Breadcrumbs saved before their wrapper was saved, are drawn by the PHP options renderer `pds_blocks_options_render()`. It is deprecated and **is removed in 2.0.0**. Convert them before that:
+
+1. Go to **Design System → Block Migration**. It lists every post, page, pattern, template and template part with old blocks, and how many of each (nothing is changed yet).
+2. Templates that still come from the theme's files are skipped unless you tick **Also convert templates that come from the theme's files**: converting one saves a customised copy in the database, as the Site Editor does. Leave them for the theme to update if you can.
+3. Click **Convert All**. Each old block is converted the same way the editor converts it when the page is opened, and only that block's markup changes. Every item keeps a revision. The status column says what was converted and what is left.
+
+You can also open each page in the editor and save it. Until then the old blocks keep rendering as before.
+
 ## Settings that changed
 
 | v1 | v2 |

@@ -56,10 +56,10 @@ Lists posts of any post type, with optional pagination. Since PB-504 the layout 
 ## Editor options
 
 - **Sidebar** (the query only; layout and styling are on the Grid Row and the Card):
-  - **Posts Query:** post type, order, order by, posts per page, **Card Template** (a file from the theme's `template-parts`; empty to design the card in the Card block), and the **Pagination** and **Search Results** chips (Search Results uses the search keywords and taxonomy filters from the URL on search pages).
+  - **Posts Query:** post type, order, order by, **Meta Key** (when Order By is Meta Value or Meta Value Num, PB-189: the custom field to sort by; posts without it are left out, and Meta Value Num compares numbers), posts per page, **Card Template** (a file from the theme's `template-parts`; empty to design the card in the Card block), and the **Pagination** and **Search Results** chips (Search Results uses the search keywords and taxonomy filters from the URL on search pages).
   - **Pagination** (when Pagination is on): the classes of the list, of every page button, of the other pages and of the current page, and the previous and next icon classes. These are the parameters of the theme function `pagination()`; an empty field keeps its default (shown as the placeholder).
   - **Query by Taxonomies:** filter by terms.
-- **Canvas:** the Card shows the first post to edit and the other posts as previews (click one to edit with its values). The preview uses the first post type, the order and the count; taxonomy filters and search apply on the front end only.
+- **Canvas:** the Card shows the first post to edit and the other posts as previews (click one to edit with its values). The preview uses the first post type, the order and the count; taxonomy filters, search and the Random, Menu Order and Meta Value orders apply on the front end only.
 
 ## Blocks saved before PB-504
 

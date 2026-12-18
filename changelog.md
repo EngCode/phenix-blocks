@@ -5,6 +5,30 @@ All notable changes to Phenix Blocks will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.8.0] — 2026-12-18
+
+The Data Manager release: lists with quick options and full forms for post types and taxonomies, a custom fields builder with repeaters, Theme Part options, fields in the REST API and the Data Manager in the Site Editor; plus the Block Migration screen. Requires WordPress 6.8 or later and PHP 8.0 or later.
+
+### Added
+- **Data Manager in the Site Editor** (PB-547): administrators get a Data Manager sidebar in the Site Editor (not the post editor); each section opens the Data Manager page in a full-screen window, with a Reload notice after a save.
+- **Custom fields in the REST API** (PB-546): every Data Manager field is registered as post or term meta with a schema (repeaters as arrays of objects), cleaned like the meta box save, writable only by users who can edit the post or term. Keys starting with `_` stay private.
+- **Theme Part options in the Data Manager** (PB-545): the plugin reads the theme's `template-parts/**/*.json` files (any depth, child theme included); themes' own copies of `pds_templates_meta_register()` are skipped. The new **Theme Parts** tab lists every part: the theme's options read-only, and options you add (text, number, select, switch, with a label and default), also for parts without a JSON file. They complete the theme's and never replace them. The Theme Part sidebar shows labels, selects and switches.
+- **Custom fields builder** (PB-545): Add Field Group and Advanced open a full-screen builder. Group settings (title, key, enabled, screens, post types, taxonomies, box position) sit on the side; fields are rows you drag or move with arrows, duplicate and delete. Each field has label, key, type, width (full, half, one third), help text, placeholder, default value and required; choice fields get an options editor (value and label rows, or published posts of chosen post types); repeaters get sub-fields of every type (media file, select, … and nested repeaters, three levels deep). New types: URL and Color. The meta box shows the help text, placeholder, default, required mark and width, and radio buttons and checkboxes are visible again on post and term screens (PB-234).
+- **All post type and taxonomy options in the Data Manager** (PB-543, PB-544): the options that were fixed in code are now in the full form, with the missing ones: visibility (public, front-end pages, search, admin screens and menu, menus, admin bar, REST API), URLs (slug, archive slug, permalink base, feeds, paging), supports, template lock, menu position, permissions like posts or pages, REST base, export and delete with author; for taxonomies also the default term, quick edit, admin column, tag cloud, URL slug and parent terms in URLs. Items saved before keep what they had. Labels (Add New, Edit, All, Search …) are made from the label and singular label. The menu icon has a searchable Dashicons panel. The rewrite rules are flushed once after a change.
+- **Data Manager lists** (PB-542): Post Types, Taxonomies and Custom Fields (was Metaboxes) come first. Each list has search, an empty state and rows with the label and key, linked items, an **Enabled** switch, **Quick Edit** (the common options in the row), **Advanced** (the full form) and **Delete** (now asks first). The forms have visible labels and sections, and the key is locked once saved. Labels and keys are escaped in the lists, which printed them as HTML before.
+- **Posts Query sorts by a custom field** (PB-189): a **Meta Key** field when Order By is Meta Value or Meta Value Num (Random and Menu Order were already in the list; the editor preview shows these orders on the front end only).
+- **Block Migration screen** (PB-111): **Design System → Block Migration** lists every post, page, pattern, template and template part with Posts Query or Taxonomies blocks saved before 1.7.0, or Breadcrumbs saved without their wrapper, and converts them with **Convert All** (the editor's own conversion, one block at a time, the rest of the content unchanged, a revision kept). Templates from the theme's files are converted only when asked.
+- **Dynamic Menu dropdown styling and Toggle Button** (PB-190): a **Dropdowns** panel (text and background colors, normal and hover; min width, item height and padding, radius, border, shadow) set as `--dropdown-*` CSS variables; **Collapse Below** (Tablet or Desktop); and a **Toggle Button** (text, classes, icon) printed by the block, shown only where the menu is collapsed. The old Trigger Button chip, which saved nothing, is gone.
+
+### Changed
+- **Breadcrumb saves its wrapper** (PB-111): the `<nav>` with its styling classes is saved by the editor; PHP only adds the items. Breadcrumbs saved before open and save as before (deprecation), and render as before until then.
+
+### Deprecated
+- **`pds_blocks_options_render()`** (PB-111): deprecated, removed in 2.0.0. It stays only as the fallback for Posts Query, Taxonomies and Breadcrumbs saved before 2.0.0-alpha.2; convert them in Design System → Block Migration. Other callers get a `_deprecated_function` notice.
+
+### Fixed
+- **Mobile menu toggle**: opening the offcanvas or mobile menu ran its fade or slide backwards (the menu faded out, then appeared at once), so it looked like it flashed. The Phenix menu now fades or slides in on open and out on close.
+
 ## [1.7.0] — 2026-12-17
 
 The v2 work (2.0.0-alpha.1 and 2.0.0-alpha.2, Phases 3 and 4) for 1.x sites. Requires WordPress 6.8 or later and PHP 8.0 or later; Dynamic Values in the editor need WordPress 6.9. Saved content keeps working: older blocks convert when opened in the editor, and nothing converts by itself.
@@ -147,7 +171,6 @@ Phase 3: separate the editor and admin from the Phenix front-end design system.
 - Data Manager: editing a second metabox in the same page load kept a stale field row, so saving duplicated a field.
 - The media library script loaded on every admin page; it now loads only on Phenix pages and post/term screens.
 - Image sizes: the repair of the core sizes zeroed by v1 now runs whenever all four are 0, not only once, so a site that runs a 1.x version again (rollback or branch switch) gets its sizes back.
-
 
 ### From 2.0.0-alpha.1 (2026-11-29)
 

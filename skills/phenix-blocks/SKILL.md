@@ -59,7 +59,7 @@ On the maintainer's sites, 222 sections on 22 of 23 sites are this exact shape (
 
 ### Row and Column
 
-- A Row is `row`: flex, wrapping, with a 30px gutter by default. Gaps: `flexbox.gpx` / `flexbox.gpy` (0–70; `gpy: 30` is the maintainer's default between wrapped rows).
+- A Row is `row`: flex, wrapping, with a 30px gutter by default. Gaps: `flexbox.gpx` / `flexbox.gpy` (0–70; `gpy: 30` is the maintainer's default between wrapped rows). They space only a Row's columns and a slider's slides: on a flex Group they do nothing. Space the children of a Group (buttons side by side, an avatar and its name) with margins on the children: `style.me: 15` (and `mb: 15` where they wrap) on each one but the last.
 - **Column widths:** `size` is the mobile width, `responsive.size-sm|md|lg|xl` the width from that screen up. Values: `"1"`–`"12"` (twelfths, `col-6`), `"0"` (as wide as its content, `col-auto`; the default), `"13"` (fill the remaining space, `col`). Typical: `"size": "12", "responsive": {"size-lg": "6"}`.
 - **Equal columns:** `flexbox.equals: "on"` with `flexbox.cols`, `cols-md`, `cols-lg`, `cols-xl` (`row-cols-*`). The columns then need no size. Use it for card grids.
 - **Slider:** `flexbox.slider: true` with `flexbox.cols*` as slides per view, and `slider.*` for the carousel (`type`: `slide`, `loop`, `fade`; `speed`, `duration`, `controls`, `pagination`, `autoplay`). Each Column is a slide. See `examples/09-testimonials-slider.json`.
@@ -176,3 +176,4 @@ These came up while building and checking this skill. `check.mjs` catches the fi
 8. **Replacing Phenix parts.** Menus, popups, sliders, accordions and animations run on the Phenix script. Don't switch them to core blocks, another library or the Interactivity API.
 9. **Hard-coded colours, left/right classes and px values** where a token, a start/end class or the spacing scale exists.
 10. **A Posts Query without a Card.** Since 2.0 the query renders its inner blocks: Row > Card > (Column > …). A query with no inner blocks falls back to the old PHP render.
+11. **Gaps on a Group.** `flexbox.gpx` / `gpy` on a Group leave its buttons touching: those classes space Row columns only. Put `me` / `mb` margins on the children.

@@ -75,6 +75,17 @@ for (const version of ['fa6', 'fa7']) for (const [prefix, style] of [['fas', 'so
     const file = join(pluginDir, 'assets', 'json', `${version}-${style}.json`);
     if (existsSync(file)) iconSets[`${version} ${prefix}`] = new Set(JSON.parse(readFileSync(file, 'utf8')).icons);
 }
+
+//===> Old Names (fa-home, fa-times): the Font CSS Lists Them in One Rule with the Current Name, Which the Sets Have <===//
+for (const version of ['6', '7']) {
+    const file = join(pluginDir, 'assets', 'webfonts', `fontawesome-${version}-free.css`);
+    if (!existsSync(file)) continue;
+    for (const rule of readFileSync(file, 'utf8').matchAll(/([^{}]+)\{/g)) {
+        const names = [...rule[1].matchAll(/\.(fa-[\w-]+)/g)].map(match => match[1]);
+        if (names.length > 1) Object.entries(iconSets).filter(([set]) => set.startsWith(`fa${version}`))
+            .forEach(([, icons]) => names.some(name => icons.has(name)) && names.forEach(name => icons.add(name)));
+    }
+}
 const missingIcons = classList => {
     const prefix = classList.find(name => ['fas', 'far', 'fab'].includes(name));
     if (!prefix) return [];
@@ -111,20 +122,24 @@ for (const file of files) {
         invalid = (result.results || []).flatMap(item => [...(item.schema || []), ...(item.invalid || [])]).concat(result.errors || []);
     }
 
-    const unknown = new Set(), icons = new Set();
+    const unknown = new Set(), icons = new Set(), gaps = new Set();
     for (const match of markup.matchAll(/\s(?:class|data-icon|data-arrow)="([^"]*)"/g)) missingIcons(match[1].split(/\s+/)).forEach(icon => icons.add(icon));
     for (const match of markup.matchAll(/\sclass="([^"]*)"/g)) {
-        for (const name of match[1].split(/\s+/)) {
+        const classList = match[1].split(/\s+/);
+        for (const name of classList) {
             if (name && !name.startsWith('wp-block-') && !known.has(name) && !written.has(name) && !hooks.has(name) && !iconFont.test(name)) unknown.add(name);
         }
+        //===> gpx/gpy Space Only a Row's Columns or a Slider's Slides: Elsewhere the Children Touch <===//
+        if (!classList.some(name => name === 'row' || name === 'px-slider' || name.startsWith('row-cols'))) classList.filter(name => /^gp[xy]-/.test(name) && name !== 'gpy-fix').forEach(name => gaps.add(name));
     }
 
-    const ok = !invalid.length && !unknown.size && !icons.size;
+    const ok = !invalid.length && !unknown.size && !icons.size && !gaps.size;
     if (!ok) failed++;
     console.log(`${ok ? 'ok  ' : 'FAIL'} ${basename(file)}`);
     if (invalid.length) console.log(`     invalid: ${JSON.stringify(invalid).slice(0, 600)}`);
     if (unknown.size) console.log(`     classes with no CSS: ${[...unknown].join(' ')}`);
     if (icons.size) console.log(`     icons that show an empty box: ${[...icons].join(', ')}`);
+    if (gaps.size) console.log(`     gaps outside a Row or slider (they do nothing; use me/mb margins on the children): ${[...gaps].join(' ')}`);
 }
 
 console.log(`${files.length - failed} of ${files.length} passed`);

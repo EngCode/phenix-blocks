@@ -44,7 +44,7 @@ CI runs on pushes to `main`, `v1.x` and `v2*`, and on pull requests:
 
 ## Docs site (`.github/workflows/docs.yml`)
 
-On pushes to `v2.0.0-alpha` and `main`, the workflow runs `npm run docs:build` and deploys the built site to GitHub Pages. The Pages environment only accepts deploys from `main`, so the run from `v2.0.0-alpha` is cancelled; push to both branches. The site lives at `https://engcode.github.io/phenix-blocks/`.
+On pushes to `v2.0.0-alpha` and `main`, the workflow runs `npm run docs:build` and deploys the built site to GitHub Pages. Pushing both branches at once starts two runs; the `pages` concurrency group cancels one of them, and the other deploys the same commit. The site lives at `https://engcode.github.io/phenix-blocks/`.
 
 Settings → Pages → Source must be **GitHub Actions**. With "Deploy from a branch", GitHub runs Jekyll on the raw Markdown in `docs/` and serves that instead (a plain page with `::: info` as text).
 

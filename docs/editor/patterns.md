@@ -31,12 +31,14 @@ Phenix Blocks adds ready-made sections and pages built from Phenix blocks. They 
 
 The page patterns are lists of these sections, so each section of a page can be moved, changed or removed on its own.
 
+**Demo content:** Data Manager → Import/Export → **Install Demo Content** builds a demo site from these pages, with a Services post type and sample posts; see [Data Manager](./data-manager/#import-export).
+
 ## Notes
 
 - **Text** is translated with the plugin: on a site in another language, the patterns are inserted in that language when a translation exists.
 - **Links** in the buttons point to `/about/`, `/services/` and `/contact/` on your site. Change them after you insert the pattern.
 - **Images** (the hero, about and avatar pictures) are illustrations shipped with the plugin in `assets/img/patterns/`. Replace them with your own pictures from the block's Source setting.
-- **Full width:** each section is a Phenix Container that sets its own width, so put the page patterns in a template whose content area is not limited to the content width (in a block theme, a template where the post content has the **default** layout).
+- **Full width:** each section is a Phenix Container that sets its own width. In Phenix themes, and in block themes that declare `pds-core-layout` (Phenix Starter), the sections are full width in any page template. In other block themes, use a template whose post content has the **default** layout.
 
 ## For developers
 

@@ -73,7 +73,7 @@ Rules for render callbacks:
 The Media Element block is static, but its images get `width`, `height`, `srcset` and `loading` from WordPress:
 
 - `pds_media_element_image_class()` adds the `wp-image-{id}` class on `render_block_phenix/media-element`.
-- `pds_blocks_front_alignfull()` (`src/blocks/blocks.php`, a `render_block` filter) removes `alignfull` from the wrapper of every `phenix/*` block on the front end (not in admin or REST). Phenix uses the class in the editor only; core and theme blocks keep theirs. It replaced the front-end script line that removed every `alignfull` on the page and broke full-width sections of block themes.
+- `pds_blocks_front_alignfull()` (`src/blocks/blocks.php`, a `render_block` filter) removes `alignfull` from the wrapper of every `phenix/*` block on the front end (not in admin or REST). Phenix uses the class in the editor only; core and theme blocks keep theirs. It replaced the front-end script line that removed every `alignfull` on the page and broke full-width sections of block themes. Themes that declare `pds-core-layout` keep the class on Phenix blocks: in their constrained layouts a block is full width only through `alignfull`.
 - `wp_filter_content_tags()` does the rest.
 - `pds_media_attachment_id()` finds the attachment from the image URL, including its `-WxH` and `-scaled` copies.
 
@@ -108,7 +108,7 @@ The static blocks get their classes, `data-*` attributes and styles from the sha
 
 ## Patterns
 
-The plugin registers 14 section patterns and 4 page patterns built from Phenix blocks (slugs `pds-blocks/<name>`, categories `phenix` + `sections` or `pages`).
+The plugin registers 14 section patterns and 4 page patterns (plus the hidden `services-query` section and `demo-services` page of the demo content, `inserter: false`) built from Phenix blocks (slugs `pds-blocks/<name>`, categories `phenix` + `sections` or `pages`).
 
 - **Source:** `scripts/patterns/trees/<name>.json`, one block tree per section in the shape of the Phenix skill (`skills/phenix-blocks/`), and `scripts/patterns/patterns.json` with the titles, descriptions, keywords and the sections of each page. Edit these, never `patterns/`.
 - **Build:** `npm run patterns` (`scripts/build-patterns.mjs`, with `npm run test:server` running). It serializes and checks every tree with `skills/phenix-blocks/scripts/check.mjs` (so the markup is what the blocks' `save()` writes) and writes:

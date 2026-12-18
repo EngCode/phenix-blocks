@@ -46,6 +46,11 @@ CI runs on pushes to `main`, `v1.x` and `v2*`, and on pull requests:
 
 On pushes to `v2.0.0-alpha` and `main`, the workflow runs `npm run docs:build` and deploys the built site to GitHub Pages. The Pages environment only accepts deploys from `main`, so the run from `v2.0.0-alpha` is cancelled; push to both branches. The site lives at `https://engcode.github.io/phenix-blocks/`.
 
+CI also runs `npx vitepress build docs`, so a page that breaks the build fails CI, not only the Pages run. VitePress compiles Markdown as Vue templates and stops on dead links. `docs/changelog.md` includes the root `changelog.md`, so in the changelog:
+
+- put text such as `<Name>` in backticks: a bare `<Name>` is read as an unclosed HTML element;
+- link to a docs page by its site URL (`https://engcode.github.io/phenix-blocks/blocks/query`), not by its path in the repository (`docs/blocks/query.md`), which is a dead link on the site.
+
 ## Wiki (`.github/workflows/wiki.yml`)
 
 On pushes to `main` that change `wiki/`, the workflow copies `wiki/*.md` to the GitHub wiki repository and replaces what is there. Edit the pages in `wiki/`, never on GitHub.

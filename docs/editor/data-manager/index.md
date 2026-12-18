@@ -1,0 +1,30 @@
+---
+title: "Data Manager"
+verified: 2026-12-18
+---
+
+# Data Manager
+
+**Design System → Data Manager** registers content without code. It needs the `manage_options` capability (administrators). Its tabs:
+
+| Tab | What it does |
+|---|---|
+| **Post Types** | content types such as Services or Projects: [Custom Post Types](./custom-post-types) |
+| **Taxonomies** | categories and tags for any post type: [Custom Taxonomies](./custom-taxonomies) |
+| **Custom Fields** | field groups for posts and terms, built in a full-screen builder, with the values in the REST API: [Custom Meta Fields](./custom-meta-boxes) |
+| **Theme Parts** | the theme's template parts, with the options each part shows in the Theme Part block sidebar: [Theme Part: options](/blocks/theme-part) |
+| **Menu Locations** | extra menu locations for the theme: [Custom Menu Locations](./custom-menu-locations) |
+| **Import/Export** | moves the settings and posts between sites (below) |
+
+Administrators can open the same page from the Site Editor: see [Data Manager in the Site Editor](./site-editor). Block patterns are no longer made here: see [Block Patterns](./block-patterns-templates).
+
+The Data Manager saves through the plugin's `/options` REST endpoint: the page has no **Save Changes** button, and each list saves when you add, edit or delete an item.
+
+## Import/Export
+
+- **Import/Export Phenix Options**: **Export** downloads `pds-options.json`, every Phenix Blocks option with the Data Manager data (post types, taxonomies, fields, theme part options, menu locations). **Import** replaces the options with the ones in the file, then reloads the page.
+- **Post Exporter**: downloads the posts of one post type as JSON, with each post's featured image URL, excerpt and meta (in `post_meta`). Needs the `export` capability.
+- **Posts Import**: creates a published post for each entry of a JSON file: `post_type`, `post_title`, `post_content`, and `meta` (an object of meta key: value). Needs the `import` capability. It does not read the exporter's `post_meta`, so a file from the Post Exporter comes in without its meta.
+- **Posts Remover**: moves every post of a post type to the trash after a confirmation, or deletes them for good with **Delete permanently (skip the trash)**. Administrators only.
+
+To move a whole site, use **Tools → Export** and **Tools → Import** for the content, and the options export above for the Phenix settings.

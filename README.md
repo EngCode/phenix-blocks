@@ -183,11 +183,11 @@ Security rules (non-negotiable): escape all output, verify nonces on every write
 
 ## Documentation
 
-- [Getting Started](https://engcode.github.io/phenix-blocks/wordpress/getting-started/)
-- [Block Library](https://engcode.github.io/phenix-blocks/wordpress/blocks/)
-- [Theme Customizing](https://engcode.github.io/phenix-blocks/wordpress/getting-started/theme-customizing.html)
-- [Front-End Framework](https://engcode.github.io/phenix-blocks/frontend/)
-- [Developer Tools](https://engcode.github.io/phenix-blocks/wordpress/tools/)
+- [Getting Started](https://engcode.github.io/phenix-blocks/getting-started/)
+- [Block Library](https://engcode.github.io/phenix-blocks/blocks/)
+- [Theme Customizing](https://engcode.github.io/phenix-blocks/getting-started/theme-customizing)
+- [Design System (CSS and JavaScript)](https://engcode.github.io/phenix-blocks/design-system/)
+- [Developer](https://engcode.github.io/phenix-blocks/developer/)
 
 See [`changelog.md`](changelog.md) for release history.
 

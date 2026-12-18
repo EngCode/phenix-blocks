@@ -142,7 +142,6 @@ Finished work is in `changelog.md` and `info-private/history.md`.
 | Renderer | The PHP renderer is deprecated: only old Posts Query, Taxonomies and Breadcrumbs use it; remove it in 2.0.0 after sites run Design System → Block Migration | PB-111 |
 | Optimizer | Archive titles have no option | PB-197 |
 | Custom fields | Radio, Checkbox and Multi-Select types render as plain inputs | PB-234 |
-| Front-end JS | Option checks, menus, popups, slider autoplay, … (each has a docs "Known issue" box) | PB-148 … PB-175 |
 | Build output | Committed `*.js.map` files differ between machines after every build | not tracked |
 | Query block | Rendered from the CLI (`do_blocks()`), part of the markup is printed | not tracked |
 
@@ -155,6 +154,8 @@ Finished work is in `changelog.md` and `info-private/history.md`.
 - **Custom spacing in the editor.** The collector prints on the front end only; the editor builds the same CSS in `PhenixBlocks.customSpacing()` (`src/blocks/pds-helpers.js`). Change both together.
 - **Old option values.** Block and core-block on/off options (`*_block`, `pds_core_*`) and `pds_admin_style` were removed in v2. Their stored values stay unused.
 - **Image sizes after a rollback.** Running 1.x on a site zeroes the core image sizes; v2 repairs them on the next request.
+- **Settings groups.** Each settings page (`pds-admin`, `pds-optimization`, `pds-data-collection`) posts to `options.php` with its own group, and `options.php` empties every option of that group missing from the form. An option belongs to the group of the page that shows it (`get_pds_options_list()`).
+- **MixItUp.** `assets/lib/mixitup.min.js` needs a commercial licence for commercial use, and nothing loads it. Filtering uses Phenix `gridFilter()` (PB-124).
 - **Updates for old v1 sites.** Sites on 1.3–1.5.8 have no updater. They need one manual install of a current 1.x (1.7.0 or later).
 
 ## 6. Work queue (Axiom, open only)
@@ -165,10 +166,7 @@ v2 work happens on `v2.0.0-alpha` and is pushed to `main` too. v1 fixes go to `v
 - **Phase 4 — Modernise blocks:** dynamic values (`phenix/data`), Card and query blocks saved by the editor, Users Query, Taxonomies, post parts, Visibility option, Custom Code (Print In), Page Head as blocks (Page Title, Breadcrumb), Dynamic Menu Custom Items with saved links, editor grid and slider views: released in 1.7.0. Open:
   - `PB-110` theme.json presets
   - `PB-111` remove the deprecated PHP renderer in 2.0.0 (the Block Migration screen converts old blocks)
-  - `PB-112` Phenix popup: Escape closes it (inside the Phenix popup component)
-  - `PB-123` animation sets
-  - `PB-124` mixitup
-  - `PB-534` Phenix menu: Escape closes it (inside the Phenix menu component)
+  - `PB-112`, `PB-534`, `PB-185` Escape closes Phenix popups and menus, swipe closes the offcanvas; `PB-124` grid filter (Posts Query Filter Bar, own `gridFilter()`, no MixItUp): in Testing QA, for 1.8.1
 - **Phase 5 — Dynamic blocks to API-native blocks:** `PB-210` (planning only).
 - **Docs:** `PB-130` (the developer guide and wiki; the guide pages, wiki and reference are written). Theme how-tos (installing a theme, demo data, logo, menus, translating) belong to the theme's own docs, not this plugin's.
 - **Features:**

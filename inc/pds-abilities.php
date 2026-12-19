@@ -988,7 +988,8 @@ if (!function_exists('pds_abilities_register_category')) :
 	 * @return void
 	*/
 	function pds_abilities_register_category() {
-		wp_register_ability_category('phenix-blocks', array(
+		//====> The Abilities API Is in WordPress 6.9+ (the Plugin Requires 6.8) <====//
+		if (function_exists('wp_register_ability_category')) wp_register_ability_category('phenix-blocks', array(
 			'label'       => __('Phenix Blocks', 'pds-blocks'),
 			'description' => __('Build pages with the Phenix blocks and design system, and add post types, taxonomies and custom fields.', 'pds-blocks'),
 		));
@@ -1162,7 +1163,7 @@ if (!function_exists('pds_abilities_register')) :
 				'meta'                => pds_abilities_meta($ability[4], $ability[5] ?? false, $ability[6] ?? $name === 'check-markup'),
 			);
 			if (isset($schemas[$name])) $args['input_schema'] = $schemas[$name];
-			wp_register_ability('pds-blocks/' . $name, $args);
+			if (function_exists('wp_register_ability')) wp_register_ability('pds-blocks/' . $name, $args);
 		}
 	}
 

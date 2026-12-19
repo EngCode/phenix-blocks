@@ -47,7 +47,7 @@ CI runs on pushes to `main`, `v1.x` and `v2*`, and on pull requests:
 
 ## Docs site (`.github/workflows/docs.yml`)
 
-On pushes to `v2.0.0-alpha` and `main`, the workflow runs `npm run docs:build` and deploys the built site to GitHub Pages. Pushing both branches at once starts two runs; the `pages` concurrency group cancels one of them, and the other deploys the same commit. The site lives at `https://engcode.github.io/phenix-blocks/`.
+On pushes to `v2.0.0-alpha` and `main`, the workflow runs `npm run docs:build` and deploys the built site to GitHub Pages. Pushing both branches at once starts two runs; the `pages` concurrency group cancels one of them, and the other deploys the same commit. The site lives at `https://engcode.github.io/phenix-blocks/`. After the VitePress build, `scripts/docs/llms.mjs` writes `llms.txt` (every page with its first paragraph, for AI agents) and `llms-full.txt` (every page's Markdown) into the built site.
 
 Settings → Pages → Source must be **GitHub Actions**. With "Deploy from a branch", GitHub runs Jekyll on the raw Markdown in `docs/` and serves that instead (a plain page with `::: info` as text).
 
@@ -70,7 +70,8 @@ A release is published when a tag `v<version>` is pushed. Pushing a branch publi
    - `package.json` and `package-lock.json`
    - `readme.txt` (`Version:` and `Stable tag:`)
 2. Add a `## [<version>] — <date>` section to `changelog.md`.
-3. Commit and push, then `git tag v<version>` and `git push origin v<version>`.
+3. Point `docs/public/blueprint.json` (the Playground blueprint in the AI agents guides) at the new release ZIP, and the ZIP address in `docs/agents/claude-code-playground.md`.
+4. Commit and push, then `git tag v<version>` and `git push origin v<version>`.
 
 The workflow then:
 

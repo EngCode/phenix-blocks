@@ -26,7 +26,7 @@
     "build:animate": "sass src/animations:assets/css/animations --style=compressed --no-source-map",
     "docs:ref": "node scripts/docs/generate-reference.mjs",
     "docs:dev": "vitepress dev docs",
-    "docs:build": "npm run docs:ref && vitepress build docs",
+    "docs:build": "npm run docs:ref && vitepress build docs && node scripts/docs/llms.mjs",
     "docs:preview": "vitepress preview docs",
     "docs:check": "node scripts/docs/generate-reference.mjs --check",
     "fonts:google": "node scripts/build-google-fonts.mjs",

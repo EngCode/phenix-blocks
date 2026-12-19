@@ -112,6 +112,12 @@ else {
 }
 const media = await post('upload-media', { url: 'not a url' });
 expect('upload-media refuses a bad URL', media.status >= 400);
+const png = await post('upload-media', { data: 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', title: 'Dot', alt: 'A dot' });
+expect('upload-media adds an image from base64 data', png.json?.id > 0 && /\.png$/.test(png.json?.url || ''), JSON.stringify(png.json));
+const notImage = await post('upload-media', { data: Buffer.from('<?php echo 1;').toString('base64') });
+expect('upload-media refuses data that is not an image', notImage.json?.code === 'pds_not_an_image', JSON.stringify(notImage.json));
+const logo = await post('update-site-settings', { logo: png.json?.id });
+expect('update-site-settings sets the logo', logo.json?.logo === png.json?.id, JSON.stringify(logo.json));
 const local = await post('upload-media', { url: 'http://127.0.0.1/image.png' });
 expect('upload-media refuses a local address', local.status >= 400 || !!local.json?.code, JSON.stringify(local.json));
 

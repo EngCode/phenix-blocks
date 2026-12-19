@@ -44,7 +44,7 @@ Fixed in 2.0.0-alpha.2 / 1.5.13 (PB-232): Query, Taxonomies, Users Query, Naviga
 | Ability `pds-blocks/update-content` | `edit_post` on the post; `publish_posts` for `publish` and `private`; field values only for meta registered with `show_in_rest` (their sanitize callback runs) | the same |
 | Ability `pds-blocks/trash-content` | `delete_post` on the post; trash only | the same (REST `DELETE`) |
 | Abilities `pds-blocks/set-menu`, `list-templates`, `update-template` | `edit_theme_options` | the same |
-| Ability `pds-blocks/upload-media` | `upload_files`; `download_url()` uses `wp_safe_remote_get()` (no local or private addresses); the type is read from the file, images only | the same |
+| Ability `pds-blocks/upload-media` | `upload_files`; a URL goes through `download_url()`, which uses `wp_safe_remote_get()` (no local or private addresses); base64 data is limited to the upload size; the type is read from the file, images only | the same |
 
 `pds_add_api()` takes `read_prem` for GET and `write_prem` for writes. A write permission should check both a capability and the REST nonce, as the `/options` endpoint does.
 

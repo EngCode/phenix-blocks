@@ -1,0 +1,96 @@
+{
+  "name": "phenix/container",
+  "attributes": {
+    "metadata": {
+      "name": "404: image and message (Arabic)"
+    },
+    "size": "container-md",
+    "isSection": true,
+    "isFlexbox": true,
+    "flexbox": {
+      "align": "align-center-y align-center-x",
+      "stacked": "flow-columns"
+    },
+    "style": {
+      "support": [
+        "enable-padding"
+      ],
+      "pdt": "50",
+      "pdb": "50",
+      "background": {
+        "type": "color",
+        "value": "bg-white"
+      },
+      "min_height_size": "h-min-100vh"
+    },
+    "align": "full"
+  },
+  "innerBlocks": [
+    {
+      "name": "phenix/group",
+      "attributes": {
+        "typography": {
+          "align": "tx-align-center"
+        },
+        "style": {
+          "width_size": "w-fluid",
+          "max_size": "w-max-640"
+        }
+      },
+      "innerBlocks": [
+        {
+          "name": "phenix/media-element",
+          "attributes": {
+            "setting": {
+              "size": "4x3",
+              "src": "https://placehold.co/960x720.webp"
+            },
+            "style": {
+              "support": [
+                "enable-radius"
+              ],
+              "radius": "radius-md"
+            }
+          }
+        },
+        {
+          "name": "phenix/text",
+          "attributes": {
+            "content": "جملة أو جملتان تشرحان هذا الجزء من الصفحة للزائر.",
+            "typography": {
+              "size": "fs-24"
+            },
+            "style": {
+              "support": [
+                "enable-animations",
+                "enable-margin"
+              ],
+              "animation": {
+                "name": "fadeInDown"
+              },
+              "mb": "30",
+              "mt": 30
+            }
+          }
+        },
+        {
+          "name": "phenix/text",
+          "attributes": {
+            "content": "جملة أو جملتان تشرحان هذا الجزء من الصفحة للزائر.",
+            "typography": {
+              "size": "fs-16"
+            },
+            "style": {
+              "support": [
+                "enable-animations"
+              ],
+              "animation": {
+                "name": "fadeInDown"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

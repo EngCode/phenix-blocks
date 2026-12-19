@@ -1,0 +1,541 @@
+{
+  "name": "phenix/container",
+  "attributes": {
+    "metadata": {
+      "name": "Project details and sidebar (Arabic)"
+    },
+    "size": "container-xl",
+    "isSection": true,
+    "style": {
+      "support": [
+        "enable-padding"
+      ],
+      "pdt": 50,
+      "pdb": 50,
+      "pdt-md": 70,
+      "pdb-md": 70
+    },
+    "align": "full"
+  },
+  "innerBlocks": [
+    {
+      "name": "phenix/row",
+      "attributes": {
+        "flexbox": {
+          "align": " align-start-y"
+        }
+      },
+      "innerBlocks": [
+        {
+          "name": "phenix/column",
+          "attributes": {
+            "size": "12",
+            "style": {
+              "support": [
+                "enable-position"
+              ],
+              "position": "position-st"
+            },
+            "responsive": {
+              "size-md": "4"
+            }
+          },
+          "innerBlocks": [
+            {
+              "name": "phenix/group",
+              "attributes": {
+                "style": {
+                  "support": [
+                    "enable-padding",
+                    "enable-border",
+                    "enable-radius"
+                  ],
+                  "pdt": 30,
+                  "pdb": 30,
+                  "pds": 30,
+                  "pde": 30,
+                  "background": {
+                    "type": "color",
+                    "rotate": "bg-grade-180",
+                    "value": "bg-offwhite-primary"
+                  },
+                  "border-top": 1,
+                  "border-bottom": 1,
+                  "border-start": 1,
+                  "border-end": 1,
+                  "border-style": "border-solid",
+                  "border-color": {
+                    "type": "color",
+                    "value": "var(--wp--preset--color--revert-10)"
+                  },
+                  "radius": "radius-lg"
+                }
+              },
+              "innerBlocks": [
+                {
+                  "name": "phenix/group",
+                  "attributes": {
+                    "isFlexbox": true,
+                    "style": {
+                      "support": [
+                        "enable-padding",
+                        "enable-border",
+                        "enable-margin"
+                      ],
+                      "mb": 20,
+                      "border-bottom": 1,
+                      "border-style": "border-solid",
+                      "border-color": {
+                        "type": "color",
+                        "value": "var(--wp--preset--color--revert-10)"
+                      },
+                      "pdt": 10,
+                      "pdb": 10
+                    }
+                  },
+                  "innerBlocks": [
+                    {
+                      "name": "phenix/media-element",
+                      "attributes": {
+                        "setting": {
+                          "size": "4x3",
+                          "src": "https://placehold.co/960x720.webp"
+                        },
+                        "style": {
+                          "support": [
+                            "enable-radius"
+                          ],
+                          "radius": "radius-md"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "name": "phenix/text",
+                  "attributes": {
+                    "content": "جملة أو جملتان تشرحان هذا الجزء من الصفحة للزائر."
+                  }
+                },
+                {
+                  "name": "phenix/group",
+                  "attributes": {
+                    "isFlexbox": true,
+                    "style": {
+                      "support": [
+                        "enable-margin"
+                      ],
+                      "mb": 15
+                    }
+                  },
+                  "innerBlocks": [
+                    {
+                      "name": "phenix/text",
+                      "attributes": {
+                        "content": "جملة أو جملتان تشرحان هذا الجزء من الصفحة للزائر.",
+                        "style": {
+                          "support": [
+                            "enable-margin"
+                          ],
+                          "me": 15
+                        }
+                      }
+                    },
+                    {
+                      "name": "phenix/button",
+                      "attributes": {
+                        "label": "اعرف المزيد",
+                        "size": "tiny",
+                        "style": {
+                          "support": [
+                            "enable-radius",
+                            "enable-margin"
+                          ],
+                          "background": {
+                            "type": "color",
+                            "value": "bg-gray"
+                          },
+                          "radius": "radius-height",
+                          "me": 10
+                        }
+                      }
+                    },
+                    {
+                      "name": "phenix/button",
+                      "attributes": {
+                        "label": "اعرف المزيد",
+                        "size": "tiny",
+                        "style": {
+                          "support": [
+                            "enable-radius"
+                          ],
+                          "background": {
+                            "type": "color",
+                            "value": "bg-gray"
+                          },
+                          "radius": "radius-height"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "name": "phenix/text",
+                  "attributes": {
+                    "content": "جملة أو جملتان تشرحان هذا الجزء من الصفحة للزائر."
+                  }
+                },
+                {
+                  "name": "phenix/group",
+                  "attributes": {
+                    "isFlexbox": true,
+                    "flexbox": {
+                      "align": " align-between"
+                    },
+                    "style": {
+                      "support": [
+                        "enable-margin"
+                      ],
+                      "mb": 15
+                    }
+                  },
+                  "innerBlocks": [
+                    {
+                      "name": "core/paragraph",
+                      "attributes": {},
+                      "innerHTML": "جملة أو جملتان تشرحان هذا الجزء من الصفحة للزائر."
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "phenix/column",
+          "attributes": {
+            "size": "12",
+            "responsive": {
+              "size-md": "8"
+            }
+          },
+          "innerBlocks": [
+            {
+              "name": "phenix/group",
+              "attributes": {
+                "style": {
+                  "support": [
+                    "enable-margin"
+                  ],
+                  "mb": 50,
+                  "mb-md": 100
+                }
+              },
+              "innerBlocks": [
+                {
+                  "name": "phenix/text",
+                  "attributes": {
+                    "type": "headline",
+                    "content": "عنوان القسم",
+                    "typography": {
+                      "tx-uppercase": "tx-uppercase",
+                      "size-md": "display-md-h6",
+                      "size-lg": "display-lg-h4"
+                    },
+                    "style": {
+                      "support": [
+                        "enable-margin"
+                      ],
+                      "mb": 30
+                    }
+                  }
+                },
+                {
+                  "name": "phenix/text",
+                  "attributes": {
+                    "content": "جملة أو جملتان تشرحان هذا الجزء من الصفحة للزائر.",
+                    "typography": {
+                      "size-lg": "fs-lg-18"
+                    },
+                    "style": {
+                      "support": [
+                        "enable-margin"
+                      ],
+                      "mb": 50
+                    }
+                  }
+                },
+                {
+                  "name": "phenix/text",
+                  "attributes": {
+                    "content": "جملة أو جملتان تشرحان هذا الجزء من الصفحة للزائر.",
+                    "typography": {
+                      "size-lg": "fs-lg-18"
+                    },
+                    "style": {
+                      "support": [
+                        "enable-margin"
+                      ],
+                      "mb": 50
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "name": "phenix/group",
+              "attributes": {
+                "style": {
+                  "support": [
+                    "enable-margin"
+                  ],
+                  "mb": 50
+                }
+              },
+              "innerBlocks": [
+                {
+                  "name": "phenix/text",
+                  "attributes": {
+                    "type": "headline",
+                    "content": "عنوان القسم",
+                    "typography": {
+                      "tx-uppercase": "tx-uppercase",
+                      "size-md": "display-md-h6",
+                      "size-lg": "display-lg-h4"
+                    },
+                    "style": {
+                      "support": [
+                        "enable-margin"
+                      ],
+                      "mb": 30
+                    }
+                  }
+                },
+                {
+                  "name": "phenix/row",
+                  "attributes": {
+                    "flexbox": {
+                      "gpy": "30"
+                    }
+                  },
+                  "innerBlocks": [
+                    {
+                      "name": "phenix/column",
+                      "attributes": {
+                        "size": "6",
+                        "responsive": {
+                          "size-md": "4"
+                        }
+                      },
+                      "innerBlocks": [
+                        {
+                          "name": "phenix/media-element",
+                          "attributes": {
+                            "setting": {
+                              "size": "4x3",
+                              "src": "https://placehold.co/960x720.webp"
+                            },
+                            "style": {
+                              "support": [
+                                "enable-radius"
+                              ],
+                              "radius": "radius-md"
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "name": "phenix/column",
+                      "attributes": {
+                        "size": "6",
+                        "responsive": {
+                          "size-md": "4"
+                        }
+                      },
+                      "innerBlocks": [
+                        {
+                          "name": "phenix/media-element",
+                          "attributes": {
+                            "setting": {
+                              "size": "4x3",
+                              "src": "https://placehold.co/960x720.webp"
+                            },
+                            "style": {
+                              "support": [
+                                "enable-radius"
+                              ],
+                              "radius": "radius-md"
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "name": "phenix/column",
+                      "attributes": {
+                        "size": "6",
+                        "responsive": {
+                          "size-md": "4"
+                        }
+                      },
+                      "innerBlocks": [
+                        {
+                          "name": "phenix/media-element",
+                          "attributes": {
+                            "setting": {
+                              "size": "4x3",
+                              "src": "https://placehold.co/960x720.webp"
+                            },
+                            "style": {
+                              "support": [
+                                "enable-radius"
+                              ],
+                              "radius": "radius-md"
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "name": "phenix/column",
+                      "attributes": {
+                        "size": "6",
+                        "responsive": {
+                          "size-md": "4"
+                        }
+                      },
+                      "innerBlocks": [
+                        {
+                          "name": "phenix/media-element",
+                          "attributes": {
+                            "setting": {
+                              "size": "4x3",
+                              "src": "https://placehold.co/960x720.webp"
+                            },
+                            "style": {
+                              "support": [
+                                "enable-radius"
+                              ],
+                              "radius": "radius-md"
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "name": "phenix/column",
+                      "attributes": {
+                        "size": "6",
+                        "responsive": {
+                          "size-md": "4"
+                        }
+                      },
+                      "innerBlocks": [
+                        {
+                          "name": "phenix/media-element",
+                          "attributes": {
+                            "setting": {
+                              "size": "4x3",
+                              "src": "https://placehold.co/960x720.webp"
+                            },
+                            "style": {
+                              "support": [
+                                "enable-radius"
+                              ],
+                              "radius": "radius-md"
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "name": "phenix/column",
+                      "attributes": {
+                        "size": "6",
+                        "responsive": {
+                          "size-md": "4"
+                        }
+                      },
+                      "innerBlocks": [
+                        {
+                          "name": "phenix/media-element",
+                          "attributes": {
+                            "setting": {
+                              "size": "4x3",
+                              "src": "https://placehold.co/960x720.webp"
+                            },
+                            "style": {
+                              "support": [
+                                "enable-radius"
+                              ],
+                              "radius": "radius-md"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "phenix/group",
+              "attributes": {},
+              "innerBlocks": [
+                {
+                  "name": "phenix/text",
+                  "attributes": {
+                    "type": "headline",
+                    "content": "عنوان القسم",
+                    "typography": {
+                      "tx-uppercase": "tx-uppercase",
+                      "size-md": "display-md-h6",
+                      "size-lg": "display-lg-h4"
+                    },
+                    "style": {
+                      "support": [
+                        "enable-margin"
+                      ],
+                      "mb": 30
+                    }
+                  }
+                },
+                {
+                  "name": "phenix/text",
+                  "attributes": {
+                    "content": "جملة أو جملتان تشرحان هذا الجزء من الصفحة للزائر.",
+                    "typography": {
+                      "size-lg": "fs-lg-18"
+                    },
+                    "style": {
+                      "support": [
+                        "enable-margin"
+                      ],
+                      "mb": 50
+                    }
+                  }
+                },
+                {
+                  "name": "phenix/text",
+                  "attributes": {
+                    "content": "جملة أو جملتان تشرحان هذا الجزء من الصفحة للزائر.",
+                    "typography": {
+                      "size-lg": "fs-lg-18"
+                    },
+                    "style": {
+                      "support": [
+                        "enable-margin"
+                      ],
+                      "mb": 50
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

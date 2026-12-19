@@ -1,0 +1,148 @@
+{
+  "name": "phenix/container",
+  "attributes": {
+    "metadata": {
+      "name": "Split: panel and image"
+    },
+    "size": "container-fluid",
+    "isSection": true,
+    "flexbox": {
+      "stacked": "flow-columns"
+    },
+    "style": {
+      "support": [
+        "enable-padding"
+      ],
+      "pdt": "50",
+      "pdb": "50",
+      "background": {
+        "type": "color",
+        "value": "bg-white"
+      }
+    },
+    "align": "full"
+  },
+  "innerBlocks": [
+    {
+      "name": "phenix/row",
+      "attributes": {
+        "flexbox": {
+          "align": " align-end-x"
+        }
+      },
+      "innerBlocks": [
+        {
+          "name": "phenix/column",
+          "attributes": {
+            "size": "12",
+            "responsive": {
+              "size-md": "6",
+              "size-lg": "5"
+            }
+          },
+          "innerBlocks": [
+            {
+              "name": "phenix/group",
+              "attributes": {
+                "style": {
+                  "width_size": "w-fluid",
+                  "support": [
+                    "enable-padding"
+                  ],
+                  "pds-md": 75,
+                  "pde-md": 75,
+                  "pdt-md": 50,
+                  "pdb-md": 50
+                }
+              },
+              "innerBlocks": [
+                {
+                  "name": "phenix/text",
+                  "attributes": {
+                    "type": "headline",
+                    "content": "Section label",
+                    "typography": {
+                      "tx-uppercase": "tx-uppercase",
+                      "size-md": "display-md-h5",
+                      "color": "color-primary",
+                      "lineheight": "lineheight-100"
+                    },
+                    "style": {
+                      "support": [
+                        "enable-animations",
+                        "enable-margin"
+                      ],
+                      "animation": {
+                        "name": "fadeInDown"
+                      },
+                      "mb": "30",
+                      "mt": 30
+                    }
+                  }
+                },
+                {
+                  "name": "phenix/text",
+                  "attributes": {
+                    "content": "One or two sentences that explain this part of the page to the visitor.",
+                    "typography": {
+                      "size": "fs-17"
+                    },
+                    "style": {
+                      "support": [
+                        "enable-animations"
+                      ],
+                      "animation": {
+                        "name": "fadeInDown"
+                      }
+                    }
+                  }
+                },
+                {
+                  "name": "phenix/button",
+                  "attributes": {
+                    "isLink": true,
+                    "label": "Learn more",
+                    "url": "#",
+                    "size": "large",
+                    "typography": {
+                      "tx-uppercase": "tx-uppercase"
+                    },
+                    "style": {
+                      "background": {
+                        "type": "color",
+                        "value": "bg-primary"
+                      },
+                      "support": [
+                        "enable-radius"
+                      ],
+                      "radius": "radius-md"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "phenix/column",
+          "attributes": {
+            "size": "12",
+            "responsive": {
+              "size-md": "6"
+            }
+          },
+          "innerBlocks": [
+            {
+              "name": "phenix/media-element",
+              "attributes": {
+                "setting": {
+                  "src": "https://placehold.co/960x720.webp"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

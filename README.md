@@ -69,7 +69,7 @@ The [Block library](https://engcode.github.io/phenix-blocks/blocks/) documents e
 
 ## Build with an AI agent
 
-The [`phenix-blocks` skill](skills/phenix-blocks/SKILL.md) teaches an agent (Claude Code, or any agent that reads skills) how to build with Phenix: the attribute grammar of every block, every class the stylesheets define, the dynamic blocks, and 14 checked sections, from a hero to an Arabic split layout.
+The [`phenix-blocks` skill](skills/phenix-blocks/SKILL.md) teaches an agent (Claude Code, or any agent that reads skills) how to build with Phenix: the attribute grammar of every block, every class the stylesheets define, the dynamic blocks, and 30 checked sections taken from the maintainer's own sites, from a hero to an Arabic project page.
 
 The agent writes a page as a block tree in JSON, and the skill's checker turns it into markup with the blocks' real `save()`, then reports invalid blocks, unknown attributes, classes no stylesheet defines and missing icons:
 

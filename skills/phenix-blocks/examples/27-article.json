@@ -1,0 +1,232 @@
+{
+  "name": "phenix/container",
+  "attributes": {
+    "metadata": {
+      "name": "Article: image, text and split rows"
+    },
+    "size": "container",
+    "align": "full"
+  },
+  "innerBlocks": [
+    {
+      "name": "phenix/media-element",
+      "attributes": {
+        "setting": {
+          "size": "21x9",
+          "src": "https://placehold.co/960x720.webp"
+        },
+        "style": {
+          "support": [
+            "enable-margin",
+            "enable-radius"
+          ],
+          "mb": 30,
+          "radius": "radius-xxl"
+        }
+      }
+    },
+    {
+      "name": "phenix/text",
+      "attributes": {
+        "type": "headline",
+        "tagName": "h2",
+        "content": "A section heading in a few words",
+        "typography": {
+          "weight": "weight-strong"
+        },
+        "style": {
+          "support": [
+            "enable-padding",
+            "enable-margin"
+          ],
+          "mb": "30"
+        }
+      }
+    },
+    {
+      "name": "phenix/text",
+      "attributes": {
+        "content": "One or two sentences that explain this part of the page to the visitor.",
+        "style": {
+          "support": [
+            "enable-margin"
+          ],
+          "mb": "15"
+        }
+      }
+    },
+    {
+      "name": "phenix/text",
+      "attributes": {
+        "content": "One or two sentences that explain this part of the page to the visitor.",
+        "style": {
+          "support": [
+            "enable-margin"
+          ],
+          "mb": "20"
+        }
+      }
+    },
+    {
+      "name": "phenix/row",
+      "attributes": {},
+      "innerBlocks": [
+        {
+          "name": "phenix/column",
+          "attributes": {
+            "size": "12",
+            "responsive": {
+              "size-md": "6"
+            }
+          },
+          "innerBlocks": [
+            {
+              "name": "phenix/text",
+              "attributes": {
+                "type": "list",
+                "tagName": "ul",
+                "content": "<li>A short list item</li><li>A short list item</li><li>A short list item</li>"
+              }
+            }
+          ]
+        },
+        {
+          "name": "phenix/column",
+          "attributes": {
+            "size": "12",
+            "responsive": {
+              "size-md": "6"
+            }
+          },
+          "innerBlocks": [
+            {
+              "name": "phenix/text",
+              "attributes": {
+                "content": "One or two sentences that explain this part of the page to the visitor."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "phenix/text",
+      "attributes": {
+        "type": "headline",
+        "tagName": "h3",
+        "content": "Item title",
+        "style": {
+          "support": [
+            "enable-margin"
+          ],
+          "mb": "15"
+        }
+      }
+    },
+    {
+      "name": "phenix/text",
+      "attributes": {
+        "content": "One or two sentences that explain this part of the page to the visitor.",
+        "style": {
+          "support": [
+            "enable-margin"
+          ],
+          "mb": "30"
+        }
+      }
+    },
+    {
+      "name": "phenix/row",
+      "attributes": {
+        "flexbox": {
+          "gpy": "30"
+        }
+      },
+      "innerBlocks": [
+        {
+          "name": "phenix/column",
+          "attributes": {
+            "size": "12",
+            "responsive": {
+              "size-md": "5"
+            }
+          },
+          "innerBlocks": [
+            {
+              "name": "phenix/media-element",
+              "attributes": {
+                "setting": {
+                  "size": "1x1",
+                  "src": "https://placehold.co/960x720.webp"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "phenix/column",
+          "attributes": {
+            "size": "12",
+            "responsive": {
+              "size-md": "7"
+            }
+          },
+          "innerBlocks": [
+            {
+              "name": "phenix/text",
+              "attributes": {
+                "type": "headline",
+                "tagName": "h3",
+                "content": "Item title",
+                "style": {
+                  "support": [
+                    "enable-margin"
+                  ],
+                  "mb": "15"
+                }
+              }
+            },
+            {
+              "name": "phenix/text",
+              "attributes": {
+                "content": "One or two sentences that explain this part of the page to the visitor."
+              }
+            },
+            {
+              "name": "phenix/text",
+              "attributes": {
+                "type": "list",
+                "tagName": "ul",
+                "content": "<li>A short list item</li><li>A short list item</li><li>A short list item</li>"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "phenix/text",
+      "attributes": {
+        "content": "One or two sentences that explain this part of the page to the visitor.",
+        "style": {
+          "support": [
+            "enable-margin"
+          ],
+          "mb": "15"
+        }
+      }
+    },
+    {
+      "name": "phenix/text",
+      "attributes": {
+        "content": "One or two sentences that explain this part of the page to the visitor.",
+        "style": {
+          "support": [
+            "enable-margin"
+          ],
+          "mb": "20"
+        }
+      }
+    }
+  ]
+}

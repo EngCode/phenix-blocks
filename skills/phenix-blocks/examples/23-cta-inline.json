@@ -1,0 +1,116 @@
+{
+  "name": "phenix/container",
+  "attributes": {
+    "metadata": {
+      "name": "Call to action: text and button in a row"
+    },
+    "size": "container-xl",
+    "isSection": true,
+    "typography": {
+      "color": "color-info"
+    },
+    "style": {
+      "background": {
+        "type": "color",
+        "value": "bg-offwhite-primary"
+      },
+      "support": [
+        "enable-padding"
+      ],
+      "pdt": 50,
+      "pdb": 50,
+      "pds-xl": 50,
+      "pde-xl": 50
+    },
+    "align": "full",
+    "className": "overflow-hidden"
+  },
+  "innerBlocks": [
+    {
+      "name": "phenix/row",
+      "attributes": {
+        "flexbox": {
+          "align": " align-center-y"
+        }
+      },
+      "innerBlocks": [
+        {
+          "name": "phenix/column",
+          "attributes": {
+            "size": "12",
+            "responsive": {
+              "size-md": "8"
+            },
+            "className": "col"
+          },
+          "innerBlocks": [
+            {
+              "name": "phenix/text",
+              "attributes": {
+                "type": "headline",
+                "tagName": "h2",
+                "content": "A section heading in a few words",
+                "typography": {
+                  "family": "primary-font",
+                  "weight": "weight-normal",
+                  "size-md": "display-md-h6",
+                  "lineheight": "lineheight-130"
+                },
+                "style": {
+                  "support": [
+                    "enable-margin",
+                    "enable-animations"
+                  ],
+                  "mb": 30,
+                  "animation": {
+                    "name": "fadeInUp"
+                  }
+                },
+                "className": "mb-md-0"
+              }
+            }
+          ]
+        },
+        {
+          "name": "phenix/column",
+          "attributes": {},
+          "innerBlocks": [
+            {
+              "name": "phenix/button",
+              "attributes": {
+                "isLink": true,
+                "label": "Learn more",
+                "url": "#",
+                "typography": {
+                  "size": "fs-14",
+                  "color": "color-secondary"
+                },
+                "style": {
+                  "support": [
+                    "enable-margin",
+                    "enable-radius",
+                    "enable-animations"
+                  ],
+                  "radius": "radius-lg",
+                  "me": 10,
+                  "me-md": 30,
+                  "background": {
+                    "type": "color",
+                    "value": "bg-success"
+                  },
+                  "min_size-md": "w-md-min-180",
+                  "animation": {
+                    "name": "fadeInStart"
+                  }
+                },
+                "responsive": {
+                  "size-md-md": "large-md"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

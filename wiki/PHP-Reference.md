@@ -187,7 +187,7 @@ Every named PHP function and class method of the plugin, read from the source by
 | `pds_abilities_set_menu($input = array())` | Create a menu, or replace the items of the menu with this name, and assign it to a menu location |
 | `pds_abilities_list_templates($input = array())` | The theme's templates and template parts, and what each one prints around the content (page title, header, footer); |
 | `pds_abilities_update_template($input = array())` | Save a theme template or template part as the site's own copy, like the Site Editor does |
-| `pds_abilities_upload_media($input = array())` | Add an image to the media library from a URL (JPEG, PNG, GIF, WebP or AVIF), for the logo, featured images and pattern images |
+| `pds_abilities_upload_media($input = array())` | Add an image to the media library from a URL or from base64 data (JPEG, PNG, GIF, WebP or AVIF), |
 | `pds_abilities_register_category()` | Register the Phenix Blocks ability category |
 | `pds_abilities_schemas()` | The input schemas of the Phenix abilities, by ability name |
 | `pds_abilities_register()` | Register the Phenix abilities |

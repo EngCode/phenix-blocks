@@ -932,7 +932,8 @@ endif;
 /*====> Media <====*/
 if (!function_exists('pds_abilities_upload_media')) :
 	/**
-	 * Add an image to the media library from a URL (JPEG, PNG, GIF, WebP or AVIF), for the logo, featured images and pattern images
+	 * Add an image to the media library from a URL or from base64 data (JPEG, PNG, GIF, WebP or AVIF),
+	 * for the logo, featured images and pattern images
 	 * @since Phenix Blocks 1.9.0
 	 * @return array|WP_Error
 	*/
@@ -940,13 +941,22 @@ if (!function_exists('pds_abilities_upload_media')) :
 		require_once ABSPATH . 'wp-admin/includes/file.php';
 		require_once ABSPATH . 'wp-admin/includes/media.php';
 		require_once ABSPATH . 'wp-admin/includes/image.php';
-
 		$url = esc_url_raw($input['url'] ?? '');
-		if (!wp_http_validate_url($url)) return new WP_Error('pds_bad_url', __('Give a public http or https URL of an image.', 'pds-blocks'));
 
-		//====> Download (download_url() uses wp_safe_remote_get(), which refuses local and private addresses) <====//
-		$file = download_url($url, 30);
-		if (is_wp_error($file)) return $file;
+		//====> Base64 Data: Written to a Temporary File, No Larger Than the Upload Limit <====//
+		if (!empty($input['data'])) {
+			$bytes = base64_decode(preg_replace('/^data:[^,]*,/', '', (string) $input['data']), true);
+			if ($bytes === false || $bytes === '') return new WP_Error('pds_bad_data', __('data must be base64 image bytes.', 'pds-blocks'));
+			if (strlen($bytes) > wp_max_upload_size()) return new WP_Error('pds_too_large', __('The image is larger than the upload limit.', 'pds-blocks'));
+			$file = wp_tempnam('pds-ability-image');
+			file_put_contents($file, $bytes); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- a temporary file from wp_tempnam(), handed to media_handle_sideload()
+		}
+		//====> URL: download_url() Uses wp_safe_remote_get(), Which Refuses Local and Private Addresses <====//
+		else {
+			if (!wp_http_validate_url($url)) return new WP_Error('pds_bad_url', __('Give a public http or https URL of an image, or its base64 data.', 'pds-blocks'));
+			$file = download_url($url, 30);
+			if (is_wp_error($file)) return $file;
+		}
 
 		//====> Images Only: the Type Comes from the File, Not from the URL <====//
 		$types = array('image/jpeg' => 'jpg', 'image/png' => 'png', 'image/gif' => 'gif', 'image/webp' => 'webp', 'image/avif' => 'avif');
@@ -1063,8 +1073,9 @@ if (!function_exists('pds_abilities_schemas')) :
 				'name'    => $string,
 				'content' => array('type' => 'string', 'description' => __('The whole markup of the template or part.', 'pds-blocks')),
 			)),
-			'upload-media' => array('type' => 'object', 'required' => array('url'), 'properties' => array(
-				'url'     => array('type' => 'string', 'format' => 'uri'),
+			'upload-media' => array('type' => 'object', 'properties' => array(
+				'url'     => array('type' => 'string', 'format' => 'uri', 'description' => __('A public URL of the image.', 'pds-blocks')),
+				'data'    => array('type' => 'string', 'description' => __('Or the image bytes in base64 (a data: URL works too), for an image made or stored by the agent.', 'pds-blocks')),
 				'title'   => $string,
 				'alt'     => $string,
 				'post_id' => array('type' => 'integer', 'description' => __('Attach the image to this post.', 'pds-blocks')),
@@ -1137,7 +1148,7 @@ if (!function_exists('pds_abilities_register')) :
 			'set-menu'       => array(__('Set a menu', 'pds-blocks'), __('Creates a menu from pages and links, or replaces the items of the menu with this name, and assigns it to a menu location. Phenix Navigation blocks show the menu of their location, or the menu whose name or slug is their menu_id.', 'pds-blocks'), 'pds_abilities_set_menu', 'pds_abilities_can_theme', false, false, true),
 			'list-templates' => array(__('List theme templates', 'pds-blocks'), __('Lists the theme\'s templates and template parts, what each one prints (the parts it uses, a page title), and the templates a page can use; or returns one template\'s markup. Read it so pages do not repeat what the theme already prints.', 'pds-blocks'), 'pds_abilities_list_templates', 'pds_abilities_can_theme', true),
 			'update-template' => array(__('Update a theme template', 'pds-blocks'), __('Saves the site\'s own copy of a template or template part (header, footer) after the markup check, as the Site Editor does. The Site Editor can reset it to the theme\'s file.', 'pds-blocks'), 'pds_abilities_update_template', 'pds_abilities_can_theme', false, false, true),
-			'upload-media'   => array(__('Upload an image', 'pds-blocks'), __('Adds an image (JPEG, PNG, GIF, WebP or AVIF) to the media library from a public URL, with a title and alt text. Use its id for the logo and featured images, and its url in block markup.', 'pds-blocks'), 'pds_abilities_upload_media', 'pds_abilities_can_upload', false),
+			'upload-media'   => array(__('Upload an image', 'pds-blocks'), __('Adds an image (JPEG, PNG, GIF, WebP or AVIF) to the media library from a public URL or from base64 data, with a title and alt text. Use its id for the logo and featured images, and its url in block markup.', 'pds-blocks'), 'pds_abilities_upload_media', 'pds_abilities_can_upload', false),
 		);
 
 		//====> Register Each Ability <====//

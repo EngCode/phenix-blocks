@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Full-width core sections stay full width with Phenix Blocks active**: the front-end script removed every `alignfull` class on the page, so block themes' full-width groups and covers shrank to the content width. Now only the Container block drops the class, from its own wrapper, on the server (`pds_blocks_front_alignfull()`); it keeps it in the editor.
 
 ### Fixed
+- **Defaults come from a local file**: the plugin reads its defaults from `assets/json/pds-defaults.json`. `default-options.json` stays in every release unchanged for Phenix 1.3–1.5.6, which read it from jsDelivr `@latest` (see 1.8.7), and `npm run docs:check` fails if it changes.
 - **Container is full width in the editor** (owner, 2026-12-19): a Container without the `alignfull` class (saved without the alignment, or in a locked template) was capped at the theme's content width by the editor's constrained layout. The editor canvas now lets it span the canvas as on the front end; a Container with a size keeps that size.
 - **Default icons showed empty boxes** (owner, 2026-12-18): the far (regular) defaults are not in the free Font Awesome regular set, so they are fas now: Icon Element (`fas fa-icons`; Icon Elements saved with `far fa-icons` still validate through a deprecation), Button icon, Dynamic Menu arrow, items and toggle icons, Breadcrumb home icon, Post Parts date and author icons, the lightbox close button and the bundled default content.
 

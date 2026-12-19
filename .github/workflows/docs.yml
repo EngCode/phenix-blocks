@@ -14,6 +14,7 @@ on:
       - 'src/blocks/blocks.php'
       - 'admin/pds-admin.php'
       - 'assets/json/default-options.json'
+      - 'assets/json/pds-defaults.json'
       - 'changelog.md'
       - 'package.json'
       - 'package-lock.json'

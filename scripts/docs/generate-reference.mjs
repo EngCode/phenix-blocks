@@ -16,6 +16,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { execSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { utilityPages } from './utilities.mjs';
 import { phpReference, jsReference } from './code-reference.mjs';
@@ -113,10 +114,10 @@ writeGenerated('blocks/index.md', 'Blocks', [
 const adminPhp = read('admin/pds-admin.php');
 const listBody = adminPhp.slice(adminPhp.indexOf('function get_pds_options_list'), adminPhp.indexOf('return $pds_options;'));
 const options = [...listBody.matchAll(/array\('([a-z0-9_]+)',\s*'([a-z0-9-]+)'(?:,\s*(true|false))?\)/g)].map(m => ({ name: m[1], page: m[2], rest: m[3] === 'true' }));
-const defaults = JSON.parse(read('assets/json/default-options.json'));
+const defaults = JSON.parse(read('assets/json/pds-defaults.json'));
 const screens = { 'pds-admin': 'Design System', 'pds-data-collection': 'Data Manager', 'pds-optimization': 'Optimization', 'pds-general': '—' };
 writeGenerated('developer/options.md', 'Options', [
-    `${options.length} options, registered with \`register_setting()\` from \`get_pds_options_list()\` in \`admin/pds-admin.php\`. Defaults come from \`assets/json/default-options.json\`; they are added once per plugin version, and an option that isn't stored reads its default.`, '',
+    `${options.length} options, registered with \`register_setting()\` from \`get_pds_options_list()\` in \`admin/pds-admin.php\`. Defaults come from \`assets/json/pds-defaults.json\`; they are added once per plugin version, and an option that isn't stored reads its default.`, '',
     '| Option | Screen | REST | Bundled default |', '|---|---|---|---|',
     ...options.map(o => `| ${code(o.name)} | ${screens[o.page] || o.page} | ${o.rest ? 'yes' : 'no'} | ${escapeCell(shortJson(defaults[o.name]))} |`),
 ].join('\n'));
@@ -246,6 +247,10 @@ if (check) {
             if (!tracked.has(candidate)) problems.push(`wiki/${name}: \`${code}\` is not a file or folder in the repository`);
         }
     }
+
+    //===> Frozen for Old Installs: 1.3–1.5.x read this file from jsDelivr @latest and crash without its pds_core object (AGENTS.md, Gotchas) <===//
+    const legacyDefaults = createHash('sha256').update(fs.readFileSync(path.join(root, 'assets/json/default-options.json'))).digest('hex');
+    if (legacyDefaults !== '1763ae843f8dbef46d4803d68a9bd1ef943decb9d3acb51a6a16a0d0376a7d4a') problems.push('assets/json/default-options.json changed: it is frozen for old installs that read it from jsDelivr; restore it and change assets/json/pds-defaults.json instead');
 
     if (problems.length) { console.error(`docs:check — ${problems.length} problem(s):\n  ${problems.join('\n  ')}`); process.exit(1); }
     console.log(`docs:check — OK: ${blocks.length} blocks, ${options.length} options, ${own.length} hooks, ${controls.length} controls, ${utilities.length} utility tables documented and up to date, ${schemas.count} object attributes in the block schema; wiki reference: ${php.total} PHP functions (${php.missing} without a description), ${js.total} JS methods`);

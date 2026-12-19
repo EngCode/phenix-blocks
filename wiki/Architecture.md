@@ -15,7 +15,7 @@ Blocks must keep working when the theme changes, so no block may depend on one t
 |---|---|
 | `pds-blocks.php` | Plugin header, constants (`PDS_BLOCKS_VERSION`, `PDS_BLOCKS_URL`, `PDS_BLOCKS_PATH`), the `require_once` list, WooCommerce loading, pattern categories, `pds_is_editor_context()` |
 | `admin/pds-admin.php` | Admin menu, the options list (`get_pds_options_list()`), `register_setting()`, the `/options` REST endpoint, and registering the Data Manager post types, taxonomies, menu locations, roles and countries |
-| `admin/pds-default.php` | Default options (`assets/json/default-options.json`), the theme-parts scan, `pds_reset` |
+| `admin/pds-default.php` | Default options (`assets/json/pds-defaults.json`; `default-options.json` is frozen for old installs that read it from jsDelivr), the theme-parts scan, `pds_reset` |
 | `admin/main.php`, `admin/data-collection.php`, `admin/panels/` | The **Design System** and **Data Manager** screens |
 | `admin/modules/` | Public PHP helpers: `pds_add_api()`, `pds_add_admin_page()`, `pds_toggle_controls()`, `pds_cpt_create()`, `pds_tax_create()`, `pds_metabox_create()`, `pds_add_pattern()` |
 | `admin/scripts.js`, `admin/data-collection.js` | Admin page script (`window.PdsAdmin`) and the Data Manager client |

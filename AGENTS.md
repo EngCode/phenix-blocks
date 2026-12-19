@@ -147,7 +147,7 @@ Finished work is in `changelog.md` and `info-private/history.md`.
 
 ### Gotchas
 
-- **`default-options.json` is read remotely by old installs.** 1.3–1.5.x sites fetch it from jsDelivr `@latest` (the newest release tag) and set `pds_core->pds_core_woo`; a release without the `pds_core` object crashes them (1.7.0 to 1.8.6 did, fixed in 1.8.7). Never remove its top-level keys. See `wiki/Admin-and-Data.md`.
+- **`assets/json/default-options.json` is frozen.** 1.3–1.5.x sites fetch it from jsDelivr `@latest` (the newest release tag) and set `pds_core->pds_core_woo`; without the `pds_core` object they crash (1.7.0 to 1.8.6 did, fixed in 1.8.7). The plugin reads `assets/json/pds-defaults.json` instead. Never edit, move or remove the frozen file; `npm run docs:check` checks its hash. See `wiki/Admin-and-Data.md`.
 - **1.x updater and WordPress versions.** The 1.6.0 updater does not pass the new release's minimum WordPress version, so 1.x sites on older WordPress are offered new releases anyway. Keep 1.x code working on WordPress 6.8 (no 7.0-only APIs without a fallback), but don't run 6.x test servers (maintainer, 2026-12-17).
 - **Saved menus.** Dynamic Menu Custom Items (and menus copied with Edit the Items Here) are saved in the page; changes to the WordPress menu show only after Refresh from Menu and a save. Open/close uses the Phenix menu script, and stays on it (see Front end in §3).
 

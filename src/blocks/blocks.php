@@ -328,22 +328,19 @@ if (!function_exists('pds_blocks_register')) :
     add_action('init', 'pds_blocks_register');
 endif;
 
-//====> Phenix Blocks Drop alignfull on the Front End <====//
+//====> Container Drops alignfull on the Front End <====//
 if (!function_exists('pds_blocks_front_alignfull')) :
     /**
-     * Phenix blocks use the alignfull class in the editor only (their containers make full-width sections on their own).
-     * On the front end each Phenix block removes it from its own wrapper, so core layouts of the theme never see it;
-     * core and theme blocks keep theirs. Replaces the front-end script that removed every alignfull class on the page.
-     * Themes that declare pds-core-layout keep it, since their constrained layouts make a block full width only through alignfull.
+     * The Container block uses the alignfull class in the editor only (it makes full-width sections on its own).
+     * On the front end it removes the class from its own wrapper, in every theme, so core layouts never see it;
+     * other blocks keep theirs (owner, 2026-12-19). Replaces the front-end script that removed every alignfull class on the page.
      * @since Phenix Blocks 2.0.0-alpha.2
      * @return string
     */
     function pds_blocks_front_alignfull($block_content, $block) {
-        if (!str_starts_with((string) ($block['blockName'] ?? ''), 'phenix/') || !str_contains($block_content, 'alignfull')) return $block_content;
+        if (($block['blockName'] ?? '') !== 'phenix/container' || !str_contains($block_content, 'alignfull')) return $block_content;
         //===> Editor previews (REST) keep the class, as before <===//
         if (is_admin() || (defined('REST_REQUEST') && REST_REQUEST)) return $block_content;
-        //===> Themes that keep the core layouts (pds-core-layout) need it: a Phenix section in a constrained post content is full width through it <===//
-        if (current_theme_supports('pds-core-layout')) return $block_content;
 
         $tags = new WP_HTML_Tag_Processor($block_content);
         if (!$tags->next_tag()) return $block_content;

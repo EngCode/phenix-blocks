@@ -38,7 +38,7 @@ The page patterns are lists of these sections, so each section of a page can be 
 - **Text** is translated with the plugin: on a site in another language, the patterns are inserted in that language when a translation exists.
 - **Links** in the buttons point to `/about/`, `/services/` and `/contact/` on your site. Change them after you insert the pattern.
 - **Images** (the hero, about and avatar pictures) are illustrations shipped with the plugin in `assets/img/patterns/`. Replace them with your own pictures from the block's Source setting.
-- **Full width:** each section is a Phenix Container that sets its own width. In Phenix themes, and in block themes that declare `pds-core-layout` (Phenix Starter), the sections are full width in any page template. In other block themes, use a template whose post content has the **default** layout.
+- **Full width:** each section is a Phenix Container that sets its own width. The block has the `alignfull` class in the editor only, so in a block theme put the page patterns in a template whose post content has the **default** layout (not constrained).
 
 ## For developers
 

@@ -4,7 +4,7 @@ Tags: blocks, design system, rtl, custom post types, utility classes
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.8.7
+Stable tag: 1.9.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -107,6 +107,12 @@ In the support forum here, or on GitHub: https://github.com/EngCode/phenix-block
 
 == Changelog ==
 
+= 1.9.0 =
+* Abilities for AI agents (WordPress 6.9+): list blocks, patterns and design tokens, check block markup, create pages and patterns, add post types, taxonomies and custom fields.
+* Phenix patterns: 14 sections and 4 pages, and one-click demo content you can remove again.
+* Full-width core sections stay full width; post content keeps the theme's padding.
+* Container is full width in the editor; default icons no longer show empty boxes.
+
 = 1.8.7 =
 * Fixes a fatal error on sites running Phenix 1.3 to 1.5.6, which read the default options from the CDN.
 
@@ -123,6 +129,9 @@ In the support forum here, or on GitHub: https://github.com/EngCode/phenix-block
 * Full changelog: https://github.com/EngCode/phenix-blocks/blob/v1.x/changelog.md
 
 == Upgrade Notice ==
+
+= 1.9.0 =
+Adds patterns, demo content and abilities for AI agents. Full-width fixes for block themes.
 
 = 1.8.7 =
 Fixes a fatal error on sites running old Phenix versions (1.3 to 1.5.6).

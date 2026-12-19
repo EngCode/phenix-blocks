@@ -25,6 +25,7 @@ Blocks must keep working when the theme changes, so no block may depend on one t
 | `inc/pds-updater.php` | `PDS_Updater` (updates from GitHub releases) |
 | `inc/pds-svg-sanitizer.php` | `PDS_SVG_Sanitizer` (SVG uploads) |
 | `inc/pds-functions.php` | `pagination()`, `get_post_views()`, `pds_get_patterns()`, `pds_get_theme_parts()`, the Contact Form 7 dynamic selects |
+| `inc/pds-abilities.php` | The Phenix abilities for the WordPress Abilities API and the MCP Adapter (PB-557): reading blocks, patterns, tokens and Data Manager items, checking markup, creating content and Data Manager items |
 | `inc/import-export.php` | Data Manager import, export and **Remove All Posts** (AJAX) |
 | `inc/woo-functions.php`, `inc/pds-woocommerce.php` | WooCommerce integration (loaded only when it is on) |
 | `inc/loading.php`, `inc/lightbox.php` | Page loader and lightbox markup |

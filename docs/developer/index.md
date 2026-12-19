@@ -13,6 +13,10 @@ For theme and plugin developers who build on Phenix Blocks.
 - [Editor controls](./controls): the `px-controls` React controls, their props and the blocks that use them.
 - Blocks: one page per block under [Blocks](/blocks/), with its attributes.
 
+## AI agents
+
+- [Abilities for AI agents](./abilities): the abilities agents use through the REST API or the MCP Adapter: read blocks, patterns and design tokens, check markup, create pages and patterns, add post types, taxonomies and custom fields.
+
 ## Developer tools (PHP helpers)
 
 | Page | Helper |

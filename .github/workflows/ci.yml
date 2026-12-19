@@ -92,5 +92,7 @@ jobs:
         run: npm run test:blocks
       - name: Options endpoint, front-end rendering with WP_DEBUG, spacing collector
         run: npm run test:site
+      - name: Phenix abilities for agents (Abilities REST API, roles)
+        run: npm run test:abilities
       - name: Every block in the editor (insert, edit, save, reopen)
         run: npm run test:editor

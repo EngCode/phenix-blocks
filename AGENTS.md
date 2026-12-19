@@ -48,7 +48,7 @@ Phenix Blocks is the WordPress plugin half of the Phenix Design System. It ships
 | assets, fonts, icon fonts | `Assets-and-Fonts.md` |
 | SCSS | `Sass.md` |
 | `src/scripts` | `TypeScript-Runtime.md` |
-| options, the `/options` endpoint, admin screens, Data Manager data | `Admin-and-Data.md` |
+| options, the `/options` endpoint, admin screens, Data Manager data, the agent abilities | `Admin-and-Data.md` |
 | the optimizer, image sizes, spacing collector, page loader | `Optimizer-and-Spacing.md` |
 | the updater | `Updater.md` |
 | anything that prints, saves or checks permissions | `Security.md` |

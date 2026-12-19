@@ -108,7 +108,7 @@ In the support forum here, or on GitHub: https://github.com/EngCode/phenix-block
 == Changelog ==
 
 = 1.9.0 =
-* Abilities for AI agents (WordPress 6.9+): list blocks, patterns and design tokens, check block markup, create pages and patterns, add post types, taxonomies and custom fields.
+* Abilities for AI agents (WordPress 6.9+): read blocks, patterns and design tokens, check block markup, create, update and trash content, set the site settings, menus and templates, upload images, and add post types, taxonomies and custom fields.
 * Phenix patterns: 14 sections and 4 pages, and one-click demo content you can remove again.
 * Full-width core sections stay full width; post content keeps the theme's padding.
 * Container is full width in the editor; default icons no longer show empty boxes.

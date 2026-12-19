@@ -5,7 +5,7 @@ All notable changes to Phenix Blocks will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.9.0] — 2026-12-19
+## [1.9.0] — 2026-12-20
 
 ### Added
 - **Abilities for AI agents** (PB-557): 18 abilities for the WordPress Abilities API (WordPress 6.9+; on 6.8 they are not registered), listed to agents as MCP tools by the MCP Adapter plugin: list the Phenix blocks and their attributes, list patterns and read their markup, read the design tokens (colours, fonts, breakpoints, spacing scale, direction), check block markup against the attribute schema, list the Data Manager items, create, list, update and trash content (with templates, featured images and custom field values), add Data Manager post types, taxonomies and field groups, read and set the site settings (home page, posts page, permalinks, title, tagline, logo, site icon), build menus and assign them to locations, list and edit the theme's templates and parts, and upload images from a URL or base64 data. Each one checks the same capability as the admin screen. The `pds_abilities_public` filter keeps them out of REST and MCP. See [Abilities for AI agents](https://engcode.github.io/phenix-blocks/developer/abilities).

@@ -10,7 +10,7 @@ Phenix Blocks gives an AI coding agent three things, so it can build a WordPress
 | Piece | What it is | Where |
 |---|---|---|
 | **The skill** | `phenix-blocks`: the block grammar, every Phenix class, the spacing and breakpoint rules, RTL, dynamic data, mistakes to avoid and 30 checked sections taken from real sites. | [skills/phenix-blocks](https://github.com/EngCode/phenix-blocks/tree/main/skills/phenix-blocks) |
-| **The abilities** | Nine actions the plugin registers with the WordPress Abilities API: read the blocks, patterns and design tokens, check markup, create pages and patterns, add post types, taxonomies and custom fields. | [Abilities for AI agents](/developer/abilities) |
+| **The abilities** | 18 actions the plugin registers with the WordPress Abilities API: read the blocks, patterns and design tokens, check markup, create, update and trash pages, add post types, taxonomies and custom fields, upload images, set the home page, permalinks, logo and menus, and edit the theme's header and footer. | [Abilities for AI agents](/developer/abilities) |
 | **The blueprint** | A WordPress Playground blueprint that installs and activates Phenix Blocks. It works in Playground and with `studio create`. | [blueprint.json](/blueprint.json) |
 
 ## Guides

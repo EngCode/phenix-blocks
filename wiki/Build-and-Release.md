@@ -51,6 +51,8 @@ On pushes to `v2.0.0-alpha` and `main`, the workflow runs `npm run docs:build` a
 
 Settings → Pages → Source must be **GitHub Actions**. With "Deploy from a branch", GitHub runs Jekyll on the raw Markdown in `docs/` and serves that instead (a plain page with `::: info` as text).
 
+The site's theme is in `docs/.vitepress/theme/`: it extends the default VitePress theme with `style.css` (brand colours, the fluid layout that lets doc pages use the window's width, tables, code blocks) and `HomePage.vue`, the landing page that `docs/index.md` shows. Links in the landing page go through `withBase()`, so they work under `/phenix-blocks/` and with `DOCS_BASE=/` locally.
+
 CI also runs `npx vitepress build docs`, so a page that breaks the build fails CI, not only the Pages run. VitePress compiles Markdown as Vue templates and stops on dead links. `docs/changelog.md` includes the root `changelog.md`, so in the changelog:
 
 - put text such as `<Name>` in backticks: a bare `<Name>` is read as an unclosed HTML element;

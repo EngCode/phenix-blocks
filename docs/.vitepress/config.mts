@@ -34,15 +34,23 @@ const designLabels = {
     'js-components': 'JS components', forms: 'Forms', utilities: 'Utilities', helpers: 'Helpers', sass: 'Sass', javascript: 'JavaScript API',
 };
 
+//===> Site base, also used for the favicon link <===//
+const base = process.env.DOCS_BASE || '/phenix-blocks/';
+
 export default defineConfig({
     title: 'Phenix Blocks',
     description: 'Phenix Design System and the Phenix Blocks WordPress plugin',
     lang: 'en-US',
     //===> GitHub Pages serves the repo at /phenix-blocks/; DOCS_BASE overrides it (for example "/" locally) <===//
-    base: process.env.DOCS_BASE || '/phenix-blocks/',
+    base,
+    head: [
+        ['link', { rel: 'icon', type: 'image/svg+xml', href: `${base}logo.svg` }],
+        ['meta', { name: 'theme-color', content: '#1a69f4' }],
+    ],
     cleanUrls: true,
     lastUpdated: true,
     themeConfig: {
+        logo: '/logo.svg',
         nav: [
             { text: 'Getting started', link: '/getting-started/' },
             { text: 'Design system', link: '/design-system/' },
@@ -66,5 +74,6 @@ export default defineConfig({
         socialLinks: [{ icon: 'github', link: 'https://github.com/EngCode/phenix-blocks' }],
         editLink: { pattern: 'https://github.com/EngCode/phenix-blocks/edit/v2.0.0-alpha/docs/:path', text: 'Edit this page on GitHub' },
         outline: { level: [2, 3] },
+        footer: { message: 'Phenix Blocks, the WordPress plugin of the Phenix Design System.', copyright: 'By <a href="https://phenixthemes.com" target="_blank" rel="noopener">Phenix Themes</a>' },
     },
 });

@@ -1,0 +1,169 @@
+{
+  "name": "phenix/container",
+  "attributes": {
+    "metadata": {
+      "name": "Service intro: text and buttons (Arabic)"
+    },
+    "size": "container-xl",
+    "isSection": true,
+    "isFlexbox": true,
+    "flexbox": {
+      "align": "align-center-y align-center-x"
+    },
+    "style": {
+      "support": [
+        "enable-padding"
+      ],
+      "pdt": 30,
+      "pdb": 30,
+      "min_height_size": "h-min-75vh"
+    },
+    "align": "full"
+  },
+  "innerBlocks": [
+    {
+      "name": "phenix/group",
+      "attributes": {
+        "typography": {
+          "align": "tx-align-center"
+        },
+        "style": {
+          "support": [
+            "enable-animations",
+            "enable-padding"
+          ],
+          "animation": {
+            "group": true
+          },
+          "pdt": 50,
+          "pdb": 50
+        },
+        "className": "overflow-hidden"
+      },
+      "innerBlocks": [
+        {
+          "name": "phenix/text",
+          "attributes": {
+            "type": "headline",
+            "content": "عنوان القسم",
+            "typography": {
+              "tx-uppercase": "tx-uppercase",
+              "size-md": "display-md-h5",
+              "size-lg": "display-lg-h4"
+            },
+            "style": {
+              "support": [
+                "enable-animations"
+              ],
+              "animation": {
+                "name": "fadeInUp"
+              }
+            }
+          }
+        },
+        {
+          "name": "phenix/text",
+          "attributes": {
+            "content": "عنوان القسم",
+            "typography": {
+              "tx-uppercase": "tx-uppercase",
+              "size-md": "h2-md",
+              "size-lg": "h1-lg"
+            },
+            "style": {
+              "support": [
+                "enable-animations",
+                "enable-margin"
+              ],
+              "animation": {
+                "name": "fadeInUp"
+              },
+              "mb": 30
+            }
+          }
+        },
+        {
+          "name": "phenix/group",
+          "attributes": {
+            "isFlexbox": true,
+            "flexbox": {
+              "align": " align-center-x"
+            }
+          },
+          "innerBlocks": [
+            {
+              "name": "phenix/button",
+              "attributes": {
+                "isLink": true,
+                "label": "اعرف المزيد",
+                "url": "#",
+                "size": "small",
+                "typography": {
+                  "tx-uppercase": "tx-uppercase",
+                  "color": "color-white"
+                },
+                "style": {
+                  "background": {
+                    "type": "gradient",
+                    "rotate": "bg-grade-45",
+                    "value": "bg-grade-primary-purple"
+                  },
+                  "support": [
+                    "enable-radius",
+                    "enable-animations"
+                  ],
+                  "radius": "radius-height",
+                  "animation": {
+                    "name": "fadeInStart"
+                  },
+                  "min_size-md": "w-md-min-260"
+                },
+                "responsive": {
+                  "size-md-md": "xlarge",
+                  "size": "large"
+                }
+              }
+            },
+            {
+              "name": "phenix/button",
+              "attributes": {
+                "isLink": true,
+                "label": "اعرف المزيد",
+                "url": "#",
+                "type": "btn btn-icon",
+                "icon": "fab fa-whatsapp",
+                "size": "small",
+                "outline": "outline",
+                "typography": {
+                  "tx-uppercase": "tx-uppercase",
+                  "weight": "weight-medium"
+                },
+                "style": {
+                  "background": {
+                    "type": "color",
+                    "value": "bg-success"
+                  },
+                  "support": [
+                    "enable-margin",
+                    "enable-radius",
+                    "enable-animations"
+                  ],
+                  "radius": "radius-height",
+                  "min_size-md": "w-md-min-260",
+                  "animation": {
+                    "name": "fadeInEnd"
+                  },
+                  "ms": 15,
+                  "icon-large": "icon-lg"
+                },
+                "responsive": {
+                  "size-md-md": "xlarge"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

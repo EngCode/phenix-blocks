@@ -1,0 +1,1175 @@
+{
+  "name": "phenix/container",
+  "attributes": {
+    "metadata": {
+      "name": "Features: icon and text (Arabic)"
+    },
+    "size": "container",
+    "isSection": true,
+    "typography": {
+      "align": "tx-align-center"
+    },
+    "style": {
+      "support": [
+        "enable-padding"
+      ],
+      "pdt": "50",
+      "pdb": "50",
+      "background": {
+        "type": "color",
+        "value": "bg-white"
+      }
+    },
+    "align": "full"
+  },
+  "innerBlocks": [
+    {
+      "name": "phenix/group",
+      "attributes": {
+        "style": {
+          "max_size": "w-max-768",
+          "support": [
+            "enable-margin"
+          ],
+          "mb": "40"
+        },
+        "className": "mgx-auto"
+      },
+      "innerBlocks": [
+        {
+          "name": "phenix/text",
+          "attributes": {
+            "type": "headline",
+            "tagName": "h2",
+            "content": "عنوان القسم في كلمات قليلة",
+            "typography": {
+              "tx-uppercase": "tx-uppercase",
+              "size-lg": "display-lg-h5"
+            },
+            "style": {
+              "support": [
+                "enable-animations"
+              ],
+              "animation": {
+                "name": "fadeInUp",
+                "delay": "0"
+              }
+            }
+          }
+        },
+        {
+          "name": "phenix/text",
+          "attributes": {
+            "content": "جملة أو جملتان تشرحان هذا الجزء من الصفحة للزائر.",
+            "typography": {
+              "size-lg": "fs-lg-19"
+            },
+            "style": {
+              "support": [
+                "enable-animations"
+              ],
+              "animation": {
+                "delay": "300",
+                "name": "fadeInUp"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "phenix/row",
+      "attributes": {
+        "flexbox": {
+          "gpy": "0",
+          "equals": "on",
+          "cols": "3",
+          "cols-md": "4",
+          "cols-lg": "7",
+          "cols-xl": "7",
+          "align": "align-center-x",
+          "style-support": true
+        },
+        "style": {
+          "max_size": "w-max-1100",
+          "support": [
+            "enable-animations",
+            "enable-margin"
+          ],
+          "animation": {
+            "group": true
+          }
+        },
+        "className": "mgx-auto"
+      },
+      "innerBlocks": [
+        {
+          "name": "phenix/column",
+          "attributes": {
+            "style": {
+              "support": [
+                "enable-padding",
+                "enable-animations"
+              ],
+              "pdt": "15",
+              "pdb": "15",
+              "animation": {
+                "name": "fadeInUp"
+              }
+            }
+          },
+          "innerBlocks": [
+            {
+              "name": "phenix/icon-element",
+              "attributes": {
+                "type": "custom",
+                "style": {
+                  "icon": "https://placehold.co/960x720.webp",
+                  "support": [
+                    "enable-margin"
+                  ],
+                  "mb": "10",
+                  "dimensions": "32"
+                }
+              }
+            },
+            {
+              "name": "phenix/text",
+              "attributes": {
+                "content": "جملة أو جملتان تشرحان هذا الجزء من الصفحة للزائر.",
+                "style": {
+                  "mb": "0"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "phenix/column",
+          "attributes": {
+            "style": {
+              "support": [
+                "enable-padding",
+                "enable-animations"
+              ],
+              "pdt": "15",
+              "pdb": "15",
+              "animation": {
+                "name": "fadeInUp"
+              }
+            }
+          },
+          "innerBlocks": [
+            {
+              "name": "phenix/icon-element",
+              "attributes": {
+                "type": "custom",
+                "style": {
+                  "icon": "https://placehold.co/960x720.webp",
+                  "support": [
+                    "enable-margin"
+                  ],
+                  "mb": "10",
+                  "dimensions": "32"
+                }
+              }
+            },
+            {
+              "name": "phenix/text",
+              "attributes": {
+                "content": "جملة أو جملتان تشرحان هذا الجزء من الصفحة للزائر.",
+                "style": {
+                  "mb": "0"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "phenix/column",
+          "attributes": {
+            "style": {
+              "support": [
+                "enable-padding",
+                "enable-animations"
+              ],
+              "pdt": "15",
+              "pdb": "15",
+              "animation": {
+                "name": "fadeInUp"
+              }
+            }
+          },
+          "innerBlocks": [
+            {
+              "name": "phenix/icon-element",
+              "attributes": {
+                "type": "custom",
+                "style": {
+                  "icon": "https://placehold.co/960x720.webp",
+                  "support": [
+                    "enable-margin"
+                  ],
+                  "mb": "10",
+                  "dimensions": "32"
+                }
+              }
+            },
+            {
+              "name": "phenix/text",
+              "attributes": {
+                "content": "جملة أو جملتان تشرحان هذا الجزء من الصفحة للزائر.",
+                "style": {
+                  "mb": "0"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "phenix/column",
+          "attributes": {
+            "style": {
+              "support": [
+                "enable-padding",
+                "enable-animations"
+              ],
+              "pdt": "15",
+              "pdb": "15",
+              "animation": {
+                "name": "fadeInUp"
+              }
+            }
+          },
+          "innerBlocks": [
+            {
+              "name": "phenix/icon-element",
+              "attributes": {
+                "type": "custom",
+                "style": {
+                  "icon": "https://placehold.co/960x720.webp",
+                  "support": [
+                    "enable-margin"
+                  ],
+                  "mb": "10",
+                  "dimensions": "32"
+                }
+              }
+            },
+            {
+              "name": "phenix/text",
+              "attributes": {
+                "content": "جملة أو جملتان تشرحان هذا الجزء من الصفحة للزائر.",
+                "style": {
+                  "mb": "0"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "phenix/column",
+          "attributes": {
+            "style": {
+              "support": [
+                "enable-padding",
+                "enable-animations"
+              ],
+              "pdt": "15",
+              "pdb": "15",
+              "animation": {
+                "name": "fadeInUp"
+              }
+            }
+          },
+          "innerBlocks": [
+            {
+              "name": "phenix/icon-element",
+              "attributes": {
+                "type": "custom",
+                "style": {
+                  "icon": "https://placehold.co/960x720.webp",
+                  "support": [
+                    "enable-margin"
+                  ],
+                  "mb": "10",
+                  "dimensions": "32"
+                }
+              }
+            },
+            {
+              "name": "phenix/text",
+              "attributes": {
+                "content": "جملة أو جملتان تشرحان هذا الجزء من الصفحة للزائر.",
+                "style": {
+                  "mb": "0"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "phenix/column",
+          "attributes": {
+            "style": {
+              "support": [
+                "enable-padding",
+                "enable-animations"
+              ],
+              "pdt": "15",
+              "pdb": "15",
+              "animation": {
+                "name": "fadeInUp"
+              }
+            }
+          },
+          "innerBlocks": [
+            {
+              "name": "phenix/icon-element",
+              "attributes": {
+                "type": "custom",
+                "style": {
+                  "icon": "https://placehold.co/960x720.webp",
+                  "support": [
+                    "enable-margin"
+                  ],
+                  "mb": "10",
+                  "dimensions": "32"
+                }
+              }
+            },
+            {
+              "name": "phenix/text",
+              "attributes": {
+                "content": "جملة أو جملتان تشرحان هذا الجزء من الصفحة للزائر.",
+                "style": {
+                  "mb": "0"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "phenix/column",
+          "attributes": {
+            "style": {
+              "support": [
+                "enable-padding",
+                "enable-animations"
+              ],
+              "pdt": "15",
+              "pdb": "15",
+              "animation": {
+                "name": "fadeInUp"
+              }
+            }
+          },
+          "innerBlocks": [
+            {
+              "name": "phenix/icon-element",
+              "attributes": {
+                "type": "custom",
+                "style": {
+                  "icon": "https://placehold.co/960x720.webp",
+                  "support": [
+                    "enable-margin"
+                  ],
+                  "mb": "10",
+                  "dimensions": "32"
+                }
+              }
+            },
+            {
+              "name": "phenix/text",
+              "attributes": {
+                "content": "جملة أو جملتان تشرحان هذا الجزء من الصفحة للزائر.",
+                "style": {
+                  "mb": "0"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "phenix/column",
+          "attributes": {
+            "style": {
+              "support": [
+                "enable-padding",
+                "enable-animations"
+              ],
+              "pdt": "15",
+              "pdb": "15",
+              "animation": {
+                "name": "fadeInUp"
+              }
+            }
+          },
+          "innerBlocks": [
+            {
+              "name": "phenix/icon-element",
+              "attributes": {
+                "type": "custom",
+                "style": {
+                  "icon": "https://placehold.co/960x720.webp",
+                  "support": [
+                    "enable-margin"
+                  ],
+                  "mb": "10",
+                  "dimensions": "32"
+                }
+              }
+            },
+            {
+              "name": "phenix/text",
+              "attributes": {
+                "content": "جملة أو جملتان تشرحان هذا الجزء من الصفحة للزائر.",
+                "style": {
+                  "mb": "0"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "phenix/column",
+          "attributes": {
+            "style": {
+              "support": [
+                "enable-padding",
+                "enable-animations"
+              ],
+              "pdt": "15",
+              "pdb": "15",
+              "animation": {
+                "name": "fadeInUp"
+              }
+            }
+          },
+          "innerBlocks": [
+            {
+              "name": "phenix/icon-element",
+              "attributes": {
+                "type": "custom",
+                "style": {
+                  "icon": "https://placehold.co/960x720.webp",
+                  "support": [
+                    "enable-margin"
+                  ],
+                  "mb": "10",
+                  "dimensions": "32"
+                }
+              }
+            },
+            {
+              "name": "phenix/text",
+              "attributes": {
+                "content": "جملة أو جملتان تشرحان هذا الجزء من الصفحة للزائر.",
+                "style": {
+                  "mb": "0"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "phenix/column",
+          "attributes": {
+            "style": {
+              "support": [
+                "enable-padding",
+                "enable-animations"
+              ],
+              "pdt": "15",
+              "pdb": "15",
+              "animation": {
+                "name": "fadeInUp"
+              }
+            }
+          },
+          "innerBlocks": [
+            {
+              "name": "phenix/icon-element",
+              "attributes": {
+                "type": "custom",
+                "style": {
+                  "icon": "https://placehold.co/960x720.webp",
+                  "support": [
+                    "enable-margin"
+                  ],
+                  "mb": "10",
+                  "dimensions": "32"
+                }
+              }
+            },
+            {
+              "name": "phenix/text",
+              "attributes": {
+                "content": "جملة أو جملتان تشرحان هذا الجزء من الصفحة للزائر.",
+                "style": {
+                  "mb": "0"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "phenix/column",
+          "attributes": {
+            "style": {
+              "support": [
+                "enable-padding",
+                "enable-animations"
+              ],
+              "pdt": "15",
+              "pdb": "15",
+              "animation": {
+                "name": "fadeInUp"
+              }
+            }
+          },
+          "innerBlocks": [
+            {
+              "name": "phenix/icon-element",
+              "attributes": {
+                "type": "custom",
+                "style": {
+                  "icon": "https://placehold.co/960x720.webp",
+                  "support": [
+                    "enable-margin"
+                  ],
+                  "mb": "10",
+                  "dimensions": "32"
+                }
+              }
+            },
+            {
+              "name": "phenix/text",
+              "attributes": {
+                "content": "جملة أو جملتان تشرحان هذا الجزء من الصفحة للزائر.",
+                "style": {
+                  "mb": "0"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "phenix/column",
+          "attributes": {
+            "style": {
+              "support": [
+                "enable-padding",
+                "enable-animations"
+              ],
+              "pdt": "15",
+              "pdb": "15",
+              "animation": {
+                "name": "fadeInUp"
+              }
+            }
+          },
+          "innerBlocks": [
+            {
+              "name": "phenix/icon-element",
+              "attributes": {
+                "type": "custom",
+                "style": {
+                  "icon": "https://placehold.co/960x720.webp",
+                  "support": [
+                    "enable-margin"
+                  ],
+                  "mb": "10",
+                  "dimensions": "32"
+                }
+              }
+            },
+            {
+              "name": "phenix/text",
+              "attributes": {
+                "content": "جملة أو جملتان تشرحان هذا الجزء من الصفحة للزائر.",
+                "style": {
+                  "mb": "0"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "phenix/column",
+          "attributes": {
+            "style": {
+              "support": [
+                "enable-padding",
+                "enable-animations"
+              ],
+              "pdt": "15",
+              "pdb": "15",
+              "animation": {
+                "name": "fadeInUp"
+              }
+            }
+          },
+          "innerBlocks": [
+            {
+              "name": "phenix/icon-element",
+              "attributes": {
+                "type": "custom",
+                "style": {
+                  "icon": "https://placehold.co/960x720.webp",
+                  "support": [
+                    "enable-margin"
+                  ],
+                  "mb": "10",
+                  "dimensions": "32"
+                }
+              }
+            },
+            {
+              "name": "phenix/text",
+              "attributes": {
+                "content": "جملة أو جملتان تشرحان هذا الجزء من الصفحة للزائر.",
+                "style": {
+                  "mb": "0"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "phenix/column",
+          "attributes": {
+            "style": {
+              "support": [
+                "enable-padding",
+                "enable-animations"
+              ],
+              "pdt": "15",
+              "pdb": "15",
+              "animation": {
+                "name": "fadeInUp"
+              }
+            }
+          },
+          "innerBlocks": [
+            {
+              "name": "phenix/icon-element",
+              "attributes": {
+                "type": "custom",
+                "style": {
+                  "icon": "https://placehold.co/960x720.webp",
+                  "support": [
+                    "enable-margin"
+                  ],
+                  "mb": "10",
+                  "dimensions": "32"
+                }
+              }
+            },
+            {
+              "name": "phenix/text",
+              "attributes": {
+                "content": "جملة أو جملتان تشرحان هذا الجزء من الصفحة للزائر.",
+                "style": {
+                  "mb": "0"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "phenix/column",
+          "attributes": {
+            "style": {
+              "support": [
+                "enable-padding",
+                "enable-animations"
+              ],
+              "pdt": "15",
+              "pdb": "15",
+              "animation": {
+                "name": "fadeInUp"
+              }
+            }
+          },
+          "innerBlocks": [
+            {
+              "name": "phenix/icon-element",
+              "attributes": {
+                "type": "custom",
+                "style": {
+                  "icon": "https://placehold.co/960x720.webp",
+                  "support": [
+                    "enable-margin"
+                  ],
+                  "mb": "10",
+                  "dimensions": "32"
+                }
+              }
+            },
+            {
+              "name": "phenix/text",
+              "attributes": {
+                "content": "جملة أو جملتان تشرحان هذا الجزء من الصفحة للزائر.",
+                "style": {
+                  "mb": "0"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "phenix/column",
+          "attributes": {
+            "style": {
+              "support": [
+                "enable-padding",
+                "enable-animations"
+              ],
+              "pdt": "15",
+              "pdb": "15",
+              "animation": {
+                "name": "fadeInUp"
+              }
+            }
+          },
+          "innerBlocks": [
+            {
+              "name": "phenix/icon-element",
+              "attributes": {
+                "type": "custom",
+                "style": {
+                  "icon": "https://placehold.co/960x720.webp",
+                  "support": [
+                    "enable-margin"
+                  ],
+                  "mb": "10",
+                  "dimensions": "32"
+                }
+              }
+            },
+            {
+              "name": "phenix/text",
+              "attributes": {
+                "content": "جملة أو جملتان تشرحان هذا الجزء من الصفحة للزائر.",
+                "style": {
+                  "mb": "0"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "phenix/column",
+          "attributes": {
+            "style": {
+              "support": [
+                "enable-padding",
+                "enable-animations"
+              ],
+              "pdt": "15",
+              "pdb": "15",
+              "animation": {
+                "name": "fadeInUp"
+              }
+            }
+          },
+          "innerBlocks": [
+            {
+              "name": "phenix/icon-element",
+              "attributes": {
+                "type": "custom",
+                "style": {
+                  "icon": "https://placehold.co/960x720.webp",
+                  "support": [
+                    "enable-margin"
+                  ],
+                  "mb": "10",
+                  "dimensions": "32"
+                }
+              }
+            },
+            {
+              "name": "phenix/text",
+              "attributes": {
+                "content": "جملة أو جملتان تشرحان هذا الجزء من الصفحة للزائر.",
+                "style": {
+                  "mb": "0"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "phenix/column",
+          "attributes": {
+            "style": {
+              "support": [
+                "enable-padding",
+                "enable-animations"
+              ],
+              "pdt": "15",
+              "pdb": "15",
+              "animation": {
+                "name": "fadeInUp"
+              }
+            }
+          },
+          "innerBlocks": [
+            {
+              "name": "phenix/icon-element",
+              "attributes": {
+                "type": "custom",
+                "style": {
+                  "icon": "https://placehold.co/960x720.webp",
+                  "support": [
+                    "enable-margin"
+                  ],
+                  "mb": "10",
+                  "dimensions": "32"
+                }
+              }
+            },
+            {
+              "name": "phenix/text",
+              "attributes": {
+                "content": "جملة أو جملتان تشرحان هذا الجزء من الصفحة للزائر.",
+                "style": {
+                  "mb": "0"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "phenix/column",
+          "attributes": {
+            "style": {
+              "support": [
+                "enable-padding",
+                "enable-animations"
+              ],
+              "pdt": "15",
+              "pdb": "15",
+              "animation": {
+                "name": "fadeInUp"
+              }
+            }
+          },
+          "innerBlocks": [
+            {
+              "name": "phenix/icon-element",
+              "attributes": {
+                "type": "custom",
+                "style": {
+                  "icon": "https://placehold.co/960x720.webp",
+                  "support": [
+                    "enable-margin"
+                  ],
+                  "mb": "10",
+                  "dimensions": "32"
+                }
+              }
+            },
+            {
+              "name": "phenix/text",
+              "attributes": {
+                "content": "جملة أو جملتان تشرحان هذا الجزء من الصفحة للزائر.",
+                "style": {
+                  "mb": "0"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "phenix/column",
+          "attributes": {
+            "style": {
+              "support": [
+                "enable-padding",
+                "enable-animations"
+              ],
+              "pdt": "15",
+              "pdb": "15",
+              "animation": {
+                "name": "fadeInUp"
+              }
+            }
+          },
+          "innerBlocks": [
+            {
+              "name": "phenix/icon-element",
+              "attributes": {
+                "type": "custom",
+                "style": {
+                  "icon": "https://placehold.co/960x720.webp",
+                  "support": [
+                    "enable-margin"
+                  ],
+                  "mb": "10",
+                  "dimensions": "32"
+                }
+              }
+            },
+            {
+              "name": "phenix/text",
+              "attributes": {
+                "content": "جملة أو جملتان تشرحان هذا الجزء من الصفحة للزائر.",
+                "style": {
+                  "mb": "0"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "phenix/column",
+          "attributes": {
+            "style": {
+              "support": [
+                "enable-padding",
+                "enable-animations"
+              ],
+              "pdt": "15",
+              "pdb": "15",
+              "animation": {
+                "name": "fadeInUp"
+              }
+            }
+          },
+          "innerBlocks": [
+            {
+              "name": "phenix/icon-element",
+              "attributes": {
+                "type": "custom",
+                "style": {
+                  "icon": "https://placehold.co/960x720.webp",
+                  "support": [
+                    "enable-margin"
+                  ],
+                  "mb": "10",
+                  "dimensions": "32"
+                }
+              }
+            },
+            {
+              "name": "phenix/text",
+              "attributes": {
+                "content": "جملة أو جملتان تشرحان هذا الجزء من الصفحة للزائر.",
+                "style": {
+                  "mb": "0"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "phenix/column",
+          "attributes": {
+            "style": {
+              "support": [
+                "enable-padding",
+                "enable-animations"
+              ],
+              "pdt": "15",
+              "pdb": "15",
+              "animation": {
+                "name": "fadeInUp"
+              }
+            }
+          },
+          "innerBlocks": [
+            {
+              "name": "phenix/icon-element",
+              "attributes": {
+                "type": "custom",
+                "style": {
+                  "icon": "https://placehold.co/960x720.webp",
+                  "support": [
+                    "enable-margin"
+                  ],
+                  "mb": "10",
+                  "dimensions": "32"
+                }
+              }
+            },
+            {
+              "name": "phenix/text",
+              "attributes": {
+                "content": "جملة أو جملتان تشرحان هذا الجزء من الصفحة للزائر.",
+                "style": {
+                  "mb": "0"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "phenix/column",
+          "attributes": {
+            "style": {
+              "support": [
+                "enable-padding",
+                "enable-animations"
+              ],
+              "pdt": "15",
+              "pdb": "15",
+              "animation": {
+                "name": "fadeInUp"
+              }
+            }
+          },
+          "innerBlocks": [
+            {
+              "name": "phenix/icon-element",
+              "attributes": {
+                "type": "custom",
+                "style": {
+                  "icon": "https://placehold.co/960x720.webp",
+                  "support": [
+                    "enable-margin"
+                  ],
+                  "mb": "10",
+                  "dimensions": "32"
+                }
+              }
+            },
+            {
+              "name": "phenix/text",
+              "attributes": {
+                "content": "جملة أو جملتان تشرحان هذا الجزء من الصفحة للزائر.",
+                "style": {
+                  "mb": "0"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "phenix/column",
+          "attributes": {
+            "style": {
+              "support": [
+                "enable-padding",
+                "enable-animations"
+              ],
+              "pdt": "15",
+              "pdb": "15",
+              "animation": {
+                "name": "fadeInUp"
+              }
+            }
+          },
+          "innerBlocks": [
+            {
+              "name": "phenix/icon-element",
+              "attributes": {
+                "type": "custom",
+                "style": {
+                  "icon": "https://placehold.co/960x720.webp",
+                  "support": [
+                    "enable-margin"
+                  ],
+                  "mb": "10",
+                  "dimensions": "32"
+                }
+              }
+            },
+            {
+              "name": "phenix/text",
+              "attributes": {
+                "content": "جملة أو جملتان تشرحان هذا الجزء من الصفحة للزائر.",
+                "style": {
+                  "mb": "0"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "phenix/column",
+          "attributes": {
+            "style": {
+              "support": [
+                "enable-padding",
+                "enable-animations"
+              ],
+              "pdt": "15",
+              "pdb": "15",
+              "animation": {
+                "name": "fadeInUp"
+              }
+            }
+          },
+          "innerBlocks": [
+            {
+              "name": "phenix/icon-element",
+              "attributes": {
+                "type": "custom",
+                "style": {
+                  "icon": "https://placehold.co/960x720.webp",
+                  "support": [
+                    "enable-margin"
+                  ],
+                  "mb": "10",
+                  "dimensions": "32"
+                }
+              }
+            },
+            {
+              "name": "phenix/text",
+              "attributes": {
+                "content": "جملة أو جملتان تشرحان هذا الجزء من الصفحة للزائر.",
+                "style": {
+                  "mb": "0"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "phenix/column",
+          "attributes": {
+            "style": {
+              "support": [
+                "enable-padding",
+                "enable-animations"
+              ],
+              "pdt": "15",
+              "pdb": "15",
+              "animation": {
+                "name": "fadeInUp"
+              }
+            }
+          },
+          "innerBlocks": [
+            {
+              "name": "phenix/icon-element",
+              "attributes": {
+                "type": "custom",
+                "style": {
+                  "icon": "https://placehold.co/960x720.webp",
+                  "support": [
+                    "enable-margin"
+                  ],
+                  "mb": "10",
+                  "dimensions": "32"
+                }
+              }
+            },
+            {
+              "name": "phenix/text",
+              "attributes": {
+                "content": "جملة أو جملتان تشرحان هذا الجزء من الصفحة للزائر.",
+                "style": {
+                  "mb": "0"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

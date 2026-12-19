@@ -38,7 +38,11 @@ Bind block text, links and images to post fields, custom fields and site data.
 
 = Data Manager =
 
-Create custom post types, taxonomies, custom fields, meta boxes, block patterns, menu locations and admin columns from one screen, and move them between sites with JSON import and export.
+Create custom post types, taxonomies, custom fields, theme parts and menu locations from one screen, move them between sites with JSON import and export, and add demo content (a Services post type, sample posts and pages) that you can remove again.
+
+= Patterns =
+
+Ready-made sections (hero, features, services, pricing, team, testimonials, FAQ, stats, contact) and full pages (home, about, services, contact), built from Phenix blocks.
 
 = Optimization =
 
@@ -76,7 +80,7 @@ When you choose a Google font on the Design System screen (font settings, with *
 
 = Do I need a special theme? =
 
-No. The blocks work with any block theme. A theme can map its own colours and fonts through `theme.json`, and the PDS Starter Theme (https://github.com/EngCode/pds-starter-free) shows a full site built with the plugin.
+No. The blocks work with any block theme. A theme can map its own colours and fonts through `theme.json`.
 
 = Does it support right-to-left languages? =
 

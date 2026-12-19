@@ -38,6 +38,9 @@ Fixed in 2.0.0-alpha.2 / 1.5.13 (PB-232): Query, Taxonomies, Users Query, Naviga
 | AJAX `pds_posts_remover` | `manage_options`; post type validated; trash unless permanent | the same |
 | `admin_post_pds_check_updates` | `update_plugins` | `pds_check_updates` |
 | Meta box save (`save_post`) | `edit_post` | one nonce per box |
+| Abilities `pds-blocks/list-*`, `get-design-tokens`, `check-markup` (`/wp-json/wp-abilities/v1/…`, MCP) | `edit_posts` | the REST API's own check: cookie nonce or application password |
+| Ability `pds-blocks/create-content` | the post type's `create_posts`; `publish_posts` for `publish` and `private` | the same |
+| Abilities `pds-blocks/create-post-type`, `create-taxonomy`, `create-field-group` | `manage_options` | the same |
 
 `pds_add_api()` takes `read_prem` for GET and `write_prem` for writes. A write permission should check both a capability and the REST nonce, as the `/options` endpoint does.
 

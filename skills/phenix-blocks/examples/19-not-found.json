@@ -1,0 +1,95 @@
+{
+  "name": "phenix/container",
+  "attributes": {
+    "metadata": {
+      "name": "404: message and button"
+    },
+    "size": "container-md",
+    "isSection": true,
+    "isFlexbox": true,
+    "flexbox": {
+      "align": "align-center-y align-center-x",
+      "stacked": "flow-columns"
+    },
+    "style": {
+      "support": [
+        "enable-padding"
+      ],
+      "pdt": "50",
+      "pdb": "50",
+      "background": {
+        "type": "color",
+        "value": "bg-offwhite-secondary"
+      },
+      "min_height_size": "h-min-75vh"
+    },
+    "align": "full"
+  },
+  "innerBlocks": [
+    {
+      "name": "phenix/group",
+      "attributes": {
+        "typography": {
+          "align": "tx-align-center"
+        },
+        "style": {
+          "width_size": "w-fluid"
+        }
+      },
+      "innerBlocks": [
+        {
+          "name": "phenix/text",
+          "attributes": {
+            "type": "headline",
+            "tagName": "h1",
+            "content": "A clear page heading",
+            "typography": {
+              "color": "color-primary",
+              "tx-uppercase": "tx-uppercase",
+              "weight": "weight-bold"
+            }
+          }
+        },
+        {
+          "name": "phenix/text",
+          "attributes": {
+            "content": "One or two sentences that explain this part of the page to the visitor.",
+            "typography": {
+              "size": "fs-16"
+            },
+            "style": {
+              "support": [
+                "enable-animations"
+              ],
+              "animation": {
+                "name": "fadeInDown"
+              }
+            }
+          }
+        },
+        {
+          "name": "phenix/button",
+          "attributes": {
+            "isLink": true,
+            "label": "Learn more",
+            "url": "#",
+            "size": "large",
+            "typography": {
+              "tx-uppercase": "tx-uppercase"
+            },
+            "style": {
+              "background": {
+                "type": "color",
+                "value": "bg-secondary"
+              },
+              "support": [
+                "enable-radius"
+              ],
+              "radius": "radius-md"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

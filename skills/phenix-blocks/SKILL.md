@@ -7,14 +7,19 @@ description: Build WordPress pages, patterns and templates with Phenix Blocks (t
 
 Phenix Blocks is a WordPress plugin. It provides a utility-first CSS framework (`phenix.css`), 23 blocks in the `phenix/` namespace and a front-end script (`window.Phenix`). Each block option is saved as an attribute, and a shared renderer turns attributes into Phenix classes. The plugin is the engine and the theme is the paint: the theme supplies colours, fonts and template files.
 
-This skill was built from about 900 pages and template parts on 23 sites the maintainer built with Phenix, and from the plugin's code. Every example here passes the block validator and renders on the front end.
+This skill was built from the plugin's code and from the maintainer's own sites: about 4,300 Phenix sections in pages, posts, templates and parts on 30 sites, grouped by structure and counted. The examples are the structures he uses most, with the text, links and media replaced by placeholders. Every example here passes the block validator and renders on the front end.
 
 Files in this skill:
 
 - `references/attributes.md`: the attribute grammar of every block. Read it before you set an attribute you haven't used.
 - `references/classes.md`: every class Phenix CSS defines, generated from the stylesheets.
 - `references/dynamic.md`: Posts Query, Taxonomies, Users Query, Card, Dynamic Values, Theme Part and Custom Code.
-- `examples/*.json`: 14 checked sections, ordered by how often the maintainer builds each one. Start from the closest one.
+- `examples/*.json`: 30 checked sections. Start from the closest one:
+  - **Page sections:** 01 split media, 03 feature grid, 04 hero image, 08 stats counters, 09 testimonials slider, 10 FAQ accordion, 15 cards grid, 17 image beside steps, 21 icon features (Arabic), 24 stats with icons, 26 hero with buttons and image, 28 heading and card grid, 30 panel and image.
+  - **Calls to action:** 05 band, 22 centred (Arabic), 23 text and button in a row, 25 service intro (Arabic), 29 two buttons (Arabic).
+  - **Dynamic:** 02 heading and posts grid, 12 taxonomies grid, 13 page head.
+  - **Site parts and templates:** 06 header, 07 footer, 11 popup form, 16 and 19 the 404 page (Arabic and English).
+  - **Content:** 14 Arabic split, 18 project details with sidebar (Arabic), 20 gallery slider (Arabic), 27 article.
 - `scripts/check.mjs`: serializes and checks block trees or markup. `scripts/build-classes.mjs` rebuilds `classes.md`.
 
 ## 1. The workflow: never hand-write saved HTML

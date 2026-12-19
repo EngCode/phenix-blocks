@@ -1,0 +1,159 @@
+{
+  "name": "phenix/container",
+  "attributes": {
+    "metadata": {
+      "name": "Call to action: two buttons (Arabic)"
+    },
+    "size": "container-xl",
+    "isSection": true,
+    "typography": {
+      "align": "tx-align-center",
+      "color": "color-white"
+    },
+    "style": {
+      "support": [
+        "enable-padding",
+        "enable-border",
+        "enable-radius"
+      ],
+      "pdt": 50,
+      "pdb": 50,
+      "border-style": "border-dashed",
+      "border-color": {
+        "type": "color"
+      },
+      "background": {
+        "type": "gradient",
+        "value": "bg-grade-secondary"
+      },
+      "pdt-lg": 70,
+      "pdb-lg": 70
+    },
+    "align": "full",
+    "className": "overflow-hidden"
+  },
+  "innerBlocks": [
+    {
+      "name": "phenix/text",
+      "attributes": {
+        "type": "headline",
+        "tagName": "h3",
+        "content": "عنوان العنصر",
+        "typography": {
+          "size-md": "display-md-h6",
+          "tx-uppercase": "tx-uppercase"
+        },
+        "style": {
+          "support": [
+            "enable-margin",
+            "enable-animations"
+          ],
+          "mb": "20",
+          "animation": {
+            "name": "fadeInUp"
+          }
+        }
+      }
+    },
+    {
+      "name": "phenix/text",
+      "attributes": {
+        "content": "جملة أو جملتان تشرحان هذا الجزء من الصفحة للزائر.",
+        "typography": {
+          "weight": "weight-medium",
+          "size": "fs-17"
+        },
+        "style": {
+          "support": [
+            "enable-margin",
+            "enable-animations"
+          ],
+          "mb": "25",
+          "animation": {
+            "name": "fadeInUp",
+            "delay": "300"
+          }
+        }
+      }
+    },
+    {
+      "name": "phenix/group",
+      "attributes": {},
+      "innerBlocks": [
+        {
+          "name": "phenix/button",
+          "attributes": {
+            "label": "اعرف المزيد",
+            "size": "large",
+            "outline": "outline",
+            "typography": {
+              "weight": "weight-medium",
+              "tx-uppercase": "tx-uppercase"
+            },
+            "style": {
+              "background": {
+                "type": "color",
+                "value": "bg-white"
+              },
+              "support": [
+                "enable-padding",
+                "enable-radius",
+                "enable-animations",
+                "enable-effects",
+                "enable-border"
+              ],
+              "radius": "radius-height",
+              "animation": {
+                "name": "fadeIn",
+                "delay": "500"
+              },
+              "border-color": {
+                "type": "color"
+              },
+              "border-top": 2,
+              "border-end": 2,
+              "border-start": 2,
+              "border-bottom": 2,
+              "width_sizemd": "w-md-225"
+            }
+          }
+        },
+        {
+          "name": "phenix/button",
+          "attributes": {
+            "label": "اعرف المزيد",
+            "size": "large",
+            "typography": {
+              "weight": "weight-medium",
+              "color": "color-white",
+              "tx-uppercase": "tx-uppercase"
+            },
+            "style": {
+              "background": {
+                "type": "color",
+                "rotate": "bg-grade-45",
+                "value": "bg-dark"
+              },
+              "support": [
+                "enable-padding",
+                "enable-radius",
+                "enable-animations",
+                "enable-effects",
+                "enable-margin"
+              ],
+              "radius": "radius-height",
+              "pds": 35,
+              "pde": 35,
+              "animation": {
+                "name": "fadeIn",
+                "delay": "500"
+              },
+              "ms": 20,
+              "width_sizemd": "w-md-225"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

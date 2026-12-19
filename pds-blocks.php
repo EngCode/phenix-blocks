@@ -70,6 +70,7 @@ require_once(PDS_BLOCKS_PATH . 'src/blocks/blocks.php');
 require_once(PDS_BLOCKS_PATH . 'inc/pds-block-bindings.php');
 require_once(PDS_BLOCKS_PATH . 'inc/pds-patterns.php');
 require_once(PDS_BLOCKS_PATH . 'inc/pds-demo.php');
+require_once(PDS_BLOCKS_PATH . 'inc/pds-abilities.php');
 //====> Other Features <====//
 require_once(PDS_BLOCKS_PATH . 'inc/import-export.php');
 

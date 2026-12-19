@@ -1,0 +1,832 @@
+{
+  "name": "phenix/container",
+  "attributes": {
+    "metadata": {
+      "name": "Cards: four groups in a row"
+    },
+    "isSection": true,
+    "style": {
+      "support": [
+        "enable-position",
+        "enable-padding"
+      ],
+      "position": "position-rv",
+      "z-index": "z-index-10",
+      "background": {
+        "type": "color"
+      },
+      "bg-repeat": "bgr-n",
+      "bg-size": "bgs-auto",
+      "bg-position": "bgp-ts"
+    },
+    "align": "full",
+    "className": "overflow-hidden"
+  },
+  "innerBlocks": [
+    {
+      "name": "phenix/row",
+      "attributes": {
+        "flexbox": {
+          "style-support": true,
+          "align": "align-center-y align-between",
+          "gpx-lg": "50",
+          "gpy": "0",
+          "gpy-fix": "gpy-fix",
+          "gpx": "0",
+          "flow": "flow-reverse"
+        },
+        "style": {
+          "support": [
+            "enable-padding",
+            "enable-animations"
+          ],
+          "animation": {
+            "group": true
+          }
+        }
+      },
+      "innerBlocks": [
+        {
+          "name": "phenix/column",
+          "attributes": {
+            "size": "12",
+            "style": {
+              "support": [
+                "enable-animations"
+              ],
+              "animation": {
+                "name": "fadeInStart"
+              },
+              "background": {
+                "type": "color",
+                "value": "bg-component-lvl-2"
+              }
+            },
+            "responsive": {
+              "size-md": "6",
+              "size-lg": "6"
+            },
+            "className": "ms-auto"
+          },
+          "innerBlocks": [
+            {
+              "name": "phenix/group",
+              "attributes": {
+                "style": {
+                  "support": [
+                    "enable-padding"
+                  ],
+                  "pds": 20,
+                  "pde": 20,
+                  "pdt": 30,
+                  "pdb": 30,
+                  "pdt-md": 50,
+                  "pdb-md": 50,
+                  "pds-md": 30,
+                  "pde-md": 30,
+                  "pds-lg": 50,
+                  "pde-lg": 50,
+                  "pdt-lg": 70,
+                  "pdb-lg": 70,
+                  "pds-xl": 70,
+                  "pde-xl": 70
+                }
+              },
+              "innerBlocks": [
+                {
+                  "name": "phenix/text",
+                  "attributes": {
+                    "content": "Section label",
+                    "typography": {
+                      "tx-uppercase": "tx-uppercase",
+                      "size": "fs-12",
+                      "size-md": "fs-md-14",
+                      "size-lg": "fs-lg-17",
+                      "weight": "weight-bold"
+                    },
+                    "style": {
+                      "support": [
+                        "enable-margin"
+                      ],
+                      "mb": 10
+                    }
+                  }
+                },
+                {
+                  "name": "phenix/text",
+                  "attributes": {
+                    "type": "headline",
+                    "content": "Section label",
+                    "typography": {
+                      "tx-uppercase": "tx-uppercase",
+                      "size-md": "h1-md",
+                      "lineheight": "lineheight-100",
+                      "weight": "weight-strong"
+                    },
+                    "style": {
+                      "support": [
+                        "enable-margin"
+                      ],
+                      "mb": 30
+                    }
+                  }
+                },
+                {
+                  "name": "phenix/group",
+                  "attributes": {},
+                  "innerBlocks": [
+                    {
+                      "name": "phenix/group",
+                      "attributes": {
+                        "isFlexbox": true,
+                        "flexbox": {
+                          "nowrap": "flow-nowrap",
+                          "align": " align-center-y"
+                        },
+                        "style": {
+                          "support": [
+                            "enable-margin",
+                            "enable-animations"
+                          ],
+                          "mb": 30
+                        }
+                      },
+                      "innerBlocks": [
+                        {
+                          "name": "phenix/button",
+                          "attributes": {
+                            "className": "square flex-shrink-off",
+                            "label": "Learn more",
+                            "style": {
+                              "background": {
+                                "type": "color",
+                                "value": "bg-primary"
+                              },
+                              "support": [
+                                "enable-radius",
+                                "enable-margin"
+                              ],
+                              "radius": "radius-height",
+                              "me": 15
+                            },
+                            "responsive": {
+                              "size": "small"
+                            }
+                          }
+                        },
+                        {
+                          "name": "phenix/group",
+                          "attributes": {
+                            "className": "mb-0"
+                          },
+                          "innerBlocks": [
+                            {
+                              "name": "phenix/text",
+                              "attributes": {
+                                "content": "One or two sentences that explain this part of the page to the visitor.",
+                                "typography": {
+                                  "size": "fs-12",
+                                  "size-md": "fs-md-14"
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "name": "phenix/group",
+                      "attributes": {
+                        "isFlexbox": true,
+                        "flexbox": {
+                          "nowrap": "flow-nowrap",
+                          "align": " align-center-y"
+                        },
+                        "style": {
+                          "support": [
+                            "enable-margin",
+                            "enable-animations"
+                          ],
+                          "mb": 30
+                        }
+                      },
+                      "innerBlocks": [
+                        {
+                          "name": "phenix/button",
+                          "attributes": {
+                            "className": "square flex-shrink-off",
+                            "label": "Learn more",
+                            "style": {
+                              "background": {
+                                "type": "color",
+                                "value": "bg-primary"
+                              },
+                              "support": [
+                                "enable-radius",
+                                "enable-margin"
+                              ],
+                              "radius": "radius-height",
+                              "me": 15
+                            },
+                            "responsive": {
+                              "size": "small"
+                            }
+                          }
+                        },
+                        {
+                          "name": "phenix/group",
+                          "attributes": {
+                            "className": "mb-0"
+                          },
+                          "innerBlocks": [
+                            {
+                              "name": "phenix/text",
+                              "attributes": {
+                                "content": "One or two sentences that explain this part of the page to the visitor.",
+                                "typography": {
+                                  "size": "fs-12",
+                                  "size-md": "fs-md-14"
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "name": "phenix/group",
+                      "attributes": {
+                        "isFlexbox": true,
+                        "flexbox": {
+                          "nowrap": "flow-nowrap",
+                          "align": " align-center-y"
+                        },
+                        "style": {
+                          "support": [
+                            "enable-margin",
+                            "enable-animations"
+                          ],
+                          "mb": 30
+                        }
+                      },
+                      "innerBlocks": [
+                        {
+                          "name": "phenix/button",
+                          "attributes": {
+                            "className": "square flex-shrink-off",
+                            "label": "Learn more",
+                            "style": {
+                              "background": {
+                                "type": "color",
+                                "value": "bg-primary"
+                              },
+                              "support": [
+                                "enable-radius",
+                                "enable-margin"
+                              ],
+                              "radius": "radius-height",
+                              "me": 15
+                            },
+                            "responsive": {
+                              "size": "small"
+                            }
+                          }
+                        },
+                        {
+                          "name": "phenix/group",
+                          "attributes": {
+                            "className": "mb-0"
+                          },
+                          "innerBlocks": [
+                            {
+                              "name": "phenix/text",
+                              "attributes": {
+                                "content": "One or two sentences that explain this part of the page to the visitor.",
+                                "typography": {
+                                  "size": "fs-12",
+                                  "size-md": "fs-md-14"
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "name": "phenix/group",
+                      "attributes": {
+                        "isFlexbox": true,
+                        "flexbox": {
+                          "nowrap": "flow-nowrap",
+                          "align": " align-center-y"
+                        },
+                        "style": {
+                          "support": [
+                            "enable-margin",
+                            "enable-animations"
+                          ],
+                          "mb": 30
+                        }
+                      },
+                      "innerBlocks": [
+                        {
+                          "name": "phenix/button",
+                          "attributes": {
+                            "className": "square flex-shrink-off",
+                            "label": "Learn more",
+                            "style": {
+                              "background": {
+                                "type": "color",
+                                "value": "bg-primary"
+                              },
+                              "support": [
+                                "enable-radius",
+                                "enable-margin"
+                              ],
+                              "radius": "radius-height",
+                              "me": 15
+                            },
+                            "responsive": {
+                              "size": "small"
+                            }
+                          }
+                        },
+                        {
+                          "name": "phenix/group",
+                          "attributes": {
+                            "className": "mb-0"
+                          },
+                          "innerBlocks": [
+                            {
+                              "name": "phenix/text",
+                              "attributes": {
+                                "content": "One or two sentences that explain this part of the page to the visitor.",
+                                "typography": {
+                                  "size": "fs-12",
+                                  "size-md": "fs-md-13"
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "name": "phenix/group",
+                      "attributes": {
+                        "isFlexbox": true,
+                        "flexbox": {
+                          "nowrap": "flow-nowrap",
+                          "align": " align-center-y"
+                        },
+                        "style": {
+                          "support": [
+                            "enable-margin",
+                            "enable-animations"
+                          ],
+                          "mb": 30
+                        }
+                      },
+                      "innerBlocks": [
+                        {
+                          "name": "phenix/button",
+                          "attributes": {
+                            "className": "square flex-shrink-off",
+                            "label": "Learn more",
+                            "style": {
+                              "background": {
+                                "type": "color",
+                                "value": "bg-primary"
+                              },
+                              "support": [
+                                "enable-radius",
+                                "enable-margin"
+                              ],
+                              "radius": "radius-height",
+                              "me": 15
+                            },
+                            "responsive": {
+                              "size": "small"
+                            }
+                          }
+                        },
+                        {
+                          "name": "phenix/group",
+                          "attributes": {
+                            "className": "mb-0"
+                          },
+                          "innerBlocks": [
+                            {
+                              "name": "phenix/text",
+                              "attributes": {
+                                "content": "One or two sentences that explain this part of the page to the visitor.",
+                                "typography": {
+                                  "size": "fs-12",
+                                  "size-md": "fs-md-13"
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "phenix/column",
+          "attributes": {
+            "size": "12",
+            "style": {
+              "support": [
+                "enable-animations"
+              ],
+              "animation": {
+                "name": "fadeInStart"
+              },
+              "background": {
+                "type": "color",
+                "value": "bg-offwhite-primary"
+              }
+            },
+            "responsive": {
+              "size-md": "6",
+              "size-lg": "6"
+            },
+            "className": "ms-auto"
+          },
+          "innerBlocks": [
+            {
+              "name": "phenix/group",
+              "attributes": {
+                "style": {
+                  "support": [
+                    "enable-padding"
+                  ],
+                  "pds": 20,
+                  "pde": 20,
+                  "pdt": 30,
+                  "pdb": 30,
+                  "pdt-md": 50,
+                  "pdb-md": 50,
+                  "pds-md": 30,
+                  "pde-md": 30,
+                  "pds-lg": 50,
+                  "pde-lg": 50,
+                  "pdt-lg": 70,
+                  "pdb-lg": 70,
+                  "pds-xl": 70,
+                  "pde-xl": 70
+                }
+              },
+              "innerBlocks": [
+                {
+                  "name": "phenix/text",
+                  "attributes": {
+                    "content": "Section label",
+                    "typography": {
+                      "tx-uppercase": "tx-uppercase",
+                      "size": "fs-12",
+                      "size-md": "fs-md-14",
+                      "size-lg": "fs-lg-17",
+                      "weight": "weight-bold"
+                    },
+                    "style": {
+                      "support": [
+                        "enable-margin"
+                      ],
+                      "mb": 10
+                    }
+                  }
+                },
+                {
+                  "name": "phenix/text",
+                  "attributes": {
+                    "type": "headline",
+                    "content": "Section label",
+                    "typography": {
+                      "tx-uppercase": "tx-uppercase",
+                      "size-md": "h1-md",
+                      "lineheight": "lineheight-100",
+                      "weight": "weight-strong"
+                    },
+                    "style": {
+                      "support": [
+                        "enable-margin"
+                      ],
+                      "mb": 30
+                    }
+                  }
+                },
+                {
+                  "name": "phenix/group",
+                  "attributes": {},
+                  "innerBlocks": [
+                    {
+                      "name": "phenix/group",
+                      "attributes": {
+                        "isFlexbox": true,
+                        "flexbox": {
+                          "nowrap": "flow-nowrap",
+                          "align": " align-center-y"
+                        },
+                        "style": {
+                          "support": [
+                            "enable-margin",
+                            "enable-animations"
+                          ],
+                          "mb": 30
+                        }
+                      },
+                      "innerBlocks": [
+                        {
+                          "name": "phenix/button",
+                          "attributes": {
+                            "className": "square flex-shrink-off",
+                            "label": "Learn more",
+                            "style": {
+                              "background": {
+                                "type": "color",
+                                "value": "bg-primary"
+                              },
+                              "support": [
+                                "enable-radius",
+                                "enable-margin"
+                              ],
+                              "radius": "radius-height",
+                              "me": 15
+                            },
+                            "responsive": {
+                              "size": "small"
+                            }
+                          }
+                        },
+                        {
+                          "name": "phenix/group",
+                          "attributes": {
+                            "className": "mb-0"
+                          },
+                          "innerBlocks": [
+                            {
+                              "name": "phenix/text",
+                              "attributes": {
+                                "content": "One or two sentences that explain this part of the page to the visitor.",
+                                "typography": {
+                                  "size": "fs-12",
+                                  "size-md": "fs-md-14"
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "name": "phenix/group",
+                      "attributes": {
+                        "isFlexbox": true,
+                        "flexbox": {
+                          "nowrap": "flow-nowrap",
+                          "align": " align-center-y"
+                        },
+                        "style": {
+                          "support": [
+                            "enable-margin",
+                            "enable-animations"
+                          ],
+                          "mb": 30
+                        }
+                      },
+                      "innerBlocks": [
+                        {
+                          "name": "phenix/button",
+                          "attributes": {
+                            "className": "square flex-shrink-off",
+                            "label": "Learn more",
+                            "style": {
+                              "background": {
+                                "type": "color",
+                                "value": "bg-primary"
+                              },
+                              "support": [
+                                "enable-radius",
+                                "enable-margin"
+                              ],
+                              "radius": "radius-height",
+                              "me": 15
+                            },
+                            "responsive": {
+                              "size": "small"
+                            }
+                          }
+                        },
+                        {
+                          "name": "phenix/group",
+                          "attributes": {
+                            "className": "mb-0"
+                          },
+                          "innerBlocks": [
+                            {
+                              "name": "phenix/text",
+                              "attributes": {
+                                "content": "One or two sentences that explain this part of the page to the visitor.",
+                                "typography": {
+                                  "size": "fs-12",
+                                  "size-md": "fs-md-14"
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "name": "phenix/group",
+                      "attributes": {
+                        "isFlexbox": true,
+                        "flexbox": {
+                          "nowrap": "flow-nowrap",
+                          "align": " align-center-y"
+                        },
+                        "style": {
+                          "support": [
+                            "enable-margin",
+                            "enable-animations"
+                          ],
+                          "mb": 30
+                        }
+                      },
+                      "innerBlocks": [
+                        {
+                          "name": "phenix/button",
+                          "attributes": {
+                            "className": "square flex-shrink-off",
+                            "label": "Learn more",
+                            "style": {
+                              "background": {
+                                "type": "color",
+                                "value": "bg-primary"
+                              },
+                              "support": [
+                                "enable-radius",
+                                "enable-margin"
+                              ],
+                              "radius": "radius-height",
+                              "me": 15
+                            },
+                            "responsive": {
+                              "size": "small"
+                            }
+                          }
+                        },
+                        {
+                          "name": "phenix/group",
+                          "attributes": {
+                            "className": "mb-0"
+                          },
+                          "innerBlocks": [
+                            {
+                              "name": "phenix/text",
+                              "attributes": {
+                                "content": "One or two sentences that explain this part of the page to the visitor.",
+                                "typography": {
+                                  "size": "fs-12",
+                                  "size-md": "fs-md-14"
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "name": "phenix/group",
+                      "attributes": {
+                        "isFlexbox": true,
+                        "flexbox": {
+                          "nowrap": "flow-nowrap",
+                          "align": " align-center-y"
+                        },
+                        "style": {
+                          "support": [
+                            "enable-margin",
+                            "enable-animations"
+                          ],
+                          "mb": 30
+                        }
+                      },
+                      "innerBlocks": [
+                        {
+                          "name": "phenix/button",
+                          "attributes": {
+                            "className": "square flex-shrink-off",
+                            "label": "Learn more",
+                            "style": {
+                              "background": {
+                                "type": "color",
+                                "value": "bg-primary"
+                              },
+                              "support": [
+                                "enable-radius",
+                                "enable-margin"
+                              ],
+                              "radius": "radius-height",
+                              "me": 15
+                            },
+                            "responsive": {
+                              "size": "small"
+                            }
+                          }
+                        },
+                        {
+                          "name": "phenix/group",
+                          "attributes": {
+                            "className": "mb-0"
+                          },
+                          "innerBlocks": [
+                            {
+                              "name": "phenix/text",
+                              "attributes": {
+                                "content": "One or two sentences that explain this part of the page to the visitor.",
+                                "typography": {
+                                  "size": "fs-12",
+                                  "size-md": "fs-md-13"
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "name": "phenix/group",
+                      "attributes": {
+                        "isFlexbox": true,
+                        "flexbox": {
+                          "nowrap": "flow-nowrap",
+                          "align": " align-center-y"
+                        },
+                        "style": {
+                          "support": [
+                            "enable-margin",
+                            "enable-animations"
+                          ],
+                          "mb": 30
+                        }
+                      },
+                      "innerBlocks": [
+                        {
+                          "name": "phenix/button",
+                          "attributes": {
+                            "className": "square flex-shrink-off",
+                            "label": "Learn more",
+                            "style": {
+                              "background": {
+                                "type": "color",
+                                "value": "bg-primary"
+                              },
+                              "support": [
+                                "enable-radius",
+                                "enable-margin"
+                              ],
+                              "radius": "radius-height",
+                              "me": 15
+                            },
+                            "responsive": {
+                              "size": "small"
+                            }
+                          }
+                        },
+                        {
+                          "name": "phenix/group",
+                          "attributes": {
+                            "className": "mb-0"
+                          },
+                          "innerBlocks": [
+                            {
+                              "name": "phenix/text",
+                              "attributes": {
+                                "content": "One or two sentences that explain this part of the page to the visitor.",
+                                "typography": {
+                                  "size": "fs-12",
+                                  "size-md": "fs-md-13"
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,449 @@
+{
+  "name": "phenix/container",
+  "attributes": {
+    "metadata": {
+      "name": "Stats: icons and numbers"
+    },
+    "size": "container-xl",
+    "isSection": true,
+    "style": {
+      "support": [
+        "enable-padding"
+      ],
+      "pdt": "50",
+      "pdb": "50",
+      "pdt-lg": "70",
+      "pdb-lg": "70",
+      "background": {
+        "type": "color",
+        "value": "bg-offwhite-primary"
+      }
+    },
+    "align": "full"
+  },
+  "innerBlocks": [
+    {
+      "name": "phenix/group",
+      "attributes": {
+        "isFlexbox": true,
+        "flexbox": {
+          "align": "align-center-x"
+        },
+        "style": {
+          "support": [
+            "enable-margin",
+            "enable-padding"
+          ],
+          "mb": "30",
+          "max_size": "w-max-1920"
+        }
+      },
+      "innerBlocks": [
+        {
+          "name": "phenix/text",
+          "attributes": {
+            "type": "headline",
+            "tagName": "h2",
+            "content": "A section heading in a few words",
+            "typography": {
+              "align": "tx-align-center",
+              "color": "color-primary",
+              "size-lg": "display-lg-h5",
+              "tx-capitalize": "tx-capitalize"
+            },
+            "style": {
+              "support": [
+                "enable-margin"
+              ],
+              "mb": "20"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "phenix/row",
+      "attributes": {
+        "flexbox": {
+          "gpy": "30",
+          "equals": "on",
+          "cols": "1",
+          "cols-md": "3",
+          "cols-lg": "5"
+        }
+      },
+      "innerBlocks": [
+        {
+          "name": "phenix/column",
+          "attributes": {
+            "isFlexbox": true,
+            "flexbox": {
+              "align": " align-center-y",
+              "align-md-md": " align-md-start-x"
+            },
+            "typography": {
+              "align-md": "tx-align-md-start"
+            }
+          },
+          "innerBlocks": [
+            {
+              "name": "phenix/icon-element",
+              "attributes": {
+                "type": "custom",
+                "style": {
+                  "dimensions": "80",
+                  "icon": "https://placehold.co/960x720.webp"
+                },
+                "className": "col-auto"
+              }
+            },
+            {
+              "name": "phenix/group",
+              "attributes": {
+                "style": {
+                  "support": [
+                    "enable-padding"
+                  ],
+                  "pds": 15
+                },
+                "className": "col"
+              },
+              "innerBlocks": [
+                {
+                  "name": "phenix/text",
+                  "attributes": {
+                    "type": "headline",
+                    "tagName": "h3",
+                    "content": "Item title",
+                    "typography": {
+                      "size": "display-h5",
+                      "lineheight": "lineheight-100"
+                    },
+                    "style": {
+                      "support": [
+                        "enable-margin"
+                      ],
+                      "mb": "5"
+                    }
+                  }
+                },
+                {
+                  "name": "phenix/text",
+                  "attributes": {
+                    "content": "Section label",
+                    "typography": {
+                      "size": "fs-14",
+                      "tx-capitalize": "tx-capitalize"
+                    },
+                    "style": {
+                      "support": [
+                        "enable-margin"
+                      ],
+                      "mb": "5"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "phenix/column",
+          "attributes": {
+            "isFlexbox": true,
+            "flexbox": {
+              "align": " align-center-y",
+              "align-md-md": " align-md-start-x"
+            },
+            "typography": {
+              "align-md": "tx-align-md-start"
+            }
+          },
+          "innerBlocks": [
+            {
+              "name": "phenix/icon-element",
+              "attributes": {
+                "type": "custom",
+                "style": {
+                  "dimensions": "80",
+                  "icon": "https://placehold.co/960x720.webp"
+                },
+                "className": "col-auto"
+              }
+            },
+            {
+              "name": "phenix/group",
+              "attributes": {
+                "style": {
+                  "support": [
+                    "enable-padding"
+                  ],
+                  "pds": 15
+                },
+                "className": "col"
+              },
+              "innerBlocks": [
+                {
+                  "name": "phenix/text",
+                  "attributes": {
+                    "type": "headline",
+                    "tagName": "h3",
+                    "content": "Item title",
+                    "typography": {
+                      "size": "display-h5",
+                      "lineheight": "lineheight-100"
+                    },
+                    "style": {
+                      "support": [
+                        "enable-margin"
+                      ],
+                      "mb": "5"
+                    }
+                  }
+                },
+                {
+                  "name": "phenix/text",
+                  "attributes": {
+                    "content": "Section label",
+                    "typography": {
+                      "size": "fs-14",
+                      "tx-capitalize": "tx-capitalize"
+                    },
+                    "style": {
+                      "support": [
+                        "enable-margin"
+                      ],
+                      "mb": "5"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "phenix/column",
+          "attributes": {
+            "isFlexbox": true,
+            "flexbox": {
+              "align": " align-center-y",
+              "align-md-md": " align-md-start-x"
+            },
+            "typography": {
+              "align-md": "tx-align-md-start"
+            }
+          },
+          "innerBlocks": [
+            {
+              "name": "phenix/icon-element",
+              "attributes": {
+                "type": "custom",
+                "style": {
+                  "dimensions": "80",
+                  "icon": "https://placehold.co/960x720.webp"
+                },
+                "className": "col-auto"
+              }
+            },
+            {
+              "name": "phenix/group",
+              "attributes": {
+                "style": {
+                  "support": [
+                    "enable-padding"
+                  ],
+                  "pds": 15
+                },
+                "className": "col"
+              },
+              "innerBlocks": [
+                {
+                  "name": "phenix/text",
+                  "attributes": {
+                    "type": "headline",
+                    "tagName": "h3",
+                    "content": "Item title",
+                    "typography": {
+                      "size": "display-h5",
+                      "lineheight": "lineheight-100"
+                    },
+                    "style": {
+                      "support": [
+                        "enable-margin"
+                      ],
+                      "mb": "5"
+                    }
+                  }
+                },
+                {
+                  "name": "phenix/text",
+                  "attributes": {
+                    "content": "Section label",
+                    "typography": {
+                      "size": "fs-14",
+                      "tx-capitalize": "tx-capitalize"
+                    },
+                    "style": {
+                      "support": [
+                        "enable-margin"
+                      ],
+                      "mb": "5"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "phenix/column",
+          "attributes": {
+            "isFlexbox": true,
+            "flexbox": {
+              "align": " align-center-y",
+              "align-md-md": " align-md-start-x"
+            },
+            "typography": {
+              "align-md": "tx-align-md-start"
+            }
+          },
+          "innerBlocks": [
+            {
+              "name": "phenix/icon-element",
+              "attributes": {
+                "type": "custom",
+                "style": {
+                  "dimensions": "80",
+                  "icon": "https://placehold.co/960x720.webp"
+                },
+                "className": "col-auto"
+              }
+            },
+            {
+              "name": "phenix/group",
+              "attributes": {
+                "style": {
+                  "support": [
+                    "enable-padding"
+                  ],
+                  "pds": 15
+                },
+                "className": "col"
+              },
+              "innerBlocks": [
+                {
+                  "name": "phenix/text",
+                  "attributes": {
+                    "type": "headline",
+                    "tagName": "h3",
+                    "content": "Item title",
+                    "typography": {
+                      "size": "display-h5",
+                      "lineheight": "lineheight-100"
+                    },
+                    "style": {
+                      "support": [
+                        "enable-margin"
+                      ],
+                      "mb": "5"
+                    }
+                  }
+                },
+                {
+                  "name": "phenix/text",
+                  "attributes": {
+                    "content": "Section label",
+                    "typography": {
+                      "size": "fs-14",
+                      "tx-capitalize": "tx-capitalize"
+                    },
+                    "style": {
+                      "support": [
+                        "enable-margin"
+                      ],
+                      "mb": "5"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "phenix/column",
+          "attributes": {
+            "isFlexbox": true,
+            "flexbox": {
+              "align": " align-center-y",
+              "align-md-md": " align-md-start-x"
+            },
+            "typography": {
+              "align-md": "tx-align-md-start"
+            }
+          },
+          "innerBlocks": [
+            {
+              "name": "phenix/icon-element",
+              "attributes": {
+                "type": "custom",
+                "style": {
+                  "dimensions": "80",
+                  "icon": "https://placehold.co/960x720.webp"
+                },
+                "className": "col-auto"
+              }
+            },
+            {
+              "name": "phenix/group",
+              "attributes": {
+                "style": {
+                  "support": [
+                    "enable-padding"
+                  ],
+                  "pds": 15
+                },
+                "className": "col"
+              },
+              "innerBlocks": [
+                {
+                  "name": "phenix/text",
+                  "attributes": {
+                    "type": "headline",
+                    "tagName": "h3",
+                    "content": "Item title",
+                    "typography": {
+                      "size": "display-h5",
+                      "lineheight": "lineheight-100"
+                    },
+                    "style": {
+                      "support": [
+                        "enable-margin"
+                      ],
+                      "mb": "5"
+                    }
+                  }
+                },
+                {
+                  "name": "phenix/text",
+                  "attributes": {
+                    "content": "Section label",
+                    "typography": {
+                      "size": "fs-14",
+                      "tx-capitalize": "tx-capitalize"
+                    },
+                    "style": {
+                      "support": [
+                        "enable-margin"
+                      ],
+                      "mb": "5"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

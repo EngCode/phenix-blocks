@@ -30,6 +30,10 @@ The editor is tested automatically by the saved-block check (PB-263) and the edi
 - **Permissions.** Create temporary users (contributor, author, editor, subscriber), call the endpoint or screen as each one, then delete the users. On a multisite, use `wpmu_create_user()` and `add_user_to_blog()`.
 - **Options.** Test both a fresh value and the bundled default (delete the option and reload).
 
+## Abilities
+
+`npm run test:abilities` (`scripts/tests/abilities.mjs`) runs every Phenix ability through `/wp-json/wp-abilities/v1/abilities/pds-blocks/<name>/run` on the `npm run test:server` site: the read abilities, the markup check on a pattern page and on broken markup, Create Content (refused with errors, a draft page that opens with no invalid blocks in the editor, a pattern), the three Data Manager abilities (and a name already in use), then a visitor (401), a temporary author (reads, cannot create a page or a post type, can create a draft post) and a subscriber (403). It adds content to the test site, so run it on Playground only. CI runs it in the **WordPress checks (Playground)** job.
+
 ## Site checks in WordPress
 
 `npm run test:site` runs against the same `npm run test:server` site (WordPress Playground on SQLite, `WP_DEBUG` on, blueprint `tests/blueprint.json`). CI runs it after the saved-block check, in the **WordPress checks (Playground)** job. Script: `scripts/tests/site-checks.mjs`.

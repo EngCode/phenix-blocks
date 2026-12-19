@@ -19,6 +19,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Container is full width in the editor** (owner, 2026-12-19): a Container without the `alignfull` class (saved without the alignment, or in a locked template) was capped at the theme's content width by the editor's constrained layout. The editor canvas now lets it span the canvas as on the front end; a Container with a size keeps that size.
 - **Default icons showed empty boxes** (owner, 2026-12-18): the far (regular) defaults are not in the free Font Awesome regular set, so they are fas now: Icon Element (`fas fa-icons`; Icon Elements saved with `far fa-icons` still validate through a deprecation), Button icon, Dynamic Menu arrow, items and toggle icons, Breadcrumb home icon, Post Parts date and author icons, the lightbox close button and the bundled default content.
 
+## [1.8.7] — 2026-12-19
+
+### Fixed
+- **Old Phenix sites (1.3–1.5.6) crashed with a fatal error**: they read `default-options.json` from jsDelivr `@latest` and write `pds_core->pds_core_woo`, and the `pds_core` key was removed in 1.7.0. The file has `"pds_core": {}` again; the plugin ignores it. Old sites recover on their own once jsDelivr serves this release.
+
 ## [1.8.6] — 2026-12-18
 
 ### Fixed

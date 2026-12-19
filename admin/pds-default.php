@@ -26,6 +26,9 @@
             //====> Define Options Data <====//
             $default_options = (array) json_decode((string) file_get_contents($json_file));
 
+            //====> Compatibility Keys for Old Installs (not options): 1.3–1.5.x read this JSON from jsDelivr @latest and set pds_core->pds_core_woo, a fatal error without the key <====//
+            unset($default_options['pds_core']);
+
             return $default_options;
         }
     endif;

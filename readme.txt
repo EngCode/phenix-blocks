@@ -4,7 +4,7 @@ Tags: blocks, design system, rtl, custom post types, utility classes
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.8.6
+Stable tag: 1.8.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -103,6 +103,9 @@ In the support forum here, or on GitHub: https://github.com/EngCode/phenix-block
 
 == Changelog ==
 
+= 1.8.7 =
+* Fixes a fatal error on sites running Phenix 1.3 to 1.5.6, which read the default options from the CDN.
+
 = 1.8.6 =
 * Post Exporter: All Post Types exports every public post type.
 * Posts Import keeps the custom fields of exported posts.
@@ -116,6 +119,9 @@ In the support forum here, or on GitHub: https://github.com/EngCode/phenix-block
 * Full changelog: https://github.com/EngCode/phenix-blocks/blob/v1.x/changelog.md
 
 == Upgrade Notice ==
+
+= 1.8.7 =
+Fixes a fatal error on sites running old Phenix versions (1.3 to 1.5.6).
 
 = 1.8.6 =
 Security: the product quick view no longer renders drafts or private posts. Import/export fixes.

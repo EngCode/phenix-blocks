@@ -34,7 +34,7 @@ The editor is tested automatically by the saved-block check (PB-263) and the edi
 
 `npm run test:site` runs against the same `npm run test:server` site (WordPress Playground on SQLite, `WP_DEBUG` on, blueprint `tests/blueprint.json`). CI runs it after the saved-block check, in the **WordPress checks (Playground)** job. Script: `scripts/tests/site-checks.mjs`.
 
-- **Activation and options.** `GET /pds-blocks/v2/options` as the administrator returns the bundled defaults (`assets/json/default-options.json`) and never `pds_gfonts_api_key`; a visitor gets 401.
+- **Activation and options.** `GET /pds-blocks/v2/options` as the administrator returns the bundled defaults (`assets/json/pds-defaults.json`) and never `pds_gfonts_api_key`; a visitor gets 401.
 - **Rendering.** Each fixture is published as a page and opened as a visitor: it must answer 200, print no PHP error, warning, notice or deprecation, and leave no `<!-- wp:phenix/` comment unrendered. This covers the dynamic blocks (query, taxonomies, navigation, logo, page head, theme part, custom code) through their PHP render callbacks.
 - **Spacing collector.** A group with `pdt: 12`, `pdt-md: 20` and `mb: 7` must get CSS for all three in `<style class="pds-custom-spacing">`, the responsive scale value included (PB-256).
 

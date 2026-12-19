@@ -131,7 +131,7 @@ Every named PHP function and class method of the plugin, read from the source by
 
 | Function | Description |
 |---|---|
-| `pds_get_default_options($json_file = NULL)` | The bundled default options (assets/json/default-options.json), read once per request |
+| `pds_get_default_options($json_file = NULL)` | The bundled default options (assets/json/pds-defaults.json), read from the plugin folder once per request |
 | `pds_remove_remote_defaults_cache()` | Remove the Cached Remote Defaults (v1.x) |
 | `pds_blocks_default_values($force = false)` | Adds the bundled default options once per plugin version (activation, install or update). |
 | `pds_default_option_fallback($default, $option, $passed_default)` | get_option() of a plugin option that isn't stored returns its bundled default (the JSON is read only then). |

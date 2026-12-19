@@ -25,8 +25,8 @@ array('pds_icon_font', 'pds-admin', true),   // name, register_setting() group, 
 ```
 
 - **Registration.** `create_pds_options()` calls `register_setting($group, $name)` for every entry on `admin_init`, but only on `options.php`, where the plugin's settings forms post. Other admin screens skip it; `get_option()` and the `/options` endpoint don't need it. An option missing from the list can't be saved by a form.
-- **Defaults.** The defaults live in `assets/json/default-options.json`. `pds_blocks_default_values()` adds them with `add_option()`, which never overwrites a stored value. It runs once per plugin version: the stored version is in `pds_defaults_version`, and activation forces a run. It also adds the `pds_loading` defaults and rescans the theme parts.
-- **Old installs read the JSON remotely.** Phenix 1.3–1.5.x download `default-options.json` from `cdn.jsdelivr.net/gh/EngCode/phenix-blocks@latest/` (the newest release tag) and run `$default_options["pds_core"]->pds_core_woo = …`, so a release without the `pds_core` key is a fatal error on those sites (1.7.0 removed it; 1.8.7 put back `"pds_core": {}`). Keep the file's shape: don't remove top-level keys, and keep `pds_core` an object. `pds_get_default_options()` drops `pds_core`, so it is never stored as an option.
+- **Defaults.** The defaults live in `assets/json/pds-defaults.json`, read from the plugin folder. `pds_blocks_default_values()` adds them with `add_option()`, which never overwrites a stored value. It runs once per plugin version: the stored version is in `pds_defaults_version`, and activation forces a run. It also adds the `pds_loading` defaults and rescans the theme parts.
+- **`default-options.json` is frozen for old installs.** Phenix 1.3–1.5.x download `assets/json/default-options.json` from `cdn.jsdelivr.net/gh/EngCode/phenix-blocks@latest/` (the newest release tag) and run `$default_options["pds_core"]->pds_core_woo = …`, so the file must keep its `pds_core` object (1.7.0 to 1.8.6 shipped it without, and those sites crashed). The plugin no longer reads it: it stays in the repository and in every release exactly as it is, and `npm run docs:check` fails if it changes (SHA-256 check). Change defaults in `pds-defaults.json` only.
 - **Missing values.** A plugin option that was never stored reads its bundled default through the `default_option_{name}` filter (`pds_default_option_fallback()`). The JSON is parsed only when that happens.
 - **Resetting an option.** Set `pds_reset` to an option name through the REST endpoint.
 
@@ -41,7 +41,7 @@ array('pds_icon_font', 'pds-admin', true),   // name, register_setting() group, 
 **Adding an option:**
 1. Add it to `get_pds_options_list()`.
 2. Add a control to the panel in `admin/panels/`; `pds_toggle_controls()` gives a switch.
-3. Add the default to `default-options.json`.
+3. Add the default to `pds-defaults.json` (never to the frozen `default-options.json`).
 4. Read it with `get_option('name')` and a strict comparison (`=== 'on'`).
 5. Run `npm run docs:ref`: the options page is generated, and `docs:check` fails until it is current.
 

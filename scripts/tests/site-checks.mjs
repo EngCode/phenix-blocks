@@ -51,7 +51,7 @@ const api = (path, options = {}) => page.evaluate(([path, options]) => wp.apiFet
 const visitor = await request.newContext({ baseURL: url });
 
 //===> 1. Activation Defaults and the Options Endpoint <===//
-const defaults = JSON.parse(readFileSync('assets/json/default-options.json', 'utf8'));
+const defaults = JSON.parse(readFileSync('assets/json/pds-defaults.json', 'utf8'));
 const options = await api('/pds-blocks/v2/options');
 if (options.error) fail(`GET /pds-blocks/v2/options as administrator: ${options.error}`);
 else {

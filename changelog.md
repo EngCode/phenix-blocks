@@ -5,6 +5,11 @@ All notable changes to Phenix Blocks will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.8.7] — 2026-12-19
+
+### Fixed
+- **Old Phenix sites (1.3–1.5.6) crashed with a fatal error**: they read `default-options.json` from jsDelivr `@latest` and write `pds_core->pds_core_woo`, and the `pds_core` key was removed in 1.7.0. The file has `"pds_core": {}` again; the plugin ignores it. Old sites recover on their own once jsDelivr serves this release.
+
 ## [1.8.6] — 2026-12-18
 
 ### Fixed

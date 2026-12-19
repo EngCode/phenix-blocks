@@ -38,6 +38,8 @@
 	.container {max-width: 1200px;}
 	.container-xl, .container-lg {max-width: 1400px;}
 	.wp-block-phenix-row > .row {margin-left: 0; margin-right: 0;}
+	/*==== Container: full width as on the front end, also without alignfull (a constrained layout caps its children at the content size) ====*/
+	.is-layout-constrained > .wp-block-phenix-container:not(.alignwide):not(.container):not(.container-xl):not(.container-lg):not(.container-md):not(.container-sm) {max-width: none;}
 	.wp-block-phenix-container > .block-editor-block-list__layout:not([class*="container"]) {/*all: inherit; */padding: 0; margin-left: auto; margin-right: auto;}
 
 	/*==== Links ====*/

@@ -1,58 +1,59 @@
 # Phenix Blocks
 
-**A design system for WordPress: one class vocabulary for the CSS, the blocks and the front-end scripts, with RTL built in.**
+**The WordPress design system that people and AI agents build sites with: one class vocabulary for the CSS, the blocks and the front-end scripts, with RTL and Arabic built in.**
 
-Phenix Blocks is the WordPress plugin of the Phenix Design System. It gives the block editor a set of layout and content blocks that all speak the same utility classes (`pd-15`, `col-md-6`, `flexbox`), a front-end runtime for menus, popups, sliders and animations, and admin tools that replace several single-purpose plugins: custom post types, taxonomies, custom fields, admin columns and import/export.
+Phenix Blocks is the WordPress plugin of the Phenix Design System. It adds 23 layout and content blocks to the block editor. Every block speaks the same utility classes (`pd-15`, `col-md-6`, `flexbox`), so a layout reads the same in the editor, on the front end and in the saved markup. It also ships a front-end runtime for menus, popups, sliders and animations, and a Data Manager for post types, taxonomies and custom fields, so a site needs fewer single-purpose plugins.
 
 The plugin is the engine, the theme is the paint. Logic, CSS and scripts live in the plugin; a theme supplies `theme.json`, template parts and colours. Switch the theme and the blocks keep working.
 
-[Documentation](https://engcode.github.io/phenix-blocks/) · [Block library](https://engcode.github.io/phenix-blocks/blocks/) · [Changelog](changelog.md) · [Releases](https://github.com/EngCode/phenix-blocks/releases)
+[Documentation](https://engcode.github.io/phenix-blocks/) · [Block library](https://engcode.github.io/phenix-blocks/blocks/) · [Agent skill](skills/phenix-blocks/SKILL.md) · [Changelog](changelog.md) · [Releases](https://github.com/EngCode/phenix-blocks/releases)
 
 ---
 
-## Who it is for
+## Why Phenix
 
-- **Site builders** who want full layouts in the block editor without writing CSS, and the same spacing, grid and colours on every page.
-- **Agencies and freelancers** who build many sites and want one system they can reuse, including right-to-left and Arabic sites.
-- **Developers** who want post types, fields, REST routes and admin pages from PHP helpers or a screen, without extra plugins.
-- **AI agents and the people who run them.** Blocks are plain markup with predictable classes, and the plugin ships a validator for block markup, so an agent can write a page and check it before saving.
+- **Learn it once.** The same classes drive the CSS framework, every block's options and the runtime. Block attributes map one to one to classes: `size-md: 6` becomes `col-md-6`, `mb: 5` becomes `mb-5`.
+- **Right to left from the start.** Every stylesheet has an RTL build that loads on RTL sites, the Somar Arabic fonts are bundled, and the plugin is translated into Arabic.
+- **Made for agents.** Pages are plain block markup with predictable classes. The repository has a public agent skill and a validator, so an agent can write a page, check that the editor accepts it, and only then save it.
+- **Built on real sites.** Phenix has run the maintainer's client and network sites for years; the agent skill's examples come from about 900 of their pages and template parts.
 
 ## What you get
 
 | Part | What it does |
 | --- | --- |
-| **Blocks** | 23 blocks for layout (Container, Grid Row, Grid Column, Group), content (Text, Button, Icon, Multimedia, Logo, List Item, Card), navigation (Dynamic Menu, Menu Item, Breadcrumb, Page Head), dynamic content (Posts Query, Users Query, Taxonomies, User Template, Theme Part, Logic Content, Custom Code) and Popup/Modal. |
-| **Block options** | Every block shares the same controls: spacing, sizes, colours, typography, borders, flexbox, grid, position, effects, animations, sliders, and per-screen values and visibility. |
+| **Blocks** | 23 blocks. Layout: Container, Grid Row, Grid Column, Group. Content: Text Element, Button, Icon Element, Multimedia, Phenix Logo, List Item, Card. Navigation: Dynamic Menu, Menu Item, Breadcrumb, Page Head. Dynamic: Posts Query, Users Query, Taxonomies, User Template, Theme Part, Logic Content, Custom Code. Interactive: Popup/Modal. |
+| **Block options** | One set of controls on every block: spacing, sizes, colours, typography, borders, flexbox, grid, position, effects, animations, sliders, and values and visibility per screen size. |
 | **Dynamic values** | Bind block text, links and images to post fields, custom fields and site data. |
-| **CSS framework** | Utility classes on a 0 to 100 spacing scale, a 12-column grid, breakpoints (`sm`, `md`, `lg`, `xl`), components and helpers, with RTL stylesheets. |
-| **Front-end runtime** | `window.Phenix`, a TypeScript library: menus, dropdowns, popups, tabs, sliders, sticky headers, counters, scroll animations, form validation and more. Extra libraries load only on pages that use them. |
-| **Data Manager** | Create post types, taxonomies, custom fields, meta boxes, block patterns, menu locations and admin columns from one screen, and move them between sites with JSON import/export. |
-| **Optimization** | Optional clean-up of head tags, scripts, styles, images and core features, a page loader, and the spacing collector that turns custom spacing values into one small stylesheet. |
-| **WooCommerce** | Theme support, product query and cart helpers, and a separate WooCommerce script. |
-| **Languages** | English and Arabic included; translation-ready (`pds-blocks` text domain). |
-
-## Requirements
-
-| | Version |
-| --- | --- |
-| WordPress | 7.0 or later (the code runs on 6.8 and later; 1.x releases target 6.8) |
-| PHP | 8.0 or later |
-| Node | 20 or later, only to build from source |
+| **Patterns** | Ready-made sections (hero, features, services, pricing, team, testimonials, FAQ, stats, contact) and full pages (home, about, services, contact), translated on the fly. |
+| **CSS framework** | Utility classes on a 0 to 100 spacing scale, a 12-column grid, `sm` / `md` / `lg` / `xl` breakpoints, components and helpers, with RTL stylesheets. |
+| **Front-end runtime** | `window.Phenix`, written in TypeScript: menus, dropdowns, popups, tabs, collapse, sliders, sticky elements, counters, scroll animations, form validation and more. Extra libraries load only on pages that use them. |
+| **Data Manager** | Post types, taxonomies, custom fields, theme parts and menu locations from one admin screen, JSON import and export between sites, and one-click demo content you can remove again. |
+| **Optimization** | Optional clean-up of head tags, scripts, styles, images and core features, a page loader, and a spacing collector that turns custom spacing values into one small stylesheet. |
+| **WooCommerce** | Theme support, product query and cart helpers, and a separate WooCommerce script, loaded only when WooCommerce is active. |
+| **Languages** | English and Arabic; translation-ready (`pds-blocks` text domain). |
 
 ## Install
 
 1. Download the latest zip from [Releases](https://github.com/EngCode/phenix-blocks/releases). Built CSS and JavaScript are included.
-2. In WordPress, go to **Plugins → Add New → Upload Plugin**, choose the zip and activate it.
-3. Open **Design System** in the admin menu to pick fonts, icons and the features you need.
-4. Optional: install the [PDS Starter Theme](https://github.com/EngCode/pds-starter-free) for ready-made templates and parts.
+2. In WordPress, go to **Plugins → Add New Plugin → Upload Plugin**, choose the zip and activate it.
+3. Open **Design System** in the admin menu to choose fonts, icons and the features you need.
+4. Add Phenix blocks from the inserter (they are grouped under "Phenix"), or start from a pattern or from **Data Manager → Import/Export → Demo Content**.
 
 Updates arrive in **Dashboard → Updates** like any other plugin.
 
-Next steps: [Getting started](https://engcode.github.io/phenix-blocks/getting-started/) · [Theme customizing](https://engcode.github.io/phenix-blocks/getting-started/theme-customizing) · [Data Manager](https://engcode.github.io/phenix-blocks/editor/data-manager/)
+Next: [Getting started](https://engcode.github.io/phenix-blocks/getting-started/) · [Theme customizing](https://engcode.github.io/phenix-blocks/getting-started/theme-customizing) · [Data Manager](https://engcode.github.io/phenix-blocks/editor/data-manager/)
+
+### Requirements
+
+| | Releases (1.8.x) | `v2.0.0-alpha` branch |
+| --- | --- | --- |
+| WordPress | 6.8 or later | 7.0 or later |
+| PHP | 8.0 or later | 8.0 or later |
+| Node (only to build from source) | 20 or later | 20 or later |
 
 ## A first look at the markup
 
-A section built with Phenix blocks is ordinary block markup with utility classes, which makes it easy to read, reuse and generate:
+A section built with Phenix blocks is ordinary block markup with utility classes, easy to read, reuse and generate:
 
 ```html
 <!-- wp:phenix/column {"size":"12","responsive":{"size-md":"6","size-lg":"6"}} -->
@@ -64,7 +65,21 @@ A section built with Phenix blocks is ordinary block markup with utility classes
 <!-- /wp:phenix/column -->
 ```
 
-Block attributes map one-to-one to classes: `size-md: 6` becomes `col-md-6`, `mb: 5` becomes `mb-5`. The [Block library](https://engcode.github.io/phenix-blocks/blocks/) documents each block's attributes and output.
+The [Block library](https://engcode.github.io/phenix-blocks/blocks/) documents each block's attributes and output.
+
+## Build with an AI agent
+
+The [`phenix-blocks` skill](skills/phenix-blocks/SKILL.md) teaches an agent (Claude Code, or any agent that reads skills) how to build with Phenix: the attribute grammar of every block, every class the stylesheets define, the dynamic blocks, and 14 checked sections, from a hero to an Arabic split layout.
+
+The agent writes a page as a block tree in JSON, and the skill's checker turns it into markup with the blocks' real `save()`, then reports invalid blocks, unknown attributes, classes no stylesheet defines and missing icons:
+
+```bash
+npm install
+npm run test:server        # WordPress Playground with the plugin, port 9400
+node skills/phenix-blocks/scripts/check.mjs my-page.json --out build/
+```
+
+`npm run blocks:validate` and `npm run blocks:serialize` do the same for markup and block trees you pass to them.
 
 ## For developers
 
@@ -97,6 +112,7 @@ Never edit `assets/css/` or `assets/js/` by hand: change `src/` and rebuild.
 | `npm run test:blocks` | Every block fixture still validates against its saved markup |
 | `npm run blocks:validate` | Validates block markup you pass to it |
 | `npm run docs:check` | Docs and reference pages are present and current |
+| `npm run check:wporg` | Runs the official Plugin Check on the WordPress.org package |
 
 ### PHP helpers
 
@@ -117,13 +133,15 @@ Hooks, options and the full PHP and JavaScript reference are in the [Developer d
 pds-blocks/
 ├── pds-blocks.php   bootstrap: constants, text domain, includes
 ├── admin/           settings screens, Data Manager, REST options, PHP helpers
-├── inc/             assets, optimizer, spacing collector, bindings, updater, WooCommerce
+├── inc/             assets, optimizer, spacing collector, bindings, patterns, updater, WooCommerce
+├── patterns/        block patterns (generated by npm run patterns)
 ├── src/
 │   ├── blocks/      one folder per block, the editor controls and the renderer
 │   ├── scripts/     TypeScript runtime (window.Phenix)
 │   ├── sass/        CSS framework
 │   └── animations/  animation CSS
 ├── assets/          built files, fonts, icons, libraries, JSON data
+├── skills/          the public phenix-blocks agent skill
 ├── languages/       translations
 ├── docs/            documentation site (VitePress)
 └── wiki/            how the code works, for contributors
@@ -139,11 +157,12 @@ Every change follows the security rules: escape all output, check a nonce on eve
 
 ## Versions
 
-- **2.0.0-alpha** (branch `v2.0.0-alpha`) is the current line and targets WordPress 7.0.
-- **1.x** (branch `v1.x`) gets every fix and the v2 work that runs on WordPress 6.8. Sites on 1.3 to 1.5.8 have no updater and need one manual install of 1.7.0 or later.
+- **1.x** (branch `v1.x`) is the released line: every fix and feature ships there as 1.8.x and 1.9.x, on WordPress 6.8 and later.
+- **2.0.0-alpha** (branch `v2.0.0-alpha`, kept equal to `main`) is where the work happens first; it targets WordPress 7.0.
+- Sites on 1.3 to 1.5.8 have no updater and need one manual install of 1.7.0 or later.
 
 ## License
 
-GPL-2.0-or-later. The `LICENSE` file still carries older Phenix Themes terms and is being replaced with the GPL text.
+GPL-2.0-or-later. See [LICENSE](LICENSE). Bundled libraries and fonts keep their own GPL-compatible licences, listed in [readme.txt](readme.txt).
 
 Made by [Abdullah Ramadan](https://phenixthemes.com).

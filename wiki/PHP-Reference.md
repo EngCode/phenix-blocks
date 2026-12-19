@@ -325,7 +325,7 @@ Every named PHP function and class method of the plugin, read from the source by
 | `pds_blocks_register_editor_helpers()` | Register the shared editor scripts pds-helpers.js and pds-data-list.js |
 | `pds_blocks_add_editor_deps($block_type)` | Make a block editor script depend on the shared helper scripts |
 | `pds_blocks_register()` | Register every block from its built block.json, using the metadata manifest |
-| `pds_blocks_front_alignfull($block_content, $block)` | Phenix blocks use the alignfull class in the editor only (their containers make full-width sections on their own). |
+| `pds_blocks_front_alignfull($block_content, $block)` | The Container block uses the alignfull class in the editor only (it makes full-width sections on its own). |
 | `phenix_blocks()` | Enqueue the shared editor helper scripts in the block editor |
 | `pds_media_attachment_id($src)` | Find the attachment for an uploads URL (handles -WxH and -scaled copies) |
 | `pds_media_element_image_class($block_content)` | Add the wp-image-{id} class core needs; wp_filter_content_tags() does the rest |

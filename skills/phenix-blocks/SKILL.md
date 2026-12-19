@@ -21,6 +21,7 @@ Files in this skill:
   - **Site parts and templates:** 06 header, 07 footer, 11 popup form, 16 and 19 the 404 page (Arabic and English).
   - **Content:** 14 Arabic split, 18 project details with sidebar (Arabic), 20 gallery slider (Arabic), 27 article.
 - `scripts/check.mjs`: serializes and checks block trees or markup. `scripts/build-classes.mjs` rebuilds `classes.md`.
+- Sections 9 and 10: building a whole site through the Phenix abilities (MCP), and the design rules to check it against.
 
 ## 1. The workflow: never hand-write saved HTML
 
@@ -182,3 +183,31 @@ These came up while building and checking this skill. `check.mjs` catches the fi
 9. **Hard-coded colours, left/right classes and px values** where a token, a start/end class or the spacing scale exists.
 10. **A Posts Query without a Card.** Since 2.0 the query renders its inner blocks: Row > Card > (Column > …). A query with no inner blocks falls back to the old PHP render.
 11. **Gaps on a Group.** `flexbox.gpx` / `gpy` on a Group leave its buttons touching: those classes space Row columns only. Put `me` / `mb` margins on the children.
+
+## 9. Building a whole site with the Phenix abilities
+
+On a site with Phenix Blocks 1.9.0 or later and WordPress 6.9 or later, the plugin registers abilities in the `pds-blocks/` namespace. The MCP Adapter plugin lists them as MCP tools, and WP-CLI runs them with `wp_get_ability('pds-blocks/…')->execute([...])` after `wp_set_current_user()`. A site is finished when a visitor sees only the business: its pages, its menu, its logo, its home page at the site address. Work in this order:
+
+1. **Read the site.** `get-site` gives the title, the front page, the permalinks, the menu locations and the Navigation blocks in the theme's header and footer (with the menu each one shows). `list-templates` gives the theme's templates and what each one prints: a page whose template has `prints_title: true` already shows the page title and breadcrumb, so don't start that page with a title section. `get-design-tokens`, `list-patterns` and `list-data` give the rest.
+2. **Plan** the pages and the sections of each (see section 10) before writing anything.
+3. **Images.** `upload-media` adds photos from a URL; use the returned `url` in Media Element and background attributes, and the `id` for the logo and featured images. Pattern placeholder illustrations are for the editor, not for a finished site.
+4. **Pages.** Take each pattern's markup (`list-patterns` with a name), replace the texts, icons and image URLs, and save with `create-content` (`check-markup` runs first; nothing is saved with errors). Change only text between tags and the matching attribute values, the same string in both places. Publish with `status: "publish"`.
+5. **Data.** Post types, taxonomies and field groups with the `create-*` abilities, then entries with `create-content` and their `fields`.
+6. **Finish the site.** `update-site-settings`: the home page as `front_page`, `permalinks: "post-name"`, the title, tagline and logo. `set-menu` with the pages, at the location the header's Navigation block shows (its `menu_id`). Then the theme's parts: read the header and footer with `list-templates` (`name`), replace the demo logo, links, buttons and text with the business's own, and save with `update-template`.
+7. **Fix, don't duplicate.** `list-content` finds a page and its markup; `update-content` changes it in place; `trash-content` removes what isn't needed.
+8. **Check** every page in the editor (no invalid blocks) and on the front end at phone and desktop widths, scrolling before a full-page screenshot. Compare the screenshots with section 10.
+
+## 10. Design judgement
+
+Valid markup is not a good page. These rules come from reviewing agent-built sites:
+
+- **One main action.** Decide what a visitor should do (book, call, buy, ask for a quote). The hero's first button, every call to action and the header button lead to it.
+- **Section order on a home page:** hero, then why choose us (benefits), the offer (services or products), proof (numbers, testimonials), then a call to action. Five to seven sections. Inner pages are shorter, two to four sections, and start under the theme's page title.
+- **Use a section once.** Don't repeat the same numbers or the same cards on two pages; each page says something the others don't. The call to action band is the only section that repeats.
+- **Alternate surfaces.** Neighbouring sections need different backgrounds (white, an off-white tint, then a colour band) so they read as separate. Never put two colour bands next to each other.
+- **Match icons to their words.** After changing texts, read each card's icon with its title: a child-friendly card gets a child icon, not a tooth. Keep one icon style (all `fas`) in a section.
+- **Even cards.** Cards in a row get texts of similar length (a title of two to four words, one or two sentences) so their heights match.
+- **Counters count whole numbers.** A `px-counter` Text animates the digits, keeping a suffix (`3000+`, `97%`, `24h`). Decimals, slashes and spaces break it (`4.9/5` shows wrong).
+- **Real content only.** No placeholder images, sample links ("Download", "Starter Theme"), lorem text or another language's demo text left in the header, footer or pages. Contact details are the business's own.
+- **Headlines short.** Up to eight words for a heading, one or two sentences under it. Buttons say the action ("Book a visit"), not "Learn more" everywhere.
+- **Contrast.** White text on colour bands and dark images; grey text only on white or light surfaces.

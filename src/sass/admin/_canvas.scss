@@ -444,7 +444,8 @@ $pds-card-items: '> .wp-block-phenix-card > * > :not(style, svg)';
 	outline: 1px dashed var(--primary-color);
 	outline-offset: -1px;
 	/*==== Label: the data-pds-label text, at the top end ====*/
-	&::after {
+	/*==== A block wrapper uses ::before: the editor draws its hover and selection box with ::after (inset 0) ====*/
+	&:not(.block-editor-block-list__block)::after, &.block-editor-block-list__block::before {
 		top: 0;
 		z-index: 5;
 		font-size: 11px;
@@ -461,12 +462,12 @@ $pds-card-items: '> .wp-block-phenix-card > * > :not(style, svg)';
 		background-color: var(--primary-color);
 	}
 	/*==== Trigger: the label at the start, the icon is at the end ====*/
-	&.pds-label-start::after {
+	&.pds-label-start:not(.block-editor-block-list__block)::after, &.pds-label-start.block-editor-block-list__block::before {
 		inset-inline-end: auto;
 		inset-inline-start: 0;
 	}
 	/*==== Item: the label at the bottom end, clear of the wrapper label ====*/
-	&.pds-label-bottom::after {
+	&.pds-label-bottom:not(.block-editor-block-list__block)::after, &.pds-label-bottom.block-editor-block-list__block::before {
 		top: auto;
 		bottom: 0;
 	}

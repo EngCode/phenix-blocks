@@ -439,24 +439,27 @@ $pds-card-items: '> .wp-block-phenix-card > * > :not(style, svg)';
 @include xlarge() {@include pds_slider_view('data-xl');}
 
 /*==== Tabs and Accordion Blocks: dashed outlines and small labels, as the class-built ones have ====*/
+/*==== Tabs and Accordion blocks: dashed outline, and a label on hover and while editing ====*/
 .editor-styles-wrapper .pds-canvas-label {
 	position: relative;
-	outline: 1px dashed var(--primary-color);
+	outline: 1px dashed color-mix(in srgb, var(--primary-color) 35%, transparent);
 	outline-offset: -1px;
-	/*==== Label: the data-pds-label text, at the top end ====*/
+	/*==== Label: the data-pds-label text, at the top end, hidden until shown below ====*/
 	/*==== A block wrapper uses ::before: the editor draws its hover and selection box with ::after (inset 0) ====*/
 	&:not(.block-editor-block-list__block)::after, &.block-editor-block-list__block::before {
 		top: 0;
+		opacity: 0;
 		z-index: 5;
-		font-size: 11px;
+		font-size: 10px;
 		line-height: 1.4;
-		padding: 3px 8px;
+		padding: 2px 6px;
 		position: absolute;
 		pointer-events: none;
 		font-weight: normal;
 		font-style: normal;
 		font-family: system-ui, sans-serif;
 		inset-inline-end: 0;
+		transition: opacity 0.15s;
 		content: attr(data-pds-label);
 		color: var(--primary-reverse);
 		background-color: var(--primary-color);
@@ -471,4 +474,13 @@ $pds-card-items: '> .wp-block-phenix-card > * > :not(style, svg)';
 		top: auto;
 		bottom: 0;
 	}
+	/*==== Shown: the block hovered or selected ====*/
+	&.block-editor-block-list__block:is(:hover, .is-selected, .has-child-selected)::before {opacity: 0.7;}
+}
+
+/*==== Shown: the parts of a block (buttons, trigger, content) while it is hovered, selected or being edited ====*/
+.editor-styles-wrapper .block-editor-block-list__block:is(:hover, .is-selected, .has-child-selected) {
+	> .pds-canvas-label:not(.block-editor-block-list__block)::after,
+	> :not(.block-editor-block-list__block) > .pds-canvas-label:not(.block-editor-block-list__block)::after {opacity: 0.7;}
+	> .pds-canvas-label, > :not(.block-editor-block-list__block) > .pds-canvas-label {outline-color: color-mix(in srgb, var(--primary-color) 60%, transparent);}
 }

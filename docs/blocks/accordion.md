@@ -45,4 +45,4 @@ title: "Accordion"
 
 This block is hidden from the inserter. Accordions are now built from ordinary blocks: insert **Accordion** (a variation of [Group](./group#tabs-and-accordion)), so the items and contents are Groups and the trigger is a Text block, each with its full options.
 
-An Accordion block saved before keeps working on the front end. To change it, select it and press **Convert to Group Blocks** in the toolbar (or use the Transform menu): the items and their content, the design (Boxed, Lined or Plain), the icon, the title tag, size and weight, Open on Hover and the grid layout move to the Group version.
+An Accordion block saved before keeps working on the front end. To change it, select it and press **Convert to Group Blocks** in the toolbar (also on its Accordion Item blocks) (or use the Transform menu): the items and their content, the design (Boxed, Lined or Plain), the icon, the title tag, size and weight, Open on Hover and the grid layout move to the Group version.

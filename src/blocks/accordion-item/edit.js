@@ -8,6 +8,7 @@ import {InspectorControls, RichText, useBlockProps, useInnerBlocksProps} from '@
 //====> Phenix Modules <====//
 import {DESIGN_KEYS, itemClasses, itemContent} from '../accordion/design';
 import OptionChips from '../px-controls/option-chips';
+import {ConvertParentButton, convertAccordion} from '../group/components';
 
 //===> The Accordion's Design, without the options that stay on the Accordion <===//
 const designOf = (setting = {}) => Object.fromEntries(Object.entries(setting).filter(([key]) => DESIGN_KEYS.includes(key)));
@@ -43,6 +44,7 @@ export default function Edit({attributes, setAttributes, clientId, context, isSe
 
     //===> Render: with Grid Layout the block is the column and the item is inside it <===//
     return (<>
+        <ConvertParentButton clientId={clientId} parentName="phenix/accordion" convert={convertAccordion} />
         <InspectorControls>
             <PanelBody className="pds-ui" title={__("Item", "pds-blocks")} initialOpen={true}>
                 <OptionChips items={[

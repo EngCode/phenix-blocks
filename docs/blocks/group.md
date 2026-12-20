@@ -82,7 +82,8 @@ Editor tools on a Group with `px-tabs`:
 - **Add Tab** (toolbar) copies the last button and the last panel (the panel's styling, with new placeholder text). **Show All Panels** shows every panel at once.
 - Selecting a button, or a block inside a panel, shows that panel in the canvas; the shown button gets an outline.
 - **Sidebar → Tabs:** **Shown First** (`data-active`) and **Hash URL** (`data-hash`, writes the panel's `#id` to the address), saved as Custom HTML Attributes.
-- Panels get a unique HTML ID (a copied panel gets a new one), the panels not shown first get the `hidden` class, and a button with no link, or a link to no panel, is linked to the panel at its position.
+- Panels get a unique HTML ID (a copied panel gets a new one), the panels not shown first get the `hidden` class, and a button with no link is linked to the panel at its position.
+- Deleting a panel deletes its button, and deleting a button deletes its panel (one Undo brings both back). A button and its panel are paired by the button's `#id` link; moving either one does not break the pair.
 
 On a Group with `px-accordion`: **Add Item** (toolbar) copies the last item (its wrapper column too), closed, with new text; **Sidebar → Accordion → Open on Hover** adds `px-accordion-hover`. An item shows its whole content while it or a block inside it is selected.
 

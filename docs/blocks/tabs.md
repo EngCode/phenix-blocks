@@ -46,7 +46,7 @@ title: "Tabs"
 
 This block is hidden from the inserter. Tabs are now built from ordinary blocks: insert **Tabs** or **Vertical Tabs** (variations of [Group](./group#tabs-and-accordion)), so the buttons are [Buttons](./button) and the panels are Groups with their full options.
 
-A Tabs block saved before keeps working on the front end. To change it, select it and press **Convert to Group Blocks** in the toolbar (or use the Transform menu): the buttons, panels and their content, the panel shown first, the hash URL and the grid layout move to the Group version.
+A Tabs block saved before keeps working on the front end. To change it, select it and press **Convert to Group Blocks** in the toolbar (also on its Tab Panel blocks) (or use the Transform menu): the buttons, panels and their content, the panel shown first, the hash URL and the grid layout move to the Group version.
 
 ## Output
 

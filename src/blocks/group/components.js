@@ -12,7 +12,7 @@
 
 //====> WP Modules <====//
 import {__, sprintf} from '@wordpress/i18n';
-import {useEffect, useState} from '@wordpress/element';
+import {useEffect, useRef, useState} from '@wordpress/element';
 import {cloneBlock, createBlock, registerBlockVariation} from '@wordpress/blocks';
 import {useDispatch, useSelect} from '@wordpress/data';
 import {PanelBody, ToolbarGroup, ToolbarButton} from '@wordpress/components';
@@ -166,7 +166,30 @@ export function TabsHelper({attributes, setAttributes, clientId}) {
         };
     }, [clientId]);
 
-    const {insertBlock, updateBlockAttributes, __unstableMarkNextChangeAsNotPersistent} = useDispatch('core/block-editor');
+    const {insertBlock, removeBlocks, updateBlockAttributes, __unstableMarkNextChangeAsNotPersistent} = useDispatch('core/block-editor');
+
+    //===> Delete in Pairs: a deleted panel takes its button with it, and a deleted button its panel.
+    // Pairs are a button and the panel its #id links to; a block moved elsewhere in the page is not deleted, so its pair stays <===//
+    const pairs = useRef(null);
+    useEffect(() => {
+        const store = wp.data.select('core/block-editor'),
+              buttonIds = new Set(buttons.map(button => button.clientId)),
+              panelIds = new Set(panels.map(panel => panel.clientId)),
+              orphans = [];
+        (pairs.current || []).forEach(([button, panel]) => {
+            if (!buttonIds.has(button) && !store.getBlock(button) && panelIds.has(panel)) orphans.push(panel);
+            if (!panelIds.has(panel) && !store.getBlock(panel) && buttonIds.has(button)) orphans.push(button);
+        });
+        pairs.current = buttons.map(button => {
+            const id = `${button.attributes.url || ''}`.replace(/^#/, ''),
+                  panel = id ? panels.find(item => item.attributes.id === id) : null;
+            return panel ? [button.clientId, panel.clientId] : null;
+        }).filter(pair => pair && !orphans.includes(pair[0]) && !orphans.includes(pair[1]));
+        if (orphans.length) {
+            __unstableMarkNextChangeAsNotPersistent?.();
+            removeBlocks(orphans, false);
+        }
+    }, [buttons.map(button => button.clientId).join(), panels.map(panel => panel.clientId).join(), JSON.stringify(buttons.map(button => button.attributes.url)), JSON.stringify(panels.map(panel => panel.attributes.id))]);
 
     //===> Options: the panel shown first and the hash URL, saved as data-active / data-hash <===//
     const active = Math.min(parseInt(htmlAttribute(attributes, 'data-active')) || 0, Math.max(panels.length - 1, 0));
@@ -199,8 +222,9 @@ export function TabsHelper({attributes, setAttributes, clientId}) {
             }
         });
         buttons.forEach((button, index) => {
+            //===> Only a button with no link: one linked to a deleted panel is removed with it (above) <===//
             const target = `${button.attributes.url || ''}`.replace(/^#/, '');
-            if (!ids[index] || (button.attributes.isLink && ids.includes(target))) return;
+            if (!ids[index] || (button.attributes.isLink && !['', 'none'].includes(target))) return;
             __unstableMarkNextChangeAsNotPersistent?.();
             updateBlockAttributes(button.clientId, {isLink: true, url: `#${ids[index]}`});
         });
@@ -351,3 +375,19 @@ export const convertAccordion = (attributes, items) => {
     if (!setting.grid) return createBlock('phenix/group', {...styling(attributes), className}, itemBlocks);
     return createBlock('phenix/group', {...styling(attributes), className}, [createBlock('phenix/row', {flexbox: setting.gap ? {gpx: `${setting.gap}`.replace('gpx-', '')} : {}}, itemBlocks)]);
 };
+
+//===> Convert to Group Blocks from a child of the first blocks (Tab Panel, Accordion Item): converts its Tabs or Accordion <===//
+export function ConvertParentButton({clientId, parentName, convert}) {
+    const {replaceBlocks} = useDispatch('core/block-editor');
+    const parentId = useSelect(select => select('core/block-editor').getBlockParentsByBlockName(clientId, parentName, true)[0], [clientId]);
+    if (!parentId) return null;
+    const run = () => {
+        const store = wp.data.select('core/block-editor');
+        replaceBlocks(parentId, convert(store.getBlockAttributes(parentId), store.getBlocks(parentId)));
+    };
+    return (<BlockControls>
+        <ToolbarGroup>
+            <ToolbarButton icon="update" label={__("Convert to Group Blocks", "pds-blocks")} onClick={run} />
+        </ToolbarGroup>
+    </BlockControls>);
+}

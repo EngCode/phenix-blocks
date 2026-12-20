@@ -9,6 +9,7 @@ import Edit from './edit';
 import metadata from './block.json';
 import {DEFAULTS, styleAttributes, timerClasses, timerData, timerUnits} from './design';
 import {registerBlockType} from '@wordpress/blocks';
+import {convertTimer} from '../group/components';
 import {useBlockProps} from '@wordpress/block-editor';
 
 //===> Block Output: .px-timer with a .days/.hours/.minutes/.seconds number per unit; the Phenix script counts every second <===//
@@ -33,4 +34,6 @@ registerBlockType(metadata, {
     icon : <svg viewBox="0 0 24 24" fill="none" stroke="#000" strokeWidth="1.5"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>,
     edit : Edit,
     save,
+    //===> Convert to Group Blocks: the Countdown Timer variation of Group (owner review, 2026-12-20) <===//
+    transforms: {to: [{type: 'block', blocks: ['phenix/group'], transform: (attributes) => convertTimer(attributes)}]},
 });

@@ -30,7 +30,7 @@ import EffectsSet from '../px-controls/sets/effects';
 import BorderSet from '../px-controls/sets/border';
 import StylingPanels from '../px-controls/sets/styling-panels';
 import StylingToolbar from '../px-controls/sets/styling-toolbar';
-import {AccordionHelper, TabsHelper, hasClass} from './components';
+import {AccordionHelper, TabsHelper, TimerHelper, hasClass} from './components';
 
 //====> Edit Mode <====//
 export default function Edit({ attributes, setAttributes, clientId }) {    
@@ -71,6 +71,7 @@ export default function Edit({ attributes, setAttributes, clientId }) {
         {/*====> First: Tabs and Accordion Tools: a Group with px-tabs or px-accordion (./components.js) <====*/}
         {hasClass(attributes, 'px-tabs') ? <TabsHelper attributes={attributes} setAttributes={setAttributes} clientId={clientId} /> : null}
         {hasClass(attributes, 'px-accordion') ? <AccordionHelper attributes={attributes} setAttributes={setAttributes} clientId={clientId} /> : null}
+        {hasClass(attributes, 'px-timer') ? <TimerHelper attributes={attributes} setAttributes={setAttributes} clientId={clientId} /> : null}
 
         {/*====> Toolbar: the link only; every other option is in the sidebar (PB-386) <====*/}
         <BlockControls>

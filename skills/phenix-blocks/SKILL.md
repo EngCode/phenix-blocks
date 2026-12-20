@@ -168,7 +168,7 @@ All of these use the Phenix front-end script. Keep using it; don't add another l
 | Lightbox | a Button with `isLink`, `isLightBox: true`, `lightbox_type` (`image`, `video`, `embed`) and `url` |
 | Tabs | a `phenix/group` with `className: "px-tabs"` (optional `htmlAttributes` `data-active`, `data-hash`) holding a Group `tabs-navigation custom` (`isFlexbox: true`) of `phenix/button` blocks (`isLink: true`, `url: "#panel-id"`), and a Group `tabs-panels` of Groups `tab-panel` with `id: "panel-id"` (`hidden` in the `className` of every panel but the first). For vertical tabs put the two in `phenix/column` blocks of a `phenix/row`. The `phenix/tabs` block is replaced: don't use it |
 | Progress | `phenix/progress` with `setting.type` (`bar`, `circle`, `radial`) and `setting.value` |
-| Countdown | `phenix/timer` with `setting.date` and `setting.time`, or `setting.type: "stopwatch"` |
+| Countdown | a `phenix/group` with `className: "px-timer"`, `isFlexbox: true` and `htmlAttributes` `data-type` (`countdown` or `stopwatch`), `data-date` (`YYYY-MM-DD`), `data-time`, `data-message`, holding a Group per unit, each with a `phenix/text` number (`content: "00"`, `className` `days`, `hours`, `minutes` or `seconds`) and a label Text. The `phenix/timer` block is replaced: don't use it |
 
 ## 8. Mistakes to avoid
 

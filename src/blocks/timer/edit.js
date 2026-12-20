@@ -1,11 +1,13 @@
 //====> WP Modules <====//
 import {__} from '@wordpress/i18n';
 import {useState} from '@wordpress/element';
-import {PanelBody} from '@wordpress/components';
+import {PanelBody, ToolbarGroup, ToolbarButton} from '@wordpress/components';
+import {useDispatch} from '@wordpress/data';
 import {BlockControls, InspectorControls, useBlockProps} from '@wordpress/block-editor';
 
 //====> Phenix Modules <====//
 import {DEFAULTS, styleAttributes, timerClasses, timerUnits} from './design';
+import {convertTimer} from '../group/components';
 import PhenixInput from '../px-controls/input';
 import PhenixSelect from '../px-controls/select';
 import OptionChips from '../px-controls/option-chips';
@@ -34,7 +36,8 @@ const daysLeft = (setting) => {
 };
 
 //====> Edit Mode <====//
-export default function Edit({attributes, setAttributes}) {
+export default function Edit({attributes, setAttributes, clientId}) {
+    const {replaceBlocks} = useDispatch('core/block-editor');
     //====> Attributes Renderers <====//
     const PhenixBlocks = window.PhenixBlocks;
     const setting = {...DEFAULTS, ...attributes.setting};
@@ -53,6 +56,9 @@ export default function Edit({attributes, setAttributes}) {
     //===> Render <===//
     return (<>
         <BlockControls>
+            <ToolbarGroup>
+                <ToolbarButton icon="update" label={__("Convert to Group Blocks", "pds-blocks")} onClick={() => replaceBlocks(clientId, convertTimer(attributes))} />
+            </ToolbarGroup>
             <StylingToolbar attributes={attributes} setAttributes={setAttributes} />
         </BlockControls>
         <InspectorControls>

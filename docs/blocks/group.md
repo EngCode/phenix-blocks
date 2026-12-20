@@ -71,10 +71,11 @@ The shared option sets (Sizes, Style, Typography, Animation, Padding, Margin, Po
 
 ## Tabs and Accordion
 
-Three Group variations in the inserter build a Phenix component from ordinary blocks, so every part keeps its full options (spacing, colors, borders, typography, per screen). They save the markup the Phenix scripts read, as Groups with these classes always did.
+Four Group variations in the inserter build a Phenix component from ordinary blocks, so every part keeps its full options (spacing, colors, borders, typography, per screen). They save the markup the Phenix scripts read, as Groups with these classes always did.
 
 - **Tabs:** a Group `px-tabs` holding a Group `tabs-navigation custom` (Flexbox Layout) of [Buttons](./button) and a Group `tabs-panels` of Groups `tab-panel`. Each button links to its panel (`href="#tab-…"`, the panel's HTML ID); `data-tab` set in Custom HTML Attributes works too.
 - **Vertical Tabs:** the same, with a [Grid Row](./grid-row): the buttons in a Grid Column of 12, 3 from tablets up (stacked), the panels in a column of 12, then 9. Change the column sizes and gaps on the Grid Row and Grid Columns.
+- **Countdown Timer:** a Group `px-timer` (Flexbox Layout, centered) holding a Group per unit (Days, Hours, Minutes, Seconds), each with a number [Text](./text) (`days`, `hours`, `minutes` or `seconds` class, which `timer()` fills) and a label Text. Style each unit and both texts as you like; delete a unit you don't want.
 - **Accordion:** a Group `px-accordion` holding Groups `accordion-item`, each with a [Text](./text) trigger (`accordion-btn`, with its icon: the script swaps plus for minus and down for up) and a Group `accordion-content`. For a grid, turn on Flexbox Layout on the Accordion (Equal Columns), or put the items in Grid Columns of a Grid Row inside it.
 
 Editor tools on a Group with `px-tabs`:
@@ -85,9 +86,11 @@ Editor tools on a Group with `px-tabs`:
 - Panels get a unique HTML ID (a copied panel gets a new one), the panels not shown first get the `hidden` class, and a button with no link is linked to the panel at its position.
 - Deleting a panel deletes its button, and deleting a button deletes its panel (one Undo brings both back). A button and its panel are paired by the button's `#id` link; moving either one does not break the pair.
 
+On a Group with `px-timer`: **Sidebar → Countdown Timer:** **Type** (Countdown or Stopwatch), **Date** and **Time** (countdown) or **Stop At** (stopwatch, `hh:mm:ss`, `mm:ss` or `ss`), and **Time Up Message**, saved as `data-type`, `data-date`, `data-time` and `data-message`; buttons add back a deleted unit. A stopwatch shows only the units of its time format: delete the others. The numbers show `00` in the editor.
+
 On a Group with `px-accordion`: **Add Item** (toolbar) copies the last item (its wrapper column too), closed, with new text; **Sidebar → Accordion → Open on Hover** adds `px-accordion-hover`. An item shows its whole content while it or a block inside it is selected.
 
-In the canvas the parts have a faint dashed outline, and a small label while hovered or edited (Tabs, Tabs Buttons, the panel's `#id`, Accordion, Accordion Item, Trigger, Content). The [Tabs](./tabs) and [Accordion](./accordion) blocks of 2.0.0-alpha are replaced by these variations.
+In the canvas the parts have a faint dashed outline, and a small label while hovered or edited (Tabs, Tabs Buttons, the panel's `#id`, Accordion, Accordion Item, Trigger, Content). The [Tabs](./tabs), [Accordion](./accordion) and [Countdown Timer](./timer) blocks of 2.0.0-alpha are replaced by these variations.
 
 ## Output
 

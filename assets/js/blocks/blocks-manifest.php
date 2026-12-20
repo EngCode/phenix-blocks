@@ -2070,7 +2070,7 @@ return array(
 		'version' => '1.0.0',
 		'title' => 'Countdown Timer',
 		'category' => 'phenix-blocks',
-		'description' => 'Counts down to a date and time, or up as a stopwatch, then shows a message. Runs on the Phenix timer script.',
+		'description' => 'Replaced by the Countdown Timer variation of Group. Kept for blocks saved before; convert them to Group blocks from the toolbar.',
 		'keywords' => array(
 			'countdown',
 			'timer',
@@ -2079,6 +2079,7 @@ return array(
 			'offer'
 		),
 		'supports' => array(
+			'inserter' => false,
 			'html' => false,
 			'renaming' => true,
 			'__experimentalMetadata' => true,

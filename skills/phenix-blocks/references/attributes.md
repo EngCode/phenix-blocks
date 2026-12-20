@@ -114,7 +114,6 @@ Column: `size-sm`, `size-md`, `size-lg`, `size-xl` (same values as `size`). Butt
 | `phenix/menu-item` | an item of a Custom Items menu | `label`, `url`, `icon`, `inNewTab`, `submenu` |
 | `phenix/popup` | modal | `id`, `setting` (`hash_url`: open from `#id` in the URL; `onload`; `showon`: open when the element with that ID scrolls into view; `timeout`: delay in ms), `flexbox` |
 | `phenix/progress` | progress bar, circle or radial meter | `setting` (`type`: `bar`, `circle`, `radial`; `value`: 0–100; `color`: `primary`, `secondary`, `success`, `danger`, `warning`, `info`, `dark`, `gray`; `label`: `value`, `text` or `none`; `text`; `size`: px) |
-| `phenix/timer` | countdown or stopwatch | `setting` (`type`: `countdown` or `stopwatch`; `date`: `YYYY-MM-DD`; `time`: `hh:mm` (countdown) or `hh:mm:ss` / `mm:ss` / `ss` (stopwatch); `message`; `labels`; `boxed`; `size`: `fs-30`; `weight`; `align`: `align-center-x` …) |
 | `phenix/custom-code` | HTML, CSS, JS or a shortcode (dynamic) | `type` (`html`, `css`, `javascript`, `shortcode`), `code`, `print_in` |
 | `phenix/page-head`, `phenix/breadcrumb` | page title and breadcrumb (dynamic) | `mode`; the Breadcrumb's own options are in `setting` |
 | query blocks, Card, Theme Part | dynamic data | see `dynamic.md` |

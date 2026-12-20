@@ -37,7 +37,7 @@ title: "Blocks"
 | [Text Element](./text.md) | `phenix/text` | static | Text elements for Headlines/Titles and Paragraphs or Lists. |
 | [List Item](./text-list-item.md) | `phenix/text-list-item` | static | Text &lt;li&gt; element for Lists. |
 | [Theme Part](./theme-part.md) | `phenix/theme-part` | dynamic | Pull a Dynamic Template Part From Current Theme. |
-| [Countdown Timer](./timer.md) | `phenix/timer` | static | Counts down to a date and time, or up as a stopwatch, then shows a message. Runs on the Phenix timer script. |
+| [Countdown Timer](./timer.md) | `phenix/timer` | static | Replaced by the Countdown Timer variation of Group. Kept for blocks saved before; convert them to Group blocks from the toolbar. |
 | [User Template](./user-template.md) | `phenix/user-template` | dynamic | The card of Users Query blocks saved before the Card block. Change it to a Card from the block toolbar. |
 | [Users Query](./users-query.md) | `phenix/users-query` | dynamic | Lists site users with a Grid Row and a Card inside it, repeated for each user, or a theme card template. |
 

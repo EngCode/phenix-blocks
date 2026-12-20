@@ -172,6 +172,8 @@ v2 work happens on `v2.0.0-alpha` and is pushed to `main` too. v1 fixes go to `v
   - `PB-205` video block
   - `PB-206` audio player
   - `PB-179` … `PB-196` (new blocks and options)
+  - `PB-583` Tabs, `PB-584` Accordion, `PB-180` Progress, `PB-181` Countdown Timer: blocks for the Phenix front-end components, built (e59d312e), in Testing QA
+  - `PB-561` site kits: need a detailed plan first (agent integration and design taste), owner 2026-12-20
 - **v1:** `PB-209` (optional 1.6.0).
 
 Tasks are read and updated through the Axiom Core Local API (the `axiom-core` agent skill): list the PB tasks, set a task to `in_progress` when you start, and add a note on what changed, the commits and how it was verified.

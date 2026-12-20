@@ -4,12 +4,12 @@
 > How the code works is in the internals pages in `wiki/` (published as the GitHub wiki). Read the page
 > for the part you are about to change. The detailed style guide is `info-private/SKILL.md` (private).
 
-- **Last updated:** 2026-12-18
+- **Last updated:** 2026-12-20
 - **Axiom project:** Phenix Blocks (`PB`)
 - **Branches:**
   - `v2.0.0-alpha` is the v2 line (current version 2.0.0-alpha.2).
   - `main` is kept equal to it until 2.0.0 ships.
-  - `v1.x` carries every 1.x release. 1.7.0 (2026-12-17) 1.8.0 (2026-12-18, the Data Manager release) and 1.8.1 (2026-12-18: Optimization page, Escape/swipe close, Posts Query Filter Bar) are the v2.0.0-alpha code merged into v1.x (one merge commit each, version files and changelog kept on v1.x), with Requires at least 6.8 / PHP 8.0, so 1.x sites get v2 work through the updater.
+  - `v1.x` carries every 1.x release. Since 1.7.0 each release is the v2.0.0-alpha code merged into v1.x (one merge commit, version files and changelog kept on v1.x), with Requires at least 6.8 / PHP 8.0, so 1.x sites get v2 work through the updater. Latest: 1.9.0 (2026-12-20: agent abilities, skill, agents docs, patterns, demo content). From here releases are slower: 1.9.x up to 1.9.15 if needed, then 2.0.0 (owner, 2026-12-20).
 - **Maintainer:** Abdullah Ramadan — https://phenixthemes.com
 
 ---
@@ -127,7 +127,6 @@ Finished work is in `changelog.md` and `info-private/history.md`.
 
 | Item | Notes |
 |---|---|
-| Licence | `LICENSE` is the Phenix Themes premium licence; headers say GPL. Blocks WordPress.org |
 | Old changelog heading | `[2.0.0] — 2025-06-17` sorts above 2.0.0-alpha.x; rename it to the 1.5.x version it was |
 | Unconfirmed drops | Unused options, Font Awesome 5. (Menu ID stripping stays, with a switch: owner, 2026-12-02.) See the Axiom note "v2 feature audit: open decisions and recommendations" |
 | Country flag images | Still loaded from the `pdb-assets` repo on jsDelivr |

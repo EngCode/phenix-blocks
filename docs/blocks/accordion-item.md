@@ -39,16 +39,6 @@ title: "Accordion Item"
 
 <!-- hand-written: usage notes go below this line -->
 
-## What it is for
+## Replaced
 
-One item of an [Accordion](./accordion): a title and any blocks as its content. It can only be placed inside an Accordion.
-
-## Editor options
-
-- Type the title in the canvas (bold and italic allowed).
-- **Sidebar → Item:** chip **Open on Load** (the item starts open; the others start closed).
-- The look comes from the Accordion's **Items Design**; the item copies it when the Accordion changes.
-
-## Output
-
-`.accordion-item` > `.accordion-btn` (the title in a `<span>`, the icon as the trigger's `::before`, at the end) + `.accordion-content` (`hidden` when closed). An open item has `px-collapse-active` on the trigger and the content.
+An item of the [Accordion](./accordion) block, which is replaced by the Accordion variation of [Group](./group#tabs-and-accordion) (items are Groups with a Text trigger and a content Group). It is only used inside Accordion blocks saved before, and moves to a Group item when its Accordion is converted.

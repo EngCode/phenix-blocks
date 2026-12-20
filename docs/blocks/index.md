@@ -11,7 +11,7 @@ title: "Blocks"
 
 | Block | Name | Rendering | Description |
 |---|---|---|---|
-| [Accordion](./accordion.md) | `phenix/accordion` | static | Items that open one at a time, for questions and answers. Runs on the Phenix collapse script. |
+| [Accordion](./accordion.md) | `phenix/accordion` | static | Replaced by the Accordion variation of Group. Kept for blocks saved before; convert them to Group blocks from the toolbar. |
 | [Accordion Item](./accordion-item.md) | `phenix/accordion-item` | static | One item of an Accordion: a title that opens its content. |
 | [Breadcrumb](./breadcrumb.md) | `phenix/breadcrumb` | dynamic | The links from the home page to the page being viewed. The items come from the site; the separator, the home link and the styling are set here. |
 | [Button](./button.md) | `phenix/button` | static |  |
@@ -32,7 +32,7 @@ title: "Blocks"
 | [Progress](./progress.md) | `phenix/progress` | static | A progress bar, circle or radial meter that fills when it scrolls into view. Runs on the Phenix progress script. |
 | [Posts Query](./query.md) | `phenix/query` | dynamic | Lists posts with a Grid Row and a Card inside it, repeated for each post, or a theme card template. |
 | [Tab Panel](./tab-panel.md) | `phenix/tab-panel` | static | One panel of a Tabs block. Its title is the panel's button. |
-| [Tabs](./tabs.md) | `phenix/tabs` | static | Panels shown one at a time from a row of buttons. Runs on the Phenix tabs script. |
+| [Tabs](./tabs.md) | `phenix/tabs` | static | Replaced by the Tabs and Vertical Tabs variations of Group. Kept for blocks saved before; convert them to Group blocks from the toolbar. |
 | [Taxonomies](./taxonomies.md) | `phenix/taxonomies` | dynamic | Lists the terms of a taxonomy with a Grid Row and a Card inside it, repeated for each term, or a theme card template. |
 | [Text Element](./text.md) | `phenix/text` | static | Text elements for Headlines/Titles and Paragraphs or Lists. |
 | [List Item](./text-list-item.md) | `phenix/text-list-item` | static | Text &lt;li&gt; element for Lists. |

@@ -4,10 +4,11 @@
 	"version": "1.0.0",
 	"title": "Accordion",
 	"category": "phenix-blocks",
-	"description": "Items that open one at a time, for questions and answers. Runs on the Phenix collapse script.",
+	"description": "Replaced by the Accordion variation of Group. Kept for blocks saved before; convert them to Group blocks from the toolbar.",
 	"keywords": ["faq", "collapse", "toggle", "questions"],
 	"providesContext": {"phenix/accordion": "setting"},
 	"supports": {
+		"inserter": false,
 		"html": false,
 		"renaming": true,
 		"__experimentalMetadata": true,

@@ -39,15 +39,6 @@ title: "Tab Panel"
 
 <!-- hand-written: usage notes go below this line -->
 
-## What it is for
+## Replaced
 
-One panel of a [Tabs](./tabs) block, holding any blocks. It can only be placed inside Tabs.
-
-## Editor options
-
-- **Sidebar → Tab Panel:** **Button Label** (also editable in the Tabs buttons) and **Panel ID** (the `#id` the button opens; letters, digits, `-` and `_`, starting with a letter). Tabs fills in a unique ID when it is empty or used twice.
-- The canvas shows the panel when its button is clicked or a block in it is selected.
-
-## Output
-
-`<div class="tab-panel" id="…">` with the inner blocks. Every panel except the one shown first also has `hidden`, so the page doesn't show all panels before the script runs.
+A panel of the [Tabs](./tabs) block, which is replaced by the Tabs variation of [Group](./group#tabs-and-accordion) (panels are Groups with the `tab-panel` class). It is only used inside Tabs blocks saved before, and moves to a Group panel when its Tabs block is converted.

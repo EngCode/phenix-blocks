@@ -185,57 +185,82 @@
 		position: absolute;
 	}
 
-	/*==== Tabs & Panels and Accordion ====*/
-	.tab-panel, .tabs-navigation, .px-accordion, .accordion-item, .accordion-content {
-		position: relative;
-		outline: 1px dashed var(--primary-color);
-		&:not([class*="pd"]) {padding: 15px;}
-		/*==== Label ====*/
-		&::before {
+	/*==== Tabs and Accordion built from blocks (Group variations): a faint outline, and a label while hovered or edited ====*/
+	/*==== A block wrapper's label is ::before: the editor draws its hover and selection box with ::after (inset 0) ====*/
+	.px-tabs, .tabs-navigation, .tab-panel, .px-accordion, .accordion-item, .accordion-content, .accordion-btn {
+		outline: 1px dashed color-mix(in srgb, var(--primary-color) 35%, transparent);
+		outline-offset: -1px;
+	}
+
+	.px-tabs, .tabs-navigation, .tab-panel, .px-accordion, .accordion-item, .accordion-content {
+		&.block-editor-block-list__block::before {
 			top: 0;
-			font-size: 11px;
-			padding: 5px 8px;
+			opacity: 0;
+			z-index: 5;
+			font-size: 10px;
+			line-height: 1.4;
+			padding: 2px 6px;
 			position: absolute;
+			pointer-events: none;
+			font-weight: normal;
+			font-style: normal;
+			font-family: system-ui, sans-serif;
 			#{$direction-end}: 0;
+			transition: opacity 0.15s;
 			color: var(--primary-reverse);
 			background-color: var(--primary-color);
 		}
-
-		&[class*="overlay-"]::before {max-width: fit-content; max-height: fit-content;}
+		&.block-editor-block-list__block:is(:hover, .is-selected, .has-child-selected)::before {opacity: 0.7;}
 	}
 
+	/*==== Wrappers: the label above the start corner, clear of the first part's label ====*/
+	.px-tabs, .px-accordion {
+		&.block-editor-block-list__block::before {top: auto; bottom: 100%; #{$direction-end}: auto; #{$direction-start}: 0;}
+	}
+
+	/*==== Items: the label at the bottom end ====*/
+	.accordion-item.block-editor-block-list__block::before {top: auto; bottom: 0;}
+
+	/*==== Labels (a panel's id label comes from the Tabs helper) ====*/
+	.px-tabs.block-editor-block-list__block::before {content: 'Tabs';}
+	.tabs-navigation.block-editor-block-list__block::before {content: 'Tabs Buttons';}
+	.tab-panel.block-editor-block-list__block::before {content: 'Tab Panel';}
+	.px-accordion.block-editor-block-list__block::before {content: 'Accordion';}
+	.accordion-item.block-editor-block-list__block::before {content: 'Accordion Item';}
+	.accordion-content.block-editor-block-list__block::before {content: 'Content';}
+
+	/*==== Trigger: a Text block (its icon is ::before), so the label is ::after, left out while the editor uses ::after ====*/
 	.accordion-btn {
-		position: relative;
-		outline: 1px dashed var(--secondary-color);
-		&:not([class*="pd"]) {padding: 15px;}
-		/*==== Label ====*/
-		&:not(.is-selected):not(.is-hovered)::after {
+		&::after {
 			top: 0;
-			font-size: 11px;
-			padding: 5px 8px;
+			opacity: 0;
+			z-index: 5;
+			font-size: 10px;
+			line-height: 1.4;
+			padding: 2px 6px;
+			content: 'Trigger';
 			position: absolute;
-			#{$direction-end}: 0;
+			pointer-events: none;
+			font-weight: normal;
+			font-style: normal;
+			font-family: system-ui, sans-serif;
+			#{$direction-start}: 0;
+			transition: opacity 0.15s;
 			color: var(--primary-reverse);
 			background-color: var(--primary-color);
 		}
+		&:is(.is-selected, .is-highlighted, .is-multi-selected, :focus)::after {content: none;}
 	}
-	
-	/*==== Hidden Panels ====*/
+	.block-editor-block-list__block:is(:hover, .has-child-selected) > * > .accordion-btn:not(.is-selected, .is-highlighted, .is-multi-selected, :focus)::after,
+	.block-editor-block-list__block:is(:hover, .has-child-selected) > .accordion-btn:not(.is-selected, .is-highlighted, .is-multi-selected, :focus)::after {opacity: 0.7;}
+
+	/*==== Hidden Panels: shown in the canvas (the Tabs helper hides the panels not shown) ====*/
 	.accordion-content, .tab-panel {
 		&[class*="hidden"] {display: block;}
 	}
 
-	/*==== Panels Size ====*/
-	.tab-panel:not(.is-selected):not(.has-child-selected) {max-height: 100px;overflow: hidden;}
-	.accordion-content:not(.is-selected):not(.has-child-selected) {max-height: 50px; overflow: hidden;}
-
-	/*==== Panels Labels ====*/
-	.tab-panel::before {content: attr(id);}
-	.tabs-navigation::before {content: 'Tabs Buttons';}
-	.px-accordion::before {content: 'Accordion Wrapper';}
-	.accordion-item::before {content: 'Accordion Item';}
-	.accordion-btn::after {content: 'Trigger';}
-	.accordion-content::before {content: 'Content';}
+	/*==== Closed Items: the content cut short until the item is selected or edited ====*/
+	.block-editor-block-list__block:not(.is-selected, .has-child-selected):has(> * > .accordion-btn, > .accordion-btn) .accordion-content {max-height: 50px; overflow: hidden;}
 
 	/*==== Popups Modal ====*/
 	.px-modal > .block-editor-inner-blocks, 

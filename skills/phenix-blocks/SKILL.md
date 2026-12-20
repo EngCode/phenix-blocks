@@ -162,11 +162,11 @@ All of these use the Phenix front-end script. Keep using it; don't add another l
 |---|---|
 | Popup | `phenix/popup` with an `id`; a Button with `data_modal` set to that id opens it; a Button with the class `modal-close` inside closes it. `examples/11-popup-form.json` |
 | Mobile menu | `phenix/navigation` with `menu_id` (a menu location) and `responsive: true`, and a Button with `data_id` set to the same `menu_id`. `examples/06-header.json` |
-| Accordion | `phenix/accordion` with `phenix/accordion-item` children (`title`, `open`, content as inner blocks); the design is set once in the Accordion's `setting` and copied into each item's `design`. Older pages build it from Groups with the class `px-accordion` (`examples/10-faq-accordion.json`); both work |
+| Accordion | a `phenix/group` with `className: "px-accordion"` holding Groups `accordion-item`, each a `phenix/text` trigger (`className` with `accordion-btn`, `style.hasIcon` and `style.icon: "fas fa-plus"`) and a Group `accordion-content` (`hidden` on closed items; `px-collapse-active` on the trigger and content of an open one). See `examples/10-faq-accordion.json`. The `phenix/accordion` block is replaced: don't use it |
 | Slider | a Row with `flexbox.slider: true`. `examples/09-testimonials-slider.json` |
 | Counter | `typography.animated-num: "px-counter"` on a Text whose content is a number; a suffix such as `+` or `%` is kept. `examples/08-stats-counters.json` |
 | Lightbox | a Button with `isLink`, `isLightBox: true`, `lightbox_type` (`image`, `video`, `embed`) and `url` |
-| Tabs | `phenix/tabs` with `phenix/tab-panel` children (`title`, `panelId`, `isActive` on the first shown); the Tabs `tabs` list repeats each panel's `{id, title}` in order, and the buttons are written from it |
+| Tabs | a `phenix/group` with `className: "px-tabs"` (optional `htmlAttributes` `data-active`, `data-hash`) holding a Group `tabs-navigation custom` (`isFlexbox: true`) of `phenix/button` blocks (`isLink: true`, `url: "#panel-id"`), and a Group `tabs-panels` of Groups `tab-panel` with `id: "panel-id"` (`hidden` in the `className` of every panel but the first). For vertical tabs put the two in `phenix/column` blocks of a `phenix/row`. The `phenix/tabs` block is replaced: don't use it |
 | Progress | `phenix/progress` with `setting.type` (`bar`, `circle`, `radial`) and `setting.value` |
 | Countdown | `phenix/timer` with `setting.date` and `setting.time`, or `setting.type: "stopwatch"` |
 

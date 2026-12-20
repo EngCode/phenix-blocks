@@ -7,6 +7,7 @@ import {PanelBody, ToolbarGroup, ToolbarButton} from '@wordpress/components';
 import {BlockControls, InspectorControls, RichText, useBlockProps, useInnerBlocksProps} from '@wordpress/block-editor';
 
 //====> Phenix Modules <====//
+import {convertTabs} from '../group/components';
 import {DEFAULTS, panelContent, panelId, styleAttributes, tabsClasses} from './design';
 import {gapOptions, sizeOptions} from './grid';
 import PhenixSelect from '../px-controls/select';
@@ -63,7 +64,7 @@ export default function Edit({attributes, setAttributes, clientId}) {
         return {panels, selectedPanel: panels.findIndex(panel => path.includes(panel.clientId))};
     }, [clientId]);
 
-    const {insertBlock, updateBlockAttributes, __unstableMarkNextChangeAsNotPersistent} = useDispatch('core/block-editor');
+    const {insertBlock, replaceBlocks, updateBlockAttributes, __unstableMarkNextChangeAsNotPersistent} = useDispatch('core/block-editor');
 
     //===> The Panel Shown in the Canvas: follows the selection, else the first shown one <===//
     const activeIndex = Math.min(parseInt(setting.active) || 0, Math.max(panels.length - 1, 0));
@@ -116,6 +117,7 @@ export default function Edit({attributes, setAttributes, clientId}) {
     return (<>
         <BlockControls>
             <ToolbarGroup>
+                <ToolbarButton icon="update" label={__("Convert to Group Blocks", "pds-blocks")} onClick={() => replaceBlocks(clientId, convertTabs(attributes, wp.data.select('core/block-editor').getBlocks(clientId)))} />
                 <ToolbarButton icon="plus" label={__("Add Tab", "pds-blocks")} onClick={addPanel} />
                 <ToolbarButton icon="editor-ul" label={__("Show All Panels", "pds-blocks")} isPressed={showAll} onClick={() => setShowAll(!showAll)} />
             </ToolbarGroup>

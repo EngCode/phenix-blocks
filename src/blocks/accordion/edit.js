@@ -7,6 +7,7 @@ import {PanelBody, ToolbarGroup, ToolbarButton} from '@wordpress/components';
 import {BlockControls, InspectorControls, useBlockProps, useInnerBlocksProps} from '@wordpress/block-editor';
 
 //====> Phenix Modules <====//
+import {convertAccordion} from '../group/components';
 import {DEFAULTS, itemContent, styleAttributes, wrapperClasses} from './design';
 import {gapOptions, sizeOptions} from '../tabs/grid';
 import PhenixSelect from '../px-controls/select';
@@ -55,7 +56,7 @@ export default function Edit({attributes, setAttributes, clientId}) {
 
     //===> Add an Item at the End <===//
     const count = useSelect(select => select('core/block-editor').getBlockCount(clientId), [clientId]);
-    const {insertBlock} = useDispatch('core/block-editor');
+    const {insertBlock, replaceBlocks} = useDispatch('core/block-editor');
     const addItem = () => insertBlock(newItem(), count, clientId);
 
     //===> Block Properties <===//
@@ -78,6 +79,7 @@ export default function Edit({attributes, setAttributes, clientId}) {
     return (<>
         <BlockControls>
             <ToolbarGroup>
+                <ToolbarButton icon="update" label={__("Convert to Group Blocks", "pds-blocks")} onClick={() => replaceBlocks(clientId, convertAccordion(attributes, wp.data.select('core/block-editor').getBlocks(clientId)))} />
                 <ToolbarButton icon="plus" label={__("Add Item", "pds-blocks")} onClick={addItem} />
             </ToolbarGroup>
             <StylingToolbar attributes={attributes} setAttributes={setAttributes} />

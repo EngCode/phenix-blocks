@@ -10,6 +10,7 @@ import deprecated from './deprecated';
 import metadata from './block.json';
 import {DEFAULTS, styleAttributes, tabsClasses} from './design';
 import {registerBlockType} from '@wordpress/blocks';
+import {convertTabs} from '../group/components';
 import {InnerBlocks, useBlockProps} from '@wordpress/block-editor';
 
 //===> Block Output: .px-tabs > .tabs-navigation (a button per panel, from the panels' titles) + the .tab-panel blocks <===//
@@ -40,4 +41,6 @@ registerBlockType(metadata, {
     edit : Edit,
     save,
     deprecated,
+    //===> Convert to Group Blocks: the Tabs variation of Group (owner review, 2026-12-20) <===//
+    transforms: {to: [{type: 'block', blocks: ['phenix/group'], transform: (attributes, innerBlocks) => convertTabs(attributes, innerBlocks)}]},
 });

@@ -7,6 +7,7 @@
 
 //===> Block Data <===//
 import Edit from './edit';
+import {registerComponentVariations} from './components';
 import metadata from './block.json';
 import {legacyDeprecations, releaseDeprecations} from '../pds-deprecations';
 import {group as releasedSaves} from '../legacy-saves';
@@ -56,3 +57,6 @@ registerBlockType(metadata, {
     /**===> Older Saved Markup: @see ../pds-deprecations.js <===*/
     deprecated: [...legacyDeprecations(metadata, save), ...releaseDeprecations(metadata, releasedSaves)],
 });
+
+//===> Tabs and Accordion Variations: @see ./components.js <===//
+registerComponentVariations();

@@ -7,7 +7,7 @@ return array(
 		'version' => '1.0.0',
 		'title' => 'Accordion',
 		'category' => 'phenix-blocks',
-		'description' => 'Items that open one at a time, for questions and answers. Runs on the Phenix collapse script.',
+		'description' => 'Replaced by the Accordion variation of Group. Kept for blocks saved before; convert them to Group blocks from the toolbar.',
 		'keywords' => array(
 			'faq',
 			'collapse',
@@ -18,6 +18,7 @@ return array(
 			'phenix/accordion' => 'setting'
 		),
 		'supports' => array(
+			'inserter' => false,
 			'html' => false,
 			'renaming' => true,
 			'__experimentalMetadata' => true,
@@ -1636,13 +1637,14 @@ return array(
 		'version' => '1.0.0',
 		'title' => 'Tabs',
 		'category' => 'phenix-blocks',
-		'description' => 'Panels shown one at a time from a row of buttons. Runs on the Phenix tabs script.',
+		'description' => 'Replaced by the Tabs and Vertical Tabs variations of Group. Kept for blocks saved before; convert them to Group blocks from the toolbar.',
 		'keywords' => array(
 			'tabs',
 			'panels',
 			'switcher'
 		),
 		'supports' => array(
+			'inserter' => false,
 			'html' => false,
 			'renaming' => true,
 			'__experimentalMetadata' => true,

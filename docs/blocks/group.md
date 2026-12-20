@@ -69,6 +69,25 @@ The shared option sets (Sizes, Style, Typography, Animation, Padding, Margin, Po
 
 **Visible to** (PB-523): Everyone (default), **Logged-in users** or **Visitors (logged out)**. On the front end the block and everything inside it print nothing for the others (`pds_blocks_visibility_render()`, a `render_block` filter). The choice is stored in the block comment only (`"visibility":"users-only"`), so the saved HTML is the same as without it. In the editor the block stays visible with a "Logged-in only" or "Visitors only" label. It replaces the [Logic Content](/blocks/logical-block) block. A page cache that serves the same HTML to everyone shows one version to all visitors: exclude such pages from the cache.
 
+## Tabs and Accordion
+
+Three Group variations in the inserter build a Phenix component from ordinary blocks, so every part keeps its full options (spacing, colors, borders, typography, per screen). They save the markup the Phenix scripts read, as Groups with these classes always did.
+
+- **Tabs:** a Group `px-tabs` holding a Group `tabs-navigation custom` (Flexbox Layout) of [Buttons](./button) and a Group `tabs-panels` of Groups `tab-panel`. Each button links to its panel (`href="#tab-…"`, the panel's HTML ID); `data-tab` set in Custom HTML Attributes works too.
+- **Vertical Tabs:** the same, with a [Grid Row](./grid-row): the buttons in a Grid Column of 12, 3 from tablets up (stacked), the panels in a column of 12, then 9. Change the column sizes and gaps on the Grid Row and Grid Columns.
+- **Accordion:** a Group `px-accordion` holding Groups `accordion-item`, each with a [Text](./text) trigger (`accordion-btn`, with its icon: the script swaps plus for minus and down for up) and a Group `accordion-content`. For a grid, turn on Flexbox Layout on the Accordion (Equal Columns), or put the items in Grid Columns of a Grid Row inside it.
+
+Editor tools on a Group with `px-tabs`:
+
+- **Add Tab** (toolbar) copies the last button and the last panel (the panel's styling, with new placeholder text). **Show All Panels** shows every panel at once.
+- Selecting a button, or a block inside a panel, shows that panel in the canvas; the shown button gets an outline.
+- **Sidebar → Tabs:** **Shown First** (`data-active`) and **Hash URL** (`data-hash`, writes the panel's `#id` to the address), saved as Custom HTML Attributes.
+- Panels get a unique HTML ID (a copied panel gets a new one), the panels not shown first get the `hidden` class, and a button with no link, or a link to no panel, is linked to the panel at its position.
+
+On a Group with `px-accordion`: **Add Item** (toolbar) copies the last item (its wrapper column too), closed, with new text; **Sidebar → Accordion → Open on Hover** adds `px-accordion-hover`. An item shows its whole content while it or a block inside it is selected.
+
+In the canvas the parts have a faint dashed outline, and a small label while hovered or edited (Tabs, Tabs Buttons, the panel's `#id`, Accordion, Accordion Item, Trigger, Content). The [Tabs](./tabs) and [Accordion](./accordion) blocks of 2.0.0-alpha are replaced by these variations.
+
 ## Output
 
 A static block rendered as the chosen tag, or as `<a href>` when Convert to Link is on.

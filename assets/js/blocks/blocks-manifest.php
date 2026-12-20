@@ -1,6 +1,140 @@
 <?php
 // This file is generated. Do not modify it manually.
 return array(
+	'accordion' => array(
+		'apiVersion' => 3,
+		'name' => 'phenix/accordion',
+		'version' => '1.0.0',
+		'title' => 'Accordion',
+		'category' => 'phenix-blocks',
+		'description' => 'Items that open one at a time, for questions and answers. Runs on the Phenix collapse script.',
+		'keywords' => array(
+			'faq',
+			'collapse',
+			'toggle',
+			'questions'
+		),
+		'providesContext' => array(
+			'phenix/accordion' => 'setting'
+		),
+		'supports' => array(
+			'html' => false,
+			'renaming' => true,
+			'__experimentalMetadata' => true,
+			'interactivity' => array(
+				'clientNavigation' => true
+			)
+		),
+		'attributes' => array(
+			'htmlAttributes' => array(
+				'type' => 'array'
+			),
+			'metadata' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'setting' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'typography' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'style' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'responsive' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			)
+		),
+		'example' => array(
+			'innerBlocks' => array(
+				array(
+					'name' => 'phenix/accordion-item',
+					'attributes' => array(
+						'title' => 'How long does a project take?',
+						'open' => true
+					),
+					'innerBlocks' => array(
+						array(
+							'name' => 'core/paragraph',
+							'attributes' => array(
+								'content' => 'Most projects take four to eight weeks.'
+							)
+						)
+					)
+				),
+				array(
+					'name' => 'phenix/accordion-item',
+					'attributes' => array(
+						'title' => 'Do you offer support?'
+					)
+				)
+			)
+		),
+		'textdomain' => 'pds-blocks',
+		'editorScript' => 'file:./index.js'
+	),
+	'accordion-item' => array(
+		'apiVersion' => 3,
+		'name' => 'phenix/accordion-item',
+		'version' => '1.0.0',
+		'title' => 'Accordion Item',
+		'category' => 'phenix-blocks',
+		'description' => 'One item of an Accordion: a title that opens its content.',
+		'parent' => array(
+			'phenix/accordion'
+		),
+		'usesContext' => array(
+			'phenix/accordion'
+		),
+		'supports' => array(
+			'html' => false,
+			'renaming' => true,
+			'reusable' => false,
+			'__experimentalMetadata' => true,
+			'interactivity' => array(
+				'clientNavigation' => true
+			)
+		),
+		'attributes' => array(
+			'metadata' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'title' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'open' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'design' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			)
+		),
+		'textdomain' => 'pds-blocks',
+		'editorScript' => 'file:./index.js'
+	),
 	'breadcrumb' => array(
 		'apiVersion' => 3,
 		'name' => 'phenix/breadcrumb',
@@ -1289,6 +1423,73 @@ return array(
 		'textdomain' => 'pds-blocks',
 		'editorScript' => 'file:./index.js'
 	),
+	'progress' => array(
+		'apiVersion' => 3,
+		'name' => 'phenix/progress',
+		'version' => '1.0.0',
+		'title' => 'Progress',
+		'category' => 'phenix-blocks',
+		'description' => 'A progress bar, circle or radial meter that fills when it scrolls into view. Runs on the Phenix progress script.',
+		'keywords' => array(
+			'progress',
+			'bar',
+			'skill',
+			'meter',
+			'circle'
+		),
+		'supports' => array(
+			'html' => false,
+			'renaming' => true,
+			'__experimentalMetadata' => true,
+			'interactivity' => array(
+				'clientNavigation' => true
+			)
+		),
+		'attributes' => array(
+			'htmlAttributes' => array(
+				'type' => 'array'
+			),
+			'metadata' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'setting' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'typography' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'style' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'responsive' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			)
+		),
+		'example' => array(
+			'attributes' => array(
+				'setting' => array(
+					'value' => 70
+				)
+			)
+		),
+		'textdomain' => 'pds-blocks',
+		'editorScript' => 'file:./index.js'
+	),
 	'query' => array(
 		'apiVersion' => 3,
 		'name' => 'phenix/query',
@@ -1382,6 +1583,151 @@ return array(
 		'example' => array(
 			'attributes' => array(
 				'preview' => true
+			)
+		),
+		'textdomain' => 'pds-blocks',
+		'editorScript' => 'file:./index.js'
+	),
+	'tab-panel' => array(
+		'apiVersion' => 3,
+		'name' => 'phenix/tab-panel',
+		'version' => '1.0.0',
+		'title' => 'Tab Panel',
+		'category' => 'phenix-blocks',
+		'description' => 'One panel of a Tabs block. Its title is the panel\'s button.',
+		'parent' => array(
+			'phenix/tabs'
+		),
+		'supports' => array(
+			'html' => false,
+			'renaming' => true,
+			'reusable' => false,
+			'__experimentalMetadata' => true,
+			'interactivity' => array(
+				'clientNavigation' => true
+			)
+		),
+		'attributes' => array(
+			'metadata' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'title' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'panelId' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'isActive' => array(
+				'type' => 'boolean',
+				'default' => false
+			)
+		),
+		'textdomain' => 'pds-blocks',
+		'editorScript' => 'file:./index.js'
+	),
+	'tabs' => array(
+		'apiVersion' => 3,
+		'name' => 'phenix/tabs',
+		'version' => '1.0.0',
+		'title' => 'Tabs',
+		'category' => 'phenix-blocks',
+		'description' => 'Panels shown one at a time from a row of buttons. Runs on the Phenix tabs script.',
+		'keywords' => array(
+			'tabs',
+			'panels',
+			'switcher'
+		),
+		'supports' => array(
+			'html' => false,
+			'renaming' => true,
+			'__experimentalMetadata' => true,
+			'interactivity' => array(
+				'clientNavigation' => true
+			)
+		),
+		'attributes' => array(
+			'htmlAttributes' => array(
+				'type' => 'array'
+			),
+			'metadata' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'setting' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'tabs' => array(
+				'type' => 'array',
+				'default' => array(
+					
+				)
+			),
+			'typography' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'style' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'responsive' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			)
+		),
+		'example' => array(
+			'attributes' => array(
+				'tabs' => array(
+					array(
+						'id' => 'tab-design',
+						'title' => 'Design'
+					),
+					array(
+						'id' => 'tab-build',
+						'title' => 'Build'
+					)
+				)
+			),
+			'innerBlocks' => array(
+				array(
+					'name' => 'phenix/tab-panel',
+					'attributes' => array(
+						'title' => 'Design',
+						'panelId' => 'tab-design',
+						'isActive' => true
+					),
+					'innerBlocks' => array(
+						array(
+							'name' => 'core/paragraph',
+							'attributes' => array(
+								'content' => 'We start with the layout and the content.'
+							)
+						)
+					)
+				),
+				array(
+					'name' => 'phenix/tab-panel',
+					'attributes' => array(
+						'title' => 'Build',
+						'panelId' => 'tab-build'
+					)
+				)
 			)
 		),
 		'textdomain' => 'pds-blocks',
@@ -1711,6 +2057,73 @@ return array(
 		'example' => array(
 			'attributes' => array(
 				'preview' => true
+			)
+		),
+		'textdomain' => 'pds-blocks',
+		'editorScript' => 'file:./index.js'
+	),
+	'timer' => array(
+		'apiVersion' => 3,
+		'name' => 'phenix/timer',
+		'version' => '1.0.0',
+		'title' => 'Countdown Timer',
+		'category' => 'phenix-blocks',
+		'description' => 'Counts down to a date and time, or up as a stopwatch, then shows a message. Runs on the Phenix timer script.',
+		'keywords' => array(
+			'countdown',
+			'timer',
+			'stopwatch',
+			'clock',
+			'offer'
+		),
+		'supports' => array(
+			'html' => false,
+			'renaming' => true,
+			'__experimentalMetadata' => true,
+			'interactivity' => array(
+				'clientNavigation' => true
+			)
+		),
+		'attributes' => array(
+			'htmlAttributes' => array(
+				'type' => 'array'
+			),
+			'metadata' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'setting' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'typography' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'style' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'responsive' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			)
+		),
+		'example' => array(
+			'attributes' => array(
+				'setting' => array(
+					'date' => '2027-01-01'
+				)
 			)
 		),
 		'textdomain' => 'pds-blocks',

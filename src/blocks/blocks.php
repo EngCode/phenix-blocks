@@ -250,6 +250,12 @@ if (!function_exists('pds_blocks_list')) :
             'users-query'    => 'px_users_query_render',
             'user-template'  => 'pds_user_template_render',
             'card'           => 'pds_card_render',
+            'tabs'           => null,
+            'tab-panel'      => null,
+            'accordion'      => null,
+            'accordion-item' => null,
+            'progress'       => null,
+            'timer'          => null,
         );
     }
 endif;

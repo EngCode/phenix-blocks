@@ -1,0 +1,54 @@
+{
+	"apiVersion": 3,
+	"name": "phenix/accordion",
+	"version": "1.0.0",
+	"title": "Accordion",
+	"category": "phenix-blocks",
+	"description": "Items that open one at a time, for questions and answers. Runs on the Phenix collapse script.",
+	"keywords": ["faq", "collapse", "toggle", "questions"],
+	"providesContext": {"phenix/accordion": "setting"},
+	"supports": {
+		"html": false,
+		"renaming": true,
+		"__experimentalMetadata": true,
+		"interactivity": {"clientNavigation": true}
+	},
+
+	"attributes": {
+		"htmlAttributes": {"type": "array"},
+		"metadata": {
+			"type": "object",
+			"default": {}
+		},
+
+		"setting": {
+			"type": "object",
+			"default": {}
+		},
+
+		"typography": {
+			"type": "object",
+			"default": {}
+		},
+
+		"style": {
+			"type": "object",
+			"default": {}
+		},
+
+		"responsive": {
+			"type": "object",
+			"default": {}
+		}
+	},
+
+	"example": {
+		"innerBlocks": [
+			{"name": "phenix/accordion-item", "attributes": {"title": "How long does a project take?", "open": true}, "innerBlocks": [{"name": "core/paragraph", "attributes": {"content": "Most projects take four to eight weeks."}}]},
+			{"name": "phenix/accordion-item", "attributes": {"title": "Do you offer support?"}}
+		]
+	},
+
+	"textdomain": "pds-blocks",
+	"editorScript": "file:./index.js"
+}

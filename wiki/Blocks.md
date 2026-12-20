@@ -1,6 +1,6 @@
 # Blocks
 
-All 19 blocks are in `src/blocks/<folder>/` and use the `phenix/` namespace. The folder name and the block name don't always match: `grid-row` is `phenix/row`, `grid-column` is `phenix/column`. The full list, with each block's attributes, is on the docs site's block pages (generated from `block.json`).
+All 29 blocks are in `src/blocks/<folder>/` and use the `phenix/` namespace. The folder name and the block name don't always match: `grid-row` is `phenix/row`, `grid-column` is `phenix/column`. The full list, with each block's attributes, is on the docs site's block pages (generated from `block.json`).
 
 ## Anatomy
 
@@ -41,7 +41,7 @@ Blocks are always registered. There is no per-block on/off option; users hide bl
 
 | Static | Dynamic |
 |---|---|
-| Container, Row, Column, Group, Button, Text, Text List Item, Icon Element, Media Element, Logo, Popup | Query, Taxonomies, Navigation, Page Head, Theme Part, Logic Content, Custom Code |
+| Container, Row, Column, Group, Button, Text, Text List Item, Icon Element, Media Element, Logo, Popup, Tabs, Tab Panel, Accordion, Accordion Item, Progress, Countdown Timer | Query, Taxonomies, Navigation, Page Head, Theme Part, Logic Content, Custom Code |
 | `save()` writes the HTML into the post. It uses `PhenixBlocks.OptionsRenderer({ attributes, blockProps, isSave: true })` | `save()` returns `null`. The PHP callback in `index.php` renders on each request, most of them using `pds_blocks_options_render()` |
 | Changing `save()` makes saved blocks invalid unless you add a deprecation | Markup can change freely. The editor shows the result with `ServerSideRender` |
 
@@ -57,6 +57,12 @@ Users Query (since 2.0.0-alpha.2, PB-125) is the first dynamic block moved to a 
 - **Card in the editor** (PB-522): the editor DOM is Grid Row > Card wrapper > one `.pds-card-item` per item (the editable inner blocks, or a block preview) > Column. Both wrappers are `display: contents`, so the Columns are the row's flex items, and `src/sass/admin/_canvas.scss` repeats the grid rules that select the row's direct children (`row-cols-*`, `gp*`, the default `.row` gutter, `col-*-no-gap`) for `.wp-block-phenix-card > * > *`. Change both when the grid rules change.
 - **Post parts** (PB-520, plan task 9): `src/blocks/theme-part/post-parts.js` holds `post/info`, `post/tags` and `post/thumbnail` as Phenix block trees (`POST_PARTS`) bound to `phenix/data`. They are registered as Group variations, as Theme Part transforms (`isMatch` on `part_name`) and as a sidebar button that calls `replaceBlocks()`. The share buttons use the `share` post field (`pds_data_binding_share()`, `network` arg); Post Tags is a Taxonomies block with `query.current_post`, which `pds_taxonomies_terms()` turns into `object_ids` of the post in context. Theme Part itself and the theme files are unchanged. Checked by `npm run test:site` (check 11).
 - **No PHP options renderer.** `px_users_query_render()` returns the saved content. With none (blocks saved before, and the editor's Card Template preview through `/wp/v2/block-renderer`) it prints the card template per user with no wrapper (`pds_users_query_parts()`). A deprecation (`save: () => null`) adds a User Template when an old block is opened in the editor.
+
+Front-end component blocks (PB-583, PB-584, PB-180, PB-181) save the markup an existing Phenix script reads, and add no front-end code: Tabs (`tabs()`), Accordion (`collapse()`), Progress (`progress()`) and Countdown Timer (`timer()`), all started by `src/scripts/integration/wordpress.ts` as before.
+
+- **Own options stay out of the renderer.** Each keeps its options in `setting` (Tabs also `tabs`) and passes `styleAttributes(attributes)` (the attributes with those set to `null`) to `OptionsRenderer`, so only the shared styling options become classes. The helpers that build the classes and `data-*` attributes are in each block's `design.js`, shared by `edit.js` and `save()`.
+- **Parent and children.** `save()` can't read the parent, so the children store what they need. Accordion provides its `setting` as the `phenix/accordion` context; each Accordion Item copies the design keys into its own `design` attribute in the editor (an empty object that comes back from the server as `[]` counts as the same). Tabs reads its panels with `getBlocks()` and writes each panel's unique `panelId` and `isActive` (the panel shown first saves without `hidden`), and the buttons list `tabs` (`{id, title}`) that its `save()` prints; these updates are marked not persistent.
+- **Canvas.** The editor markup uses its own classes (`pds-accordion-item`, `pds-tabs-nav`, `pds-tab-panel`), not the script hooks, so the dashed labels `_canvas.scss` gives class-built tabs and accordions don't apply. Tabs hides the other panels with a `<style>` element (`:nth-child`) and follows the selection. Progress lets `progress()` draw into an element React leaves empty.
 
 Slider mode in the editor: the slider is not started in the canvas, so `src/sass/admin/_canvas.scss` (`pds_slider_view`) sizes the slides from the wrapper's `data-items` / `data-sm` … `data-xl`; the JS renderer writes those in the editor from `flexbox.cols*` or, for older saves, from `slider.items|sm|md|lg|xl`.
 

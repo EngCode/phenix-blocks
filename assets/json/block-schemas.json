@@ -930,6 +930,31 @@
     }
   },
   "blocks": {
+    "phenix/accordion": {
+      "metadata": {
+        "type": "object"
+      },
+      "responsive": {
+        "$ref": "#/definitions/responsive"
+      },
+      "setting": {
+        "$ref": "#/definitions/setting"
+      },
+      "style": {
+        "$ref": "#/definitions/style"
+      },
+      "typography": {
+        "$ref": "#/definitions/typography"
+      }
+    },
+    "phenix/accordion-item": {
+      "design": {
+        "type": "object"
+      },
+      "metadata": {
+        "type": "object"
+      }
+    },
     "phenix/breadcrumb": {
       "metadata": {
         "type": "object"
@@ -1148,6 +1173,23 @@
         "$ref": "#/definitions/typography"
       }
     },
+    "phenix/progress": {
+      "metadata": {
+        "type": "object"
+      },
+      "responsive": {
+        "$ref": "#/definitions/responsive"
+      },
+      "setting": {
+        "$ref": "#/definitions/setting"
+      },
+      "style": {
+        "$ref": "#/definitions/style"
+      },
+      "typography": {
+        "$ref": "#/definitions/typography"
+      }
+    },
     "phenix/query": {
       "flexbox": {
         "$ref": "#/definitions/flexbox"
@@ -1166,6 +1208,28 @@
       },
       "slider": {
         "$ref": "#/definitions/slider"
+      },
+      "style": {
+        "$ref": "#/definitions/style"
+      },
+      "typography": {
+        "$ref": "#/definitions/typography"
+      }
+    },
+    "phenix/tab-panel": {
+      "metadata": {
+        "type": "object"
+      }
+    },
+    "phenix/tabs": {
+      "metadata": {
+        "type": "object"
+      },
+      "responsive": {
+        "$ref": "#/definitions/responsive"
+      },
+      "setting": {
+        "$ref": "#/definitions/setting"
       },
       "style": {
         "$ref": "#/definitions/style"
@@ -1243,6 +1307,23 @@
       },
       "template_meta": {
         "type": "object"
+      }
+    },
+    "phenix/timer": {
+      "metadata": {
+        "type": "object"
+      },
+      "responsive": {
+        "$ref": "#/definitions/responsive"
+      },
+      "setting": {
+        "$ref": "#/definitions/setting"
+      },
+      "style": {
+        "$ref": "#/definitions/style"
+      },
+      "typography": {
+        "$ref": "#/definitions/typography"
       }
     },
     "phenix/user-template": {

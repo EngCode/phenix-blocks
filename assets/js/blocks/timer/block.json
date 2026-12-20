@@ -1,0 +1,57 @@
+{
+  "apiVersion": 3,
+  "name": "phenix/timer",
+  "version": "1.0.0",
+  "title": "Countdown Timer",
+  "category": "phenix-blocks",
+  "description": "Counts down to a date and time, or up as a stopwatch, then shows a message. Runs on the Phenix timer script.",
+  "keywords": [
+    "countdown",
+    "timer",
+    "stopwatch",
+    "clock",
+    "offer"
+  ],
+  "supports": {
+    "html": false,
+    "renaming": true,
+    "__experimentalMetadata": true,
+    "interactivity": {
+      "clientNavigation": true
+    }
+  },
+  "attributes": {
+    "htmlAttributes": {
+      "type": "array"
+    },
+    "metadata": {
+      "type": "object",
+      "default": {}
+    },
+    "setting": {
+      "type": "object",
+      "default": {}
+    },
+    "typography": {
+      "type": "object",
+      "default": {}
+    },
+    "style": {
+      "type": "object",
+      "default": {}
+    },
+    "responsive": {
+      "type": "object",
+      "default": {}
+    }
+  },
+  "example": {
+    "attributes": {
+      "setting": {
+        "date": "2027-01-01"
+      }
+    }
+  },
+  "textdomain": "pds-blocks",
+  "editorScript": "file:./index.js"
+}

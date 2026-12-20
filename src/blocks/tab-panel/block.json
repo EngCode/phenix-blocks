@@ -1,0 +1,41 @@
+{
+	"apiVersion": 3,
+	"name": "phenix/tab-panel",
+	"version": "1.0.0",
+	"title": "Tab Panel",
+	"category": "phenix-blocks",
+	"description": "One panel of a Tabs block. Its title is the panel's button.",
+	"parent": ["phenix/tabs"],
+	"supports": {
+		"html": false,
+		"renaming": true,
+		"reusable": false,
+		"__experimentalMetadata": true,
+		"interactivity": {"clientNavigation": true}
+	},
+
+	"attributes": {
+		"metadata": {
+			"type": "object",
+			"default": {}
+		},
+
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+
+		"panelId": {
+			"type": "string",
+			"default": ""
+		},
+
+		"isActive": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+
+	"textdomain": "pds-blocks",
+	"editorScript": "file:./index.js"
+}

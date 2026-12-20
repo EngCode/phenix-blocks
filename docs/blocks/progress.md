@@ -48,7 +48,9 @@ A progress bar, a circle or a radial meter, for skills, stats and goals. It save
 
 - **Sidebar → Progress Options:**
   - **Type** (Bar, Circle, Radial) and **Value (%)**.
-  - **Color** (theme colors: primary, secondary, success, danger, warning, info, dark, gray; saved as `var(--…-color)`) and **Thickness (px)** (the bar height or the stroke width; 0 keeps the script's default).
+  - **Color** (theme colors: primary, secondary, success, danger, warning, info, dark, gray; saved as `var(--…-color)`, or **Custom** with a **Custom Color**) and **Thickness (px)** (the bar height or the stroke width; 0 keeps the script's default).
+  - **Track Color**: the color of the empty part (`data-track`); **Default Track** clears it.
+  - **Fill on Scroll** (on by default): off saves `data-lazy="false"`, so it fills when the page loads.
   - **Label** (Value in %, Text, None) and **Label Text**; the circle always shows its value.
 - **Styling · Per Screen:** the screen tabs and the shared panels. A circle or radial meter is 200px wide (`w-max-200`) until **Sizes → Max Width** is set.
 

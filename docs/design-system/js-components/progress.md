@@ -50,7 +50,7 @@ An open arc (a gauge) fills to the value. `data-size` is the stroke width (defau
 
 ## Colour
 
-`data-color` (or the `color` option) takes any CSS colour or variable. The default is `var(--primary-color)`.
+`data-color` (or the `color` option) takes any CSS colour or variable. The default is `var(--primary-color)`. `data-track` (or `track`) colours the empty part: the bar background, the circle's base ring or the arc behind the radial meter.
 
 ```html
 <div class="px-progress mb-30" data-value="40" data-color="var(--danger-color)"></div>
@@ -80,6 +80,7 @@ Each option can be set in the `progress()` call or as an attribute; the attribut
 | `type` | `data-type` | `bar` | `bar`, `circle` or `radial` |
 | `value` | `data-value` | `0` | 0–100 |
 | `color` | `data-color` | `var(--primary-color)` | CSS colour |
+| `track` | `data-track` | 10% black / `var(--gray-light)` / 5% black | colour of the empty part (bar, circle, radial) |
 | `label` | `data-label` | | text, or `value` for the percentage (bar and radial) |
 | `size` | `data-size` | 16 / 15 / 10 | bar height, or stroke width for circle / radial, in px |
 | `lazyloading` | `data-lazy` | off | start when the element comes into view |

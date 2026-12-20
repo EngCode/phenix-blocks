@@ -1,5 +1,5 @@
 //===> Defaults of the setting object <===//
-export const DEFAULTS = {type: 'bar', value: 50, color: 'primary', label: 'value', text: '', size: 0};
+export const DEFAULTS = {type: 'bar', value: 50, color: 'primary', custom: '', track: '', label: 'value', text: '', size: 0, animate: true};
 export const TYPES = ['bar', 'circle', 'radial'];
 export const COLORS = ['primary', 'secondary', 'success', 'danger', 'warning', 'info', 'dark', 'gray'];
 
@@ -13,8 +13,11 @@ export const progressData = (setting = {}) => {
           data = {
               'data-type'  : TYPES.includes(values.type) ? values.type : 'bar',
               'data-value' : `${value}`,
-              'data-color' : `var(--${COLORS.includes(values.color) ? values.color : 'primary'}-color)`,
+              'data-color' : values.color === 'custom' && values.custom ? `${values.custom}` : `var(--${COLORS.includes(values.color) ? values.color : 'primary'}-color)`,
           };
+    //===> Track: the color of the empty part; Animate off: fill at once, not when it scrolls into view <===//
+    if (values.track) data['data-track'] = `${values.track}`;
+    if (values.animate === false) data['data-lazy'] = 'false';
 
     //===> Label: the value in %, a text, or none (the circle always shows its value) <===//
     if (values.label === 'value') data['data-label'] = 'value';

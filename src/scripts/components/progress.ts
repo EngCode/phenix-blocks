@@ -13,6 +13,7 @@ PhenixElements.prototype.progress = function (options?:{
     value?:number,   //===> the progress value
     label?:string,   //===> the progress label
     size?:number,    //===> the size of the progress with px
+    track?:string,   //===> the color of the empty part [any CSS color]
     lazyloading?:boolean,  //====> Animate when its visible
 }) {
     //====> Loop Through Phenix Elements <====//
@@ -23,6 +24,7 @@ PhenixElements.prototype.progress = function (options?:{
             value = parseInt(progress.getAttribute('data-value')) || options?.value || 0,
             label = progress.getAttribute('data-label') || options?.label || "",
             lazy  = progress.getAttribute('data-lazy')  || options?.lazyloading,
+            track = progress.getAttribute('data-track') || options?.track || '',
             circleSize = 700;
 
         //====> Set Progress <====//
@@ -123,6 +125,7 @@ PhenixElements.prototype.progress = function (options?:{
             if (!progress.classList.contains('px-progress-bar-js')) {
                 //====> Base Background <====//
                 progress.classList.add('bg-alpha-10', 'overflow-hidden', 'px-progress-bar-js');
+                if (track) progress.style.backgroundColor = track;
                 progress.style.height = `${Phenix(document).toREM(size)}`;
                 progress.style.lineHeight = `calc(${Phenix(document).toREM(size)})`;
                 progress.style.setProperty('--width', `${Phenix(document).toREM(progress.clientWidth)}`);
@@ -143,7 +146,7 @@ PhenixElements.prototype.progress = function (options?:{
             //====> Create SVG if not Existed <====//
             if (!svg) {
                 let circle_shape = `<svg class="px-progress-circle" viewBox="-15 -15 225 225" version="1.1" xmlns="http://www.w3.org/2000/svg" style="transform:rotate(-90deg);">
-                    <circle r="100" class="circle-base" cx="100" cy="100" fill="transparent" stroke-width="${size}" stroke="var(--gray-light)" stroke-dasharray="${circleSize}px" stroke-dashoffset="0"></circle>
+                    <circle r="100" class="circle-base" cx="100" cy="100" fill="transparent" stroke-width="${size}" stroke="${track || 'var(--gray-light)'}" stroke-dasharray="${circleSize}px" stroke-dashoffset="0"></circle>
                     <circle r="100" class="circle-progress" cx="100" cy="100" style="transition: stroke-dashoffset ${value*50}ms linear 0.2s" stroke-width="${size}" stroke="${color}" stroke-linecap="round" stroke-dashoffset="${circleSize}px" fill="transparent" stroke-dasharray="${circleSize}px"></circle>
                     <text x="${Phenix(document).direction() === 'rtl' ? '72%' : '25%'}" class="circle-text" y="52%" fill="${color}" font-size="52px" font-weight="bold" style="transform:rotate(90deg) translate(0px, -196px)">0%</text>
                 </svg>`;
@@ -167,7 +170,7 @@ PhenixElements.prototype.progress = function (options?:{
             //====> Create SVG if not Existed <====//
             if (!svg) {
                 let circle_shape = `<svg width="100%" viewBox="0 0 200 180" class="px-progress-radial">
-                    <path class="progress-bg" stroke="rgba(0,0,0, 0.05)" stroke-width="${size}" d="M41 149.5a77 77 0 1 1 117.93 0"  fill="none" stroke-miterlimit="round"/>
+                    <path class="progress-bg" stroke="${track || 'rgba(0,0,0, 0.05)'}" stroke-width="${size}" d="M41 149.5a77 77 0 1 1 117.93 0"  fill="none" stroke-miterlimit="round"/>
                     <path class="progress" stroke="${color}" stroke-width="${size}" d="M41 149.5a77 77 0 1 1 117.93 0" fill="none" stroke-miterlimit="round" stroke-dasharray="350" stroke-dashoffset="350"/>
                 </svg>`;
                 

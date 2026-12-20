@@ -113,7 +113,7 @@ Column: `size-sm`, `size-md`, `size-lg`, `size-xl` (same values as `size`). Butt
 | `phenix/navigation` | menus (dynamic) | `menu_type` (`classic`, `taxonomies`, `posts`, `custom`), `menu_id` (menu location, or taxonomy or post type), `direction` (`vertical`, `flexbox`), `responsive`, `mobile_mode`, `effect`, `hover`, `typography`, `style.padding` (item padding) |
 | `phenix/menu-item` | an item of a Custom Items menu | `label`, `url`, `icon`, `inNewTab`, `submenu` |
 | `phenix/popup` | modal | `id`, `setting` (`hash_url`: open from `#id` in the URL; `onload`; `showon`: open when the element with that ID scrolls into view; `timeout`: delay in ms), `flexbox` |
-| `phenix/progress` | progress bar, circle or radial meter | `setting` (`type`: `bar`, `circle`, `radial`; `value`: 0–100; `color`: `primary`, `secondary`, `success`, `danger`, `warning`, `info`, `dark`, `gray`; `label`: `value`, `text` or `none`; `text`; `size`: px) |
+| `phenix/progress` | progress bar, circle or radial meter | `setting` (`type`: `bar`, `circle`, `radial`; `value`: 0–100; `color`: `primary`, `secondary`, `success`, `danger`, `warning`, `info`, `dark`, `gray` or `custom` with `custom`: a hex color; `track`: a hex color for the empty part; `animate`: `false` to fill at load; `label`: `value`, `text` or `none`; `text`; `size`: px) |
 | `phenix/custom-code` | HTML, CSS, JS or a shortcode (dynamic) | `type` (`html`, `css`, `javascript`, `shortcode`), `code`, `print_in` |
 | `phenix/page-head`, `phenix/breadcrumb` | page title and breadcrumb (dynamic) | `mode`; the Breadcrumb's own options are in `setting` |
 | query blocks, Card, Theme Part | dynamic data | see `dynamic.md` |

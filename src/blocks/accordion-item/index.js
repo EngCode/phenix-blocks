@@ -15,16 +15,19 @@ import {InnerBlocks, RichText, useBlockProps} from '@wordpress/block-editor';
 const save = ({attributes}) => {
     const classes = itemClasses(attributes.design),
           TagName = classes.tagName,
-          blockProps = useBlockProps.save({className: `accordion-item ${classes.item}`});
+          blockProps = useBlockProps.save({className: classes.column || `accordion-item ${classes.item}`});
 
-    return (<div {...blockProps}>
+    const item = (<>
         <TagName className={`accordion-btn ${classes.button}${attributes.open ? ' px-collapse-active' : ''}`} style={{cursor: 'pointer'}}>
             <RichText.Content tagName="span" value={attributes.title} />
         </TagName>
         <div className={`accordion-content ${classes.content}${attributes.open ? ' px-collapse-active' : ' hidden'}`}>
             <InnerBlocks.Content />
         </div>
-    </div>);
+    </>);
+
+    //===> Grid Layout: the block is the column, the item is inside it <===//
+    return classes.column ? <div {...blockProps}><div className={`accordion-item ${classes.item}`}>{item}</div></div> : <div {...blockProps}>{item}</div>;
 };
 
 //===> Register Block <===//

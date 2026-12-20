@@ -1,11 +1,14 @@
 /*
  * ===> 01 - Defaults
  * ===> 02 - Panel IDs
- * ===> 03 - Navigation Classes
+ * ===> 03 - Classes
 */
 
+import {__} from '@wordpress/i18n';
+import {columnClasses} from './grid';
+
 //===> Defaults of the setting object <===//
-export const DEFAULTS = {active: 0, hash: false, color: 'primary', size: 'small', shape: 'radius-md', align: '', vertical: false};
+export const DEFAULTS = {active: 0, hash: false, color: 'primary', size: 'small', shape: 'radius-md', align: '', grid: false, stacked: false, gap: ''};
 
 //===> Renderer Attributes: only the styling options go through OptionsRenderer <===//
 export const styleAttributes = (attributes) => ({...attributes, setting: null, tabs: null});
@@ -16,15 +19,24 @@ export const panelId = (value) => {
     return !id ? '' : /^[a-z]/.test(id) ? id : `tab-${id}`;
 };
 
-//===> Classes of the wrapper, the navigation, its buttons and the panels <===//
+//===> Classes of the wrapper, the navigation, its buttons and the panels.
+// Grid Layout: the wrapper is a Phenix row and the buttons and the panels are its columns (buttons 3/12 and panels 9/12 from tablets up unless set) <===//
 export const tabsClasses = (setting = {}) => {
     const values = {...DEFAULTS, ...setting},
-          vertical = !!values.vertical;
+          grid = !!values.grid,
+          stacked = !!values.stacked;
 
     return {
-        wrapper : vertical ? 'flexbox align-start-y' : '',
-        nav     : ['tabs-navigation custom flexbox', vertical ? 'flow-columns col-12 col-md-3 mb-20 mb-md-0 pde-md-30' : 'mb-20', vertical ? '' : values.align].filter(Boolean).join(' '),
-        button  : ['btn outline', values.size, values.color, values.shape, vertical ? 'mb-10 tx-align-start' : 'me-10 mb-10'].filter(Boolean).join(' '),
-        panels  : vertical ? 'tabs-panels col-12 col-md-9' : 'tabs-panels',
+        wrapper : grid ? ['row', values.gap].filter(Boolean).join(' ') : '',
+        nav     : ['tabs-navigation custom flexbox', stacked ? 'flow-columns' : '', grid ? columnClasses(values, 'nav', {'': '12', md: '3'}) : '', 'mb-20', stacked ? '' : values.align].filter(Boolean).join(' '),
+        button  : ['btn outline', values.size, values.color, values.shape, stacked ? 'mb-10' : 'me-10 mb-10'].filter(Boolean).join(' '),
+        panels  : ['tabs-panels', grid ? columnClasses(values, 'panels', {'': '12', md: '9'}) : ''].filter(Boolean).join(' '),
     };
 };
+
+//===> Placeholder Content of a new panel: a title and a paragraph to replace <===//
+export const panelContent = () => [
+    ['phenix/text', {type: 'headline', tagName: 'h3', content: __("Panel title", "pds-blocks")}],
+    ['phenix/text', {content: __("Write this panel's content here, or replace it with any blocks: text, images, buttons or a grid.", "pds-blocks")}],
+];
+

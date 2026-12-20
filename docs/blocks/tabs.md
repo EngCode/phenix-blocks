@@ -47,9 +47,10 @@ Content in panels, one shown at a time from a row of buttons. It writes the mark
 
 ## Editor options
 
-- **Canvas:** click a button to show its panel; type in a button to rename the panel. The **+** button (and **Add Tab** in the toolbar) adds a [Tab Panel](./tab-panel) at the end. Remove a panel from its own toolbar.
+- **Canvas:** click a button to show its panel; type in a button to rename the panel. The **+** button (and **Add Tab** in the toolbar) adds a [Tab Panel](./tab-panel) at the end, with a placeholder title and paragraph. Remove a panel from its own toolbar. **Show All Panels** in the toolbar shows every panel at once for editing. Dashed labels mark the parts: **Tabs Buttons**, and each panel's `#id` and title.
 - **Sidebar → Tabs Options:**
-  - **Tabs:** **Shown First** (the panel open on load, `data-active`), **Alignment** of the buttons (Start, Center, End), chips **Hash URL** (writes the panel's `#id` to the address, `data-hash`) and **Vertical** (buttons in a column beside the panels from tablets up).
+  - **Tabs:** **Shown First** (the panel open on load, `data-active`), **Alignment** of the buttons (Start, Center, End), chips **Hash URL** (writes the panel's `#id` to the address, `data-hash`) **Grid Layout** (the wrapper becomes a Phenix `row`, the buttons and the panels become columns) and **Stacked Buttons** (buttons in a column, one under the other). Grid Layout with Stacked Buttons gives vertical tabs.
+  - **Layout** (with Grid Layout, per screen): **Buttons Column** and **Panels Column** (Default, Auto, Fill or 1 to 12 of 12; by default 12, then 3 and 9 from tablets up) and **Columns Gap** (`gpx-*`). Use it inside a Container or a padded section: the row's gutters reach past its edges.
   - **Buttons:** **Color**, **Shape** (Rounded, Pills, Square) and **Size**. The buttons are Phenix outline buttons; the active one is filled.
 - **Styling · Per Screen:** the screen tabs and the shared panels for the wrapper.
 
@@ -68,3 +69,14 @@ The Tabs block keeps the panels in step: each panel gets a unique `#id` (a copie
 ```
 
 `custom` on the navigation turns off the default white active style of `.tabs-navigation`, so the button colors apply.
+
+With Grid Layout and Stacked Buttons:
+
+```html
+<div class="wp-block-phenix-tabs px-tabs row gpx-20">
+  <div class="tabs-navigation custom flexbox flow-columns col-12 col-md-3 mb-20">…buttons with mb-10…</div>
+  <div class="tabs-panels col-12 col-md-9">…Tab Panel blocks…</div>
+</div>
+```
+
+Tabs saved with the earlier **Vertical** chip (a `flexbox align-start-y` wrapper) open as Grid Layout with Stacked Buttons and save the markup above.

@@ -7,11 +7,12 @@ import {PanelBody, ToolbarGroup, ToolbarButton} from '@wordpress/components';
 import {BlockControls, InspectorControls, useBlockProps, useInnerBlocksProps} from '@wordpress/block-editor';
 
 //====> Phenix Modules <====//
-import {DEFAULTS, styleAttributes} from './design';
+import {DEFAULTS, itemContent, styleAttributes, wrapperClasses} from './design';
+import {gapOptions, sizeOptions} from '../tabs/grid';
 import PhenixSelect from '../px-controls/select';
 import OptionChips from '../px-controls/option-chips';
 import SectionBar from '../px-controls/section-bar';
-import ScreensBar from '../px-controls/screens-bar';
+import ScreensBar, {screenTitle} from '../px-controls/screens-bar';
 import StylingPanels from '../px-controls/sets/styling-panels';
 import StylingToolbar from '../px-controls/sets/styling-toolbar';
 
@@ -32,8 +33,8 @@ const icons = [
 
 const tags = ['h2', 'h3', 'h4', 'h5', 'h6', 'p', 'div'].map(tag => ({label: tag.toUpperCase(), value: tag}));
 
-//===> New Item: an empty title and a paragraph <===//
-export const newItem = (title = "") => createBlock('phenix/accordion-item', {title}, [createBlock('phenix/text', {})]);
+//===> New Item: an empty title and placeholder content <===//
+export const newItem = (title = "") => createBlock('phenix/accordion-item', {title}, itemContent().map(([name, attributes]) => createBlock(name, attributes)));
 
 //====> Edit Mode <====//
 export default function Edit({attributes, setAttributes, clientId}) {
@@ -50,6 +51,7 @@ export default function Edit({attributes, setAttributes, clientId}) {
 
     //===> Sidebar State: the screen the per-screen panels edit <===//
     const [screen, setScreen] = useState("");
+    const screenKey = (name) => screen ? `${name}-${screen}` : name;
 
     //===> Add an Item at the End <===//
     const count = useSelect(select => select('core/block-editor').getBlockCount(clientId), [clientId]);
@@ -59,14 +61,15 @@ export default function Edit({attributes, setAttributes, clientId}) {
     //===> Block Properties <===//
     const renderProps = PhenixBlocks.OptionsRenderer({attributes: styleAttributes(attributes), blockProps: useBlockProps()});
     const blockProps = renderProps.blockProps;
-    blockProps.className += ` pds-accordion-editor ${renderProps.container.className}`;
+    blockProps.className += ` pds-accordion-editor pds-canvas-label ${wrapperClasses({grid: setting.grid, gap: setting.gap})} ${renderProps.container.className}`;
+    blockProps['data-pds-label'] = __("Accordion Wrapper", "pds-blocks");
 
     //===> Inner Blocks: items only <===//
     const innerBlocksProps = useInnerBlocksProps(blockProps, {
         allowedBlocks: ['phenix/accordion-item'],
         template: [
-            ['phenix/accordion-item', {title: __("First question", "pds-blocks"), open: true}, [['phenix/text', {}]]],
-            ['phenix/accordion-item', {title: __("Second question", "pds-blocks")}, [['phenix/text', {}]]],
+            ['phenix/accordion-item', {title: __("First question", "pds-blocks"), open: true}, itemContent()],
+            ['phenix/accordion-item', {title: __("Second question", "pds-blocks")}, itemContent()],
         ],
         renderAppender: false,
     });
@@ -96,12 +99,20 @@ export default function Edit({attributes, setAttributes, clientId}) {
                 </div>
                 <OptionChips items={[
                     {name: "hover", label: __("Open on Hover", "pds-blocks"), checked: setting.hover || false, onChange: set_setting},
+                    {name: "grid", label: __("Grid Layout", "pds-blocks"), checked: setting.grid || false, onChange: set_setting},
                 ]} />
             </PanelBody>
 
             {/*===> Styling per Screen <===*/}
             <SectionBar label={__("Styling · Per Screen", "pds-blocks")} />
             <ScreensBar value={screen} onChange={setScreen} />
+            {/*===> Layout: with Grid Layout the Accordion is a row and each item sits in a column <===*/}
+            {setting.grid ? <PanelBody className="pds-ui" title={screenTitle(__("Layout", "pds-blocks"), screen)} initialOpen={true}>
+                <div className='pds-field-pair' key={`layout-${screen}`}>
+                    <div><PhenixSelect key={`item-${screen}-${setting[screenKey('item')]}`} name={screenKey('item')} label={__("Items Column", "pds-blocks")} value={setting[screenKey('item')] ?? ""} onChange={set_setting} options={sizeOptions()} /></div>
+                    {!screen ? <div><PhenixSelect key={`gap-${setting.gap}`} name="gap" label={__("Columns Gap", "pds-blocks")} value={setting.gap || ""} onChange={set_setting} options={gapOptions()} /></div> : null}
+                </div>
+            </PanelBody> : null}
             <StylingPanels attributes={attributes} setAttributes={setAttributes} screen={screen} />
         </InspectorControls>
         <div {...innerBlocksProps} />

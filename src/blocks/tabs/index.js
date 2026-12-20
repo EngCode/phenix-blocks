@@ -6,6 +6,7 @@
 
 //===> Modules <===//
 import Edit from './edit';
+import deprecated from './deprecated';
 import metadata from './block.json';
 import {DEFAULTS, styleAttributes, tabsClasses} from './design';
 import {registerBlockType} from '@wordpress/blocks';
@@ -38,4 +39,5 @@ registerBlockType(metadata, {
     icon : <svg viewBox="0 0 24 24" fill="none" stroke="#000" strokeWidth="1.5"><path d="M3 9h18v11H3zM3 9V5h6v4M9 5h6v4"/></svg>,
     edit : Edit,
     save,
+    deprecated,
 });

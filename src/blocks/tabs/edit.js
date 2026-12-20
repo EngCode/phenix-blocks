@@ -7,11 +7,12 @@ import {PanelBody, ToolbarGroup, ToolbarButton} from '@wordpress/components';
 import {BlockControls, InspectorControls, RichText, useBlockProps, useInnerBlocksProps} from '@wordpress/block-editor';
 
 //====> Phenix Modules <====//
-import {DEFAULTS, panelId, styleAttributes, tabsClasses} from './design';
+import {DEFAULTS, panelContent, panelId, styleAttributes, tabsClasses} from './design';
+import {gapOptions, sizeOptions} from './grid';
 import PhenixSelect from '../px-controls/select';
 import OptionChips from '../px-controls/option-chips';
 import SectionBar from '../px-controls/section-bar';
-import ScreensBar from '../px-controls/screens-bar';
+import ScreensBar, {screenTitle} from '../px-controls/screens-bar';
 import StylingPanels from '../px-controls/sets/styling-panels';
 import StylingToolbar from '../px-controls/sets/styling-toolbar';
 
@@ -31,7 +32,7 @@ const aligns = [
 ];
 
 //===> New Panel <===//
-const newPanel = (title) => createBlock('phenix/tab-panel', {title}, [createBlock('phenix/text', {})]);
+const newPanel = (title) => createBlock('phenix/tab-panel', {title}, panelContent().map(([name, attributes]) => createBlock(name, attributes)));
 
 //====> Edit Mode <====//
 export default function Edit({attributes, setAttributes, clientId}) {
@@ -46,8 +47,12 @@ export default function Edit({attributes, setAttributes, clientId}) {
         setAttributes({setting: {...attributes.setting, [name]: target.type === 'checkbox' ? target.checked : (name === 'active' ? parseInt(target.value) || 0 : target.value)}});
     };
 
+    //===> Show Every Panel in the Canvas (editor only), each with its label <===//
+    const [showAll, setShowAll] = useState(false);
+
     //===> Sidebar State: the screen the per-screen panels edit <===//
     const [screen, setScreen] = useState("");
+    const screenKey = (name) => screen ? `${name}-${screen}` : name;
 
     //===> Panels, and the one that holds the selection <===//
     const {panels, selectedPanel} = useSelect(select => {
@@ -101,8 +106,8 @@ export default function Edit({attributes, setAttributes, clientId}) {
     const innerBlocksProps = useInnerBlocksProps({className: `pds-tabs-panels ${classes.panels.replace('tabs-panels', '')}`}, {
         allowedBlocks: ['phenix/tab-panel'],
         template: [
-            ['phenix/tab-panel', {title: __("Tab 1", "pds-blocks")}, [['phenix/text', {}]]],
-            ['phenix/tab-panel', {title: __("Tab 2", "pds-blocks")}, [['phenix/text', {}]]],
+            ['phenix/tab-panel', {title: __("Tab 1", "pds-blocks")}, panelContent()],
+            ['phenix/tab-panel', {title: __("Tab 2", "pds-blocks")}, panelContent()],
         ],
         renderAppender: false,
     });
@@ -112,6 +117,7 @@ export default function Edit({attributes, setAttributes, clientId}) {
         <BlockControls>
             <ToolbarGroup>
                 <ToolbarButton icon="plus" label={__("Add Tab", "pds-blocks")} onClick={addPanel} />
+                <ToolbarButton icon="editor-ul" label={__("Show All Panels", "pds-blocks")} isPressed={showAll} onClick={() => setShowAll(!showAll)} />
             </ToolbarGroup>
             <StylingToolbar attributes={attributes} setAttributes={setAttributes} />
         </BlockControls>
@@ -124,7 +130,8 @@ export default function Edit({attributes, setAttributes, clientId}) {
                 </div>
                 <OptionChips items={[
                     {name: "hash", label: __("Hash URL", "pds-blocks"), checked: setting.hash, onChange: set_setting},
-                    {name: "vertical", label: __("Vertical", "pds-blocks"), checked: setting.vertical, onChange: set_setting},
+                    {name: "grid", label: __("Grid Layout", "pds-blocks"), checked: setting.grid, onChange: set_setting},
+                    {name: "stacked", label: __("Stacked Buttons", "pds-blocks"), checked: setting.stacked, onChange: set_setting},
                 ]} />
             </PanelBody>
             <PanelBody className="pds-ui" title={__("Buttons", "pds-blocks")} initialOpen={true}>
@@ -140,18 +147,28 @@ export default function Edit({attributes, setAttributes, clientId}) {
             {/*===> Styling per Screen <===*/}
             <SectionBar label={__("Styling · Per Screen", "pds-blocks")} />
             <ScreensBar value={screen} onChange={setScreen} />
+            {/*===> Layout: with Grid Layout the wrapper is a row, the buttons and the panels its columns <===*/}
+            {setting.grid ? <PanelBody className="pds-ui" title={screenTitle(__("Layout", "pds-blocks"), screen)} initialOpen={true}>
+                <div className='pds-field-pair' key={`layout-${screen}`}>
+                    <div><PhenixSelect key={`nav-${screen}-${setting[screenKey('nav')]}`} name={screenKey('nav')} label={__("Buttons Column", "pds-blocks")} value={setting[screenKey('nav')] ?? ""} onChange={set_setting} options={sizeOptions()} /></div>
+                    <div><PhenixSelect key={`panels-${screen}-${setting[screenKey('panels')]}`} name={screenKey('panels')} label={__("Panels Column", "pds-blocks")} value={setting[screenKey('panels')] ?? ""} onChange={set_setting} options={sizeOptions()} /></div>
+                </div>
+                {!screen ? <div className='pds-field-pair'>
+                    <div><PhenixSelect key={`gap-${setting.gap}`} name="gap" label={__("Columns Gap", "pds-blocks")} value={setting.gap} onChange={set_setting} options={gapOptions()} /></div>
+                </div> : null}
+            </PanelBody> : null}
             <StylingPanels attributes={attributes} setAttributes={setAttributes} screen={screen} />
         </InspectorControls>
         <div {...blockProps}>
             {/*===> Buttons: click to show a panel, type to rename it <===*/}
-            <div className={classes.nav.replace('tabs-navigation custom ', 'pds-tabs-nav ')} role="tablist">
+            <div className={`${classes.nav.replace('tabs-navigation custom ', 'pds-tabs-nav ')} pds-canvas-label`} data-pds-label={__("Tabs Buttons", "pds-blocks")} role="tablist">
                 {panels.map((panel, index) => <div key={panel.clientId} role="tab" aria-selected={index === shown} className={`${classes.button}${index === shown ? ' active' : ''}`} onClick={() => setCurrent(index)}>
                     <RichText tagName="span" value={panel.attributes.title} allowedFormats={[]} placeholder={sprintf(__("Tab %d", "pds-blocks"), index + 1)} onChange={(title) => updateBlockAttributes(panel.clientId, {title})} />
                 </div>)}
                 <div role="button" tabIndex={0} className={`${classes.button.replace(/\b(primary|secondary|dark|gray|success|danger|warning|info|light)\b/, 'gray')}`} title={__("Add Tab", "pds-blocks")} onClick={addPanel} onKeyDown={(event) => event.key === 'Enter' && addPanel()}>+</div>
             </div>
             {/*===> Only the shown panel is visible in the canvas <===*/}
-            <style>{`#block-${clientId} > .pds-tabs-panels > .wp-block-phenix-tab-panel:not(:nth-child(${shown + 1})) {display: none;}`}</style>
+            {showAll ? null : <style>{`#block-${clientId} > .pds-tabs-panels > .wp-block-phenix-tab-panel:not(:nth-child(${shown + 1})) {display: none;}`}</style>}
             <div {...innerBlocksProps} />
         </div>
     </>);

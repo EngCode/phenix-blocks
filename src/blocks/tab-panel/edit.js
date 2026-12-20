@@ -4,13 +4,14 @@ import {PanelBody} from '@wordpress/components';
 import {InspectorControls, useBlockProps, useInnerBlocksProps} from '@wordpress/block-editor';
 
 //====> Phenix Modules <====//
-import {panelId} from '../tabs/design';
+import {panelContent, panelId} from '../tabs/design';
 import PhenixInput from '../px-controls/input';
 
 //====> Edit Mode: the Tabs block shows one panel at a time and keeps the IDs unique <====//
 export default function Edit({attributes, setAttributes}) {
-    const blockProps = useBlockProps({className: 'pds-tab-panel'}),
-          innerBlocksProps = useInnerBlocksProps(blockProps, {template: [['phenix/text', {}]]});
+    //===> Canvas Label: the panel's #id and title <===//
+    const blockProps = useBlockProps({className: 'pds-tab-panel pds-canvas-label', 'data-pds-label': [attributes.panelId ? `#${attributes.panelId}` : '', attributes.title].filter(Boolean).join(' - ') || __("Tab Panel", "pds-blocks")}),
+          innerBlocksProps = useInnerBlocksProps(blockProps, {template: panelContent()});
 
     return (<>
         <InspectorControls>

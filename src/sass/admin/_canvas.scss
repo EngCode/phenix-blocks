@@ -437,3 +437,37 @@ $pds-card-items: '> .wp-block-phenix-card > * > :not(style, svg)';
 @include medium() {@include pds_slider_view('data-md');}
 @include large() {@include pds_slider_view('data-lg');}
 @include xlarge() {@include pds_slider_view('data-xl');}
+
+/*==== Tabs and Accordion Blocks: dashed outlines and small labels, as the class-built ones have ====*/
+.editor-styles-wrapper .pds-canvas-label {
+	position: relative;
+	outline: 1px dashed var(--primary-color);
+	outline-offset: -1px;
+	/*==== Label: the data-pds-label text, at the top end ====*/
+	&::after {
+		top: 0;
+		z-index: 5;
+		font-size: 11px;
+		line-height: 1.4;
+		padding: 3px 8px;
+		position: absolute;
+		pointer-events: none;
+		font-weight: normal;
+		font-style: normal;
+		font-family: system-ui, sans-serif;
+		inset-inline-end: 0;
+		content: attr(data-pds-label);
+		color: var(--primary-reverse);
+		background-color: var(--primary-color);
+	}
+	/*==== Trigger: the label at the start, the icon is at the end ====*/
+	&.pds-label-start::after {
+		inset-inline-end: auto;
+		inset-inline-start: 0;
+	}
+	/*==== Item: the label at the bottom end, clear of the wrapper label ====*/
+	&.pds-label-bottom::after {
+		top: auto;
+		bottom: 0;
+	}
+}

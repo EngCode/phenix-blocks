@@ -7,7 +7,7 @@
 //===> Modules <===//
 import Edit from './edit';
 import metadata from './block.json';
-import {styleAttributes} from './design';
+import {styleAttributes, wrapperClasses} from './design';
 import {registerBlockType} from '@wordpress/blocks';
 import {InnerBlocks, useBlockProps} from '@wordpress/block-editor';
 
@@ -17,8 +17,8 @@ const save = ({attributes}) => {
     const renderProps = window.PhenixBlocks.OptionsRenderer({attributes: styleAttributes(attributes), blockProps: useBlockProps.save(), isSave: true});
     const blockProps = renderProps.blockProps;
 
-    //===> Wrapper Classes: hover opens the items (px-accordion-hover) <===//
-    blockProps.className += ` px-accordion${attributes.setting?.hover ? ' px-accordion-hover' : ''} ${renderProps.container.className}`;
+    //===> Wrapper Classes: hover opens the items (px-accordion-hover); Grid Layout makes it a row <===//
+    blockProps.className += ` px-accordion ${wrapperClasses(attributes.setting)} ${renderProps.container.className}`;
     blockProps.className = blockProps.className.replace(/\s+/g, ' ').trim();
 
     return (<div {...blockProps}>

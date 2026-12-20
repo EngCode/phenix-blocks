@@ -51,10 +51,11 @@ Questions and answers, or any list of items where one opens at a time. It writes
   - **Design:** Boxed (white box with a light border), Lined (a line under each item) or Plain.
   - **Icon:** Plus / Minus, Chevron, Angle, Caret (Font Awesome; the script swaps plus to minus and down to up when an item opens) or None.
   - **Title Size**, **Title Weight** and **Title Tag** (H2 to H6, P or DIV).
-  - Chip **Open on Hover** (adds `px-accordion-hover`).
+  - Chips **Open on Hover** (adds `px-accordion-hover`) and **Grid Layout** (the wrapper becomes a Phenix `row` and each item is wrapped in a column; the script still opens one item at a time).
+  - **Layout** (with Grid Layout, per screen): **Items Column** (Default, Auto, Fill or 1 to 12 of 12; 12 by default) and **Columns Gap** (`gpx-*`). `6` from tablets up gives two items per row. Use it inside a Container or a padded section: the row's gutters reach past its edges.
 - **Styling · Per Screen:** the screen tabs and the shared panels for the wrapper.
 
-In the canvas an item shows its content while it or a block inside it is selected, or when it is set to **Open on Load**.
+In the canvas an item shows its content while it or a block inside it is selected, or when it is set to **Open on Load**. New items start with a placeholder paragraph. Dashed labels mark the parts: **Accordion Wrapper**, **Accordion Item**, **Trigger** and **Content**.
 
 ## Output
 
@@ -66,5 +67,7 @@ In the canvas an item shows its content while it or a block inside it is selecte
   </div>
 </div>
 ```
+
+With Grid Layout each item saves a column around the item: `<div class="wp-block-phenix-accordion-item col-12 col-md-6"><div class="accordion-item …">…</div></div>`, inside `<div class="wp-block-phenix-accordion px-accordion row">`.
 
 Each item saves the design it copied from the Accordion (`design` attribute), because a block's `save()` can't read its parent.

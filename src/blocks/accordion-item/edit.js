@@ -6,7 +6,7 @@ import {PanelBody} from '@wordpress/components';
 import {InspectorControls, RichText, useBlockProps, useInnerBlocksProps} from '@wordpress/block-editor';
 
 //====> Phenix Modules <====//
-import {DESIGN_KEYS, itemClasses} from '../accordion/design';
+import {DESIGN_KEYS, itemClasses, itemContent} from '../accordion/design';
 import OptionChips from '../px-controls/option-chips';
 
 //===> The Accordion's Design, without the options that stay on the Accordion <===//
@@ -29,10 +29,19 @@ export default function Edit({attributes, setAttributes, clientId, context, isSe
     //===> Classes: the saved ones, without the hooks of the front-end script <===//
     const classes = itemClasses(design),
           TagName = classes.tagName,
-          blockProps = useBlockProps({className: `pds-accordion-item ${classes.item}`}),
-          innerBlocksProps = useInnerBlocksProps({className: `pds-accordion-content ${classes.content}`}, {template: [['phenix/text', {}]]});
+          itemProps = {className: `pds-accordion-item pds-canvas-label pds-label-bottom ${classes.item}`, 'data-pds-label': __("Accordion Item", "pds-blocks")},
+          blockProps = useBlockProps(classes.column ? {className: classes.column} : itemProps),
+          innerBlocksProps = useInnerBlocksProps({className: `pds-accordion-content pds-canvas-label ${classes.content}`, 'data-pds-label': __("Content", "pds-blocks")}, {template: itemContent()});
 
-    //===> Render <===//
+    //===> The Item: the trigger (with its label) and the content, kept in the canvas while closed so the inner blocks stay mounted <===//
+    const item = (<>
+        <TagName className={`pds-canvas-label pds-label-start ${classes.button.replace(/\bfa-plus\b/, isOpen ? 'fa-minus' : 'fa-plus').replace(/\b(fa-[a-z]+)-down\b/, isOpen ? '$1-up' : '$1-down')}`} data-pds-label={__("Trigger", "pds-blocks")}>
+            <RichText tagName="span" value={attributes.title} onChange={(title) => setAttributes({title})} placeholder={__("Item title", "pds-blocks")} allowedFormats={['core/bold', 'core/italic']} />
+        </TagName>
+        <div {...innerBlocksProps} hidden={!isOpen} />
+    </>);
+
+    //===> Render: with Grid Layout the block is the column and the item is inside it <===//
     return (<>
         <InspectorControls>
             <PanelBody className="pds-ui" title={__("Item", "pds-blocks")} initialOpen={true}>
@@ -41,12 +50,6 @@ export default function Edit({attributes, setAttributes, clientId, context, isSe
                 ]} />
             </PanelBody>
         </InspectorControls>
-        <div {...blockProps}>
-            <TagName className={`${classes.button.replace(/\bfa-plus\b/, isOpen ? 'fa-minus' : 'fa-plus').replace(/\b(fa-[a-z]+)-down\b/, isOpen ? '$1-up' : '$1-down')}`}>
-                <RichText tagName="span" value={attributes.title} onChange={(title) => setAttributes({title})} placeholder={__("Item title", "pds-blocks")} allowedFormats={['core/bold', 'core/italic']} />
-            </TagName>
-            {/*===> Kept in the canvas while closed, so the inner blocks stay mounted <===*/}
-            <div {...innerBlocksProps} hidden={!isOpen} />
-        </div>
+        {classes.column ? <div {...blockProps}><div {...itemProps}>{item}</div></div> : <div {...blockProps}>{item}</div>}
     </>);
 }

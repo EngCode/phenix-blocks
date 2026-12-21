@@ -144,7 +144,7 @@ export default function Edit({ attributes, setAttributes, clientId, part }) {
                             <PhenixNumber name={`size-${screen}`} label={`${__("Column Size", "pds-blocks")} (size-${screen})`} min={0} max={13} value={attributes.responsive[`size-${screen}`] || 0} onChange={(target) => set_responsive(target)} />
                         </div> : <>
                             <div className='col-6'><PhenixNumber name="size" label={`${__("Column Size", "pds-blocks")} (size)`} min={0} max={13} value={attributes.size || 0} onChange={set_value} /></div>
-                            <div className='col-6'><PhenixNumber name="size-sm" label={`${__("Column Size", "pds-blocks")} (size-sm)`} min={0} max={13} value={attributes.responsive['size-sm'] || 0} onChange={(target) => set_responsive(target)} /></div>
+                            <div className='col-6'><PhenixNumber name="size-sm" label={`${__("Column Size", "pds-blocks")} (sm)`} min={0} max={13} value={attributes.responsive['size-sm'] || 0} onChange={(target) => set_responsive(target)} /></div>
                         </>}
                     </div> : null}
                     {/*===> Self Align <===*/}

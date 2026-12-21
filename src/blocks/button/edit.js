@@ -32,9 +32,11 @@ import EffectsSet from '../px-controls/sets/effects';
 import BorderSet from '../px-controls/sets/border';
 import StylingPanels from '../px-controls/sets/styling-panels';
 import StylingToolbar from '../px-controls/sets/styling-toolbar';
+import StatesPanel, {statesStyle} from '../px-controls/sets/states';
 
 //====> Edit Mode <====//
-export default function Edit({ attributes, setAttributes, clientId }) {    
+//===> part: a block built on the Button (Tab Button): {name, hideLink} hides the link, trigger and lightbox options <===//
+export default function Edit({ attributes, setAttributes, clientId, part }) {
     //====> Attributes Renderers <====//
     const PhenixBlocks = window.PhenixBlocks;
     const OptionsRenderer = PhenixBlocks.OptionsRenderer;
@@ -69,8 +71,11 @@ export default function Edit({ attributes, setAttributes, clientId }) {
     const btnSize = screen ? (attributes.responsive[`size-${screen}-${screen}`] || attributes.responsive[`size-${screen}`] || "") : (attributes.responsive.size || "");
 
     //===> Get Block Properties <===//
-    const renderProps = OptionsRenderer({attributes: attributes, blockProps: useBlockProps(), hasColors: true});
+    const renderProps = OptionsRenderer({attributes: {...attributes, states: null}, blockProps: useBlockProps(), hasColors: true});
     const blockProps = renderProps.blockProps;
+    const states = statesStyle(attributes.states);
+    if (Object.keys(states).length) blockProps.style = {...(blockProps.style || {}), ...states};
+    const hideLink = !!part?.hideLink;
     const uniqueKey = blockProps.id;
 
     //===> Set Layout Options <===//
@@ -89,7 +94,8 @@ export default function Edit({ attributes, setAttributes, clientId }) {
     return (<> 
         {/*====> Toolbar: the link only; every other option is in the sidebar (PB-386) <====*/}
         <BlockControls>
-            <ToolbarGroup className="pds-ui" key={`${uniqueKey}-toolbar`} label={__("Quick Settings", "pds-blocks")}>
+            {part?.toolbar || null}
+            {!hideLink ? <ToolbarGroup className="pds-ui" key={`${uniqueKey}-toolbar`} label={__("Quick Settings", "pds-blocks")}>
                 {/*===> Link Input <===*/}
                 {attributes.isLink ? <PxDropDown title={__("URL Options", "pds-blocks")} button={`bg-transparent fs-16 square pxi-link color-success divider-e border-alpha-25 h-100`} dropList="fs-14 w-min-260">
                     <li key="link" className='pdx-15 pdt-10 pdb-0 mb-0'>
@@ -110,7 +116,7 @@ export default function Edit({ attributes, setAttributes, clientId }) {
                 <OptionControl key={`isLink-${uniqueKey}`} name={`isLink`} value={`boolean`} checked={attributes.isLink || false} onChange={set_value} type='button-checkbox' className='inline-block'>
                     <span className='btn bg-transparent fs-16 square tooltip-bottom pxi-link' data-title={__("Convert to Link", "pds-blocks")}></span>
                 </OptionControl>}
-            </ToolbarGroup>
+            </ToolbarGroup> : null}
             {/*===> Shortcuts to Sizes, Typography and Colors (PB-500) <===*/}
             <StylingToolbar attributes={attributes} setAttributes={setAttributes} bgOnly="onlyCG" typographyExclude="align" />
         </BlockControls>
@@ -118,6 +124,7 @@ export default function Edit({ attributes, setAttributes, clientId }) {
         {/*====> Controls Layout: own options → screens bar → per-screen styling → More panels (PB-384) <====*/}
         <InspectorControls key={`${uniqueKey}-inspector`}>
             {/*===> Button Options <===*/}
+            {part?.panels || null}
             <SectionBar label={__("Button Options", "pds-blocks")} />
             <PanelBody className="pds-ui" title={__("Button", "pds-blocks")} initialOpen={true}>
                 {/*===> Button Type and HTML ID <===*/}
@@ -133,24 +140,28 @@ export default function Edit({ attributes, setAttributes, clientId }) {
                 <OptionChips items={[
                     {name: "outline", value: "outline", label: __("Outline", "pds-blocks"), checked: attributes.outline || false, onChange: set_value},
                     {name: "hover-style", value: "boolean", label: __("Hover Style", "pds-blocks"), checked: attributes.style['hover-style'] || false, onChange: set_style},
-                    {name: "isLink", value: "boolean", label: __("Link", "pds-blocks"), checked: attributes.isLink || false, onChange: set_value},
-                    {name: "isLightBox", value: "boolean", label: __("Lightbox", "pds-blocks"), checked: attributes.isLightBox || false, onChange: set_value},
+                    ...(hideLink ? [] : [
+                        {name: "isLink", value: "boolean", label: __("Link", "pds-blocks"), checked: attributes.isLink || false, onChange: set_value},
+                        {name: "isLightBox", value: "boolean", label: __("Lightbox", "pds-blocks"), checked: attributes.isLightBox || false, onChange: set_value},
+                    ]),
                 ]} />
             </PanelBody>
+            {/*===> Hover & Active Colors <===*/}
+            <StatesPanel attributes={attributes} setAttributes={setAttributes} initialOpen={!!part} />
             {/*===> Trigger: opens a menu or a modal <===*/}
-            <PanelBody className="pds-ui" title={__("Trigger", "pds-blocks")} initialOpen={!!(attributes.data_id || attributes.data_modal)}>
+            {!hideLink ? <PanelBody className="pds-ui" title={__("Trigger", "pds-blocks")} initialOpen={!!(attributes.data_id || attributes.data_modal)}>
                 <div className='pds-field-pair'>
                     <div><SelectFromData key={`data-id-${uniqueKey}`} options="menu-locations" name="data_id" label={__("Menu (ID)", "pds-blocks")} value={attributes.data_id} valueSetter={set_value} /></div>
                     <div><TextControl key={`data-modal-${uniqueKey}`} label={__("Modal (ID)", "pds-blocks")} value={attributes.data_modal} onChange={set_data_modal} /></div>
                 </div>
-            </PanelBody>
+            </PanelBody> : null}
             {/*===> Link Options <===*/}
-            {attributes.isLink ? <PanelBody className="pds-ui" title={__("Link", "pds-blocks")} initialOpen={true}>
+            {attributes.isLink && !hideLink ? <PanelBody className="pds-ui" title={__("Link", "pds-blocks")} initialOpen={true}>
                 <LinkControlSearchInput key={`url-${uniqueKey}`} name="url" placeholder={__("URL or Page Name", "pds-blocks")} onChange={set_url} value={attributes.url === "#none" ? "" : attributes.url} allowDirectEntry={false} withURLSuggestion={false} withCreateSuggestion={false} renderSuggestions={(props) => SuggestionsUrl(props)} />
                 <OptionChips items={[{name: "inNewTab", value: "boolean", label: __("Open in New Tab", "pds-blocks"), checked: attributes.inNewTab || false, onChange: set_value}]} />
             </PanelBody> : null}
             {/*===> Lightbox Options <===*/}
-            {attributes.isLightBox ? <PanelBody className="pds-ui" title={__("Lightbox", "pds-blocks")} initialOpen={true}>
+            {attributes.isLightBox && !hideLink ? <PanelBody className="pds-ui" title={__("Lightbox", "pds-blocks")} initialOpen={true}>
                 <div className='mb-15'>
                     <PhenixSelect key={`lightbox-type-${attributes.lightbox_type}`} name="lightbox_type" label={__("Source Type", "pds-blocks")} placeholder={__("Source Type", "pds-blocks")} value={attributes.lightbox_type} onChange={set_value} options={PhenixBlocks.dataLists.lightbox.types} />
                 </div>

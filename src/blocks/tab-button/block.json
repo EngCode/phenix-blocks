@@ -1,0 +1,97 @@
+{
+	"apiVersion": 3,
+	"name": "phenix/tab-button",
+	"version": "2.0.0",
+	"title": "Tab Button",
+	"category": "phenix-blocks",
+	"description": "A button of a Tabs block: the Button options, with hover and active colors. It opens its panel.",
+	"parent": [
+		"phenix/tabs-navigation"
+	],
+	"usesContext": [
+		"postId",
+		"postType",
+		"phenix/userId",
+		"phenix/termId"
+	],
+	"supports": {
+		"html": false,
+		"renaming": true,
+		"reusable": false,
+		"__experimentalMetadata": true,
+		"interactivity": {
+			"clientNavigation": true
+		}
+	},
+	"attributes": {
+		"htmlAttributes": {
+			"type": "array"
+		},
+		"id": {
+			"type": "string",
+			"default": ""
+		},
+		"className": {
+			"type": "string",
+			"default": ""
+		},
+		"metadata": {
+			"type": "object",
+			"default": {}
+		},
+		"isLink": {
+			"type": "boolean",
+			"default": true
+		},
+		"iconLabel": {
+			"type": "boolean",
+			"default": false
+		},
+		"iconEnd": {
+			"type": "boolean",
+			"default": false
+		},
+		"label": {
+			"type": "string",
+			"default": "Tab"
+		},
+		"url": {
+			"type": "string",
+			"default": ""
+		},
+		"type": {
+			"type": "string",
+			"default": "btn"
+		},
+		"icon": {
+			"type": "string",
+			"default": "fas fa-icons"
+		},
+		"size": {
+			"type": "string",
+			"default": "normal"
+		},
+		"outline": {
+			"type": "string",
+			"default": ""
+		},
+		"states": {
+			"type": "object",
+			"default": {}
+		},
+		"typography": {
+			"type": "object",
+			"default": {}
+		},
+		"style": {
+			"type": "object",
+			"default": {}
+		},
+		"responsive": {
+			"type": "object",
+			"default": {}
+		}
+	},
+	"textdomain": "pds-blocks",
+	"editorScript": "file:./index.js"
+}

@@ -41,6 +41,7 @@ title: "Button"
 | `isLightBox` | boolean | `false` |
 | `lightbox_src` | boolean | `false` |
 | `lightbox_type` | string | `"image"` |
+| `states` | object | `{}` |
 | `typography` | object | `{}` |
 | `style` | object | `{}` |
 | `responsive` | object | `{}` |
@@ -70,13 +71,22 @@ Buttons and links: a normal button, an icon button or a square icon-only button.
 ## Editor options
 
 - **Sidebar** (same order as every redesigned block, see [Grid Row](/blocks/grid-row#editor-options)):
-  - **Button Options:** **Button** (**Type** and **HTML ID** side by side; **Button Label** for Icon Only buttons; **Outline**, **Hover Style** (custom hover style), **Link** (the button becomes an `<a>`) and **Lightbox** (opens an image, video or embed source)), **Trigger** (closed unless set: **Menu (ID)** makes the button toggle a responsive menu, `menu-toggle` + `data-id`; **Modal (ID)** makes it open the [Popup](./popup) with that ID, `data-modal`), **Link** when it is on (the address and "Open in New Tab"), **Lightbox** when it is on (**Source Type**, the source address or an upload, and **Upload Source**), **Icon** for the Text/Icon and Icon Only types (the icon, "Large icon", "Labeled", "Responsive" and "Reverse Position").
+  - **Button Options:** **Button** (**Type** and **HTML ID** side by side; **Button Label** for Icon Only buttons; **Outline**, **Hover Style** (custom hover style), **Link** (the button becomes an `<a>`) and **Lightbox** (opens an image, video or embed source)), **Hover & Active** (see below), **Trigger** (closed unless set: **Menu (ID)** makes the button toggle a responsive menu, `menu-toggle` + `data-id`; **Modal (ID)** makes it open the [Popup](./popup) with that ID, `data-modal`), **Link** when it is on (the address and "Open in New Tab"), **Lightbox** when it is on (**Source Type**, the source address or an upload, and **Upload Source**), **Icon** for the Text/Icon and Icon Only types (the icon, "Large icon", "Labeled", "Responsive" and "Reverse Position").
   - **Styling · Per Screen:** the screen tabs, then **Sizes** with **Button Size** first (Tiny … xLarge; one value per screen), Typography (everything on Mobile; size per screen; no alignment), Colors & Background, and the **Optional panels** turned on with the **Panels** button (Padding, Margin, Position, Border, Effects, Animations).
 - **Toolbar:** the link (**Convert to Link**, or **URL Options** (address, Open in New Tab, Disable URL Link) when it is a link) and shortcuts to **Sizes**, **Typography** and **Colors & Background** (each with its own screen tabs, the same options as the sidebar panels). Every other option is in the sidebar (PB-386, PB-500).
 
 The shared option sets (Sizes, Style, Typography, Animation, Padding, Margin, Position, Border, Effects) are described in [Blocks → Common options](/blocks/#common-options).
 
 **Dynamic values**: its label and link can be bound to a post, user or term field (`phenix/data`). See [Dynamic Values](/editor/block-options/dynamic-values).
+
+## Hover & Active
+
+Text, background and border colors for two states, from the palette:
+
+- **Hover:** on hover, and on the current item (`active`, `px-active` or `is-active`: the current tab, a current menu item) unless Active is set.
+- **Active:** the current item only; an empty color falls back to Hover.
+
+They are saved as CSS variables on the button (`--color-hvr`, `--background-hvr`, `--border-hvr`, `--color-active`, `--background-active`, `--border-active`); the Phenix button CSS applies them over the button's own colors. A button without them saves the same markup as before.
 
 ## Output
 

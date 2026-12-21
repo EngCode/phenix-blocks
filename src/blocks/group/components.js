@@ -23,6 +23,7 @@ import {BlockControls, InspectorControls} from '@wordpress/block-editor';
 import PhenixSelect from '../px-controls/select';
 import PhenixInput from '../px-controls/input';
 import OptionChips from '../px-controls/option-chips';
+import {convertGroupTabs} from '../tabs/parts';
 
 //====> Class Checks <====//
 export const hasClass = (attributes, name) => new RegExp(`(^|\\s)${name}(\\s|$)`).test(attributes?.className || '');
@@ -71,26 +72,6 @@ export const accordionItem = (title, open = false, content = itemContent()) => [
     }, content],
 ]];
 
-//===> Tabs: the buttons Group and the panels Group <===//
-export const tabsTemplate = () => [
-    ['phenix/group', {className: 'tabs-navigation custom', isFlexbox: true, metadata: {name: __("Tabs Buttons", "pds-blocks")}, style: {support: ['enable-margin'], mb: 10}}, [
-        tabButton(__("Tab 1", "pds-blocks")),
-        tabButton(__("Tab 2", "pds-blocks")),
-    ]],
-    ['phenix/group', {className: 'tabs-panels', metadata: {name: __("Tabs Panels", "pds-blocks")}}, [tabPanel(), tabPanel('', true)]],
-];
-
-//===> Vertical Tabs: a Grid Row, the buttons in a 3/12 column, the panels in a 9/12 column (full width on phones) <===//
-export const verticalTabsTemplate = () => [
-    ['phenix/row', {flexbox: {gpx: '20'}}, [
-        ['phenix/column', {className: 'tabs-navigation custom', size: '12', responsive: {'size-md': '3'}, isFlexbox: true, flexbox: {stacked: 'flow-columns'}, metadata: {name: __("Tabs Buttons", "pds-blocks")}, style: {support: ['enable-margin'], mb: 20, 'mb-md': 0}}, [
-            tabButton(__("Tab 1", "pds-blocks"), '', {style: {background: {type: 'color', value: 'bg-primary'}, support: ['enable-margin', 'enable-radius'], mb: 10, radius: 'radius-md'}}),
-            tabButton(__("Tab 2", "pds-blocks"), '', {style: {background: {type: 'color', value: 'bg-primary'}, support: ['enable-margin', 'enable-radius'], mb: 10, radius: 'radius-md'}}),
-        ]],
-        ['phenix/column', {className: 'tabs-panels', size: '12', responsive: {'size-md': '9'}, metadata: {name: __("Tabs Panels", "pds-blocks")}}, [tabPanel(), tabPanel('', true)]],
-    ]],
-];
-
 //===> Accordion: two items, the first open <===//
 export const accordionTemplate = () => [
     accordionItem(__("First question", "pds-blocks"), true),
@@ -123,24 +104,7 @@ export const toBlocks = (template) => template.map(([name, attributes, inner]) =
 const variationIcon = (path) => <svg viewBox="0 0 24 24"><path d={path} /></svg>;
 //===> Called by ./index.js after the Group is registered <===//
 export const registerComponentVariations = () => {
-    registerBlockVariation('phenix/group', {
-        name: 'phenix-tabs', title: __("Tabs", "pds-blocks"),
-        description: __("Panels shown one at a time from a row of buttons, built from Group and Button blocks.", "pds-blocks"),
-        keywords: ['tabs', 'panels'], scope: ['inserter'],
-        icon: variationIcon('M3 5h6v3H3zm7 0h5v3h-5zM3 9h18v10H3z'),
-        attributes: {className: 'px-tabs', metadata: {name: __("Tabs", "pds-blocks")}},
-        innerBlocks: tabsTemplate(),
-        isActive: (attributes) => hasClass(attributes, 'px-tabs'),
-    });
-    registerBlockVariation('phenix/group', {
-        name: 'phenix-vertical-tabs', title: __("Vertical Tabs", "pds-blocks"),
-        description: __("Tabs with the buttons in a column beside the panels, built from Grid, Group and Button blocks.", "pds-blocks"),
-        keywords: ['tabs', 'vertical', 'panels'], scope: ['inserter'],
-        icon: variationIcon('M3 4h6v4H3zm0 5h6v4H3zm7-5h11v16H10z'),
-        attributes: {className: 'px-tabs', metadata: {name: __("Vertical Tabs", "pds-blocks")}},
-        innerBlocks: verticalTabsTemplate(),
-        isActive: () => false,
-    });
+    //===> Tabs and Vertical Tabs: replaced by the Tabs block (../tabs, 2026-12-21); a Group px-tabs converts to it from its toolbar <===//
     registerBlockVariation('phenix/group', {
         name: 'phenix-accordion', title: __("Accordion", "pds-blocks"),
         description: __("Questions and answers, one item open at a time, built from Group and Text blocks.", "pds-blocks"),
@@ -196,7 +160,7 @@ export function TabsHelper({attributes, setAttributes, clientId}) {
         };
     }, [clientId]);
 
-    const {insertBlock, removeBlocks, updateBlockAttributes, __unstableMarkNextChangeAsNotPersistent} = useDispatch('core/block-editor');
+    const {insertBlock, removeBlocks, replaceBlocks, updateBlockAttributes, __unstableMarkNextChangeAsNotPersistent} = useDispatch('core/block-editor');
 
     //===> Delete in Pairs: a deleted panel takes its button with it, and a deleted button its panel.
     // Pairs are a button and the panel its #id links to; a block moved elsewhere in the page is not deleted, so its pair stays <===//
@@ -278,10 +242,12 @@ export function TabsHelper({attributes, setAttributes, clientId}) {
             <ToolbarGroup>
                 <ToolbarButton icon="plus" label={__("Add Tab", "pds-blocks")} onClick={addTab} />
                 <ToolbarButton icon="editor-ul" label={__("Show All Panels", "pds-blocks")} isPressed={showAll} onClick={() => setShowAll(!showAll)} />
+                <ToolbarButton icon="update" label={__("Convert to Tabs Blocks", "pds-blocks")} onClick={() => replaceBlocks(clientId, convertGroupTabs(wp.data.select('core/block-editor').getBlock(clientId)))} />
             </ToolbarGroup>
         </BlockControls>
         <InspectorControls>
             <PanelBody className="pds-ui" title={__("Tabs", "pds-blocks")} initialOpen={true}>
+                <p className='fs-12 color-gray mb-10'>{__("These tabs are built from Groups. Convert them to the Tabs blocks (toolbar) for the navigation, button and panel options.", "pds-blocks")}</p>
                 <div className='pds-field-pair'>
                     <div><PhenixSelect key={`active-${active}-${panels.length}`} name="active" label={__("Shown First", "pds-blocks")} value={`${active}`} onChange={set_option} options={panels.map((panel, index) => ({label: buttons[index]?.attributes.label?.replace(/<[^>]+>/g, '') || sprintf(__("Tab %d", "pds-blocks"), index + 1), value: `${index}`}))} /></div>
                 </div>
@@ -340,39 +306,6 @@ export function AccordionHelper({attributes, setAttributes, clientId}) {
 //===> Shared Styling Attributes the old wrappers had <===//
 const styling = (attributes) => ({style: attributes.style || {}, typography: attributes.typography || {}, responsive: attributes.responsive || {}, metadata: attributes.metadata || {}});
 const columnSize = (value) => /^\d+$/.test(`${value}`) ? `${value}` : undefined;
-
-//===> Tabs: setting (color, size, shape, align, active, hash, grid, stacked, nav*, panels*, gap) and the Tab Panel blocks <===//
-export const convertTabs = (attributes, panels) => {
-    const setting = {active: 0, hash: false, color: 'primary', size: 'small', shape: 'radius-md', align: '', ...attributes.setting};
-    const active = Math.min(parseInt(setting.active) || 0, Math.max(panels.length - 1, 0));
-    const buttonStyle = {background: {type: 'color', value: `bg-${setting.color || 'primary'}`}, support: ['enable-margin', 'enable-radius'], mb: 10, radius: setting.shape || 'radius-md', ...(setting.stacked ? {} : {me: 10})};
-    const buttons = panels.map((panel, index) => createBlock('phenix/button', {isLink: true, url: `#${panel.attributes.panelId || ''}`, label: panel.attributes.title || sprintf(__("Tab %d", "pds-blocks"), index + 1), outline: 'outline', size: setting.size || 'normal', style: buttonStyle}));
-    const panelBlocks = panels.map((panel, index) => createBlock('phenix/group', {className: `tab-panel${index === active ? '' : ' hidden'}`, id: panel.attributes.panelId || '', metadata: {name: __("Tab Panel", "pds-blocks")}}, panel.innerBlocks));
-    const navFlexbox = {...(setting.stacked ? {stacked: 'flow-columns'} : {}), ...(setting.align && !setting.stacked ? {align: setting.align} : {})};
-    const wrapper = {...styling(attributes), className: 'px-tabs', htmlAttributes: [...(active ? [{name: 'data-active', value: `${active}`}] : []), ...(setting.hash ? [{name: 'data-hash', value: 'true'}] : [])]};
-    if (!wrapper.htmlAttributes.length) delete wrapper.htmlAttributes;
-
-    //===> Grid Layout: a Grid Row with the buttons and the panels in columns <===//
-    if (setting.grid || setting.vertical) {
-        const sizes = (key, fallback) => {
-            const responsive = {};
-            ['sm', 'md', 'lg', 'xl'].forEach(screen => {
-                const size = columnSize(setting[`${key}-${screen}`] ?? (screen === 'md' ? fallback : undefined));
-                if (size) responsive[`size-${screen}`] = size;
-            });
-            return {size: columnSize(setting[key]) || '12', responsive};
-        };
-        return createBlock('phenix/group', wrapper, [createBlock('phenix/row', {flexbox: setting.gap ? {gpx: `${setting.gap}`.replace('gpx-', '')} : {}}, [
-            createBlock('phenix/column', {...sizes('nav', '3'), className: 'tabs-navigation custom', isFlexbox: true, flexbox: navFlexbox, metadata: {name: __("Tabs Buttons", "pds-blocks")}, style: {support: ['enable-margin'], mb: 20, 'mb-md': 0}}, buttons),
-            createBlock('phenix/column', {...sizes('panels', '9'), className: 'tabs-panels', metadata: {name: __("Tabs Panels", "pds-blocks")}}, panelBlocks),
-        ])]);
-    }
-
-    return createBlock('phenix/group', wrapper, [
-        createBlock('phenix/group', {className: 'tabs-navigation custom', isFlexbox: true, flexbox: navFlexbox, metadata: {name: __("Tabs Buttons", "pds-blocks")}, style: {support: ['enable-margin'], mb: 10}}, buttons),
-        createBlock('phenix/group', {className: 'tabs-panels', metadata: {name: __("Tabs Panels", "pds-blocks")}}, panelBlocks),
-    ]);
-};
 
 //===> Accordion: setting (design, icon, size, weight, tagName, hover, grid, item*, gap) and the Accordion Item blocks <===//
 export const convertAccordion = (attributes, items) => {

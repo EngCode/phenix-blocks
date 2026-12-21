@@ -15,7 +15,7 @@ title: "Custom Code"
 | Rendering | dynamic (PHP: `px_custom_code_render` in `src/blocks/custom-code/index.php`) |
 | API version | 3 |
 | Parent | any |
-| Inner blocks | none |
+| Inner blocks | any |
 | Source | `src/blocks/custom-code/` |
 
 ### Attributes

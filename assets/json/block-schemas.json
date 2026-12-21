@@ -979,6 +979,9 @@
       "responsive": {
         "$ref": "#/definitions/responsive"
       },
+      "states": {
+        "type": "object"
+      },
       "style": {
         "$ref": "#/definitions/style"
       },
@@ -1216,20 +1219,83 @@
         "$ref": "#/definitions/typography"
       }
     },
-    "phenix/tab-panel": {
-      "metadata": {
-        "type": "object"
-      }
-    },
-    "phenix/tabs": {
+    "phenix/tab-button": {
       "metadata": {
         "type": "object"
       },
       "responsive": {
         "$ref": "#/definitions/responsive"
       },
-      "setting": {
-        "$ref": "#/definitions/setting"
+      "states": {
+        "type": "object"
+      },
+      "style": {
+        "$ref": "#/definitions/style"
+      },
+      "typography": {
+        "$ref": "#/definitions/typography"
+      }
+    },
+    "phenix/tab-panel": {
+      "flexbox": {
+        "$ref": "#/definitions/flexbox"
+      },
+      "metadata": {
+        "type": "object"
+      },
+      "responsive": {
+        "$ref": "#/definitions/responsive"
+      },
+      "style": {
+        "$ref": "#/definitions/style"
+      },
+      "typography": {
+        "$ref": "#/definitions/typography"
+      }
+    },
+    "phenix/tabs": {
+      "flexbox": {
+        "$ref": "#/definitions/flexbox"
+      },
+      "metadata": {
+        "type": "object"
+      },
+      "responsive": {
+        "$ref": "#/definitions/responsive"
+      },
+      "style": {
+        "$ref": "#/definitions/style"
+      },
+      "typography": {
+        "$ref": "#/definitions/typography"
+      }
+    },
+    "phenix/tabs-navigation": {
+      "flexbox": {
+        "$ref": "#/definitions/flexbox"
+      },
+      "metadata": {
+        "type": "object"
+      },
+      "responsive": {
+        "$ref": "#/definitions/responsive"
+      },
+      "style": {
+        "$ref": "#/definitions/style"
+      },
+      "typography": {
+        "$ref": "#/definitions/typography"
+      }
+    },
+    "phenix/tabs-panels": {
+      "flexbox": {
+        "$ref": "#/definitions/flexbox"
+      },
+      "metadata": {
+        "type": "object"
+      },
+      "responsive": {
+        "$ref": "#/definitions/responsive"
       },
       "style": {
         "$ref": "#/definitions/style"

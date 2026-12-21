@@ -1,12 +1,12 @@
 {
   "apiVersion": 3,
   "name": "phenix/tab-panel",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "title": "Tab Panel",
   "category": "phenix-blocks",
-  "description": "One panel of a Tabs block. Its title is the panel's button.",
+  "description": "One panel of a Tabs block: a Group with the full options, opened by its button.",
   "parent": [
-    "phenix/tabs"
+    "phenix/tabs-panels"
   ],
   "supports": {
     "html": false,
@@ -18,17 +18,44 @@
     }
   },
   "attributes": {
+    "htmlAttributes": {
+      "type": "array"
+    },
+    "visibility": {
+      "type": "string",
+      "default": ""
+    },
     "metadata": {
       "type": "object",
       "default": {}
     },
-    "title": {
+    "id": {
       "type": "string",
       "default": ""
     },
-    "panelId": {
+    "tagName": {
       "type": "string",
-      "default": ""
+      "default": "div"
+    },
+    "isFlexbox": {
+      "type": "boolean",
+      "default": false
+    },
+    "flexbox": {
+      "type": "object",
+      "default": {}
+    },
+    "typography": {
+      "type": "object",
+      "default": {}
+    },
+    "style": {
+      "type": "object",
+      "default": {}
+    },
+    "responsive": {
+      "type": "object",
+      "default": {}
     },
     "isActive": {
       "type": "boolean",

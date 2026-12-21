@@ -301,6 +301,12 @@ return array(
 				'type' => 'string',
 				'default' => 'image'
 			),
+			'states' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
 			'typography' => array(
 				'type' => 'object',
 				'default' => array(
@@ -1589,15 +1595,21 @@ return array(
 		'textdomain' => 'pds-blocks',
 		'editorScript' => 'file:./index.js'
 	),
-	'tab-panel' => array(
+	'tab-button' => array(
 		'apiVersion' => 3,
-		'name' => 'phenix/tab-panel',
-		'version' => '1.0.0',
-		'title' => 'Tab Panel',
+		'name' => 'phenix/tab-button',
+		'version' => '2.0.0',
+		'title' => 'Tab Button',
 		'category' => 'phenix-blocks',
-		'description' => 'One panel of a Tabs block. Its title is the panel\'s button.',
+		'description' => 'A button of a Tabs block: the Button options, with hover and active colors. It opens its panel.',
 		'parent' => array(
-			'phenix/tabs'
+			'phenix/tabs-navigation'
+		),
+		'usesContext' => array(
+			'postId',
+			'postType',
+			'phenix/userId',
+			'phenix/termId'
 		),
 		'supports' => array(
 			'html' => false,
@@ -1609,67 +1621,61 @@ return array(
 			)
 		),
 		'attributes' => array(
-			'metadata' => array(
-				'type' => 'object',
-				'default' => array(
-					
-				)
-			),
-			'title' => array(
-				'type' => 'string',
-				'default' => ''
-			),
-			'panelId' => array(
-				'type' => 'string',
-				'default' => ''
-			),
-			'isActive' => array(
-				'type' => 'boolean',
-				'default' => false
-			)
-		),
-		'textdomain' => 'pds-blocks',
-		'editorScript' => 'file:./index.js'
-	),
-	'tabs' => array(
-		'apiVersion' => 3,
-		'name' => 'phenix/tabs',
-		'version' => '1.0.0',
-		'title' => 'Tabs',
-		'category' => 'phenix-blocks',
-		'description' => 'Replaced by the Tabs and Vertical Tabs variations of Group. Kept for blocks saved before; convert them to Group blocks from the toolbar.',
-		'keywords' => array(
-			'tabs',
-			'panels',
-			'switcher'
-		),
-		'supports' => array(
-			'inserter' => false,
-			'html' => false,
-			'renaming' => true,
-			'__experimentalMetadata' => true,
-			'interactivity' => array(
-				'clientNavigation' => true
-			)
-		),
-		'attributes' => array(
 			'htmlAttributes' => array(
 				'type' => 'array'
 			),
+			'id' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'className' => array(
+				'type' => 'string',
+				'default' => ''
+			),
 			'metadata' => array(
 				'type' => 'object',
 				'default' => array(
 					
 				)
 			),
-			'setting' => array(
-				'type' => 'object',
-				'default' => array(
-					
-				)
+			'isLink' => array(
+				'type' => 'boolean',
+				'default' => true
 			),
-			'tabs' => array(
-				'type' => 'array',
+			'iconLabel' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'iconEnd' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'label' => array(
+				'type' => 'string',
+				'default' => 'Tab'
+			),
+			'url' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'type' => array(
+				'type' => 'string',
+				'default' => 'btn'
+			),
+			'icon' => array(
+				'type' => 'string',
+				'default' => 'fas fa-icons'
+			),
+			'size' => array(
+				'type' => 'string',
+				'default' => 'normal'
+			),
+			'outline' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'states' => array(
+				'type' => 'object',
 				'default' => array(
 					
 				)
@@ -1693,43 +1699,367 @@ return array(
 				)
 			)
 		),
-		'example' => array(
-			'attributes' => array(
-				'tabs' => array(
-					array(
-						'id' => 'tab-design',
-						'title' => 'Design'
-					),
-					array(
-						'id' => 'tab-build',
-						'title' => 'Build'
-					)
+		'textdomain' => 'pds-blocks',
+		'editorScript' => 'file:./index.js'
+	),
+	'tab-panel' => array(
+		'apiVersion' => 3,
+		'name' => 'phenix/tab-panel',
+		'version' => '2.0.0',
+		'title' => 'Tab Panel',
+		'category' => 'phenix-blocks',
+		'description' => 'One panel of a Tabs block: a Group with the full options, opened by its button.',
+		'parent' => array(
+			'phenix/tabs-panels'
+		),
+		'supports' => array(
+			'html' => false,
+			'renaming' => true,
+			'reusable' => false,
+			'__experimentalMetadata' => true,
+			'interactivity' => array(
+				'clientNavigation' => true
+			)
+		),
+		'attributes' => array(
+			'htmlAttributes' => array(
+				'type' => 'array'
+			),
+			'visibility' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'metadata' => array(
+				'type' => 'object',
+				'default' => array(
+					
 				)
 			),
+			'id' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'tagName' => array(
+				'type' => 'string',
+				'default' => 'div'
+			),
+			'isFlexbox' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'flexbox' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'typography' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'style' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'responsive' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'isActive' => array(
+				'type' => 'boolean',
+				'default' => false
+			)
+		),
+		'textdomain' => 'pds-blocks',
+		'editorScript' => 'file:./index.js'
+	),
+	'tabs' => array(
+		'apiVersion' => 3,
+		'name' => 'phenix/tabs',
+		'version' => '2.0.0',
+		'title' => 'Tabs',
+		'category' => 'phenix-blocks',
+		'description' => 'Panels shown one at a time from a row of buttons. Each part (navigation, buttons, panels) has its own options. Runs on the Phenix tabs script.',
+		'keywords' => array(
+			'tabs',
+			'panels',
+			'switcher',
+			'vertical tabs'
+		),
+		'supports' => array(
+			'html' => false,
+			'renaming' => true,
+			'reusable' => true,
+			'__experimentalMetadata' => true,
+			'interactivity' => array(
+				'clientNavigation' => true
+			)
+		),
+		'attributes' => array(
+			'htmlAttributes' => array(
+				'type' => 'array'
+			),
+			'visibility' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'metadata' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'id' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'tagName' => array(
+				'type' => 'string',
+				'default' => 'div'
+			),
+			'isFlexbox' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'flexbox' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'typography' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'style' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'responsive' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'layout' => array(
+				'type' => 'string',
+				'default' => ''
+			)
+		),
+		'textdomain' => 'pds-blocks',
+		'editorScript' => 'file:./index.js',
+		'example' => array(
 			'innerBlocks' => array(
 				array(
-					'name' => 'phenix/tab-panel',
+					'name' => 'phenix/tabs-navigation',
 					'attributes' => array(
-						'title' => 'Design',
-						'panelId' => 'tab-design',
-						'isActive' => true
+						'isFlexbox' => true
 					),
 					'innerBlocks' => array(
 						array(
-							'name' => 'core/paragraph',
+							'name' => 'phenix/tab-button',
 							'attributes' => array(
-								'content' => 'We start with the layout and the content.'
+								'label' => 'Design',
+								'url' => '#tab-design'
+							)
+						),
+						array(
+							'name' => 'phenix/tab-button',
+							'attributes' => array(
+								'label' => 'Build',
+								'url' => '#tab-build'
 							)
 						)
 					)
 				),
 				array(
-					'name' => 'phenix/tab-panel',
-					'attributes' => array(
-						'title' => 'Build',
-						'panelId' => 'tab-build'
+					'name' => 'phenix/tabs-panels',
+					'innerBlocks' => array(
+						array(
+							'name' => 'phenix/tab-panel',
+							'attributes' => array(
+								'id' => 'tab-design',
+								'isActive' => true
+							),
+							'innerBlocks' => array(
+								array(
+									'name' => 'phenix/text',
+									'attributes' => array(
+										'content' => 'We start with the layout and the content.'
+									)
+								)
+							)
+						),
+						array(
+							'name' => 'phenix/tab-panel',
+							'attributes' => array(
+								'id' => 'tab-build'
+							)
+						)
 					)
 				)
+			)
+		)
+	),
+	'tabs-navigation' => array(
+		'apiVersion' => 3,
+		'name' => 'phenix/tabs-navigation',
+		'version' => '2.0.0',
+		'title' => 'Tabs Navigation',
+		'category' => 'phenix-blocks',
+		'description' => 'The wrapper of the tab buttons: a Group with the full layout and styling options, and a column size in a side layout.',
+		'parent' => array(
+			'phenix/tabs'
+		),
+		'supports' => array(
+			'html' => false,
+			'renaming' => true,
+			'reusable' => false,
+			'__experimentalMetadata' => true,
+			'interactivity' => array(
+				'clientNavigation' => true
+			)
+		),
+		'attributes' => array(
+			'htmlAttributes' => array(
+				'type' => 'array'
+			),
+			'visibility' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'metadata' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'id' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'tagName' => array(
+				'type' => 'string',
+				'default' => 'div'
+			),
+			'isFlexbox' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'flexbox' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'typography' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'style' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'responsive' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'size' => array(
+				'type' => 'string',
+				'default' => ''
+			)
+		),
+		'textdomain' => 'pds-blocks',
+		'editorScript' => 'file:./index.js'
+	),
+	'tabs-panels' => array(
+		'apiVersion' => 3,
+		'name' => 'phenix/tabs-panels',
+		'version' => '2.0.0',
+		'title' => 'Tabs Panels',
+		'category' => 'phenix-blocks',
+		'description' => 'The wrapper of the tab panels, with a column size to line up with the navigation in a side layout.',
+		'parent' => array(
+			'phenix/tabs'
+		),
+		'supports' => array(
+			'html' => false,
+			'renaming' => true,
+			'reusable' => false,
+			'__experimentalMetadata' => true,
+			'interactivity' => array(
+				'clientNavigation' => true
+			)
+		),
+		'attributes' => array(
+			'htmlAttributes' => array(
+				'type' => 'array'
+			),
+			'visibility' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'metadata' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'id' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'tagName' => array(
+				'type' => 'string',
+				'default' => 'div'
+			),
+			'isFlexbox' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'flexbox' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'typography' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'style' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'responsive' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'size' => array(
+				'type' => 'string',
+				'default' => ''
 			)
 		),
 		'textdomain' => 'pds-blocks',

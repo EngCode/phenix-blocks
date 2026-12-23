@@ -21,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Old Data Manager patterns** are copied to editor patterns with WordPress's own filtering on.
 - **Logo block**: a custom mobile logo was lost when the page was opened again.
 - **`pds_get_post_views()`** only reads the counter; it no longer writes `post_views_count`. The old `get_post_views()` still does.
+- **Old names keep working in the GitHub version**: the old block and helper functions (`px_query_render()`, `colsRender()` and the others) have aliases, a theme that saves an old option name saves the new one, and site admins can import posts whose post type is not registered yet, as in 1.9.0.
 - **Popup** covers the whole screen on sites with WordPress layout styles: it is printed without `alignfull`, which moved it sideways by the page padding, and a constrained layout no longer caps its width.
 - **Breadcrumb** labels are escaped when printed. AJAX calls use the site's real admin address, so sites with WordPress in another folder work.
 

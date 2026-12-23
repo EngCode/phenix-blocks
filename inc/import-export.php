@@ -113,7 +113,13 @@ if (!function_exists('pds_import_posts')) :
             //====> Post Type: it must exist, and the user must be allowed to publish it <====//
             $post_type = is_array($post_data) && isset($post_data['post_type']) && is_string($post_data['post_type']) ? sanitize_key($post_data['post_type']) : '';
             $type = $post_type !== '' ? get_post_type_object($post_type) : null;
-            if (!$type || !current_user_can($type->cap->create_posts) || !current_user_can($type->cap->publish_posts)) { $skipped_posts++; continue; }
+            /**
+             * Whether site admins may import posts of a type that is not registered (yet)
+             * @since Phenix Blocks 2.0.0-alpha.2
+            */
+            $allowed = $type ? current_user_can($type->cap->create_posts) && current_user_can($type->cap->publish_posts)
+                             : $post_type !== '' && current_user_can('manage_options') && apply_filters('pds_import_unregistered_types', false);
+            if (!$allowed) { $skipped_posts++; continue; }
 
             //====> Content: block markup, filtered like a post unless the user may post any HTML <====//
             $content = isset($post_data['post_content']) && is_scalar($post_data['post_content']) ? wp_check_invalid_utf8((string) $post_data['post_content']) : '';

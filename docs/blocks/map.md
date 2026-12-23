@@ -59,7 +59,14 @@ The inserter has two entries: **Google Maps** (a map only) and **Google Maps wit
 
 ## Editor options
 
-- **Toolbar → Add Location** adds a copy of the last location after it, with an empty address.
+- **Toolbar → Choose on Map** (a map with no locations): opens a popup with an OpenStreetMap map: search for a place, or click the map, drag the pin, then press **Use This Location**. The block saves the coordinates; visitors still see the Google map.
+- **Toolbar → Add Branch** (a map with locations) adds a copy of the last location after it, named New Branch, with no address yet. Set its place with its own **Choose on Map**.
+
+### The Choose on Map popup
+
+- The search runs when you press Enter or **Search**. OpenStreetMap does not allow suggestions while typing. Add the city: many places share a name.
+- It connects to openstreetmap.org only while the popup is open, from the editor's browser. Visitors load nothing from it.
+- It uses OpenStreetMap's free public servers, which have [usage](https://operations.osmfoundation.org/policies/tiles/) [policies](https://operations.osmfoundation.org/policies/nominatim/) and no guarantee. A site can use another map service, or turn the popup off, with the [`pds_map_picker`](../developer/hooks#pds-map-picker) filter.
 
 ## Limits
 

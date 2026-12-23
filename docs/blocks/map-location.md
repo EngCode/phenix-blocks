@@ -54,6 +54,7 @@ A location of a [Google Maps](./map) block: a [Group](./group) with any blocks i
 
 ## Editor options
 
+- **Choose on Map** (toolbar and sidebar) opens a popup with an OpenStreetMap map: search for a place, or click the map, drag the pin, then press **Use This Location**. The block saves the coordinates; visitors still see the Google map.
 - **Address, Coordinates or Google Maps Link:** as in [Map View](./map-view).
 - **Zoom:** 0 uses the map's zoom.
 - **Hover & Active** colors: Active is the location shown on the map.

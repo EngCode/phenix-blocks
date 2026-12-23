@@ -128,6 +128,42 @@
     }
 }
 
+//===> Choose on Map: the popup of the Google Maps block <===//
+.pds-ui.pds-map-picker {
+    .pds-map-search {
+        display: flex;
+        gap: var(--pds-space-2);
+        > :first-child {flex: 1 1 auto;}
+    }
+
+    .pds-map-message {min-height: 1.5em; margin: var(--pds-space-1) 0; font-size: var(--pds-font-size-sm); color: var(--pds-color-muted);}
+    .pds-map-box {position: relative;}
+    //==> The window is at most 70% of the screen: the map takes what its other rows leave
+    .pds-map-canvas {height: clamp(200px, calc(70vh - 270px), 420px); z-index: 0; isolation: isolate;}
+
+    //==> Places found: over the map, beside its zoom buttons
+    .pds-map-places {
+        position: absolute;
+        z-index: 1;
+        top: 10px;
+        left: 54px;
+        right: 10px;
+        max-height: 35%;
+        overflow-y: auto;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        background: #fff;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        li {margin: 0;}
+        .components-button {width: 100%; height: auto; min-height: 36px; padding-block: var(--pds-space-2); line-height: 1.4; font-weight: 400; text-align: start; white-space: normal;}
+        .components-button span {flex: 1 1 auto;}
+    }
+
+    .pds-map-actions {display: flex; flex-wrap: wrap; align-items: center; gap: var(--pds-space-2); margin-top: var(--pds-space-4);}
+    .pds-map-point {flex: 1 1 auto;}
+}
+
 //===> Link search input in a sidebar panel (Group, Button): keep it inside the panel width <===//
 .pds-ui .block-editor-url-input {
     min-width: 0;

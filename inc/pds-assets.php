@@ -486,6 +486,32 @@ if (!function_exists('pds_data_manager_editor_assets')) :
     add_action('enqueue_block_editor_assets', 'pds_data_manager_editor_assets');
 endif;
 
+//====> Choose on Map: the popup of the Google Maps block (PB-183) <====//
+if (!function_exists('pds_map_picker_data')) :
+    /**
+     * Pass the map images, search and library addresses of the Choose on Map popup to the editor as window.pdsMapPicker.
+     * Nothing is requested before the popup is opened. The pds_map_picker filter changes the services (OpenStreetMap by
+     * default), or turns the popup off with an empty tiles address.
+     * @since Phenix Blocks 2.0.0-alpha.2
+     * @return void
+    */
+    function pds_map_picker_data() {
+        $services = (array) apply_filters('pds_map_picker', array(
+            'tiles'       => 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+            'attribution' => '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>',
+            'search'      => 'https://nominatim.openstreetmap.org/search',
+        ));
+        $data = array(
+            'tiles'       => (string) ($services['tiles'] ?? ''),
+            'attribution' => wp_kses((string) ($services['attribution'] ?? ''), array('a' => array('href' => true, 'target' => true, 'rel' => true))),
+            'search'      => esc_url_raw((string) ($services['search'] ?? '')),
+            'library'     => esc_url_raw(plugin_dir_url(__DIR__) . 'assets/lib/leaflet/'),
+        );
+        wp_add_inline_script('pds-blocks-logic', 'window.pdsMapPicker = ' . wp_json_encode($data) . ';', 'before');
+    }
+    add_action('enqueue_block_editor_assets', 'pds_map_picker_data');
+endif;
+
 //====> Data Manager Embed View: the page without the admin menu, bar and footer, inside the Site Editor window <====//
 if (!function_exists('pds_data_manager_embed')) :
     /**

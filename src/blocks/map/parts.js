@@ -6,7 +6,7 @@
  * The map is Google's embedded map, which needs no API key and shows one place at a time.
  * ===> 01 - Address and Map URL
  * ===> 02 - Templates
- * ===> 03 - Map Tools: Add Location
+ * ===> 03 - Map Tools: Choose on Map (./picker.js), Add Branch
  * ===> 04 - Map View: options and preview
  * ===> 05 - Map Location: options
 */
@@ -24,7 +24,7 @@ import PhenixInput from '../px-controls/input';
 import PhenixSelect from '../px-controls/select';
 import PhenixNumber from '../px-controls/number';
 import StatesPanel, {statesStyle} from '../px-controls/sets/states';
-import {toBlocks} from '../group/components';
+import MapPicker from './picker';
 
 /*====> Address and Map URL <====*/
 //===> A Google Maps link or embed code to its coordinates or place; anything else is the address as typed <===//
@@ -60,27 +60,42 @@ export const locationsTemplate = () => [['phenix/row', {}, [
     ['phenix/column', {size: '12', responsive: {'size-md': '8'}}, [['phenix/map-view', {ratio: '16x10'}]]],
 ]]];
 
-/*====> Map Tools <====*/
+/*====> Map Tools: Choose on Map for a map alone, Add Branch once it has locations <====*/
 export function MapTools({clientId}) {
-    const {insertBlock} = useDispatch('core/block-editor');
-
-    //===> Add a Location: a copy of the last one after it, or the first one after the map <===//
-    const addLocation = () => {
-        const store = wp.data.select('core/block-editor'),
+    const {insertBlock, updateBlockAttributes} = useDispatch('core/block-editor');
+    const {view, address, last} = useSelect(select => {
+        const store = select('core/block-editor'),
               inside = store.getClientIdsOfDescendants([clientId]),
-              last = inside.filter(id => store.getBlockName(id) === 'phenix/map-location').pop(),
-              view = inside.find(id => store.getBlockName(id) === 'phenix/map-view'),
-              near = last || view;
-        const location = last ? cloneBlock(store.getBlock(last), {address: ''}) : toBlocks([mapLocation(__("New location", "pds-blocks"))])[0];
-        insertBlock(location, near ? store.getBlockIndex(near) + 1 : undefined, near ? store.getBlockRootClientId(near) : clientId);
+              map = inside.find(id => store.getBlockName(id) === 'phenix/map-view');
+        return {view: map, address: map && store.getBlockAttributes(map)?.address, last: inside.filter(id => store.getBlockName(id) === 'phenix/map-location').pop()};
+    }, [clientId]);
+
+    //===> Add a Branch: a copy of the last location after it, with no address yet; its first text is its name <===//
+    const addBranch = () => {
+        const store = wp.data.select('core/block-editor'), source = store.getBlock(last);
+        let named = false;
+        const renew = (blocks) => blocks.map(block => {
+            let content = {};
+            if (block.name === 'phenix/text' && !named) { named = true; content = {content: __("New Branch", "pds-blocks")}; }
+            else if (block.name === 'phenix/text' && source.attributes.address && `${block.attributes.content}` === source.attributes.address) content = {content: __("Address", "pds-blocks")};
+            return cloneBlock(block, content, renew(block.innerBlocks));
+        });
+        insertBlock(cloneBlock(source, {address: ''}, renew(source.innerBlocks)), store.getBlockIndex(last) + 1, store.getBlockRootClientId(last));
     };
 
+    if (!last && !view) return null;
     return (<BlockControls>
         <ToolbarGroup>
-            <ToolbarButton icon="location-alt" label={__("Add Location", "pds-blocks")} onClick={addLocation} />
+            {last ? <ToolbarButton onClick={addBranch}>{__("Add Branch", "pds-blocks")}</ToolbarButton>
+                  : <MapPicker toolbar address={address} onPick={(value) => updateBlockAttributes(view, {address: value})} />}
         </ToolbarGroup>
     </BlockControls>);
 }
+
+//===> Choose on Map in the Toolbar of a Map View and a Map Location <===//
+export const PlaceToolbar = ({attributes, setAttributes}) => <BlockControls>
+    <ToolbarGroup><MapPicker toolbar address={attributes.address} onPick={(address) => setAttributes({address})} /></ToolbarGroup>
+</BlockControls>;
 
 //===> Address Field: coordinates are read from a Google Maps link; short links hold none <===//
 function AddressField({attributes, setAttributes}) {
@@ -92,6 +107,7 @@ function AddressField({attributes, setAttributes}) {
     };
     return (<div className='mb-15'>
         <PhenixInput key={`address-${attributes.address}`} name="address" label={__("Address, Coordinates or Google Maps Link", "pds-blocks")} value={attributes.address} onChange={set_address} placeholder="30.0444, 31.2357" />
+        <div className='mt-10'><MapPicker address={attributes.address} onPick={(address) => { setWrong(false); setAttributes({address}); }} /></div>
         {wrong ? <p className='fs-12 color-danger mt-5 mb-0'>{__("This link holds no location. Open it in the browser and copy the full address from there, or type the address.", "pds-blocks")}</p> : null}
     </div>);
 }
@@ -107,7 +123,7 @@ export const viewData = (attributes) => ({
 
 export function ViewOptions({attributes, setAttributes}) {
     const ratios = window.PhenixBlocks.dataLists.media_options.size.filter(option => option.value && option.value !== 'custom');
-    return (<InspectorControls>
+    return (<><PlaceToolbar attributes={attributes} setAttributes={setAttributes} /><InspectorControls>
         <PanelBody className="pds-ui" title={__("Map", "pds-blocks")} initialOpen={true}>
             <AddressField attributes={attributes} setAttributes={setAttributes} />
             <p className='fs-12 color-gray mb-15'>{__("Leave it empty to start with the first location.", "pds-blocks")}</p>
@@ -117,7 +133,7 @@ export function ViewOptions({attributes, setAttributes}) {
             </div>
             <PhenixNumber name="zoom" label={__("Zoom", "pds-blocks")} min={1} max={20} value={attributes.zoom || 14} onChange={(target) => setAttributes({zoom: `${target.value}`})} />
         </PanelBody>
-    </InspectorControls>);
+    </InspectorControls></>);
 }
 
 //===> Preview: the live map (it takes no clicks, so the block stays selectable), at the first location when it has no address <===//
@@ -129,7 +145,7 @@ export function ViewPreview({attributes, clientId}) {
         return location ? store.getBlockAttributes(location) : null;
     }, [clientId]);
     const address = attributes.address || first?.address;
-    if (!address) return <div className="px-map-empty">{__("Set an address in the block settings.", "pds-blocks")}</div>;
+    if (!address) return <div className="px-map-empty">{__("Press Choose on Map in the toolbar to set the place.", "pds-blocks")}</div>;
     return <iframe src={mapUrl(address, !attributes.address && first?.zoom || attributes.zoom, attributes.mapType)} title={address} loading="lazy" tabIndex="-1" />;
 }
 
@@ -144,12 +160,12 @@ export const locationData = (attributes, blockProps = {}) => {
 };
 
 export function LocationOptions({attributes, setAttributes}) {
-    return (<InspectorControls>
+    return (<><PlaceToolbar attributes={attributes} setAttributes={setAttributes} /><InspectorControls>
         <PanelBody className="pds-ui" title={__("Location", "pds-blocks")} initialOpen={true}>
             <AddressField attributes={attributes} setAttributes={setAttributes} />
             <PhenixNumber name="zoom" label={__("Zoom (0 uses the map's)", "pds-blocks")} min={0} max={20} value={attributes.zoom || 0} onChange={(target) => setAttributes({zoom: parseInt(target.value) > 0 ? `${target.value}` : ''})} />
             <p className='fs-12 color-gray mt-15 mb-0'>{__("In a query, connect the address to a custom field under Dynamic Values.", "pds-blocks")}</p>
         </PanelBody>
         <StatesPanel attributes={attributes} setAttributes={setAttributes} />
-    </InspectorControls>);
+    </InspectorControls></>);
 }

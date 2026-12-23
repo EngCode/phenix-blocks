@@ -55,6 +55,7 @@ The map of a [Google Maps](./map) block.
 
 ## Editor options
 
+- **Choose on Map** (toolbar and sidebar) opens a popup with an OpenStreetMap map: search for a place, or click the map, drag the pin, then press **Use This Location**. The block saves the coordinates; visitors still see the Google map.
 - **Address, Coordinates or Google Maps Link:** an address, `30.0444, 31.2357`, or the full address of a Google Maps page or embed code, which is turned into its place. Short links (`maps.app.goo.gl`) hold no place: open them and copy the full address. Left empty, the map starts at the first [Map Location](./map-location).
 - **Map Type** (Map or Satellite), **Ratio Size** and **Zoom** (1 to 20).
 - The Group options, for the radius, the border and the spacing.

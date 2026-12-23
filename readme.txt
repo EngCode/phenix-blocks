@@ -76,6 +76,13 @@ When you add the Google Maps block, the pages with that block, and the block edi
 * Terms of service: https://maps.google.com/help/terms_maps/
 * Privacy policy: https://policies.google.com/privacy
 
+= OpenStreetMap =
+
+When you press **Choose on Map** in the Google Maps block, the block editor shows a map from tile.openstreetmap.org and searches for places with nominatim.openstreetmap.org. Your browser sends OpenStreetMap its IP address and user agent, your site's address, the part of the map you look at, and the text you search for; if the block already has a typed address, it is searched when the popup opens. Nothing is sent before you open the popup, and visitors of your site never connect to OpenStreetMap.
+
+* Terms of use: https://wiki.osmfoundation.org/wiki/Terms_of_Use
+* Privacy policy: https://wiki.osmfoundation.org/wiki/Privacy_Policy
+
 == Installation ==
 
 1. In WordPress, go to Plugins → Add New Plugin, search for "Phenix Design System" and install it. Or upload the plugin folder to `/wp-content/plugins/`.
@@ -95,7 +102,7 @@ Yes. RTL stylesheets load automatically on RTL sites.
 
 = Does the plugin send data anywhere? =
 
-Only when you choose a Google font or add the Google Maps block (see External services). It has no tracking.
+Only when you choose a Google font or add the Google Maps block, and in the editor when you open its Choose on Map popup (see External services). It has no tracking.
 
 = What happens to my content if I deactivate the plugin? =
 
@@ -127,6 +134,7 @@ Requires WordPress 7.0 and PHP 8.0.
 Bundled libraries, each under its own GPL-compatible licence:
 
 * Splide 4.1.4, MIT, https://splidejs.com
+* Leaflet 1.9.4, BSD-2-Clause, https://leafletjs.com (source: https://github.com/Leaflet/Leaflet)
 * Masonry 4.2.2, MIT, https://masonry.desandro.com
 * noUiSlider 14.5.0, MIT, https://refreshless.com/nouislider/
 * marqueee 1.4.8, https://www.npmjs.com/package/marqueee

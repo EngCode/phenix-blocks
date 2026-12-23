@@ -101,30 +101,36 @@ spacing.error ? fail(`spacing collector: could not publish (${spacing.error})`)
     : needed.length ? fail(`spacing collector: no CSS for ${needed.join(', ')}${css ? '' : ' (no pds-custom-spacing style at all)'}`)
     : pass('spacing collector: pdt-12, pdt-md-20 (same side) and mb-7 have CSS');
 
-//===> 4. Patterns (PB-199): block_patterns is read only where patterns are used: the editor gets them over REST,
-// and a page that uses a phenix/ pattern block still renders it for visitors <===//
+//===> 4. A New Site Starts Clean (1.9.2): no post type entry, no demo patterns, core layout styles kept with other themes <===//
+const fresh = (await api('/pds-blocks/v2/options')).data || {};
+const core = (await api('/wp/v2/types/post?context=edit')).data;
+const empty = value => value && Object.keys(value).length === 0;
+!empty(fresh.pds_types) || !empty(fresh.pds_block_patterns) ? fail(`defaults: a new site has post types or old patterns (${JSON.stringify(fresh.pds_types)}, ${fresh.pds_block_patterns?.length} patterns)`)
+    : core?.has_archive || core?.name !== 'Posts' ? fail(`defaults: the core Posts type is changed (${core?.name}, archive ${core?.has_archive})`)
+    : pass('defaults: a new site keeps the core Posts and has no demo patterns');
+const layout = await publish('Core layout', '<!-- wp:group {"layout":{"type":"flex"}} --><div class="wp-block-group"><!-- wp:paragraph --><p>x</p><!-- /wp:paragraph --></div><!-- /wp:group -->');
+(layout.html || '').includes('is-layout-flex') ? pass('defaults: core blocks keep their layout with a theme that is not a Phenix theme')
+    : fail('defaults: the layout classes of core blocks are removed with a theme that is not a Phenix theme');
+
+//===> 5. Old Stored Patterns (PB-199, PB-315): an import of older data still reaches the editor and the pattern block,
+// and opening the dashboard copies each pattern into an editor pattern <===//
+await api('/pds-blocks/v2/options', { method: 'POST', data: { pds_block_patterns: [{ title: 'Old Section', name: 'old-section', category: ['phenix'], content: '<!-- wp:paragraph {"className":"old-section"} --><p class="old-section">Old</p><!-- /wp:paragraph -->' }] } });
+await page.goto(`${url}/wp-admin/post-new.php`, { waitUntil: 'domcontentloaded', timeout: 120000 });
+await page.waitForFunction(() => window.wp?.apiFetch && window.wp?.blocks?.getBlockType?.('phenix/group'), null, { timeout: 120000 });
 const patterns = await api('/wp/v2/block-patterns/patterns');
 patterns.error ? fail(`patterns: REST list failed (${patterns.error})`)
-    : patterns.data.some(pattern => pattern.name === 'phenix/blog-example') ? pass('patterns: the editor lists phenix/blog-example over REST')
-    : fail('patterns: phenix/blog-example is missing from the REST list');
-const patternPage = await publish('Pattern block', '<!-- wp:pattern {"slug":"phenix/blog-example"} /-->');
+    : patterns.data.some(pattern => pattern.name === 'phenix/old-section') ? pass('patterns: the editor lists phenix/old-section over REST')
+    : fail('patterns: phenix/old-section is missing from the REST list');
+const patternPage = await publish('Pattern block', '<!-- wp:pattern {"slug":"phenix/old-section"} /-->');
 patternPage.error ? fail(`patterns: could not publish (${patternPage.error})`)
-    : (patternPage.html || '').includes('radius-top') ? pass('patterns: a page with the phenix/blog-example pattern block renders it for visitors')
-    : fail('patterns: the phenix/blog-example pattern block rendered nothing on the front end');
-
-//===> 5. Patterns Move to the Editor (PB-315): opening the dashboard copied the stored patterns into editor patterns,
-// and the default post type's starting template points at the copy <===//
-const copies = await api('/wp/v2/blocks?search=Blog%20Example&per_page=20&context=edit');
-const copy = copies.data?.find(post => post.slug === 'blog-example');
+    : (patternPage.html || '').includes('class="old-section') ? pass('patterns: a page with the phenix/old-section pattern block renders it for visitors')
+    : fail('patterns: the phenix/old-section pattern block rendered nothing on the front end');
+const copies = await api('/wp/v2/blocks?search=Old%20Section&per_page=20&context=edit');
+const copy = copies.data?.find(post => post.slug === 'old-section');
 copies.error ? fail(`patterns: could not list editor patterns (${copies.error})`)
-    : !copy ? fail('patterns: blog-example was not copied into an editor pattern')
-    : (copy.wp_pattern_sync_status || copy.meta?.wp_pattern_sync_status) !== 'unsynced' ? fail(`patterns: the blog-example copy is ${copy.wp_pattern_sync_status || copy.meta?.wp_pattern_sync_status || 'synced'}, expected not synced`)
-    : pass(`patterns: blog-example is an editor pattern (not synced, #${copy.id})`);
-const types = (await api('/pds-blocks/v2/options')).data?.pds_types || [];
-const postType = types.find(type => type.name === 'post');
-!postType ? fail('patterns: the default post type is missing from pds_types')
-    : copy && postType.template === `wp_block:${copy.id}` ? pass(`patterns: the post type starts with the editor pattern (${postType.template})`)
-    : fail(`patterns: the post type's starting template is ${JSON.stringify(postType.template)}, expected wp_block:${copy?.id}`);
+    : !copy ? fail('patterns: old-section was not copied into an editor pattern')
+    : (copy.wp_pattern_sync_status || copy.meta?.wp_pattern_sync_status) !== 'unsynced' ? fail(`patterns: the old-section copy is ${copy.wp_pattern_sync_status || copy.meta?.wp_pattern_sync_status || 'synced'}, expected not synced`)
+    : pass(`patterns: old-section is an editor pattern (not synced, #${copy.id})`);
 
 //===> 6. Phenix Data Bindings (PB-500): bound Text, Button, Media Element and Icon Element show the page's values on the
 // front end; the saved markup of a bound block is the same as an unbound one, and an unbound block renders unchanged <===//

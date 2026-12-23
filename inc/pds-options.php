@@ -90,7 +90,7 @@ endif;
 //====> Defaults Only Existing Sites Keep <====//
 if (!function_exists('pds_options_keep_defaults')) :
     /**
-     * New sites start without the old sample data and settings (pds-defaults.json). A site that already ran Phenix Blocks and
+     * New sites start without the old sample data (pds-defaults.json). A site that already ran Phenix Blocks and
      * never stored one of these options was using its old default: store that value (pds-defaults-existing.json) for it, on the
      * first load of a new version. A stored value is never changed.
      * In pds-defaults.json these options come before the ones pds_site_ran_before() reads, so a new site being set up by

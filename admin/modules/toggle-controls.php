@@ -18,7 +18,7 @@ if (!function_exists('pds_toggle_controls')) :
     function pds_toggle_controls($controls_list) {
         foreach ($controls_list as $control_item) {
             //===> Get Options <===//
-            $isChecked = isset($control_item["value"]) ? $control_item["value"] : get_option($control_item["name"]);
+            $isChecked = (isset($control_item["value"]) && $control_item["value"]) || get_option($control_item["name"]);
 
             //===> Print the Data <===//
             echo '<label class="small option-control flexbox flow-reverse align-center-y align-between fs-14 weight-medium" data-type="switch">';

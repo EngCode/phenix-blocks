@@ -37,7 +37,7 @@ title: "Options"
 | `pds_newsletter_css` | Optimization | yes | `""` |
 | `pds_jquery_remove` | Optimization | yes | `"on"` |
 | `pds_blocks_optimizer` | Optimization | yes | `"on"` |
-| `pds_remove_layout_support` | Optimization | yes | `"theme"` |
+| `pds_remove_layout_support` | Optimization | yes | — |
 | `pds_excerpt_length` | Optimization | yes | `"175"` |
 | `pds_woo_css` | Optimization | yes | `""` |
 | `pds_woo_js` | Optimization | yes | `""` |

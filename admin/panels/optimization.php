@@ -23,7 +23,7 @@
                 array(
                     "name"  => 'pds_remove_layout_support',
                     "title" => 'Remove Core Layout Styles',
-                    "value" => PDS_Optimizer::removes_layout(),
+                    "value" => PDS_Optimizer::is_on('pds_remove_layout_support'),
                 ),
                 array(
                     "name"  => 'pds_remove_adminbar_spacing',

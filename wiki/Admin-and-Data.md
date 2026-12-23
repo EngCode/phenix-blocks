@@ -80,7 +80,7 @@ Each Data Manager list is a single option holding an array of objects. They are 
 
 The meta-box save handler checks `edit_post` and a nonce per box. Labels of Data Manager post types and taxonomies are registered with Polylang (`pll_register_string`) when it is active.
 
-The singular label is saved as `label-singular` by the Data Manager form; the bundled default `post` type and older items use `label_singular`. Read it with `pds_data_label_singular($item)`, which accepts both. It is the type's or taxonomy's `singular_name` (the `singular` slug when it is empty) and is registered with Polylang.
+The singular label is saved as `label-singular` by the Data Manager form; older items (and the `post` type bundled up to 1.9.1) use `label_singular`. Read it with `pds_data_label_singular($item)`, which accepts both. It is the type's or taxonomy's `singular_name` (the `singular` slug when it is empty) and is registered with Polylang.
 
 ## Import, export and Remove All Posts
 

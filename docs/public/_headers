@@ -1,0 +1,3 @@
+# WordPress Playground reads the blueprint from another site, so it needs this header (Cloudflare adds none; GitHub Pages does)
+/blueprint.json
+  Access-Control-Allow-Origin: *

@@ -12,7 +12,7 @@ if (!defined('ABSPATH')) : die('You are not allowed to call this page directly.'
  * @since Phenix Blocks 1.0
  * @return string
 */
-function px_theme_part_render($block_attributes, $content) {
+function pds_theme_part_render($block_attributes, $content) {
     //===> Start Collecting Data <===//
     $markup = '';ob_start();
 

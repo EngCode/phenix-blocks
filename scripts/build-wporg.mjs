@@ -4,6 +4,9 @@
  * GitHub release also leaves out, plus the GitHub updater, the "Update URI" header and source maps
  * (WordPress.org updates the plugin itself and does not allow a plugin updater of its own), and the
  * PDS_BLOCKS_FLAGS_URL line, so the WordPress.org package loads no flag images from jsDelivr.
+ * Also left out: the Custom Code block (WordPress.org does not allow saving arbitrary code), the old names in
+ * inc/pds-legacy.php, the bundled translations (translate.wordpress.org delivers them), the frozen default-options.json
+ * (old sites read it from GitHub, not from the plugin) the sample post template of the default options, and Google Fonts as a default (off until chosen).
  * Usage: npm run dist:wporg
  */
 import fs from 'node:fs';
@@ -17,7 +20,8 @@ const excluded = [
     'docs/', 'scripts/', 'skills/', 'wiki/', 'tests/', 'info-private/', 'node_modules/',
     'package.json', 'package-lock.json', 'webpack.config.js', 'typescript.webpack.js', 'typescript.webpack.ext.js',
     'AGENTS.md', 'README.md', 'src/scripts/', 'src/sass/', 'src/animations/',
-    'inc/pds-updater.php',
+    'inc/pds-updater.php', 'inc/pds-legacy.php', 'languages/', 'assets/json/default-options.json',
+    'src/blocks/custom-code/', 'assets/js/blocks/custom-code/',
 ];
 
 //===> Version from the plugin header, and readme.txt must agree <===//
@@ -34,11 +38,43 @@ const files = execFileSync('git', ['ls-files', '-z'], { encoding: 'utf8', maxBuf
     .filter(file => !excluded.some(item => item.endsWith('/') ? file.startsWith(item) : file === item))
     .filter(file => !file.endsWith('.map'));
 
-//===> Zip them under pds-blocks/, without the Update URI header line and the flags URL <===//
+//===> Remove a Part of a File; stop when it is not there, so a renamed line never ships by accident <===//
+const strip = (text, pattern, what) => {
+    if (!pattern.test(text)) { console.error(`${what} was not found: update scripts/build-wporg.mjs`); process.exit(1); }
+    return text.replace(pattern, '');
+};
+
+//===> Files that Change for WordPress.org <===//
+const changes = {
+    'pds-blocks.php': text => {
+        text = strip(text, /^[ \t]*\*?[ \t]*Update URI:.*\r?\n/m, 'The Update URI header');
+        text = strip(text, /^[ \t]*\*?[ \t]*Domain Path:.*\r?\n/m, 'The Domain Path header');
+        return strip(text, /^if \(!defined\('PDS_BLOCKS_FLAGS_URL'\)\).*\r?\n/m, 'The flags URL line');
+    },
+    'src/blocks/blocks.php': text => strip(text, /^[ \t]*'custom-code'\s*=>.*\r?\n/m, 'The Custom Code block entry'),
+    'assets/js/blocks/blocks-manifest.php': text => strip(text, /^\t'custom-code' => array\([\s\S]*?^\t\),?\r?\n/m, 'The Custom Code block metadata'),
+    'assets/json/block-schemas.json': text => {
+        const schemas = JSON.parse(text);
+        if (!schemas.blocks?.['phenix/custom-code']) { console.error('The Custom Code schema was not found: update scripts/build-wporg.mjs'); process.exit(1); }
+        delete schemas.blocks['phenix/custom-code'];
+        return JSON.stringify(schemas, null, 2) + '\n';
+    },
+    'assets/json/pds-defaults.json': text => {
+        const defaults = JSON.parse(text);
+        defaults.pds_block_patterns = [];
+        for (const type of defaults.pds_types) delete type.template;
+        //===> No request to Google before the site owner chooses a Google font <===//
+        defaults.pds_gfonts = '';
+        Object.assign(defaults.pds_fonts, { style: 'somar-sans', style_rtl: 'somar-sans' });
+        return JSON.stringify(defaults);
+    },
+};
+
+//===> Zip them under pds-blocks/ <===//
 const zip = new AdmZip();
 for (const file of files) {
     let content = fs.readFileSync(file);
-    if (file === 'pds-blocks.php') content = Buffer.from(content.toString('utf8').replace(/^[ \t]*\*?[ \t]*Update URI:.*\r?\n/m, '').replace(/^if \(!defined\('PDS_BLOCKS_FLAGS_URL'\)\).*\r?\n/m, ''));
+    if (changes[file]) content = Buffer.from(changes[file](content.toString('utf8')));
     zip.addFile(`pds-blocks/${file}`, content);
 }
 

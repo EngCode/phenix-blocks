@@ -186,7 +186,7 @@ PhenixElements.prototype.pds_get_product = function (productId, containerSelecto
     }
 
     //===> Send the request to WooCommerce via Fetch API <===//
-    fetch(PDS_WP_KEY.site + '/wp-admin/admin-ajax.php', {
+    fetch(PDS_WP_KEY.ajax, {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' },
         body: formData.toString()

@@ -46,7 +46,7 @@ if (!class_exists('PDS_Optimizer')) :
         //=====> Head Optimizer <=====//
         private static function head_optimizer() {
             //====> Check if Head Optimizing is Enable <====//
-            if (get_option('head_cleaner') !== "on") return;
+            if (get_option('pds_head_cleaner') !== "on") return;
 
             //====> Cleanup the <head> <====//
             add_action('init', function() {
@@ -83,12 +83,12 @@ if (!class_exists('PDS_Optimizer')) :
         private static function scripts_optimizer() {
             add_action('wp_enqueue_scripts', function() {
                 //===> WooCommerce needs jQuery, so it stays while WooCommerce is active <===//
-                if (get_option('jquery_remove') === "on" && !class_exists('WooCommerce')) {
+                if (get_option('pds_jquery_remove') === "on" && !class_exists('WooCommerce')) {
                     wp_deregister_script('jquery');
                     wp_deregister_script('jquery-core');
                     wp_deregister_script('jquery-migrate');
                 }
-                if (get_option('wpc7_cleaner') === "on") {
+                if (get_option('pds_wpc7_cleaner') === "on") {
                     wp_deregister_script('contact-form-7');
                 }
             }, 999);
@@ -97,10 +97,10 @@ if (!class_exists('PDS_Optimizer')) :
         //=====> Styles Optimizer <=====//
         private static function styles_optimizer() {
             add_action('wp_print_styles', function() {
-                if (get_option('newsletter_css') && get_option('newsletter_css') === "on") {
+                if (get_option('pds_newsletter_css') && get_option('pds_newsletter_css') === "on") {
                     wp_dequeue_style('newsletter');
                 }
-                if (get_option('wpc7_cleaner') === "on") {
+                if (get_option('pds_wpc7_cleaner') === "on") {
                     wp_deregister_style('contact-form-7');
                 }
                 wp_dequeue_style('wp-reset-editor-styles');
@@ -133,7 +133,7 @@ if (!class_exists('PDS_Optimizer')) :
 
         //=====> Contact Form 7 Optimizer <=====//
         private static function cf7_optimizer() {
-            if (get_option('wpc7_cleaner') !== "on") return;
+            if (get_option('pds_wpc7_cleaner') !== "on") return;
 
             //===> Only when Contact Form 7 is active (its constant is defined once all plugins are loaded) <===//
             add_action('plugins_loaded', function() {
@@ -162,7 +162,7 @@ if (!class_exists('PDS_Optimizer')) :
 
         //=====> Gutenberg Block Optimizer <=====//
         private static function gutenberg_optimizer() {
-            if (get_option('blocks_optimizer') !== "on") return;
+            if (get_option('pds_blocks_optimizer') !== "on") return;
 
             add_action('wp_enqueue_scripts', function() {
                 wp_dequeue_style('wp-block-list');
@@ -214,8 +214,6 @@ if (!class_exists('PDS_Optimizer')) :
 
         //=====> Thumbnail Optimizer <=====//
         private static function thumbnail_optimizer() {
-            add_action('init', [__CLASS__, 'migrate_image_sizes']);
-
             //===> Keep uploaded originals as they are (no extra "-scaled" copy) <===//
             if (get_option('pds_keep_original_images') === 'on') {
                 add_filter('big_image_size_threshold', '__return_false');
@@ -243,26 +241,6 @@ if (!class_exists('PDS_Optimizer')) :
         //=====> Generate Only the Allowed Sizes on Upload <=====//
         public static function filter_image_sizes($sizes) {
             return array_intersect_key($sizes, array_flip(self::allowed_image_sizes()));
-        }
-
-        //=====> Restore the core sizes the v1 optimizer set to 0 <=====//
-        //===> Checked on every init (4 autoloaded reads), so a site that ran v1 again (e.g. a rollback) is repaired too <===//
-        public static function migrate_image_sizes() {
-            $core_sizes = array('thumbnail' => array(150, 150), 'medium' => array(300, 300), 'medium_large' => array(768, 0), 'large' => array(1024, 1024));
-
-            //===> v1 zeroes all four together; anything else is the site's own choice <===//
-            foreach ($core_sizes as $size => $dimensions) {
-                if ((int) get_option("{$size}_size_w") > 0 || (int) get_option("{$size}_size_h") > 0) return;
-            }
-
-            foreach ($core_sizes as $size => $dimensions) {
-                update_option("{$size}_size_w", $dimensions[0]);
-                update_option("{$size}_size_h", $dimensions[1]);
-            }
-
-            //===> v1 always kept originals; keep that unless the site says otherwise <===//
-            add_option('pds_keep_original_images', 'on');
-            update_option('pds_image_sizes_migrated', '1');
         }
 
         //=====> CDN Cookie Optimizer <=====//
@@ -319,7 +297,7 @@ if (!class_exists('PDS_Optimizer')) :
         private static function excerpt_optimizer() {
             remove_filter('the_excerpt', 'wpautop');
             add_filter('excerpt_length', function($length) {
-                $option_length = absint(get_option('excerpt_length'));
+                $option_length = absint(get_option('pds_excerpt_length'));
                 return $option_length > 0 ? $option_length : 175;
             }, 999);
             add_filter('excerpt_more', function() { return '...'; });

@@ -4,7 +4,7 @@ Tags: blocks, design system, rtl, custom post types, utility classes
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.9.0
+Stable tag: 1.9.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,7 +21,7 @@ The plugin is the engine and the theme is the paint: the plugin holds the blocks
 * **Layout:** Container, Grid Row, Grid Column, Group.
 * **Content:** Text Element, Button, Icon Element, Multimedia (images, video, sliders), Phenix Logo, List Item, Card.
 * **Navigation:** Dynamic Menu, Menu Item, Breadcrumb, Page Head.
-* **Dynamic content:** Posts Query, Users Query, Taxonomies, User Template, Theme Part, Logic Content, Custom Code.
+* **Dynamic content:** Posts Query, Users Query, Taxonomies, User Template, Theme Part, Logic Content.
 * **Interactive:** Popup/Modal.
 
 Every block has the same options: spacing, sizes, colours, typography, borders, flexbox, grid, position, effects, animations, sliders, and values per screen size with visibility toggles.
@@ -33,7 +33,7 @@ Bind block text, links and images to post fields, custom fields and site data.
 = CSS framework and front-end runtime =
 
 * Utility classes on a 0 to 100 spacing scale, a 12-column grid and breakpoints (`sm`, `md`, `lg`, `xl`).
-* Right-to-left stylesheets built in, with Arabic translations included.
+* Right-to-left stylesheets built in.
 * `window.Phenix`, a small library for menus, dropdowns, popups, tabs, sliders, sticky headers, counters, scroll animations and form validation. Extra libraries load only on pages that use them.
 
 = Data Manager =
@@ -84,7 +84,7 @@ No. The blocks work with any block theme. A theme can map its own colours and fo
 
 = Does it support right-to-left languages? =
 
-Yes. RTL stylesheets load automatically on RTL sites, and the plugin ships Arabic translations.
+Yes. RTL stylesheets load automatically on RTL sites.
 
 = Does the plugin send data anywhere? =
 
@@ -106,6 +106,11 @@ In the support forum here, or on GitHub: https://github.com/EngCode/phenix-block
 4. A page built with Phenix blocks on the front end, in English and Arabic.
 
 == Changelog ==
+
+= 1.9.1 =
+* Fixes from the WordPress.org review: every option, function and AJAX action starts with pds_, and saved settings carry over.
+* Settings and imported content are cleaned and permission-checked; styles and scripts are enqueued.
+* Placeholder images come from the plugin; the Logo block keeps its mobile logo.
 
 = 1.9.0 =
 * Abilities for AI agents (WordPress 6.9+): read blocks, patterns and design tokens, check block markup, create, update and trash content, set the site settings, menus and templates, upload images, and add post types, taxonomies and custom fields.
@@ -129,6 +134,9 @@ In the support forum here, or on GitHub: https://github.com/EngCode/phenix-block
 * Full changelog: https://github.com/EngCode/phenix-blocks/blob/v1.x/changelog.md
 
 == Upgrade Notice ==
+
+= 1.9.1 =
+Security and naming fixes. Saved settings carry over.
 
 = 1.9.0 =
 Adds patterns, demo content and abilities for AI agents. Full-width fixes for block themes.

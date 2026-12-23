@@ -102,7 +102,7 @@ Icon font rules (ask the maintainer before changing them):
 
 ## Other loaders in the same file
 
-- **Page loader.** `pds_loader_enabled()`, `pds_loader_migrate()`, `pds_loader_failsafe()` (inline CSS and a small script) and `pds_loader_template()` on `wp_body_open`. See [Optimizer and Spacing](Optimizer-and-Spacing#page-loader).
+- **Page loader.** `pds_loader_enabled()`, `pds_loader_migrate()`, `pds_loader_failsafe()` (the `pds-loader` style and script handles) and `pds_loader_template()` on `wp_body_open`. See [Optimizer and Spacing](Optimizer-and-Spacing#page-loader).
 - **Lightbox markup.** `inc/lightbox.php`, printed in the footer on every front-end page.
 - **Media library.** `wp_enqueue_media()` loads on the plugin's admin pages and on post and term screens, for the uploaders.
 - **Custom-field screens.** `pds_metabox_screen_assets()` loads the admin UI on post and term screens when Data Manager meta boxes exist.

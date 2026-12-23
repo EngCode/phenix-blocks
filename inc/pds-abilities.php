@@ -356,7 +356,7 @@ if (!function_exists('pds_abilities_build_content')) :
 	 * @since Phenix Blocks 1.9.0
 	 * @return true|WP_Error
 	*/
-	function pds_abilities_check_extras($post_type, $input) {
+	function pds_abilities_check_extras($post_type, $input, $post_id = 0) {
 		//====> Template: One of the Theme's Templates for This Post Type <====//
 		if (!empty($input['template']) && !isset(pds_abilities_post_templates($post_type)[$input['template']])) {
 			/* translators: %s: template slug */
@@ -368,18 +368,31 @@ if (!function_exists('pds_abilities_build_content')) :
 		foreach (array_keys((array) ($input['fields'] ?? array())) as $key) {
 			/* translators: %s: field name */
 			if (empty($keys[$key]['show_in_rest']) || is_protected_meta($key, 'post')) return new WP_Error('pds_unknown_field', sprintf(__('%s is not a custom field of this post type (see list-data).', 'pds-blocks'), $key));
+			//===> The Field's Own Permission (auth_callback), when the post exists already <===//
+			/* translators: %s: field name */
+			if ($post_id && !current_user_can('edit_post_meta', $post_id, $key)) return new WP_Error('pds_forbidden_field', sprintf(__('You are not allowed to edit the custom field %s of this post.', 'pds-blocks'), $key));
 		}
 		return true;
 	}
 
 	/**
-	 * Save the template and the custom field values of a post; update_post_meta() runs each field's sanitize callback
+	 * Save the template and the custom field values of a post; update_post_meta() runs each field's sanitize callback.
+	 * A field the user is not allowed to edit is not saved.
 	 * @since Phenix Blocks 1.9.0
-	 * @return void
+	 * @return array warnings, one for each field left out
 	*/
 	function pds_abilities_save_extras($post_id, $input) {
 		if (isset($input['template'])) update_post_meta($post_id, '_wp_page_template', sanitize_text_field($input['template']));
-		foreach ((array) ($input['fields'] ?? array()) as $key => $value) update_post_meta($post_id, $key, wp_slash($value));
+		$warnings = array();
+		foreach ((array) ($input['fields'] ?? array()) as $key => $value) {
+			if (!current_user_can('edit_post_meta', $post_id, $key)) {
+				/* translators: %s: field name */
+				$warnings[] = sprintf(__('The custom field %s was not saved: you are not allowed to edit it.', 'pds-blocks'), $key);
+				continue;
+			}
+			update_post_meta($post_id, $key, wp_slash($value));
+		}
+		return $warnings;
 	}
 
 	/**
@@ -441,9 +454,9 @@ if (!function_exists('pds_abilities_create_content')) :
 		//===> Patterns Are Unsynced Unless Asked <===//
 		if ($post_type === 'wp_block' && empty($input['synced'])) update_post_meta($post_id, 'wp_pattern_sync_status', 'unsynced');
 		if (!empty($input['featured_image'])) set_post_thumbnail($post_id, absint($input['featured_image']));
-		pds_abilities_save_extras($post_id, $input);
+		$denied = pds_abilities_save_extras($post_id, $input);
 
-		return pds_abilities_post_result($post_id, $built['check']['warnings']);
+		return pds_abilities_post_result($post_id, array_merge($built['check']['warnings'], $denied));
 	}
 endif;
 
@@ -535,7 +548,7 @@ if (!function_exists('pds_abilities_update_content')) :
 			$update['post_content'] = $built['content'];
 			$warnings = $built['check']['warnings'];
 		}
-		$extras = pds_abilities_check_extras($post->post_type, $input);
+		$extras = pds_abilities_check_extras($post->post_type, $input, $post->ID);
 		if (is_wp_error($extras)) return $extras;
 
 		//====> The Other Fields Given <====//
@@ -547,9 +560,9 @@ if (!function_exists('pds_abilities_update_content')) :
 		$post_id = wp_update_post(wp_slash($update), true);
 		if (is_wp_error($post_id)) return $post_id;
 		if (isset($input['featured_image'])) absint($input['featured_image']) ? set_post_thumbnail($post_id, absint($input['featured_image'])) : delete_post_thumbnail($post_id);
-		pds_abilities_save_extras($post_id, $input);
+		$denied = pds_abilities_save_extras($post_id, $input);
 
-		return pds_abilities_post_result($post_id, $warnings);
+		return pds_abilities_post_result($post_id, array_merge($warnings, $denied));
 	}
 endif;
 

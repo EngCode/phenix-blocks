@@ -12,7 +12,7 @@ title: "Custom Code"
 |---|---|
 | Name | `phenix/custom-code` |
 | Category | `phenix-blocks` |
-| Rendering | dynamic (PHP: `px_custom_code_render` in `src/blocks/custom-code/index.php`) |
+| Rendering | dynamic (PHP: `pds_custom_code_render` in `src/blocks/custom-code/index.php`) |
 | API version | 3 |
 | Parent | any |
 | Inner blocks | none |
@@ -58,7 +58,7 @@ Adds custom HTML, CSS, JavaScript or a shortcode to a page.
 
 ## Output
 
-Dynamic (rendered in PHP by `px_custom_code_render`):
+Dynamic (rendered in PHP by `pds_custom_code_render`):
 
 - **HTML** is printed as it is.
 - **CSS** goes into a `<style>` tag (tags are stripped).

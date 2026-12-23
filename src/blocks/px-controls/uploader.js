@@ -13,8 +13,8 @@ const MediaUploader = ({ label, value, size, type, setValue, className }) => {
     //===> Properties <===//
     const largeImage = useCallback((src) => (<img src={src} className="radius-sm radius-top" style={{ maxWidth: "100%", display: "block" }} />), []);
     const smallImage = useCallback((src) => ( <img src={src} style={{ maxHeight: "1.5rem" }} />), []);
-    const largePlaceholder = "https://placehold.co/600x400/1c1c1c/CCC?text=Change%20Source";
-    const smallPlaceholder = "https://placehold.co/200x75/1c1c1c/CCC?text=Change%20Source";
+    const largePlaceholder = PhenixBlocks.placeholder('4x3');
+    const smallPlaceholder = PhenixBlocks.placeholder('16x9');
 
     //===> Output <===//
     return (<>

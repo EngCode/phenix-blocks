@@ -76,7 +76,7 @@ endif;
  * @since Phenix Blocks 1.0
  * @return string
 */
-function px_users_query_render($block_attributes, $content) {
+function pds_users_query_render($block_attributes, $content) {
     //===> Saved by the Editor: the wrapper and the users from User Template <===//
     if (trim((string) $content) !== '') return $content;
 

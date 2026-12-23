@@ -4,7 +4,7 @@
   * Plugin URI: https://github.com/EngCode/phenix-blocks
   * Update URI: https://github.com/EngCode/phenix-blocks
   * Description: Phenix Design System - Blocks Ecosystem for WordPress v7.0+ and block based themes designed for phenix themes.
-  * Version: 1.9.0
+  * Version: 1.9.1
   * Requires at least: 6.8
   * Requires PHP: 8.0
   * Author: Abdullah.Ramadan
@@ -19,7 +19,7 @@
 if (!defined('ABSPATH')) : die('You are not allowed to call this page directly.'); endif;
 
 //====> Define Constants <====//
-if (!defined('PDS_BLOCKS_VERSION')) define('PDS_BLOCKS_VERSION', '1.9.0');
+if (!defined('PDS_BLOCKS_VERSION')) define('PDS_BLOCKS_VERSION', '1.9.1');
 if (!defined('PDS_BLOCKS_URL')) define('PDS_BLOCKS_URL', plugin_dir_url(__FILE__));
 if (!defined('PDS_BLOCKS_PATH')) define('PDS_BLOCKS_PATH', plugin_dir_path(__FILE__));
 if (!defined('PDS_BLOCKS_FLAGS_URL')) define('PDS_BLOCKS_FLAGS_URL', 'https://cdn.jsdelivr.net/gh/EngCode/pdb-assets'); // GitHub package only: npm run dist:wporg removes this line
@@ -37,22 +37,8 @@ function pds_blocks_activate() {
 
 register_activation_hook(__FILE__, 'pds_blocks_activate');
 
-//====> Languages Path <====//
-if (!function_exists('pds_textdomain')) {
-	/**
-	 * Load the pds-blocks translations
-	 * @since Phenix WP 1.0
-	 * @return void
-	*/
-
-	function pds_textdomain() {
-		$languages = dirname(plugin_basename(__FILE__)). '/languages';
-		load_plugin_textdomain('pds-blocks', false, $languages);
-	}
-
-	add_action('plugins_loaded', 'pds_textdomain');
-}
-
+//=====> Plugin Options: old names and value cleaning (first: the admin files read options) <=====//
+require_once(PDS_BLOCKS_PATH . 'inc/pds-options.php');
 //=====> Admin Pages <=====//
 require_once(PDS_BLOCKS_PATH . 'admin/pds-admin.php');
 require_once(PDS_BLOCKS_PATH . 'admin/pds-default.php');
@@ -63,6 +49,8 @@ require_once(PDS_BLOCKS_PATH . 'inc/pds-optimizer.php');
 require_once(PDS_BLOCKS_PATH . 'inc/pds-spacing-collector.php');
 //===> GitHub updater: left out of the WordPress.org package <===//
 if (file_exists(PDS_BLOCKS_PATH . 'inc/pds-updater.php')) require_once(PDS_BLOCKS_PATH . 'inc/pds-updater.php');
+//===> Old names for existing sites and themes: left out of the WordPress.org package <===//
+if (file_exists(PDS_BLOCKS_PATH . 'inc/pds-legacy.php')) require_once(PDS_BLOCKS_PATH . 'inc/pds-legacy.php');
 //====> Assets and Blocks <====//
 require_once(PDS_BLOCKS_PATH . 'inc/pds-assets.php');
 require_once(PDS_BLOCKS_PATH . 'inc/pds-theme-json.php');

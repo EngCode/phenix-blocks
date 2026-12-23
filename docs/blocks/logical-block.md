@@ -12,7 +12,7 @@ title: "Logic Content"
 |---|---|
 | Name | `phenix/logical-block` |
 | Category | `phenix-blocks` |
-| Rendering | dynamic (PHP: `px_logical_block_render` in `src/blocks/logical-block/index.php`) |
+| Rendering | dynamic (PHP: `pds_logical_block_render` in `src/blocks/logical-block/index.php`) |
 | API version | 3 |
 | Parent | any |
 | Inner blocks | any |
@@ -57,7 +57,7 @@ Shows its inner blocks only to logged-in users or only to visitors (not logged i
 
 ## Output
 
-Dynamic (rendered in PHP by `px_logical_block_render`): the inner blocks, or nothing when the condition doesn't match.
+Dynamic (rendered in PHP by `pds_logical_block_render`): the inner blocks, or nothing when the condition doesn't match.
 
 - **All** (or no condition) shows the content to everyone. Choosing All after another value saves an empty condition; since 2.0.0-alpha.2 that also shows to everyone (before, it hid the content from everyone, PB-147).
 - An unknown condition value hides the content, so restricted content is never shown by mistake.

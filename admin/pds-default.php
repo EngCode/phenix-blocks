@@ -70,7 +70,10 @@
             }
 
             //===> Patterns Hold Full Markup: Not Autoloaded, Read Only Where Patterns Are Used (PB-199) <===//
-            if (function_exists('wp_set_option_autoload')) wp_set_option_autoload('block_patterns', false);
+            if (function_exists('wp_set_option_autoload')) wp_set_option_autoload('pds_block_patterns', false);
+
+            //===> Countries, from the bundled countries files <===//
+            if (function_exists('pds_countries_register')) pds_countries_register();
 
             update_option('pds_defaults_version', PDS_BLOCKS_VERSION, true);
             pds_update_theme_parts(true);
@@ -94,8 +97,8 @@
         }
 
         add_action('plugins_loaded', function () {
-            if (!function_exists('get_pds_options_list')) return;
-            foreach (get_pds_options_list() as $option) { add_filter("default_option_{$option[0]}", 'pds_default_option_fallback', 10, 3); }
+            if (!function_exists('pds_get_options_list')) return;
+            foreach (pds_get_options_list() as $option) { add_filter("default_option_{$option[0]}", 'pds_default_option_fallback', 10, 3); }
         });
     endif;
 
@@ -160,7 +163,7 @@
 
     if (!function_exists('pds_templates_meta_register')) :
         /**
-         * Build the templates_meta option (the options of Theme Part and Card blocks): the theme's JSON files first,
+         * Build the pds_templates_meta option (the options of Theme Part and Card blocks): the theme's JSON files first,
          * then the options added in Data Manager → Theme Parts (pds_parts_meta), which complete them and never replace a theme key.
          * Themes had their own copy of this function behind function_exists(); the plugin's loads first, so theirs is skipped.
          * Runs with the theme parts scan, when the Data Manager opens and when pds_parts_meta is saved.
@@ -181,7 +184,7 @@
             }
 
             ksort($templates_meta);
-            if (get_option('templates_meta') !== $templates_meta) update_option('templates_meta', $templates_meta);
+            if (get_option('pds_templates_meta') !== $templates_meta) update_option('pds_templates_meta', $templates_meta);
             return $templates_meta;
         }
 
@@ -203,7 +206,7 @@
     //====> Theme Template Parts List <====//
     if (!function_exists('pds_update_theme_parts')) :
         /**
-         * Rescans the theme's template-parts folder into the theme_parts option: admin screens at most every
+         * Rescans the theme's template-parts folder into the pds_theme_parts option: admin screens at most every
          * 5 minutes, on theme switch and on a plugin version change (was: every request).
          * @since Phenix Blocks 2.0.0
          * @return void
@@ -213,7 +216,7 @@
             if (!$force && get_transient('pds_theme_parts_scanned')) return;
 
             $current_theme_parts = pds_get_theme_parts(get_template_directory()."/template-parts", 'php');
-            if (get_option('theme_parts') !== $current_theme_parts) update_option('theme_parts', $current_theme_parts);
+            if (get_option('pds_theme_parts') !== $current_theme_parts) update_option('pds_theme_parts', $current_theme_parts);
             pds_templates_meta_register();
             set_transient('pds_theme_parts_scanned', 1, 5 * MINUTE_IN_SECONDS);
         }

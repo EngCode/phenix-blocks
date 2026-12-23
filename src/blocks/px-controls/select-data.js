@@ -46,7 +46,7 @@ const SelectFromData = (props) => {
             //===> for PDS Menu Locations <===//
             case "menu-locations":
                 fetchOptions('pds-blocks/v2/options', (data, newOptionsList) => {
-                    Object.entries(data.menu_locations).forEach(([key, item]) => {
+                    Object.entries(data.pds_menu_locations).forEach(([key, item]) => {
                         newOptionsList.push({ label: item.title, value: item.name });
                     });
                 });
@@ -83,7 +83,7 @@ const SelectFromData = (props) => {
             //====> for Users-Roles <====//
             case "users-roles":
                 fetchOptions('pds-blocks/v2/options', (data, newOptionsList) => {
-                    Object.entries(data.users_roles).forEach(([key, value]) => {
+                    Object.entries(data.pds_users_roles).forEach(([key, value]) => {
                         newOptionsList.push({ value: key, label: value.name });
                     });
                 });
@@ -92,7 +92,7 @@ const SelectFromData = (props) => {
             case "template-parts":
                 fetchOptions('pds-blocks/v2/options', (data, newOptionsList) => {
                     //===> Define Data <===//
-                    const templateParts = data.theme_parts;
+                    const templateParts = data.pds_theme_parts;
 
                     //===> Check if Data is Available <===//
                     if (templateParts) {

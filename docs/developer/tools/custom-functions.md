@@ -9,14 +9,14 @@ source_modified: 2025-01-10
 
 PHP helpers in `inc/pds-functions.php` that themes can call. Each is wrapped in `function_exists()`, so code that loads before the plugin (a must-use plugin) can replace it; see [Theme Scripts and Overrides](./theme-scripts#replacing-a-plugin-function).
 
-## pagination()
+## pds_pagination()
 
 Prints a pagination list of [buttons](/design-system/components/buttons) for a `WP_Query`, using `paginate_links()`. The arrows swap in RTL.
 
 ```php
 $query = new WP_Query(array('post_type' => 'post', 'paged' => max(1, get_query_var('paged'))));
 // … the loop …
-pagination($query, array(
+pds_pagination($query, array(
     'container'  => 'flexbox align-center mb-30',   // added to "reset-list pagination"
     'buttons'    => 'btn small square border-1 border-solid border-alpha-10 me-10',
     'normal_btn' => 'light',
@@ -28,10 +28,10 @@ pagination($query, array(
 
 Pass all six keys when you change one: the options are not merged with the defaults. The markup is described on the [Pagination](/design-system/components/pagination) page. The [Query block](/blocks/query) uses it for its pagination setting.
 
-## get_post_views()
+## pds_get_post_views()
 
 ```php
-$views = get_post_views(get_the_ID());
+$views = pds_get_post_views(get_the_ID());
 ```
 
 Returns the `post_views_count` meta of a post. If it's empty, it is set to `0` and `"0"` is returned. The plugin only reads the counter: counting the views is up to the theme.

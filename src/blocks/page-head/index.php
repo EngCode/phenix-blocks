@@ -13,7 +13,7 @@ if (!defined('ABSPATH')) : die('You are not allowed to call this page directly.'
  * @since Phenix Blocks 1.0
  * @return string
 */
-function px_head_render($block_attributes, $content) {
+function pds_page_head_render($block_attributes, $content) {
     //===> Start Collecting Data <===//
     $markup = ''; ob_start();
 
@@ -27,12 +27,12 @@ function px_head_render($block_attributes, $content) {
         $excluded = ["preview"];
         if (in_array($option_name, $excluded) || !isset($block_attributes[$option_name])) { continue; }
         //===> if its a Normal Values that should be string <===//
-        elseif (isNormalValue($option_value)) {
+        elseif (pds_is_normal_value($option_value)) {
             //===> Classes Options <===//
             $class_names .= ' ' . str_replace(',', ' ', $block_attributes[$option_name]);
         }
         //===> if its object[group] Option like [style, typography, slider...] <===//
-        elseif (isObjectVal($option_value)) {
+        elseif (pds_is_object_val($option_value)) {
             //===> loop on the Object Options <===//
             foreach ($option_value as $sub_option => $sub_value) {
                 //===> Check if the attribute is Set <===//
@@ -88,7 +88,7 @@ function px_head_render($block_attributes, $content) {
         <ul class="px-breadcrumb reset-list flexbox custom-icon links-inherit" data-type="font-icon" itemprop="breadcrumb">
             <?php
                 //===> The Items: the same as the Breadcrumb block (PB-528, src/blocks/breadcrumb/index.php) <===//
-                echo pds_breadcrumb_list_items(pds_breadcrumb_items()); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the items are escaped where they are built
+                echo wp_kses_post(pds_breadcrumb_list_items(pds_breadcrumb_items()));
             ?>
         </ul>
         <?php endif; ?>

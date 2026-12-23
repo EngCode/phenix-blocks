@@ -1,7 +1,7 @@
 /*
  * Older saves of the static blocks, for their deprecations (PB-269)
  * Built by scripts/legacy/build-legacy-saves.mjs from the release tags: each entry is a block's save() as released,
- * unchanged except that it calls that release's renderer. Newest first. Do not edit by hand.
+ * unchanged except that it calls that release's renderer and takes a placeholder image from the saved markup. Newest first. Do not edit by hand.
 */
 import {__} from '@wordpress/i18n';
 import {RichText, useBlockProps, InnerBlocks} from '@wordpress/block-editor';
@@ -1124,7 +1124,7 @@ export const iconElement = [
             const renderProps = OptionsRenderer({attributes: attributes, blockProps: useBlockProps.save(), isSave: true});
             const blockProps = renderProps.blockProps;
             const TagName = attributes.style.isLink ?  "a" : 'i';
-            let iconURl = "https://placehold.co/50x50.webp";
+            let iconURl = props.savedSrc;
         
             //===> Set Default Values <===//
             blockProps.className += ` tx-align-center inline-block`;
@@ -1164,7 +1164,7 @@ export const iconElement = [
             const renderProps = OptionsRenderer({attributes: attributes, blockProps: useBlockProps.save(), isSave: true});
             const blockProps = renderProps.blockProps;
             const TagName = attributes.style.isLink ?  "a" : 'i';
-            let iconURl = "https://via.placeholder.com/50x50.webp";
+            let iconURl = props.savedSrc;
         
             //===> Set Default Values <===//
             blockProps.className += ` tx-align-center inline-block`;
@@ -1198,7 +1198,7 @@ export const iconElement = [
             const renderProps = OptionsRenderer({attributes: attributes, blockProps: useBlockProps.save()});
             const blockProps = renderProps.blockProps;
             const TagName = attributes.style.isLink ?  "a" : 'i';
-            let iconURl = "https://via.placeholder.com/50x50.webp";
+            let iconURl = props.savedSrc;
         
             //===> Set Default Values <===//
             blockProps.className += ` tx-align-center inline-block`;
@@ -1227,7 +1227,7 @@ export const iconElement = [
             const renderProps = OptionsRenderer({attributes: attributes, blockProps: useBlockProps.save()});
             const blockProps = renderProps.blockProps;
             const TagName = attributes.style.isLink ?  "a" : 'i';
-            let iconURl = "https://via.placeholder.com/50x50.webp";
+            let iconURl = props.savedSrc;
         
             //===> Set Default Values <===//
             blockProps.className += ` tx-align-center inline-block`;
@@ -1256,7 +1256,7 @@ export const iconElement = [
             const renderProps = OptionsRenderer({attributes: attributes, blockProps: useBlockProps.save()});
             const blockProps = renderProps.blockProps;
             const TagName = attributes.style.isLink ?  "a" : 'i';
-            let iconURl = "https://via.placeholder.com/50x50.webp";
+            let iconURl = props.savedSrc;
         
             //===> Set Default Values <===//
             blockProps.className += ` tx-align-center inline-block`;
@@ -1285,7 +1285,7 @@ export const iconElement = [
             const renderProps = OptionsRenderer({attributes: attributes, blockProps: useBlockProps.save()});
             const blockProps = renderProps.blockProps;
             const TagName = attributes.style.isLink ?  "a" : 'i';
-            let iconURl = "https://via.placeholder.com/50x50.webp";
+            let iconURl = props.savedSrc;
         
             //===> Set Default Values <===//
             blockProps.className += ` tx-align-center inline-block`;
@@ -1314,7 +1314,7 @@ export const iconElement = [
             const renderProps = OptionsRenderer({attributes: attributes, blockProps: useBlockProps.save()});
             const blockProps = renderProps.blockProps;
             const TagName = attributes.style.isLink ?  "a" : 'i';
-            let iconURl = "https://via.placeholder.com/50x50.webp";
+            let iconURl = props.savedSrc;
         
             //===> Set Default Values <===//
             blockProps.className += ` tx-align-center inline-block`;
@@ -1343,7 +1343,7 @@ export const iconElement = [
             const renderProps = OptionsRenderer({attributes: attributes, blockProps: useBlockProps.save()});
             const blockProps = renderProps.blockProps;
             const TagName = attributes.style.isLink ?  "a" : 'i';
-            let iconURl = "https://via.placeholder.com/50x50.webp";
+            let iconURl = props.savedSrc;
         
             //===> Set Default Values <===//
             blockProps.className += ` tx-align-center inline-block`;
@@ -1372,7 +1372,7 @@ export const iconElement = [
             const renderProps = OptionsRenderer({attributes: attributes, blockProps: useBlockProps.save()});
             const blockProps = renderProps.blockProps;
             const TagName = attributes.style.isLink ?  "a" : 'i';
-            let iconURl = "https://via.placeholder.com/50x50.webp";
+            let iconURl = props.savedSrc;
         
             //===> Set Default Values <===//
             blockProps.className += ` tx-align-center inline-block`;
@@ -1415,8 +1415,8 @@ export const mediaElement = [
             //===> Default Options <===//
             if(!attributes.setting.type) blockProps['data-type'] = "image";
             if(!attributes.setting.src) {
-                blockProps['data-src'] = "https://placehold.co/1024x768.webp";
-                blockProps.style.backgroundImage = "https://placehold.co/1024x768.webp";
+                blockProps['data-src'] = props.savedSrc;
+                blockProps.style.backgroundImage = props.savedSrc;
             }
             if(!attributes.setting.size) blockProps.className += " ratio-none";
         
@@ -1450,8 +1450,8 @@ export const mediaElement = [
             //===> Default Options <===//
             if(!attributes.setting.type) blockProps['data-type'] = "image";
             if(!attributes.setting.src) {
-                blockProps['data-src'] = "https://via.placeholder.com/1024x768.webp";
-                blockProps.style.backgroundImage = "https://via.placeholder.com/1024x768.webp";
+                blockProps['data-src'] = props.savedSrc;
+                blockProps.style.backgroundImage = props.savedSrc;
             }
             if(!attributes.setting.size) blockProps.className += " ratio-none";
         
@@ -1485,8 +1485,8 @@ export const mediaElement = [
             //===> Default Options <===//
             if(!attributes.setting.type) blockProps['data-type'] = "image";
             if(!attributes.setting.src) {
-                blockProps['data-src'] = "https://via.placeholder.com/1024x768.webp";
-                blockProps.style.backgroundImage = "https://via.placeholder.com/1024x768.webp";
+                blockProps['data-src'] = props.savedSrc;
+                blockProps.style.backgroundImage = props.savedSrc;
             }
             if(!attributes.setting.size) blockProps.className += " ratio-none";
         
@@ -1520,8 +1520,8 @@ export const mediaElement = [
             //===> Default Options <===//
             if(!attributes.setting.type) blockProps['data-type'] = "image";
             if(!attributes.setting.src) {
-                blockProps['data-src'] = "https://via.placeholder.com/1024x768.webp";
-                blockProps.style.backgroundImage = "https://via.placeholder.com/1024x768.webp";
+                blockProps['data-src'] = props.savedSrc;
+                blockProps.style.backgroundImage = props.savedSrc;
             }
             if(!attributes.setting.size) blockProps.className += " ratio-none";
         
@@ -1555,8 +1555,8 @@ export const mediaElement = [
             //===> Default Options <===//
             if(!attributes.setting.type) blockProps['data-type'] = "image";
             if(!attributes.setting.src) {
-                blockProps['data-src'] = "https://via.placeholder.com/1024x768.webp";
-                blockProps.style.backgroundImage = "https://via.placeholder.com/1024x768.webp";
+                blockProps['data-src'] = props.savedSrc;
+                blockProps.style.backgroundImage = props.savedSrc;
             }
             if(!attributes.setting.size) blockProps.className += " ratio-none";
         
@@ -1590,8 +1590,8 @@ export const mediaElement = [
             //===> Default Options <===//
             if(!attributes.setting.type) blockProps['data-type'] = "image";
             if(!attributes.setting.src) {
-                blockProps['data-src'] = "https://via.placeholder.com/1024x768.webp";
-                blockProps.style.backgroundImage = "https://via.placeholder.com/1024x768.webp";
+                blockProps['data-src'] = props.savedSrc;
+                blockProps.style.backgroundImage = props.savedSrc;
             }
             if(!attributes.setting.size) blockProps.className += " ratio-none";
         
@@ -1625,8 +1625,8 @@ export const mediaElement = [
             //===> Default Options <===//
             if(!attributes.setting.type) blockProps['data-type'] = "image";
             if(!attributes.setting.src) {
-                blockProps['data-src'] = "https://via.placeholder.com/1024x768.webp";
-                blockProps.style.backgroundImage = "https://via.placeholder.com/1024x768.webp";
+                blockProps['data-src'] = props.savedSrc;
+                blockProps.style.backgroundImage = props.savedSrc;
             }
             if(!attributes.setting.size) blockProps.className += " ratio-none";
         
@@ -1660,8 +1660,8 @@ export const mediaElement = [
             //===> Default Options <===//
             if(!attributes.setting.type) blockProps['data-type'] = "image";
             if(!attributes.setting.src) {
-                blockProps['data-src'] = "https://via.placeholder.com/1024x768.webp";
-                blockProps.style.backgroundImage = "https://via.placeholder.com/1024x768.webp";
+                blockProps['data-src'] = props.savedSrc;
+                blockProps.style.backgroundImage = props.savedSrc;
             }
             if(!attributes.setting.size) blockProps.className += " ratio-none";
         

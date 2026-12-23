@@ -61,7 +61,7 @@ export default function Edit({ attributes, setAttributes }) {
     const renderProps = OptionsRenderer({attributes: renderAttributes, blockProps: useBlockProps()});
     const blockProps = renderProps.blockProps;
     const uniqueKey = blockProps.id;
-    let iconURl = "https://placehold.co/50x50.webp";
+    const iconURl = PhenixBlocks.placeholder('1x1');
     
     //===> Set Default Values <===//
     blockProps.className += ` tx-align-center inline-block`;

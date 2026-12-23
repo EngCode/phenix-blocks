@@ -85,7 +85,7 @@ The design-system features that are gone are in the [table below](#removed-in-v2
 
 ## For developers
 
-- **Registration.** Blocks are registered from their built `block.json` (`pds_blocks_register()` with a block metadata manifest). The v1 per-block registration functions (`px_query_block()`, `px_navigation_block()` …) are gone; the render callbacks (`px_query_render()` …) keep their names.
+- **Registration.** Blocks are registered from their built `block.json` (`pds_blocks_register()` with a block metadata manifest). The v1 per-block registration functions (`px_query_block()`, `px_navigation_block()` …) are gone; the render callbacks (`pds_query_render()` …) keep their names.
 - **Script handles.** Editor scripts use the handles WordPress derives from `block.json` (`phenix-<name>-editor-script`).
 - **`pds_add_api()`** honours `read_prem` for GET requests. Without it, `write_prem` is used for reading as before.
 - **Contact Form 7.** Dynamic select names must start with their prefix (`cpt-`, `tax-`, `pds-`), and `tax-{taxonomy}` fields are filled now.

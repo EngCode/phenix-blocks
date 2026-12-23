@@ -25,16 +25,16 @@ title: "Phenix Logo"
 | `metadata` | object | `{}` |
 | `preview` | boolean | `false` |
 | `site_title` | string | `""` |
-| `logo` | string | `"https://placehold.co/200x90.webp?text=Logo%20Placeholder"` |
+| `logo` | string | `""` |
 | `size` | string | `"42px"` |
 | `width` | string | `""` |
 | `site_link` | string | `"#none"` |
 | `logo_id` | number | `0` |
 | `favicon_id` | number | `0` |
-| `fevicon` | string | `"https://placehold.co/512x512.webp?text=Fevicon"` |
+| `fevicon` | string | `""` |
 | `responsive` | boolean | `false` |
 | `use_fevicon` | boolean | `false` |
-| `mobile_logo` | boolean | `"https://placehold.co/512x512.webp?text=Logo"` |
+| `mobile_logo` | string | `""` |
 | `mobile_logo_id` | number | `0` |
 
 ### Supports

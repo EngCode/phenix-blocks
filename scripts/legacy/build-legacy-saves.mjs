@@ -17,6 +17,9 @@ import { parse } from '@babel/parser';
 const TAGS = ['v1.0.0', 'v1.0.1', 'v1.0.2', 'v1.0.3', 'v1.0.4', 'v1.0.6', 'v1.0.7', 'v1.0.8', 'v1.0.9', 'v1.1.0', 'v1.1.1', 'v1.2.0', 'v1.3.0'];
 const BLOCKS = ['button', 'container', 'grid-column', 'grid-row', 'group', 'icon-element', 'media-element', 'popup', 'text', 'text-list-item'];
 
+//===> The remote placeholder of an empty image: the save() takes the address from the saved markup (withSavedSource() in pds-deprecations.js) <===//
+const PLACEHOLDER = /"https:\/\/(?:via\.placeholder\.com|placehold\.co)\/[^"]*"/g;
+
 const show = (tag, file) => { try { return execFileSync('git', ['show', `${tag}:${file}`], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }); } catch { return null; } };
 const ast = source => parse(source, { sourceType: 'module', plugins: ['jsx'] });
 const norm = code => code.replace(/\/\/[^\n]*|\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, '');
@@ -83,7 +86,7 @@ ${renderers.slice().reverse().map(r => `    //====> ${r.tags.join(', ')} <====//
 const out = [`/*
  * Older saves of the static blocks, for their deprecations (PB-269)
  * Built by scripts/legacy/build-legacy-saves.mjs from the release tags: each entry is a block's save() as released,
- * unchanged except that it calls that release's renderer. Newest first. Do not edit by hand.
+ * unchanged except that it calls that release's renderer and takes a placeholder image from the saved markup. Newest first. Do not edit by hand.
 */
 import {__} from '@wordpress/i18n';
 import {RichText, useBlockProps, InnerBlocks} from '@wordpress/block-editor';
@@ -94,7 +97,8 @@ const legacyRenderer = (id) => (options) => window.PhenixBlocks.LegacyRenderers[
 for (const block of BLOCKS) {
     out.push(`//====> ${block} <====//\nexport const ${block.replace(/-(\w)/g, (m, c) => c.toUpperCase())} = [`);
     for (const s of saves[block]) {
-        const fn = s.fn.replaceAll('window.PhenixBlocks.OptionsRenderer', `legacyRenderer('${s.renderer}')`);
+        const fn = s.fn.replaceAll('window.PhenixBlocks.OptionsRenderer', `legacyRenderer('${s.renderer}')`)
+            .replace(PLACEHOLDER, 'props.savedSrc');
         out.push(`    //===> ${s.tags.join(', ')} <===//\n    (props) => {\n        const OptionsRenderer = legacyRenderer('${s.renderer}');\n        return (${indent(fn, '        ')})(props);\n    },`);
     }
     out.push(`];\n`);

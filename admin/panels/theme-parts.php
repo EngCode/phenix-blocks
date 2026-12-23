@@ -7,7 +7,7 @@
 
     //===> Part Names: the theme's parts (folder/file, as the Theme Part block names them), then any name with options <===//
     $pds_part_names = array();
-    foreach ((array) get_option('theme_parts', array()) as $pds_key => $pds_value) {
+    foreach ((array) get_option('pds_theme_parts', array()) as $pds_key => $pds_value) {
         if (is_string($pds_value)) $pds_part_names[] = str_replace('.php', '', $pds_value);
         else if (is_array($pds_value)) foreach ($pds_value as $pds_sub) if (is_string($pds_sub)) $pds_part_names[] = $pds_key.'/'.str_replace('.php', '', $pds_sub);
     }
@@ -44,7 +44,7 @@
 <?php else : ?>
     <!-- Parts List: rendered by admin/parts-options.js -->
     <ul class="reset-list pds-dm-list pds-parts-list"></ul>
-    <script type="application/json" id="pds-parts-data"><?php echo wp_json_encode((object) $pds_parts_data); ?></script>
+    <?php wp_print_inline_script_tag((string) wp_json_encode((object) $pds_parts_data, JSON_HEX_TAG | JSON_HEX_AMP), array('type' => 'application/json', 'id' => 'pds-parts-data')); ?>
 <?php endif; ?>
 
 <!-- Part Options Form -->

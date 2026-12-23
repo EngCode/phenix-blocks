@@ -9,15 +9,15 @@
         <?php
             pds_toggle_controls(array(
                 array(
-                    "name"  => 'jquery_remove',
+                    "name"  => 'pds_jquery_remove',
                     "title" => 'Remove jQuery',
                 ),
                 array(
-                    "name"  => 'head_cleaner',
+                    "name"  => 'pds_head_cleaner',
                     "title" => 'Header Optimizer',
                 ),
                 array(
-                    "name"  => 'blocks_optimizer',
+                    "name"  => 'pds_blocks_optimizer',
                     "title" => 'GB Blocks Optimizer',
                 ),
                 array(
@@ -58,11 +58,11 @@
         <?php
             pds_toggle_controls(array(
                 array(
-                    "name"  => 'wpc7_cleaner',
+                    "name"  => 'pds_wpc7_cleaner',
                     "title" => 'Contact Form 7',
                 ),
                 array(
-                    "name"  => 'newsletter_css',
+                    "name"  => 'pds_newsletter_css',
                     "title" => 'Newsletter CSS',
                 ),
                 array(
@@ -104,7 +104,7 @@
         <!-- Other Options -->
         <h3 class="fs-16 mb-10 mt-30"><?php echo esc_html__("Other Options", "pds-blocks");?></h3>
         <label class="flexbox mb-10 weight-medium fs-14" for="pds_excerpt_length"><?php echo esc_html__("Post Excerpt Length", "pds-blocks"); ?></label>
-        <input id="pds_excerpt_length" type="number" class="form-control radius-sm fs-13 w-max-200" name="excerpt_length" value="<?php echo get_option("excerpt_length") ? esc_attr(get_option("excerpt_length")) : 175; ?>" />
+        <input id="pds_excerpt_length" type="number" class="form-control radius-sm fs-13 w-max-200" name="pds_excerpt_length" value="<?php echo get_option("pds_excerpt_length") ? esc_attr(get_option("pds_excerpt_length")) : 175; ?>" />
     </div>
     <!-- // Column -->
 </div>

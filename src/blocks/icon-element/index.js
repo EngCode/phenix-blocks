@@ -15,7 +15,8 @@ import {registerBlockType} from '@wordpress/blocks';
 import {useBlockProps} from '@wordpress/block-editor';
 
 //===> Block Output [legacy: the variant of a deprecation, see ../pds-deprecations.js] <===//
-const save = ({ attributes }, legacy = {}) => {
+//===> savedSrc: the placeholder address saved before 1.9.1, only for a deprecation; without an image the server adds the bundled placeholder <===//
+const save = ({ attributes, savedSrc }, legacy = {}) => {
     //====> Attributes Renderers <====//
     const OptionsRenderer = window.PhenixBlocks.OptionsRenderer;
 
@@ -23,7 +24,6 @@ const save = ({ attributes }, legacy = {}) => {
     const renderProps = OptionsRenderer({attributes: attributes, blockProps: useBlockProps.save(), isSave: true, legacy: legacy.renderer});
     const blockProps = renderProps.blockProps;
     const TagName = attributes.style.isLink ?  "a" : 'i';
-    let iconURl = "https://placehold.co/50x50.webp";
 
     //===> Set Default Values <===//
     blockProps.className += ` tx-align-center inline-block`;
@@ -49,12 +49,15 @@ const save = ({ attributes }, legacy = {}) => {
 
     //===> Render <===//
     return (<TagName {...blockProps}>{attributes.type === "custom" ? 
-        <img alt="icon" className='fluid' src={attributes.style.icon?.includes("http") ? attributes.style.icon : iconURl} />
+        <img alt="icon" className='fluid' src={attributes.style.icon?.includes("http") ? attributes.style.icon : savedSrc} />
     : null}</TagName>);
 };
 
 //===> Older Variants: Each Older Renderer, and Both with the far Default Icon Saved before 2.0.0-alpha.2 <===//
 const OLDER_VARIANTS = [...LEGACY_RENDERERS.map(renderer => ({renderer})), {defaultIcon: "far fa-icons"}, ...LEGACY_RENDERERS.map(renderer => ({renderer, defaultIcon: "far fa-icons"}))];
+
+//===> Where Older Markup Holds the Placeholder Address <===//
+const SAVED_SOURCE = {selector: 'img', attribute: 'src'};
 
 //===> Register Block <===//
 registerBlockType(metadata, {
@@ -67,5 +70,5 @@ registerBlockType(metadata, {
     save,
 
     /**===> Older Saved Markup: @see ../pds-deprecations.js <===*/
-    deprecated: [...legacyDeprecations(metadata, save, OLDER_VARIANTS), ...releaseDeprecations(metadata, releasedSaves)],
+    deprecated: [...legacyDeprecations(metadata, save, OLDER_VARIANTS, SAVED_SOURCE), ...releaseDeprecations(metadata, releasedSaves, SAVED_SOURCE)],
 });

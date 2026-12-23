@@ -11,7 +11,7 @@ if (!defined('ABSPATH')) : die('You are not allowed to call this page directly.'
 if (!function_exists('pds_breadcrumb_items')) :
     /**
      * The breadcrumb items, from the home page to the page being viewed. Page Head and the Breadcrumb block print them.
-     * Each item: label (HTML, already escaped), url (empty for no link), and home / current flags. Filterable with pds_breadcrumb_items.
+     * Each item: label (HTML a post title may have; cleaned again when printed), url (empty for no link), and home / current flags. Filterable with pds_breadcrumb_items.
      * @since Phenix Blocks 2.0.0-alpha.2
      * @return array
     */
@@ -19,7 +19,7 @@ if (!function_exists('pds_breadcrumb_items')) :
         $items = array();
 
         //===> Home <===//
-        $items[] = array('label' => is_rtl() ? __('الرئيسية', 'pds-blocks') : __('Home', 'pds-blocks'), 'url' => (string) get_option('home'), 'home' => true);
+        $items[] = array('label' => is_rtl() ? esc_html__('الرئيسية', 'pds-blocks') : esc_html__('Home', 'pds-blocks'), 'url' => (string) get_option('home'), 'home' => true);
 
         //===> Post Type or Archive <===//
         if (is_category() || is_archive() || is_single()) {
@@ -60,7 +60,7 @@ if (!function_exists('pds_breadcrumb_list_items')) :
             if (($hide_home && !empty($item['home'])) || ($hide_current && !empty($item['current']))) continue;
             $class = !empty($item['home']) && $home_icon !== '' ? ' class="'.esc_attr($home_icon).'"' : '';
             $current = !empty($item['current']) ? ' aria-current="page"' : '';
-            $label = (string) ($item['label'] ?? '');
+            $label = wp_kses_post((string) ($item['label'] ?? ''));
             $html .= '<li'.$class.$current.'>'.((!empty($item['url']) || !empty($item['link'])) ? '<a href="'.esc_url($item['url'] ?? '').'">'.$label.'</a>' : $label).'</li>';
         }
         return $html;
@@ -95,7 +95,7 @@ if (!function_exists('pds_breadcrumb_render')) :
         //===> Items <===//
         $home_icon = !empty($setting['no_home_icon']) ? '' : trim((isset($setting['home_icon']) && is_string($setting['home_icon']) && trim($setting['home_icon']) !== '' ? $setting['home_icon'] : 'fas fa-home').' tx-icon');
         $items = $in_editor ? array(
-            array('label' => is_rtl() ? __('الرئيسية', 'pds-blocks') : __('Home', 'pds-blocks'), 'url' => '#', 'home' => true),
+            array('label' => is_rtl() ? esc_html__('الرئيسية', 'pds-blocks') : esc_html__('Home', 'pds-blocks'), 'url' => '#', 'home' => true),
             array('label' => esc_html__('Section', 'pds-blocks'), 'url' => '#'),
             array('label' => esc_html__('Current Page', 'pds-blocks'), 'url' => '', 'current' => true),
         ) : pds_breadcrumb_items();

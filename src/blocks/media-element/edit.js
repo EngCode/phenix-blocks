@@ -68,10 +68,7 @@ export default function Edit({ attributes, setAttributes }) {
     //===> Default Options <===//
     if(!attributes.setting.type) blockProps['data-type'] = "image";
 
-    if(!attributes.setting.src) {
-        blockProps['data-src'] = "https://placehold.co/1024x768.webp";
-        blockProps.style.backgroundImage = "https://placehold.co/1024x768.webp";
-    }
+    if(!attributes.setting.src) blockProps['data-src'] = PhenixBlocks.placeholder('4x3');
 
     if(!attributes.setting.size) blockProps.className += " ratio-none";
     if(attributes.setting.type === "video" && !attributes.setting.embed) attributes.setting.embed = "video";

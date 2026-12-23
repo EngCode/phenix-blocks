@@ -22,7 +22,7 @@
 if (!defined('ABSPATH')) : die('You are not allowed to call this page directly.'); endif;
 
 /*====> Pagination <====*/
-if (!function_exists('pagination')) :
+if (!function_exists('pds_pagination')) :
 	/**
 	 * Print pagination buttons for a WP_Query with paginate_links()
 	 * @since Phenix WP 1.0
@@ -32,7 +32,7 @@ if (!function_exists('pagination')) :
 	 ** 02 - CF7 Customize
 	*/
 
-	function pagination($query, $options = array()) {
+	function pds_pagination($query, $options = array()) {
 		//===> Defaults: a partial options array keeps the defaults for the missing keys (PB-193) <===//
 		$options = wp_parse_args((array) $options, array(
 			"container"  => "flexbox align-center mb-30",
@@ -206,7 +206,7 @@ if (!function_exists('pds_get_theme_parts_select')) :
 
 	function pds_get_theme_parts_select() {
 		//===> Define Files List <===//
-        $Files_List = get_option("theme_parts");
+        $Files_List = get_option("pds_theme_parts");
 
         //===> Create Select Control <===//
         echo '<select class="form-control tx-capitalize" name="theme-part" title="Template Part" style="max-width:unset;">';
@@ -229,13 +229,13 @@ if (!function_exists('pds_get_theme_parts_select')) :
 endif;
 
 //===> Get Post Views <===//
-if (!function_exists('get_post_views')) :
+if (!function_exists('pds_get_post_views')) :
 	/**
 	 * The post_views_count meta of a post ("0" when it is not set yet)
 	 * @since Phenix Blocks 1.0
 	 * @return string
 	*/
-	function get_post_views($post_id) {
+	function pds_get_post_views($post_id) {
 		//===> Define Counter <====//
 		$count_key = 'post_views_count';
 		$count = get_post_meta( $post_id, $count_key, true );
@@ -289,7 +289,7 @@ if (!function_exists('pds_cf7_dd_options')):
 
         //===> Countries Options <===//
         else if ($name === 'pds-country') {
-            $countries_list = get_option('countries_list');
+            $countries_list = get_option('pds_countries_list');
             if (empty($countries_list) || !is_array($countries_list)) { return $form_control; }
 
             $values = array_values(wp_list_pluck($countries_list, 'code'));

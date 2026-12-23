@@ -9,17 +9,17 @@ if (!defined('ABSPATH')) : die('You are not allowed to call this page directly.'
 
 //==== Block Render ====//
 /**
- * Posts Query block. Saved before PB-504 (no inner blocks): rendered as before by px_query_render_legacy(), with the
+ * Posts Query block. Saved before PB-504 (no inner blocks): rendered as before by pds_query_render_legacy(), with the
  * Card Template it saved ("_placeholder" when none was saved). Since PB-504 its Grid Row and Card are rendered in $content
  * (the Card repeats per post, pds_posts_query_cards()), and the pagination follows, from the same query.
  * @since Phenix Blocks 1.0
  * @return string
 */
-function px_query_render($block_attributes, $content, $block = null) {
+function pds_query_render($block_attributes, $content, $block = null) {
     //===> Saved Before PB-504 <===//
     if (!$block || empty($block->parsed_block['innerBlocks'])) {
         if ($block) $block_attributes['template_part'] = $block->parsed_block['attrs']['template_part'] ?? '_placeholder';
-        return px_query_render_legacy($block_attributes);
+        return pds_query_render_legacy($block_attributes);
     }
 
     //===> Filter Bar Before the Posts (PB-124) <===//
@@ -31,7 +31,7 @@ function px_query_render($block_attributes, $content, $block = null) {
     $run = pds_posts_query_run($query);
     if (!$run['query'] || !$run['query']->have_posts()) return $content;
     ob_start();
-    pagination($run['query'], $run['pagination']);
+    pds_pagination($run['query'], $run['pagination']);
     return $content . ob_get_clean();
 }
 
@@ -91,7 +91,7 @@ function pds_posts_query_filter_bar($query, $content) {
 
 //==== Query Arguments ====//
 /**
- * The WP_Query arguments of a Posts Query and its pagination() options, built as px_query_render_legacy() builds them:
+ * The WP_Query arguments of a Posts Query and its pds_pagination() options, built as pds_query_render_legacy() builds them:
  * the pagination_* keys, the taxonomies and terms, per page, the page, and the search keywords and URL filters.
  * @since Phenix Blocks 2.0.0-alpha.2
  * @return array{0: array, 1: array}
@@ -99,7 +99,7 @@ function pds_posts_query_filter_bar($query, $content) {
 function pds_posts_query_args($query) {
     $query = (array) $query;
 
-    //===> Pagination Options (PB-193): the pagination() parameters, kept out of the WP_Query arguments <===//
+    //===> Pagination Options (PB-193): the pds_pagination() parameters, kept out of the WP_Query arguments <===//
     $pagination_options = array();
     foreach (array('container', 'buttons', 'normal_btn', 'active_btn', 'next_icon', 'prev_icon') as $option) {
         if (isset($query["pagination_{$option}"]) && is_string($query["pagination_{$option}"]) && trim($query["pagination_{$option}"]) !== '') {
@@ -318,7 +318,7 @@ function pds_posts_query_filter_item($markup, $taxonomy) {
  * @since Phenix Blocks 1.0
  * @return string
 */
-function px_query_render_legacy($block_attributes) {
+function pds_query_render_legacy($block_attributes) {
     //===> Start Collecting Data <===//
     $markup = '';ob_start();
 
@@ -327,7 +327,7 @@ function px_query_render_legacy($block_attributes) {
     $grid_classes = "";
     $query = $block_attributes['query'];
 
-    //===> Pagination Options (PB-193): the pagination() parameters, kept out of the WP_Query arguments <===//
+    //===> Pagination Options (PB-193): the pds_pagination() parameters, kept out of the WP_Query arguments <===//
     $pagination_options = array();
     foreach (array('container', 'buttons', 'normal_btn', 'active_btn', 'next_icon', 'prev_icon') as $option) {
         if (isset($query["pagination_{$option}"]) && is_string($query["pagination_{$option}"]) && trim($query["pagination_{$option}"]) !== '') {
@@ -489,11 +489,11 @@ function px_query_render_legacy($block_attributes) {
         if (isset($query['pagination']) && $query['pagination'] === true) {
             //===> Custom Query <===//
             if (isset($query['post_type']) && $the_query->have_posts() && !empty($query['post_type'])) {
-                pagination($the_query, $pagination_options);
+                pds_pagination($the_query, $pagination_options);
             } 
             //===> Native Query <===//
             else {
-                pagination($wp_query, $pagination_options);
+                pds_pagination($wp_query, $pagination_options);
             };
         }
 

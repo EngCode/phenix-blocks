@@ -817,7 +817,7 @@ return array(
 			),
 			'logo' => array(
 				'type' => 'string',
-				'default' => 'https://placehold.co/200x90.webp?text=Logo%20Placeholder'
+				'default' => ''
 			),
 			'size' => array(
 				'type' => 'string',
@@ -841,7 +841,7 @@ return array(
 			),
 			'fevicon' => array(
 				'type' => 'string',
-				'default' => 'https://placehold.co/512x512.webp?text=Fevicon'
+				'default' => ''
 			),
 			'responsive' => array(
 				'type' => 'boolean',
@@ -852,8 +852,8 @@ return array(
 				'default' => false
 			),
 			'mobile_logo' => array(
-				'type' => 'boolean',
-				'default' => 'https://placehold.co/512x512.webp?text=Logo'
+				'type' => 'string',
+				'default' => ''
 			),
 			'mobile_logo_id' => array(
 				'type' => 'number',

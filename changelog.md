@@ -5,6 +5,23 @@ All notable changes to Phenix Blocks will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.9.1] — Unreleased
+
+### Changed
+- **WordPress.org review fixes** (review of 1.9.0). Existing sites and themes need no change:
+  - **Names**: 13 options, 21 functions, the `update_cart` AJAX action and the `fontawesome` style handle now start with `pds_`. Saved values are copied to the new option names once per site and the old rows stay. Themes that use the old option names, `pagination()`, `get_post_views()`, `get_product_price_data()` or `update_cart` keep working (`inc/pds-legacy.php`, GitHub package).
+  - **Styles and scripts** of the page loader, the custom spacing, the Data Manager window and the loading screen settings are enqueued instead of printed.
+  - **Placeholder images** come from the plugin, not from placehold.co. Blocks saved with the old address stay valid.
+  - **WordPress.org package**: no Custom Code block, no bundled translations, no sample patterns, and Google Fonts off until chosen. The GitHub package keeps all of them.
+
+### Fixed
+- **Settings are cleaned before they are saved**, from the settings pages and the options endpoint; font names are cleaned again when printed in CSS.
+- **Import**: each post needs an existing post type the user may publish, content is filtered for users without `unfiltered_html`, custom fields need the right to edit them, and serialized objects are not rebuilt.
+- **Abilities**: `create-content` and `update-content` check the right to edit each custom field.
+- **Old Data Manager patterns** are copied to editor patterns with WordPress's own filtering on.
+- **Logo block**: a custom mobile logo was lost when the page was opened again.
+- **Breadcrumb** labels are escaped when printed. AJAX calls use the site's real admin address, so sites with WordPress in another folder work.
+
 ## [1.9.0] — 2026-12-20
 
 ### Added

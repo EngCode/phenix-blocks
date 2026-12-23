@@ -17,11 +17,11 @@ pds_woo_enabled();   // get_option('pds_woo_status') === 'on' && class_exists('W
 
 | Function | Hook | Does |
 |---|---|---|
-| `woo_scripts_optimize()` | `wp_enqueue_scripts` (99) | With `pds_woo_js` on: deregisters WooCommerce's scripts (cart fragments, zoom, PhotoSwipe, select2, flexslider …) and the generator tag. With `pds_woo_css` on: dequeues its stylesheets and removes the gallery lightbox support |
-| `get_product_price_data()` | — | Price, sale price and discount data for templates |
+| `pds_woo_scripts_optimize()` | `wp_enqueue_scripts` (99) | With `pds_woo_js` on: deregisters WooCommerce's scripts (cart fragments, zoom, PhotoSwipe, select2, flexslider …) and the generator tag. With `pds_woo_css` on: dequeues its stylesheets and removes the gallery lightbox support |
+| `pds_get_product_price_data()` | — | Price, sale price and discount data for templates |
 | `pds_woo_products_sorting()` | `pre_get_posts` | Sorting from the URL on product archives |
 | `pds_cart_table_fragment()` | `woocommerce_add_to_cart_fragments` | Refreshes the cart table through fragments |
-| `pds_woocommerce_update_cart()` | `wp_ajax(_nopriv)_update_cart` | AJAX cart quantity update |
+| `pds_woocommerce_update_cart()` | `wp_ajax(_nopriv)_pds_update_cart` (`update_cart` too in the GitHub package) | AJAX cart quantity update |
 | `pds_woo_attributes_select()` | — | Renders variation attribute selects with Phenix classes |
 | `pds_woo_main_query_filter()` | `pre_get_posts` (999) | Shop and product archives use the site's `posts_per_page` |
 | `pds_woo_advanced_filters()` | `pre_get_posts` (998) | Attribute filters (colour, weight, pieces …) from URL parameters on shop and product archives |

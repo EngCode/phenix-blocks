@@ -14,7 +14,9 @@ Blocks must keep working when the theme changes, so no block may depend on one t
 | Path | What is in it |
 |---|---|
 | `pds-blocks.php` | Plugin header, constants (`PDS_BLOCKS_VERSION`, `PDS_BLOCKS_URL`, `PDS_BLOCKS_PATH`), the `require_once` list, WooCommerce loading, pattern categories, `pds_is_editor_context()` |
-| `admin/pds-admin.php` | Admin menu, the options list (`get_pds_options_list()`), `register_setting()`, the `/options` REST endpoint, and registering the Data Manager post types, taxonomies, menu locations, roles and countries |
+| `inc/pds-options.php` | Loaded first: the old option names and their one-time move to `pds_` names, and the cleaning of saved values |
+| `inc/pds-legacy.php` | Old option, function, AJAX and style handle names for existing sites and themes (GitHub package only) |
+| `admin/pds-admin.php` | Admin menu, the options list (`pds_get_options_list()`), `register_setting()`, the `/options` REST endpoint, and registering the Data Manager post types, taxonomies, menu locations, roles and countries |
 | `admin/pds-default.php` | Default options (`assets/json/pds-defaults.json`; `default-options.json` is frozen for old installs that read it from jsDelivr), the theme-parts scan, `pds_reset` |
 | `admin/main.php`, `admin/data-collection.php`, `admin/panels/` | The **Design System** and **Data Manager** screens |
 | `admin/modules/` | Public PHP helpers: `pds_add_api()`, `pds_add_admin_page()`, `pds_toggle_controls()`, `pds_cpt_create()`, `pds_tax_create()`, `pds_metabox_create()`, `pds_add_pattern()` |
@@ -24,7 +26,7 @@ Blocks must keep working when the theme changes, so no block may depend on one t
 | `inc/pds-spacing-collector.php` | `PDS_Spacing_Collector` (CSS for spacing values outside the scale) |
 | `inc/pds-updater.php` | `PDS_Updater` (updates from GitHub releases) |
 | `inc/pds-svg-sanitizer.php` | `PDS_SVG_Sanitizer` (SVG uploads) |
-| `inc/pds-functions.php` | `pagination()`, `get_post_views()`, `pds_get_patterns()`, `pds_get_theme_parts()`, the Contact Form 7 dynamic selects |
+| `inc/pds-functions.php` | `pds_pagination()`, `pds_get_post_views()`, `pds_get_patterns()`, `pds_get_theme_parts()`, the Contact Form 7 dynamic selects |
 | `inc/pds-abilities.php` | The Phenix abilities for the WordPress Abilities API and the MCP Adapter (PB-557): reading blocks, patterns, tokens and Data Manager items, checking markup, creating content and Data Manager items |
 | `inc/import-export.php` | Data Manager import, export and **Remove All Posts** (AJAX) |
 | `inc/woo-functions.php`, `inc/pds-woocommerce.php` | WooCommerce integration (loaded only when it is on) |

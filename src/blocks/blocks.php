@@ -23,61 +23,61 @@ add_filter( 'block_categories_all', function($categories, $post) {
 }, 10, 2);
 
 //====> Helper Functions [Check for Objects] <====//
-if (!function_exists("PxToREM")) :
+if (!function_exists("pds_px_to_rem")) :
     /**
      * Pixels to rem (16px base)
      * @since Phenix Blocks 1.0
      * @return string
     */
-    function PxToREM($size, $base = 16) {
+    function pds_px_to_rem($size, $base = 16) {
         return ((int) $size / $base) . "rem";
     }
 endif;
 
 //====> Helper Functions [Check for Objects] <====//
-if (!function_exists("isObjectVal")) :
+if (!function_exists("pds_is_object_val")) :
     /**
      * True for objects and non-empty arrays (attribute groups)
      * @since Phenix Blocks 1.0
      * @return bool
     */
-    function isObjectVal($option_value) {
+    function pds_is_object_val($option_value) {
         return is_object($option_value) || is_array($option_value) && count($option_value) > 0;
     }
 endif;
 
 //====> Helper Functions [Check for Boolean] <====//
-if (!function_exists("isBooleanVal")) :
+if (!function_exists("pds_is_boolean_val")) :
     /**
      * True for booleans
      * @since Phenix Blocks 1.0
      * @return bool
     */
-    function isBooleanVal($option_value) {
+    function pds_is_boolean_val($option_value) {
         return is_bool($option_value);
     }
 endif;
 
 //====> Helper Functions [Check for Strings] <====//
-if (!function_exists("isNormalValue")) :
+if (!function_exists("pds_is_normal_value")) :
     /**
      * True for strings and numbers
      * @since Phenix Blocks 1.0
      * @return bool
     */
-    function isNormalValue($option_value) {
+    function pds_is_normal_value($option_value) {
         return is_string($option_value) || is_numeric($option_value);
     }
 endif;
 
 //====> Helper Functions [Columns Renderer] <====//
-if (!function_exists("colsRender")) :
+if (!function_exists("pds_cols_render")) :
     /**
      * Column size suffix: -auto for 0, nothing for 13, -N otherwise
      * @since Phenix Blocks 1.0
      * @return string
     */
-    function colsRender($size) {
+    function pds_cols_render($size) {
         if (intval($size) === 0) {
             return "-auto";
         } elseif (intval($size) === 13) {
@@ -142,18 +142,18 @@ if (!function_exists("pds_blocks_options_render")) :
             if (in_array($option_name, $excluded) || !isset($block_attributes[$option_name])) { continue; }
 
             //===> if its a Normal Values that should be string <===//
-            elseif (isNormalValue($option_value)) {
+            elseif (pds_is_normal_value($option_value)) {
                 //===> Classes Options <===//
                 $grid_classes .= ' ' . str_replace(',', ' ', $block_attributes[$option_name]);
             }
 
             //===> for Boolean Options <===//
-            elseif (isBooleanVal($option_value) && $block_attributes[$option_name]) {
+            elseif (pds_is_boolean_val($option_value) && $block_attributes[$option_name]) {
                 if ($option_name === 'isFlexbox') { $grid_classes .= "row "; }
             }
 
             //===> if its object[group] Option like [style, typography, slider...] <===//
-            elseif (isObjectVal($option_value)) {
+            elseif (pds_is_object_val($option_value)) {
                 //===> loop on the Object Options <===//
                 foreach ($option_value as $sub_option => $sub_value) {
                     //===> Check if the attribute is Set <===//
@@ -186,7 +186,7 @@ if (!function_exists("pds_blocks_options_render")) :
                             }
                         } else {
                             //===> add Classes <===//
-                            $grid_classes .= ' ' . str_replace('cols', 'row-cols', $sub_option) . colsRender($sub_value);
+                            $grid_classes .= ' ' . str_replace('cols', 'row-cols', $sub_option) . pds_cols_render($sub_value);
                         }
                     }
 
@@ -205,7 +205,7 @@ if (!function_exists("pds_blocks_options_render")) :
                         //===> Layout Gap <===//
                         elseif ((strpos($sub_option, 'gpx') !== false || strpos($sub_option, 'gpy') !== false) && $sub_option !== "gpy-fix") {$grid_classes .= " $sub_option-$sub_value";}
                         //===> Other Values <===//
-                        elseif (!isBooleanVal($sub_value)) {
+                        elseif (!pds_is_boolean_val($sub_value)) {
                             $grid_classes .= " " . str_replace(',', ' ', $sub_value) . " ";
                         }
                     };
@@ -230,24 +230,24 @@ if (!function_exists('pds_blocks_list')) :
             'container'      => null,
             'group'          => null,
             'logo'           => null,
-            'navigation'     => 'px_navigation_render',
+            'navigation'     => 'pds_navigation_render',
             'menu-item'      => null,
             'grid-row'       => null,
             'grid-column'    => null,
-            'page-head'      => 'px_head_render',
+            'page-head'      => 'pds_page_head_render',
             'breadcrumb'     => 'pds_breadcrumb_render',
-            'query'          => 'px_query_render',
+            'query'          => 'pds_query_render',
             'taxonomies'     => 'pds_taxonomies_render',
-            'theme-part'     => 'px_theme_part_render',
+            'theme-part'     => 'pds_theme_part_render',
             'popup'          => null,
             'button'         => null,
             'text-list-item' => null,
             'text'           => null,
             'media-element'  => null,
             'icon-element'   => null,
-            'custom-code'    => 'px_custom_code_render',
-            'logical-block'  => 'px_logical_block_render',
-            'users-query'    => 'px_users_query_render',
+            'custom-code'    => 'pds_custom_code_render',
+            'logical-block'  => 'pds_logical_block_render',
+            'users-query'    => 'pds_users_query_render',
             'user-template'  => 'pds_user_template_render',
             'card'           => 'pds_card_render',
         );
@@ -400,6 +400,52 @@ if (!function_exists('pds_media_attachment_id')) :
     }
 
     add_filter('render_block_phenix/media-element', 'pds_media_element_image_class');
+endif;
+
+//====> Default Images: the bundled placeholder where a block has no image <====//
+if (!function_exists('pds_block_placeholder')) :
+    /**
+     * URL of a bundled placeholder image (assets/img/placeholder-<ratio>.svg)
+     * @since Phenix Blocks 2.0.0-alpha.2
+     * @return string
+    */
+    function pds_placeholder_url($ratio) { return PDS_BLOCKS_URL . 'assets/img/placeholder-' . $ratio . '.svg'; }
+
+    /**
+     * Media Element, Icon Element and Logo save an image without an address when none is chosen: show the bundled placeholder.
+     * Runs after the dynamic values (render_block), so an image from a field is kept.
+     * @since Phenix Blocks 2.0.0-alpha.2
+     * @return string
+    */
+    function pds_block_placeholder($block_content, $block) {
+        $is_media = $block['blockName'] === 'phenix/media-element';
+        if (!$is_media && strpos($block_content, '<img') === false) return $block_content;
+        $tags = new WP_HTML_Tag_Processor($block_content);
+
+        //===> Media Element: phenix.js reads data-src from the element itself <===//
+        if ($is_media) {
+            if (!$tags->next_tag() || $tags->get_attribute('data-src') !== null) return $block_content;
+            $src = pds_placeholder_url('4x3');
+            $tags->set_bookmark('media');
+            if (in_array($tags->get_attribute('data-type'), array(null, 'image'), true) && $tags->next_tag(array('tag_name' => 'img', 'class_name' => 'px-media-img'))) {
+                if ($tags->get_attribute('src') === null) $tags->set_attribute('src', $src);
+                else $src = (string) $tags->get_attribute('src');
+            }
+            $tags->seek('media');
+            $tags->set_attribute('data-src', $src);
+            return $tags->get_updated_html();
+        }
+
+        //===> Icon Element and Logo (its mobile logo is square) <===//
+        while ($tags->next_tag('img')) {
+            if ($tags->get_attribute('src') !== null) continue;
+            $tags->set_attribute('src', pds_placeholder_url($block['blockName'] === 'phenix/icon-element' || $tags->has_class('hidden-lg-up') ? '1x1' : '16x9'));
+        }
+        return $tags->get_updated_html();
+    }
+
+    foreach (array('media-element', 'icon-element', 'logo') as $pds_image_block) add_filter('render_block_phenix/' . $pds_image_block, 'pds_block_placeholder', 9, 2);
+    unset($pds_image_block);
 endif;
 
 //====> Dynamic Blocks Render Callbacks <====//

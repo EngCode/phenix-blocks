@@ -117,10 +117,11 @@ Phase 3: separate the editor and admin from the Phenix front-end design system.
 
 ### Fixed
 - **Settings are cleaned before they are saved**, from the settings pages and the options endpoint; font names are cleaned again when printed in CSS.
-- **Import**: each post needs an existing post type the user may publish, content is filtered for users without `unfiltered_html`, custom fields need the right to edit them, and serialized objects are not rebuilt.
+- **Import**: each post needs an existing post type the user may publish, content is filtered for users without `unfiltered_html`, custom fields need the right to edit them, and serialized objects are not rebuilt (repeater fields neither).
 - **Abilities**: `create-content` and `update-content` check the right to edit each custom field.
 - **Old Data Manager patterns** are copied to editor patterns with WordPress's own filtering on.
 - **Logo block**: a custom mobile logo was lost when the page was opened again.
+- **`pds_get_post_views()`** only reads the counter; it no longer writes `post_views_count`. The old `get_post_views()` still does.
 - **Breadcrumb** labels are escaped when printed. AJAX calls use the site's real admin address, so sites with WordPress in another folder work.
 - **Old Phenix sites (1.3–1.5.6) crashed with a fatal error** (also in 1.8.7): they read `default-options.json` from jsDelivr `@latest` and write `pds_core->pds_core_woo`, and the `pds_core` key was removed in 1.7.0. The file has `"pds_core": {}` again; the plugin ignores it. The plugin now reads its defaults from `assets/json/pds-defaults.json`; `default-options.json` stays in every release unchanged for those sites, and `npm run docs:check` fails if it changes.
 - **Container is full width in the editor** (owner, 2026-12-19): a Container without the `alignfull` class (saved without the alignment, or in a locked template) was capped at the theme's content width by the editor's constrained layout (`.is-root-container > :where(:not(.alignfull))`). The editor canvas now lets it span the canvas as on the front end; a Container with a size (Container, XL…) keeps that size.

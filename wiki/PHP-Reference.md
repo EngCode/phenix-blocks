@@ -264,7 +264,7 @@ Every named PHP function and class method of the plugin, read from the source by
 | `pds_get_patterns()` | Every registered block pattern, as arrays |
 | `pds_get_theme_parts($path, $extenstion = 'php')` | Get a list of files and directories from a given path |
 | `pds_get_theme_parts_select()` | Template parts of the active theme as select options |
-| `pds_get_post_views($post_id)` | The post_views_count meta of a post ("0" when it is not set yet) |
+| `pds_get_post_views($post_id)` | The number of views a theme or plugin counted in the post_views_count field ("0" when there is none); read only |
 | `pds_cf7_dd_options($form_control, $unused)` | Fill CF7 select/checkbox/radio fields named cpt-{type}, cpt-current, tax-{taxonomy} or pds-country. |
 
 ### `inc/pds-legacy.php`

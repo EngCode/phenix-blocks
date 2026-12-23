@@ -231,7 +231,7 @@ endif;
 //===> Get Post Views <===//
 if (!function_exists('pds_get_post_views')) :
 	/**
-	 * The post_views_count meta of a post ("0" when it is not set yet)
+	 * The number of views a theme or plugin counted in the post_views_count field ("0" when there is none); read only
 	 * @since Phenix Blocks 1.0
 	 * @return string
 	*/
@@ -239,17 +239,8 @@ if (!function_exists('pds_get_post_views')) :
 		//===> Define Counter <====//
 		$count_key = 'post_views_count';
 		$count = get_post_meta( $post_id, $count_key, true );
-		//===> if Count is Empty <===//
-		if ($count == '') {
-			//===> delete the meta data <====//
-			delete_post_meta($post_id, $count_key);
-			//===> set the count to 0 <====//
-			add_post_meta( $post_id, $count_key, '0' );
-			//===> Return Zero <===//
-			return "0";
-		}
 		//===> Return counting <===//
-		return $count;
+		return $count == '' ? '0' : $count;
 	}
 endif;
 

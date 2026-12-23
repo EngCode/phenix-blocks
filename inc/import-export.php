@@ -26,6 +26,8 @@ if (!function_exists('pds_import_clean_value')) :
     */
     function pds_import_clean_value($value) {
         if (is_string($value) && is_serialized($value)) $value = unserialize(trim($value), array('allowed_classes' => false)); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.serialize_unserialize -- no classes allowed
+        //===> Serialized more than once: no reader may rebuild an object from what is left, so it is not imported <===//
+        if (is_string($value) && is_serialized($value)) return null;
         //===> A serialized object comes back as __PHP_Incomplete_Class: left out <===//
         if (is_object($value) || is_resource($value)) return null;
         if (is_array($value)) {

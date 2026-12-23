@@ -199,6 +199,8 @@
     &:not([class*="align-"]) {align-items: center;}
     //====> Overlay Fix <====//
     &[class*="overlay"]::before {display: none!important;}
+    //====> Full Screen inside Core Constrained Layouts (they cap their children at the content width) <====//
+    &.wp-block-phenix-popup:not([class*="w-max-"]) {max-width: none;}
     //====> Padding <====//
     &:not([class*="pdy-"]):not([class*="pdt-"]) {padding-top: 2rem;}
     &:not([class*="pdy-"]):not([class*="pdb-"]) {padding-bottom: 2rem;}

@@ -337,17 +337,17 @@ if (!function_exists('pds_blocks_register')) :
     add_action('init', 'pds_blocks_register');
 endif;
 
-//====> Container Drops alignfull on the Front End <====//
+//====> Container and Popup Drop alignfull on the Front End <====//
 if (!function_exists('pds_blocks_front_alignfull')) :
     /**
-     * The Container block uses the alignfull class in the editor only (it makes full-width sections on its own).
-     * On the front end it removes the class from its own wrapper, in every theme, so core layouts never see it;
+     * The Container and Popup blocks use the alignfull class in the editor only (they are full width on their own).
+     * On the front end they lose the class on their own wrapper, in every theme, so core layouts never move them sideways;
      * other blocks keep theirs (owner, 2026-12-19). Replaces the front-end script that removed every alignfull class on the page.
      * @since Phenix Blocks 2.0.0-alpha.2
      * @return string
     */
     function pds_blocks_front_alignfull($block_content, $block) {
-        if (($block['blockName'] ?? '') !== 'phenix/container' || !str_contains($block_content, 'alignfull')) return $block_content;
+        if (!in_array($block['blockName'] ?? '', array('phenix/container', 'phenix/popup'), true) || !str_contains($block_content, 'alignfull')) return $block_content;
         //===> Editor previews (REST) keep the class, as before <===//
         if (is_admin() || (defined('REST_REQUEST') && REST_REQUEST)) return $block_content;
 

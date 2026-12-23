@@ -71,6 +71,17 @@ const publish = async (title, content) => {
     return { status: response.status(), html: await response.text() };
 };
 
+//===> Popup and Container: no alignfull on the Front End; Other Blocks Keep It <===//
+{
+    const result = await publish('alignfull', [
+        '<!-- wp:phenix/popup {"id":"check-popup"} -->\n<div class="wp-block-phenix-popup alignfull px-modal hidden " id="check-popup"><!-- wp:paragraph --><p>Popup</p><!-- /wp:paragraph --></div>\n<!-- /wp:phenix/popup -->',
+        '<!-- wp:group {"align":"full","layout":{"type":"default"}} -->\n<div class="wp-block-group alignfull check-group"><!-- wp:paragraph --><p>Group</p><!-- /wp:paragraph --></div>\n<!-- /wp:group -->',
+    ].join('\n\n'));
+    const popup = result.html?.match(/<div[^>]*id="check-popup"[^>]*>/)?.[0] || '';
+    popup && !popup.includes('alignfull') ? pass('popup: printed without alignfull') : fail(`popup: alignfull on the front end (${popup || result.error || 'not printed'})`);
+    /class="[^"]*alignfull[^"]*check-group/.test(result.html || '') ? pass('core group: keeps alignfull') : fail('core group: lost alignfull');
+}
+
 //===> 2. Every Fixture Renders on the Front End <===//
 for (const file of readdirSync('tests/fixtures/blocks').filter(name => name.endsWith('.html')).sort()) {
     const result = await publish(file, readFileSync(join('tests/fixtures/blocks', file), 'utf8'));

@@ -125,6 +125,7 @@ In the support forum here, or on GitHub: https://github.com/EngCode/phenix-block
 * New blocks: Tabs, Accordion, Countdown Timer, Progress, Languages and Google Maps.
 * Button: text, background and border colors on hover and on the current item.
 * The block editor keeps WordPress's own look around Phenix blocks.
+* New sites start without the old sample post type, article and demo patterns. Existing sites keep theirs.
 * Saved settings are kept when several visitors arrive on the first load after an update from 1.9.0 or older.
 * Fixes for the color panel in narrow fields and for closing a dropdown with a click outside.
 

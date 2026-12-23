@@ -114,6 +114,12 @@ if (!class_exists('PDS_Optimizer')) :
             return get_option($option, 'on') === 'on';
         }
 
+        //=====> Remove Core Layout Styles: on, off, or "theme" (new sites until they save it): on with a Phenix theme only <=====//
+        public static function removes_layout() {
+            if (get_option('pds_remove_layout_support') === 'theme') return function_exists('phenix_support');
+            return self::is_on('pds_remove_layout_support');
+        }
+
         //=====> Comments CSS Optimizer (always on: the inline Recent Comments widget style) <=====//
         private static function comments_optimizer() {
             add_action('widgets_init', function() {
@@ -178,11 +184,9 @@ if (!class_exists('PDS_Optimizer')) :
 
         //=====> Layout Support Optimizer <=====//
         private static function layout_optimizer() {
-            if (!self::is_on('pds_remove_layout_support')) return;
-
             //===> After the theme loads: a theme built on core layouts (Phenix Starter) keeps them with add_theme_support('pds-core-layout') <===//
             add_action('after_setup_theme', function() {
-                if (current_theme_supports('pds-core-layout')) return;
+                if (!self::removes_layout() || current_theme_supports('pds-core-layout')) return;
 
                 remove_filter('render_block', 'wp_render_layout_support_flag', 10, 2);
                 remove_filter('render_block', 'gutenberg_render_layout_support_flag', 10, 2);

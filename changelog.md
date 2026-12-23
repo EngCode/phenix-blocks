@@ -121,6 +121,7 @@ Phase 3: separate the editor and admin from the Phenix front-end design system.
 - **`pds_blocks_options_render()`** (PB-111): deprecated, removed in 2.0.0. It stays only as the fallback for Posts Query, Taxonomies and Breadcrumbs saved before 2.0.0-alpha.2; convert them in Design System → Block Migration. Other callers get a `_deprecated_function` notice.
 
 ### Fixed
+- **Color panel of half-width fields** (PB-610): in Hover & Active, Dynamic Menu and Border, the panel opens as wide as the row, over the fields below without moving them, and closes from the toggle (its text and icon too), a click outside or Escape. Long color names stay on one line.
 - **Dropdown**: a click outside closes the open dropdown (a dropdown alone on the page stayed open), and its button gets `aria-expanded`.
 - **Settings are cleaned before they are saved**, from the settings pages and the options endpoint; font names are cleaned again when printed in CSS.
 - **Import**: each post needs an existing post type the user may publish, content is filtered for users without `unfiltered_html`, custom fields need the right to edit them, and serialized objects are not rebuilt (repeater fields neither).

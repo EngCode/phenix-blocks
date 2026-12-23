@@ -167,20 +167,31 @@
 		}
 	}
 
-	&.overlay-panel {
-		height: 215px;
-		-webkit-transition: height 0.3s ease;
-		transition: height 0.3s ease;
-		.options-list {
-			top: 45px;
-			left: #{REM(15)};
-			right: #{REM(5)};
-			width: calc(100% - #{REM(10)});
-			z-index: 99999;
+	/*==== Half-width color fields: the panel floats under the row, as wide as the row ====*/
+	&.is-floating {
+		position: relative;
+		//===> A long color name stays on one line next to its swatch <===//
+		.options-toggle {
+			flex-wrap: nowrap;
+			> span {flex-shrink: 0;}
+			> .col {flex-shrink: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis;}
+		}
+		> .options-list {
+			top: 100%;
+			left: 0;
+			right: 0;
+			z-index: 30;
 			position: absolute;
+			--radius: 5px;
+			border-radius: 5px;
+			box-shadow: 0 6px 20px rgba(#000, 0.18);
 		}
 	}
 }
+
+//===> In a row of two fields, the row holds the panel <===//
+.pds-ui .pds-field-pair:has(.is-floating) {position: relative;}
+.pds-ui .pds-field-pair .is-floating, .pds-ui .row > .col > .is-floating {position: static;}
 
 .px-gb-tabs .options-tabs {
 	margin-top: -15px;

@@ -12,17 +12,30 @@ Earlier versions don't have this block.
 
 ## What it is for
 
-Panels shown one at a time from a row (or a column) of buttons. Every part is its own block with the shared option sets:
+Show one panel at a time and let the reader switch between them with a row, or a column, of buttons. Use it for product details, prices per month and per year, or steps that don't all need to be on the page at once.
 
-- **Tabs** (this block): the wrapper, built on the [Group](./group) (all its options).
-  - [Tabs Navigation](./tabs-navigation): the wrapper of the buttons (Group options, a column size).
-    - [Tab Button](./tab-button): the [Button](./button) options, with **Hover & Active** colors.
-  - [Tabs Panels](./tabs-panels): the wrapper of the panels (Group options, a column size).
-    - [Tab Panel](./tab-panel): one panel (Group options), with any blocks inside.
+```html live example=tabs title="Three tabs in a row"
+```
 
-![The Tabs block in the editor, with its toolbar and sidebar options](/images/new-blocks/tabs.webp)
+With **Layout: Side**, the buttons stand in a column beside the panels, and stack above them on phones.
+
+```html live example=tabs-side title="Side layout" view=tablet
+```
+
+## Its parts
+
+| Block | What it does |
+|---|---|
+| [Tabs Navigation](./tabs-navigation) | holds the buttons: their direction, gap and alignment |
+| [Tab Button](./tab-button) | one button: its label, icon and colors, with **Hover & Active** colors |
+| [Tabs Panels](./tabs-panels) | holds the panels: the box around them |
+| [Tab Panel](./tab-panel) | one panel, with any blocks inside |
+
+Each part has the shared options of the [Group](./group) or the [Button](./button).
 
 ## Editor options
+
+![The Tabs block in the editor, with its Layout and Shown First options](/images/blocks/tabs.webp)
 
 - **Sidebar → Tabs:** **Layout** (Stacked, or **Side (Vertical Tabs)**: the wrapper becomes a row, the navigation a column of 12, 3 from tablets up, with its buttons stacked, and the panels a column of 12, then 9; change the sizes on the Navigation and Panels), **Shown First** (`data-active`) and **Hash URL** (`data-hash`, writes the panel's `#id` to the address).
 - **Toolbar:** **Add Tab** (a copy of the last button and of the last panel, with new placeholder text) and **Show All Panels**.

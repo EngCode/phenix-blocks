@@ -14,6 +14,11 @@ Earlier versions don't have this block.
 
 A button of a [Tabs](./tabs) block, inside [Tabs Navigation](./tabs-navigation). It is the [Button](./button) block without its link, trigger and lightbox options: the Tabs block links it to its panel (`href="#id"`).
 
+```html live example=tab-button title="Buttons with icons"
+```
+
+![A Tab Button selected in the editor, with its Type and Hover & Active options](/images/blocks/tab-button.webp)
+
 - **Hover & Active** (open by default): text, background and border colors on hover, and on the current tab; **Active** sets a different look for the current tab only. See [Button → Hover & Active](./button#hover-active).
 - **Copy Style to All** (toolbar) copies its type, size, outline, icon, style, typography, per-screen values and hover/active colors to the other buttons.
 

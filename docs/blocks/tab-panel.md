@@ -14,6 +14,11 @@ Earlier versions don't have this block.
 
 One panel of a [Tabs](./tabs) block, inside [Tabs Panels](./tabs-panels). It is a [Group](./group) with all its options and any blocks inside; a new panel starts with a title and a paragraph.
 
+```html live example=tab-panel title="A picture and text inside each panel" view=tablet
+```
+
+![A Tab Panel selected in the editor, labeled with its tab name and ID](/images/blocks/tab-panel.webp)
+
 - Its **HTML ID** is the `#id` its button links to; the Tabs block keeps it unique.
 - `isActive` is set by the Tabs block on the panel shown first; the others are saved with `hidden`.
 - **Copy Style to All** (toolbar) copies its styling (tag, layout, style, typography, per screen) to the other panels.

@@ -14,15 +14,10 @@ const root     = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../
       docs     = path.join(root, 'docs'),
       dist     = path.join(docs, '.vitepress', 'dist'),
       site     = (process.env.DOCS_URL || 'https://design.phenixthemes.com').replace(/\/$/, ''),
-      sections = [
-          ['agents', 'AI agents'],
-          ['getting-started', 'Getting started'],
-          ['design-system', 'Design system'],
-          ['blocks', 'Blocks'],
-          ['editor', 'Editor and admin'],
-          ['developer', 'Developer'],
-          ['migration', 'Migration'],
-      ];
+      examples = path.join(docs, 'examples'),
+      //===> The Same Order and Tree as the Sidebar <===//
+      structure = JSON.parse(fs.readFileSync(path.join(docs, '.vitepress', 'structure.json'), 'utf8')),
+      sections = ['agents', ...Object.keys(structure).filter(folder => folder !== 'agents')];
 
 if (!fs.existsSync(dist)) {
     console.error('llms: build the docs first (vitepress build docs)');
@@ -30,19 +25,23 @@ if (!fs.existsSync(dist)) {
 }
 
 /*====> Page Reader <====*/
-const listPages = (folder) => {
-    let pages = [];
-    fs.readdirSync(folder, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name)).forEach(entry => {
-        let file = path.join(folder, entry.name);
-        if (entry.isDirectory()) return pages = pages.concat(listPages(file));
-        if (entry.name.endsWith('.md')) pages.push(file);
-    });
-    //===> The Folder's index.md Comes First <===//
-    return pages.sort((a, b) => (path.basename(b) === 'index.md') - (path.basename(a) === 'index.md'));
-};
+//===> Every Page of a Section, with the Names of the Groups and Pages It Sits in <===//
+const listPages = (folder, entries, inside = []) => entries.flatMap(entry => {
+    if (typeof entry === 'string') return [{ page: `${folder}/${entry}`, inside }];
+    if (!entry.page) return listPages(folder, entry.items || [], [...inside, entry.text]);
+    let page = { page: `${folder}/${entry.page}`, inside };
+    return [page, ...listPages(folder, entry.items || [], [...inside, readPage(page).title])];
+});
 
-const readPage = (file) => {
-    let source = fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n'),
+//===> Live Examples: the Code of the Example Goes into Its Fence <===//
+const fillExamples = (body) => body.replace(/^```html live(.*)\n([\s\S]*?)^```$/gm, (fence, options, code) => {
+    let name = options.match(/\bexample=([\w-]+)/)?.[1];
+    return `\`\`\`html\n${name ? fs.readFileSync(path.join(examples, `${name}.html`), 'utf8').trim() + '\n' : code}\`\`\``;
+});
+
+const readPage = ({ page, inside = [] }) => {
+    let file   = path.join(docs, page.endsWith('/') ? `${page}index.md` : `${page}.md`),
+        source = fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n'),
         body   = source.replace(/^---\n[\s\S]*?\n---\n/, ''),
         title  = (source.match(/^title:\s*"?(.+?)"?\s*$/m) || body.match(/^#\s+(.+)$/m) || [, path.basename(file, '.md')])[1],
         intro  = body.replace(/^#\s+.+$/m, '').split('\n\n').map(part => part.trim()).find(part => part && !/^[#|<:`!>-]/.test(part)) || '',
@@ -52,7 +51,7 @@ const readPage = (file) => {
     intro = intro.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/[*_`]/g, '').replace(/\s+/g, ' ');
     if (intro.length > 200) intro = `${intro.slice(0, 197).replace(/\s\S*$/, '')}…`;
 
-    return { title, intro, url: `${site}/${slug}`, body: body.trim() };
+    return { title, intro, inside, url: `${site}/${slug}`, body: fillExamples(body.replace(/^<!-- .* -->$\n?/gm, '')).trim() };
 };
 
 /*====> Write llms.txt and llms-full.txt <====*/
@@ -60,13 +59,11 @@ let index = ['# Phenix Blocks', '', '> A WordPress plugin: a utility-first CSS f
              'Agents building with Phenix should read the phenix-blocks skill first: https://github.com/EngCode/phenix-blocks/tree/main/skills/phenix-blocks', ''],
     full  = [...index];
 
-sections.forEach(([folder, label]) => {
-    let dir = path.join(docs, folder);
-    if (!fs.existsSync(dir)) return;
-    index.push(`## ${label}`, '');
-    listPages(dir).map(readPage).forEach(page => {
-        index.push(`- [${page.title}](${page.url})${page.intro ? `: ${page.intro}` : ''}`);
-        full.push(`---`, '', `Source: ${page.url}`, '', page.body, '');
+sections.forEach(folder => {
+    index.push(`## ${structure[folder].text}`, '');
+    [{ page: `${folder}/` }, ...listPages(folder, structure[folder].items)].map(readPage).forEach(page => {
+        index.push(`${'  '.repeat(page.inside.length)}- [${page.title}](${page.url})${page.intro ? `: ${page.intro}` : ''}`);
+        full.push(`---`, '', `Source: ${page.url}`, ...(page.inside.length ? [`Inside: ${[structure[folder].text, ...page.inside].join(' > ')}`] : []), '', page.body, '');
     });
     index.push('');
 });

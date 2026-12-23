@@ -221,6 +221,24 @@ if (check) {
     for (const file of pages(docs).sort()) {
         if (/^status: unverified$/m.test(fs.readFileSync(file, 'utf8'))) problems.push(`unverified page: ${path.relative(root, file).replace(/\\/g, '/')}`);
     }
+    //====> The page tree (docs/.vitepress/structure.json) lists every page once, and only pages that exist <====//
+    const structure = JSON.parse(fs.readFileSync(path.join(docs, '.vitepress', 'structure.json'), 'utf8'));
+    const listed = (folder, entries) => entries.flatMap(entry => typeof entry === 'string' ? [`${folder}/${entry}`] : [...(entry.page ? [`${folder}/${entry.page}`] : []), ...listed(folder, entry.items || [])]);
+    for (const [folder, section] of Object.entries(structure)) {
+        const tree = listed(folder, section.items).map(page => `${page.endsWith('/') ? `${page}index` : page}.md`);
+        const found = pages(path.join(docs, folder)).map(file => path.relative(docs, file).replace(/\\/g, '/')).filter(name => name !== `${folder}/index.md`);
+        for (const name of found) if (!tree.includes(name)) problems.push(`docs/${name} is not in docs/.vitepress/structure.json`);
+        for (const name of tree) if (!found.includes(name) || tree.indexOf(name) !== tree.lastIndexOf(name)) problems.push(`docs/.vitepress/structure.json: ${name} is missing or listed twice`);
+    }
+    //====> Live examples and pictures the pages name exist, and none is left unused <====//
+    const used = pages(docs).map(file => fs.readFileSync(file, 'utf8')).join('\n') + fs.readFileSync(path.join(docs, '.vitepress/theme/HomePage.vue'), 'utf8');
+    const listFiles = dir => fs.existsSync(dir) ? fs.readdirSync(dir, { recursive: true, withFileTypes: true }).filter(entry => entry.isFile()).map(entry => path.relative(dir, path.join(entry.parentPath || entry.path, entry.name)).replace(/\\/g, '/')) : [];
+    const samples = listFiles(path.join(docs, 'examples')).filter(name => !name.endsWith('.out.html')).map(name => name.replace('.html', ''));
+    for (const [, name] of used.matchAll(/^```html live.*\bexample=([\w-]+)/gm)) if (!samples.includes(name)) problems.push(`the live example "${name}" does not exist (npm run docs:examples)`);
+    const pictures = listFiles(path.join(docs, 'public', 'images'));
+    for (const [, name] of used.matchAll(/\/images\/([\w./-]+\.\w+)/g)) if (!pictures.includes(name)) problems.push(`the picture /images/${name} does not exist (npm run docs:screenshots)`);
+    for (const name of pictures) if (!used.includes(`/images/${name}`)) problems.push(`docs/public/images/${name} is not used`);
+
     for (const block of blocks) {
         const file = path.join(docs, 'blocks', `${block.folder}.md`);
         if (!fs.existsSync(file)) continue;

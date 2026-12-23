@@ -14,6 +14,11 @@ Earlier versions don't have this block.
 
 The wrapper of the [Tab Panels](./tab-panel) in a [Tabs](./tabs) block: a [Group](./group) with all its options, and **Layout → Column Size** to line up with the navigation in the Side layout. It only holds Tab Panels.
 
+```html live example=tabs-panels title="One box around every panel"
+```
+
+![Tabs Panels selected in the editor](/images/blocks/tabs-panels.webp)
+
 ## Output
 
 `<div class="wp-block-phenix-tabs-panels … tabs-panels">…Tab Panels…</div>`

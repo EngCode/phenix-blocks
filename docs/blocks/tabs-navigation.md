@@ -14,6 +14,11 @@ Earlier versions don't have this block.
 
 The wrapper of the [Tab Buttons](./tab-button) in a [Tabs](./tabs) block. It is a [Group](./group) with all its options: layout (Flexbox, direction, gap, alignment), sizes, colors, spacing, borders, per screen. It only holds Tab Buttons.
 
+```html live example=tabs-navigation title="Centered buttons in a soft box"
+```
+
+![Tabs Navigation selected in the editor, with its layout options](/images/blocks/tabs-navigation.webp)
+
 - **Layout → Column Size** (`size`, `size-sm` … per screen): its column in the Side layout of the Tabs.
 - It always has the `tabs-navigation custom` classes (`custom`: no default tab colors, the buttons have their own).
 

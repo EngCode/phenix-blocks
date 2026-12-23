@@ -1,0 +1,40 @@
+{
+  "getting-started": { "text": "Getting started", "items": ["installation", "first-page", "general-settings", "theme-customizing"] },
+  "design-system": { "text": "Design system", "items": [
+    { "text": "Getting started", "items": ["getting-started/installation", "getting-started/responsive", "getting-started/css-customize", "getting-started/rtl-ltr", "getting-started/compatibility", "getting-started/build-tools"] },
+    { "text": "Grid layout", "items": ["grid/containers", "grid/flexbox-grid", "grid/columns", "grid/gutters"] },
+    { "text": "Content", "items": ["content/typography", "content/list-components", "content/tables", "content/default-reset"] },
+    { "text": "Utilities", "items": ["utilities/colors", "utilities/backgrounds", "utilities/spacing", "utilities/sizing", "utilities/borders", "utilities/display-visibility", "utilities/groups-layout", "utilities/hover-effects", "utilities/other-utilities"] },
+    { "text": "CSS components", "items": ["components/buttons", "components/building-cards", "components/alerts", "components/tooltip-popovers", "components/multimedia", "components/breadcrumb", "components/pagination", "components/time-counter"] },
+    { "text": "JS components", "items": ["js-components/navbars-and-menus", "js-components/dropdown", "js-components/tabs-panels", "js-components/accordion", "js-components/popup-modals", "js-components/carousel-slider", "js-components/grid-filter", "js-components/progress", "js-components/notifications", "js-components/table-of-content"] },
+    { "text": "Forms", "items": ["forms/form-controls", "forms/advanced-select", "forms/files-upload", "forms/form-validation"] },
+    { "text": "Helpers", "items": ["helpers/icons-libraries", "helpers/page-loader"] },
+    { "text": "JavaScript API", "items": ["javascript/typescript-overview", "javascript/dom-traversing", "javascript/dom-manipulation", "javascript/dom-events", "javascript/js-utilities", "javascript/ui-effects", "javascript/animations"] },
+    { "text": "Sass", "items": ["sass/sass-overview", "sass/sass-variables", "sass/mixin-functions", "sass/sass-selectors"] }
+  ] },
+  "blocks": { "text": "Blocks", "items": [
+    { "text": "Layout", "open": true, "items": ["container", { "page": "grid-row", "items": ["grid-column"] }, "group"] },
+    { "text": "Content", "open": true, "items": ["text", "text-list-item", "button", "media-element", "icon-element", "progress", { "page": "map", "items": ["map-view", "map-location"] }, "custom-code"] },
+    { "text": "Interactive", "open": true, "items": [
+      { "page": "tabs", "items": [{ "page": "tabs-navigation", "items": ["tab-button"] }, { "page": "tabs-panels", "items": ["tab-panel"] }] },
+      { "page": "accordion", "items": [{ "page": "accordion-item", "items": ["accordion-trigger", "accordion-content"] }] },
+      "popup",
+      { "page": "timer", "items": [{ "page": "timer-unit", "items": ["timer-number", "timer-label"] }] }
+    ] },
+    { "text": "Header and footer", "open": true, "items": ["logo", { "page": "navigation", "items": ["menu-item"] }, { "page": "languages", "items": ["language-button", { "page": "language-list", "items": ["language-link"] }] }, "page-head", "breadcrumb", "theme-part"] },
+    { "text": "Your site's content", "open": true, "items": ["query", "card", "taxonomies", { "page": "users-query", "items": ["user-template"] }] },
+    { "text": "Older blocks", "open": true, "items": ["logical-block"] }
+  ] },
+  "editor": { "text": "Editor & admin", "items": [
+    { "text": "Block options", "open": true, "items": ["block-options/editor-introduction", "block-options/layout-options", "block-options/spacing-options", "block-options/typography-options", "block-options/style-options", "block-options/position-options", "block-options/dynamic-values", "block-options/html-attributes"] },
+    "patterns",
+    { "page": "data-manager/", "items": ["data-manager/custom-post-types", "data-manager/custom-taxonomies", "data-manager/custom-meta-boxes", "data-manager/custom-menu-locations", "data-manager/block-patterns-templates", "data-manager/site-editor"] },
+    "optimization"
+  ] },
+  "developer": { "text": "Developer", "items": [
+    { "text": "Developer tools", "open": true, "items": ["tools/post-types", "tools/taxonomies", "tools/meta-boxes", "tools/patterns", "tools/admin-pages", "tools/toggle-controls", "tools/api-end-point-creator", "tools/theme-scripts", "tools/custom-functions", "tools/countries-list-api", "tools/get-users-roles-list"] },
+    { "text": "Reference", "open": true, "items": ["options", "hooks", "controls", "abilities"] }
+  ] },
+  "agents": { "text": "AI agents", "items": ["claude-code-playground", "studio-code"] },
+  "migration": { "text": "Migration", "items": [] }
+}

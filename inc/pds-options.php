@@ -63,6 +63,12 @@ if (!function_exists('pds_options_migrate')) :
                 $moved[$old] = false;
             }
             if ($moved && function_exists('wp_set_option_autoload_values')) wp_set_option_autoload_values($moved);
+
+            //===> Requests can arrive together: when another one saved a new name first, add_option() writes nothing and this
+            //     request still remembers the option as missing. Forget that, so it reads the saved value, and the default
+            //     options (pds_blocks_default_values) do not overwrite it. <===//
+            wp_cache_delete('notoptions', 'options');
+            wp_cache_delete('alloptions', 'options');
         }
 
         update_option('pds_options_prefixed', '1', true);

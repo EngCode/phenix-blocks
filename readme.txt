@@ -69,6 +69,13 @@ When you choose a Google font on the Design System screen (font settings, with *
 * Terms of service: https://developers.google.com/fonts/terms
 * Privacy policy: https://policies.google.com/privacy
 
+= Google Maps =
+
+When you add the Google Maps block, the pages with that block, and the block editor while you edit it, show Google's embedded map from www.google.com. The browser sends Google its IP address and user agent, the address or coordinates set in the block, and the page's language. Pages without the block load nothing from Google Maps.
+
+* Terms of service: https://maps.google.com/help/terms_maps/
+* Privacy policy: https://policies.google.com/privacy
+
 == Installation ==
 
 1. In WordPress, go to Plugins → Add New Plugin, search for "Phenix Design System" and install it. Or upload the plugin folder to `/wp-content/plugins/`.
@@ -88,7 +95,7 @@ Yes. RTL stylesheets load automatically on RTL sites.
 
 = Does the plugin send data anywhere? =
 
-Only when you choose a Google font (see External services). It has no tracking.
+Only when you choose a Google font or add the Google Maps block (see External services). It has no tracking.
 
 = What happens to my content if I deactivate the plugin? =
 

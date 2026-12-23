@@ -35,7 +35,8 @@ import StylingToolbar from '../px-controls/sets/styling-toolbar';
 import StatesPanel, {statesStyle} from '../px-controls/sets/states';
 
 //====> Edit Mode <====//
-//===> part: a block built on the Button (Tab Button): {name, hideLink} hides the link, trigger and lightbox options <===//
+//===> part: a block built on the Button (Tab Button, Language Link) { hideLink: hides the link, trigger and lightbox options, own: its own attributes the renderer skips,
+//   classes(attributes): its fixed classes, contents: what the button shows in place of the typed label, one entry per copy (the first is the block), toolbar / panels: extra elements } <===//
 export default function Edit({ attributes, setAttributes, clientId, part }) {
     //====> Attributes Renderers <====//
     const PhenixBlocks = window.PhenixBlocks;
@@ -71,7 +72,7 @@ export default function Edit({ attributes, setAttributes, clientId, part }) {
     const btnSize = screen ? (attributes.responsive[`size-${screen}-${screen}`] || attributes.responsive[`size-${screen}`] || "") : (attributes.responsive.size || "");
 
     //===> Get Block Properties <===//
-    const renderProps = OptionsRenderer({attributes: {...attributes, states: null}, blockProps: useBlockProps(), hasColors: true});
+    const renderProps = OptionsRenderer({attributes: {...attributes, states: null, ...Object.fromEntries((part?.own || []).map(key => [key, null]))}, blockProps: useBlockProps(), hasColors: true});
     const blockProps = renderProps.blockProps;
     const states = statesStyle(attributes.states);
     if (Object.keys(states).length) blockProps.style = {...(blockProps.style || {}), ...states};
@@ -80,6 +81,9 @@ export default function Edit({ attributes, setAttributes, clientId, part }) {
 
     //===> Set Layout Options <===//
     blockProps.className += ` ${renderProps.container.className}`;
+    if (part?.classes) blockProps.className += ` ${part.classes(attributes)}`;
+    //===> The Copies of a Repeated Button: its classes without the editor's own <===//
+    const copyClass = part?.contents ? blockProps.className.split(/\s+/).filter(name => name && !/^(block-editor-|wp-block$|is-|has-child-)/.test(name)).join(' ') : '';
 
     //===> Set Links/Lightbox URL <===//
     if (attributes.style.isLink || attributes.isLightBox) blockProps.href = attributes.url || "#none";
@@ -133,7 +137,7 @@ export default function Edit({ attributes, setAttributes, clientId, part }) {
                     <div><PhenixInput name="id" label={__("HTML ID", "pds-blocks")} value={attributes.id} onChange={set_value} /></div>
                 </div>
                 {/*===> Button Label: icon-only buttons have no visible text in the block <===*/}
-                {attributes.type.includes('square') ? <div className='mb-15'>
+                {attributes.type.includes('square') && !part?.contents ? <div className='mb-15'>
                     <TextControl key={`label-${uniqueKey}`} label={__("Button Label", "pds-blocks")} value={attributes.label} onChange={set_label} />
                 </div> : null}
                 {/*===> Switches <===*/}
@@ -193,7 +197,8 @@ export default function Edit({ attributes, setAttributes, clientId, part }) {
 
         {/* //====> Edit Layout <====// */}
         {attributes.preview ? <img src={PreviewImage} alt="" className="fluid" /> : <>
-            <a key={`btn-${uniqueKey}-preview`} onKeyDown={blockAccessibility} onClick={(event) => event.preventDefault()} { ...blockProps }>{!attributes.type.includes("square") ? labelControl : ''}</a>
+            <a key={`btn-${uniqueKey}-preview`} onKeyDown={blockAccessibility} onClick={(event) => event.preventDefault()} { ...blockProps }>{part?.contents ? part.contents[0] : !attributes.type.includes("square") ? labelControl : ''}</a>
+            {(part?.contents || []).slice(1).map((content, index) => <span key={`copy-${index}`} aria-hidden="true" className={copyClass} style={blockProps.style}>{content}</span>)}
         </>}
     </>);
 }

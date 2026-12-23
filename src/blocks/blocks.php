@@ -264,6 +264,13 @@ if (!function_exists('pds_blocks_list')) :
             'timer-unit'     => null,
             'timer-number'   => null,
             'timer-label'    => null,
+            'languages'      => 'pds_languages_render',
+            'language-button' => 'pds_language_button_render',
+            'language-list'  => null,
+            'language-link'  => 'pds_language_link_render',
+            'map'            => null,
+            'map-view'       => null,
+            'map-location'   => null,
         );
     }
 endif;

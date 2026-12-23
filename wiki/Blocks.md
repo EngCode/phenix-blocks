@@ -41,7 +41,7 @@ Blocks are always registered. There is no per-block on/off option; users hide bl
 
 | Static | Dynamic |
 |---|---|
-| Container, Row, Column, Group, Button, Text, Text List Item, Icon Element, Media Element, Logo, Popup, Tabs, Tabs Navigation, Tab Button, Tabs Panels, Tab Panel, Accordion, Accordion Item, Accordion Trigger, Accordion Content, Progress, Countdown Timer, Timer Unit, Timer Number, Timer Label | Query, Taxonomies, Navigation, Page Head, Theme Part, Logic Content, Custom Code |
+| Container, Row, Column, Group, Button, Text, Text List Item, Icon Element, Media Element, Logo, Popup, Tabs, Tabs Navigation, Tab Button, Tabs Panels, Tab Panel, Accordion, Accordion Item, Accordion Trigger, Accordion Content, Progress, Countdown Timer, Timer Unit, Timer Number, Timer Label, Language List, Google Maps, Map View, Map Location | Query, Taxonomies, Navigation, Page Head, Theme Part, Logic Content, Custom Code |
 | `save()` writes the HTML into the post. It uses `PhenixBlocks.OptionsRenderer({ attributes, blockProps, isSave: true })` | `save()` returns `null`. The PHP callback in `index.php` renders on each request, most of them using `pds_blocks_options_render()` |
 | Changing `save()` makes saved blocks invalid unless you add a deprecation | Markup can change freely. The editor shows the result with `ServerSideRender` |
 
@@ -80,6 +80,19 @@ The Progress block (PB-180) saves the markup an existing Phenix script reads (`p
 - **Older timers.** `convertGroupTimer()` turns a Countdown Timer Group variation into the blocks (**Convert to Countdown Timer Blocks** in `TimerHelper`); the variation is no longer registered, and `group/components.js` registers no variation now. The first `phenix/timer` save is a deprecation whose `migrateFixedTimer()` builds the units from its `setting` (type, date, time, message, labels, boxed, size, weight, align).
 - **Group helpers.** `group/edit.js` still renders `TabsHelper`, `AccordionHelper` and `TimerHelper` on a Group with `px-tabs`, `px-accordion` or `px-timer` (content built with the variations of 2.0.0-alpha). `TabsHelper` keeps its tools (panel ids, the button-panel pairs, Shown First, Hash URL, the panel shown in the canvas); all three convert the Group to the dedicated blocks.
 - **Canvas.** `src/sass/admin/_canvas.scss` gives the parts a faint outline and labels while hovered or edited (`:hover`, `.is-selected`, `.has-child-selected`; the editor's `is-hovered` marks only the innermost block). On a block wrapper the label is `::before`, because the editor draws its hover, highlight and multi-selection box with the wrapper's `::after` at `inset: 0`. The trigger is a Text block whose icon is `::before`, so its label is `::after` and is left out while the editor uses `::after`. A closed item's content is cut to 50px until its item is selected or edited.
+
+**Languages** (PB-182): `phenix/languages` > `phenix/language-button` (Dropdown layout) + `phenix/language-list` > `phenix/language-link`. All save their markup; the wrapper, the Button and the Link also have a render callback that fills it.
+
+- **Parts.** The Languages and the List are built on the Group, the Button and the Link on the Button: `button/edit.js` takes a `part` (`own`, `classes`, `contents`, `hideLink`, `panels`) and `buttonSave(part)` in `button/save.js` makes the save.
+- **Languages list.** `pds_languages_list($settings)` in `src/blocks/languages/index.php`: Polylang, WPML or TranslatePress (the first one active), or the block's own list; the `pds_languages` filter changes it. The wrapper gives its `languages` attribute to the children as the `phenix/languages` context. The WPML and TranslatePress parts follow their documentation and were not run on a site.
+- **Rendering.** The Link callback repeats the saved link per language and skips one whose URL `esc_url()` empties; the wrapper returns nothing when there is no other language. The editor gets the languages from `window.pdsLanguages`.
+- **Flags** come from the translation plugin only, so the WordPress.org package loads no remote images.
+
+**Google Maps** (PB-183): `phenix/map` > `phenix/map-view` + `phenix/map-location`, with any blocks around them. All three are static and built on the Group.
+
+- **Parts.** The view and the location write `data-address`, `data-zoom` and `data-view` through `props(attributes, blockProps)`; the view uses the Group part's `content` (no inner blocks: the live preview in the editor, nothing in the save). `googleMap()` (`src/scripts/components/google-map.ts`) adds the iframe.
+- **Map address.** Google's keyless embed (`https://www.google.com/maps?q=…&output=embed`), built in `mapUrl()` (`map/parts.js`) and in `googleMap()`: change both together. Google does not document it.
+- **Bindings.** The location's `address` can be bound to `phenix/data` (`pds_data_binding_map()`); an empty field keeps the saved address.
 
 Slider mode in the editor: the slider is not started in the canvas, so `src/sass/admin/_canvas.scss` (`pds_slider_view`) sizes the slides from the wrapper's `data-items` / `data-sm` … `data-xl`; the JS renderer writes those in the editor from `flexbox.cols*` or, for older saves, from `slider.items|sm|md|lg|xl`.
 

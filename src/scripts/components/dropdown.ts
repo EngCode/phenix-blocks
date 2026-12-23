@@ -65,17 +65,19 @@ PhenixElements.prototype.dropdown = function (options?:{
         dropdown_wrapper.setAttribute('data-effect', effect);
 
         //====> Hide Activated Dropdowns <====//
-        const hide_others = (activated) => {
+        const hide_others = (activated, own?:boolean) => {
             //==== Hide Others ====//
             Phenix(activated).forEach((dropdown:HTMLElement) => {
-                if (dropdown_target !== dropdown) {
+                if (own || dropdown_target !== dropdown) {
                     //====> Get the Effect Type <====//
                     let dropdown_wrapper = Phenix(dropdown).ancestor('[data-effect]'),
                         current_effect   = dropdown_wrapper?.getAttribute('data-effect');
     
                     //====> De-Activate Triggers [with that dropdown's own toggle selector] <====//
                     dropdown.classList.remove(active);
-                    dropdown_wrapper?.querySelector(dropdown_wrapper.pxToggle || '.px-toggle')?.classList.remove(active);
+                    let dropdown_toggle = dropdown_wrapper?.querySelector(dropdown_wrapper.pxToggle || '.px-toggle');
+                    dropdown_toggle?.classList.remove(active);
+                    dropdown_toggle?.setAttribute('aria-expanded', 'false');
     
                     Phenix(dropdown).siblings(active)?.forEach((sibling:HTMLElement) => {
                         sibling.classList.remove(active);
@@ -105,6 +107,7 @@ PhenixElements.prototype.dropdown = function (options?:{
 
             //===> Activate the Button <===//
             Phenix(event_trigger).toggleClass(active);
+            event_trigger.setAttribute('aria-expanded', `${event_trigger.classList.contains(active)}`);
 
             //====> Active Button and the Target <====//
             if (siblings) {
@@ -130,6 +133,7 @@ PhenixElements.prototype.dropdown = function (options?:{
         //====> Set Accessibility Options <====//
         toggle_element.setAttribute('role', 'button');
         toggle_element.setAttribute('tabIndex', '0');
+        toggle_element.setAttribute('aria-expanded', 'false');
 
         //====> De-Activate on Blank <====//
         window.addEventListener('click', (blank) => {
@@ -143,7 +147,7 @@ PhenixElements.prototype.dropdown = function (options?:{
 
             //====> if the target is not the current element or any of its children <====//
             if (!clicked.matches(target) && !clicked.matches(toggle) && !clicked.matches(`${toggle} *`) && !clicked.matches(exclude_final)) {
-                hide_others(activated);
+                hide_others(activated, true);
             }
         });
 

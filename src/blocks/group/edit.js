@@ -36,7 +36,8 @@ import {AccordionHelper, TabsHelper, TimerHelper, hasClass} from './components';
 //====> Edit Mode.
 // part: a block built on the Group (the Tabs and Accordion parts) {
 //   classes(attributes): its fixed classes, containerClasses(attributes): classes of the layout box,
-//   own: its own attributes the renderer skips, inner: useInnerBlocksProps options, columnSize: the Column Size option, props(attributes): extra attributes (data-*),
+//   own: its own attributes the renderer skips, inner: useInnerBlocksProps options, columnSize: the Column Size option, props(attributes, blockProps): extra attributes (data-*, style),
+//   content: what the block shows in place of inner blocks (the Map View),
 //   helper / toolbar / panels: extra elements } <====//
 export default function Edit({ attributes, setAttributes, clientId, part }) {
     //====> Attributes Renderers <====//
@@ -66,7 +67,7 @@ export default function Edit({ attributes, setAttributes, clientId, part }) {
     const innerBlocksProps = useInnerBlocksProps({}, part?.inner || {});
     if (part?.classes) blockProps.className += ` ${part.classes(attributes)}`;
     if (part?.containerClasses) innerBlocksProps.className += ` ${part.containerClasses(attributes)}`;
-    if (part?.props) Object.assign(blockProps, part.props(attributes));
+    if (part?.props) Object.assign(blockProps, part.props(attributes, blockProps));
 
     //===> Layout Options <===//
     if (attributes.isFlexbox) {
@@ -170,7 +171,7 @@ export default function Edit({ attributes, setAttributes, clientId, part }) {
             <img src={PreviewImage} alt="" className="fluid" />
         :
         <TagName key={`${uniqueKey}`} {...blockProps}>
-            <div {...innerBlocksProps}></div>
+            {part?.content || <div {...innerBlocksProps}></div>}
         </TagName>
         }
     </>);

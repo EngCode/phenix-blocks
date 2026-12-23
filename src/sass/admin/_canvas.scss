@@ -318,6 +318,7 @@
 		.px-media-img {opacity: 1;}
 		
 		> img, > video, > iframe {pointer-events: none;}
+		> .px-map-empty {inset: 0; display: flex; position: absolute; align-items: center; justify-content: center; font-size: 14px; background-color: rgba(#000, 0.05);}
 	}
 }
 

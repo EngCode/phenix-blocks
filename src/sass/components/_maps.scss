@@ -1,0 +1,18 @@
+/**======> Reference By Comment <======
+ * ===> 01 - Map Locations
+ * ===> 02 - Hover & Active Colors
+*/
+
+/*==== Map Locations: clickable once googleMap() runs ====*/
+.px-map-location {
+    cursor: pointer;
+    transition: color 0.3s ease, background-color 0.3s, border-color 0.3s;
+
+    /*==== Hover & Active Colors set on the location (as on buttons) ====*/
+    &[style*="--color-hvr"]:is(:hover, .px-active) {color: var(--color-hvr) !important;}
+    &[style*="--background-hvr"]:is(:hover, .px-active) {background-color: var(--background-hvr) !important;}
+    &[style*="--border-hvr"]:is(:hover, .px-active) {border-color: var(--border-hvr) !important;}
+    &[style*="--color-active"].px-active {color: var(--color-active) !important;}
+    &[style*="--background-active"].px-active {background-color: var(--background-active) !important;}
+    &[style*="--border-active"].px-active {border-color: var(--border-active) !important;}
+}

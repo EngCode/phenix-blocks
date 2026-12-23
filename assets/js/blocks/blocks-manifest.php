@@ -1119,6 +1119,417 @@ return array(
 		'textdomain' => 'pds-blocks',
 		'editorScript' => 'file:./index.js'
 	),
+	'language-button' => array(
+		'apiVersion' => 3,
+		'name' => 'phenix/language-button',
+		'version' => '2.0.0',
+		'title' => 'Language Button',
+		'category' => 'phenix-blocks',
+		'description' => 'The button of a Languages dropdown: shows the current language and opens the list. The Button options, with the name or code and the flag.',
+		'parent' => array(
+			'phenix/languages'
+		),
+		'usesContext' => array(
+			'phenix/languages'
+		),
+		'supports' => array(
+			'html' => false,
+			'renaming' => true,
+			'reusable' => false,
+			'__experimentalMetadata' => true,
+			'interactivity' => array(
+				'clientNavigation' => true
+			)
+		),
+		'attributes' => array(
+			'htmlAttributes' => array(
+				'type' => 'array'
+			),
+			'id' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'className' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'metadata' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'isLink' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'iconLabel' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'iconEnd' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'label' => array(
+				'type' => 'string',
+				'default' => 'Language'
+			),
+			'url' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'type' => array(
+				'type' => 'string',
+				'default' => 'btn'
+			),
+			'icon' => array(
+				'type' => 'string',
+				'default' => 'fas fa-icons'
+			),
+			'size' => array(
+				'type' => 'string',
+				'default' => 'normal'
+			),
+			'outline' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'states' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'typography' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'style' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'responsive' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'show' => array(
+				'type' => 'string',
+				'default' => 'name'
+			),
+			'flag' => array(
+				'type' => 'boolean',
+				'default' => true
+			)
+		),
+		'textdomain' => 'pds-blocks',
+		'editorScript' => 'file:./index.js'
+	),
+	'language-link' => array(
+		'apiVersion' => 3,
+		'name' => 'phenix/language-link',
+		'version' => '2.0.0',
+		'title' => 'Language Link',
+		'category' => 'phenix-blocks',
+		'description' => 'A link to the page in another language, repeated for every language: the Button options, with the name or code and the flag.',
+		'parent' => array(
+			'phenix/language-list'
+		),
+		'usesContext' => array(
+			'phenix/languages'
+		),
+		'supports' => array(
+			'html' => false,
+			'renaming' => true,
+			'reusable' => false,
+			'__experimentalMetadata' => true,
+			'interactivity' => array(
+				'clientNavigation' => true
+			)
+		),
+		'attributes' => array(
+			'htmlAttributes' => array(
+				'type' => 'array'
+			),
+			'id' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'className' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'metadata' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'isLink' => array(
+				'type' => 'boolean',
+				'default' => true
+			),
+			'iconLabel' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'iconEnd' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'label' => array(
+				'type' => 'string',
+				'default' => 'Language'
+			),
+			'url' => array(
+				'type' => 'string',
+				'default' => '#none'
+			),
+			'type' => array(
+				'type' => 'string',
+				'default' => 'btn'
+			),
+			'icon' => array(
+				'type' => 'string',
+				'default' => 'fas fa-icons'
+			),
+			'size' => array(
+				'type' => 'string',
+				'default' => 'normal'
+			),
+			'outline' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'states' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'typography' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'style' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'responsive' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'show' => array(
+				'type' => 'string',
+				'default' => 'name'
+			),
+			'flag' => array(
+				'type' => 'boolean',
+				'default' => true
+			)
+		),
+		'textdomain' => 'pds-blocks',
+		'editorScript' => 'file:./index.js'
+	),
+	'language-list' => array(
+		'apiVersion' => 3,
+		'name' => 'phenix/language-list',
+		'version' => '2.0.0',
+		'title' => 'Language List',
+		'category' => 'phenix-blocks',
+		'description' => 'The list of a Languages block: a Group holding the Language Link, and any other blocks.',
+		'parent' => array(
+			'phenix/languages'
+		),
+		'supports' => array(
+			'html' => false,
+			'renaming' => true,
+			'reusable' => false,
+			'__experimentalMetadata' => true,
+			'interactivity' => array(
+				'clientNavigation' => true
+			)
+		),
+		'attributes' => array(
+			'htmlAttributes' => array(
+				'type' => 'array'
+			),
+			'visibility' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'metadata' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'id' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'tagName' => array(
+				'type' => 'string',
+				'default' => 'div'
+			),
+			'isFlexbox' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'flexbox' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'typography' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'style' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'responsive' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			)
+		),
+		'textdomain' => 'pds-blocks',
+		'editorScript' => 'file:./index.js'
+	),
+	'languages' => array(
+		'apiVersion' => 3,
+		'name' => 'phenix/languages',
+		'version' => '2.0.0',
+		'title' => 'Languages',
+		'category' => 'phenix-blocks',
+		'description' => 'A language switcher: a dropdown or a list of links to the same page in the other languages, from Polylang, WPML, TranslatePress or your own list.',
+		'keywords' => array(
+			'language',
+			'switcher',
+			'translation',
+			'polylang',
+			'wpml'
+		),
+		'providesContext' => array(
+			'phenix/languages' => 'languages'
+		),
+		'supports' => array(
+			'html' => false,
+			'renaming' => true,
+			'align' => array(
+				'full'
+			),
+			'alignWide' => true,
+			'__experimentalMetadata' => true,
+			'interactivity' => array(
+				'clientNavigation' => true
+			)
+		),
+		'attributes' => array(
+			'htmlAttributes' => array(
+				'type' => 'array'
+			),
+			'visibility' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'metadata' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'id' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'tagName' => array(
+				'type' => 'string',
+				'default' => 'div'
+			),
+			'isFlexbox' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'flexbox' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'typography' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'style' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'responsive' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'layout' => array(
+				'type' => 'string',
+				'default' => 'dropdown'
+			),
+			'languages' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			)
+		),
+		'example' => array(
+			'innerBlocks' => array(
+				array(
+					'name' => 'phenix/language-button',
+					'attributes' => array(
+						'size' => 'small'
+					)
+				),
+				array(
+					'name' => 'phenix/language-list',
+					'innerBlocks' => array(
+						array(
+							'name' => 'phenix/language-link',
+							'attributes' => array(
+								'size' => 'small'
+							)
+						)
+					)
+				)
+			)
+		),
+		'textdomain' => 'pds-blocks',
+		'editorScript' => 'file:./index.js'
+	),
 	'logical-block' => array(
 		'apiVersion' => 3,
 		'name' => 'phenix/logical-block',
@@ -1241,6 +1652,278 @@ return array(
 		'example' => array(
 			'attributes' => array(
 				'preview' => true
+			)
+		),
+		'textdomain' => 'pds-blocks',
+		'editorScript' => 'file:./index.js'
+	),
+	'map' => array(
+		'apiVersion' => 3,
+		'name' => 'phenix/map',
+		'version' => '2.0.0',
+		'title' => 'Google Maps',
+		'category' => 'phenix-blocks',
+		'description' => 'A Google map, with optional locations beside it that move the map when clicked. No API key needed.',
+		'keywords' => array(
+			'map',
+			'google',
+			'location',
+			'address',
+			'branches'
+		),
+		'supports' => array(
+			'html' => false,
+			'renaming' => true,
+			'align' => array(
+				'full'
+			),
+			'alignWide' => true,
+			'__experimentalMetadata' => true,
+			'interactivity' => array(
+				'clientNavigation' => true
+			)
+		),
+		'attributes' => array(
+			'htmlAttributes' => array(
+				'type' => 'array'
+			),
+			'visibility' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'metadata' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'id' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'tagName' => array(
+				'type' => 'string',
+				'default' => 'div'
+			),
+			'isFlexbox' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'flexbox' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'typography' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'style' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'responsive' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			)
+		),
+		'example' => array(
+			'innerBlocks' => array(
+				array(
+					'name' => 'phenix/map-view',
+					'attributes' => array(
+						'address' => 'Cairo, Egypt'
+					)
+				)
+			)
+		),
+		'textdomain' => 'pds-blocks',
+		'editorScript' => 'file:./index.js'
+	),
+	'map-location' => array(
+		'apiVersion' => 3,
+		'name' => 'phenix/map-location',
+		'version' => '2.0.0',
+		'title' => 'Map Location',
+		'category' => 'phenix-blocks',
+		'description' => 'A location of a Google Maps block: a Group that shows its address on the map when clicked. The address can come from a custom field.',
+		'ancestor' => array(
+			'phenix/map'
+		),
+		'usesContext' => array(
+			'postId',
+			'postType',
+			'phenix/userId',
+			'phenix/termId'
+		),
+		'supports' => array(
+			'html' => false,
+			'renaming' => true,
+			'reusable' => false,
+			'__experimentalMetadata' => true,
+			'interactivity' => array(
+				'clientNavigation' => true
+			)
+		),
+		'attributes' => array(
+			'htmlAttributes' => array(
+				'type' => 'array'
+			),
+			'visibility' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'metadata' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'id' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'tagName' => array(
+				'type' => 'string',
+				'default' => 'div'
+			),
+			'isFlexbox' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'flexbox' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'typography' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'style' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'responsive' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'address' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'zoom' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'states' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			)
+		),
+		'textdomain' => 'pds-blocks',
+		'editorScript' => 'file:./index.js'
+	),
+	'map-view' => array(
+		'apiVersion' => 3,
+		'name' => 'phenix/map-view',
+		'version' => '2.0.0',
+		'title' => 'Map View',
+		'category' => 'phenix-blocks',
+		'description' => 'The map of a Google Maps block: address or coordinates, zoom, map or satellite, and ratio.',
+		'ancestor' => array(
+			'phenix/map'
+		),
+		'supports' => array(
+			'html' => false,
+			'renaming' => true,
+			'reusable' => false,
+			'__experimentalMetadata' => true,
+			'interactivity' => array(
+				'clientNavigation' => true
+			)
+		),
+		'attributes' => array(
+			'htmlAttributes' => array(
+				'type' => 'array'
+			),
+			'visibility' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'metadata' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'id' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'tagName' => array(
+				'type' => 'string',
+				'default' => 'div'
+			),
+			'isFlexbox' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'flexbox' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'typography' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'style' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'responsive' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'address' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'zoom' => array(
+				'type' => 'string',
+				'default' => '14'
+			),
+			'mapType' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'ratio' => array(
+				'type' => 'string',
+				'default' => '16x9'
 			)
 		),
 		'textdomain' => 'pds-blocks',

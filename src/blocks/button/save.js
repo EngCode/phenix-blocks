@@ -2,15 +2,15 @@
 import {useBlockProps} from '@wordpress/block-editor';
 import {statesStyle} from '../px-controls/sets/states';
 
-//===> Block Output [legacy: the variant of a deprecation, see ../pds-deprecations.js] <===//
-export const save = ({ attributes }, legacy = {}) => {
+//===> Block Output [legacy: the variant of a deprecation, see ../pds-deprecations.js]; part: a block built on the Button (see ./edit.js) <===//
+export const buttonSave = (part) => ({ attributes }, legacy = {}) => {
     //====> Attributes Renderers <====//
     const OptionsRenderer = window.PhenixBlocks.OptionsRenderer;
 
     //===> Render Block Properties <===//
     const renderProps = OptionsRenderer({
         hasColors: true,
-        attributes: {...attributes, states: null},
+        attributes: {...attributes, states: null, ...Object.fromEntries((part?.own || []).map(key => [key, null]))},
         blockProps: useBlockProps.save(),
         isSave: true,
         legacy: legacy.renderer
@@ -22,6 +22,7 @@ export const save = ({ attributes }, legacy = {}) => {
 
     //===> Add Layout Options <===//
     blockProps.className += ` ${renderProps.container.className}`;
+    if (part?.classes) blockProps.className = `${blockProps.className} ${part.classes(attributes)}`.replace(/\s+/g, ' ').trim();
     //===> Hover & Active Colors: CSS variables the Phenix button reads <===//
     const states = statesStyle(attributes.states);
     if (Object.keys(states).length) blockProps.style = {...(blockProps.style || {}), ...states};
@@ -33,3 +34,5 @@ export const save = ({ attributes }, legacy = {}) => {
     //===> Render <===//
     return (<TagName { ...blockProps }>{!attributes.type.includes("square") ? attributes.label : ""}</TagName>);
 };
+
+export const save = buttonSave();

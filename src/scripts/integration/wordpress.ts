@@ -131,6 +131,9 @@ if (PhenixElements) PhenixElements.prototype.init = function (scripts?:[]) {
     //===> Phenix Menu <===//
     Phenix('.px-navigation').menu();
 
+    //====> Google Maps: before Multimedia, which reads the source of the map's view <====//
+    Phenix('.px-map').googleMap();
+
     //====> Multimedia <====//
     Phenix('.px-media').multimedia({lazyloading: true});
 

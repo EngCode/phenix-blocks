@@ -15,7 +15,7 @@ export const groupSave = (part) => ({ attributes }, legacy = {}) => {
     blockProps.className += ` ${renderProps.container.className}`;
     if (part?.classes) blockProps.className += ` ${part.classes(attributes)}`;
     if (part?.containerClasses) blockProps.className += ` ${part.containerClasses(attributes)}`;
-    if (part?.props) Object.assign(blockProps, part.props(attributes));
+    if (part?.props) Object.assign(blockProps, part.props(attributes, blockProps));
     if (part) blockProps.className = blockProps.className.replace(/\s+/g, ' ').trim();
 
     //===> Add Links/Lightbox URL <===//
@@ -27,7 +27,7 @@ export const groupSave = (part) => ({ attributes }, legacy = {}) => {
     //===> Render <===//
     return (
         <TagName {...blockProps}>
-            <InnerBlocks.Content />
+            {part?.content ? null : <InnerBlocks.Content />}
         </TagName>
     );
 };

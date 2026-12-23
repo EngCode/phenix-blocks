@@ -26,7 +26,7 @@ if (!hasFilter('i18n.gettext_default', 'pds-blocks/dynamic-values-title')) {
 }
 
 //===> Blocks that can be bound, and the attributes that hold an address <===//
-const BOUND_BLOCKS = ['phenix/text', 'phenix/button', 'phenix/media-element', 'phenix/icon-element'];
+const BOUND_BLOCKS = ['phenix/text', 'phenix/button', 'phenix/media-element', 'phenix/icon-element', 'phenix/map-location'];
 const URL_ATTRIBUTES = ['src', 'url', 'icon'];
 
 //===> Share Links: the post's address on a network's share page (PB-520; the same as pds_data_binding_share()) <===//
@@ -144,7 +144,7 @@ if (typeof registerBlockBindingsSource === 'function' && !getBlockBindingsSource
 
 //===> Dynamic Values Panel: the meta key and the taxonomy of bound fields <===//
 const CUSTOM = '__custom';
-const ATTRIBUTE_NAMES = {content: __('Text', 'pds-blocks'), label: __('Label', 'pds-blocks'), url: __('Link', 'pds-blocks'), src: __('Image', 'pds-blocks'), alt: __('Alt text', 'pds-blocks'), icon: __('Icon', 'pds-blocks')};
+const ATTRIBUTE_NAMES = {content: __('Text', 'pds-blocks'), label: __('Label', 'pds-blocks'), url: __('Link', 'pds-blocks'), src: __('Image', 'pds-blocks'), alt: __('Alt text', 'pds-blocks'), icon: __('Icon', 'pds-blocks'), address: __('Address', 'pds-blocks')};
 
 const DynamicValuesPanel = ({attributes, setAttributes}) => {
     const bindings = attributes.metadata?.bindings || {};

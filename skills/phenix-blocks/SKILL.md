@@ -169,6 +169,8 @@ All of these use the Phenix front-end script. Keep using it; don't add another l
 | Tabs | `phenix/tabs` (`layout: "side"` for vertical tabs; optional `htmlAttributes` `data-active`, `data-hash`) holding `phenix/tabs-navigation` (`isFlexbox: true`) of `phenix/tab-button` blocks (`label`, `url: "#panel-id"`, Button styling, `states.hover` / `states.active` colors) and `phenix/tabs-panels` of `phenix/tab-panel` blocks (`id: "panel-id"`, `isActive: true` on the first). The editor fixes ids and links, but write them matching |
 | Progress | `phenix/progress` with `setting.type` (`bar`, `circle`, `radial`) and `setting.value` |
 | Countdown | `phenix/timer` (`type`: `countdown` or `stopwatch`, `date` `YYYY-MM-DD`, `time`, `message`) holding `phenix/timer-unit` blocks (Group styling), each with a `phenix/timer-number` (`unit`: `days`, `hours`, `minutes` or `seconds`; Text styling) and a `phenix/timer-label` (`content`, Text styling). A stopwatch has only the units of its time format |
+| Language switcher | `phenix/languages` (`layout`: `dropdown` or empty for a list; `languages`: `{}` for Polylang, WPML or TranslatePress, or `{source: "custom", custom: [{name, code, url}]}`) holding a `phenix/language-button` (dropdown only) and a `phenix/language-list` with one `phenix/language-link`, repeated per language. Button and link: `show` (`name`, `code`, `none`), `flag`, Button styling |
+| Google map | `phenix/map` holding a `phenix/map-view` (`address`, `zoom`, `mapType: "satellite"`, `ratio`) and optional `phenix/map-location` blocks (`address`, Group styling, any blocks) that move the map when clicked. Rows and columns can sit between |
 
 ## 8. Mistakes to avoid
 

@@ -24,6 +24,7 @@ if (!function_exists('pds_data_binding_attributes')) :
             'phenix/media-element' => array('src', 'alt'),
             'phenix/icon-element'  => array('icon'),
             'phenix/button'        => array('label', 'url'),
+            'phenix/map-location'  => array('address'),
         );
     }
 endif;
@@ -63,6 +64,9 @@ if (!function_exists('pds_data_binding_value')) :
         if ($key === 'page_title') return pds_page_title();
         $value = $id ? pds_data_binding_field($type, $id, $key, $source_args, $block_instance, $attribute_name) : null;
         $value = is_null($value) ? '' : trim((string) $value);
+
+        //===> Map Address (PB-183): plain text; an empty field keeps the saved address <===//
+        if ($attribute_name === 'address') return $value === '' ? null : html_entity_decode(wp_strip_all_tags($value), ENT_QUOTES, 'UTF-8');
 
         //===> Addresses <===//
         if (in_array($attribute_name, array('src', 'url', 'icon'), true)) {
@@ -283,6 +287,7 @@ if (!function_exists('pds_data_binding_render')) :
             case 'phenix/button':        return pds_data_binding_button($block_content, $parsed_block, $values);
             case 'phenix/media-element': return pds_data_binding_media($block_content, $values);
             case 'phenix/icon-element':  return pds_data_binding_icon($block_content, $parsed_block, $values);
+            case 'phenix/map-location':  return pds_data_binding_map($block_content, $values);
         }
         return $block_content;
     }
@@ -395,6 +400,20 @@ if (!function_exists('pds_data_binding_icon')) :
         //===> An image in place of a font icon <===//
         if ($is_url) return pds_data_binding_replace_inner(trim($tags->get_updated_html()), '<img alt="" class="fluid" src="' . esc_url($icon) . '" />');
         foreach (preg_split('/\s+/', $icon) as $class) if ($class !== '') $tags->add_class(sanitize_html_class($class));
+        return $tags->get_updated_html();
+    }
+endif;
+
+//==== Map Location ====//
+if (!function_exists('pds_data_binding_map')) :
+    /**
+     * Map Location: the address googleMap() shows (data-address).
+     * @since Phenix Blocks 2.0.0-alpha.2
+     * @return string
+    */
+    function pds_data_binding_map($html, $values) {
+        $tags = new WP_HTML_Tag_Processor($html);
+        if (!empty($values['address']) && $tags->next_tag()) $tags->set_attribute('data-address', $values['address']);
         return $tags->get_updated_html();
     }
 endif;

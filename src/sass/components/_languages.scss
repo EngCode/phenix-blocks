@@ -1,0 +1,21 @@
+/**======> Reference By Comment <======
+ * ===> 01 - Flags
+ * ===> 02 - Dropdown List
+*/
+
+/*==== Flags: as wide as the text is high ====*/
+.px-flag {
+    width: 1.35em;
+    height: auto;
+    flex-shrink: 0;
+    margin-#{$direction-end}: 0.5em;
+    &.px-flag-only {margin-#{$direction-end}: 0;}
+    //==> A button with its icon at the end is reversed: keep the flag before the text
+    .btn-icon-end > & {order: 1;}
+}
+
+/*==== Dropdown List: closed until dropdown() opens it, one full-width link per line ====*/
+.px-languages.px-dropdown {
+    > .px-languages-list {display: none; width: max-content;}
+    .px-language-link {display: flex; width: 100%; justify-content: flex-start;}
+}

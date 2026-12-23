@@ -1,0 +1,79 @@
+{
+	"apiVersion": 3,
+	"name": "phenix/map-view",
+	"version": "2.0.0",
+	"title": "Map View",
+	"category": "phenix-blocks",
+	"description": "The map of a Google Maps block: address or coordinates, zoom, map or satellite, and ratio.",
+	"ancestor": [
+		"phenix/map"
+	],
+	"supports": {
+		"html": false,
+		"renaming": true,
+		"reusable": false,
+		"__experimentalMetadata": true,
+		"interactivity": {
+			"clientNavigation": true
+		}
+	},
+	"attributes": {
+		"htmlAttributes": {
+			"type": "array"
+		},
+		"visibility": {
+			"type": "string",
+			"default": ""
+		},
+		"metadata": {
+			"type": "object",
+			"default": {}
+		},
+		"id": {
+			"type": "string",
+			"default": ""
+		},
+		"tagName": {
+			"type": "string",
+			"default": "div"
+		},
+		"isFlexbox": {
+			"type": "boolean",
+			"default": false
+		},
+		"flexbox": {
+			"type": "object",
+			"default": {}
+		},
+		"typography": {
+			"type": "object",
+			"default": {}
+		},
+		"style": {
+			"type": "object",
+			"default": {}
+		},
+		"responsive": {
+			"type": "object",
+			"default": {}
+		},
+		"address": {
+			"type": "string",
+			"default": ""
+		},
+		"zoom": {
+			"type": "string",
+			"default": "14"
+		},
+		"mapType": {
+			"type": "string",
+			"default": ""
+		},
+		"ratio": {
+			"type": "string",
+			"default": "16x9"
+		}
+	},
+	"textdomain": "pds-blocks",
+	"editorScript": "file:./index.js"
+}

@@ -257,6 +257,8 @@ if (!function_exists('pds_blocks_list')) :
             'tab-panel'      => null,
             'accordion'      => null,
             'accordion-item' => null,
+            'accordion-trigger' => null,
+            'accordion-content' => null,
             'progress'       => null,
             'timer'          => null,
         );

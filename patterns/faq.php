@@ -11,13 +11,9 @@ defined('ABSPATH') || exit;
 $pds_strings = array(
 	'FAQ' => __('FAQ', 'pds-blocks'),
 	'Questions people ask' => __('Questions people ask', 'pds-blocks'),
-	'How long does a project take?' => __('How long does a project take?', 'pds-blocks'),
 	'Most sites take four to eight weeks, from the first call to launch.' => __('Most sites take four to eight weeks, from the first call to launch.', 'pds-blocks'),
-	'Can my team edit the site?' => __('Can my team edit the site?', 'pds-blocks'),
 	'Yes. Every page is built from blocks your team can change in the editor.' => __('Yes. Every page is built from blocks your team can change in the editor.', 'pds-blocks'),
-	'Do you work with right-to-left languages?' => __('Do you work with right-to-left languages?', 'pds-blocks'),
 	'Yes. Layouts mirror for Arabic and other right-to-left languages.' => __('Yes. Layouts mirror for Arabic and other right-to-left languages.', 'pds-blocks'),
-	'What happens after launch?' => __('What happens after launch?', 'pds-blocks'),
 	'We stay available for questions, updates and new pages.' => __('We stay available for questions, updates and new pages.', 'pds-blocks'),
 );
 
@@ -34,54 +30,54 @@ echo pds_blocks_pattern_markup(<<<'PDS_PATTERN'
 <!-- /wp:phenix/text --></div>
 <!-- /wp:phenix/group -->
 
-<!-- wp:phenix/group {"className":"px-accordion"} -->
-<div class="wp-block-phenix-group px-accordion "><!-- wp:phenix/group {"style":{"support":["enable-margin","enable-radius","enable-border"],"mb":15,"radius":"radius-md","background":{"type":"color","value":"bg-white"},"border-top":1,"border-bottom":1,"border-start":1,"border-end":1,"border-style":"border-solid","border-color":{"type":"color","value":"border-alpha-10"}}} -->
-<div class="wp-block-phenix-group border-reset mb-15 radius-md bg-white border-top-custom border-bottom-custom border-start-custom border-end-custom border-solid border-alpha-10 " style="--border-top:0.0625rem;--border-bottom:0.0625rem;--border-start:0.0625rem;--border-end:0.0625rem"><!-- wp:phenix/text {"metadata":{"name":"Accordion Trigger"},"type":"headline","tagName":"h3","content":"How long does a project take?","typography":{"size":"fs-16","weight":"weight-medium"},"style":{"hasIcon":true,"icon":"fas fa-square-plus","icon-large":"icon-lg","support":["enable-padding","enable-margin"],"pdt":15,"pdb":15,"pds":20,"pde":15,"mb":0},"className":"display-flex flow-reverse align-center-y align-between icon-end accordion-btn mouse-pointer"} -->
-<h3 class="wp-block-phenix-text display-flex flow-reverse align-center-y align-between icon-end accordion-btn mouse-pointer headline fs-16 weight-medium tx-icon fas fa-square-plus icon-lg pdt-15 pdb-15 pds-20 pde-15 mb-0">How long does a project take?</h3>
-<!-- /wp:phenix/text -->
+<!-- wp:phenix/accordion -->
+<div class="wp-block-phenix-accordion px-accordion"><!-- wp:phenix/accordion-item {"style":{"support":["enable-margin","enable-radius","enable-border"],"mb":15,"radius":"radius-md","background":{"type":"color","value":"bg-white"},"border-top":1,"border-bottom":1,"border-start":1,"border-end":1,"border-style":"border-solid","border-color":{"type":"color","value":"border-alpha-10"}}} -->
+<div class="wp-block-phenix-accordion-item border-reset mb-15 radius-md bg-white border-top-custom border-bottom-custom border-start-custom border-end-custom border-solid border-alpha-10 accordion-item" style="--border-top:0.0625rem;--border-bottom:0.0625rem;--border-start:0.0625rem;--border-end:0.0625rem"><!-- wp:phenix/accordion-trigger {"content":"How long does a project take?","typography":{"size":"fs-16","weight":"weight-medium"},"style":{"hasIcon":true,"icon":"fas fa-square-plus","icon-large":"icon-lg","support":["enable-padding","enable-margin"],"pdt":15,"pdb":15,"pds":20,"pde":15,"mb":0}} -->
+<h3 class="wp-block-phenix-accordion-trigger headline fs-16 weight-medium tx-icon fas fa-square-plus icon-lg pdt-15 pdb-15 pds-20 pde-15 mb-0 accordion-btn mouse-pointer display-flex flow-reverse flow-nowrap align-center-y align-between icon-end">How long does a project take?</h3>
+<!-- /wp:phenix/accordion-trigger -->
 
-<!-- wp:phenix/group {"metadata":{"name":"Accordion Content"},"typography":{"size":"fs-15","color":"color-gray"},"style":{"support":["enable-padding"],"pdt":15,"pdb":20,"pds":20,"pde":20},"className":"accordion-content hidden divider-t"} -->
-<div class="wp-block-phenix-group accordion-content hidden divider-t fs-15 color-gray pdt-15 pdb-20 pds-20 pde-20 "><!-- wp:phenix/text {"content":"Most sites take four to eight weeks, from the first call to launch.","style":{"support":["enable-margin"],"mb":0}} -->
+<!-- wp:phenix/accordion-content {"typography":{"size":"fs-15","color":"color-gray"},"style":{"support":["enable-padding"],"pdt":15,"pdb":20,"pds":20,"pde":20},"className":"divider-t"} -->
+<div class="wp-block-phenix-accordion-content divider-t fs-15 color-gray pdt-15 pdb-20 pds-20 pde-20 accordion-content hidden"><!-- wp:phenix/text {"content":"Most sites take four to eight weeks, from the first call to launch.","style":{"support":["enable-margin"],"mb":0}} -->
 <p class="wp-block-phenix-text paragraph mb-0">Most sites take four to eight weeks, from the first call to launch.</p>
 <!-- /wp:phenix/text --></div>
-<!-- /wp:phenix/group --></div>
-<!-- /wp:phenix/group -->
+<!-- /wp:phenix/accordion-content --></div>
+<!-- /wp:phenix/accordion-item -->
 
-<!-- wp:phenix/group {"style":{"support":["enable-margin","enable-radius","enable-border"],"mb":15,"radius":"radius-md","background":{"type":"color","value":"bg-white"},"border-top":1,"border-bottom":1,"border-start":1,"border-end":1,"border-style":"border-solid","border-color":{"type":"color","value":"border-alpha-10"}}} -->
-<div class="wp-block-phenix-group border-reset mb-15 radius-md bg-white border-top-custom border-bottom-custom border-start-custom border-end-custom border-solid border-alpha-10 " style="--border-top:0.0625rem;--border-bottom:0.0625rem;--border-start:0.0625rem;--border-end:0.0625rem"><!-- wp:phenix/text {"metadata":{"name":"Accordion Trigger"},"type":"headline","tagName":"h3","content":"Can my team edit the site?","typography":{"size":"fs-16","weight":"weight-medium"},"style":{"hasIcon":true,"icon":"fas fa-square-plus","icon-large":"icon-lg","support":["enable-padding","enable-margin"],"pdt":15,"pdb":15,"pds":20,"pde":15,"mb":0},"className":"display-flex flow-reverse align-center-y align-between icon-end accordion-btn mouse-pointer"} -->
-<h3 class="wp-block-phenix-text display-flex flow-reverse align-center-y align-between icon-end accordion-btn mouse-pointer headline fs-16 weight-medium tx-icon fas fa-square-plus icon-lg pdt-15 pdb-15 pds-20 pde-15 mb-0">Can my team edit the site?</h3>
-<!-- /wp:phenix/text -->
+<!-- wp:phenix/accordion-item {"style":{"support":["enable-margin","enable-radius","enable-border"],"mb":15,"radius":"radius-md","background":{"type":"color","value":"bg-white"},"border-top":1,"border-bottom":1,"border-start":1,"border-end":1,"border-style":"border-solid","border-color":{"type":"color","value":"border-alpha-10"}}} -->
+<div class="wp-block-phenix-accordion-item border-reset mb-15 radius-md bg-white border-top-custom border-bottom-custom border-start-custom border-end-custom border-solid border-alpha-10 accordion-item" style="--border-top:0.0625rem;--border-bottom:0.0625rem;--border-start:0.0625rem;--border-end:0.0625rem"><!-- wp:phenix/accordion-trigger {"content":"Can my team edit the site?","typography":{"size":"fs-16","weight":"weight-medium"},"style":{"hasIcon":true,"icon":"fas fa-square-plus","icon-large":"icon-lg","support":["enable-padding","enable-margin"],"pdt":15,"pdb":15,"pds":20,"pde":15,"mb":0}} -->
+<h3 class="wp-block-phenix-accordion-trigger headline fs-16 weight-medium tx-icon fas fa-square-plus icon-lg pdt-15 pdb-15 pds-20 pde-15 mb-0 accordion-btn mouse-pointer display-flex flow-reverse flow-nowrap align-center-y align-between icon-end">Can my team edit the site?</h3>
+<!-- /wp:phenix/accordion-trigger -->
 
-<!-- wp:phenix/group {"metadata":{"name":"Accordion Content"},"typography":{"size":"fs-15","color":"color-gray"},"style":{"support":["enable-padding"],"pdt":15,"pdb":20,"pds":20,"pde":20},"className":"accordion-content hidden divider-t"} -->
-<div class="wp-block-phenix-group accordion-content hidden divider-t fs-15 color-gray pdt-15 pdb-20 pds-20 pde-20 "><!-- wp:phenix/text {"content":"Yes. Every page is built from blocks your team can change in the editor.","style":{"support":["enable-margin"],"mb":0}} -->
+<!-- wp:phenix/accordion-content {"typography":{"size":"fs-15","color":"color-gray"},"style":{"support":["enable-padding"],"pdt":15,"pdb":20,"pds":20,"pde":20},"className":"divider-t"} -->
+<div class="wp-block-phenix-accordion-content divider-t fs-15 color-gray pdt-15 pdb-20 pds-20 pde-20 accordion-content hidden"><!-- wp:phenix/text {"content":"Yes. Every page is built from blocks your team can change in the editor.","style":{"support":["enable-margin"],"mb":0}} -->
 <p class="wp-block-phenix-text paragraph mb-0">Yes. Every page is built from blocks your team can change in the editor.</p>
 <!-- /wp:phenix/text --></div>
-<!-- /wp:phenix/group --></div>
-<!-- /wp:phenix/group -->
+<!-- /wp:phenix/accordion-content --></div>
+<!-- /wp:phenix/accordion-item -->
 
-<!-- wp:phenix/group {"style":{"support":["enable-margin","enable-radius","enable-border"],"mb":15,"radius":"radius-md","background":{"type":"color","value":"bg-white"},"border-top":1,"border-bottom":1,"border-start":1,"border-end":1,"border-style":"border-solid","border-color":{"type":"color","value":"border-alpha-10"}}} -->
-<div class="wp-block-phenix-group border-reset mb-15 radius-md bg-white border-top-custom border-bottom-custom border-start-custom border-end-custom border-solid border-alpha-10 " style="--border-top:0.0625rem;--border-bottom:0.0625rem;--border-start:0.0625rem;--border-end:0.0625rem"><!-- wp:phenix/text {"metadata":{"name":"Accordion Trigger"},"type":"headline","tagName":"h3","content":"Do you work with right-to-left languages?","typography":{"size":"fs-16","weight":"weight-medium"},"style":{"hasIcon":true,"icon":"fas fa-square-plus","icon-large":"icon-lg","support":["enable-padding","enable-margin"],"pdt":15,"pdb":15,"pds":20,"pde":15,"mb":0},"className":"display-flex flow-reverse align-center-y align-between icon-end accordion-btn mouse-pointer"} -->
-<h3 class="wp-block-phenix-text display-flex flow-reverse align-center-y align-between icon-end accordion-btn mouse-pointer headline fs-16 weight-medium tx-icon fas fa-square-plus icon-lg pdt-15 pdb-15 pds-20 pde-15 mb-0">Do you work with right-to-left languages?</h3>
-<!-- /wp:phenix/text -->
+<!-- wp:phenix/accordion-item {"style":{"support":["enable-margin","enable-radius","enable-border"],"mb":15,"radius":"radius-md","background":{"type":"color","value":"bg-white"},"border-top":1,"border-bottom":1,"border-start":1,"border-end":1,"border-style":"border-solid","border-color":{"type":"color","value":"border-alpha-10"}}} -->
+<div class="wp-block-phenix-accordion-item border-reset mb-15 radius-md bg-white border-top-custom border-bottom-custom border-start-custom border-end-custom border-solid border-alpha-10 accordion-item" style="--border-top:0.0625rem;--border-bottom:0.0625rem;--border-start:0.0625rem;--border-end:0.0625rem"><!-- wp:phenix/accordion-trigger {"content":"Do you work with right-to-left languages?","typography":{"size":"fs-16","weight":"weight-medium"},"style":{"hasIcon":true,"icon":"fas fa-square-plus","icon-large":"icon-lg","support":["enable-padding","enable-margin"],"pdt":15,"pdb":15,"pds":20,"pde":15,"mb":0}} -->
+<h3 class="wp-block-phenix-accordion-trigger headline fs-16 weight-medium tx-icon fas fa-square-plus icon-lg pdt-15 pdb-15 pds-20 pde-15 mb-0 accordion-btn mouse-pointer display-flex flow-reverse flow-nowrap align-center-y align-between icon-end">Do you work with right-to-left languages?</h3>
+<!-- /wp:phenix/accordion-trigger -->
 
-<!-- wp:phenix/group {"metadata":{"name":"Accordion Content"},"typography":{"size":"fs-15","color":"color-gray"},"style":{"support":["enable-padding"],"pdt":15,"pdb":20,"pds":20,"pde":20},"className":"accordion-content hidden divider-t"} -->
-<div class="wp-block-phenix-group accordion-content hidden divider-t fs-15 color-gray pdt-15 pdb-20 pds-20 pde-20 "><!-- wp:phenix/text {"content":"Yes. Layouts mirror for Arabic and other right-to-left languages.","style":{"support":["enable-margin"],"mb":0}} -->
+<!-- wp:phenix/accordion-content {"typography":{"size":"fs-15","color":"color-gray"},"style":{"support":["enable-padding"],"pdt":15,"pdb":20,"pds":20,"pde":20},"className":"divider-t"} -->
+<div class="wp-block-phenix-accordion-content divider-t fs-15 color-gray pdt-15 pdb-20 pds-20 pde-20 accordion-content hidden"><!-- wp:phenix/text {"content":"Yes. Layouts mirror for Arabic and other right-to-left languages.","style":{"support":["enable-margin"],"mb":0}} -->
 <p class="wp-block-phenix-text paragraph mb-0">Yes. Layouts mirror for Arabic and other right-to-left languages.</p>
 <!-- /wp:phenix/text --></div>
-<!-- /wp:phenix/group --></div>
-<!-- /wp:phenix/group -->
+<!-- /wp:phenix/accordion-content --></div>
+<!-- /wp:phenix/accordion-item -->
 
-<!-- wp:phenix/group {"style":{"support":["enable-margin","enable-radius","enable-border"],"mb":15,"radius":"radius-md","background":{"type":"color","value":"bg-white"},"border-top":1,"border-bottom":1,"border-start":1,"border-end":1,"border-style":"border-solid","border-color":{"type":"color","value":"border-alpha-10"}}} -->
-<div class="wp-block-phenix-group border-reset mb-15 radius-md bg-white border-top-custom border-bottom-custom border-start-custom border-end-custom border-solid border-alpha-10 " style="--border-top:0.0625rem;--border-bottom:0.0625rem;--border-start:0.0625rem;--border-end:0.0625rem"><!-- wp:phenix/text {"metadata":{"name":"Accordion Trigger"},"type":"headline","tagName":"h3","content":"What happens after launch?","typography":{"size":"fs-16","weight":"weight-medium"},"style":{"hasIcon":true,"icon":"fas fa-square-plus","icon-large":"icon-lg","support":["enable-padding","enable-margin"],"pdt":15,"pdb":15,"pds":20,"pde":15,"mb":0},"className":"display-flex flow-reverse align-center-y align-between icon-end accordion-btn mouse-pointer"} -->
-<h3 class="wp-block-phenix-text display-flex flow-reverse align-center-y align-between icon-end accordion-btn mouse-pointer headline fs-16 weight-medium tx-icon fas fa-square-plus icon-lg pdt-15 pdb-15 pds-20 pde-15 mb-0">What happens after launch?</h3>
-<!-- /wp:phenix/text -->
+<!-- wp:phenix/accordion-item {"style":{"support":["enable-margin","enable-radius","enable-border"],"mb":15,"radius":"radius-md","background":{"type":"color","value":"bg-white"},"border-top":1,"border-bottom":1,"border-start":1,"border-end":1,"border-style":"border-solid","border-color":{"type":"color","value":"border-alpha-10"}}} -->
+<div class="wp-block-phenix-accordion-item border-reset mb-15 radius-md bg-white border-top-custom border-bottom-custom border-start-custom border-end-custom border-solid border-alpha-10 accordion-item" style="--border-top:0.0625rem;--border-bottom:0.0625rem;--border-start:0.0625rem;--border-end:0.0625rem"><!-- wp:phenix/accordion-trigger {"content":"What happens after launch?","typography":{"size":"fs-16","weight":"weight-medium"},"style":{"hasIcon":true,"icon":"fas fa-square-plus","icon-large":"icon-lg","support":["enable-padding","enable-margin"],"pdt":15,"pdb":15,"pds":20,"pde":15,"mb":0}} -->
+<h3 class="wp-block-phenix-accordion-trigger headline fs-16 weight-medium tx-icon fas fa-square-plus icon-lg pdt-15 pdb-15 pds-20 pde-15 mb-0 accordion-btn mouse-pointer display-flex flow-reverse flow-nowrap align-center-y align-between icon-end">What happens after launch?</h3>
+<!-- /wp:phenix/accordion-trigger -->
 
-<!-- wp:phenix/group {"metadata":{"name":"Accordion Content"},"typography":{"size":"fs-15","color":"color-gray"},"style":{"support":["enable-padding"],"pdt":15,"pdb":20,"pds":20,"pde":20},"className":"accordion-content hidden divider-t"} -->
-<div class="wp-block-phenix-group accordion-content hidden divider-t fs-15 color-gray pdt-15 pdb-20 pds-20 pde-20 "><!-- wp:phenix/text {"content":"We stay available for questions, updates and new pages.","style":{"support":["enable-margin"],"mb":0}} -->
+<!-- wp:phenix/accordion-content {"typography":{"size":"fs-15","color":"color-gray"},"style":{"support":["enable-padding"],"pdt":15,"pdb":20,"pds":20,"pde":20},"className":"divider-t"} -->
+<div class="wp-block-phenix-accordion-content divider-t fs-15 color-gray pdt-15 pdb-20 pds-20 pde-20 accordion-content hidden"><!-- wp:phenix/text {"content":"We stay available for questions, updates and new pages.","style":{"support":["enable-margin"],"mb":0}} -->
 <p class="wp-block-phenix-text paragraph mb-0">We stay available for questions, updates and new pages.</p>
 <!-- /wp:phenix/text --></div>
-<!-- /wp:phenix/group --></div>
-<!-- /wp:phenix/group --></div>
-<!-- /wp:phenix/group --></div></div>
+<!-- /wp:phenix/accordion-content --></div>
+<!-- /wp:phenix/accordion-item --></div>
+<!-- /wp:phenix/accordion --></div></div>
 <!-- /wp:phenix/container -->
 PDS_PATTERN, $pds_strings);

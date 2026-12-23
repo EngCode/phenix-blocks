@@ -71,10 +71,9 @@ The shared option sets (Sizes, Style, Typography, Animation, Padding, Margin, Po
 
 ## Tabs and Accordion
 
-Two Group variations in the inserter build a Phenix component from ordinary blocks, so every part keeps its full options (spacing, colors, borders, typography, per screen). They save the markup the Phenix scripts read, as Groups with these classes always did. Tabs have their own blocks: see [Tabs](./tabs).
+The **Countdown Timer** Group variation in the inserter builds a Phenix component from ordinary blocks, so every part keeps its full options (spacing, colors, borders, typography, per screen). It saves the markup the Phenix script reads. Tabs and Accordion have their own blocks: see [Tabs](./tabs) and [Accordion](./accordion).
 
 - **Countdown Timer:** a Group `px-timer` (Flexbox Layout, centered) holding a Group per unit (Days, Hours, Minutes, Seconds), each with a number [Text](./text) (`days`, `hours`, `minutes` or `seconds` class, which `timer()` fills) and a label Text. Style each unit and both texts as you like; delete a unit you don't want.
-- **Accordion:** a Group `px-accordion` holding Groups `accordion-item`, each with a [Text](./text) trigger (`accordion-btn`, with its icon: the script swaps plus for minus and down for up) and a Group `accordion-content`. For a grid, turn on Flexbox Layout on the Accordion (Equal Columns), or put the items in Grid Columns of a Grid Row inside it.
 
 Tabs built with the Tabs or Vertical Tabs variations of 2.0.0-alpha (no longer in the inserter) keep these editor tools, and **Convert to Tabs Blocks** in the toolbar turns them into the [Tabs](./tabs) blocks. Editor tools on a Group with `px-tabs`:
 
@@ -86,9 +85,9 @@ Tabs built with the Tabs or Vertical Tabs variations of 2.0.0-alpha (no longer i
 
 On a Group with `px-timer`: **Sidebar → Countdown Timer:** **Type** (Countdown or Stopwatch), **Date** and **Time** (countdown) or **Stop At** (stopwatch, `hh:mm:ss`, `mm:ss` or `ss`), and **Time Up Message**, saved as `data-type`, `data-date`, `data-time` and `data-message`; buttons add back a deleted unit. A stopwatch shows only the units of its time format: delete the others. The numbers show `00` in the editor.
 
-On a Group with `px-accordion`: **Add Item** (toolbar) copies the last item (its wrapper column too), closed, with new text; **Sidebar → Accordion → Open on Hover** adds `px-accordion-hover`. An item shows its whole content while it or a block inside it is selected.
+Accordions built with the Accordion variation of 2.0.0-alpha (a Group `px-accordion` of Groups with a Text `accordion-btn` and a Group `accordion-content`, no longer in the inserter) keep working; **Convert to Accordion Blocks** in the toolbar turns them into the [Accordion](./accordion) blocks.
 
-In the canvas the parts have a faint dashed outline, and a small label while hovered or edited (Tabs, Tabs Buttons, the panel's `#id`, Accordion, Accordion Item, Trigger, Content). The first [Accordion](./accordion) and [Countdown Timer](./timer) blocks of 2.0.0-alpha are replaced by these variations.
+In the canvas the parts have a faint dashed outline, and a small label while hovered or edited (Tabs, Tabs Buttons, the panel's `#id`, Accordion, Accordion Item, Trigger, Content). The first [Countdown Timer](./timer) block of 2.0.0-alpha is replaced by the variation.
 
 ## Output
 

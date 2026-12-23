@@ -1,14 +1,10 @@
 /*
- * Tabs and Accordion built from Phenix blocks (owner review, 2026-12-20)
- * ===> 01 - Templates: the blocks a Tabs or an Accordion starts with
- * ===> 02 - Group Variations: Tabs, Vertical Tabs, Accordion
- * ===> 03 - Tabs Helper: panel ids, buttons, the panel shown in the canvas
- * ===> 04 - Accordion Helper: Add Item, Open on Hover
+ * Components built from Phenix blocks as Group variations (owner review, 2026-12-20)
+ * ===> 01 - Templates: the content of a new tab panel or accordion item, the Countdown Timer units
+ * ===> 02 - Group Variations: Countdown Timer (Tabs and Accordion have their own blocks: ../tabs, ../accordion)
+ * ===> 03 - Tabs Helper: on a Tabs Group of 2.0.0-alpha (panel ids, buttons, the panel shown), and Convert to Tabs Blocks
+ * ===> 04 - Accordion Helper: Convert to Accordion Blocks
  * ===> 05 - Countdown Timer: the units as Groups with a number and a label Text, the timer options
- *
- * The markup is the one the Phenix scripts read: tabs() (.px-tabs, .tabs-navigation, [href="#id"], .tab-panel)
- * and collapse() (.px-accordion, .accordion-btn, .accordion-content). Every part is a Group, Grid Column,
- * Button or Text block with its full options; the helpers only add editor tools.
 */
 
 //====> WP Modules <====//
@@ -24,6 +20,7 @@ import PhenixSelect from '../px-controls/select';
 import PhenixInput from '../px-controls/input';
 import OptionChips from '../px-controls/option-chips';
 import {convertGroupTabs} from '../tabs/parts';
+import {convertGroupAccordion} from '../accordion/parts';
 
 //====> Class Checks <====//
 export const hasClass = (attributes, name) => new RegExp(`(^|\\s)${name}(\\s|$)`).test(attributes?.className || '');
@@ -34,13 +31,6 @@ const toggleClass = (className, name, on) => {
 };
 
 /*====> Templates <====*/
-//===> A Tab Button: a Phenix outline button linked to its panel <===//
-export const tabButton = (label, id = '', extra = {}) => ['phenix/button', {
-    isLink: true, url: id ? `#${id}` : '', label, outline: 'outline', size: 'small',
-    style: {background: {type: 'color', value: 'bg-primary'}, support: ['enable-margin', 'enable-radius'], me: 10, mb: 10, radius: 'radius-md'},
-    ...extra,
-}];
-
 //===> The Content of a New Panel or Item <===//
 export const panelContent = () => [
     ['phenix/text', {type: 'headline', tagName: 'h3', content: __("Panel title", "pds-blocks"), typography: {size: 'fs-20', weight: 'weight-medium'}, style: {support: ['enable-margin'], mb: 10}}],
@@ -48,34 +38,6 @@ export const panelContent = () => [
 ];
 export const itemContent = () => [
     ['phenix/text', {content: __("The answer goes here. Replace this text with your own, or add any blocks.", "pds-blocks"), style: {support: ['enable-margin'], mb: 0}}],
-];
-
-//===> A Tab Panel: a Group with the tab-panel class and the id its button links to <===//
-export const tabPanel = (id = '', hidden = false, content = panelContent()) => ['phenix/group', {
-    className: `tab-panel${hidden ? ' hidden' : ''}`, id, metadata: {name: __("Tab Panel", "pds-blocks")},
-}, content];
-
-//===> An Accordion Item: a Group holding the trigger (Text) and the content (Group) <===//
-export const accordionItem = (title, open = false, content = itemContent()) => ['phenix/group', {
-    className: 'accordion-item', metadata: {name: __("Accordion Item", "pds-blocks")},
-    style: {support: ['enable-margin', 'enable-radius', 'enable-border'], mb: 15, radius: 'radius-md', background: {type: 'color', value: 'bg-white'}, 'border-top': 1, 'border-bottom': 1, 'border-start': 1, 'border-end': 1, 'border-style': 'border-solid', 'border-color': {type: 'color', value: 'border-alpha-10'}},
-}, [
-    ['phenix/text', {
-        type: 'headline', tagName: 'h3', content: title, metadata: {name: __("Accordion Trigger", "pds-blocks")},
-        className: `accordion-btn mouse-pointer display-flex flow-reverse flow-nowrap align-center-y align-between icon-end${open ? ' px-collapse-active' : ''}`,
-        typography: {size: 'fs-16', weight: 'weight-medium'},
-        style: {hasIcon: true, icon: 'fas fa-plus', support: ['enable-padding', 'enable-margin'], pdt: 15, pdb: 15, pds: 20, pde: 20, mb: 0},
-    }],
-    ['phenix/group', {
-        className: `accordion-content${open ? ' px-collapse-active' : ' hidden'}`, metadata: {name: __("Accordion Content", "pds-blocks")},
-        style: {support: ['enable-padding'], pds: 20, pde: 20, pdb: 20},
-    }, content],
-]];
-
-//===> Accordion: two items, the first open <===//
-export const accordionTemplate = () => [
-    accordionItem(__("First question", "pds-blocks"), true),
-    accordionItem(__("Second question", "pds-blocks")),
 ];
 
 //===> Countdown Timer: a unit is a Group holding the number (a Text with the unit class timer() fills) and its label (a Text) <===//
@@ -105,15 +67,7 @@ const variationIcon = (path) => <svg viewBox="0 0 24 24"><path d={path} /></svg>
 //===> Called by ./index.js after the Group is registered <===//
 export const registerComponentVariations = () => {
     //===> Tabs and Vertical Tabs: replaced by the Tabs block (../tabs, 2026-12-21); a Group px-tabs converts to it from its toolbar <===//
-    registerBlockVariation('phenix/group', {
-        name: 'phenix-accordion', title: __("Accordion", "pds-blocks"),
-        description: __("Questions and answers, one item open at a time, built from Group and Text blocks.", "pds-blocks"),
-        keywords: ['accordion', 'faq', 'collapse', 'toggle'], scope: ['inserter'],
-        icon: variationIcon('M3 4h18v4H3zm0 5h18v6H3zm0 7h18v4H3z'),
-        attributes: {className: 'px-accordion', metadata: {name: __("Accordion", "pds-blocks")}},
-        innerBlocks: accordionTemplate(),
-        isActive: (attributes) => hasClass(attributes, 'px-accordion'),
-    });
+    //===> Accordion: replaced by the Accordion blocks (../accordion, 2026-12-23); a Group px-accordion converts to them from its toolbar <===//
     registerBlockVariation('phenix/group', {
         name: 'phenix-timer', title: __("Countdown Timer", "pds-blocks"),
         description: __("Counts down to a date and time, or up as a stopwatch, built from Group and Text blocks.", "pds-blocks"),
@@ -260,100 +214,25 @@ export function TabsHelper({attributes, setAttributes, clientId}) {
     </>);
 }
 
-/*====> Accordion Helper <====*/
-export function AccordionHelper({attributes, setAttributes, clientId}) {
-    //===> Read the Items: the blocks that hold a trigger <===//
-    const items = useSelect(select => findParts(select('core/block-editor').getBlocks(clientId), block => (block.innerBlocks || []).some(child => hasClass(child.attributes, 'accordion-btn')), isNested).map(part => part.block), [clientId]);
-    const {insertBlock} = useDispatch('core/block-editor');
-
-    //===> Add an Item: a copy of the last one (its wrapper too when it is in a column), closed, with new text <===//
-    const addItem = () => {
-        const store = wp.data.select('core/block-editor'), last = items[items.length - 1];
-        if (!last) return insertBlock(toBlocks([accordionItem(__("New question", "pds-blocks"))])[0], undefined, clientId, false);
-        const copyItem = (item) => cloneBlock(item, {}, item.innerBlocks.map(child => {
-            if (hasClass(child.attributes, 'accordion-btn')) return cloneBlock(child, {content: __("New question", "pds-blocks"), className: toggleClass(child.attributes.className, 'px-collapse-active', false)});
-            if (hasClass(child.attributes, 'accordion-content')) return cloneBlock(child, {className: toggleClass(toggleClass(child.attributes.className, 'px-collapse-active', false), 'hidden', true)}, toBlocks(itemContent()));
-            return cloneBlock(child);
-        }));
-        const parent = store.getBlockRootClientId(last.clientId);
-        //===> The item is wrapped (a Grid Column, or a Group) inside the accordion: copy the wrapper <===//
-        if (parent && parent !== clientId && store.getBlock(parent).innerBlocks.length === 1) {
-            const wrapper = store.getBlock(parent);
-            return insertBlock(cloneBlock(wrapper, {}, [copyItem(last)]), undefined, store.getBlockRootClientId(parent), false);
-        }
-        insertBlock(copyItem(last), undefined, parent, false);
-    };
-
-    //===> Open on Hover: the px-accordion-hover class <===//
-    const hover = hasClass(attributes, 'px-accordion-hover');
-    const set_hover = (target) => setAttributes({className: toggleClass(attributes.className, 'px-accordion-hover', target.checked)});
-
+/*====> Accordion Helper: an Accordion built from Groups (the variation of 2.0.0-alpha) converts to the Accordion blocks <====*/
+export function AccordionHelper({clientId}) {
+    const {replaceBlocks} = useDispatch('core/block-editor');
     return (<>
         <BlockControls>
             <ToolbarGroup>
-                <ToolbarButton icon="plus" label={__("Add Item", "pds-blocks")} onClick={addItem} />
+                <ToolbarButton icon="update" label={__("Convert to Accordion Blocks", "pds-blocks")} onClick={() => replaceBlocks(clientId, convertGroupAccordion(wp.data.select('core/block-editor').getBlock(clientId)))} />
             </ToolbarGroup>
         </BlockControls>
         <InspectorControls>
             <PanelBody className="pds-ui" title={__("Accordion", "pds-blocks")} initialOpen={true}>
-                <OptionChips items={[{name: "hover", label: __("Open on Hover", "pds-blocks"), checked: hover, onChange: set_hover}]} />
+                <p className='fs-12 color-gray mb-10'>{__("This accordion is built from Groups. Convert it to the Accordion blocks (toolbar) for the item, trigger and content options.", "pds-blocks")}</p>
             </PanelBody>
         </InspectorControls>
     </>);
 }
 
-/*====> Convert the First Tabs and Accordion Blocks (2.0.0-alpha, not released) to Group Blocks <====*/
-//===> Shared Styling Attributes the old wrappers had <===//
+//===> Shared Styling Attributes of the First Timer Block <===//
 const styling = (attributes) => ({style: attributes.style || {}, typography: attributes.typography || {}, responsive: attributes.responsive || {}, metadata: attributes.metadata || {}});
-const columnSize = (value) => /^\d+$/.test(`${value}`) ? `${value}` : undefined;
-
-//===> Accordion: setting (design, icon, size, weight, tagName, hover, grid, item*, gap) and the Accordion Item blocks <===//
-export const convertAccordion = (attributes, items) => {
-    const setting = {design: 'boxed', icon: 'fas fa-plus', tagName: 'h3', size: 'fs-16', weight: 'weight-medium', ...attributes.setting};
-    const itemStyles = {
-        boxed: accordionItem('')[1].style,
-        lined: {support: ['enable-border'], 'border-bottom': 1, 'border-style': 'border-solid', 'border-color': {type: 'color', value: 'border-alpha-10'}},
-        plain: {support: ['enable-margin'], mb: 10},
-    };
-    const padding = {boxed: [15, 20], lined: [15, 0], plain: [10, 0]}[setting.design] || [15, 20];
-
-    const itemBlocks = items.map(item => {
-        const open = !!item.attributes.open;
-        const block = createBlock('phenix/group', {className: 'accordion-item', metadata: {name: __("Accordion Item", "pds-blocks")}, style: itemStyles[setting.design] || itemStyles.boxed}, [
-            createBlock('phenix/text', {
-                type: 'headline', tagName: setting.tagName || 'h3', content: item.attributes.title || '', metadata: {name: __("Accordion Trigger", "pds-blocks")},
-                className: `accordion-btn mouse-pointer display-flex flow-reverse flow-nowrap align-center-y align-between icon-end${open ? ' px-collapse-active' : ''}`,
-                typography: {size: setting.size, weight: setting.weight},
-                style: {...(setting.icon ? {hasIcon: true, icon: setting.icon} : {}), support: ['enable-padding', 'enable-margin'], pdt: padding[0], pdb: padding[0], ...(padding[1] ? {pds: padding[1], pde: padding[1]} : {}), mb: 0},
-            }),
-            createBlock('phenix/group', {className: `accordion-content${open ? ' px-collapse-active' : ' hidden'}`, metadata: {name: __("Accordion Content", "pds-blocks")}, style: {support: ['enable-padding'], pdb: padding[0] + 5, ...(padding[1] ? {pds: padding[1], pde: padding[1]} : {})}}, item.innerBlocks),
-        ]);
-        if (!setting.grid) return block;
-        const responsive = {};
-        ['sm', 'md', 'lg', 'xl'].forEach(screen => { const size = columnSize(setting[`item-${screen}`]); if (size) responsive[`size-${screen}`] = size; });
-        return createBlock('phenix/column', {size: columnSize(setting.item) || '12', responsive}, [block]);
-    });
-
-    const className = `px-accordion${setting.hover ? ' px-accordion-hover' : ''}`;
-    if (!setting.grid) return createBlock('phenix/group', {...styling(attributes), className}, itemBlocks);
-    return createBlock('phenix/group', {...styling(attributes), className}, [createBlock('phenix/row', {flexbox: setting.gap ? {gpx: `${setting.gap}`.replace('gpx-', '')} : {}}, itemBlocks)]);
-};
-
-//===> Convert to Group Blocks from a child of the first blocks (Tab Panel, Accordion Item): converts its Tabs or Accordion <===//
-export function ConvertParentButton({clientId, parentName, convert}) {
-    const {replaceBlocks} = useDispatch('core/block-editor');
-    const parentId = useSelect(select => select('core/block-editor').getBlockParentsByBlockName(clientId, parentName, true)[0], [clientId]);
-    if (!parentId) return null;
-    const run = () => {
-        const store = wp.data.select('core/block-editor');
-        replaceBlocks(parentId, convert(store.getBlockAttributes(parentId), store.getBlocks(parentId)));
-    };
-    return (<BlockControls>
-        <ToolbarGroup>
-            <ToolbarButton icon="update" label={__("Convert to Group Blocks", "pds-blocks")} onClick={run} />
-        </ToolbarGroup>
-    </BlockControls>);
-}
 
 /*====> Countdown Timer Helper: the options timer() reads, saved as data-* attributes <====*/
 export function TimerHelper({attributes, setAttributes, clientId}) {

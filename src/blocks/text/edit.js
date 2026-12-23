@@ -84,8 +84,10 @@ import BorderSet from '../px-controls/sets/border';
 import StylingPanels from '../px-controls/sets/styling-panels';
 import StylingToolbar from '../px-controls/sets/styling-toolbar';
 
-//====> Edit Mode <====//
-export default function Edit({ attributes, setAttributes, clientId }) {
+//====> Edit Mode.
+// part: a block built on the Text (the Accordion Trigger) { classes(attributes): its fixed classes, own: its own attributes the renderer skips,
+//   label / title: the options section and panel names, toolbar / panels / helper: extra elements }; no text type, link or list options <====//
+export default function Edit({ attributes, setAttributes, clientId, part }) {
     //====> Attributes Renderers <====//
     const PhenixBlocks = window.PhenixBlocks;
     const OptionsRenderer = PhenixBlocks.OptionsRenderer;
@@ -132,7 +134,7 @@ export default function Edit({ attributes, setAttributes, clientId }) {
     const [screen, setScreen] = useState("");
 
     //===> Get Block Properties <===//
-    const renderProps = OptionsRenderer({attributes: attributes, blockProps: useBlockProps()});
+    const renderProps = OptionsRenderer({attributes: part?.own ? {...attributes, ...Object.fromEntries(part.own.map(key => [key, null]))} : attributes, blockProps: useBlockProps()});
     const blockProps = renderProps.blockProps;
     const innerBlocksProps = useInnerBlocksProps(blockProps, {allowedBlocks: ['phenix/text-list-item']});
     const uniqueKey = blockProps.id;
@@ -140,6 +142,8 @@ export default function Edit({ attributes, setAttributes, clientId }) {
 
     //===> Tag Name <===//
     const TagName = getTagName();
+
+    if (part?.classes) blockProps.className += ` ${part.classes(attributes)}`;
 
     //===> Layout Options <===//
     if (attributes.type === "list-custom") {
@@ -156,9 +160,11 @@ export default function Edit({ attributes, setAttributes, clientId }) {
 
     //===> Render <===//
     return (<>
+        {part?.helper || null}
         {/*====> Toolbar: the link only; every other option is in the sidebar (PB-386) <====*/}
         <BlockControls>
-            <ToolbarGroup className="pds-ui" key={`${uniqueKey}-toolbar`} label={__("Quick Settings", "pds-blocks")}>
+            {part?.toolbar || null}
+            {!part ? <ToolbarGroup className="pds-ui" key={`${uniqueKey}-toolbar`} label={__("Quick Settings", "pds-blocks")}>
                 {/*===> Link Input <===*/}
                 {attributes.style.isLink ? <PxDropDown title={__("URL Options", "pds-blocks")} button={`bg-transparent fs-16 square pxi-link color-success divider-e border-alpha-25 h-100`} dropList="fs-14 w-min-260" >
                     <li key="link" className='pdx-15 pdt-10 pdb-0 mb-0'>
@@ -179,29 +185,30 @@ export default function Edit({ attributes, setAttributes, clientId }) {
                 <OptionControl key={`isLink-${uniqueKey}`} name={`isLink`} value={`boolean`} checked={attributes.style.isLink} onChange={set_style} type='button-checkbox' className='inline-block'>
                     <span className='btn bg-transparent fs-16 square tooltip-bottom pxi-link' data-title={__("Convert to Link", "pds-blocks")}></span>
                 </OptionControl>}
-            </ToolbarGroup>
+            </ToolbarGroup> : null}
             {/*===> Shortcuts to Sizes, Typography and Colors (PB-500) <===*/}
             <StylingToolbar attributes={attributes} setAttributes={setAttributes} />
         </BlockControls>
         {/*====> Controls Layout: own options → screens bar → per-screen styling → More panels (PB-400) <====*/}
         <InspectorControls key={`${uniqueKey}-inspector`}>
             {/*===> Text Options <===*/}
-            <SectionBar label={__("Text Options", "pds-blocks")} />
-            <PanelBody className="pds-ui" title={__("Text", "pds-blocks")} initialOpen={true}>
-                {/*===> Text Type and Heading Tag <===*/}
-                <div className={attributes.type === "headline" ? 'pds-field-pair' : 'mb-15'}>
-                    <div><PhenixSelect key={`type-${attributes.type}`} name="type" label={__("Text Type", "pds-blocks")} placeholder={__("Paragraph", "pds-blocks")} value={attributes.type} onChange={set_type} options={PhenixBlocks.dataLists.textElements.types} /></div>
+            {part?.panels || null}
+            <SectionBar label={part?.label || __("Text Options", "pds-blocks")} />
+            <PanelBody className="pds-ui" title={part?.title || __("Text", "pds-blocks")} initialOpen={true}>
+                {/*===> Text Type and Heading Tag (a part has the tag only) <===*/}
+                <div className={attributes.type === "headline" && !part ? 'pds-field-pair' : 'mb-15'}>
+                    {part ? null : <div><PhenixSelect key={`type-${attributes.type}`} name="type" label={__("Text Type", "pds-blocks")} placeholder={__("Paragraph", "pds-blocks")} value={attributes.type} onChange={set_type} options={PhenixBlocks.dataLists.textElements.types} /></div>}
                     {attributes.type === "headline" ? <div><PhenixSelect key={`tag-${attributes.tagName}`} name="tagName" label={__("HTML Tag", "pds-blocks")} placeholder={__("H2", "pds-blocks")} value={attributes.tagName} onChange={set_value} options={PhenixBlocks.dataLists.textElements.headlines} /></div> : null}
                 </div>
                 <OptionChips items={[
-                    {name: "isLink", value: "boolean", label: __("Link", "pds-blocks"), checked: attributes.style.isLink || false, onChange: set_style},
+                    ...(part ? [] : [{name: "isLink", value: "boolean", label: __("Link", "pds-blocks"), checked: attributes.style.isLink || false, onChange: set_style}]),
                     {name: "hasIcon", value: "boolean", label: __("Icon", "pds-blocks"), checked: attributes.style.hasIcon || false, onChange: set_style},
                 ]} />
                 {/*===> HTML ID <===*/}
                 <div className='pds-field-end'><PhenixInput name="id" label={__("HTML ID", "pds-blocks")} value={attributes.id} onChange={set_value} /></div>
             </PanelBody>
             {/*===> Link Options <===*/}
-            {attributes.style.isLink ? <PanelBody className="pds-ui" title={__("Link", "pds-blocks")} initialOpen={true}>
+            {attributes.style.isLink && !part ? <PanelBody className="pds-ui" title={__("Link", "pds-blocks")} initialOpen={true}>
                 <LinkControlSearchInput key={`url-${uniqueKey}`} name="url" placeholder={__("URL or Page Name", "pds-blocks")} onChange={set_url} value={attributes.style.url || "#"} allowDirectEntry={false} withURLSuggestion={false} withCreateSuggestion={false} renderSuggestions={(props) => SuggestionsUrl(props)} />
                 <OptionChips items={[{name: "inNewTab", value: "boolean", label: __("Open in New Tab", "pds-blocks"), checked: attributes.style.inNewTab || false, onChange: set_style}]} />
             </PanelBody> : null}

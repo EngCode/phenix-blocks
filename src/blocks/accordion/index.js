@@ -1,37 +1,30 @@
 /*
+ * Accordion (owner review, 2026-12-23): a Group-based wrapper of Accordion Items (in Grid Columns in the Grid layout).
  * ===> 01 - Modules
- * ===> 02 - Block Output
+ * ===> 02 - The Part: classes, inner blocks, tools
  * ===> 03 - Register Block
 */
 
 //===> Modules <===//
-import Edit from './edit';
 import metadata from './block.json';
-import {styleAttributes, wrapperClasses} from './design';
+import deprecated from './deprecated';
+import GroupEdit from '../group/edit';
+import {groupSave} from '../group/save';
+import {AccordionTools, accordionTemplate} from './parts';
 import {registerBlockType} from '@wordpress/blocks';
-import {convertAccordion} from '../group/components';
-import {InnerBlocks, useBlockProps} from '@wordpress/block-editor';
 
-
-//===> Block Output: .px-accordion, which the Phenix front-end script runs (collapse()) <===//
-const save = ({attributes}) => {
-    const renderProps = window.PhenixBlocks.OptionsRenderer({attributes: styleAttributes(attributes), blockProps: useBlockProps.save(), isSave: true});
-    const blockProps = renderProps.blockProps;
-
-    //===> Wrapper Classes: hover opens the items (px-accordion-hover); Grid Layout makes it a row <===//
-    blockProps.className += ` px-accordion ${wrapperClasses(attributes.setting)} ${renderProps.container.className}`;
-    blockProps.className = blockProps.className.replace(/\s+/g, ' ').trim();
-
-    return (<div {...blockProps}>
-        <InnerBlocks.Content />
-    </div>);
+//===> The Part: .px-accordion (px-accordion-hover opens the items on hover); the Grid layout makes it a row <===//
+const part = {
+    own: ['layout', 'hover'],
+    classes: (attributes) => `px-accordion${attributes.hover ? ' px-accordion-hover' : ''}`,
+    containerClasses: (attributes) => attributes.layout === 'grid' ? 'row' : '',
+    inner: {allowedBlocks: ['phenix/accordion-item', 'phenix/column'], template: accordionTemplate(), templateLock: false},
 };
 
 //===> Register Block <===//
 registerBlockType(metadata, {
     icon : <svg viewBox="0 0 24 24" fill="none" stroke="#000" strokeWidth="1.5"><rect x="3" y="3" width="18" height="5" rx="1"/><rect x="3" y="10" width="18" height="11" rx="1"/><path d="M16 5.5h2M6 13.5h8M6 16.5h10"/></svg>,
-    edit : Edit,
-    save,
-    //===> Convert to Group Blocks: the Accordion variation of Group (owner review, 2026-12-20) <===//
-    transforms: {to: [{type: 'block', blocks: ['phenix/group'], transform: (attributes, innerBlocks) => convertAccordion(attributes, innerBlocks)}]},
+    edit : (props) => <GroupEdit {...props} part={{...part, helper: <AccordionTools {...props} />}} />,
+    save : groupSave(part),
+    deprecated,
 });

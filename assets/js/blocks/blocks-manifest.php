@@ -4,23 +4,23 @@ return array(
 	'accordion' => array(
 		'apiVersion' => 3,
 		'name' => 'phenix/accordion',
-		'version' => '1.0.0',
+		'version' => '2.0.0',
 		'title' => 'Accordion',
 		'category' => 'phenix-blocks',
-		'description' => 'Replaced by the Accordion variation of Group. Kept for blocks saved before; convert them to Group blocks from the toolbar.',
+		'description' => 'Questions and answers, one item open at a time: Accordion Items, each with a Trigger and a Content, all with the Group and Text options.',
 		'keywords' => array(
 			'faq',
 			'collapse',
 			'toggle',
 			'questions'
 		),
-		'providesContext' => array(
-			'phenix/accordion' => 'setting'
-		),
 		'supports' => array(
-			'inserter' => false,
 			'html' => false,
 			'renaming' => true,
+			'align' => array(
+				'full'
+			),
+			'alignWide' => true,
 			'__experimentalMetadata' => true,
 			'interactivity' => array(
 				'clientNavigation' => true
@@ -30,13 +30,29 @@ return array(
 			'htmlAttributes' => array(
 				'type' => 'array'
 			),
+			'visibility' => array(
+				'type' => 'string',
+				'default' => ''
+			),
 			'metadata' => array(
 				'type' => 'object',
 				'default' => array(
 					
 				)
 			),
-			'setting' => array(
+			'id' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'tagName' => array(
+				'type' => 'string',
+				'default' => 'div'
+			),
+			'isFlexbox' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'flexbox' => array(
 				'type' => 'object',
 				'default' => array(
 					
@@ -59,6 +75,14 @@ return array(
 				'default' => array(
 					
 				)
+			),
+			'layout' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'hover' => array(
+				'type' => 'boolean',
+				'default' => false
 			)
 		),
 		'example' => array(
@@ -66,24 +90,123 @@ return array(
 				array(
 					'name' => 'phenix/accordion-item',
 					'attributes' => array(
-						'title' => 'How long does a project take?',
 						'open' => true
 					),
 					'innerBlocks' => array(
 						array(
-							'name' => 'core/paragraph',
+							'name' => 'phenix/accordion-trigger',
 							'attributes' => array(
-								'content' => 'Most projects take four to eight weeks.'
+								'content' => 'How long does a project take?',
+								'open' => true
+							)
+						),
+						array(
+							'name' => 'phenix/accordion-content',
+							'attributes' => array(
+								'open' => true
+							),
+							'innerBlocks' => array(
+								array(
+									'name' => 'phenix/text',
+									'attributes' => array(
+										'content' => 'Most projects take four to eight weeks.'
+									)
+								)
 							)
 						)
 					)
 				),
 				array(
 					'name' => 'phenix/accordion-item',
-					'attributes' => array(
-						'title' => 'Do you offer support?'
+					'innerBlocks' => array(
+						array(
+							'name' => 'phenix/accordion-trigger',
+							'attributes' => array(
+								'content' => 'Do you offer support?'
+							)
+						),
+						array(
+							'name' => 'phenix/accordion-content'
+						)
 					)
 				)
+			)
+		),
+		'textdomain' => 'pds-blocks',
+		'editorScript' => 'file:./index.js'
+	),
+	'accordion-content' => array(
+		'apiVersion' => 3,
+		'name' => 'phenix/accordion-content',
+		'version' => '2.0.0',
+		'title' => 'Accordion Content',
+		'category' => 'phenix-blocks',
+		'description' => 'The content of an Accordion Item, shown when its trigger is clicked: a Group with the full options and any blocks inside.',
+		'parent' => array(
+			'phenix/accordion-item'
+		),
+		'supports' => array(
+			'html' => false,
+			'renaming' => true,
+			'reusable' => false,
+			'__experimentalMetadata' => true,
+			'interactivity' => array(
+				'clientNavigation' => true
+			)
+		),
+		'attributes' => array(
+			'htmlAttributes' => array(
+				'type' => 'array'
+			),
+			'visibility' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'metadata' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'id' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'tagName' => array(
+				'type' => 'string',
+				'default' => 'div'
+			),
+			'isFlexbox' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'flexbox' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'typography' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'style' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'responsive' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'open' => array(
+				'type' => 'boolean',
+				'default' => false
 			)
 		),
 		'textdomain' => 'pds-blocks',
@@ -92,14 +215,11 @@ return array(
 	'accordion-item' => array(
 		'apiVersion' => 3,
 		'name' => 'phenix/accordion-item',
-		'version' => '1.0.0',
+		'version' => '2.0.0',
 		'title' => 'Accordion Item',
 		'category' => 'phenix-blocks',
-		'description' => 'One item of an Accordion: a title that opens its content.',
-		'parent' => array(
-			'phenix/accordion'
-		),
-		'usesContext' => array(
+		'description' => 'One item of an Accordion: a Group holding its Trigger and its Content.',
+		'ancestor' => array(
 			'phenix/accordion'
 		),
 		'supports' => array(
@@ -112,26 +232,143 @@ return array(
 			)
 		),
 		'attributes' => array(
+			'htmlAttributes' => array(
+				'type' => 'array'
+			),
+			'visibility' => array(
+				'type' => 'string',
+				'default' => ''
+			),
 			'metadata' => array(
 				'type' => 'object',
 				'default' => array(
 					
 				)
 			),
-			'title' => array(
+			'id' => array(
 				'type' => 'string',
 				'default' => ''
 			),
-			'open' => array(
+			'tagName' => array(
+				'type' => 'string',
+				'default' => 'div'
+			),
+			'isFlexbox' => array(
 				'type' => 'boolean',
 				'default' => false
 			),
-			'design' => array(
+			'flexbox' => array(
 				'type' => 'object',
 				'default' => array(
 					
 				)
+			),
+			'typography' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'style' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'responsive' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'open' => array(
+				'type' => 'boolean',
+				'default' => false
 			)
+		),
+		'textdomain' => 'pds-blocks',
+		'editorScript' => 'file:./index.js'
+	),
+	'accordion-trigger' => array(
+		'apiVersion' => 3,
+		'name' => 'phenix/accordion-trigger',
+		'version' => '2.0.0',
+		'title' => 'Accordion Trigger',
+		'category' => 'phenix-blocks',
+		'description' => 'The title of an Accordion Item that opens its content: a Text with the full text options and an icon.',
+		'parent' => array(
+			'phenix/accordion-item'
+		),
+		'supports' => array(
+			'html' => false,
+			'renaming' => true,
+			'reusable' => false,
+			'__experimentalMetadata' => true,
+			'interactivity' => array(
+				'clientNavigation' => true
+			)
+		),
+		'attributes' => array(
+			'htmlAttributes' => array(
+				'type' => 'array'
+			),
+			'metadata' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'id' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'type' => array(
+				'type' => 'string',
+				'default' => 'headline'
+			),
+			'tagName' => array(
+				'type' => 'string',
+				'default' => 'h3'
+			),
+			'content' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'setting' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'typography' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'style' => array(
+				'type' => 'object',
+				'default' => array(
+					'hasIcon' => true,
+					'icon' => 'fas fa-plus'
+				)
+			),
+			'responsive' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'open' => array(
+				'type' => 'boolean',
+				'default' => false
+			)
+		),
+		'usesContext' => array(
+			'postId',
+			'postType',
+			'phenix/userId',
+			'phenix/termId'
 		),
 		'textdomain' => 'pds-blocks',
 		'editorScript' => 'file:./index.js'

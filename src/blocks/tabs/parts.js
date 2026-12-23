@@ -33,17 +33,19 @@ export const tabsTemplate = () => [
     ['phenix/tabs-panels', {}, [tabPanel(), tabPanel()]],
 ];
 
-/*====> Copy Style to All: the styling of this block to the others of its kind in the same wrapper, in one undo step <====*/
+/*====> Copy Style to All: the styling of this block to the others of its kind in the same wrapper (or, with within, under the nearest block of that name), in one undo step <====*/
 export const BUTTON_STYLE = ['type', 'size', 'outline', 'icon', 'iconEnd', 'iconLabel', 'style', 'typography', 'responsive', 'states'];
 export const GROUP_STYLE = ['tagName', 'isFlexbox', 'flexbox', 'style', 'typography', 'responsive'];
 const pick = (attributes, keys) => Object.fromEntries(keys.filter(key => attributes[key] !== undefined).map(key => [key, JSON.parse(JSON.stringify(attributes[key]))]));
 
-export function CopyStyleButton({clientId, keys, label}) {
+export function CopyStyleButton({clientId, keys, label, within}) {
     const {updateBlockAttributes} = useDispatch('core/block-editor');
     const copy = () => {
         const store = wp.data.select('core/block-editor'),
               block = store.getBlock(clientId),
-              siblings = store.getBlocks(store.getBlockRootClientId(clientId)).filter(item => item.name === block.name && item.clientId !== clientId).map(item => item.clientId);
+              scope = within ? store.getBlockParentsByBlockName(clientId, within, true)[0] : store.getBlockRootClientId(clientId),
+              others = within ? store.getClientIdsOfDescendants([scope]).map(id => store.getBlock(id)) : store.getBlocks(scope),
+              siblings = others.filter(item => item && item.name === block.name && item.clientId !== clientId).map(item => item.clientId);
         if (siblings.length) updateBlockAttributes(siblings, pick(block.attributes, keys));
     };
     return (<ToolbarGroup>
@@ -278,5 +280,5 @@ export const migrateFixedTabs = (attributes, innerBlocks) => {
     const navigation = createBlock('phenix/tabs-navigation', {isFlexbox: true, flexbox, style: {support: ['enable-margin'], mb: 20}, ...(side ? {size: '12', responsive: {'size-md': '3'}} : {})}, buttons);
     const panels = createBlock('phenix/tabs-panels', side ? {size: '12', responsive: {'size-md': '9'}} : {}, innerBlocks);
     const defaults = Object.fromEntries(Object.entries(wp.blocks.getBlockType('phenix/tabs')?.attributes || {}).filter(([key, value]) => 'default' in value).map(([key, value]) => [key, JSON.parse(JSON.stringify(value.default))]));
-    return [{...defaults, metadata: attributes.metadata || {}, htmlAttributes: htmlAttributes.length ? htmlAttributes : undefined, layout: side ? 'side' : '', style: attributes.style || {}, typography: attributes.typography || {}, responsive: attributes.responsive || {}}, [navigation, panels]];
+    return [{...defaults, metadata: attributes.metadata && !Array.isArray(attributes.metadata) ? attributes.metadata : {}, htmlAttributes: htmlAttributes.length ? htmlAttributes : undefined, layout: side ? 'side' : '', style: attributes.style || {}, typography: attributes.typography || {}, responsive: attributes.responsive || {}}, [navigation, panels]];
 };

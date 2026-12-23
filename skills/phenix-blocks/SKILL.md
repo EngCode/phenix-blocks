@@ -162,7 +162,7 @@ All of these use the Phenix front-end script. Keep using it; don't add another l
 |---|---|
 | Popup | `phenix/popup` with an `id`; a Button with `data_modal` set to that id opens it; a Button with the class `modal-close` inside closes it. `examples/11-popup-form.json` |
 | Mobile menu | `phenix/navigation` with `menu_id` (a menu location) and `responsive: true`, and a Button with `data_id` set to the same `menu_id`. `examples/06-header.json` |
-| Accordion | a `phenix/group` with `className: "px-accordion"` holding Groups `accordion-item`, each a `phenix/text` trigger (`className` with `accordion-btn`, `style.hasIcon` and `style.icon: "fas fa-plus"`) and a Group `accordion-content` (`hidden` on closed items; `px-collapse-active` on the trigger and content of an open one). See `examples/10-faq-accordion.json`. The `phenix/accordion` block is replaced: don't use it |
+| Accordion | `phenix/accordion` (`hover: true` opens on hover; `layout: "grid"` with each item in a `phenix/column`) holding `phenix/accordion-item` blocks (Group styling; `open: true` on the one open on load), each with one `phenix/accordion-trigger` (`content`, `tagName`, Text styling; `style.hasIcon` and `style.icon: "fas fa-plus"`) and one `phenix/accordion-content` (Group styling, any blocks). Give the trigger and the content the same `open` as their item. See `examples/10-faq-accordion.json` |
 | Slider | a Row with `flexbox.slider: true`. `examples/09-testimonials-slider.json` |
 | Counter | `typography.animated-num: "px-counter"` on a Text whose content is a number; a suffix such as `+` or `%` is kept. `examples/08-stats-counters.json` |
 | Lightbox | a Button with `isLink`, `isLightBox: true`, `lightbox_type` (`image`, `video`, `embed`) and `url` |

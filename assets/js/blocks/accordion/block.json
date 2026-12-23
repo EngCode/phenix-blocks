@@ -1,23 +1,23 @@
 {
   "apiVersion": 3,
   "name": "phenix/accordion",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "title": "Accordion",
   "category": "phenix-blocks",
-  "description": "Replaced by the Accordion variation of Group. Kept for blocks saved before; convert them to Group blocks from the toolbar.",
+  "description": "Questions and answers, one item open at a time: Accordion Items, each with a Trigger and a Content, all with the Group and Text options.",
   "keywords": [
     "faq",
     "collapse",
     "toggle",
     "questions"
   ],
-  "providesContext": {
-    "phenix/accordion": "setting"
-  },
   "supports": {
-    "inserter": false,
     "html": false,
     "renaming": true,
+    "align": [
+      "full"
+    ],
+    "alignWide": true,
     "__experimentalMetadata": true,
     "interactivity": {
       "clientNavigation": true
@@ -27,11 +27,27 @@
     "htmlAttributes": {
       "type": "array"
     },
+    "visibility": {
+      "type": "string",
+      "default": ""
+    },
     "metadata": {
       "type": "object",
       "default": {}
     },
-    "setting": {
+    "id": {
+      "type": "string",
+      "default": ""
+    },
+    "tagName": {
+      "type": "string",
+      "default": "div"
+    },
+    "isFlexbox": {
+      "type": "boolean",
+      "default": false
+    },
+    "flexbox": {
       "type": "object",
       "default": {}
     },
@@ -46,6 +62,14 @@
     "responsive": {
       "type": "object",
       "default": {}
+    },
+    "layout": {
+      "type": "string",
+      "default": ""
+    },
+    "hover": {
+      "type": "boolean",
+      "default": false
     }
   },
   "example": {
@@ -53,23 +77,45 @@
       {
         "name": "phenix/accordion-item",
         "attributes": {
-          "title": "How long does a project take?",
           "open": true
         },
         "innerBlocks": [
           {
-            "name": "core/paragraph",
+            "name": "phenix/accordion-trigger",
             "attributes": {
-              "content": "Most projects take four to eight weeks."
+              "content": "How long does a project take?",
+              "open": true
             }
+          },
+          {
+            "name": "phenix/accordion-content",
+            "attributes": {
+              "open": true
+            },
+            "innerBlocks": [
+              {
+                "name": "phenix/text",
+                "attributes": {
+                  "content": "Most projects take four to eight weeks."
+                }
+              }
+            ]
           }
         ]
       },
       {
         "name": "phenix/accordion-item",
-        "attributes": {
-          "title": "Do you offer support?"
-        }
+        "innerBlocks": [
+          {
+            "name": "phenix/accordion-trigger",
+            "attributes": {
+              "content": "Do you offer support?"
+            }
+          },
+          {
+            "name": "phenix/accordion-content"
+          }
+        ]
       }
     ]
   },

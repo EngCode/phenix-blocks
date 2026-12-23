@@ -15,6 +15,7 @@ export const groupSave = (part) => ({ attributes }, legacy = {}) => {
     blockProps.className += ` ${renderProps.container.className}`;
     if (part?.classes) blockProps.className += ` ${part.classes(attributes)}`;
     if (part?.containerClasses) blockProps.className += ` ${part.containerClasses(attributes)}`;
+    if (part?.props) Object.assign(blockProps, part.props(attributes));
     if (part) blockProps.className = blockProps.className.replace(/\s+/g, ' ').trim();
 
     //===> Add Links/Lightbox URL <===//

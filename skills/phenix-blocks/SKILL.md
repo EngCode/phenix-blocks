@@ -168,7 +168,7 @@ All of these use the Phenix front-end script. Keep using it; don't add another l
 | Lightbox | a Button with `isLink`, `isLightBox: true`, `lightbox_type` (`image`, `video`, `embed`) and `url` |
 | Tabs | `phenix/tabs` (`layout: "side"` for vertical tabs; optional `htmlAttributes` `data-active`, `data-hash`) holding `phenix/tabs-navigation` (`isFlexbox: true`) of `phenix/tab-button` blocks (`label`, `url: "#panel-id"`, Button styling, `states.hover` / `states.active` colors) and `phenix/tabs-panels` of `phenix/tab-panel` blocks (`id: "panel-id"`, `isActive: true` on the first). The editor fixes ids and links, but write them matching |
 | Progress | `phenix/progress` with `setting.type` (`bar`, `circle`, `radial`) and `setting.value` |
-| Countdown | a `phenix/group` with `className: "px-timer"`, `isFlexbox: true` and `htmlAttributes` `data-type` (`countdown` or `stopwatch`), `data-date` (`YYYY-MM-DD`), `data-time`, `data-message`, holding a Group per unit, each with a `phenix/text` number (`content: "00"`, `className` `days`, `hours`, `minutes` or `seconds`) and a label Text. The `phenix/timer` block is replaced: don't use it |
+| Countdown | `phenix/timer` (`type`: `countdown` or `stopwatch`, `date` `YYYY-MM-DD`, `time`, `message`) holding `phenix/timer-unit` blocks (Group styling), each with a `phenix/timer-number` (`unit`: `days`, `hours`, `minutes` or `seconds`; Text styling) and a `phenix/timer-label` (`content`, Text styling). A stopwatch has only the units of its time format |
 
 ## 8. Mistakes to avoid
 

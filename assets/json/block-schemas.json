@@ -1419,6 +1419,23 @@
       }
     },
     "phenix/timer": {
+      "flexbox": {
+        "$ref": "#/definitions/flexbox"
+      },
+      "metadata": {
+        "type": "object"
+      },
+      "responsive": {
+        "$ref": "#/definitions/responsive"
+      },
+      "style": {
+        "$ref": "#/definitions/style"
+      },
+      "typography": {
+        "$ref": "#/definitions/typography"
+      }
+    },
+    "phenix/timer-label": {
       "metadata": {
         "type": "object"
       },
@@ -1427,6 +1444,40 @@
       },
       "setting": {
         "$ref": "#/definitions/setting"
+      },
+      "style": {
+        "$ref": "#/definitions/style"
+      },
+      "typography": {
+        "$ref": "#/definitions/typography"
+      }
+    },
+    "phenix/timer-number": {
+      "metadata": {
+        "type": "object"
+      },
+      "responsive": {
+        "$ref": "#/definitions/responsive"
+      },
+      "setting": {
+        "$ref": "#/definitions/setting"
+      },
+      "style": {
+        "$ref": "#/definitions/style"
+      },
+      "typography": {
+        "$ref": "#/definitions/typography"
+      }
+    },
+    "phenix/timer-unit": {
+      "flexbox": {
+        "$ref": "#/definitions/flexbox"
+      },
+      "metadata": {
+        "type": "object"
+      },
+      "responsive": {
+        "$ref": "#/definitions/responsive"
       },
       "style": {
         "$ref": "#/definitions/style"

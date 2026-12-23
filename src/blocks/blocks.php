@@ -261,6 +261,9 @@ if (!function_exists('pds_blocks_list')) :
             'accordion-content' => null,
             'progress'       => null,
             'timer'          => null,
+            'timer-unit'     => null,
+            'timer-number'   => null,
+            'timer-label'    => null,
         );
     }
 endif;

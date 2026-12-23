@@ -123,7 +123,7 @@ export function ItemTools({attributes, setAttributes, clientId}) {
 const GROUP_KEYS = ['htmlAttributes', 'visibility', 'metadata', 'id', 'tagName', 'isFlexbox', 'flexbox', 'typography', 'style', 'responsive'];
 const TEXT_KEYS = ['htmlAttributes', 'metadata', 'id', 'tagName', 'content', 'setting', 'typography', 'style', 'responsive'];
 const objectOf = (value) => value && typeof value === 'object' && !Array.isArray(value) ? value : {};
-const pick = (attributes = {}, keys) => Object.fromEntries(keys.filter(key => attributes[key] !== undefined).map(key => [key, JSON.parse(JSON.stringify(attributes[key]))]));
+const pick = (attributes = {}, keys) => Object.fromEntries(keys.filter(key => attributes[key] !== undefined).map(key => [key, key === 'metadata' && Array.isArray(attributes[key]) ? {} : JSON.parse(JSON.stringify(attributes[key]))]));
 const hasClass = (attributes, name) => new RegExp(`(^|\\s)${name}(\\s|$)`).test(attributes?.className || '');
 const stripClasses = (className, names) => `${className || ''}`.split(/\s+/).filter(name => name && !names.includes(name)).join(' ');
 const TRIGGER_CLASSES = ['accordion-btn', 'mouse-pointer', 'display-flex', 'flow-reverse', 'flow-nowrap', 'align-center-y', 'align-between', 'icon-end', 'px-collapse-active'];

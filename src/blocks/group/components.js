@@ -1,26 +1,26 @@
 /*
- * Components built from Phenix blocks as Group variations (owner review, 2026-12-20)
- * ===> 01 - Templates: the content of a new tab panel or accordion item, the Countdown Timer units
- * ===> 02 - Group Variations: Countdown Timer (Tabs and Accordion have their own blocks: ../tabs, ../accordion)
- * ===> 03 - Tabs Helper: on a Tabs Group of 2.0.0-alpha (panel ids, buttons, the panel shown), and Convert to Tabs Blocks
- * ===> 04 - Accordion Helper: Convert to Accordion Blocks
- * ===> 05 - Countdown Timer: the units as Groups with a number and a label Text, the timer options
+ * Helpers for components built from Group blocks in 2.0.0-alpha (Tabs, Accordion, Countdown Timer variations, no longer in the inserter):
+ * each converts to its dedicated blocks (../tabs, ../accordion, ../timer). Also the content of a new tab panel or accordion item.
+ * ===> 01 - Templates
+ * ===> 02 - Tabs Helper: panel ids, buttons, the panel shown, and Convert to Tabs Blocks
+ * ===> 03 - Accordion Helper: Convert to Accordion Blocks
+ * ===> 04 - Countdown Timer Helper: Convert to Countdown Timer Blocks
 */
 
 //====> WP Modules <====//
 import {__, sprintf} from '@wordpress/i18n';
 import {useEffect, useRef, useState} from '@wordpress/element';
-import {cloneBlock, createBlock, registerBlockVariation} from '@wordpress/blocks';
+import {cloneBlock, createBlock} from '@wordpress/blocks';
 import {useDispatch, useSelect} from '@wordpress/data';
 import {PanelBody, ToolbarGroup, ToolbarButton} from '@wordpress/components';
 import {BlockControls, InspectorControls} from '@wordpress/block-editor';
 
 //====> Phenix Modules <====//
 import PhenixSelect from '../px-controls/select';
-import PhenixInput from '../px-controls/input';
 import OptionChips from '../px-controls/option-chips';
 import {convertGroupTabs} from '../tabs/parts';
 import {convertGroupAccordion} from '../accordion/parts';
+import {convertGroupTimer} from '../timer/parts';
 
 //====> Class Checks <====//
 export const hasClass = (attributes, name) => new RegExp(`(^|\\s)${name}(\\s|$)`).test(attributes?.className || '');
@@ -40,44 +40,8 @@ export const itemContent = () => [
     ['phenix/text', {content: __("The answer goes here. Replace this text with your own, or add any blocks.", "pds-blocks"), style: {support: ['enable-margin'], mb: 0}}],
 ];
 
-//===> Countdown Timer: a unit is a Group holding the number (a Text with the unit class timer() fills) and its label (a Text) <===//
-export const TIMER_UNITS = () => [
-    {name: 'days',    label: __("Days", "pds-blocks")},
-    {name: 'hours',   label: __("Hours", "pds-blocks")},
-    {name: 'minutes', label: __("Minutes", "pds-blocks")},
-    {name: 'seconds', label: __("Seconds", "pds-blocks")},
-];
-export const timerUnit = (name, label, number = {}, box = true) => ['phenix/group', {
-    className: `timer-unit`, metadata: {name: label}, typography: {align: 'tx-align-center'},
-    style: box ? {support: ['enable-padding', 'enable-margin', 'enable-radius'], pds: 20, pde: 20, pdt: 15, pdb: 15, me: 10, mb: 10, radius: 'radius-md', background: {type: 'color', value: 'bg-alpha-05'}} : {support: ['enable-padding'], pds: 15, pde: 15},
-}, [
-    ['phenix/text', {content: '00', className: name, metadata: {name: __("Number", "pds-blocks")}, typography: {size: 'fs-30', weight: 'weight-bold', ...number}, style: {support: ['enable-margin'], mb: 0}}],
-    ...(label ? [['phenix/text', {content: label, metadata: {name: __("Label", "pds-blocks")}, typography: {size: 'fs-13', color: 'color-gray'}, style: {support: ['enable-margin'], mb: 0}}]] : []),
-]];
-
-//===> A date 30 days from now, for a new countdown <===//
-const nextMonth = () => new Date(Date.now() + 30 * 86400000).toISOString().slice(0, 10);
-export const timerTemplate = () => TIMER_UNITS().map(unit => timerUnit(unit.name, unit.label));
-
 //===> Block Arrays to Blocks <===//
 export const toBlocks = (template) => template.map(([name, attributes, inner]) => createBlock(name, attributes, inner ? toBlocks(inner) : []));
-
-/*====> Group Variations <====*/
-const variationIcon = (path) => <svg viewBox="0 0 24 24"><path d={path} /></svg>;
-//===> Called by ./index.js after the Group is registered <===//
-export const registerComponentVariations = () => {
-    //===> Tabs and Vertical Tabs: replaced by the Tabs block (../tabs, 2026-12-21); a Group px-tabs converts to it from its toolbar <===//
-    //===> Accordion: replaced by the Accordion blocks (../accordion, 2026-12-23); a Group px-accordion converts to them from its toolbar <===//
-    registerBlockVariation('phenix/group', {
-        name: 'phenix-timer', title: __("Countdown Timer", "pds-blocks"),
-        description: __("Counts down to a date and time, or up as a stopwatch, built from Group and Text blocks.", "pds-blocks"),
-        keywords: ['timer', 'countdown', 'stopwatch', 'clock'], scope: ['inserter'],
-        icon: variationIcon('M12 4a8 8 0 100 16 8 8 0 000-16zm0 2a6 6 0 110 12 6 6 0 010-12zm-1 2v5l4 2 .8-1.5-2.8-1.4V8z'),
-        attributes: {className: 'px-timer', isFlexbox: true, flexbox: {align: 'align-center-x'}, metadata: {name: __("Countdown Timer", "pds-blocks")}, htmlAttributes: [{name: 'data-type', value: 'countdown'}, {name: 'data-date', value: nextMonth()}, {name: 'data-time', value: '00:00'}]},
-        innerBlocks: timerTemplate(),
-        isActive: (attributes) => hasClass(attributes, 'px-timer'),
-    });
-};
 
 //====> Read the Parts: blocks under a wrapper, without entering a nested Tabs or Accordion <====//
 const findParts = (blocks, test, stop, found = [], path = []) => {
@@ -231,50 +195,19 @@ export function AccordionHelper({clientId}) {
     </>);
 }
 
-//===> Shared Styling Attributes of the First Timer Block <===//
-const styling = (attributes) => ({style: attributes.style || {}, typography: attributes.typography || {}, responsive: attributes.responsive || {}, metadata: attributes.metadata || {}});
-
-/*====> Countdown Timer Helper: the options timer() reads, saved as data-* attributes <====*/
-export function TimerHelper({attributes, setAttributes, clientId}) {
-    const type = htmlAttribute(attributes, 'data-type') === 'stopwatch' ? 'stopwatch' : 'countdown',
-          date = htmlAttribute(attributes, 'data-date') || '',
-          time = htmlAttribute(attributes, 'data-time') || '',
-          message = htmlAttribute(attributes, 'data-message') || '';
-    const set_option = (target) => setAttributes({htmlAttributes: withHtmlAttribute(attributes, `data-${target.getAttribute('name')}`, target.value)});
-
-    //===> The Units in the Timer: a number Text with the days, hours, minutes or seconds class <===//
-    const units = useSelect(select => findParts(select('core/block-editor').getBlocks(clientId), block => TIMER_UNITS().some(unit => hasClass(block.attributes, unit.name)), () => false).map(part => TIMER_UNITS().find(unit => hasClass(part.block.attributes, unit.name)).name), [clientId]);
-    const {insertBlock} = useDispatch('core/block-editor');
-    const missing = TIMER_UNITS().filter(unit => !units.includes(unit.name));
-
+/*====> Countdown Timer Helper: a Countdown Timer built from Groups (the variation of 2.0.0-alpha) converts to the Countdown Timer blocks <====*/
+export function TimerHelper({clientId}) {
+    const {replaceBlocks} = useDispatch('core/block-editor');
     return (<>
+        <BlockControls>
+            <ToolbarGroup>
+                <ToolbarButton icon="update" label={__("Convert to Countdown Timer Blocks", "pds-blocks")} onClick={() => replaceBlocks(clientId, convertGroupTimer(wp.data.select('core/block-editor').getBlock(clientId)))} />
+            </ToolbarGroup>
+        </BlockControls>
         <InspectorControls>
             <PanelBody className="pds-ui" title={__("Countdown Timer", "pds-blocks")} initialOpen={true}>
-                <div className='pds-field-pair'>
-                    <div><PhenixSelect key={`type-${type}`} name="type" label={__("Type", "pds-blocks")} value={type} onChange={set_option} options={[{label: __("Countdown", "pds-blocks"), value: "countdown"}, {label: __("Stopwatch", "pds-blocks"), value: "stopwatch"}]} /></div>
-                    {type === 'stopwatch'
-                        ? <div><PhenixInput key={`time-sw-${time}`} name="time" label={__("Stop At (hh:mm:ss)", "pds-blocks")} value={time} onChange={set_option} placeholder="01:30" /></div>
-                        : <div><PhenixInput key={`date-${date}`} type="date" name="date" label={__("Date", "pds-blocks")} value={date} onChange={set_option} /></div>}
-                </div>
-                <div className='pds-field-pair'>
-                    {type !== 'stopwatch' ? <div><PhenixInput key={`time-${time}`} type="time" name="time" label={__("Time", "pds-blocks")} value={time} onChange={set_option} /></div> : null}
-                    <div><PhenixInput key={`message-${message}`} name="message" label={__("Time Up Message", "pds-blocks")} value={message} onChange={set_option} placeholder={__("Time is up.", "pds-blocks")} /></div>
-                </div>
-                {type === 'stopwatch' ? <p className='fs-12 color-gray mb-10'>{__("A stopwatch shows the units of its time: hh:mm:ss hours, minutes and seconds; mm:ss minutes and seconds. Delete the units it does not use.", "pds-blocks")}</p> : null}
-                {missing.length ? <div className='flexbox gpx-5'>{missing.map(unit => <button key={unit.name} type="button" className='btn tiny light radius-sm me-5 mb-5' onClick={() => insertBlock(toBlocks([timerUnit(unit.name, unit.label)])[0], TIMER_UNITS().findIndex(item => item.name === unit.name), clientId, false)}>{`+ ${unit.label}`}</button>)}</div> : null}
+                <p className='fs-12 color-gray mb-10'>{__("This timer is built from Groups. Convert it to the Countdown Timer blocks (toolbar) for the unit, number and label options. It keeps counting until then.", "pds-blocks")}</p>
             </PanelBody>
         </InspectorControls>
     </>);
 }
-
-//===> Countdown Timer of 2.0.0-alpha: setting (type, date, time, message, labels, boxed, size, weight, align) <===//
-export const convertTimer = (attributes) => {
-    const setting = {type: 'countdown', date: '', time: '00:00', message: '', labels: true, boxed: false, size: 'fs-30', weight: 'weight-bold', align: 'align-center-x', ...attributes.setting};
-    const htmlAttributes = [{name: 'data-type', value: setting.type === 'stopwatch' ? 'stopwatch' : 'countdown'}, {name: 'data-time', value: `${setting.time || '00:00'}`}];
-    if (setting.type !== 'stopwatch' && setting.date) htmlAttributes.push({name: 'data-date', value: `${setting.date}`});
-    if (setting.message) htmlAttributes.push({name: 'data-message', value: `${setting.message}`});
-    let units = TIMER_UNITS();
-    if (setting.type === 'stopwatch') units = units.slice(4 - Math.min(Math.max(`${setting.time || ''}`.split(':').length, 1), 3));
-    return createBlock('phenix/group', {...styling(attributes), className: 'px-timer', isFlexbox: true, flexbox: setting.align ? {align: setting.align} : {}, htmlAttributes},
-        toBlocks(units.map(unit => timerUnit(unit.name, setting.labels ? unit.label : '', {size: setting.size, weight: setting.weight}, setting.boxed))));
-};

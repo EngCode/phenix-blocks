@@ -36,7 +36,7 @@ export const tabsTemplate = () => [
 /*====> Copy Style to All: the styling of this block to the others of its kind in the same wrapper (or, with within, under the nearest block of that name), in one undo step <====*/
 export const BUTTON_STYLE = ['type', 'size', 'outline', 'icon', 'iconEnd', 'iconLabel', 'style', 'typography', 'responsive', 'states'];
 export const GROUP_STYLE = ['tagName', 'isFlexbox', 'flexbox', 'style', 'typography', 'responsive'];
-const pick = (attributes, keys) => Object.fromEntries(keys.filter(key => attributes[key] !== undefined).map(key => [key, JSON.parse(JSON.stringify(attributes[key]))]));
+const pick = (attributes, keys) => Object.fromEntries(keys.filter(key => attributes[key] !== undefined).map(key => [key, key === 'metadata' && Array.isArray(attributes[key]) ? {} : JSON.parse(JSON.stringify(attributes[key]))]));
 
 export function CopyStyleButton({clientId, keys, label, within}) {
     const {updateBlockAttributes} = useDispatch('core/block-editor');

@@ -2634,10 +2634,10 @@ return array(
 	'timer' => array(
 		'apiVersion' => 3,
 		'name' => 'phenix/timer',
-		'version' => '1.0.0',
+		'version' => '2.0.0',
 		'title' => 'Countdown Timer',
 		'category' => 'phenix-blocks',
-		'description' => 'Replaced by the Countdown Timer variation of Group. Kept for blocks saved before; convert them to Group blocks from the toolbar.',
+		'description' => 'Counts down to a date and time, or up as a stopwatch: Timer Units, each with a number and a label, all with the Group and Text options.',
 		'keywords' => array(
 			'countdown',
 			'timer',
@@ -2646,9 +2646,176 @@ return array(
 			'offer'
 		),
 		'supports' => array(
-			'inserter' => false,
 			'html' => false,
 			'renaming' => true,
+			'align' => array(
+				'full'
+			),
+			'alignWide' => true,
+			'__experimentalMetadata' => true,
+			'interactivity' => array(
+				'clientNavigation' => true
+			)
+		),
+		'attributes' => array(
+			'htmlAttributes' => array(
+				'type' => 'array'
+			),
+			'visibility' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'metadata' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'id' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'tagName' => array(
+				'type' => 'string',
+				'default' => 'div'
+			),
+			'isFlexbox' => array(
+				'type' => 'boolean',
+				'default' => true
+			),
+			'flexbox' => array(
+				'type' => 'object',
+				'default' => array(
+					'align' => 'align-center-x'
+				)
+			),
+			'typography' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'style' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'responsive' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'type' => array(
+				'type' => 'string',
+				'default' => 'countdown'
+			),
+			'date' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'time' => array(
+				'type' => 'string',
+				'default' => '00:00'
+			),
+			'message' => array(
+				'type' => 'string',
+				'default' => ''
+			)
+		),
+		'example' => array(
+			'attributes' => array(
+				'date' => '2030-01-01'
+			),
+			'innerBlocks' => array(
+				array(
+					'name' => 'phenix/timer-unit',
+					'innerBlocks' => array(
+						array(
+							'name' => 'phenix/timer-number',
+							'attributes' => array(
+								'unit' => 'days'
+							)
+						),
+						array(
+							'name' => 'phenix/timer-label',
+							'attributes' => array(
+								'content' => 'Days'
+							)
+						)
+					)
+				),
+				array(
+					'name' => 'phenix/timer-unit',
+					'innerBlocks' => array(
+						array(
+							'name' => 'phenix/timer-number',
+							'attributes' => array(
+								'unit' => 'hours'
+							)
+						),
+						array(
+							'name' => 'phenix/timer-label',
+							'attributes' => array(
+								'content' => 'Hours'
+							)
+						)
+					)
+				),
+				array(
+					'name' => 'phenix/timer-unit',
+					'innerBlocks' => array(
+						array(
+							'name' => 'phenix/timer-number',
+							'attributes' => array(
+								'unit' => 'minutes'
+							)
+						),
+						array(
+							'name' => 'phenix/timer-label',
+							'attributes' => array(
+								'content' => 'Minutes'
+							)
+						)
+					)
+				),
+				array(
+					'name' => 'phenix/timer-unit',
+					'innerBlocks' => array(
+						array(
+							'name' => 'phenix/timer-number',
+							'attributes' => array(
+								'unit' => 'seconds'
+							)
+						),
+						array(
+							'name' => 'phenix/timer-label',
+							'attributes' => array(
+								'content' => 'Seconds'
+							)
+						)
+					)
+				)
+			)
+		),
+		'textdomain' => 'pds-blocks',
+		'editorScript' => 'file:./index.js'
+	),
+	'timer-label' => array(
+		'apiVersion' => 3,
+		'name' => 'phenix/timer-label',
+		'version' => '2.0.0',
+		'title' => 'Timer Label',
+		'category' => 'phenix-blocks',
+		'description' => 'The label of a Timer Unit (Days, Hours, …): a Text with the full text options.',
+		'ancestor' => array(
+			'phenix/timer'
+		),
+		'supports' => array(
+			'html' => false,
+			'renaming' => true,
+			'reusable' => false,
 			'__experimentalMetadata' => true,
 			'interactivity' => array(
 				'clientNavigation' => true
@@ -2663,6 +2830,22 @@ return array(
 				'default' => array(
 					
 				)
+			),
+			'id' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'type' => array(
+				'type' => 'string',
+				'default' => 'paragraph'
+			),
+			'tagName' => array(
+				'type' => 'string',
+				'default' => 'p'
+			),
+			'content' => array(
+				'type' => 'string',
+				'default' => ''
 			),
 			'setting' => array(
 				'type' => 'object',
@@ -2689,10 +2872,165 @@ return array(
 				)
 			)
 		),
-		'example' => array(
-			'attributes' => array(
-				'setting' => array(
-					'date' => '2027-01-01'
+		'usesContext' => array(
+			'postId',
+			'postType',
+			'phenix/userId',
+			'phenix/termId'
+		),
+		'textdomain' => 'pds-blocks',
+		'editorScript' => 'file:./index.js'
+	),
+	'timer-number' => array(
+		'apiVersion' => 3,
+		'name' => 'phenix/timer-number',
+		'version' => '2.0.0',
+		'title' => 'Timer Number',
+		'category' => 'phenix-blocks',
+		'description' => 'The number of a Timer Unit, filled every second by the timer: a Text with the full text options.',
+		'ancestor' => array(
+			'phenix/timer'
+		),
+		'supports' => array(
+			'html' => false,
+			'renaming' => true,
+			'reusable' => false,
+			'__experimentalMetadata' => true,
+			'interactivity' => array(
+				'clientNavigation' => true
+			)
+		),
+		'attributes' => array(
+			'htmlAttributes' => array(
+				'type' => 'array'
+			),
+			'metadata' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'id' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'type' => array(
+				'type' => 'string',
+				'default' => 'paragraph'
+			),
+			'tagName' => array(
+				'type' => 'string',
+				'default' => 'p'
+			),
+			'content' => array(
+				'type' => 'string',
+				'default' => '00'
+			),
+			'setting' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'typography' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'style' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'responsive' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'unit' => array(
+				'type' => 'string',
+				'default' => 'seconds'
+			)
+		),
+		'usesContext' => array(
+			'postId',
+			'postType',
+			'phenix/userId',
+			'phenix/termId'
+		),
+		'textdomain' => 'pds-blocks',
+		'editorScript' => 'file:./index.js'
+	),
+	'timer-unit' => array(
+		'apiVersion' => 3,
+		'name' => 'phenix/timer-unit',
+		'version' => '2.0.0',
+		'title' => 'Timer Unit',
+		'category' => 'phenix-blocks',
+		'description' => 'One unit of a Countdown Timer (days, hours, minutes or seconds): a Group holding its number and its label.',
+		'ancestor' => array(
+			'phenix/timer'
+		),
+		'supports' => array(
+			'html' => false,
+			'renaming' => true,
+			'reusable' => false,
+			'__experimentalMetadata' => true,
+			'interactivity' => array(
+				'clientNavigation' => true
+			)
+		),
+		'attributes' => array(
+			'htmlAttributes' => array(
+				'type' => 'array'
+			),
+			'visibility' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'metadata' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'id' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'tagName' => array(
+				'type' => 'string',
+				'default' => 'div'
+			),
+			'isFlexbox' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'flexbox' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'typography' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'style' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'responsive' => array(
+				'type' => 'object',
+				'default' => array(
+					
 				)
 			)
 		),

@@ -61,6 +61,8 @@ A language switcher for the header, the footer or a menu area. It links to **the
   - [Language List](./language-list): the list, a Group.
     - [Language Link](./language-link): one link, repeated for every language.
 
+![The Languages block with sample languages](/images/new-blocks/languages.webp)
+
 ## Editor options
 
 - **Layout:** **Dropdown** (a button that opens the list) or **List of links**. Changing it adds or removes the button and restyles the list. Deleting the button gives the list layout.

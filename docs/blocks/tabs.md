@@ -60,6 +60,8 @@ Panels shown one at a time from a row (or a column) of buttons. Every part is it
   - [Tabs Panels](./tabs-panels): the wrapper of the panels (Group options, a column size).
     - [Tab Panel](./tab-panel): one panel (Group options), with any blocks inside.
 
+![The Tabs block in the editor, with its toolbar and sidebar options](/images/new-blocks/tabs.webp)
+
 ## Editor options
 
 - **Sidebar → Tabs:** **Layout** (Stacked, or **Side (Vertical Tabs)**: the wrapper becomes a row, the navigation a column of 12, 3 from tablets up, with its buttons stacked, and the panels a column of 12, then 9; change the sizes on the Navigation and Panels), **Shown First** (`data-active`) and **Hash URL** (`data-hash`, writes the panel's `#id` to the address).

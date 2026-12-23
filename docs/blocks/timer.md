@@ -64,6 +64,8 @@ A countdown to a date and time, or a stopwatch. Every part is its own block with
     - [Timer Label](./timer-label): its label (Text options).
 - Any other block can sit between the units or inside one: a `:` separator Text, an icon, a heading.
 
+![The Countdown Timer block and its options](/images/new-blocks/timer.webp)
+
 ## Editor options
 
 - **Sidebar → Countdown Timer:** **Type** (Countdown or Stopwatch), **Date** and **Time** (countdown; a new timer counts to a month from now) or **Stop At** (stopwatch, `hh:mm:ss`, `mm:ss` or `ss`), and **Time Up Message**. A stopwatch shows only the units of its time format: delete the others.

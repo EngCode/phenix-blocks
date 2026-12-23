@@ -440,3 +440,18 @@ $pds-card-items: '> .wp-block-phenix-card > * > :not(style, svg)';
 	> :not(.block-editor-block-list__block) > .pds-canvas-label:not(.block-editor-block-list__block)::after {opacity: 0.7;}
 	> .pds-canvas-label, > :not(.block-editor-block-list__block) > .pds-canvas-label {outline-color: color-mix(in srgb, var(--primary-color) 60%, transparent);}
 }
+
+/*==== Post Content Width ====*/
+//===> Themes with add_theme_support('disable-layout-styles') turn off the editor's own centering too: the title, the block inserter and
+//===> the blocks of other plugins and core get the theme.json sizes back. Phenix blocks keep their front-end width. <===//
+//===> Only where the editor shows the title above the content (not templates), and weaker than core's own rule where core prints one. <===//
+.editor-visual-editor__post-title-wrapper > :where(:not(.alignleft):not(.alignright):not(.alignfull)),
+:where(.editor-visual-editor__post-title-wrapper) ~ .is-root-container > :where(:not([data-type^="phenix/"]):not([data-type="core/block"]):not(.alignleft):not(.alignright):not(.alignfull)) {
+	max-width: var(--wp--style--global--content-size, 840px);
+	margin-left: auto !important;
+	margin-right: auto !important;
+}
+
+:where(.editor-visual-editor__post-title-wrapper) ~ .is-root-container > :where(.alignwide:not([data-type^="phenix/"])) {
+	max-width: var(--wp--style--global--wide-size, 1100px);
+}

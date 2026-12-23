@@ -7,7 +7,7 @@
 <!-- Grid Layout -->
 <div class="row" id="menu_locations_form">
     <!-- Column -->
-    <div class="col-12 col-lg-5 me-lg-20 collection-form" data-type="menu_locations">
+    <div class="col-12 col-lg-5 me-lg-20 collection-form" data-type="pds_menu_locations">
         <!-- Area Title -->
         <h3 class="fs-16 mb-0 weight-medium"><?php echo esc_html__('Add New Location', "pds-blocks"); ?></h3>
         <p class="mb-20 fs-14"><?php echo esc_html__('you can add new menu locations from below form.', "pds-blocks"); ?></p>
@@ -33,7 +33,7 @@
             </div>
         </div>
         <!-- Locations List -->
-        <?php pds_data_panel_list('menu_locations', __('No menu locations yet.', 'pds-blocks')); ?>
+        <?php pds_data_panel_list('pds_menu_locations', __('No menu locations yet.', 'pds-blocks')); ?>
     </div>
 </div>
 <!-- // Grid Layout -->

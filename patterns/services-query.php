@@ -32,7 +32,7 @@ echo pds_blocks_pattern_markup(<<<'PDS_PATTERN'
 <!-- wp:phenix/column -->
 <div class="wp-block-phenix-column col-auto "><!-- wp:phenix/group {"style":{"support":["enable-radius","enable-padding"],"background":{"type":"color","value":"bg-white"},"radius":"radius-lg","box-shadow":"bx-shadow-dp-1","height_size":"h-100","pdt":20,"pdb":20,"pds":20,"pde":20}} -->
 <div class="wp-block-phenix-group bg-white radius-lg bx-shadow-dp-1 h-100 pdt-20 pdb-20 pds-20 pde-20 "><!-- wp:phenix/media-element {"metadata":{"bindings":{"src":{"source":"phenix/data","args":{"key":"image"}},"alt":{"source":"phenix/data","args":{"key":"image_alt"}}}},"setting":{"size":"16x9"},"style":{"support":["enable-radius","enable-margin"],"radius":"radius-md","mb":20}} -->
-<div class="wp-block-phenix-media-element ratio-16x9 ratio-16x9 radius-md mb-20  px-media" style="background-image:https://placehold.co/1024x768.webp" data-type="image" data-src="https://placehold.co/1024x768.webp"><img src="https://placehold.co/1024x768.webp" class="px-media-img" alt=""/></div>
+<div class="wp-block-phenix-media-element ratio-16x9 ratio-16x9 radius-md mb-20  px-media" data-type="image"><img class="px-media-img" alt=""/></div>
 <!-- /wp:phenix/media-element -->
 
 <!-- wp:phenix/text {"metadata":{"bindings":{"content":{"source":"phenix/data","args":{"key":"title"}}}},"type":"headline","tagName":"h3","content":"Post title","typography":{"size":"fs-18","weight":"weight-bold","lineheight":"lineheight-130"},"style":{"support":["enable-margin"],"mb":10}} -->

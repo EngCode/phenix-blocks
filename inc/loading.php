@@ -2,7 +2,7 @@
     /**
      * Page loader overlay (printed on wp_body_open by pds_loader_template()).
      * CSS-first: the overlay fades out by itself after a short time even if no script runs,
-     * and a tiny inline script removes it as soon as the DOM is ready.
+     * and a tiny script in the head (pds_loader_failsafe()) removes it as soon as the DOM is ready.
      * @since Phenix Blocks 2.0.0
     */
     if (!defined('ABSPATH')) : die('You are not allowed to call this page directly.'); endif;

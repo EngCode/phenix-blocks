@@ -91,21 +91,21 @@
      * @since Phenix Blocks 1.0
      * @return array
     */
-    function get_pds_options_list() {
+    function pds_get_options_list() {
         //===> .... <===//
         $pds_options = array(
             //===> Data Collection <===//
             array('pds_types', 'pds-data-collection', true),
             array('pds_metabox', 'pds-data-collection', true),
             array('pds_taxonomies', 'pds-data-collection', true),
-            array('menu_locations', 'pds-data-collection', true),
+            array('pds_menu_locations', 'pds-data-collection', true),
             //===> Old Data Manager patterns: no screen since PB-315; kept so imports of older data are copied to editor patterns <===//
-            array('block_patterns', 'pds-data-collection', true),
-            array('users_roles', 'pds-data-collection', true),
-            array('theme_parts', 'pds-data-collection', true),
-            array('countries_list', 'pds-data-collection', true),
-            array('theme_templates', 'pds-data-collection', true),
-            array('templates_meta', 'pds-data-collection', true),
+            array('pds_block_patterns', 'pds-data-collection', true),
+            array('pds_users_roles', 'pds-data-collection', true),
+            array('pds_theme_parts', 'pds-data-collection', true),
+            array('pds_countries_list', 'pds-data-collection', true),
+            array('pds_theme_templates', 'pds-data-collection', true),
+            array('pds_templates_meta', 'pds-data-collection', true),
             array('pds_parts_meta', 'pds-data-collection', true),
             array('pds_custom_pallete', 'pds-data-collection', true),
     
@@ -113,7 +113,7 @@
             array('pds_gfonts', 'pds-admin', true),
             array('pds_template_parts', 'pds-general', true),
             array('pds_fonts', 'pds-admin', true),
-            array('pds_custom_fonts', 'pds-admin', true, array('type' => 'array', 'sanitize_callback' => 'pds_sanitize_custom_fonts', 'default' => array())),
+            array('pds_custom_fonts', 'pds-admin', true, array('type' => 'array', 'default' => array())),
             array('pds_icon_font', 'pds-admin', true),
             array('pds_icon_font_key', 'pds-admin', true),
             array('pds_gfonts_api_key', 'pds-admin', true),
@@ -124,13 +124,13 @@
             array('pds_loading_enable', 'pds-admin', true),
     
             //===> Optimization (Optimization page, its own form: a save on one page leaves the other page's options alone) <===//
-            array('head_cleaner', 'pds-optimization', true),
-            array('wpc7_cleaner', 'pds-optimization', true),
-            array('newsletter_css', 'pds-optimization', true),
-            array('jquery_remove', 'pds-optimization', true),
-            array('blocks_optimizer', 'pds-optimization', true),
+            array('pds_head_cleaner', 'pds-optimization', true),
+            array('pds_wpc7_cleaner', 'pds-optimization', true),
+            array('pds_newsletter_css', 'pds-optimization', true),
+            array('pds_jquery_remove', 'pds-optimization', true),
+            array('pds_blocks_optimizer', 'pds-optimization', true),
             array('pds_remove_layout_support', 'pds-optimization', true),
-            array('excerpt_length', 'pds-optimization', true),
+            array('pds_excerpt_length', 'pds-optimization', true),
             array('pds_woo_css', 'pds-optimization', true),
             array('pds_woo_js', 'pds-optimization', true),
             array('pds_woo_status', 'pds-optimization', true),
@@ -154,22 +154,25 @@
      * @since Phenix Blocks 1.0
      * @return void
     */
-    function create_pds_options() {
+    function pds_create_options() {
         //===> The settings are only needed to save the forms; the /options endpoint and get_option() don't use them <===//
         global $pagenow;
         if ($pagenow !== 'options.php') return;
 
         //===> Grape Options List <===//
-        $pds_options_list = get_pds_options_list();
+        $pds_options_list = pds_get_options_list();
 
         //===> Register Options <===//
         foreach ($pds_options_list as $option) {
-            //===> Register the Option <===//
-            register_setting($option[1], $option[0], $option[3] ?? array());
+            //===> Register the Option: every value is cleaned before it is saved (inc/pds-options.php) <===//
+            $option_name = $option[0];
+            register_setting($option[1], $option_name, array_merge($option[3] ?? array(), array(
+                'sanitize_callback' => function ($value) use ($option_name) { return pds_sanitize_option_value($option_name, $value); },
+            )));
         }
     }
 
-    add_action('admin_init', 'create_pds_options');
+    add_action('admin_init', 'pds_create_options');
 
     //====> Phenix Admin [General Settings] <====//
     if (!function_exists('pds_admin_page')) :
@@ -238,7 +241,7 @@
             },
             //===> Get Option Method <===//
             "get_method" => function($request) {
-                $pds_options_list = get_pds_options_list();
+                $pds_options_list = pds_get_options_list();
                 //===> Define Options List <===//
                 $current_options = array();
 
@@ -272,17 +275,21 @@
 
                 //===> Only the Plugin's Own Options (with API enabled) can be Saved <===//
                 $allowed = array();
-                foreach (get_pds_options_list() as $option) {
+                foreach (pds_get_options_list() as $option) {
                     if (!empty($option[2])) { $allowed[] = $option[0]; }
                 }
 
                 //===> Update Options <===//
                 $response['data'] = array();
                 $response['skipped'] = array();
+                $renamed = pds_option_renames();
                 foreach ($params as $option => $value) {
+                    //===> Exports made before 1.9.1 use the old names <===//
+                    $option = $renamed[$option] ?? $option;
                     if (in_array($option, $allowed, true)) {
+                        $value = pds_sanitize_option_value($option, $value);
                         //===> Patterns Hold Full Markup: Never Autoloaded (PB-199) <===//
-                        update_option($option, $value, $option === 'block_patterns' ? false : null);
+                        update_option($option, $value, $option === 'pds_block_patterns' ? false : null);
                         $response['data'][$option] = $value;
                     } else {
                         $response['skipped'][] = $option;
@@ -296,9 +303,9 @@
     });
 
     //====> Set Menu Locations <====//
-    if (get_option("menu_locations")) {
+    if (get_option("pds_menu_locations")) {
         //===> Get Current Locations
-        $current_locations = get_option("menu_locations");
+        $current_locations = get_option("pds_menu_locations");
 
         //===> Menu Locations Fallback <===//
         if (!$current_locations[0]) {
@@ -309,7 +316,7 @@
                 array_push($menu_locations, array('title' => $value, 'name'  => $key));
             }
             //===> Update the Menu Locations <===//
-            update_option("menu_locations", $menu_locations);
+            update_option("pds_menu_locations", $menu_locations);
         } else {
             //====> Set Menu Locations <====//
             foreach ($current_locations as $location) {
@@ -411,7 +418,7 @@
     //====> Setup Users Roles <====//
     if (!function_exists('pds_users_roles_register')) :
         /**
-         * Copy the site roles into the users_roles option (WordPress writes it only when they changed)
+         * Copy the site roles into the pds_users_roles option (WordPress writes it only when they changed)
          * @since Phenix Blocks 1.0
          * @return void
         */
@@ -421,7 +428,7 @@
             $users_roles = $wp_roles->roles;
 
             //===> Set Rules <===//
-            update_option("users_roles", $users_roles);
+            update_option("pds_users_roles", $users_roles);
         };
 
         add_action('init', 'pds_users_roles_register');
@@ -430,7 +437,7 @@
     //====> Setup Countries <====//
     if (!function_exists('pds_countries_register')) :
         /**
-         * Build the countries_list option from the bundled countries JSON files (on activation, when it is empty)
+         * Build the pds_countries_list option from the bundled countries JSON files (with the default options, when it is empty)
          * @since Phenix Blocks 1.0
          * @return void
         */
@@ -440,7 +447,7 @@
             //===> Flag images are not bundled; the GitHub package points to the pdb-assets repo (PDS_BLOCKS_FLAGS_URL), the WordPress.org package has no flags <===//
             $flags_url = defined('PDS_BLOCKS_FLAGS_URL') ? (string) PDS_BLOCKS_FLAGS_URL : '';
 
-            if (!get_option("countries_list") && !get_transient('pds_countries_fetching')) {
+            if (!get_option("pds_countries_list") && !get_transient('pds_countries_fetching')) {
                 //====> Set Transient to Prevent Concurrent Requests <====//
                 set_transient('pds_countries_fetching', true, 30);
                 //====> Read the Bundled Countries JSON <====//
@@ -474,7 +481,7 @@
                     }
         
                     //===> Set Countries <===//
-                    update_option("countries_list", $countries);
+                    update_option("pds_countries_list", $countries);
                     //===> Clear Fetching Lock <===//
                     delete_transient('pds_countries_fetching');
                 } else {
@@ -483,7 +490,6 @@
                 }
             }
         }
-        add_action('pds_blocks_active', 'pds_countries_register');
     endif;
 
     //====> Set Custom Metaboxes <====//

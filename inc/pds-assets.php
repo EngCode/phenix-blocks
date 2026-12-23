@@ -43,6 +43,7 @@ if (!function_exists('pds_wp_key_data')) :
 		$data = array(
 			'site' => esc_url_raw(site_url()),
 			'assetsBasePath' => trailingslashit($assets_url),
+			'ajax' => esc_url_raw(admin_url('admin-ajax.php')),
 			'threeUtils' => esc_url_raw(apply_filters('pds_three_utils_url', '')),
 		);
 		if (is_user_logged_in() && current_user_can('manage_options') || current_user_can('edit_others_posts')) {
@@ -97,7 +98,7 @@ if (!function_exists('phenix_core')) :
         wp_localize_script('phenix', 'PDS_WP_KEY', pds_wp_key_data());
 
         //====> Get the Translation Files <====//
-        wp_set_script_translations('phenix', 'pds-blocks', plugin_dir_path(__FILE__).'languages');
+        wp_set_script_translations('phenix', 'pds-blocks');
     }
 
     add_action('wp_enqueue_scripts', 'phenix_core');
@@ -301,7 +302,7 @@ if (!function_exists('phenix_assets')) :
 
         //===> Editor shell: only the icon font (the icon picker previews it); text fonts belong to the canvas <===//
         if (pds_is_editor_shell()) {
-            if (!empty($assets_files['icons_font'])) { wp_enqueue_style('fontawesome', $assets_files['icons_font'], false, $version, 'all'); }
+            if (!empty($assets_files['icons_font'])) { wp_enqueue_style('pds-icon-font', $assets_files['icons_font'], false, $version, 'all'); }
             return;
         }
 
@@ -320,28 +321,28 @@ if (!function_exists('phenix_assets')) :
 
         //===> Load Icons Font <===//
         if (!empty($assets_files['icons_font']) && $assets_files['icons_font'] !== false) {
-            wp_enqueue_style('fontawesome', $assets_files['icons_font'], false, $version, 'all');
+            wp_enqueue_style('pds-icon-font', $assets_files['icons_font'], false, $version, 'all');
         }
 
         //===> Set Font Css Settings <===//
         if (!wp_style_is('pds-fonts-variables', 'enqueued')) {
-            //=====> Set Font Css Settings <====//
-            if ($assets_files['primary_name'] !== $assets_files['secondary_name']) {
-                wp_add_inline_style('pds-primary-font', 'body, :root {
-                    --primary-font: '.$assets_files['primary_name'].', '.$assets_files['secondary_name'].';
-                    --secondary-font: '.$assets_files['secondary_name'].', '.$assets_files['primary_name'].';
-                    --style-font: '.$assets_files['style_name'].', '.$assets_files['primary_name'].';
-                    --icons-font: "'.$assets_files['icons_name'].'";
+            //=====> Font Names, safe inside the style tag <====//
+            $primary_name   = pds_css_font_name($assets_files['primary_name']);
+            $secondary_name = pds_css_font_name($assets_files['secondary_name']);
+            $style_name     = pds_css_font_name($assets_files['style_name']);
+            $icons_name     = pds_css_font_name($assets_files['icons_name']);
+
+            //=====> Each Font Falls Back to the Other One <====//
+            $primary_stack   = $primary_name !== $secondary_name ? $primary_name.', '.$secondary_name : $primary_name;
+            $secondary_stack = $primary_name !== $secondary_name ? $secondary_name.', '.$primary_name : $secondary_name;
+
+            wp_add_inline_style('pds-primary-font', 'body, :root {
+                    --primary-font: '.$primary_stack.';
+                    --secondary-font: '.$secondary_stack.';
+                    --style-font: '.$style_name.', '.$primary_name.';
+                    --icons-font: "'.$icons_name.'";
                 }');
-            } else {
-                wp_add_inline_style('pds-primary-font', 'body, :root {
-                    --primary-font: '.$assets_files['primary_name'].';
-                    --secondary-font: '.$assets_files['secondary_name'].';
-                    --style-font: '.$assets_files['style_name'].', '.$assets_files['primary_name'].';
-                    --icons-font: "'.$assets_files['icons_name'].'";
-                }');
-            }
-            
+
             //=====> Set Font Css Settings <====//
             wp_style_add_data('pds-fonts-variables', 'enqueued', true);
         }
@@ -409,7 +410,7 @@ if (!function_exists('pds_admin_style') && is_admin()) :
      * @return void
     */
 
-    function pds_admin_style($hook) {
+    function pds_admin_style($hook = '') {
         $version = PDS_BLOCKS_VERSION;
         $url = plugin_dir_url(__DIR__);
         $rtl = is_rtl() ? '-rtl' : '';
@@ -431,8 +432,12 @@ if (!function_exists('pds_admin_style') && is_admin()) :
         //===> Plugin admin pages (?page=pds-*): page tabs, modals, notices and fixes next to phenix.js (selects, uploaders, repeater) <===//
         wp_enqueue_script('phenix-admin-pages-script', $url.'admin/scripts.js', array('phenix'), $version, true);
 
-        //===> Data Manager <===//
         $screen = get_current_screen();
+
+        //===> Design System: loading screen preview <===//
+        if ($screen && str_ends_with($screen->id, 'pds-admin')) wp_enqueue_script('pds-loading-options', $url.'admin/loading-options.js', array('phenix-admin-pages-script'), $version, true);
+
+        //===> Data Manager <===//
         if ($screen && str_contains($screen->id, 'pds-data-collection')) {
             wp_enqueue_script('pds-parts-options', $url.'admin/parts-options.js', array('phenix-admin-pages-script', 'wp-i18n'), $version, true);
             wp_set_script_translations('pds-parts-options', 'pds-blocks');
@@ -481,13 +486,17 @@ if (!function_exists('pds_data_manager_embed')) :
      * @return void
     */
     function pds_data_manager_embed() {
-        echo '<style id="pds-data-manager-embed">html.wp-toolbar{padding-top:0}#wpadminbar,#adminmenumain,#wpfooter,#screen-meta-links,.update-nag,.notice:not(.pds-notice){display:none!important}#wpcontent,#wpbody-content{margin-inline-start:0!important;padding-inline-start:0}#wpbody-content{padding-bottom:20px}.pds-admin-page{margin:0;padding:20px}</style>';
+        wp_register_style('pds-data-manager-embed', false, array(), PDS_BLOCKS_VERSION);
+        wp_enqueue_style('pds-data-manager-embed');
+        wp_add_inline_style('pds-data-manager-embed', 'html.wp-toolbar{padding-top:0}#wpadminbar,#adminmenumain,#wpfooter,#screen-meta-links,.update-nag,.notice:not(.pds-notice){display:none!important}#wpcontent,#wpbody-content{margin-inline-start:0!important;padding-inline-start:0}#wpbody-content{padding-bottom:20px}.pds-admin-page{margin:0;padding:20px}');
         //===> Tell the Site Editor about saves and Escape (no form open), by postMessage to the same origin <===//
-        echo "<script id=\"pds-data-manager-embed-js\">(function(){if(window.parent===window)return;var send=function(type){window.parent.postMessage({source:'pds-data-manager',type:type},window.location.origin);},original=window.fetch;window.fetch=function(url,options){if(options&&options.method&&String(options.method).toUpperCase()!=='GET')send('saved');return original.apply(this,arguments);};document.addEventListener('keydown',function(event){if(event.key==='Escape'&&!document.querySelector('.px-modal.active'))send('escape');},true);})();</script>";
+        wp_register_script('pds-data-manager-embed', false, array(), PDS_BLOCKS_VERSION, false);
+        wp_enqueue_script('pds-data-manager-embed');
+        wp_add_inline_script('pds-data-manager-embed', "(function(){if(window.parent===window)return;var send=function(type){window.parent.postMessage({source:'pds-data-manager',type:type},window.location.origin);},original=window.fetch;window.fetch=function(url,options){if(options&&options.method&&String(options.method).toUpperCase()!=='GET')send('saved');return original.apply(this,arguments);};document.addEventListener('keydown',function(event){if(event.key==='Escape'&&!document.querySelector('.px-modal.active'))send('escape');},true);})();");
     }
     // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- reads the admin page slug to load assets; no action is taken
     if (is_admin() && isset($_GET['page'], $_GET['pds-embed']) && sanitize_key(wp_unslash($_GET['page'])) === 'pds-data-collection') {
-        add_action('admin_head', 'pds_data_manager_embed');
+        add_action('admin_enqueue_scripts', 'pds_data_manager_embed', 20);
         add_filter('admin_body_class', function ($classes) { return $classes.' pds-embed'; });
     }
 endif;
@@ -567,15 +576,17 @@ endif;
 
 if (!function_exists('pds_loader_failsafe')) :
 	/**
-	 * Loader CSS + tiny hide script, shared by the plugin and theme loaders.
+	 * Loader CSS + tiny hide script, shared by the plugin and theme loaders: enqueued for the head, once per page.
 	 * The overlay fades out by CSS after 2.5s even if no script runs.
-	 * @since Phenix Blocks 2.0.0
+	 * @since Phenix Blocks 2.0.0 (printed by the loader itself before 2.0.0-alpha.2)
 	 * @return void
 	*/
 	function pds_loader_failsafe() {
-		?>
-<style id="pds-loader-css">
-.px-page-loader{animation:pds-loader-out .4s ease 2.5s forwards}
+		if (wp_style_is('pds-loader', 'registered')) return;
+
+		wp_register_style('pds-loader', false, array(), PDS_BLOCKS_VERSION);
+		wp_enqueue_style('pds-loader');
+		wp_add_inline_style('pds-loader', '.px-page-loader{animation:pds-loader-out .4s ease 2.5s forwards}
 .pds-page-loader{position:fixed;inset:0;z-index:999999999;display:flex;align-items:center;justify-content:center;text-align:center}
 .pds-loaded .px-page-loader{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s ease,visibility 0s linear .3s}
 @keyframes pds-loader-out{to{opacity:0;visibility:hidden;pointer-events:none}}
@@ -584,11 +595,20 @@ if (!function_exists('pds_loader_failsafe')) :
 .px-page-loader-progress::before{content:"";display:block;height:100%;width:0;background:var(--primary-color,currentColor);animation:pds-loader-progress 2s ease-out forwards}
 .pds-loaded .px-page-loader-progress::before{width:100%}
 @keyframes pds-loader-progress{to{width:90%}}
-@media (prefers-reduced-motion:reduce){.px-page-loader,.px-page-loader *{transition:none!important;animation-duration:0s!important}}
-</style>
-<script data-cfasync="false">(function(){var d=document.documentElement,h=function(){d.classList.add('pds-loaded')};if(document.readyState!=='loading')h();else document.addEventListener('DOMContentLoaded',h);window.addEventListener('pageshow',h)})();</script>
-		<?php
+@media (prefers-reduced-motion:reduce){.px-page-loader,.px-page-loader *{transition:none!important;animation-duration:0s!important}}');
+
+		wp_register_script('pds-loader', false, array(), PDS_BLOCKS_VERSION, false);
+		wp_enqueue_script('pds-loader');
+		wp_add_inline_script('pds-loader', "(function(){var d=document.documentElement,h=function(){d.classList.add('pds-loaded')};if(document.readyState!=='loading')h();else document.addEventListener('DOMContentLoaded',h);window.addEventListener('pageshow',h)})();");
 	}
+
+	add_action('wp_enqueue_scripts', function () { if (pds_loader_enabled()) pds_loader_failsafe(); });
+
+	//===> Cloudflare Rocket Loader must not delay the hide script <===//
+	add_filter('wp_inline_script_attributes', function ($attributes) {
+		if (($attributes['id'] ?? '') === 'pds-loader-js-after') $attributes['data-cfasync'] = 'false';
+		return $attributes;
+	});
 endif;
 
 if (!function_exists('pds_loader_template')) :
@@ -637,17 +657,17 @@ add_action('admin_enqueue_scripts', function ($hook) {
 });
 
 //===> Allow GLTF/GLB file upload in WordPress <===//
-function add_gltf_mime_types($mime_types) {
+function pds_add_gltf_mime_types($mime_types) {
     //====> Add .gltf and .glb (binary gltf) file formats <====//
     $mime_types['gltf'] = 'model/gltf+json';
     $mime_types['glb'] = 'model/gltf-binary';
     return $mime_types;
 }
 
-add_filter('upload_mimes', 'add_gltf_mime_types');
+add_filter('upload_mimes', 'pds_add_gltf_mime_types');
 
 //===> Fix MIME type detection for GLTF/GLB files <===//
-function fix_gltf_mime_type_detection($data, $file, $filename, $mimes) {
+function pds_fix_gltf_mime_type_detection($data, $file, $filename, $mimes) {
     //====> If WordPress thinks it's not a valid file, let's check manually <====//
     if (isset($data['ext']) && $data['ext'] === false) {
         $ext = pathinfo($filename, PATHINFO_EXTENSION);
@@ -664,7 +684,7 @@ function fix_gltf_mime_type_detection($data, $file, $filename, $mimes) {
     return $data;
 }
 
-add_filter('wp_check_filetype_and_ext', 'fix_gltf_mime_type_detection', 10, 4);
+add_filter('wp_check_filetype_and_ext', 'pds_fix_gltf_mime_type_detection', 10, 4);
 //===> Custom field screens (Data Manager meta boxes on post and term screens) <===//
 //===> phenix.js (uploader, selects, repeater) + Phenix components scoped to .pds-ui; the fields keep their native look from pds-admin.css <===//
 if (!function_exists('pds_metabox_screen_assets')) :

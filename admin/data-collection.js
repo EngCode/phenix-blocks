@@ -385,7 +385,7 @@ document.addEventListener('DOMContentLoaded', ready => {
 
         //===> Draw the Page <===//
         state.page = Math.min(state.page, pages);
-        const template = type === 'menu_locations' ? location_template : (item) => item_row(type, item);
+        const template = type === 'pds_menu_locations' ? location_template : (item) => item_row(type, item);
         list.innerHTML = items.slice((state.page - 1) * PER_PAGE, state.page * PER_PAGE).map(template).join('');
         icon_pickers(list);
 
@@ -405,7 +405,7 @@ document.addEventListener('DOMContentLoaded', ready => {
 
     //===> Load the Lists from the Options <===//
     const load_lists = () => get_options().then(options => {
-        ['pds_types', 'pds_taxonomies', 'pds_metabox', 'menu_locations'].forEach(type => {
+        ['pds_types', 'pds_taxonomies', 'pds_metabox', 'pds_menu_locations'].forEach(type => {
             LISTS[type] = {items: asList(options[type]).filter(item => item && typeof item === 'object'), page: LISTS[type]?.page || 1, query: LISTS[type]?.query || ''};
             render_list(type);
         });
@@ -563,7 +563,7 @@ document.addEventListener('DOMContentLoaded', ready => {
         const target = event.target.closest('button');
         if (!target) return;
         if (target.matches('.pds-dm-add')) return new_item_form(target.getAttribute('data-modal').replace(/_form$/, ''));
-        if (!target.closest('.pds-dm-list, .menu_locations_list, .data-pagination')) return;
+        if (!target.closest('.pds-dm-list, .pds_menu_locations_list, .data-pagination')) return;
         if (target.matches('.remove-item')) return remove_item(target);
         if (target.matches('.edit-item')) return edit_item(target);
         if (target.matches('.quick-item')) return quick_item(target, target.getAttribute('aria-expanded') !== 'true');
@@ -736,7 +736,7 @@ document.addEventListener('DOMContentLoaded', ready => {
         formData.append('_ajax_nonce', PDS_WP_KEY.nonce);
 
         //===> Connect to the API <===//
-        const response = await fetch(`${PDS_WP_KEY.site}/wp-admin/admin-ajax.php`, {
+        const response = await fetch(PDS_WP_KEY.ajax, {
             method: 'POST',
             body: formData,
             credentials: "same-origin",
@@ -796,7 +796,7 @@ document.addEventListener('DOMContentLoaded', ready => {
         formData.append('_ajax_nonce', PDS_WP_KEY.nonce);
 
         //===> Connect to the API <===//
-        const response = await fetch(`${PDS_WP_KEY.site}/wp-admin/admin-ajax.php`, {
+        const response = await fetch(PDS_WP_KEY.ajax, {
             method: 'POST',
             body: formData,
             credentials: "same-origin",
@@ -854,7 +854,7 @@ document.addEventListener('DOMContentLoaded', ready => {
         formData.append('_ajax_nonce', PDS_WP_KEY.nonce);
 
         //===> Connect to the API <===//
-        const response = await fetch(`${PDS_WP_KEY.site}/wp-admin/admin-ajax.php`, {
+        const response = await fetch(PDS_WP_KEY.ajax, {
             method: 'POST',
             body: formData,
             credentials: "same-origin",

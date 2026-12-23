@@ -99,8 +99,8 @@ export default function Edit({ attributes, setAttributes }) {
 
         {/* //====> Edit Layout <====// */}
         {attributes.preview ?  <img src={PreviewImage} alt="" className='fluid' /> :<a { ...blockProps }>
-            <img src={attributes.logo} className={attributes.responsive ? 'hidden-md-down' : ''} alt={blockProps.title} style={{ "width": `${parseInt(attributes.width) ? toREM(attributes.width) : 'auto'}`, "height": `${toREM(attributes.size)}` }} />
-            {attributes.responsive ?  <img src={attributes.use_fevicon ? attributes.fevicon : attributes.mobile_logo} className='hidden-lg-up' alt={blockProps.title} style={{ "width": `${toREM(attributes.size)}`, "height": `${toREM(attributes.size)}` }} /> : null}
+            <img src={attributes.logo || PhenixBlocks.placeholder('16x9')} className={attributes.responsive ? 'hidden-md-down' : ''} alt={blockProps.title} style={{ "width": `${parseInt(attributes.width) ? toREM(attributes.width) : 'auto'}`, "height": `${toREM(attributes.size)}` }} />
+            {attributes.responsive ?  <img src={(attributes.use_fevicon ? attributes.fevicon : attributes.mobile_logo) || PhenixBlocks.placeholder('1x1')} className='hidden-lg-up' alt={blockProps.title} style={{ "width": `${toREM(attributes.size)}`, "height": `${toREM(attributes.size)}` }} /> : null}
         </a>}
     </>);
 }

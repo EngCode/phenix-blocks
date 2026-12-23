@@ -387,7 +387,7 @@ window.PhenixBlocks.dataLists = {
             ]
         },
         
-        placeholder : "https://placehold.co/480x200.webp?text=Example",
+        get placeholder() {return PhenixBlocks.placeholder('21x9');},
     },
 
     paletteText: {

@@ -187,6 +187,6 @@
         );
 
         //===> Icons for the Menu Icon Picker (data-collection.js) <===//
-        echo '<script type="application/json" id="pds-dashicons">' . wp_json_encode(pds_dashicons_list()) . '</script>';
+        wp_print_inline_script_tag((string) wp_json_encode(pds_dashicons_list(), JSON_HEX_TAG | JSON_HEX_AMP), array('type' => 'application/json', 'id' => 'pds-dashicons'));
     endif;
 ?>

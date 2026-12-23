@@ -17,11 +17,59 @@
 //===> Exit if accessed directly <===//
 if (!defined('ABSPATH')) exit;
 
+//====> Clean an Imported Custom Field Value <====//
+if (!function_exists('pds_import_clean_value')) :
+    /**
+     * Clean one imported custom field value: objects are never rebuilt, and text is filtered like post content
+     * @since Phenix Blocks 2.0.0-alpha.2
+     * @return mixed
+    */
+    function pds_import_clean_value($value) {
+        if (is_string($value) && is_serialized($value)) $value = unserialize(trim($value), array('allowed_classes' => false)); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.serialize_unserialize -- no classes allowed
+        //===> A serialized object comes back as __PHP_Incomplete_Class: left out <===//
+        if (is_object($value) || is_resource($value)) return null;
+        if (is_array($value)) {
+            $clean = array();
+            foreach ($value as $key => $item) { $clean[is_int($key) ? $key : sanitize_text_field($key)] = pds_import_clean_value($item); }
+            return $clean;
+        }
+        if (!is_string($value)) return $value;
+        $value = wp_check_invalid_utf8($value);
+        return current_user_can('unfiltered_html') ? $value : wp_kses_post($value);
+    }
+endif;
+
+//====> Imported Custom Fields <====//
+if (!function_exists('pds_import_post_meta')) :
+    /**
+     * Save the custom fields of an imported post that the user is allowed to edit
+     * @since Phenix Blocks 2.0.0-alpha.2
+     * @return void
+    */
+    function pds_import_post_meta($post_id, $post_data) {
+        //===> Exported files carry post_meta (each key holds a list of values); older files carry meta (one value per key) <===//
+        $has_lists = isset($post_data['post_meta']) && is_array($post_data['post_meta']);
+        $post_meta = $has_lists ? $post_data['post_meta'] : (isset($post_data['meta']) && is_array($post_data['meta']) ? $post_data['meta'] : array());
+
+        foreach ($post_meta as $key => $values) {
+            //===> Without the edit locks and the attachment IDs of the source site <===//
+            $key = sanitize_text_field((string) $key);
+            if ($key === '' || in_array($key, array('_edit_lock', '_edit_last', '_thumbnail_id'), true)) continue;
+
+            //===> Protected keys (_name) are for site admins; the others need the right to edit that field <===//
+            if (is_protected_meta($key, 'post') ? !current_user_can('manage_options') : !current_user_can('edit_post_meta', $post_id, $key)) continue;
+
+            if (!$has_lists) { update_post_meta($post_id, $key, wp_slash(pds_import_clean_value($values))); continue; }
+            foreach ((array) $values as $value) { add_post_meta($post_id, $key, wp_slash(pds_import_clean_value($value))); }
+        }
+    }
+endif;
+
 //====> Create Posts from a Json File <====//
 if (!function_exists('pds_import_posts')) :
     function pds_import_posts() {
         //====> Clear output buffer to prevent unexpected output <====//
-        ob_clean();
+        if (ob_get_level()) ob_clean();
 
         //====> Verify capability <====//
         if (!current_user_can('import')) {
@@ -39,7 +87,7 @@ if (!function_exists('pds_import_posts')) :
         }
 
         //====> Decode JSON data <====//
-        // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- JSON of posts (block markup): each field is handled below (wp_strip_all_tags title, wp_insert_post/update_post_meta sanitize the rest)
+        // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- JSON of posts (block markup): each field is cleaned below, one by one
         $posts_data = json_decode(wp_unslash($_POST['posts_data']), true);
 
         //====> Check if JSON decoding was successful <====//
@@ -48,51 +96,43 @@ if (!function_exists('pds_import_posts')) :
             return;
         }
 
-        //====> Initialize counter for imported posts <====//
-        $imported_posts = 0;
+        //====> Check the Post Data Schema <====//
+        if (!is_array($posts_data)) {
+            wp_send_json_error(['message' => 'posts_data is unexpectedly empty or invalid.']);
+            return;
+        }
 
-		//====> Check the Post Data Schema <====//
-		if (empty($posts_data) || !is_array($posts_data)) {
-			wp_send_json_error(['message' => 'posts_data is unexpectedly empty or invalid.']);
-			return;
-		}
+        //====> Counters <====//
+        $imported_posts = 0;
+        $skipped_posts = 0;
 
         //====> Import posts into WordPress <====//
         foreach ($posts_data as $post_data) {
-            //====> Create Post Data Schema <====//
-            $post_args = [
-                'post_status'   => 'publish',
-                'post_type'     => $post_data['post_type'],
-                'post_title'    => wp_strip_all_tags($post_data['post_title']),
-				//===> Content Template Pattern <===//
-                'post_content'  => $post_data['post_content'] ?? '',
-            ];
+            //====> Post Type: it must exist, and the user must be allowed to publish it <====//
+            $post_type = is_array($post_data) && isset($post_data['post_type']) && is_string($post_data['post_type']) ? sanitize_key($post_data['post_type']) : '';
+            $type = $post_type !== '' ? get_post_type_object($post_type) : null;
+            if (!$type || !current_user_can($type->cap->create_posts) || !current_user_can($type->cap->publish_posts)) { $skipped_posts++; continue; }
+
+            //====> Content: block markup, filtered like a post unless the user may post any HTML <====//
+            $content = isset($post_data['post_content']) && is_scalar($post_data['post_content']) ? wp_check_invalid_utf8((string) $post_data['post_content']) : '';
+            if (!current_user_can('unfiltered_html')) $content = wp_kses_post($content);
 
             //====> Insert the post into WordPress and get the post ID <====//
-			//===> wp_insert_post() unslashes its input: slash it so JSON escapes in block attributes survive <===//
-			$post_id = wp_insert_post(wp_slash($post_args));
+            //===> wp_insert_post() unslashes its input: slash it so JSON escapes in block attributes survive <===//
+            $post_id = wp_insert_post(wp_slash([
+                'post_status'   => 'publish',
+                'post_type'     => $post_type,
+                'post_title'    => isset($post_data['post_title']) && is_scalar($post_data['post_title']) ? sanitize_text_field((string) $post_data['post_title']) : '',
+                'post_content'  => $content,
+            ]), true);
+            if (is_wp_error($post_id) || !$post_id) { $skipped_posts++; continue; }
 
-            //====> Add custom meta fields <====//
-            if (!is_wp_error($post_id)) {
-                $imported_posts++;
-
-				//===> Exported files carry post_meta (each key holds a list of values); older files carry meta (one value per key) <===//
-				$has_meta_lists = isset($post_data['post_meta']) && is_array($post_data['post_meta']);
-				$post_meta = $has_meta_lists ? $post_data['post_meta'] : (isset($post_data['meta']) && is_array($post_data['meta']) ? $post_data['meta'] : array());
-
-				//===> Add Meta Data, without the edit locks and the attachment IDs of the source site <====//
-				foreach ($post_meta as $key => $values) {
-					if (in_array($key, array('_edit_lock', '_edit_last', '_thumbnail_id'), true)) { continue; }
-					if (!$has_meta_lists) { update_post_meta($post_id, $key, wp_slash($values)); continue; }
-					foreach ((array) $values as $value) {
-						add_post_meta($post_id, $key, wp_slash(maybe_unserialize($value)));
-					}
-				}
-            }
+            $imported_posts++;
+            pds_import_post_meta($post_id, $post_data);
         }
 
         //====> Send success response with imported count <====//
-        wp_send_json_success(['message' => 'Posts imported successfully.', 'imported' => $imported_posts]);
+        wp_send_json_success(['message' => 'Posts imported successfully.', 'imported' => $imported_posts, 'skipped' => $skipped_posts]);
     }
 
     add_action('wp_ajax_pds_import_posts', 'pds_import_posts');
@@ -155,7 +195,7 @@ endif;
 if (!function_exists('pds_posts_exporter')) :
     function pds_posts_exporter($post_type = "post", $metaboxes = array(), $content = false) {
         //====> Clear output buffer to prevent unexpected output <====//
-        ob_clean();
+        if (ob_get_level()) ob_clean();
 
         //====> Verify capability <====//
         if (!current_user_can('export')) {

@@ -13,7 +13,7 @@ if (!defined('ABSPATH')) : die('You are not allowed to call this page directly.'
  * @since Phenix Blocks 1.0
  * @return string
 */
-function px_logical_block_render($block_attributes, $content) {
+function pds_logical_block_render($block_attributes, $content) {
     return pds_blocks_visibility_allows($block_attributes['logic']['visibility'] ?? '') ? $content : '';
 }
 

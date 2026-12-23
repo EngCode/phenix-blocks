@@ -7,7 +7,7 @@
  *
  * Data Manager → Theme Parts (PB-545): the options of Theme Part and Card blocks.
  * The theme's options (its template-parts JSON files) are shown read-only; options added here are saved in
- * pds_parts_meta and complete the theme's (admin/pds-default.php merges them into templates_meta).
+ * pds_parts_meta and complete the theme's (admin/pds-default.php merges them into pds_templates_meta).
 */
 document.addEventListener('DOMContentLoaded', () => {
     /*====> 01 - Data and Helpers <====*/

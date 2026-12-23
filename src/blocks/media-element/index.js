@@ -16,7 +16,8 @@ import {InnerBlocks, useBlockProps} from '@wordpress/block-editor';
 
 
 //===> Block Output [legacy: the variant of a deprecation, see ../pds-deprecations.js] <===//
-const save = ({ attributes }, legacy = {}) => {
+//===> savedSrc: the placeholder address saved before 1.9.1, only for a deprecation; without a source the server adds the bundled placeholder <===//
+const save = ({ attributes, savedSrc }, legacy = {}) => {
     //====> Attributes Renderers <====//
     const OptionsRenderer = window.PhenixBlocks.OptionsRenderer;
 
@@ -33,9 +34,9 @@ const save = ({ attributes }, legacy = {}) => {
 
     //===> Default Options <===//
     if(!attributes.setting.type) blockProps['data-type'] = "image";
-    if(!attributes.setting.src) {
-        blockProps['data-src'] = "https://placehold.co/1024x768.webp";
-        blockProps.style.backgroundImage = "https://placehold.co/1024x768.webp";
+    if(!attributes.setting.src && savedSrc) {
+        blockProps['data-src'] = savedSrc;
+        blockProps.style.backgroundImage = savedSrc;
     }
     if(!attributes.setting.size) blockProps.className += " ratio-none";
 
@@ -50,11 +51,14 @@ const save = ({ attributes }, legacy = {}) => {
     //===> Render <===//
     return (<TagName {...blockProps}>
         {/*===> Image Type <===*/}
-        {attributes.setting.type === "image" || blockProps['data-type'] === "image" ? <img src={attributes.setting.src || blockProps['data-src']} className="px-media-img" alt={legacy.noAlt ? undefined : decodeURIComponent(filename)} /> : null}
+        {attributes.setting.type === "image" || blockProps['data-type'] === "image" ? <img src={attributes.setting.src || savedSrc} className="px-media-img" alt={legacy.noAlt ? undefined : decodeURIComponent(filename)} /> : null}
         {/*===> Inner Content <===*/}
         {attributes.style['inner-blocks'] === true ? <InnerBlocks.Content /> : null}
     </TagName>);
 };
+
+//===> Where Older Markup Holds the Placeholder Address <===//
+const SAVED_SOURCE = {selector: '[data-src]', attribute: 'data-src'};
 
 //===> Register Block <===//
 registerBlockType(metadata, {
@@ -67,5 +71,5 @@ registerBlockType(metadata, {
     save,
 
     /**===> Older Saved Markup: @see ../pds-deprecations.js <===*/
-    deprecated: [...legacyDeprecations(metadata, save, [{noAlt: true}, {renderer: '1.3.0', noAlt: true}, {renderer: '1.3.0'}]), ...releaseDeprecations(metadata, releasedSaves)],
+    deprecated: [...legacyDeprecations(metadata, save, [{noAlt: true}, {renderer: '1.3.0', noAlt: true}, {renderer: '1.3.0'}], SAVED_SOURCE), ...releaseDeprecations(metadata, releasedSaves, SAVED_SOURCE)],
 });

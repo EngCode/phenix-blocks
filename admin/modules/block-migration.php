@@ -141,7 +141,7 @@ if (!function_exists('pds_block_migration_page')) :
                         <button type="button" class="button button-primary" id="pds-migration-run"><?php esc_html_e('Convert All', 'pds-blocks'); ?></button>
                         <span id="pds-migration-summary" role="status"></span>
                     </p>
-                    <script type="application/json" id="pds-migration-items"><?php echo wp_json_encode(array_values($items), JSON_HEX_TAG | JSON_HEX_AMP); ?></script>
+                    <?php wp_print_inline_script_tag((string) wp_json_encode(array_values($items), JSON_HEX_TAG | JSON_HEX_AMP), array('type' => 'application/json', 'id' => 'pds-migration-items')); ?>
                 <?php endif; ?>
             </div>
         </div>

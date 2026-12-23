@@ -12,7 +12,7 @@ if (!defined('ABSPATH')) : die('You are not allowed to call this page directly.'
  * @since Phenix Blocks 1.0
  * @return string
 */
-function px_custom_code_render($block_attributes, $content) {
+function pds_custom_code_render($block_attributes, $content) {
     $markup = pds_custom_code_markup($block_attributes);
 
     //===> Print In: the page head or footer (PB-524); the editor preview (a REST request) shows the code in place <===//

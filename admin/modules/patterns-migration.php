@@ -3,12 +3,12 @@
  * Data Manager Block Patterns → editor patterns (PB-315)
  *
  * The Data Manager no longer has a Block Patterns screen: patterns are made in the editor (Patterns, the wp_block
- * post type). Each pattern stored in the old `block_patterns` option is copied once into a not-synced editor pattern,
+ * post type). Each pattern stored in the old `pds_block_patterns` option is copied once into a not-synced editor pattern,
  * and the old names keep working:
  *   - `phenix/<name>` stays registered (hidden from the inserter) with the editor pattern's content, so pages and
  *     templates with <!-- wp:pattern {"slug":"phenix/<name>"} /--> render the same, and later edits apply to them;
  *   - a post type whose starting template was `phenix/<name>` now points at the editor pattern (`wp_block:<id>`).
- * The `block_patterns` option is kept, unchanged, until the migration is confirmed; then it can be deleted.
+ * The `pds_block_patterns` option is kept, unchanged, until the migration is confirmed; then it can be deleted.
  * @since Phenix Blocks 2.0.0
 */
 
@@ -30,21 +30,18 @@ endif;
 //===> Copy the Stored Patterns into Editor Patterns <===//
 if (!function_exists('pds_migrate_patterns')) :
     /**
-     * Copy each block_patterns entry not copied yet into a not-synced editor pattern (wp_block), keep a name => ID map,
+     * Copy each pds_block_patterns entry not copied yet into a not-synced editor pattern (wp_block), keep a name => ID map,
      * and point post types whose starting template was phenix/<name> at the copy. Safe to run again.
      * @since Phenix Blocks 2.0.0
      * @return array The map, name => wp_block ID
     */
     function pds_migrate_patterns() {
         $map = pds_patterns_map();
-        $patterns = get_option('block_patterns');
+        $patterns = get_option('pds_block_patterns');
         $changed = false;
 
         if (is_array($patterns) && post_type_exists('wp_block')) {
-            //===> Stored Markup Is Trusted Admin Content: Save It as It Is (kses would strip attributes on multisite) <===//
-            $kses = has_filter('content_save_pre', 'wp_filter_post_kses');
-            if ($kses) kses_remove_filters();
-
+            //===> wp_insert_post() filters the markup of users without unfiltered_html, as when they save a post <===//
             foreach ($patterns as $pattern) {
                 $pattern = (array) $pattern;
                 $name = isset($pattern['name']) ? sanitize_title($pattern['name']) : '';
@@ -68,8 +65,6 @@ if (!function_exists('pds_migrate_patterns')) :
                 $map[$name] = (int) $post_id;
                 $changed = true;
             }
-
-            if ($kses) kses_init_filters();
         }
 
         //===> Post Types: a phenix/<name> Starting Template Becomes the Copy <===//
@@ -94,13 +89,15 @@ if (!function_exists('pds_migrate_patterns')) :
         return $map;
     }
 
-    //===> Run Once, then Again Only When block_patterns Changes (an Import of Older Data) <===//
+    //===> Run Once, then Again Only When pds_block_patterns Changes (an Import of Older Data) <===//
     add_action('admin_init', function () {
         if (!current_user_can('manage_options')) return;
-        if (get_option('pds_patterns_map', null) === null || get_option('pds_patterns_pending')) pds_migrate_patterns();
+        //===> The First Copy Waits for an Admin Who May Save Any HTML, so No Stored Markup Is Lost (multisite: a super admin); the stored patterns work until then <===//
+        $first = get_option('pds_patterns_map', null) === null && current_user_can('unfiltered_html');
+        if ($first || get_option('pds_patterns_pending')) pds_migrate_patterns();
     });
-    add_action('update_option_block_patterns', function () { update_option('pds_patterns_pending', '1', true); });
-    add_action('add_option_block_patterns', function () { update_option('pds_patterns_pending', '1', true); });
+    add_action('update_option_pds_block_patterns', function () { update_option('pds_patterns_pending', '1', true); });
+    add_action('add_option_pds_block_patterns', function () { update_option('pds_patterns_pending', '1', true); });
 endif;
 
 //===> Register an Editor Pattern under a Slug, Hidden from the Inserter (it Already Lists the Editor Pattern) <===//
@@ -139,7 +136,7 @@ if (!function_exists('pds_register_patterns')) :
         $map = get_option('pds_patterns_map', null);
         if (is_array($map)) {
             foreach ($map as $name => $post_id) pds_register_wp_block_pattern('phenix/' . $name, $post_id);
-        } elseif (is_array($patterns = get_option('block_patterns'))) {
+        } elseif (is_array($patterns = get_option('pds_block_patterns'))) {
             //===> Not Migrated Yet (no admin has opened the dashboard since the update) <===//
             foreach ($patterns as $pattern) {
                 $pattern = (array) $pattern;

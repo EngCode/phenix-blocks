@@ -12,7 +12,7 @@ title: "Users Query"
 |---|---|
 | Name | `phenix/users-query` |
 | Category | `phenix-blocks` |
-| Rendering | dynamic (PHP: `px_users_query_render` in `src/blocks/users-query/index.php`) |
+| Rendering | dynamic (PHP: `pds_users_query_render` in `src/blocks/users-query/index.php`) |
 | API version | 3 |
 | Parent | any |
 | Inner blocks | any |

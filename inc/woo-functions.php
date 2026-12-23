@@ -24,8 +24,8 @@ if (!defined('ABSPATH')) : die('You are not allowed to call this page directly.'
 if (!function_exists('pds_woo_enabled') || !pds_woo_enabled()) {return;}
 
 //====> WooCommerce Optimizer <====//
-if (!function_exists('woo_scripts_optimize')) :
-    function woo_scripts_optimize() {
+if (!function_exists('pds_woo_scripts_optimize')) :
+    function pds_woo_scripts_optimize() {
         //===> Define Scripts <===//
         $woo_scripts = array(
             "zoom",
@@ -75,12 +75,12 @@ if (!function_exists('woo_scripts_optimize')) :
         }
     }
 
-    add_action('wp_enqueue_scripts', 'woo_scripts_optimize', 99);
+    add_action('wp_enqueue_scripts', 'pds_woo_scripts_optimize', 99);
 endif;
 
 //===> Get Full Price <===//
-if (!function_exists('get_product_price_data')):
-    function get_product_price_data($product) {
+if (!function_exists('pds_get_product_price_data')):
+    function pds_get_product_price_data($product) {
         //===> Check for Product <===//
         if (!$product) return;
 
@@ -243,8 +243,8 @@ if (!function_exists('pds_woocommerce_update_cart')):
         wp_die();
     }
 
-    add_action('wp_ajax_update_cart', 'pds_woocommerce_update_cart'); 
-    add_action('wp_ajax_nopriv_update_cart', 'pds_woocommerce_update_cart');
+    add_action('wp_ajax_pds_update_cart', 'pds_woocommerce_update_cart'); 
+    add_action('wp_ajax_nopriv_pds_update_cart', 'pds_woocommerce_update_cart');
 endif;
 
 //===> Products Variation Attributes Select Creator <====//

@@ -38,7 +38,7 @@ In RTL, swap the two arrow icons.
 
 ## In WordPress
 
-The plugin's `pagination($query, $options)` PHP function prints this markup for a `WP_Query`, using WordPress's `paginate_links()`. The classes can be changed through `$options`:
+The plugin's `pds_pagination($query, $options)` PHP function prints this markup for a `WP_Query`, using WordPress's `paginate_links()`. The classes can be changed through `$options`:
 
 | Key | Default |
 |---|---|
@@ -52,7 +52,7 @@ The plugin's `pagination($query, $options)` PHP function prints this markup for 
 Here the button classes go on the `<li>` and the link fills it. The arrows swap automatically in RTL. Pass all six keys when you change one: the function does not merge your options with the defaults.
 
 ```php
-pagination($query, array(
+pds_pagination($query, array(
     "container"  => "flexbox align-center-x mb-30",
     "buttons"    => "btn small square radius-sm me-10",
     "normal_btn" => "light",

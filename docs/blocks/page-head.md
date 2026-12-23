@@ -12,7 +12,7 @@ title: "Page Head"
 |---|---|
 | Name | `phenix/page-head` |
 | Category | `phenix-blocks` |
-| Rendering | dynamic (PHP: `px_head_render` in `src/blocks/page-head/index.php`) |
+| Rendering | dynamic (PHP: `pds_page_head_render` in `src/blocks/page-head/index.php`) |
 | API version | 3 |
 | Parent | any |
 | Inner blocks | none |
@@ -63,4 +63,4 @@ The shared option sets (Sizes, Style, Typography, Animation, Padding, Margin, Po
 
 ## Output
 
-Dynamic (rendered in PHP by `px_head_render`): the current page's title and a `px-breadcrumb` list. The breadcrumb is not shown on the front page. When Yoast SEO is active, its breadcrumb is used instead of the built-in one. The built-in items come from `pds_breadcrumb_items()`, shared with the Breadcrumb block (since PB-528 the current item has `aria-current="page"`, and a product's category links to its category page).
+Dynamic (rendered in PHP by `pds_page_head_render`): the current page's title and a `px-breadcrumb` list. The breadcrumb is not shown on the front page. When Yoast SEO is active, its breadcrumb is used instead of the built-in one. The built-in items come from `pds_breadcrumb_items()`, shared with the Breadcrumb block (since PB-528 the current item has `aria-current="page"`, and a product's category links to its category page).

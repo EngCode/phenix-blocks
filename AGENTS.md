@@ -4,7 +4,7 @@
 > How the code works is in the internals pages in `wiki/` (published as the GitHub wiki). Read the page
 > for the part you are about to change. The detailed style guide is `info-private/SKILL.md` (private).
 
-- **Last updated:** 2026-12-20
+- **Last updated:** 2026-12-22
 - **Axiom project:** Phenix Blocks (`PB`)
 - **Branches:**
   - `v2.0.0-alpha` is the v2 line (current version 2.0.0-alpha.2).
@@ -147,6 +147,8 @@ Finished work is in `changelog.md` and `info-private/history.md`.
 ### Gotchas
 
 - **`assets/json/default-options.json` is frozen.** 1.3–1.5.x sites fetch it from jsDelivr `@latest` (the newest release tag) and set `pds_core->pds_core_woo`; without the `pds_core` object they crash (1.7.0 to 1.8.6 did, fixed in 1.8.7). The plugin reads `assets/json/pds-defaults.json` instead. Never edit, move or remove the frozen file; `npm run docs:check` checks its hash. See `wiki/Admin-and-Data.md`.
+- **Option names.** Every option, function, AJAX action and handle starts with `pds_` / `phenix_`. The names without a prefix (up to 1.9.0) live only in `inc/pds-options.php` (moved once per site) and `inc/pds-legacy.php` (GitHub package). Don't add code that uses an old name.
+- **WordPress.org package.** It has no Custom Code block (owner, 2026-12-22, after the WordPress.org review), no `inc/pds-legacy.php` and no `languages/`; `scripts/build-wporg.mjs` removes them. No remote images or scripts in code, no inline `<style>`/`<script>` tags in PHP: enqueue them.
 - **1.x updater and WordPress versions.** The 1.6.0 updater does not pass the new release's minimum WordPress version, so 1.x sites on older WordPress are offered new releases anyway. Keep 1.x code working on WordPress 6.8 (no 7.0-only APIs without a fallback), but don't run 6.x test servers (maintainer, 2026-12-17).
 - **Saved menus.** Dynamic Menu Custom Items (and menus copied with Edit the Items Here) are saved in the page; changes to the WordPress menu show only after Refresh from Menu and a save. Open/close uses the Phenix menu script, and stays on it (see Front end in §3).
 
@@ -154,7 +156,7 @@ Finished work is in `changelog.md` and `info-private/history.md`.
 - **Custom spacing in the editor.** The collector prints on the front end only; the editor builds the same CSS in `PhenixBlocks.customSpacing()` (`src/blocks/pds-helpers.js`). Change both together.
 - **Old option values.** Block and core-block on/off options (`*_block`, `pds_core_*`) and `pds_admin_style` were removed in v2. Their stored values stay unused.
 - **Image sizes after a rollback.** Running 1.x on a site zeroes the core image sizes; v2 repairs them on the next request.
-- **Settings groups.** Each settings page (`pds-admin`, `pds-optimization`, `pds-data-collection`) posts to `options.php` with its own group, and `options.php` empties every option of that group missing from the form. An option belongs to the group of the page that shows it (`get_pds_options_list()`).
+- **Settings groups.** Each settings page (`pds-admin`, `pds-optimization`, `pds-data-collection`) posts to `options.php` with its own group, and `options.php` empties every option of that group missing from the form. An option belongs to the group of the page that shows it (`pds_get_options_list()`).
 - **MixItUp.** `assets/lib/mixitup.min.js` needs a commercial licence for commercial use, and nothing loads it. Filtering uses Phenix `gridFilter()` (PB-124).
 - **Updates for old v1 sites.** Sites on 1.3–1.5.8 have no updater. They need one manual install of a current 1.x (1.7.0 or later).
 

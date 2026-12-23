@@ -18,20 +18,22 @@ Data Manager lists (PB-542): each panel prints its head with `pds_data_panel_hea
 
 ## Options
 
-`get_pds_options_list()` is the master list. Each entry is `array(name, settings group, api)`:
+`pds_get_options_list()` is the master list. Each entry is `array(name, settings group, api)`:
 
 ```php
 array('pds_icon_font', 'pds-admin', true),   // name, register_setting() group, readable/writable through /options
 ```
 
-- **Registration.** `create_pds_options()` calls `register_setting($group, $name)` for every entry on `admin_init`, but only on `options.php`, where the plugin's settings forms post. Other admin screens skip it; `get_option()` and the `/options` endpoint don't need it. An option missing from the list can't be saved by a form.
-- **Defaults.** The defaults live in `assets/json/pds-defaults.json`, read from the plugin folder. `pds_blocks_default_values()` adds them with `add_option()`, which never overwrites a stored value. It runs once per plugin version: the stored version is in `pds_defaults_version`, and activation forces a run. It also adds the `pds_loading` defaults and rescans the theme parts.
+- **Registration.** `pds_create_options()` calls `register_setting($group, $name)` for every entry on `admin_init`, but only on `options.php`, where the plugin's settings forms post. Other admin screens skip it; `get_option()` and the `/options` endpoint don't need it. An option missing from the list can't be saved by a form.
+- **Defaults.** The defaults live in `assets/json/pds-defaults.json`, read from the plugin folder. `pds_blocks_default_values()` adds them with `add_option()`, which never overwrites a stored value. It runs once per plugin version: the stored version is in `pds_defaults_version`, and activation forces a run. It also adds the `pds_loading` defaults, builds the countries list and rescans the theme parts.
 - **`default-options.json` is frozen for old installs.** Phenix 1.3–1.5.x download `assets/json/default-options.json` from `cdn.jsdelivr.net/gh/EngCode/phenix-blocks@latest/` (the newest release tag) and run `$default_options["pds_core"]->pds_core_woo = …`, so the file must keep its `pds_core` object (1.7.0 to 1.8.6 shipped it without, and those sites crashed). The plugin no longer reads it: it stays in the repository and in every release exactly as it is, and `npm run docs:check` fails if it changes (SHA-256 check). Change defaults in `pds-defaults.json` only.
+- **Names.** Every option starts with `pds_`. Thirteen options had no prefix up to 1.9.0 (`pds_option_renames()` in `inc/pds-options.php` lists them). `pds_options_migrate()` copies their values to the new names once per site, when the plugin loads and before anything reads an option (flag `pds_options_prefixed`), and only on a site that already ran Phenix, because the old names are generic. The old rows stay, not autoloaded, so a rollback finds them. In the GitHub package `inc/pds-legacy.php` answers `get_option()` of an old name with the new option, for themes that read it; it also keeps the old function names, the `update_cart` AJAX action and the `fontawesome` style handle. The WordPress.org package does not have that file.
+- **Cleaning.** `pds_sanitize_option_value($option, $value)` cleans every value before it is saved, from the settings forms (`sanitize_callback` of `register_setting()`) and from the `/options` endpoint. `pds_clean_value()` is the general rule (text without tags, numbers and switches keep their type); fonts, the loading screen, the excerpt length and the old patterns have their own. A new option that may hold HTML needs its own case there.
 - **Missing values.** A plugin option that was never stored reads its bundled default through the `default_option_{name}` filter (`pds_default_option_fallback()`). The JSON is parsed only when that happens.
 - **Resetting an option.** Set `pds_reset` to an option name through the REST endpoint.
 
 **Demo Content** (`inc/pds-demo.php`): links in the Import/Export panel go to `admin-post.php?action=pds_demo_content&do=install|remove` with the `pds_demo_content` nonce; `pds_demo_request()` checks `manage_options` and `import`. `pds_demo_install()` adds a `services` entry to `pds_types` (has_archive off, so the Services page keeps `/services/`), posts made by `pds_demo_post()` with covers copied from `assets/img/patterns/` into the uploads folder by `pds_demo_cover()`, and pages from the patterns (`pds_demo_pattern_content()` expands `core/pattern` references; the Services page is the hidden `pds-blocks/demo-services`). Every item gets the `_pds_demo` meta, and the option `pds_demo_content` keeps the IDs, whether the type was added, and the old front page settings. It deletes `rewrite_rules`, so the Services addresses work on the next request. `pds_demo_remove()` trashes only items that still carry `_pds_demo`, deletes the demo attachments and restores the settings. `pds_apply_reset()` restores that option's bundled default and sets `pds_reset` back to `off`.
-- **Theme parts.** `pds_update_theme_parts()` rescans the active theme's `template-parts/` into the `theme_parts` option:
+- **Theme parts.** `pds_update_theme_parts()` rescans the active theme's `template-parts/` into the `pds_theme_parts` option:
   - at most every 5 minutes on admin screens;
   - on theme switch;
   - on a version change.
@@ -39,7 +41,7 @@ array('pds_icon_font', 'pds-admin', true),   // name, register_setting() group, 
   It only runs when the theme declares `phenix_support()`.
 
 **Adding an option:**
-1. Add it to `get_pds_options_list()`.
+1. Add it to `pds_get_options_list()`.
 2. Add a control to the panel in `admin/panels/`; `pds_toggle_controls()` gives a switch.
 3. Add the default to `pds-defaults.json` (never to the frozen `default-options.json`).
 4. Read it with `get_option('name')` and a strict comparison (`=== 'on'`).
@@ -60,21 +62,21 @@ The editor reads it to fill selects (theme parts, template options, menu locatio
 
 ## Data Manager data
 
-Each Data Manager list is a single option holding an array of objects. They are all autoloaded except `block_patterns`. That option is the old Block Patterns list: the screen was removed in PB-315, and `pds_migrate_patterns()` (`admin/modules/patterns-migration.php`) copies its entries into not-synced editor patterns once (on `admin_init` for an administrator, and again when the option changes, for example an import), keeps a name → `wp_block` ID map in `pds_patterns_map`, and rewrites `pds_types` templates `phenix/{name}` to `wp_block:{id}`. `pds_register_patterns()` keeps `phenix/{name}` registered from the copies (hidden from the inserter) on admin, REST and front-end requests that render it. The option itself stays until the copies are confirmed.
+Each Data Manager list is a single option holding an array of objects. They are all autoloaded except `pds_block_patterns`. That option is the old Block Patterns list: the screen was removed in PB-315, and `pds_migrate_patterns()` (`admin/modules/patterns-migration.php`) copies its entries into not-synced editor patterns once (on `admin_init` for an administrator with `unfiltered_html`, on a multisite a super admin; and again when the option changes, for example an import; WordPress filters the markup of anyone else), keeps a name → `wp_block` ID map in `pds_patterns_map`, and rewrites `pds_types` templates `phenix/{name}` to `wp_block:{id}`. `pds_register_patterns()` keeps `phenix/{name}` registered from the copies (hidden from the inserter) on admin, REST and front-end requests that render it. The option itself stays until the copies are confirmed.
 
 | Option | Item shape (main keys) | Registered by |
 |---|---|---|
 | `pds_types` | `enable`, `name`, `label`, `label-singular`, `singular`, `rewrite`, `template` (a pattern slug), `menu_icon`, `menu_position`, `taxonomies`, `hierarchical`, `disable-editor` | `pds_cpt_create()` for enabled items. A `post` item with `"name": "post"` replaces the core Posts menu |
 | `pds_taxonomies` | `enable`, `name`, `label`, `label-singular`, `singular`, `post_types`, `hierarchical` | `pds_tax_create()` |
-| `menu_locations` | `title`, `name` | `register_nav_menu()`. The old `{ name: title }` shape is converted on load |
-| `templates_meta` | Theme Part and Card options: the theme's `template-parts/**/*.json` (`name`, `options`, `features`, read by `pds_templates_meta_files()`) plus `pds_parts_meta`, stored as `{name: {features, options}}` | `pds_templates_meta_register()` (admin/pds-default.php): with the theme parts scan and when `pds_parts_meta` changes |
-| `pds_parts_meta` | Options added in Data Manager → Theme Parts (`admin/parts-options.js`): `{name: {options: {key: {type: text/number/select/switch, value, label, choices}}}}`; keys the theme declares are skipped (`pds_parts_meta_clean()`) | merged after the JSON options into `templates_meta`; the Theme Part sidebar (`px-controls/sets/template-meta.js`) shows text, number, select and switch |
+| `pds_menu_locations` | `title`, `name` | `register_nav_menu()`. The old `{ name: title }` shape is converted on load |
+| `pds_templates_meta` | Theme Part and Card options: the theme's `template-parts/**/*.json` (`name`, `options`, `features`, read by `pds_templates_meta_files()`) plus `pds_parts_meta`, stored as `{name: {features, options}}` | `pds_templates_meta_register()` (admin/pds-default.php): with the theme parts scan and when `pds_parts_meta` changes |
+| `pds_parts_meta` | Options added in Data Manager → Theme Parts (`admin/parts-options.js`): `{name: {options: {key: {type: text/number/select/switch, value, label, choices}}}}`; keys the theme declares are skipped (`pds_parts_meta_clean()`) | merged after the JSON options into `pds_templates_meta`; the Theme Part sidebar (`px-controls/sets/template-meta.js`) shows text, number, select and switch |
 | `pds_metabox` | `name`, `label`, `datatype` (post types or taxonomies), `post_types` / `taxonomies`, `position`, `fields`. Each field has `name`, `label` and `type` (text-like inputs, `textarea`, `select`, `multi-select`, `option-checkbox`, `option-radio`, `option-switch`, `media-file`, `repeater` with `sub_fields`), plus `options` for choice fields (rows of `value`/`label`, an older `value => label` array, or `post_type:a,b`). Builder settings (PB-545): `help`, `placeholder`, `default`, `required`, `width` (`half`, `third`) per field, `enable` per group (missing counts as on). Repeater `sub_fields` take the same field settings, nested repeaters included; rows are rendered by `pds_metabox_field_html()` / `pds_metabox_repeater_html()` (a `<template>` row whose `__rowN__` token `admin/fields.js` replaces with the row number) and saved through `pds_metabox_save_field()` / `pds_metabox_clean_rows()`. Each field is also registered in REST on `init` (priority 99) by `pds_metabox_rest_register()`: schema from `pds_metabox_rest_schema()`, sanitising by `pds_metabox_rest_clean()`, `auth_callback` on `edit_post` / `edit_term`; `_` keys skipped; `custom-fields` support added to the group's post types (PB-546). The builder is `admin/field-builder.js` (`window.PdsFieldBuilder.load()` / `.read()`, called by `data-collection.js`) | `pds_metabox_create()`: meta boxes on post screens and fields on term screens, saved as post/term meta |
-| `block_patterns` | `title`, `name`, `category`, `width`, `content` | No screen since PB-315; copied to editor patterns by `pds_migrate_patterns()` (see above) |
-| `users_roles` | a copy of `$wp_roles->roles` | `pds_users_roles_register()` on `init` |
-| `countries_list` | keyed by lower-case code: `name`, `code`, `dial_code`, `capital`, `flag`, `flag_1x1` | `pds_countries_register()` on activation |
-| `theme_parts` | the `template-parts/` tree | `pds_update_theme_parts()` |
-| `templates_meta` | per template part: the `features` and `options` that part declares | read by the Query, Taxonomies, Users Query and Theme Part blocks to build their **Template Options** panel |
+| `pds_block_patterns` | `title`, `name`, `category`, `width`, `content` | No screen since PB-315; copied to editor patterns by `pds_migrate_patterns()` (see above) |
+| `pds_users_roles` | a copy of `$wp_roles->roles` | `pds_users_roles_register()` on `init` |
+| `pds_countries_list` | keyed by lower-case code: `name`, `code`, `dial_code`, `capital`, `flag`, `flag_1x1` | `pds_countries_register()`, with the default options |
+| `pds_theme_parts` | the `template-parts/` tree | `pds_update_theme_parts()` |
+| `pds_templates_meta` | per template part: the `features` and `options` that part declares | read by the Query, Taxonomies, Users Query and Theme Part blocks to build their **Template Options** panel |
 
 The meta-box save handler checks `edit_post` and a nonce per box. Labels of Data Manager post types and taxonomies are registered with Polylang (`pll_register_string`) when it is active.
 

@@ -7,6 +7,9 @@
 
 //====> Create Window Object <====//
 window.PhenixBlocks = {
+    //====> Bundled Placeholder Image (assets/img/placeholder-<ratio>.svg), for the previews of blocks without an image <====//
+    placeholder : (ratio) => `${window.PDS_WP_KEY?.assetsBasePath || ''}img/placeholder-${ratio}.svg`,
+
     //====> Options Renderer: block attributes to classes, data-* attributes and styles, by the rules of src/blocks/options-map.json <====//
     OptionsRenderer : (options) => {
         //===> Deprecated save(): an older version's renderer (pds-legacy-renderers.js, PB-269) <===//

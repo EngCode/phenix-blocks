@@ -13,7 +13,7 @@ if (!defined('ABSPATH')) : die('You are not allowed to call this page directly.'
  * @since Phenix Blocks 1.0
  * @return string
 */
-function px_navigation_render($block_attributes, $content) {
+function pds_navigation_render($block_attributes, $content) {
     //===> Start Collecting Data <===//
     $markup = ''; ob_start();
 
@@ -30,7 +30,7 @@ function px_navigation_render($block_attributes, $content) {
         if (in_array($option_name, $excluded) || !isset($block_attributes[$option_name])) { continue; }
     
         //===> if its a Normal Values that should be string <===//
-        elseif (isNormalValue($option_value)) {
+        elseif (pds_is_normal_value($option_value)) {
             //===> Menu ID <===//
             if ($option_name === "menu_id") { $menu_id = 'data-id="'.esc_attr($option_value).'"'; }
             //===> Wrapper Classes <===//
@@ -57,30 +57,30 @@ function px_navigation_render($block_attributes, $content) {
         }
 
         //===> for Boolean Options <===//
-        elseif (isBooleanVal($option_value) && $block_attributes[$option_name]) {
+        elseif (pds_is_boolean_val($option_value) && $block_attributes[$option_name]) {
             //===> Dropdown Hover <===//
             if ($option_name === "hover") { $hover_mode = 'data-hover="'.esc_attr($option_value).'"'; }
             elseif ($option_name === "responsive") { $classNames = $classNames . (($block_attributes['collapse'] ?? 'md') === 'lg' ? " hidden-lg-down" : " hidden-md-down"); }
         }
 
         //===> if its object[group] Option like [style, typography, responsive] <===//
-        elseif (isObjectVal($option_value)) {
+        elseif (pds_is_object_val($option_value)) {
             //===> loop on the Object Options <===//
             foreach ($option_value as $sub_option => $sub_value) {
                 //===> Check if the attribute is Set <===//
                 if (!isset($block_attributes[$option_name][$sub_option])) { continue; }
 
                 //===> Normal strings and Arrays <===//
-                elseif (isNormalValue($sub_value)) {
+                elseif (pds_is_normal_value($sub_value)) {
                     //===> Typography <===//
                     if ($option_name === "typography") {
                         //===> Font Size <===//
                         if($sub_option === "size") {
-                            $nav_style .= "--font-size:".PxToREM(str_replace("fs-", "", $sub_value)).";"; 
+                            $nav_style .= "--font-size:".pds_px_to_rem(str_replace("fs-", "", $sub_value)).";"; 
                         } 
                         //===>  <===//
                         elseif($sub_option === "height") {
-                            $nav_style .= "--height:".PxToREM($sub_value).";";
+                            $nav_style .= "--height:".pds_px_to_rem($sub_value).";";
                         } 
                         //===> <===//
                         elseif($sub_option === "color") {
@@ -103,18 +103,18 @@ function px_navigation_render($block_attributes, $content) {
                         if($sub_option === "padding") {
                             //===> With Icons Mode <===//
                             if ($block_attributes['items_icon_op'] === true) {
-                                $nav_style .= "--space-in: 0px; padding-right:". PxToREM($sub_value)."; padding-left:". PxToREM($sub_value).";";
+                                $nav_style .= "--space-in: 0px; padding-right:". pds_px_to_rem($sub_value)."; padding-left:". pds_px_to_rem($sub_value).";";
                             } 
                             //===> Normal Mode <===//
                             else {
-                                $nav_style .= "--space-in:".PxToREM($sub_value).';';
+                                $nav_style .= "--space-in:".pds_px_to_rem($sub_value).';';
                             }
                         }
                     }
                 }
 
                 //===> for Object Options <===//
-                elseif (isObjectVal($sub_value) && $option_name === "style") {
+                elseif (pds_is_object_val($sub_value) && $option_name === "style") {
                     //====> Normal Background <====//
                     if ($sub_option === "background") {
                         $background_color = $sub_value['value'];
@@ -222,7 +222,7 @@ function px_navigation_render($block_attributes, $content) {
                     foreach ($menu_query->posts as $post) {
                         //===> Add Badge <===//
                         if ($block_attributes["count_badge"]) {
-                            $count_badge = '<span class="posts-count float-end">'.absint(get_post_views($post->ID)).'</span>';
+                            $count_badge = '<span class="posts-count float-end">'.absint(pds_get_post_views($post->ID)).'</span>';
                         };
                         //===> Create Item <===//
                         echo '<li><a href="'.esc_url(get_permalink($post->ID)).'">'.esc_html(get_the_title($post->ID)).wp_kses_post($count_badge).'</a></li>';
@@ -272,7 +272,7 @@ if (!function_exists('pds_navigation_dropdown_style')) :
             return is_string($value) && preg_match('/^(?:color|bg)-([a-z0-9-]+)$/', $value, $found) ? 'var(--wp--preset--color--'.$found[1].')' : '';
         };
         $size = function ($value) {
-            return is_numeric($value) && (float) $value >= 0 ? PxToREM((float) $value) : '';
+            return is_numeric($value) && (float) $value >= 0 ? pds_px_to_rem((float) $value) : '';
         };
         $map = array(
             'background' => array('--dropdown-background', $palette), 'background_hvr' => array('--dropdown-background-hvr', $palette),

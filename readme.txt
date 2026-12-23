@@ -21,7 +21,7 @@ The plugin is the engine and the theme is the paint: the plugin holds the blocks
 * **Layout:** Container, Grid Row, Grid Column, Group.
 * **Content:** Text Element, Button, Icon Element, Multimedia (images, video, sliders), Phenix Logo, List Item, Card.
 * **Navigation:** Dynamic Menu, Menu Item, Breadcrumb, Page Head.
-* **Dynamic content:** Posts Query, Users Query, Taxonomies, User Template, Theme Part, Logic Content, Custom Code.
+* **Dynamic content:** Posts Query, Users Query, Taxonomies, User Template, Theme Part, Logic Content.
 * **Interactive:** Popup/Modal.
 
 Every block has the same options: spacing, sizes, colours, typography, borders, flexbox, grid, position, effects, animations, sliders, and values per screen size with visibility toggles.
@@ -33,7 +33,7 @@ Bind block text, links and images to post fields, custom fields and site data.
 = CSS framework and front-end runtime =
 
 * Utility classes on a 0 to 100 spacing scale, a 12-column grid and breakpoints (`sm`, `md`, `lg`, `xl`).
-* Right-to-left stylesheets built in, with Arabic translations included.
+* Right-to-left stylesheets built in.
 * `window.Phenix`, a small library for menus, dropdowns, popups, tabs, sliders, sticky headers, counters, scroll animations and form validation. Extra libraries load only on pages that use them.
 
 = Data Manager =
@@ -84,7 +84,7 @@ No. The blocks work with any block theme. A theme can map its own colours and fo
 
 = Does it support right-to-left languages? =
 
-Yes. RTL stylesheets load automatically on RTL sites, and the plugin ships Arabic translations.
+Yes. RTL stylesheets load automatically on RTL sites.
 
 = Does the plugin send data anywhere? =
 

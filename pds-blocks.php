@@ -37,22 +37,8 @@ function pds_blocks_activate() {
 
 register_activation_hook(__FILE__, 'pds_blocks_activate');
 
-//====> Languages Path <====//
-if (!function_exists('pds_textdomain')) {
-	/**
-	 * Load the pds-blocks translations
-	 * @since Phenix WP 1.0
-	 * @return void
-	*/
-
-	function pds_textdomain() {
-		$languages = dirname(plugin_basename(__FILE__)). '/languages';
-		load_plugin_textdomain('pds-blocks', false, $languages);
-	}
-
-	add_action('plugins_loaded', 'pds_textdomain');
-}
-
+//=====> Plugin Options: old names and value cleaning (first: the admin files read options) <=====//
+require_once(PDS_BLOCKS_PATH . 'inc/pds-options.php');
 //=====> Admin Pages <=====//
 require_once(PDS_BLOCKS_PATH . 'admin/pds-admin.php');
 require_once(PDS_BLOCKS_PATH . 'admin/pds-default.php');
@@ -63,6 +49,8 @@ require_once(PDS_BLOCKS_PATH . 'inc/pds-optimizer.php');
 require_once(PDS_BLOCKS_PATH . 'inc/pds-spacing-collector.php');
 //===> GitHub updater: left out of the WordPress.org package <===//
 if (file_exists(PDS_BLOCKS_PATH . 'inc/pds-updater.php')) require_once(PDS_BLOCKS_PATH . 'inc/pds-updater.php');
+//===> Old names for existing sites and themes: left out of the WordPress.org package <===//
+if (file_exists(PDS_BLOCKS_PATH . 'inc/pds-legacy.php')) require_once(PDS_BLOCKS_PATH . 'inc/pds-legacy.php');
 //====> Assets and Blocks <====//
 require_once(PDS_BLOCKS_PATH . 'inc/pds-assets.php');
 require_once(PDS_BLOCKS_PATH . 'inc/pds-theme-json.php');

@@ -19,6 +19,8 @@ Fixed in 2.0.0-alpha.2 / 1.5.13 (PB-232): Query, Taxonomies, Users Query, Naviga
 
 ### Custom Code block
 
+GitHub package only: the WordPress.org package is built without this block.
+
 | Type | Output | Who can add it |
 |---|---|---|
 | HTML | the code as saved; WordPress's kses filtering applies to users without `unfiltered_html` | everyone who can edit the post |
@@ -31,9 +33,9 @@ Fixed in 2.0.0-alpha.2 / 1.5.13 (PB-232): Query, Taxonomies, Users Query, Naviga
 | Entry point | Capability | Nonce |
 |---|---|---|
 | `GET /wp-json/pds-blocks/v2/options` | `edit_posts` (the Google Fonts key needs `manage_options`) | the REST cookie nonce |
-| `POST/PUT/PATCH /wp-json/pds-blocks/v2/options` | `manage_options`; only the API options in `get_pds_options_list()` are saved | `X-WP-Nonce` checked in `write_prem` |
+| `POST/PUT/PATCH /wp-json/pds-blocks/v2/options` | `manage_options`; only the API options in `pds_get_options_list()` are saved, cleaned by `pds_sanitize_option_value()` | `X-WP-Nonce` checked in `write_prem` |
 | Settings forms (`options.php`) | `manage_options` (the menu pages) | `settings_fields()` |
-| AJAX `pds_import_posts` | `import` | `_ajax_nonce` (`wp_rest`) |
+| AJAX `pds_import_posts` | `import`, and the post type's `create_posts` and `publish_posts` for each post; custom fields need `edit_post_meta` on the field (protected ones `manage_options`); content is filtered without `unfiltered_html`; serialized objects are never rebuilt | `_ajax_nonce` (`wp_rest`) |
 | AJAX `pds_posts_exporter` | `export` | the same |
 | AJAX `pds_posts_remover` | `manage_options`; post type validated; trash unless permanent | the same |
 | `admin_post_pds_check_updates` | `update_plugins` | `pds_check_updates` |
@@ -41,7 +43,7 @@ Fixed in 2.0.0-alpha.2 / 1.5.13 (PB-232): Query, Taxonomies, Users Query, Naviga
 | Abilities `pds-blocks/list-blocks`, `list-patterns`, `list-data`, `list-content`, `get-design-tokens`, `get-site`, `check-markup` (`/wp-json/wp-abilities/v1/…`, MCP) | `edit_posts` (one post in `list-content`: `edit_post` on it) | the REST API's own check: cookie nonce or application password |
 | Ability `pds-blocks/create-content` | the post type's `create_posts`; `publish_posts` for `publish` and `private` | the same |
 | Abilities `pds-blocks/create-post-type`, `create-taxonomy`, `create-field-group`, `update-site-settings` | `manage_options` | the same |
-| Ability `pds-blocks/update-content` | `edit_post` on the post; `publish_posts` for `publish` and `private`; field values only for meta registered with `show_in_rest` (their sanitize callback runs) | the same |
+| Ability `pds-blocks/update-content` | `edit_post` on the post; `publish_posts` for `publish` and `private`; field values only for meta registered with `show_in_rest` that the user may edit (`edit_post_meta`; their sanitize callback runs) | the same |
 | Ability `pds-blocks/trash-content` | `delete_post` on the post; trash only | the same (REST `DELETE`) |
 | Abilities `pds-blocks/set-menu`, `list-templates`, `update-template` | `edit_theme_options` | the same |
 | Ability `pds-blocks/upload-media` | `upload_files`; a URL goes through `download_url()`, which uses `wp_safe_remote_get()` (no local or private addresses); base64 data is limited to the upload size; the type is read from the file, images only | the same |
@@ -62,7 +64,7 @@ Fixed in 2.0.0-alpha.2 / 1.5.13 (PB-232): Query, Taxonomies, Users Query, Naviga
 
 ## Output escaping elsewhere
 
-- **Admin panels.** They use `esc_html__()`, `esc_attr()` and `esc_url()`. The loading-screen custom code is printed with `wp_kses_post()`.
+- **Admin panels.** They use `esc_html__()`, `esc_attr()` and `esc_url()`. The loading-screen Custom HTML is printed with `wp_kses_post()`.
 - **The page loader's** values are escaped in `inc/loading.php`.
 - **Front-end JavaScript.** Some components build HTML from `data-*` attributes with template strings. Those attributes come from saved block markup, which WordPress already filtered for users without `unfiltered_html`. Keep it that way: don't read user input such as the URL or `location.hash` into `innerHTML`.
 

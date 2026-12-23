@@ -84,7 +84,7 @@ for (const file of readdirSync('tests/fixtures/blocks').filter(name => name.ends
 
 //===> 3. Spacing Collector: an off-scale value prints its CSS and keeps the responsive value of the same side <===//
 const spacing = await publish('Spacing collector', '<!-- wp:phenix/group {"style":{"pdt":"12","pdt-md":"20","mb":"7"}} -->\n<div class="wp-block-phenix-group pdt-12 pdt-md-20 mb-7"></div>\n<!-- /wp:phenix/group -->');
-const css = (spacing.html || '').match(/<style class="pds-custom-spacing">([\s\S]*?)<\/style>/)?.[1] || '';
+const css = (spacing.html || '').match(/<style id="pds-custom-spacing(?:-late)?-inline-css"[^>]*>([\s\S]*?)<\/style>/)?.[1] || '';
 const needed = ['.pdt-12{', '.pdt-md-20{', '.mb-7{'].filter(rule => !css.replace(/\s+/g, '').includes(rule));
 spacing.error ? fail(`spacing collector: could not publish (${spacing.error})`)
     : needed.length ? fail(`spacing collector: no CSS for ${needed.join(', ')}${css ? '' : ' (no pds-custom-spacing style at all)'}`)

@@ -39,7 +39,7 @@ export default function Edit({ attributes, setAttributes, clientId }) {
         //===> Fetch Template Part Meta <===//
         apiFetch({path: 'pds-blocks/v2/options'}).then(Response => {
             //===> Get Templates Meta List <===//
-            let templates_meta_list = Response['templates_meta'];
+            let templates_meta_list = Response['pds_templates_meta'];
 
             //====> Check if the Template part has the correct current template part name meta <====//
             if (templates_meta_list[`${attributes.part_name}`]) {

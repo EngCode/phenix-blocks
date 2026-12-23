@@ -12,7 +12,7 @@ title: "Theme Part"
 |---|---|
 | Name | `phenix/theme-part` |
 | Category | `phenix-blocks` |
-| Rendering | dynamic (PHP: `px_theme_part_render` in `src/blocks/theme-part/index.php`) |
+| Rendering | dynamic (PHP: `pds_theme_part_render` in `src/blocks/theme-part/index.php`) |
 | API version | 3 |
 | Parent | any |
 | Inner blocks | none |
@@ -78,7 +78,7 @@ Added options complete the theme's: an option with a key the theme already decla
 
 ## Output
 
-Dynamic (rendered in PHP by `px_theme_part_render`): `get_template_part('template-parts/(name)', null, $attributes)`. The block's attributes are passed to the template part as its `$args`.
+Dynamic (rendered in PHP by `pds_theme_part_render`): `get_template_part('template-parts/(name)', null, $attributes)`. The block's attributes are passed to the template part as its `$args`.
 
 ## Post parts as Phenix blocks
 

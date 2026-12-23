@@ -11,8 +11,6 @@ source_modified: 2025-01-10
 
 ![Post Types](/images/2025/01/cpt.avif)
 
-| Field | What it sets |
-|---|---|
 The full form (**Advanced**) shows **Names** and **Settings**; **Editor**, **URLs**, **Visibility** and **Admin** are collapsed, since most types keep their defaults there:
 
 | Field | What it sets |

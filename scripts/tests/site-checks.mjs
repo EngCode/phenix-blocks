@@ -101,16 +101,13 @@ spacing.error ? fail(`spacing collector: could not publish (${spacing.error})`)
     : needed.length ? fail(`spacing collector: no CSS for ${needed.join(', ')}${css ? '' : ' (no pds-custom-spacing style at all)'}`)
     : pass('spacing collector: pdt-12, pdt-md-20 (same side) and mb-7 have CSS');
 
-//===> 4. A New Site Starts Clean (1.9.2): no post type entry, no demo patterns, core layout styles kept with other themes <===//
+//===> 4. A New Site Starts Clean (1.9.2): no post type entry and no demo patterns <===//
 const fresh = (await api('/pds-blocks/v2/options')).data || {};
 const core = (await api('/wp/v2/types/post?context=edit')).data;
 const empty = value => value && Object.keys(value).length === 0;
 !empty(fresh.pds_types) || !empty(fresh.pds_block_patterns) ? fail(`defaults: a new site has post types or old patterns (${JSON.stringify(fresh.pds_types)}, ${fresh.pds_block_patterns?.length} patterns)`)
     : core?.has_archive || core?.name !== 'Posts' ? fail(`defaults: the core Posts type is changed (${core?.name}, archive ${core?.has_archive})`)
     : pass('defaults: a new site keeps the core Posts and has no demo patterns');
-const layout = await publish('Core layout', '<!-- wp:group {"layout":{"type":"flex"}} --><div class="wp-block-group"><!-- wp:paragraph --><p>x</p><!-- /wp:paragraph --></div><!-- /wp:group -->');
-(layout.html || '').includes('is-layout-flex') ? pass('defaults: core blocks keep their layout with a theme that is not a Phenix theme')
-    : fail('defaults: the layout classes of core blocks are removed with a theme that is not a Phenix theme');
 
 //===> 5. Old Stored Patterns (PB-199, PB-315): an import of older data still reaches the editor and the pattern block,
 // and opening the dashboard copies each pattern into an editor pattern <===//

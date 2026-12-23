@@ -53,7 +53,7 @@ You can also open each page in the editor and save it. Until then the old blocks
 | Image dimensions optimizer (`pds_seo_image_dimensions`) | Gone. WordPress adds image dimensions itself |
 | Thumbnail optimizer (always on) | **Image Sizes**: choose the sizes to generate, **Generate all image sizes**, **Keep large originals as uploaded** |
 | Loading screen (shown whenever it had settings) | **Enable Loading Screen** switch (`pds_loading_enable`) |
-| Core layout styles removed (always) | **Remove Core Layout Styles** switch (`pds_remove_layout_support`), on for existing sites; new sites start with it on only with a Phenix theme |
+| Core layout styles removed (always) | **Remove Core Layout Styles** switch (`pds_remove_layout_support`), on by default |
 | | **Include pre-releases** (`pds_update_prerelease`) for the GitHub updater |
 
 The old options are no longer registered, but their stored values are left in the database. Every current option is on [Optimization Settings](/editor/optimization) and in the [options list](/developer/options).

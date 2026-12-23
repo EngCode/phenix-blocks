@@ -7,10 +7,9 @@ $direction-end: right;
 /*==== Required Modules ====*/
 @import 'assets/mixin';     //===> SASS Mixin
 
-/*==== GB Editor ====*/
+/*==== Shared Pieces ====*/
+@import "integration/wp-presets";  //===> Theme color variables (mixin)
 @import "admin/ui-icons";  //===> Icon SVG map (variables only)
-@import "admin/side-panel";
-@import "admin/blocks-list";
 
 /*==== Phenix Blocks ====*/
-@import "admin/phenix-blocks";
+@import "admin/phenix-controls";

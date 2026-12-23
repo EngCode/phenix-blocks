@@ -83,7 +83,7 @@ User and theme-developer docs are on the VitePress site in `docs/`; the referenc
 - Phenix front-end components and utilities (`window.Phenix` scripts, `phenix.css`) are the core of the design system: improve them in place, never replace or remove them (no switching menus, popups and the like to another runtime such as the Interactivity API). Maintainer, 2026-12-17, after such a switch regressed menus and popups and was reverted.
 
 **Styles and docs**
-- Admin CSS stays inside `.pds-ui` (`npm run check:admin-css`).
+- Admin CSS stays inside `.pds-ui` (`npm run check:admin-css`). Don't restyle WordPress's own editor UI, core blocks or the editor layout (PB-609).
 - Use `REM()` and `$direction-start` / `$direction-end`.
 - Custom spacing values belong to the spacing collector, not to Sass.
 - A change to a block, option, hook or editor control updates its docs page in the same commit: run `npm run docs:ref`, then write the notes. A change to how the code works updates its `wiki/` page.

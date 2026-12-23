@@ -6,7 +6,7 @@ Everything about loading CSS, JavaScript and fonts is in `inc/pds-assets.php`. T
 
 `phenix_core()` runs on `wp_enqueue_scripts` (front end) and on `enqueue_block_assets` (editor shell and canvas):
 
-- **Stylesheets.** It registers `phenix` and `phenix-utils`, using the `-rtl` builds when `is_rtl()`. It enqueues them everywhere except the editor shell (`pds_is_editor_shell()`).
+- **Stylesheets.** It registers `phenix` and `phenix-utils`, using the `-rtl` builds when `is_rtl()`. It enqueues them everywhere except the editor shell (`pds_is_editor_shell()`). In the shell `phenix` is an empty handle (no file), so a theme style that depends on `phenix` still loads there without bringing `phenix.css` with it.
 - **Script.** It enqueues `phenix` (`assets/js/phenix.js`) and attaches `PDS_WP_KEY` to it with `wp_localize_script`.
 
 `PDS_WP_KEY` (`pds_wp_key_data()`):

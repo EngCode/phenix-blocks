@@ -456,9 +456,6 @@ window.PhenixBlocks = {
             //===> Run Menus <===//
             the_document.querySelectorAll(".px-navigation").forEach(element => Phenix(element).menu());
 
-            //===> Run Utilites <===//
-            Phenix(the_document).utilities("form");
-
             //===> Icons List <===//
             the_document.querySelectorAll('li[data-icon]').forEach((list) => {
                 if (list.getAttribute('data-icon')) {

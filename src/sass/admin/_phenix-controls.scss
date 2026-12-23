@@ -1,4 +1,80 @@
-/*==== Phenix block controls (editor shell) ====*/
+/*==== Phenix controls in the editor shell (admin.css) ====*/
+//===> Only Phenix's own controls: every selector starts with .pds-ui or .px-gb-*, checked by `npm run check:admin-css`. <===//
+//===> Nothing here may style a WordPress component, and no .wp-block / .editor-styles-wrapper selector: WordPress copies a sheet that has one into the canvas. <===//
+
+/*==== Colors: the theme's presets, on a light surface whatever the theme's own scheme is ====*/
+.pds-ui {
+	@include wp_presets;
+	--typography-color : #111111;
+	--component-bg-lvl-1 : #FFFFFF;
+	--component-bg-lvl-2 : #F2F2F2;
+	--component-bg-lvl-3 : #F5F5F5;
+	--component-tx-lvl-1 : var(--dark-color);
+	--component-tx-lvl-2 : var(--gray-color);
+	--component-tx-lvl-3 : var(--dark-light);
+	/*=== Assets Colors ====*/
+	--gray-color    : #868e96;
+	--dark-color    : #14171a;
+	/*=== Assets Lighter ====*/
+	--gray-light    : #d9dde1;
+	--dark-light    : #343a40;
+}
+
+/*==== Fields in the Block Panels ====*/
+.pds-ui.components-panel__body {
+	.form-control {--border-color: #{rgba(#000, 0.2)};}
+	.components-base-control {margin-bottom: 10px;}
+	.components-base-control .components-base-control__field {margin-bottom: 0;}
+}
+
+/*==== Options Layout ====*/
+.pds-ui .option-control.inline-block {display: inline-flex;}
+.pds-ui .flexbox .option-control:hover {z-index: 10; position: relative;}
+
+/*==== Checkboxes ====*/
+.pds-ui.components-panel__body .option-control[data-type="checkbox"] {
+	.pxi-check::before {padding: 3px;}
+	input:checked + .pxi-check::before {color: #FFF; background-color: var(--pds-color-primary, #3858e9);}
+}
+
+/*==== Stacked Select Options ====*/
+.pds-ui .px-select.stacked-options .px-select-options[style*="display: block"] {
+	flex-wrap: wrap;
+	text-align: center;
+	display: flex!important;
+	.px-select-option {
+		flex-grow: 1;
+		font-size: 12px;
+		padding: 8px 10px;
+		min-width: 33.333%;
+		&.px-selected {opacity: 0.5;}
+		i[class*="fa-"] {top: -1px; position: relative;}
+		border-#{$direction-end}: 1px solid rgba(0,0,0, 0.1);
+	}
+	.px-select-group {width: 100%; clear: both;}
+}
+
+.pds-ui .px-select.pds-tm-control.stacked-options {background-image: map-get($pxi-icons, plus);}
+
+/*==== Block Toolbar: the Quick Settings group ====*/
+.pds-ui .px-dropdown-list {line-height: normal;}
+.pds-ui .px-dropdown-list .components-input-control__backdrop {pointer-events: none!important;}
+
+.pds-ui.components-toolbar-group {
+	.inline-block .form-control {
+		height: calc(100% - 2px);
+		margin-top: 1px;
+		border: 0 none;
+		border-radius: 0;
+		border-#{$direction-end}: 1px solid rgba(#000, 0.4);
+		.px-select-toggle {font-size: 13px;}
+	}
+	.option-control[data-type="checkbox"], .option-control[data-type="radio"] {
+		span::before {padding: 2px;}
+	}
+	.form-control span {pointer-events: none;}
+}
+
 /*==== General Component ====*/
 .px-gb-component {
 	//===> Chessboard Backgrounds <===//
@@ -37,16 +113,6 @@
 	.option-control[data-type="button"] input:checked ~ .btn {
 		color: #fff;
 		background-color: var(--pds-color-primary);
-	}
-
-	.lined-tabs .btn.outline {
-		border: 0px none!important;
-		border-bottom: 1px solid var(--pds-color-text)!important;
-		&.primary {
-			border-width: 0px!important;
-			border-color: var(--pds-color-primary);
-			border-bottom-width: 1px!important;
-		}
 	}
 
 	/*==== Checkboxes ====*/
@@ -122,39 +188,5 @@
 	margin-right: -15px;
 }
 
-/*==== Block Icons ====*/
-.pxi {
-	position: relative;
-	&::before {
-		top: 0;
-		left: 0;
-		content: '';
-		width: 100%;
-		height: 100%;
-		position: absolute;
-		background-size: 1em;
-		background-position: center;
-		background-repeat: no-repeat;
-		transition: -webkit-filter 0.3s;
-		-webkit-transition: -webkit-filter 0.3s;
-		transition: filter 0.3s;
-		transition: filter 0.3s, -webkit-filter 0.3s;
-	}
-
-	&::after {position: absolute;}
-}
-
-.pxi.px-active::before, .pxi.active::before,.option-control[data-type="button"] input:checked ~ .pxi::before {
-	-webkit-filter: invert(64%) sepia(15%) saturate(2099%) hue-rotate(95deg) brightness(88%) contrast(87%);
-	        filter: invert(64%) sepia(15%) saturate(2099%) hue-rotate(95deg) brightness(88%) contrast(87%);
-}
-
-/*==== Counter Input ====*/
-.px-counter-input {top: -1px;}
-
-.flex-alignment-btns .btn.tiny {width: 1.65rem;}
-
-.flex-gap-fix {gap: calc(7px);}
-
-/*==== Align Icons: moved to _editor-icons.scss (pds-admin.css) ====*/
-
+/*==== Number Field ====*/
+.pds-ui .flex-gap-fix {gap: calc(7px);}

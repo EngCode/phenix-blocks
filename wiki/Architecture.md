@@ -72,7 +72,7 @@ flowchart TD
 | Text fonts | yes | yes | no | no | no |
 | Icon font chosen in settings | yes | yes | yes (icon picker preview) | no | no |
 | `pds-editor-canvas.css` | no | yes | no | no | no |
-| `admin.css` (editor shell fixes) | no | no | yes | no | no |
+| `admin.css` (Phenix controls, scoped) | no | no | yes | no | no |
 | `pds-phenix-ui.css` + `pds-admin.css` (scoped to `.pds-ui`) | no | no | yes | yes | yes |
 | Font Awesome 6 Free (the plugin's own UI icons) | no | no | yes | yes | no |
 | `admin/scripts.js` | no | no | no | yes | no |

@@ -74,19 +74,27 @@ if (!function_exists('phenix_core')) :
         $version = PDS_BLOCKS_VERSION;
         $assets_url = plugin_dir_url(__DIR__)."assets/";
 
+        //====> Editor shell: "phenix" is an empty handle there, so a theme style that depends on it doesn't bring phenix.css with it <====//
+        $is_shell = pds_is_editor_shell();
+        $phenix_css = $is_shell ? false : $assets_url.(is_rtl() ? 'css/phenix-rtl.css' : 'css/phenix.css');
+
+        //====> The shell and the canvas share their registered styles: register again when the file is not the one for this document <====//
+        $registered = wp_styles()->query('phenix', 'registered');
+        if ($registered && $registered->src !== $phenix_css) wp_deregister_style('phenix');
+
         //====> Phenix CSS <====//
         if (!is_rtl()) :
             //====> Phenix LTR <====//
-            wp_register_style('phenix', $assets_url. 'css/phenix.css', array(), $version);
+            wp_register_style('phenix', $phenix_css, array(), $version);
             wp_register_style('phenix-utils', $assets_url. 'css/phenix-utils.css', array('phenix'), $version);
         else :
             //====> Phenix RTL <====//
-            wp_register_style('phenix', $assets_url. 'css/phenix-rtl.css', array(), $version);
+            wp_register_style('phenix', $phenix_css, array(), $version);
             wp_register_style('phenix-utils', $assets_url. 'css/phenix-utils-rtl.css', array('phenix'), $version);
         endif;
 
         //====> Phenix CSS: front end and canvas iframe; never the editor shell or admin screens <====//
-        if (!pds_is_editor_shell()) {
+        if (!$is_shell) {
             wp_enqueue_style('phenix');
             wp_enqueue_style('phenix-utils');
         }
@@ -416,7 +424,7 @@ if (!function_exists('pds_admin_style') && is_admin()) :
         $rtl = is_rtl() ? '-rtl' : '';
         $is_editor = current_filter() === 'enqueue_block_editor_assets';
 
-        //===> Editor shell: sidebar/block-list styles (phenix.js comes from enqueue_block_assets there) <===//
+        //===> Editor shell: the Phenix controls' own styles (phenix.js comes from enqueue_block_assets there) <===//
         if ($is_editor) {
             wp_enqueue_style('pds-admin', $url.'assets/css/admin'.$rtl.'.css', array(), $version);
         }

@@ -40,6 +40,7 @@ $px-reset-classes: false;
 $px-reset-classes: true;
 
 /*==== Phenix Components and Utilities, scoped ====*/
+$px-wp-blocks: false;
 .pds-ui {
     @import 'assets/reset-classes';
     @import 'grid/main';

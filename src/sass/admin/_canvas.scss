@@ -2,15 +2,12 @@
 //===> Loaded only with the canvas assets (pds-editor-canvas.css), never in the editor shell. Phenix variables are fine here. <===//
 
 
-/*==== Canvas Overflow Fix ====*/
-// .interface-interface-skeleton__html-container {overflow: hidden;}
-
 /*==== GB Editor Blocks List ====*/
 .editor-styles-wrapper {
 	/*==== Set Color/Background/Font for PDS ====*/
 	color: var(--typography-color, inherit)!important;
 	background-color: var(--body-bg)!important;
-	font-family: var(--secondary-font)!important;
+	font-family: var(--secondary-font), "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"!important;
 
 	/*==== Popups Color Fix ====*/
 	.components-popover {color: #2b2b2b;}
@@ -55,41 +52,6 @@
 	h5:not(#{$headlines_filter}) {font-size: REM(20);}
 	h6:not(#{$headlines_filter}) {font-size: REM(17);}
 	
-	h1:not([class*="mt-"]), h2:not([class*="mt-"]), h3:not([class*="mt-"]),
-	h4:not([class*="mt-"]), h5:not([class*="mt-"]), h6:not([class*="mt-"]) {margin-top: 0;}
-	
-	h1:not([class*="mb-"]), h2:not([class*="mb-"]), h3:not([class*="mb-"]),
-	h4:not([class*="mb-"]), h5:not([class*="mb-"]), h6:not([class*="mb-"]) {margin-bottom: 15px;}
-
-	.wp-block-image {
-		display: inline-block!important;
-		&:not([class*="mb"]) {margin-bottom: 0;}
-
-		figcaption {
-			overflow: hidden;
-			text-overflow: ellipsis;
-			margin-bottom: 0 !important;
-			white-space: nowrap !important;
-		}
-
-		img {max-width: 100%!important; height: auto!important;}
-		.components-resizable-box__container {max-width: 100%!important; height: auto!important;}
-	}
-
-	/*==== Editor Page Title ====*/
-	.edit-post-visual-editor__post-title-wrapper {
-		margin: 0;
-		font-size: 14px;
-		padding-top: 1rem;
-		padding-bottom: 1rem;
-		background-color: rgba(#000, 0.05);
-		.wp-block-post-title {
-			padding-right: 30px;
-			padding-left: 30px;
-			text-align: center;
-		}
-	}
-
 	/*==== Blocks IS Selected ====*/
 	.wp-block:not(.is-selected) {
 		> .pds-replace-btn {opacity: 0; visibility: hidden;}
@@ -105,7 +67,6 @@
 		/*==== Reset Blocks ====*/
 		// .gpy-fix, .last-row {margin-bottom: 0;}
 		.px-dropdown-list {display: none;}
-		.wp-block-cover {overflow: hidden;}
 		.rich-text:not(.is-selected) {margin-top: 0;}
 		.wp-block-design-px-section {outline: 1px dashed rgba(#000, 0.15);}
 		p.rich-text:not([class*="lineheight"]) {line-height: var(--line-height);}
@@ -124,40 +85,12 @@
 	.block-editor-block-list__block {
 		//====> Position Fix in Editor <====//
 		> .block-editor-block-list__layout.position-rv {position: static!important;}
-
-		/*==== Blocks Placeholder ====*/
-		.components-placeholder {
-			min-height: 0;
-			padding: 20px;
-			border-radius: 6px;
-			margin-top: 10px!important;
-			margin-bottom: 10px!important;
-			.components-base-control, > div {width: 100%;}
-			.components-placeholder__label {margin-bottom: 10px;}
-			.components-select-control__input, .components-combobox-control__input {
-				height: 32px;
-				border-radius: 5px;
-				border-color: rgba(#000, 0.2)!important;
-			}
-		}
-
-		/*==== Post Content ====*/
-		&.wp-block-post-content > p {
-			margin: auto;
-			padding: 0 30px;
-			max-width: 640px;
-			margin-bottom: 10px;
-			line-height: var(--line-height);
-			&:first-child {padding-top: 30px;}
-			&:last-child  {padding-bottom: 30px;}
-		}
 	}
 
 	/*==== ... ====*/
 	.splide {visibility: visible;}
 	.wp-block-phenix-button {pointer-events: all!important;}
 	.block-editor-inserter {border-color: rgba(#000, 0.1);}
-	.wp-block-image .components-resizable-box__container img {display: inline-block!important;}
 
 	/*==== Full Screen Fix ====*/
     .px-slider {
@@ -321,9 +254,6 @@
 		> .px-map-empty {inset: 0; display: flex; position: absolute; align-items: center; justify-content: center; font-size: 14px; background-color: rgba(#000, 0.05);}
 	}
 }
-
-/*==== Add Space for Toolbar ====*/
-body .wp-site-blocks {padding-top: 4rem;}
 
 /*==== List Items with Text/Icon ====*/
 .block-editor-rich-text__editable.rich-text {cursor: text;}

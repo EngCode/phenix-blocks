@@ -1,3 +1,6 @@
+//===> $px-wp-blocks: rules for .wp-block-* classes. Off in the admin build: WordPress copies any editor sheet that has them into the canvas <===//
+$px-wp-blocks: true !default;
+
 /**======> Reference By Comment <======
  * ===> 01 - Progress Bars
  * ===> 02 - Sticky Elements
@@ -200,7 +203,7 @@
     //====> Overlay Fix <====//
     &[class*="overlay"]::before {display: none!important;}
     //====> Full Screen inside Core Constrained Layouts (they cap their children at the content width) <====//
-    &.wp-block-phenix-popup:not([class*="w-max-"]) {max-width: none;}
+    @if $px-wp-blocks {&.wp-block-phenix-popup:not([class*="w-max-"]) {max-width: none;}}
     //====> Padding <====//
     &:not([class*="pdy-"]):not([class*="pdt-"]) {padding-top: 2rem;}
     &:not([class*="pdy-"]):not([class*="pdb-"]) {padding-bottom: 2rem;}

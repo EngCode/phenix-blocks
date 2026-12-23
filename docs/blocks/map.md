@@ -46,9 +46,13 @@ title: "Google Maps"
 
 <!-- hand-written: usage notes go below this line -->
 
+::: info Added in 1.9.2
+Earlier versions don't have this block.
+:::
+
 ## What it is for
 
-A Google map, alone or beside a list of branches: clicking a branch shows it on the map. Every part is its own block with the shared option sets (PB-183):
+A Google map, alone or beside a list of branches: clicking a branch shows it on the map. Every part is its own block with the shared option sets:
 
 - **Google Maps** (this block): the wrapper, built on the [Group](./group).
   - [Map View](./map-view): the map.

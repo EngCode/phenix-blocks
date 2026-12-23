@@ -162,4 +162,4 @@ When you can't add classes to each control (for example in forms printed by anot
 </form>
 ```
 
-Before 2.0.0-alpha.2 this did not work: an invalid selector stopped the script (PB-150).
+Before 2.0.0-alpha.2 this did not work: an invalid selector stopped the script.

@@ -46,6 +46,10 @@ title: "Tab Panel"
 
 <!-- hand-written: usage notes go below this line -->
 
+::: info Added in 1.9.2
+Earlier versions don't have this block.
+:::
+
 ## What it is for
 
 One panel of a [Tabs](./tabs) block, inside [Tabs Panels](./tabs-panels). It is a [Group](./group) with all its options and any blocks inside; a new panel starts with a title and a paragraph.

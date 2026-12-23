@@ -45,6 +45,10 @@ title: "Timer Label"
 
 <!-- hand-written: usage notes go below this line -->
 
+::: info Added in 1.9.2
+Earlier versions don't have this block.
+:::
+
 ## What it is for
 
 The label of a [Timer Unit](./timer-unit) (Days, Hours, …): the [Text](./text) block with its typography, colors and spacing options. Delete it for a timer without labels.

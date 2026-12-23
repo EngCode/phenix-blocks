@@ -11,7 +11,7 @@
 import { withBase } from 'vitepress';
 
 /*====> Page Data <====*/
-const playground = 'https://playground.wordpress.net/?blueprint-url=https://engcode.github.io/phenix-blocks/blueprint.json',
+const playground = 'https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/EngCode/phenix-blocks/main/docs/public/blueprint.json',
       github     = 'https://github.com/EngCode/phenix-blocks';
 
 //====> Icon Paths (24px stroke icons) <====//
@@ -32,11 +32,11 @@ const icons: Record<string, string> = {
 
 //====> Numbers Taken From the Code <====//
 const numbers = [
-    { value: '23', label: 'blocks' },
+    { value: '6.8+', label: 'WordPress' },
     { value: '0–100', label: 'spacing scale' },
     { value: '12', label: 'grid columns' },
     { value: '4', label: 'breakpoints' },
-    { value: '9', label: 'agent abilities' },
+    { value: '18', label: 'agent abilities' },
     { value: 'LTR + RTL', label: 'every stylesheet' },
 ];
 
@@ -65,7 +65,7 @@ const features = [
 //====> Agent Pieces <====//
 const agentParts = [
     { title: 'The skill', text: 'The block grammar, every Phenix class, the spacing and breakpoint rules and 30 checked sections from real sites.', link: 'https://github.com/EngCode/phenix-blocks/tree/main/skills/phenix-blocks', external: true },
-    { title: 'The abilities', text: 'Nine actions on the WordPress Abilities API: read blocks, patterns and tokens, check markup, create pages and Data Manager items.', link: '/developer/abilities' },
+    { title: 'The abilities', text: '18 actions on the WordPress Abilities API: read blocks, patterns and tokens, check markup, create pages and Data Manager items.', link: '/developer/abilities' },
     { title: 'The blueprint', text: 'A WordPress Playground blueprint that installs Phenix Blocks, for Playground and for studio create.', link: '/agents/' },
     { title: 'llms.txt', text: 'These docs as plain text for agents: an index and a full file, built with the site.', link: '/llms.txt', external: true },
 ];
@@ -89,7 +89,7 @@ const href = (link: string) => link.startsWith('http') ? link : withBase(link);
             <div class="px-hero-text">
                 <p class="px-eyebrow">Phenix Design System · WordPress plugin</p>
                 <h1 class="px-hero-title">Build WordPress sites with <span class="px-gradient-text">one class vocabulary</span></h1>
-                <p class="px-hero-lead">Phenix Blocks adds 23 layout and content blocks, a utility-first CSS framework and a front-end runtime to WordPress. Every block speaks the same classes, so a layout reads the same in the editor, on the front end and in the saved markup.</p>
+                <p class="px-hero-lead">Phenix Blocks adds layout, content and interactive blocks, a utility-first CSS framework and a front-end runtime to WordPress. Every block speaks the same classes, so a layout reads the same in the editor, on the front end and in the saved markup.</p>
                 <div class="px-actions">
                     <a class="px-btn px-btn-brand" :href="href('/getting-started/')">Get started</a>
                     <a class="px-btn px-btn-alt" :href="href('/blocks/')">Browse the blocks</a>

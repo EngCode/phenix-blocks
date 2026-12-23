@@ -45,9 +45,18 @@ CI runs on pushes to `main`, `v1.x` and `v2*`, and on pull requests:
 4. `npm run docs:check`.
 5. `npm run build`. If the built files differ from the commit, a warning lists them.
 
-## Docs site (`.github/workflows/docs.yml`)
+## Docs site
 
-On pushes to `v2.0.0-alpha` and `main`, the workflow runs `npm run docs:build` and deploys the built site to GitHub Pages. Pushing both branches at once starts two runs; the `pages` concurrency group cancels one of them, and the other deploys the same commit. The site lives at `https://engcode.github.io/phenix-blocks/`. After the VitePress build, `scripts/docs/llms.mjs` writes `llms.txt` (every page with its first paragraph, for AI agents) and `llms-full.txt` (every page's Markdown) into the built site.
+The site is built twice from the same source:
+
+- **`https://design.phenixthemes.com`**, the main address: a Cloudflare Worker named `phenix-blocks`, connected to this repository. Cloudflare builds it on every push to `main` with `DOCS_BASE=/ DOCS_URL=https://design.phenixthemes.com npm run docs:build`. `wrangler.jsonc` holds the folder to publish and the 404 page; the build command and the domain are set in the Cloudflare dashboard.
+- **`https://engcode.github.io/phenix-blocks/`**, the older address, kept for existing links: GitHub Pages, from `.github/workflows/docs.yml`.
+
+`DOCS_BASE` is the path the site is served from. `DOCS_URL` is the address in the canonical links, the sitemap and `llms.txt`; both builds use the main one, so search engines list one site. Playground links read the blueprint from `raw.githubusercontent.com`, so they work whatever the docs address is.
+
+### GitHub Pages (`.github/workflows/docs.yml`)
+
+On pushes to `v2.0.0-alpha` and `main`, the workflow runs `npm run docs:build` and deploys the built site to GitHub Pages. Pushing both branches at once starts two runs; the `pages` concurrency group cancels one of them, and the other deploys the same commit. After the VitePress build, `scripts/docs/llms.mjs` writes `llms.txt` (every page with its first paragraph, for AI agents) and `llms-full.txt` (every page's Markdown) into the built site.
 
 Settings → Pages → Source must be **GitHub Actions**. With "Deploy from a branch", GitHub runs Jekyll on the raw Markdown in `docs/` and serves that instead (a plain page with `::: info` as text).
 
@@ -56,7 +65,7 @@ The site's theme is in `docs/.vitepress/theme/`: it extends the default VitePres
 CI also runs `npx vitepress build docs`, so a page that breaks the build fails CI, not only the Pages run. VitePress compiles Markdown as Vue templates and stops on dead links. `docs/changelog.md` includes the root `changelog.md`, so in the changelog:
 
 - put text such as `<Name>` in backticks: a bare `<Name>` is read as an unclosed HTML element;
-- link to a docs page by its site URL (`https://engcode.github.io/phenix-blocks/blocks/query`), not by its path in the repository (`docs/blocks/query.md`), which is a dead link on the site.
+- link to a docs page by its site URL (`https://design.phenixthemes.com/blocks/query`), not by its path in the repository (`docs/blocks/query.md`), which is a dead link on the site.
 
 ## Wiki (`.github/workflows/wiki.yml`)
 

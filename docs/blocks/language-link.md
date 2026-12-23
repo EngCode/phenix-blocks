@@ -54,6 +54,10 @@ title: "Language Link"
 
 <!-- hand-written: usage notes go below this line -->
 
+::: info Added in 1.9.2
+Earlier versions don't have this block.
+:::
+
 ## What it is for
 
 One link of a [Language List](./language-list). Style it once: the server repeats it for every language of the [Languages](./languages) block.

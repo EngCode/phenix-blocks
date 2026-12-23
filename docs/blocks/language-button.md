@@ -54,6 +54,10 @@ title: "Language Button"
 
 <!-- hand-written: usage notes go below this line -->
 
+::: info Added in 1.9.2
+Earlier versions don't have this block.
+:::
+
 ## What it is for
 
 The button of a [Languages](./languages) block in the Dropdown layout: it shows the current language and opens the list.

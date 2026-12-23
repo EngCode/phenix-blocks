@@ -59,7 +59,7 @@ The site logo for headers: a link to the home page with the logo image, an optio
 
 ## Editor options
 
-- **Sidebar** (PB-500):
+- **Sidebar**:
   - **Logo:** **Height** (maximum logo height, required) and **Width (optional)** side by side; **Logo** and **Favicon** uploads; chip **Mobile Logo** (a second logo on small screens); **Use as Site Logo and Icon** writes the logo and favicon into the site settings (Site Logo and Site Icon).
   - **Mobile Logo** (when the chip is on): chip **Use the Favicon**, or a **Mobile Logo** upload.
 - No toolbar options.

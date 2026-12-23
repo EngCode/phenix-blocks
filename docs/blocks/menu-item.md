@@ -43,7 +43,7 @@ title: "Menu Item"
 
 ## What it is for
 
-One link of a [Dynamic Menu](./navigation) set to **Custom Items** (PB-532). Menu Items inside a Menu Item make its dropdown. It can only be added inside a Dynamic Menu or another Menu Item.
+One link of a [Dynamic Menu](./navigation) set to **Custom Items**. Menu Items inside a Menu Item make its dropdown. It can only be added inside a Dynamic Menu or another Menu Item.
 
 ## Editor options
 

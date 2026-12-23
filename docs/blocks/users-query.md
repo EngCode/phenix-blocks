@@ -62,7 +62,7 @@ Lists site users (for example a team page). As in [Posts Query](./query.md) and 
 
 ## Output
 
-The block saves its inner blocks (a Grid Row holding the Card) with no wrapper of its own. The Card renders the users on the server (or User Template in blocks saved before PB-503).
+The block saves its inner blocks (a Grid Row holding the Card) with no wrapper of its own. The Card renders the users on the server (or User Template in blocks saved before 1.7.0).
 
 The query only uses the options above (`pds_users_query_args()`): roles, order, order by, max items and has posts. Any other key in the `query` attribute is ignored.
 

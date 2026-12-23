@@ -5,7 +5,7 @@ verified: 2026-12-14
 
 # Dynamic Values
 
-Text, Button, Media Element and Icon Element can show a value of the current item in place of what you typed: a post's title, a user's name, a term's link, and so on (PB-500). This uses WordPress block bindings with one source, `phenix/data` (**Phenix Data**).
+Text, Button, Media Element and Icon Element can show a value of the current item in place of what you typed: a post's title, a user's name, a term's link, and so on. This uses WordPress block bindings with one source, `phenix/data` (**Phenix Data**).
 
 In the block sidebar, open **Attributes** (WordPress's block bindings panel), pick the attribute and then the field. The editor shows the field's value; an empty field, or one it can't read, shows the saved text, or the field's name in brackets when nothing is saved (for example `[Meta Field]`). On the front end the value is read when the page is shown.
 
@@ -36,7 +36,7 @@ The fields depend on where the block is:
 | Post | `terms` | term names, comma-separated, of the taxonomy picked under **Dynamic Value Options** (default Categories) |
 | Post | `share` | the post's address on a share page: Facebook, X, LinkedIn, WhatsApp, Telegram or email (the network picked under **Dynamic Value Options**; for a Button link) |
 | Post | `meta` | a post meta value (the key picked under **Dynamic Value Options**) |
-| Any | `page_title` | **Page Title** (PB-527): the title of the page being viewed, whatever the item in context: the archive title on archives, the post or page title on single views, else the document title (`pds_page_title()`, filter `pds_page_title`). The editor shows the title of the post being edited, or the field name in a template |
+| Any | `page_title` | **Page Title**: the title of the page being viewed, whatever the item in context: the archive title on archives, the post or page title on single views, else the document title (`pds_page_title()`, filter `pds_page_title`). The editor shows the title of the post being edited, or the field name in a template |
 | User | `name`, `first_name`, `last_name`, `description`, `avatar`, `posts_url`, `website`, `posts_count` | as in [User Template](../../blocks/user-template.md#user-data-fields) |
 | Term | `name`, `description`, `count`, `link`, `meta` | the term's fields, or a term meta value |
 

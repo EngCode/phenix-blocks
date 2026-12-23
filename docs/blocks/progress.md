@@ -40,6 +40,10 @@ title: "Progress"
 
 <!-- hand-written: usage notes go below this line -->
 
+::: info Added in 1.9.2
+Earlier versions don't have this block.
+:::
+
 ## What it is for
 
 A progress bar, a circle or a radial meter, for skills, stats and goals. It saves an empty `.px-progress` with the options as `data-*` attributes; the Phenix progress script draws it and fills it when it scrolls into view.

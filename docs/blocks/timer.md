@@ -50,9 +50,13 @@ title: "Countdown Timer"
 
 <!-- hand-written: usage notes go below this line -->
 
+::: info Added in 1.9.2
+Earlier versions don't have this block.
+:::
+
 ## What it is for
 
-A countdown to a date and time, or a stopwatch. Every part is its own block with the shared option sets (owner review, 2026-12-23, the same pattern as [Tabs](./tabs) and [Accordion](./accordion)):
+A countdown to a date and time, or a stopwatch. Every part is its own block with the shared option sets (the same pattern as [Tabs](./tabs) and [Accordion](./accordion)):
 
 - **Countdown Timer** (this block): the wrapper, built on the [Group](./group) (all its options; Flexbox Layout, centered, by default).
   - [Timer Unit](./timer-unit): one unit (Group options), holding:

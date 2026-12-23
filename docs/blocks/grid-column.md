@@ -57,14 +57,14 @@ One column inside a **Grid Row**. Its width is a number of the 12 grid columns, 
 - **Sidebar** (same order as every redesigned block, see [Grid Row](/blocks/grid-row#editor-options)):
   - **Grid Column Options:** **Grid Column** (HTML tag and HTML ID side by side, **Visible to** (see Visibility below), **Flexbox Layout**).
   - **Styling · Per Screen:** the screen tabs, then **Layout**: **Column Size** for the chosen screen (`size` and `size-sm` on Mobile; 0 = as wide as its content, `col-auto`; 1–12 = that many twelfths, `col-6` …; 13 = fill the remaining space, `col`), **Self Align**, and the flexbox options (alignment, gaps, flow) when Flexbox Layout is on. Then Sizes, Typography, Colors & Background, and the **Optional panels** turned on with the **Panels** button (Padding, Margin, Position, Border, Effects, Animations).
-- **Toolbar:** shortcuts to **Sizes**, **Typography** and **Colors & Background** (each with its own screen tabs, the same options as the sidebar panels). Every other option is in the sidebar (PB-386, PB-500).
+- **Toolbar:** shortcuts to **Sizes**, **Typography** and **Colors & Background** (each with its own screen tabs, the same options as the sidebar panels). Every other option is in the sidebar.
 
 The shared option sets (Sizes, Style, Typography, Animation, Padding, Margin, Position, Border, Effects) are described in [Blocks → Common options](/blocks/#common-options).
 
 
 ## Visibility
 
-**Visible to** (PB-523): Everyone (default), **Logged-in users** or **Visitors (logged out)**. On the front end the block and everything inside it print nothing for the others (`pds_blocks_visibility_render()`, a `render_block` filter). The choice is stored in the block comment only (`"visibility":"users-only"`), so the saved HTML is the same as without it. In the editor the block stays visible with a "Logged-in only" or "Visitors only" label. It replaces the [Logic Content](/blocks/logical-block) block. A page cache that serves the same HTML to everyone shows one version to all visitors: exclude such pages from the cache.
+**Visible to**: Everyone (default), **Logged-in users** or **Visitors (logged out)**. On the front end the block and everything inside it print nothing for the others (`pds_blocks_visibility_render()`, a `render_block` filter). The choice is stored in the block comment only (`"visibility":"users-only"`), so the saved HTML is the same as without it. In the editor the block stays visible with a "Logged-in only" or "Visitors only" label. It replaces the [Logic Content](/blocks/logical-block) block. A page cache that serves the same HTML to everyone shows one version to all visitors: exclude such pages from the cache.
 
 ## Output
 

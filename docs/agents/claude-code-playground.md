@@ -36,7 +36,7 @@ unzip_file($zip, WP_PLUGIN_DIR);
 activate_plugin('pds-blocks/pds-blocks.php');
 ```
 
-Use the ZIP of the latest release from [GitHub releases](https://github.com/EngCode/phenix-blocks/releases) (`pds-blocks-<version>.zip`). Or open the site from the Phenix blueprint yourself: [Open in WordPress Playground](https://playground.wordpress.net/?blueprint-url=https://engcode.github.io/phenix-blocks/blueprint.json).
+Use the ZIP of the latest release from [GitHub releases](https://github.com/EngCode/phenix-blocks/releases) (`pds-blocks-<version>.zip`). Or open the site from the Phenix blueprint yourself: [Open in WordPress Playground](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/EngCode/phenix-blocks/main/docs/public/blueprint.json).
 
 ## 4. Build with the abilities
 

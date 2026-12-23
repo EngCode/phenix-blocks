@@ -11,7 +11,7 @@ source_modified: 2025-01-10
 
 ![Meta fields](/images/2025/01/metafields-png.avif)
 
-A meta box is a group of fields. **Add Field Group** and **Advanced** open the full-screen builder (PB-545):
+A meta box is a group of fields. **Add Field Group** and **Advanced** open the full-screen builder:
 
 - **Group** (side column): **Group Title**, **Group Key** and **Enabled**. A switched-off group shows nowhere; its saved values stay.
 - **Show On**: **Posts** (the fields show in the post editor) and/or **Terms** (the term add/edit screens), the post types or taxonomies, and the **Box Position** on post screens (sidebar, or under the content).
@@ -50,7 +50,7 @@ Options saved by the builder are rows of `value` and `label`; options set in cod
 
 ## REST API
 
-Every field is registered with `register_post_meta()` / `register_term_meta()` (PB-546). It shows under `meta` in the REST response of its post types and taxonomies, and the block editor and other REST clients can read and write it:
+Every field is registered with `register_post_meta()` / `register_term_meta()`. It shows under `meta` in the REST response of its post types and taxonomies, and the block editor and other REST clients can read and write it:
 
 - Text-like fields, Select, Radio, Switch and Media File are strings. Numbers are strings too, and an empty number stays `""`.
 - Multi-Select, and Checkboxes with options, are arrays of strings.

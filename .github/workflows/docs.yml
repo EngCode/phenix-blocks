@@ -42,6 +42,9 @@ jobs:
       - run: npm ci
       - name: Build docs (reference pages are generated from the code first)
         run: npm run docs:build
+        env:
+          #===> This copy names the main address in its canonical links, sitemap and llms.txt <===
+          DOCS_URL: https://design.phenixthemes.com
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

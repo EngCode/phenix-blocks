@@ -46,9 +46,13 @@ title: "Tabs"
 
 <!-- hand-written: usage notes go below this line -->
 
+::: info Added in 1.9.2
+Earlier versions don't have this block.
+:::
+
 ## What it is for
 
-Panels shown one at a time from a row (or a column) of buttons. Every part is its own block with the shared option sets (owner review, 2026-12-21):
+Panels shown one at a time from a row (or a column) of buttons. Every part is its own block with the shared option sets:
 
 - **Tabs** (this block): the wrapper, built on the [Group](./group) (all its options).
   - [Tabs Navigation](./tabs-navigation): the wrapper of the buttons (Group options, a column size).

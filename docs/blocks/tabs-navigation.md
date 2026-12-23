@@ -46,6 +46,10 @@ title: "Tabs Navigation"
 
 <!-- hand-written: usage notes go below this line -->
 
+::: info Added in 1.9.2
+Earlier versions don't have this block.
+:::
+
 ## What it is for
 
 The wrapper of the [Tab Buttons](./tab-button) in a [Tabs](./tabs) block. It is a [Group](./group) with all its options: layout (Flexbox, direction, gap, alignment), sizes, colors, spacing, borders, per screen. It only holds Tab Buttons.

@@ -50,17 +50,17 @@ The page title and/or breadcrumb for templates and page headers.
 
 ## Editor options
 
-- **Toolbar:** shortcuts to **Typography** and **Colors & Background**. Every other option is in the sidebar (PB-500).
-- **Sidebar** (PB-500):
+- **Toolbar:** shortcuts to **Typography** and **Colors & Background**. Every other option is in the sidebar.
+- **Sidebar**:
   - **Page Head Options:** **Shows**: **Title and Breadcrumb**, **Title Only** or **Breadcrumb**.
   - **Styling · Per Screen:** the screen tabs, then Typography (everything on Mobile; size and alignment per screen), Colors & Background, and the **Optional panels** (Effects, Animations) turned on with the **Panels** button.
 
 The shared option sets (Sizes, Style, Typography, Animation, Padding, Margin, Position, Border, Effects) are described in [Blocks → Common options](/blocks/#common-options).
 
-## Convert to blocks (PB-529)
+## Convert to blocks
 
 **Convert to Blocks** in the sidebar (or the Transform menu → Group) replaces the Page Head with a Group (class `pds-page-head`, so theme styles still apply, with the same typography and colors) holding a **Text** `h1` bound to the **Page Title** field and a [Breadcrumb](/blocks/breadcrumb) block, following **Shows**. The title and the items on the front end are the same. Page Heads that are not converted keep working.
 
 ## Output
 
-Dynamic (rendered in PHP by `pds_page_head_render`): the current page's title and a `px-breadcrumb` list. The breadcrumb is not shown on the front page. When Yoast SEO is active, its breadcrumb is used instead of the built-in one. The built-in items come from `pds_breadcrumb_items()`, shared with the Breadcrumb block (since PB-528 the current item has `aria-current="page"`, and a product's category links to its category page).
+Dynamic (rendered in PHP by `pds_page_head_render`): the current page's title and a `px-breadcrumb` list. The breadcrumb is not shown on the front page. When Yoast SEO is active, its breadcrumb is used instead of the built-in one. The built-in items come from `pds_breadcrumb_items()`, shared with the Breadcrumb block (since 1.7.0 the current item has `aria-current="page"`, and a product's category links to its category page).

@@ -46,6 +46,10 @@ title: "Accordion Item"
 
 <!-- hand-written: usage notes go below this line -->
 
+::: info Added in 1.9.2
+Earlier versions don't have this block.
+:::
+
 ## What it is for
 
 One item of an [Accordion](./accordion): a [Group](./group) with all its options (borders, background, spacing, …) holding its [Trigger](./accordion-trigger) and its [Content](./accordion-content). No other block can be added to it.

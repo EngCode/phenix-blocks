@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 const root     = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..'),
       docs     = path.join(root, 'docs'),
       dist     = path.join(docs, '.vitepress', 'dist'),
-      site     = (process.env.DOCS_URL || 'https://engcode.github.io/phenix-blocks').replace(/\/$/, ''),
+      site     = (process.env.DOCS_URL || 'https://design.phenixthemes.com').replace(/\/$/, ''),
       sections = [
           ['agents', 'AI agents'],
           ['getting-started', 'Getting started'],

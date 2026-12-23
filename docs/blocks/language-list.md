@@ -45,6 +45,10 @@ title: "Language List"
 
 <!-- hand-written: usage notes go below this line -->
 
+::: info Added in 1.9.2
+Earlier versions don't have this block.
+:::
+
 ## What it is for
 
 The list of a [Languages](./languages) block: a [Group](./group) with all its options. In the Dropdown layout it is the box under the button; in the list layout it is a flexbox row.

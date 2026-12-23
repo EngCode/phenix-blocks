@@ -39,7 +39,7 @@ title: "Logic Content"
 
 <!-- hand-written: usage notes go below this line -->
 
-::: info Replaced by the Visibility option (PB-523)
+::: info Replaced by the Visibility option
 Group, Container and Grid Column have a **Visible to** option with the same rule ([Group → Visibility](/blocks/group#visibility)). Logic Content is no longer in the inserter; saved blocks keep working. To move one, select it and click **Convert to Group** in its sidebar (or use the block toolbar's Transform menu): its inner blocks go into a Group with the same rule. The Group adds a wrapper element, which matters if the Logic Content sat directly in a Grid Row.
 :::
 
@@ -53,11 +53,11 @@ Shows its inner blocks only to logged-in users or only to visitors (not logged i
 
 ## Editor options
 
-- **Sidebar** (PB-500): **Visibility** panel with **Show Only For**: All, Users Only, Visitors Only.
+- **Sidebar**: **Visibility** panel with **Show Only For**: All, Users Only, Visitors Only.
 
 ## Output
 
 Dynamic (rendered in PHP by `pds_logical_block_render`): the inner blocks, or nothing when the condition doesn't match.
 
-- **All** (or no condition) shows the content to everyone. Choosing All after another value saves an empty condition; since 2.0.0-alpha.2 that also shows to everyone (before, it hid the content from everyone, PB-147).
+- **All** (or no condition) shows the content to everyone. Choosing All after another value saves an empty condition; since 2.0.0-alpha.2 that also shows to everyone (before, it hid the content from everyone).
 - An unknown condition value hides the content, so restricted content is never shown by mistake.

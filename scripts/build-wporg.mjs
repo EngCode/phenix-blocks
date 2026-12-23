@@ -18,7 +18,7 @@ import AdmZip from 'adm-zip';
 const excluded = [
     '.github/', '.gitignore', '.gitattributes', '.npmrc', '.vscode/', '.distignore', 'dev.code-workspace',
     'docs/', 'scripts/', 'skills/', 'wiki/', 'tests/', 'info-private/', 'node_modules/',
-    'package.json', 'package-lock.json', 'webpack.config.js', 'typescript.webpack.js', 'typescript.webpack.ext.js',
+    'package.json', 'wrangler.jsonc', 'package-lock.json', 'webpack.config.js', 'typescript.webpack.js', 'typescript.webpack.ext.js',
     'AGENTS.md', 'README.md', 'src/scripts/', 'src/sass/', 'src/animations/',
     'inc/pds-updater.php', 'inc/pds-legacy.php', 'languages/', 'assets/json/default-options.json',
     'src/blocks/custom-code/', 'assets/js/blocks/custom-code/',

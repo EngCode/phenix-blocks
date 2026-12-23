@@ -54,7 +54,7 @@ Theme support, product query and cart helpers, and a separate WooCommerce script
 
 = Documentation and source =
 
-* Documentation: https://engcode.github.io/phenix-blocks/
+* Documentation: https://design.phenixthemes.com/
 * Source code (TypeScript, Sass and block sources, build scripts): https://github.com/EngCode/phenix-blocks
 * Build from source: `npm install`, then `npm run build`.
 

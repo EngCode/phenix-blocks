@@ -49,6 +49,10 @@ title: "Map View"
 
 <!-- hand-written: usage notes go below this line -->
 
+::: info Added in 1.9.2
+Earlier versions don't have this block.
+:::
+
 ## What it is for
 
 The map of a [Google Maps](./map) block.

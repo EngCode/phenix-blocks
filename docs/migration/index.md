@@ -5,7 +5,13 @@ verified: 2026-12-02
 
 # Migration from v1 to v2
 
-This page is for moving a site from Phenix Blocks 1.x (1.3 to 1.5.x) to 2.x. The full list of changes is in the [changelog](/changelog).
+This page is for moving a site from an old Phenix Blocks 1.x (1.3 to 1.5.x) to 2.x.
+
+::: tip You may not need 2.x
+Since 1.7.0, the 1.x releases contain the same code as the 2.0.0 pre-releases and run on WordPress 6.8. For a live site, use the current 1.x release, 1.9.2 or later: what this page says about the first page load, content and settings applies to it too. 2.0.0 is still a pre-release.
+:::
+
+The full list of changes is in the [changelog](/changelog).
 
 ## Before you update
 
@@ -14,7 +20,7 @@ This page is for moving a site from Phenix Blocks 1.x (1.3 to 1.5.x) to 2.x. The
   1. Download `pds-blocks-<version>.zip` from the [GitHub releases](https://github.com/EngCode/phenix-blocks/releases).
   2. Go to **Plugins → Add New → Upload Plugin** and upload it.
   3. Choose **Replace current with uploaded**. The folder inside the zip is `pds-blocks`, so it replaces the old version in place.
-- **Older 1.x versions have no updater.** Versions older than 1.5.9 never receive updates from GitHub. Install a current 1.5.x the same way if you want the site to stay on 1.x.
+- **Older 1.x versions have no updater.** Versions older than 1.5.9 never receive updates from GitHub. To stay on 1.x, install 1.9.2 or later the same way (it needs WordPress 6.8 and PHP 8.0).
 - **Back up the database first.** Content, settings and Data Manager data are not changed by the update (see below), but a backup lets you go back.
 
 ## What happens on the first page load
@@ -47,7 +53,7 @@ You can also open each page in the editor and save it. Until then the old blocks
 
 | v1 | v2 |
 |---|---|
-| **Phenix Blocks** tab: an on/off switch per block, and the core-blocks panel | Gone. All 19 Phenix blocks are always registered; hide blocks under **Preferences → Blocks** in the editor |
+| **Phenix Blocks** tab: an on/off switch per block, and the core-blocks panel | Gone. Every Phenix block is always registered; hide blocks under **Preferences → Blocks** in the editor |
 | **Admin UI Style** (`pds_admin_style`) | Gone. The plugin's screens always use their own styles |
 | **Phenix CDN** (`pds_cdn`) | Gone. Every asset loads from the plugin; only country flag images still come from jsDelivr |
 | Image dimensions optimizer (`pds_seo_image_dimensions`) | Gone. WordPress adds image dimensions itself |
@@ -100,16 +106,16 @@ The design-system features that are gone are in the [table below](#removed-in-v2
 
 ## Removed in v2
 
-Design-system features the original docs described that are not in the v2 code. Their original posts are kept on the old docs site; they get no page here.
+Design-system features the original docs described that are not in the v2 code.
 
 | Feature | Original post | Status in v2 |
 |---|---|---|
-| Data Tables | [data-tables](https://phenix-projects.test/blog/design-docs/data-tables/) | The `datatable()` module was an unfinished stub and was removed (commit `a835c9a2`). Table styles remain: [Tables](/design-system/content/tables). |
-| Video Player | [video-player](https://phenix-projects.test/blog/design-docs/video-player/) | No custom player. Videos use the browser's player through [Multimedia](/design-system/components/multimedia) (`data-type="embed"`); the `player` option is ignored. A video block is planned (PB-205). |
-| Audio Player | [audio-player](https://phenix-projects.test/blog/design-docs/audio-player/) | No custom player. Only play/pause buttons remain: a `button[data-audio="file.mp3"]` (or an `.audio-trigger` link with the file in `href`) plays the file in one shared `<audio>` element and swaps `fa-play` / `fa-pause`. A player is a pending feature (PB-206). |
-| Data Generator | [data-generator](https://phenix-projects.test/blog/design-docs/data-generator/) | Not in the code. |
-| Swiper Slider | [swiper-slider](https://phenix-projects.test/blog/blocks-docs/swiper-slider/) | Sliders use Splide: [Carousel Slider](/design-system/js-components/carousel-slider). A `sets/slider-swiper.js` editor control is still in the source but no block uses it. |
-| Popovers | [tooltip-popovers](https://phenix-projects.test/blog/design-docs/tooltip-popovers/) | The post had no content and there is no popover code; CSS [tooltips](/design-system/components/tooltip-popovers) remain. |
-| `phenix-ui` / `phenix-js` / `phenix-ts` packages | [installation](https://phenix-projects.test/blog/design-docs/installation/) | Phenix ships inside this plugin; the npm packages and CDN links are an older release. |
+| Data Tables | The `datatable()` module was an unfinished stub and was removed (commit `a835c9a2`). Table styles remain: [Tables](/design-system/content/tables). |
+| Video Player | No custom player. Videos use the browser's player through [Multimedia](/design-system/components/multimedia) (`data-type="embed"`); the `player` option is ignored. |
+| Audio Player | No custom player. Only play/pause buttons remain: a `button[data-audio="file.mp3"]` (or an `.audio-trigger` link with the file in `href`) plays the file in one shared `<audio>` element and swaps `fa-play` / `fa-pause`. |
+| Data Generator | Not in the code. |
+| Swiper Slider | Sliders use Splide: [Carousel Slider](/design-system/js-components/carousel-slider). A `sets/slider-swiper.js` editor control is still in the source but no block uses it. |
+| Popovers | The post had no content and there is no popover code; CSS [tooltips](/design-system/components/tooltip-popovers) remain. |
+| `phenix-ui` / `phenix-js` / `phenix-ts` packages | Phenix ships inside this plugin; the npm packages and CDN links are an older release. |
 
-Design-system features that still exist but were documented on their own pages in v1 (Element Remover, Form Repeater, Range Slider, Rating Controller, Offcanvas menu) are covered on the pages listed in [Title-only posts](/todo).
+Design-system features that still exist but were documented on their own pages in v1 (Element Remover, Form Repeater, Range Slider, Rating Controller, Offcanvas menu) are covered on [Alerts](/design-system/components/alerts#dismissible-alerts), [JS Utilities](/design-system/javascript/js-utilities) and [Navbars and Menus](/design-system/js-components/navbars-and-menus).

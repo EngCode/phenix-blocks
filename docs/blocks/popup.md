@@ -56,8 +56,8 @@ A modal window. Put any blocks inside it and open it from a [Button](./button) w
 
 ## Editor options
 
-- **Toolbar:** shortcuts to **Sizes**, **Typography** and **Colors & Background** (each with its own screen tabs, the same options as the sidebar panels). Every other option is in the sidebar (PB-500).
-- **Sidebar** (the Phase 4 layout, PB-500):
+- **Toolbar:** shortcuts to **Sizes**, **Typography** and **Colors & Background** (each with its own screen tabs, the same options as the sidebar panels). Every other option is in the sidebar.
+- **Sidebar**:
   - **Popup Options:** **Modal ID** (used by the triggers) and **Trigger ID** (open when that element scrolls into view) side by side; **Duration** (delay in milliseconds, used with on-load and trigger); chips **Hash URL Opens** (open from the URL hash), **Opens on Load** and **Flexbox Layout**.
   - **Styling · Per Screen:** the screen tabs, then **Layout** (direction, alignment, wrapping and gaps; when Flexbox Layout is on), Sizes, Typography (everything on Mobile; size and alignment per screen), Colors & Background, and the **Optional panels** turned on with the **Panels** button (Padding, Margin, Position, Border, Effects, Animations).
 

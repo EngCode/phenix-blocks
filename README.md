@@ -6,7 +6,7 @@ Phenix Blocks is the WordPress plugin of the Phenix Design System. It adds 23 la
 
 The plugin is the engine, the theme is the paint. Logic, CSS and scripts live in the plugin; a theme supplies `theme.json`, template parts and colours. Switch the theme and the blocks keep working.
 
-[Documentation](https://engcode.github.io/phenix-blocks/) · [Block library](https://engcode.github.io/phenix-blocks/blocks/) · [Agent skill](skills/phenix-blocks/SKILL.md) · [Changelog](changelog.md) · [Releases](https://github.com/EngCode/phenix-blocks/releases)
+[Documentation](https://design.phenixthemes.com/) · [Block library](https://design.phenixthemes.com/blocks/) · [Agent skill](skills/phenix-blocks/SKILL.md) · [Changelog](changelog.md) · [Releases](https://github.com/EngCode/phenix-blocks/releases)
 
 ---
 
@@ -41,7 +41,7 @@ The plugin is the engine, the theme is the paint. Logic, CSS and scripts live in
 
 Updates arrive in **Dashboard → Updates** like any other plugin.
 
-Next: [Getting started](https://engcode.github.io/phenix-blocks/getting-started/) · [Theme customizing](https://engcode.github.io/phenix-blocks/getting-started/theme-customizing) · [Data Manager](https://engcode.github.io/phenix-blocks/editor/data-manager/)
+Next: [Getting started](https://design.phenixthemes.com/getting-started/) · [Theme customizing](https://design.phenixthemes.com/getting-started/theme-customizing) · [Data Manager](https://design.phenixthemes.com/editor/data-manager/)
 
 ### Requirements
 
@@ -65,7 +65,7 @@ A section built with Phenix blocks is ordinary block markup with utility classes
 <!-- /wp:phenix/column -->
 ```
 
-The [Block library](https://engcode.github.io/phenix-blocks/blocks/) documents each block's attributes and output.
+The [Block library](https://design.phenixthemes.com/blocks/) documents each block's attributes and output.
 
 ## Build with an AI agent
 
@@ -125,7 +125,7 @@ Never edit `assets/css/` or `assets/js/` by hand: change `src/` and rebuild.
 | `pds_add_admin_page()` | Add an admin page |
 | `pds_toggle_controls()` | Turn block controls on or off |
 
-Hooks, options and the full PHP and JavaScript reference are in the [Developer docs](https://engcode.github.io/phenix-blocks/developer/).
+Hooks, options and the full PHP and JavaScript reference are in the [Developer docs](https://design.phenixthemes.com/developer/).
 
 ### Repository map
 

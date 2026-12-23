@@ -39,7 +39,7 @@ title: "User Template"
 
 ## What it is for
 
-The card of a [Users Query](./users-query.md): the blocks inside it are repeated for each user the query finds. Since PB-503 new Users Query blocks use the [Card](./card.md) block instead; User Template is no longer in the inserter, keeps working where it is saved, and can be changed to a Card from the block toolbar (Transform).
+The card of a [Users Query](./users-query.md): the blocks inside it are repeated for each user the query finds. Since 1.7.0 new Users Query blocks use the [Card](./card.md) block instead; User Template is no longer in the inserter, keeps working where it is saved, and can be changed to a Card from the block toolbar (Transform).
 
 ## Editor options
 

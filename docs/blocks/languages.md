@@ -48,9 +48,13 @@ title: "Languages"
 
 <!-- hand-written: usage notes go below this line -->
 
+::: info Added in 1.9.2
+Earlier versions don't have this block.
+:::
+
 ## What it is for
 
-A language switcher for the header, the footer or a menu area. It links to **the same page** in the other languages. Every part is its own block with the shared option sets (PB-182, the same pattern as [Tabs](./tabs) and [Countdown Timer](./timer)):
+A language switcher for the header, the footer or a menu area. It links to **the same page** in the other languages. Every part is its own block with the shared option sets (the same pattern as [Tabs](./tabs) and [Countdown Timer](./timer)):
 
 - **Languages** (this block): the wrapper, built on the [Group](./group).
   - [Language Button](./language-button): shows the current language and opens the list (Dropdown layout only).

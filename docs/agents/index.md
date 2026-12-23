@@ -22,7 +22,7 @@ Phenix Blocks gives an AI coding agent three things, so it can build a WordPress
 
 Open a disposable site with Phenix Blocks in your browser:
 
-[Open in WordPress Playground](https://playground.wordpress.net/?blueprint-url=https://engcode.github.io/phenix-blocks/blueprint.json)
+[Open in WordPress Playground](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/EngCode/phenix-blocks/main/docs/public/blueprint.json)
 
 The blueprint installs the latest Phenix Blocks release, logs you in and opens **Design System**. It also adds the demo pages (Home, About, Services, Contact, Blog).
 

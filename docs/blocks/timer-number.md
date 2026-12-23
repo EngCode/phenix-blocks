@@ -46,6 +46,10 @@ title: "Timer Number"
 
 <!-- hand-written: usage notes go below this line -->
 
+::: info Added in 1.9.2
+Earlier versions don't have this block.
+:::
+
 ## What it is for
 
 The number of a [Timer Unit](./timer-unit), filled every second by the timer. It is the [Text](./text) block with its typography, colors and spacing options (no text type, link or list options).

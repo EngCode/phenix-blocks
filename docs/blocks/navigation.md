@@ -69,21 +69,21 @@ A menu built on the server: a WordPress menu location, a list of taxonomy terms,
 
 ## Editor options
 
-- **Toolbar:** shortcuts to **Typography** (with the item line height and padding) and **Colors & Background** (text and background, normal and hover). Every other option is in the sidebar (PB-500).
-- **Sidebar** (PB-500; not per screen, the menu has one set of styles):
+- **Toolbar:** shortcuts to **Typography** (with the item line height and padding) and **Colors & Background** (text and background, normal and hover). Every other option is in the sidebar.
+- **Sidebar** (not per screen, the menu has one set of styles):
   - **Navigation:** **HTML Wrapper** and **Menu Type** (Classic, Taxonomies, Posts List, Custom Items) side by side; **Menu Location** for Classic menus (with **Edit the Items Here**, see below), or the taxonomy or post type and **Max Items**; **Direction** (Vertical, Horizontal); chips **Open on Hover**, **Responsive**, **Item Icons**, **Count Items**, **With Terms**.
   - **Icons:** **Dropdown Icon**, and **Items Icon** when Item Icons is on.
   - **Responsive** (when Responsive is on): **Mode** (Default, Dropdown, Offcanvas) and **Effect** side by side; **Collapse Below** (Tablet `md`, the default, or Desktop `lg`: the menu gets `hidden-md-down` or `hidden-lg-down`); chip **Toggle Button** with **Button Text**, **Button Classes** (default `btn square small primary`) and **Button Icon** (default `fas fa-bars`).
-  - **Styling:** Typography and Colors & Background, the same as the toolbar, and **Dropdowns** (PB-190): text color (normal, hover), background (normal, item hover), **Min Width**, **Item Height**, **Item Padding**, **Radius**, **Border** (width, then its color) in px, and **Shadow** (None, Small, Medium, Large). Empty fields keep the theme's dropdown style.
+  - **Styling:** Typography and Colors & Background, the same as the toolbar, and **Dropdowns**: text color (normal, hover), background (normal, item hover), **Min Width**, **Item Height**, **Item Padding**, **Radius**, **Border** (width, then its color) in px, and **Shadow** (None, Small, Medium, Large). Empty fields keep the theme's dropdown style.
 - **Mega menus:** give a [Container](./container) an ID and the classes `pds-megamenu`, then add the class `mgh-(that ID)` to the menu item it belongs to. The front-end script moves the container into that item.
 
-## Custom Items (PB-532, PB-533)
+## Custom Items
 
 With **Menu Type: Custom Items** the menu is built in the block from [Menu Item](./menu-item) blocks: type each label in place, and select an item for its link, icon, new tab and **Add a Dropdown**. The links are saved in the page, so they are in the HTML for search engines and without JavaScript.
 
-On a Classic, Taxonomies or Posts List menu, **Edit the Items Here** saves its items in the block as Custom Items (PB-531): the menu of the chosen location with its dropdowns, the top terms (with their child terms as dropdowns when **With Terms** is on) or the latest posts, up to **Max Items**. Count badges are not copied. The WordPress menu, terms and posts are not changed.
+On a Classic, Taxonomies or Posts List menu, **Edit the Items Here** saves its items in the block as Custom Items: the menu of the chosen location with its dropdowns, the top terms (with their child terms as dropdowns when **With Terms** is on) or the latest posts, up to **Max Items**. Count badges are not copied. The WordPress menu, terms and posts are not changed.
 
-The block remembers the source (`items_source`): **Refresh from Menu** / **Terms** / **Posts** reads it again and replaces the items, including changes made in the block. Later changes to the source show on the site only after a refresh and a save; this keeps the links in the page HTML for search engines and without JavaScript (the owner's choice, 2026-12-17).
+The block remembers the source (`items_source`): **Refresh from Menu** / **Terms** / **Posts** reads it again and replaces the items, including changes made in the block. Later changes to the source show on the site only after a refresh and a save; this keeps the links in the page HTML for search engines and without JavaScript.
 
 ## Output
 

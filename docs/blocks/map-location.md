@@ -48,6 +48,10 @@ title: "Map Location"
 
 <!-- hand-written: usage notes go below this line -->
 
+::: info Added in 1.9.2
+Earlier versions don't have this block.
+:::
+
 ## What it is for
 
 A location of a [Google Maps](./map) block: a [Group](./group) with any blocks inside. Clicking it, or pressing Enter or Space on it, shows its address on the map. Links and buttons inside it work as usual.

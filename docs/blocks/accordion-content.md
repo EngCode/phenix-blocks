@@ -46,6 +46,10 @@ title: "Accordion Content"
 
 <!-- hand-written: usage notes go below this line -->
 
+::: info Added in 1.9.2
+Earlier versions don't have this block.
+:::
+
 ## What it is for
 
 The content of an [Accordion Item](./accordion-item), shown when its trigger is clicked: a [Group](./group) with all its options and any blocks inside; a new one starts with a paragraph. It is saved `hidden` unless its item opens on load.

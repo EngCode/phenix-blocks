@@ -39,7 +39,7 @@ verified: 2026-12-14
 
 ## What it is for
 
-The card of a query block: the blocks inside it are repeated for each item the query finds (PB-503). It replaces [User Template](./user-template.md) in [Users Query](./users-query.md), which adds a Card for you. [Posts Query](./query.md) adds one inside its Grid Row (PB-504); [Taxonomies](./taxonomies.md) does the same (PB-505).
+The card of a query block: the blocks inside it are repeated for each item the query finds. It replaces [User Template](./user-template.md) in [Users Query](./users-query.md), which adds a Card for you. [Posts Query](./query.md) adds one inside its Grid Row; [Taxonomies](./taxonomies.md) does the same.
 
 Outside a query block, a Card shows its blocks once, for the current post (for example in a single post template).
 

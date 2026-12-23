@@ -11,7 +11,7 @@ source_modified: 2025-01-10
 
 ![Taxonomies](/images/2025/01/taxonomies.avif)
 
-The full form (**Advanced**) shows **Names** and **Settings**; **Terms**, **Visibility** and **URLs** are collapsed, since most taxonomies keep their defaults there (PB-544). A taxonomy saved before keeps what it had; its labels are made from the Label and Singular Label.
+The full form (**Advanced**) shows **Names** and **Settings**; **Terms**, **Visibility** and **URLs** are collapsed, since most taxonomies keep their defaults there. A taxonomy saved before keeps what it had; its labels are made from the Label and Singular Label.
 
 | Field | What it sets |
 |---|---|
@@ -35,7 +35,7 @@ Click **Add Taxonomy** to create one.
 
 ## The list
 
-Each item is a row: its icon, label and key, what it is linked to, an **Enabled** switch and three actions (PB-542):
+Each item is a row: its icon, label and key, what it is linked to, an **Enabled** switch and three actions:
 
 - **Quick Edit** opens a small form in the row for the common options (Label, Singular Label, Hierarchical). **Enter** saves, **Escape** closes it.
 - **Advanced** opens the full form.

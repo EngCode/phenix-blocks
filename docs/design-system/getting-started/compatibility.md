@@ -7,7 +7,7 @@ source_modified: 2025-01-06
 
 # Compatibility
 
-Phenix targets the current versions of the major browsers (Chrome, Edge, Firefox, Safari, and their mobile versions). The plugin itself needs WordPress 7.0+ and PHP 8.0+.
+Phenix targets the current versions of the major browsers (Chrome, Edge, Firefox, Safari, and their mobile versions). The plugin itself needs WordPress 6.8+ and PHP 8.0+ (the 2.0.0 pre-releases need WordPress 7.0+).
 
 ## CSS
 

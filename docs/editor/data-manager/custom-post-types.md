@@ -7,13 +7,13 @@ source_modified: 2025-01-10
 
 # Custom Post Types
 
-**Data Manager → Post Types** creates content types (Services, Products, Projects …) without code. Each one is registered on every request with `register_post_type()`. A type saved before PB-543 keeps what it had: public, with an archive, in the REST API (so it uses the block editor), and with title, editor, featured image, excerpt, revisions, comments and page attributes. Its labels (Add New, Edit, All, Search, Not found …) are made from the Label and Singular Label.
+**Data Manager → Post Types** creates content types (Services, Products, Projects …) without code. Each one is registered on every request with `register_post_type()`. A type saved before 1.8.0 keeps what it had: public, with an archive, in the REST API (so it uses the block editor), and with title, editor, featured image, excerpt, revisions, comments and page attributes. Its labels (Add New, Edit, All, Search, Not found …) are made from the Label and Singular Label.
 
 ![Post Types](/images/2025/01/cpt.avif)
 
 | Field | What it sets |
 |---|---|
-The full form (**Advanced**) shows **Names** and **Settings**; **Editor**, **URLs**, **Visibility** and **Admin** are collapsed, since most types keep their defaults there (PB-543):
+The full form (**Advanced**) shows **Names** and **Settings**; **Editor**, **URLs**, **Visibility** and **Admin** are collapsed, since most types keep their defaults there:
 
 | Field | What it sets |
 |---|---|
@@ -45,7 +45,7 @@ Click **Add Post Type** to create one.
 
 ## The list
 
-Each item is a row: its icon, label and key, what it is linked to, an **Enabled** switch and three actions (PB-542):
+Each item is a row: its icon, label and key, what it is linked to, an **Enabled** switch and three actions:
 
 - **Quick Edit** opens a small form in the row for the common options (Label, Singular Label, Menu Icon with the icon panel, Hierarchical). **Enter** saves, **Escape** closes it.
 - **Advanced** opens the full form.

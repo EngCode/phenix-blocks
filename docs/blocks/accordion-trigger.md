@@ -46,6 +46,10 @@ title: "Accordion Trigger"
 
 <!-- hand-written: usage notes go below this line -->
 
+::: info Added in 1.9.2
+Earlier versions don't have this block.
+:::
+
 ## What it is for
 
 The title of an [Accordion Item](./accordion-item) that opens its content. It is the [Text](./text) block as a heading, with its typography, colors, spacing and **Icon** options (a plus icon by default, at the end); **HTML Tag** sets the heading level. It has no text type, link or list options.

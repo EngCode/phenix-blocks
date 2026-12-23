@@ -48,11 +48,11 @@ Inserts a PHP template part from the active theme's `template-parts` folder: hea
 
 ## Editor options
 
-- **Sidebar** (PB-500): **Template Part**, a list of the theme's template parts, then the template part's own options when it declares any. The list is refreshed in the admin (at most every 5 minutes), when the theme changes, when the plugin updates and when **Design System → Data Manager** opens.
+- **Sidebar**: **Template Part**, a list of the theme's template parts, then the template part's own options when it declares any. The list is refreshed in the admin (at most every 5 minutes), when the theme changes, when the plugin updates and when **Design System → Data Manager** opens.
 
 ### Part options (JSON file)
 
-A part declares its options in a JSON file next to it in the theme's `template-parts` folder, any folder depth (PB-545). The plugin reads these files itself; themes no longer need their own `pds_templates_meta_register()` (a theme's copy is skipped, the plugin's loads first). A child theme's file with the same `name` wins.
+A part declares its options in a JSON file next to it in the theme's `template-parts` folder, any folder depth. The plugin reads these files itself; themes no longer need their own `pds_templates_meta_register()` (a theme's copy is skipped, the plugin's loads first). A child theme's file with the same `name` wins.
 
 ```json
 {
@@ -82,7 +82,7 @@ Dynamic (rendered in PHP by `pds_theme_part_render`): `get_template_part('templa
 
 ## Post parts as Phenix blocks
 
-Since PB-520 the three post parts most single templates use are also available as Phenix blocks bound to [Dynamic Values](../editor/block-options/dynamic-values.md), so they can be styled in the editor and work with any theme:
+Since 1.7.0 the three post parts most single templates use are also available as Phenix blocks bound to [Dynamic Values](../editor/block-options/dynamic-values.md), so they can be styled in the editor and work with any theme:
 
 | Theme part | Blocks |
 |---|---|

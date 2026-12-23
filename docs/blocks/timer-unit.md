@@ -45,6 +45,10 @@ title: "Timer Unit"
 
 <!-- hand-written: usage notes go below this line -->
 
+::: info Added in 1.9.2
+Earlier versions don't have this block.
+:::
+
 ## What it is for
 
 One unit of a [Countdown Timer](./timer): a [Group](./group) with all its options (box, background, spacing, …) holding its [Timer Number](./timer-number) and [Timer Label](./timer-label), and any other block you add.

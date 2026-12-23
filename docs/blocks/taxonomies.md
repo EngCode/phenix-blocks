@@ -51,22 +51,22 @@ title: "Taxonomies"
 
 ## What it is for
 
-Lists the terms of a taxonomy (categories, tags or custom taxonomies). Since PB-505 the layout is a **Grid Row** inside the block (a grid or a slider) and the card is a **Card** block inside that, repeated for each term. The card is designed with Phenix blocks bound to the term's fields (name, description, count, link, term meta; see [Dynamic Values](/editor/block-options/dynamic-values)), or it is a card template from the theme (`template-parts/…`). A new block starts with the term's name, description and a **View All** button linking to the term.
+Lists the terms of a taxonomy (categories, tags or custom taxonomies). Since 1.7.0 the layout is a **Grid Row** inside the block (a grid or a slider) and the card is a **Card** block inside that, repeated for each term. The card is designed with Phenix blocks bound to the term's fields (name, description, count, link, term meta; see [Dynamic Values](/editor/block-options/dynamic-values)), or it is a card template from the theme (`template-parts/…`). A new block starts with the term's name, description and a **View All** button linking to the term.
 
 ## Editor options
 
 - **Sidebar** (the query only; layout and styling are on the Grid Row and the Card):
-  - **Taxonomies Query:** taxonomy, post type, order, order by, max items, **Card Template** (empty to design the card in the Card block), and the **Hide Empty**, **Sub Terms** and **Current Post** chips. **Current Post** (PB-520) lists only the terms of the current post (the post in context in a loop, else the page's post), for a "tags of this post" list.
+  - **Taxonomies Query:** taxonomy, post type, order, order by, max items, **Card Template** (empty to design the card in the Card block), and the **Hide Empty**, **Sub Terms** and **Current Post** chips. **Current Post** lists only the terms of the current post (the post in context in a loop, else the page's post), for a "tags of this post" list.
 - **Canvas:** the Card shows the first term to edit and the other terms as previews (click one to edit with its values).
 
-## Blocks saved before PB-505
+## Blocks saved before 1.7.0
 
-A Taxonomies block saved before PB-505 has no inner blocks. On the front end it renders as before (`pds_taxonomies_render_legacy()`) until someone opens the page in the editor and saves it. When it is opened, the editor converts it the same way as [Posts Query](./query.md#blocks-saved-before-pb-504): the grid, slider, sizes, extra classes and HTML ID move to a **Grid Row** (or the **Card** goes straight into the block when there was no grid and no slider), and the query settings and the Card Template stay on the block.
+A Taxonomies block saved before 1.7.0 has no inner blocks. On the front end it renders as before (`pds_taxonomies_render_legacy()`) until someone opens the page in the editor and saves it. When it is opened, the editor converts it the same way as [Posts Query](./query.md#blocks-saved-before-1-7-0): the grid, slider, sizes, extra classes and HTML ID move to a **Grid Row** (or the **Card** goes straight into the block when there was no grid and no slider), and the query settings and the Card Template stay on the block.
 
 Checked on the 41 Taxonomies blocks saved on the 22 local sites: all convert and save valid (39 with a Grid Row, 2 with a Card directly); 38 of the 39 wrappers are the same at runtime (one of them only once data-is-navigation "true" is read as on, fixed in this change). The one fade slider without Grid Mode gets `row` with its own `gpx-0`, so no visible change.
 
 ## Output
 
-Since PB-505 the block saves its inner blocks with no wrapper of its own. On the front end the terms are read once (`pds_taxonomies_terms()`: empty terms included unless Hide Empty is on; top-level terms unless Sub Terms is on), and the Card prints each term (`pds_taxonomies_cards()`) with the term's ID in the `phenix/termId` block context, or the Card Template per term with the term as its arguments.
+Since 1.7.0 the block saves its inner blocks with no wrapper of its own. On the front end the terms are read once (`pds_taxonomies_terms()`: empty terms included unless Hide Empty is on; top-level terms unless Sub Terms is on), and the Card prints each term (`pds_taxonomies_cards()`) with the term's ID in the `phenix/termId` block context, or the Card Template per term with the term as its arguments.
 
-Blocks saved before PB-505 render as before: dynamic (`pds_taxonomies_render_legacy()`), `get_terms()` with the same settings and `get_template_part()` for each term, inside the grid or slider wrapper.
+Blocks saved before 1.7.0 render as before: dynamic (`pds_taxonomies_render_legacy()`), `get_terms()` with the same settings and `get_template_part()` for each term, inside the grid or slider wrapper.

@@ -52,6 +52,10 @@ title: "Tab Button"
 
 <!-- hand-written: usage notes go below this line -->
 
+::: info Added in 1.9.2
+Earlier versions don't have this block.
+:::
+
 ## What it is for
 
 A button of a [Tabs](./tabs) block, inside [Tabs Navigation](./tabs-navigation). It is the [Button](./button) block without its link, trigger and lightbox options: the Tabs block links it to its panel (`href="#id"`).

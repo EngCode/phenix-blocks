@@ -7,19 +7,19 @@ source_modified: 2025-03-31
 
 # Installation
 
-Phenix Blocks is the WordPress plugin of the Phenix Design System: a block library, the Phenix CSS/JS framework, and tools for content types, fields and patterns. It needs **WordPress 7.0 and PHP 8.0** or newer (the 1.x line runs on older versions).
+Phenix Blocks is the WordPress plugin of the Phenix Design System: a block library, the Phenix CSS/JS framework, and tools for content types, fields and patterns. It needs **WordPress 6.8 and PHP 8.0** or newer. (The 2.0.0 pre-releases need WordPress 7.0.)
 
 ## Download
 
 - The plugin: the latest ZIP (`pds-blocks-{version}.zip`) from [GitHub releases](https://github.com/EngCode/phenix-blocks/releases).
-- A theme built for it, such as the [starter theme](https://github.com/EngCode/pds-starter-free), or a theme from Phenix Themes.
+- A theme is optional. Phenix Blocks works with other themes too, but a block theme not made for Phenix may need [one setting changed](#if-your-theme-s-layout-looks-wrong). For a theme built for it, use the [starter theme](https://github.com/EngCode/pds-starter-free) or a theme from Phenix Themes.
 
 ## Install
 
 1. Log in to the dashboard (`https://your-site.com/wp-admin`).
 2. Set **Settings → Permalinks** to **Post name**.
 3. **Plugins → Add New → Upload Plugin**, choose `pds-blocks-{version}.zip`, install and activate it. (A Phenix theme's setup wizard can install it for you instead.)
-4. **Appearance → Themes → Add New → Upload Theme**, choose the theme ZIP and activate it.
+4. Only if you downloaded a theme: **Appearance → Themes → Add New → Upload Theme**, choose the theme ZIP and activate it.
 5. Follow the theme's setup wizard, if it has one.
 
 ![Permalinks](/images/2024/01/01-permalinks-png.avif)
@@ -27,6 +27,14 @@ Phenix Blocks is the WordPress plugin of the Phenix Design System: a block libra
 ![Upload the plugin](/images/2024/01/03-plugin.PNG-png.avif)
 
 ![Upload the theme](/images/2024/01/02-theme-png.avif)
+
+A **Design System** menu appears in the dashboard. Choose your fonts and icons there ([General Settings](./general-settings)), then [build your first page](./first-page).
+
+## If your theme's layout looks wrong
+
+Phenix turns off WordPress's own layout styles (**Remove Core Layout Styles**), because themes made for Phenix don't need them. Other block themes do: with the default WordPress theme, page titles move to the edge of the screen and menu links lose the space between them.
+
+To fix it, open **Design System → Optimization**, turn **Remove Core Layout Styles** off and save. See [Optimization Settings](/editor/optimization#remove-core-layout-styles).
 
 ## Updates
 

@@ -2,7 +2,7 @@
 
 How the Phenix Blocks plugin works on the inside, for maintainers, contributors and AI agents. These pages tell you which file to open and what to keep in sync before you change something.
 
-- **Using the plugin** (blocks, settings, the design system, the public PHP helpers): see the [docs site](https://engcode.github.io/phenix-blocks/).
+- **Using the plugin** (blocks, settings, the design system, the public PHP helpers): see the [docs site](https://design.phenixthemes.com/).
 - **Working on the code**: start with [Architecture](Architecture), then the page for the part you are changing.
 
 These pages are written in the repository's `wiki/` folder and copied to the GitHub wiki on every push to `main`. To change a page, edit `wiki/` in the repository; edits made on GitHub are overwritten by the next copy. Paths in backticks are relative to the repository root.

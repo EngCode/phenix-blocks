@@ -46,6 +46,10 @@ title: "Tabs Panels"
 
 <!-- hand-written: usage notes go below this line -->
 
+::: info Added in 1.9.2
+Earlier versions don't have this block.
+:::
+
 ## What it is for
 
 The wrapper of the [Tab Panels](./tab-panel) in a [Tabs](./tabs) block: a [Group](./group) with all its options, and **Layout → Column Size** to line up with the navigation in the Side layout. It only holds Tab Panels.

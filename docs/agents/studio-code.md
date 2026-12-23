@@ -22,7 +22,7 @@ studio --help
 
 ```bash
 studio create --name "My Phenix site" --path ~/Studio/my-phenix-site \
-  --blueprint https://engcode.github.io/phenix-blocks/blueprint.json
+  --blueprint https://raw.githubusercontent.com/EngCode/phenix-blocks/main/docs/public/blueprint.json
 ```
 
 The site starts with Phenix Blocks active. Check it:

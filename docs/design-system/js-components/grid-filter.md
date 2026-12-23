@@ -5,7 +5,7 @@ verified: 2026-12-18
 
 # Grid Filter
 
-`.gridFilter()` shows only the items of a grid that match the clicked control, without reloading the page (PB-124). It is Phenix's own code: no library is loaded.
+`.gridFilter()` shows only the items of a grid that match the clicked control, without reloading the page. It is Phenix's own code: no library is loaded.
 
 ```html
 <div class="px-filter" data-normal="light" data-active="primary">

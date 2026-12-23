@@ -27,4 +27,4 @@
 - [PHP Reference](PHP-Reference)
 - [JS Reference](JS-Reference)
 
-[Docs site](https://engcode.github.io/phenix-blocks/)
+[Docs site](https://design.phenixthemes.com/)

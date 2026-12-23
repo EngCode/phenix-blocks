@@ -48,9 +48,13 @@ title: "Accordion"
 
 <!-- hand-written: usage notes go below this line -->
 
+::: info Added in 1.9.2
+Earlier versions don't have this block.
+:::
+
 ## What it is for
 
-Questions and answers, one item open at a time. Every part is its own block with the shared option sets (owner review, 2026-12-23, the same pattern as [Tabs](./tabs)):
+Questions and answers, one item open at a time. Every part is its own block with the shared option sets (the same pattern as [Tabs](./tabs)):
 
 - **Accordion** (this block): the wrapper, built on the [Group](./group) (all its options).
   - [Accordion Item](./accordion-item): one item (Group options), holding:

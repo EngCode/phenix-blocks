@@ -6,9 +6,13 @@ title: Getting started
 
 Phenix Blocks is a WordPress plugin: a block library, the Phenix CSS/JS design system for the front end, and admin tools (Design System settings and the Data Manager).
 
-**Requirements (v2):** WordPress 7.0 or newer, PHP 8.0 or newer. The 1.5 line keeps its own requirements.
+**Requirements:** WordPress 6.8 or newer and PHP 8.0 or newer. The 2.0.0 pre-releases need WordPress 7.0. A theme made for Phenix is the easiest start; other themes may need [one setting changed](./installation#if-your-theme-s-layout-looks-wrong).
 
-- [Installation](./installation)
+1. [Installation](./installation): download, activate, first settings.
+2. [Build your first page](./first-page): a ready-made page, then a section of your own.
+
+Then, when you need them:
+
 - [General settings](./general-settings)
 - [Theme customizing](./theme-customizing)
 

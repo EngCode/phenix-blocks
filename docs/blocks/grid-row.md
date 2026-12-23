@@ -51,7 +51,7 @@ The wrapper of the Phenix 12-column grid. Put **Grid Column** blocks inside it. 
 
 ## Editor options
 
-The sidebar follows the same order on every redesigned block (PB-378): the block's own options first, then one set of screen tabs, then the styling panels for the chosen screen (Sizes, Typography, Colors & Background), then the **Optional panels**. On/off options are small check chips, two per row. There is no panel with a single field: the HTML ID is the last field of the block's own panel, and a block's per-screen size (Media ratio, Button size) opens the **Sizes** panel.
+The sidebar follows the same order on every redesigned block: the block's own options first, then one set of screen tabs, then the styling panels for the chosen screen (Sizes, Typography, Colors & Background), then the **Optional panels**. On/off options are small check chips, two per row. There is no panel with a single field: the HTML ID is the last field of the block's own panel, and a block's per-screen size (Media ratio, Button size) opens the **Sizes** panel.
 
 - **Grid Row Options** (not per screen):
   - **Grid Row:** **Slider** (turn the row into a slider), **Enable Style** (shows Typography and Colors & Background), **Equal Columns** (hidden on a slider) and **Gap Y fix** as check chips, then **HTML ID**.
@@ -61,7 +61,7 @@ The sidebar follows the same order on every redesigned block (PB-378): the block
   - **Sizes**, **Typography** (everything on Mobile; size and alignment on the other screens) and **Colors & Background** (with radius, display and marquee when they are on).
   - **Padding**, **Margin**, **Position**, **Border**, **Effects** and **Animations**, when they are on.
 - **Optional panels** (a header after Colors & Background, with a **Panels** button): turns the optional panels on and off; they show under the header. It writes the same `style.support` values as the old **Style Properties** select, so saved markup does not change.
-- **Toolbar:** shortcuts to **Typography** and **Colors & Background** (with Enable Style on) (each with its own screen tabs, the same options as the sidebar panels). Every other option is in the sidebar (PB-386, PB-500).
+- **Toolbar:** shortcuts to **Typography** and **Colors & Background** (with Enable Style on) (each with its own screen tabs, the same options as the sidebar panels). Every other option is in the sidebar.
 
 The shared option sets (Sizes, Style, Typography, Animation, Padding, Margin, Position, Border, Effects) are described in [Blocks → Common options](/blocks/#common-options).
 

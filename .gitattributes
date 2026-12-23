@@ -4,6 +4,7 @@
 /.gitattributes export-ignore
 
 # Exclude specific files from GitHub releases
+/wrangler.jsonc export-ignore
 /package.json export-ignore
 /package-lock.json export-ignore
 /dev.code-workspace export-ignore

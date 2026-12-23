@@ -5,7 +5,7 @@ verified: 2026-12-18
 
 # Data Manager in the Site Editor
 
-Administrators can open the Data Manager without leaving the Site Editor (PB-547). The database icon in the Site Editor's top bar, or **Options (⋮) → Data Manager**, opens a sidebar with the sections:
+Administrators can open the Data Manager without leaving the Site Editor. The database icon in the Site Editor's top bar, or **Options (⋮) → Data Manager**, opens a sidebar with the sections:
 
 - **Post Types**
 - **Taxonomies**

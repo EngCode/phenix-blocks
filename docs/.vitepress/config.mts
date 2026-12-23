@@ -37,17 +37,23 @@ const designLabels = {
 //===> Site base, also used for the favicon link <===//
 const base = process.env.DOCS_BASE || '/phenix-blocks/';
 
+//===> Public address: both builds (Cloudflare and GitHub Pages) name design.phenixthemes.com: adds the sitemap and the canonical links <===//
+const site = (process.env.DOCS_URL || '').replace(/\/$/, '');
+
 export default defineConfig({
     title: 'Phenix Blocks',
     description: 'Phenix Design System and the Phenix Blocks WordPress plugin',
     lang: 'en-US',
-    //===> GitHub Pages serves the repo at /phenix-blocks/; DOCS_BASE overrides it (for example "/" locally) <===//
+    //===> GitHub Pages serves the repo at /phenix-blocks/; DOCS_BASE overrides it ("/" on design.phenixthemes.com and locally) <===//
     base,
     head: [
         ['link', { rel: 'icon', type: 'image/svg+xml', href: `${base}logo.svg` }],
         ['meta', { name: 'theme-color', content: '#1a69f4' }],
     ],
     cleanUrls: true,
+    srcExclude: ['todo.md'],
+    sitemap: site ? { hostname: `${site}/` } : undefined,
+    transformHead: ({ pageData }) => site && pageData.relativePath && !pageData.isNotFound ? [['link', { rel: 'canonical', href: `${site}/${pageData.relativePath.replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '')}` }]] : [],
     lastUpdated: true,
     themeConfig: {
         logo: '/logo.svg',
@@ -62,7 +68,13 @@ export default defineConfig({
             { text: 'Changelog', link: '/changelog' },
         ],
         sidebar: {
-            '/getting-started/': [{ text: 'Getting started', items: folderItems('getting-started') }],
+            '/getting-started/': [{ text: 'Getting started', items: [
+                { text: 'Overview', link: '/getting-started/' },
+                { text: 'Installation', link: '/getting-started/installation' },
+                { text: 'Build Your First Page', link: '/getting-started/first-page' },
+                { text: 'General Settings', link: '/getting-started/general-settings' },
+                { text: 'Theme Customizing', link: '/getting-started/theme-customizing' },
+            ] }],
             '/design-system/': [{ text: 'Design system', items: folderItems('design-system', designLabels) }],
             '/blocks/': [{ text: 'Blocks', items: folderItems('blocks') }],
             '/editor/': [{ text: 'Editor & admin', items: folderItems('editor', { 'block-options': 'Block options', 'data-manager': 'Data Manager' }) }],

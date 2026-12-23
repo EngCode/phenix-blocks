@@ -122,6 +122,7 @@ Phase 3: separate the editor and admin from the Phenix front-end design system.
 - **Old Data Manager patterns** are copied to editor patterns with WordPress's own filtering on.
 - **Logo block**: a custom mobile logo was lost when the page was opened again.
 - **`pds_get_post_views()`** only reads the counter; it no longer writes `post_views_count`. The old `get_post_views()` still does.
+- **Old names keep working in the GitHub version**: the old block and helper functions (`px_query_render()`, `colsRender()` and the others) have aliases, a theme that saves an old option name saves the new one, and site admins can import posts whose post type is not registered yet, as in 1.9.0.
 - **Popup** covers the whole screen on sites with WordPress layout styles: it is printed without `alignfull`, which moved it sideways by the page padding, and a constrained layout no longer caps its width.
 - **Breadcrumb** labels are escaped when printed. AJAX calls use the site's real admin address, so sites with WordPress in another folder work.
 - **Old Phenix sites (1.3–1.5.6) crashed with a fatal error** (also in 1.8.7): they read `default-options.json` from jsDelivr `@latest` and write `pds_core->pds_core_woo`, and the `pds_core` key was removed in 1.7.0. The file has `"pds_core": {}` again; the plugin ignores it. The plugin now reads its defaults from `assets/json/pds-defaults.json`; `default-options.json` stays in every release unchanged for those sites, and `npm run docs:check` fails if it changes.

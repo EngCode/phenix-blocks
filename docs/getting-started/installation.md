@@ -12,7 +12,7 @@ Phenix Blocks is the WordPress plugin of the Phenix Design System: a block libra
 ## Download
 
 - The plugin: the latest ZIP (`pds-blocks-{version}.zip`) from [GitHub releases](https://github.com/EngCode/phenix-blocks/releases).
-- A theme is optional. Phenix Blocks works with other themes too, but a block theme not made for Phenix may need [one setting changed](#if-your-theme-s-layout-looks-wrong). For a theme built for it, use the [starter theme](https://github.com/EngCode/pds-starter-free) or a theme from Phenix Themes.
+- A theme is optional. Phenix Blocks works with other themes too; if yours is built with WordPress's own layout blocks, read [Layout styles and your theme](#layout-styles-and-your-theme). For a theme built for it, use the [starter theme](https://github.com/EngCode/pds-starter-free) or a theme from Phenix Themes.
 
 ## Install
 
@@ -30,11 +30,13 @@ Phenix Blocks is the WordPress plugin of the Phenix Design System: a block libra
 
 A **Design System** menu appears in the dashboard. Choose your fonts and icons there ([General Settings](./general-settings)), then [build your first page](./first-page).
 
-## If your theme's layout looks wrong
+## Layout styles and your theme
 
-Phenix turns off WordPress's own layout styles (**Remove Core Layout Styles**), because themes made for Phenix don't need them. Other block themes do: with the default WordPress theme, page titles move to the edge of the screen and menu links lose the space between them.
+Phenix turns off WordPress's own layout styles on purpose (**Remove Core Layout Styles**, on by default). WordPress adds many of them inside the page itself, as inline styles and generated classes, where a stylesheet can't easily change them, so they get in the way of the design system. Phenix has its own blocks for the same work: [Container](/blocks/container), [Grid Row](/blocks/grid-row), [Grid Column](/blocks/grid-column) and [Group](/blocks/group).
 
-To fix it, open **Design System → Optimization**, turn **Remove Core Layout Styles** off and save. See [Optimization Settings](/editor/optimization#remove-core-layout-styles).
+**Keep it on** when you build your pages, header and footer with Phenix blocks. This is the recommended setup.
+
+**Turn it off** only if your theme's templates are built with WordPress's own layout blocks and you want to keep them as they are. With the default WordPress theme, for example, page titles move to the edge of the screen and menu links lose the space between them. The switch is in **Design System → Optimization**; see [Optimization Settings](/editor/optimization#remove-core-layout-styles).
 
 ## Updates
 

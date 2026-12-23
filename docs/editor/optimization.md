@@ -35,9 +35,9 @@ Phenix styles its own blocks, and the theme styles the core content.
 Turn it off if you use core blocks (Columns, Cover, Gallery …) and they show up unstyled.
 
 ### Remove Core Layout Styles
-`pds_remove_layout_support`, on by default (it was always on in v1). Stops WordPress from adding its layout and elements classes and inline styles to blocks (`is-layout-flex`, `wp-container-*`, link colour rules …), so they don't clash with Phenix layouts. A theme whose templates use the core layouts (Group, Row, Stack, Grid), such as Phenix Starter, declares `add_theme_support('pds-core-layout')` and keeps them whatever this switch says.
+`pds_remove_layout_support`, on by default (it was always on in v1). Stops WordPress from adding its layout and elements classes and inline styles to blocks (`is-layout-flex`, `wp-container-*`, link colour rules …), so they don't clash with Phenix layouts: inline styles are hard to change from a stylesheet, and Phenix has its own layout blocks (Container, Grid Row, Grid Column, Group). A theme whose templates use the core layouts (Group, Row, Stack, Grid), such as Phenix Starter, declares `add_theme_support('pds-core-layout')` and keeps them whatever this switch says.
 
-Turn it off if you rely on core blocks' layout settings: Group/Row/Stack layouts, block gap, content width.
+Keep it on when you build with Phenix blocks. Turn it off only if you rely on core blocks' layout settings: Group/Row/Stack layouts, block gap, content width.
 
 ### Remove Admin Bar Top Spacing
 `pds_remove_adminbar_spacing`, on by default. Removes the CSS WordPress adds to push the page down for the admin bar (`html { margin-top: 32px }`); the theme handles that space. Turn it off if the admin bar covers your header.

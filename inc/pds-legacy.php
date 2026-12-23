@@ -28,7 +28,11 @@ endif;
 
 if (!function_exists('get_post_views')) :
     /** @deprecated 1.9.1 Use pds_get_post_views() */
-    function get_post_views($post_id) { return pds_get_post_views($post_id); }
+    function get_post_views($post_id) {
+        //===> As before: a post without the counter gets 0, so themes can order posts by it <===//
+        if (get_post_meta($post_id, 'post_views_count', true) == '') update_post_meta($post_id, 'post_views_count', '0');
+        return pds_get_post_views($post_id);
+    }
 endif;
 
 if (!function_exists('get_pds_options_list')) :

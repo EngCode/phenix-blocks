@@ -16,10 +16,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 - **Settings are cleaned before they are saved**, from the settings pages and the options endpoint; font names are cleaned again when printed in CSS.
-- **Import**: each post needs an existing post type the user may publish, content is filtered for users without `unfiltered_html`, custom fields need the right to edit them, and serialized objects are not rebuilt.
+- **Import**: each post needs an existing post type the user may publish, content is filtered for users without `unfiltered_html`, custom fields need the right to edit them, and serialized objects are not rebuilt (repeater fields neither).
 - **Abilities**: `create-content` and `update-content` check the right to edit each custom field.
 - **Old Data Manager patterns** are copied to editor patterns with WordPress's own filtering on.
 - **Logo block**: a custom mobile logo was lost when the page was opened again.
+- **`pds_get_post_views()`** only reads the counter; it no longer writes `post_views_count`. The old `get_post_views()` still does.
 - **Breadcrumb** labels are escaped when printed. AJAX calls use the site's real admin address, so sites with WordPress in another folder work.
 
 ## [1.9.0] — 2026-12-20

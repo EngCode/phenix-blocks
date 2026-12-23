@@ -34,7 +34,7 @@ Pass all six keys when you change one: the options are not merged with the defau
 $views = pds_get_post_views(get_the_ID());
 ```
 
-Returns the `post_views_count` meta of a post. If it's empty, it is set to `0` and `"0"` is returned. The plugin only reads the counter: counting the views is up to the theme.
+Returns the `post_views_count` meta of a post. If it's empty, `"0"` is returned. The plugin only reads the counter: counting the views is up to the theme.
 
 ## pds_get_patterns()
 

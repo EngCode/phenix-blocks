@@ -188,7 +188,8 @@ if (!function_exists('pds_metabox_create')) :
         function pds_metabox_repeater_html($field, $name, $rows, $depth = 0) {
             //===> Rows and Sub-Fields <===//
             $sub_fields = array_map(function ($sub) { return (array) $sub; }, (array) ($field["sub_fields"] ?? array()));
-            $rows  = maybe_unserialize($rows);
+            //===> Rows stored as a serialized string: arrays only, objects are never rebuilt <===//
+            if (is_string($rows) && is_serialized($rows)) $rows = unserialize(trim($rows), array('allowed_classes' => false)); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.serialize_unserialize -- no classes allowed
             $rows  = is_array($rows) ? array_values(array_filter($rows, 'is_array')) : array();
             $token = '__row'.(int) $depth.'__';
 

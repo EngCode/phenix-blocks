@@ -55,12 +55,14 @@ A Google map, alone or beside a list of branches: clicking a branch shows it on 
   - [Map Location](./map-location): a branch, a Group with any blocks inside.
 - Any other block can sit around them: a Grid Row, a heading, a query block.
 
-The inserter has two entries: **Google Maps** (a map only) and **Google Maps with Locations** (two branches beside a map).
+It starts as a map alone. **Add Branch** turns it into a list of branches beside the map.
 
 ## Editor options
 
 - **Toolbar → Choose on Map** (a map with no locations): opens a popup with an OpenStreetMap map: search for a place, or click the map, drag the pin, then press **Use This Location**. The block saves the coordinates; visitors still see the Google map.
-- **Toolbar → Add Branch** (a map with locations) adds a copy of the last location after it, named New Branch, with no address yet. Set its place with its own **Choose on Map**.
+- **Toolbar → Add Branch** adds a location, named New Branch, with no address yet. Set its place with its own **Choose on Map**.
+  - The first time, it puts the map beside a list of branches (a Grid Row). A place the map already has becomes the first branch, Main Branch.
+  - After that, it copies the last branch with its styling.
 
 ### The Choose on Map popup
 

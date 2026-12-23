@@ -10,7 +10,7 @@ import {__} from '@wordpress/i18n';
 import metadata from './block.json';
 import GroupEdit from '../group/edit';
 import {groupSave} from '../group/save';
-import {MapTools, locationsTemplate, mapTemplate} from './parts';
+import {MapTools, mapTemplate} from './parts';
 import {registerBlockType} from '@wordpress/blocks';
 
 //===> The Part <===//
@@ -27,10 +27,4 @@ registerBlockType(metadata, {
     icon,
     edit : (props) => <GroupEdit {...props} part={{...part, helper: <MapTools {...props} />}} />,
     save : groupSave(part),
-    variations: [{
-        name: 'map-locations', icon, scope: ['inserter'],
-        title: __("Google Maps with Locations", "pds-blocks"),
-        description: __("A list of branches beside a map; clicking a branch shows it on the map.", "pds-blocks"),
-        innerBlocks: locationsTemplate(),
-    }],
 });

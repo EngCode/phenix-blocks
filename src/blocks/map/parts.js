@@ -25,6 +25,7 @@ import PhenixSelect from '../px-controls/select';
 import PhenixNumber from '../px-controls/number';
 import StatesPanel, {statesStyle} from '../px-controls/sets/states';
 import MapPicker from './picker';
+import {toBlocks} from '../group/components';
 
 /*====> Address and Map URL <====*/
 //===> A Google Maps link or embed code to its coordinates or place; anything else is the address as typed <===//
@@ -41,6 +42,7 @@ export const parseAddress = (value) => {
     return view ? `${view[1]},${view[2]}` : text;
 };
 const isLink = (address) => /^https?:\/\//i.test(address || '');
+const isPoint = (address) => /^-?\d+(\.\d+)?\s*,\s*-?\d+(\.\d+)?$/.test(address || '');
 
 //===> The Address of the Embedded Map (the same as googleMap()) <===//
 const mapUrl = (address, zoom, view) => `https://www.google.com/maps?q=${encodeURIComponent(address)}&z=${parseInt(zoom) || 14}&t=${view === 'satellite' ? 'k' : 'm'}&hl=${encodeURIComponent(document.documentElement.lang || 'en')}&output=embed`;
@@ -49,20 +51,18 @@ const mapUrl = (address, zoom, view) => `https://www.google.com/maps?q=${encodeU
 const LOCATION_STYLE = () => ({support: ['enable-padding', 'enable-margin', 'enable-radius', 'enable-border'], pdt: 15, pdb: 15, pds: 20, pde: 20, mb: 15, radius: 'radius-md', background: {type: 'color', value: 'bg-white'}, 'border-top': 1, 'border-bottom': 1, 'border-start': 1, 'border-end': 1, 'border-style': 'border-solid', 'border-color': {type: 'color', value: 'border-alpha-10'}});
 export const mapLocation = (name, address = '') => ['phenix/map-location', {address, style: LOCATION_STYLE(), states: {hover: {border: 'color-primary'}}}, [
     ['phenix/text', {content: name, typography: {size: 'fs-16', weight: 'weight-medium'}, style: {support: ['enable-margin'], mb: 5}}],
-    ['phenix/text', {content: address || __("Address", "pds-blocks"), typography: {size: 'fs-14', color: 'color-gray'}, style: {support: ['enable-margin'], mb: 0}}],
+    ['phenix/text', {content: address && !isPoint(address) ? address : __("Address", "pds-blocks"), typography: {size: 'fs-14', color: 'color-gray'}, style: {support: ['enable-margin'], mb: 0}}],
 ]];
 export const mapTemplate = () => [['phenix/map-view', {}]];
-export const locationsTemplate = () => [['phenix/row', {}, [
-    ['phenix/column', {size: '12', responsive: {'size-md': '4'}}, [
-        mapLocation(__("Cairo Branch", "pds-blocks"), 'Tahrir Square, Cairo, Egypt'),
-        mapLocation(__("Alexandria Branch", "pds-blocks"), 'Bibliotheca Alexandrina, Alexandria, Egypt'),
-    ]],
-    ['phenix/column', {size: '12', responsive: {'size-md': '8'}}, [['phenix/map-view', {ratio: '16x10'}]]],
+//===> The Branches Layout: the locations beside the map <===//
+const branchesTemplate = (locations) => [['phenix/row', {}, [
+    ['phenix/column', {size: '12', responsive: {'size-md': '4'}}, locations],
+    ['phenix/column', {size: '12', responsive: {'size-md': '8'}}, []],
 ]]];
 
-/*====> Map Tools: Choose on Map for a map alone, Add Branch once it has locations <====*/
+/*====> Map Tools: Choose on Map for a map alone, and Add Branch <====*/
 export function MapTools({clientId}) {
-    const {insertBlock, updateBlockAttributes} = useDispatch('core/block-editor');
+    const {insertBlock, replaceBlock, selectBlock, updateBlockAttributes} = useDispatch('core/block-editor');
     const {view, address, last} = useSelect(select => {
         const store = select('core/block-editor'),
               inside = store.getClientIdsOfDescendants([clientId]),
@@ -83,11 +83,23 @@ export function MapTools({clientId}) {
         insertBlock(cloneBlock(source, {address: ''}, renew(source.innerBlocks)), store.getBlockIndex(last) + 1, store.getBlockRootClientId(last));
     };
 
+    //===> The First Branch: the map moves beside a list of branches; a place it already has becomes the first one <===//
+    const startBranches = () => {
+        const map = wp.data.select('core/block-editor').getBlock(view), place = map.attributes.address;
+        const [row] = toBlocks(branchesTemplate([
+            ...(place ? [mapLocation(__("Main Branch", "pds-blocks"), place)] : []),
+            mapLocation(__("New Branch", "pds-blocks")),
+        ]));
+        row.innerBlocks[1].innerBlocks = [cloneBlock(map, {address: ''})];
+        replaceBlock(view, row);
+        selectBlock(row.innerBlocks[0].innerBlocks.slice(-1)[0].clientId);
+    };
+
     if (!last && !view) return null;
     return (<BlockControls>
         <ToolbarGroup>
-            {last ? <ToolbarButton onClick={addBranch}>{__("Add Branch", "pds-blocks")}</ToolbarButton>
-                  : <MapPicker toolbar address={address} onPick={(value) => updateBlockAttributes(view, {address: value})} />}
+            {last ? null : <MapPicker toolbar address={address} onPick={(value) => updateBlockAttributes(view, {address: value})} />}
+            <ToolbarButton onClick={last ? addBranch : startBranches}>{__("Add Branch", "pds-blocks")}</ToolbarButton>
         </ToolbarGroup>
     </BlockControls>);
 }

@@ -238,7 +238,7 @@ PhenixElements.prototype.utilities = function (options?:string|{
             // if (!img_height && parent_height > 0) img.setAttribute('height', `${parent_height}`);
 
             //===> Alternative Text <===//
-            if (!img.getAttribute('alt') || img.getAttribute('alt') === "") {
+            if (!img.getAttribute('alt') && img.getAttribute('aria-hidden') !== 'true') {
                 img.setAttribute('alt', img.src.substring(img.src.lastIndexOf('/')+1));
             }
         });

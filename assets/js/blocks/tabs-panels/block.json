@@ -1,0 +1,67 @@
+{
+  "apiVersion": 3,
+  "name": "phenix/tabs-panels",
+  "version": "2.0.0",
+  "title": "Tabs Panels",
+  "category": "phenix-blocks",
+  "description": "The wrapper of the tab panels, with a column size to line up with the navigation in a side layout.",
+  "parent": [
+    "phenix/tabs"
+  ],
+  "supports": {
+    "html": false,
+    "renaming": true,
+    "reusable": false,
+    "__experimentalMetadata": true,
+    "interactivity": {
+      "clientNavigation": true
+    }
+  },
+  "attributes": {
+    "htmlAttributes": {
+      "type": "array"
+    },
+    "visibility": {
+      "type": "string",
+      "default": ""
+    },
+    "metadata": {
+      "type": "object",
+      "default": {}
+    },
+    "id": {
+      "type": "string",
+      "default": ""
+    },
+    "tagName": {
+      "type": "string",
+      "default": "div"
+    },
+    "isFlexbox": {
+      "type": "boolean",
+      "default": false
+    },
+    "flexbox": {
+      "type": "object",
+      "default": {}
+    },
+    "typography": {
+      "type": "object",
+      "default": {}
+    },
+    "style": {
+      "type": "object",
+      "default": {}
+    },
+    "responsive": {
+      "type": "object",
+      "default": {}
+    },
+    "size": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "textdomain": "pds-blocks",
+  "editorScript": "file:./index.js"
+}

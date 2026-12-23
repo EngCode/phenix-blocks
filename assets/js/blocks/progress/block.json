@@ -1,0 +1,57 @@
+{
+  "apiVersion": 3,
+  "name": "phenix/progress",
+  "version": "1.0.0",
+  "title": "Progress",
+  "category": "phenix-blocks",
+  "description": "A progress bar, circle or radial meter that fills when it scrolls into view. Runs on the Phenix progress script.",
+  "keywords": [
+    "progress",
+    "bar",
+    "skill",
+    "meter",
+    "circle"
+  ],
+  "supports": {
+    "html": false,
+    "renaming": true,
+    "__experimentalMetadata": true,
+    "interactivity": {
+      "clientNavigation": true
+    }
+  },
+  "attributes": {
+    "htmlAttributes": {
+      "type": "array"
+    },
+    "metadata": {
+      "type": "object",
+      "default": {}
+    },
+    "setting": {
+      "type": "object",
+      "default": {}
+    },
+    "typography": {
+      "type": "object",
+      "default": {}
+    },
+    "style": {
+      "type": "object",
+      "default": {}
+    },
+    "responsive": {
+      "type": "object",
+      "default": {}
+    }
+  },
+  "example": {
+    "attributes": {
+      "setting": {
+        "value": 70
+      }
+    }
+  },
+  "textdomain": "pds-blocks",
+  "editorScript": "file:./index.js"
+}

@@ -247,6 +247,14 @@
             --background : var(--background-hvr);
         }
     }
+
+    /*==== Hover & Active Colors set on the button (--*-hvr, --*-active): they win over its own color classes and inline colors ====*/
+    &[style*="--color-hvr"]:is(:hover, .active, .px-active, .is-active) {color: var(--color-hvr) !important;}
+    &[style*="--background-hvr"]:is(:hover, .active, .px-active, .is-active) {background-color: var(--background-hvr) !important;}
+    &[style*="--border-hvr"]:is(:hover, .active, .px-active, .is-active) {border-color: var(--border-hvr) !important;}
+    &[style*="--color-active"]:is(.active, .px-active, .is-active) {color: var(--color-active) !important;}
+    &[style*="--background-active"]:is(.active, .px-active, .is-active) {background-color: var(--background-active) !important;}
+    &[style*="--border-active"]:is(.active, .px-active, .is-active) {border-color: var(--border-active) !important;}
 }
 
 button, input {

@@ -13,7 +13,7 @@ Node 20 or newer, then `npm install`. `.npmrc` sets `engine-strict=false`; don't
 | `build:ts` / `ts` | `typescript.webpack.js`: `src/scripts/index.ts` as a UMD bundle named `Phenix` | `assets/js/phenix.js` (+ map) |
 | `build:ext` / `ext` | `typescript.webpack.ext.js`: the WooCommerce extension; its imports of the core point to `src/scripts/phenix-stub.ts`, which reads `window.Phenix` | `assets/js/woocommerce.js` |
 | `build:sass` / `sass` | `sass src/sass:assets/css`, compressed with source maps, then `check:admin-css` | `phenix.css`, `phenix-utils.css`, `admin.css`, `pds-admin.css`, `pds-phenix-ui.css`, `pds-editor-canvas.css`, each with an `-rtl` version |
-| `check:admin-css` | `scripts/check-admin-scope.mjs`: fails if a selector in `pds-phenix-ui*.css` or `pds-admin*.css` reaches outside the plugin's scope | — |
+| `check:admin-css` | `scripts/check-admin-scope.mjs`: fails if a selector in `admin*.css`, `pds-phenix-ui*.css` or `pds-admin*.css` reaches outside the plugin's scope | — |
 | `build:animate` / `animate` | `src/animations` | `assets/css/animations/*.css` |
 | `blocks:build` / `blocks` | `wp-scripts build` with `webpack.config.js`, then `wp-scripts build-blocks-manifest` | `assets/js/blocks/<folder>/index.js`, `index.asset.php`, the copied `block.json`, and `assets/js/blocks/blocks-manifest.php` |
 | `patterns` | `scripts/build-patterns.mjs`: serializes and checks the block trees in `scripts/patterns/` (needs `npm run test:server`), see [Blocks](Blocks#patterns) | `patterns/*.php` |

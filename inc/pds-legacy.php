@@ -6,7 +6,7 @@
  *
  * @package WordPress
  * @subpackage pds-blocks
- * @since Phenix Blocks 1.9.1
+ * @since Phenix Blocks 2.0.0-alpha.2
 */
 
 if (!defined('ABSPATH')) : die('You are not allowed to call this page directly.'); endif;
@@ -28,12 +28,12 @@ unset($pds_old_option, $pds_new_option);
 
 //====> Old Function Names <====//
 if (!function_exists('pagination')) :
-    /** @deprecated 1.9.1 Use pds_pagination() */
+    /** @deprecated 2.0.0-alpha.2 Use pds_pagination() */
     function pagination($query, $options = array()) { return pds_pagination($query, $options); }
 endif;
 
 if (!function_exists('get_post_views')) :
-    /** @deprecated 1.9.1 Use pds_get_post_views() */
+    /** @deprecated 2.0.0-alpha.2 Use pds_get_post_views() */
     function get_post_views($post_id) {
         //===> As before: a post without the counter gets 0, so themes can order posts by it <===//
         if (get_post_meta($post_id, 'post_views_count', true) == '') update_post_meta($post_id, 'post_views_count', '0');
@@ -42,7 +42,7 @@ if (!function_exists('get_post_views')) :
 endif;
 
 if (!function_exists('get_pds_options_list')) :
-    /** @deprecated 1.9.1 Use pds_get_options_list() */
+    /** @deprecated 2.0.0-alpha.2 Use pds_get_options_list() */
     function get_pds_options_list() { return pds_get_options_list(); }
 endif;
 
@@ -112,7 +112,7 @@ add_action('plugins_loaded', function () {
     if (!function_exists('pds_woo_enabled') || !pds_woo_enabled()) return;
 
     if (!function_exists('get_product_price_data')) :
-        /** @deprecated 1.9.1 Use pds_get_product_price_data() */
+        /** @deprecated 2.0.0-alpha.2 Use pds_get_product_price_data() */
         function get_product_price_data($product) { return pds_get_product_price_data($product); }
     endif;
 
@@ -129,7 +129,7 @@ add_action('plugins_loaded', function () {
 if (!function_exists('pds_legacy_style_handles')) :
     /**
      * Keep the "fontawesome" style handle for themes whose styles depend on it
-     * @since Phenix Blocks 1.9.1
+     * @since Phenix Blocks 2.0.0-alpha.2
      * @return void
     */
     function pds_legacy_style_handles() {

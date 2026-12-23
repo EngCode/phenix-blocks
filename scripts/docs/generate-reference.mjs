@@ -73,9 +73,10 @@ const blocksPhp = read('src/blocks/blocks.php');
 const renderCallbacks = Object.fromEntries([...blocksPhp.matchAll(/'([a-z-]+)'\s*=>\s*(null|'([a-z_]+)'),/g)].map(m => [m[1], m[3] || null]));
 const blocks = fs.readdirSync(blocksDir).sort().filter(folder => fs.existsSync(path.join(blocksDir, folder, 'block.json'))).map(folder => {
     const json = JSON.parse(fs.readFileSync(path.join(blocksDir, folder, 'block.json'), 'utf8'));
-    const edit = fs.existsSync(path.join(blocksDir, folder, 'edit.js')) ? fs.readFileSync(path.join(blocksDir, folder, 'edit.js'), 'utf8') : '';
+    //===> edit.js, and index.js for blocks built on another block's edit (the Tabs parts) <===//
+    const edit = ['edit.js', 'index.js'].map(file => path.join(blocksDir, folder, file)).filter(file => fs.existsSync(file)).map(file => fs.readFileSync(file, 'utf8')).join('\n');
     const allowed = [...edit.matchAll(/allowedBlocks\s*:\s*\[([^\]]*)\]/g)].flatMap(m => [...m[1].matchAll(/['"]([a-z0-9/-]+)['"]/g)].map(x => x[1]));
-    return { folder, json, children: [...new Set([...(json.allowedBlocks || []), ...allowed])], render: renderCallbacks[folder] };
+    return { folder, json, edit, children: [...new Set([...(json.allowedBlocks || []), ...allowed])], render: renderCallbacks[folder] };
 });
 const byName = Object.fromEntries(blocks.map(b => [b.json.name, b]));
 const link = (name) => byName[name] ? `[${byName[name].json.title}](./${byName[name].folder}.md)` : code(name);
@@ -94,7 +95,7 @@ for (const block of blocks) {
         `| Rendering | ${block.render ? `dynamic (PHP: ${code(block.render)} in \`src/blocks/${block.folder}/index.php\`)` : 'static (saved markup)'} |`,
         `| API version | ${json.apiVersion || '—'} |`,
         `| Parent | ${parents.length ? parents.map(link).join(', ') : 'any'} |`,
-        `| Inner blocks | ${block.children.length ? block.children.map(link).join(', ') : json.name && /InnerBlocks|useInnerBlocksProps/.test(fs.readFileSync(path.join(blocksDir, block.folder, 'edit.js'), 'utf8')) ? 'any' : 'none'} |`,
+        `| Inner blocks | ${block.children.length ? block.children.map(link).join(', ') : json.name && /InnerBlocks|useInnerBlocksProps|GroupEdit/.test(block.edit) ? 'any' : 'none'} |`,
         `| Source | \`src/blocks/${block.folder}/\` |`,
         '', '### Attributes', '',
         attributes.length ? ['| Attribute | Type | Default |', '|---|---|---|', ...attributes].join('\n') : 'None.',

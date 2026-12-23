@@ -1,0 +1,102 @@
+{
+  "apiVersion": 3,
+  "name": "phenix/languages",
+  "version": "2.0.0",
+  "title": "Languages",
+  "category": "phenix-blocks",
+  "description": "A language switcher: a dropdown or a list of links to the same page in the other languages, from Polylang, WPML, TranslatePress or your own list.",
+  "keywords": [
+    "language",
+    "switcher",
+    "translation",
+    "polylang",
+    "wpml"
+  ],
+  "providesContext": {
+    "phenix/languages": "languages"
+  },
+  "supports": {
+    "html": false,
+    "renaming": true,
+    "align": [
+      "full"
+    ],
+    "alignWide": true,
+    "__experimentalMetadata": true,
+    "interactivity": {
+      "clientNavigation": true
+    }
+  },
+  "attributes": {
+    "htmlAttributes": {
+      "type": "array"
+    },
+    "visibility": {
+      "type": "string",
+      "default": ""
+    },
+    "metadata": {
+      "type": "object",
+      "default": {}
+    },
+    "id": {
+      "type": "string",
+      "default": ""
+    },
+    "tagName": {
+      "type": "string",
+      "default": "div"
+    },
+    "isFlexbox": {
+      "type": "boolean",
+      "default": false
+    },
+    "flexbox": {
+      "type": "object",
+      "default": {}
+    },
+    "typography": {
+      "type": "object",
+      "default": {}
+    },
+    "style": {
+      "type": "object",
+      "default": {}
+    },
+    "responsive": {
+      "type": "object",
+      "default": {}
+    },
+    "layout": {
+      "type": "string",
+      "default": "dropdown"
+    },
+    "languages": {
+      "type": "object",
+      "default": {}
+    }
+  },
+  "example": {
+    "innerBlocks": [
+      {
+        "name": "phenix/language-button",
+        "attributes": {
+          "size": "small"
+        }
+      },
+      {
+        "name": "phenix/language-list",
+        "innerBlocks": [
+          {
+            "name": "phenix/language-link",
+            "attributes": {
+              "size": "small"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "textdomain": "pds-blocks",
+  "editorScript": "file:./index.js"
+}

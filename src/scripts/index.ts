@@ -735,7 +735,7 @@ export class PhenixElements extends Array<HTMLElement | Record <string, any>> {
     fadeOut; fadeIn; fadeToggle;
 
     /*====> Define Other Features <====*/
-    counter; multimedia; timer;
+    counter; multimedia; timer; googleMap;
     sticky; smothScroll; scrollSpy;
     design; themes; animations;
 
@@ -818,6 +818,7 @@ import './features/scroll-spy';      //==> Scroll Spy
 import './components/menu';      //==> Menus
 import './components/media';     //==> Media Setter
 import './components/timer';     //==> Time Counter
+import './components/google-map'; //==> Google Maps
 import './components/dropdown';  //==> Dropdown
 import './components/tabs';      //==> Tabs System
 import './components/popup';     //==> Popups

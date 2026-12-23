@@ -44,7 +44,7 @@ const set_value = target => PhenixBlocks.set_value(target, attributes, setAttrib
 | `PxDropDown` | `dropdown.js` | The toolbar drop-downs |
 | `ScreensTabs` | `tabs.js` | Tabs that render one panel per breakpoint (`sm`, `md`, `lg`, `xl`) |
 | `PhenixIcons` | `icons.js` | The icon picker. It loads the per-weight list from `assets/json/` for the site's icon font (`icons-files.js` maps fonts to files) |
-| `PhenixColors`, `PhenixBackground` | `colors/text.js`, `colors/background.js` | Palette, theme colours, gradients, images and videos |
+| `PhenixColors`, `PhenixBackground` | `colors/text.js`, `colors/background.js` | Palette, theme colours, gradients, images and videos. `colors/panel.js` holds the open state. With `isSmall` (half-width fields) the panel floats under the row, as wide as the row, and closes on a click outside or Escape; without it the panel opens in place |
 | `FlexAlignment` | `alignment.js` | The flexbox alignment: two WordPress `ToggleGroupControl` icon groups (horizontal and vertical, as in the core Row block); start and end icons follow RTL. Saves the same `align[-md]-*` classes as before; "align-reset" clears |
 | `SuggestionsUrl` | `dynamic-url.js` | Link suggestions |
 | `TemplateMeta` | `sets/template-meta.js` | Options a theme template part declares (see [Admin and Data](Admin-and-Data)) |

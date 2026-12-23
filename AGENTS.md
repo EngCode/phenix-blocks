@@ -9,7 +9,7 @@
 - **Branches:**
   - `v2.0.0-alpha` is the v2 line (current version 2.0.0-alpha.2).
   - `main` is kept equal to it until 2.0.0 ships.
-  - `v1.x` carries every 1.x release. Since 1.7.0 each release is the v2.0.0-alpha code merged into v1.x (one merge commit, version files and changelog kept on v1.x), with Requires at least 6.8 / PHP 8.0, so 1.x sites get v2 work through the updater. Latest: 1.9.0 (2026-12-20: agent abilities, skill, agents docs, patterns, demo content). From here releases are slower: 1.9.x up to 1.9.15 if needed, then 2.0.0 (owner, 2026-12-20).
+  - `v1.x` carries every 1.x release. Since 1.7.0 each release is the v2.0.0-alpha code merged into v1.x (one merge commit, version files and changelog kept on v1.x), with Requires at least 6.8 / PHP 8.0, so 1.x sites get v2 work through the updater. Latest: 1.9.1 (2026-12-23: WordPress.org review fixes, popup fix). From here releases are slower: 1.9.x up to 1.9.15 if needed, then 2.0.0 (owner, 2026-12-20).
 - **Maintainer:** Abdullah Ramadan — https://phenixthemes.com
 
 ---
@@ -83,7 +83,7 @@ User and theme-developer docs are on the VitePress site in `docs/`; the referenc
 - Phenix front-end components and utilities (`window.Phenix` scripts, `phenix.css`) are the core of the design system: improve them in place, never replace or remove them (no switching menus, popups and the like to another runtime such as the Interactivity API). Maintainer, 2026-12-17, after such a switch regressed menus and popups and was reverted.
 
 **Styles and docs**
-- Admin CSS stays inside `.pds-ui` (`npm run check:admin-css`).
+- Admin CSS stays inside `.pds-ui` (`npm run check:admin-css`). Don't restyle WordPress's own editor UI, core blocks or the editor layout (PB-609).
 - Use `REM()` and `$direction-start` / `$direction-end`.
 - Custom spacing values belong to the spacing collector, not to Sass.
 - A change to a block, option, hook or editor control updates its docs page in the same commit: run `npm run docs:ref`, then write the notes. A change to how the code works updates its `wiki/` page.
@@ -171,10 +171,11 @@ v2 work happens on `v2.0.0-alpha` and is pushed to `main` too. v1 fixes go to `v
 - **Phase 5 — Dynamic blocks to API-native blocks:** `PB-210` (planning only).
 - **Docs:** `PB-130` (the developer guide and wiki; the guide pages, wiki and reference are written). Theme how-tos (installing a theme, demo data, logo, menus, translating) belong to the theme's own docs, not this plugin's.
 - **Features:**
-  - `PB-205` video block
   - `PB-206` audio player
   - `PB-179` … `PB-196` (new blocks and options)
   - `PB-583` Tabs, `PB-584` Accordion, `PB-180` Progress, `PB-181` Countdown Timer: blocks for the Phenix front-end components, built (e59d312e), in Testing QA
+  - `PB-182` Languages, `PB-183` Google Maps: built, in Testing QA
+  - `PB-608` options for existing blocks (tooltip and popover, `PB-188`); `PB-607` Form Builder with the Search block: parked (owner, 2026-12-23)
   - `PB-561` site kits: need a detailed plan first (agent integration and design taste), owner 2026-12-20
 - **v1:** `PB-209` (optional 1.6.0).
 

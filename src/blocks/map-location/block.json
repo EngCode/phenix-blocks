@@ -1,0 +1,81 @@
+{
+	"apiVersion": 3,
+	"name": "phenix/map-location",
+	"version": "2.0.0",
+	"title": "Map Location",
+	"category": "phenix-blocks",
+	"description": "A location of a Google Maps block: a Group that shows its address on the map when clicked. The address can come from a custom field.",
+	"ancestor": [
+		"phenix/map"
+	],
+	"usesContext": [
+		"postId",
+		"postType",
+		"phenix/userId",
+		"phenix/termId"
+	],
+	"supports": {
+		"html": false,
+		"renaming": true,
+		"reusable": false,
+		"__experimentalMetadata": true,
+		"interactivity": {
+			"clientNavigation": true
+		}
+	},
+	"attributes": {
+		"htmlAttributes": {
+			"type": "array"
+		},
+		"visibility": {
+			"type": "string",
+			"default": ""
+		},
+		"metadata": {
+			"type": "object",
+			"default": {}
+		},
+		"id": {
+			"type": "string",
+			"default": ""
+		},
+		"tagName": {
+			"type": "string",
+			"default": "div"
+		},
+		"isFlexbox": {
+			"type": "boolean",
+			"default": false
+		},
+		"flexbox": {
+			"type": "object",
+			"default": {}
+		},
+		"typography": {
+			"type": "object",
+			"default": {}
+		},
+		"style": {
+			"type": "object",
+			"default": {}
+		},
+		"responsive": {
+			"type": "object",
+			"default": {}
+		},
+		"address": {
+			"type": "string",
+			"default": ""
+		},
+		"zoom": {
+			"type": "string",
+			"default": ""
+		},
+		"states": {
+			"type": "object",
+			"default": {}
+		}
+	},
+	"textdomain": "pds-blocks",
+	"editorScript": "file:./index.js"
+}

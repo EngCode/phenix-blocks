@@ -5,6 +5,26 @@ All notable changes to Phenix Blocks will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.9.2] — 2026-12-23
+
+New blocks for tabs, accordions, countdowns, progress, languages and maps, hover and active colors for buttons, and a cleaner block editor. Existing content and settings need no change.
+
+### Added
+- **Tabs blocks** (PB-583): **Tabs** is a set of blocks: Tabs > Tabs Navigation > Tab Button, and Tabs > Tabs Panels > Tab Panel. The wrappers and panels have the Group options, the Tab Button the Button options. The Tabs block has Layout (stacked or side), Shown First, Hash URL, Add Tab and Show All Panels; deleting, adding, copying or moving a button or a panel keeps its pair in step; **Copy Style to All** copies a button's or a panel's styling to the others.
+- **Button hover and active colors** (PB-583): every **Button** gets **Hover & Active**: text, background and border colors on hover and on the current item, saved as CSS variables the Phenix button CSS reads.
+- **Accordion blocks** (PB-584): Accordion > Accordion Item > Accordion Trigger and Accordion Content. The Accordion, the items and the contents have the Group options, the trigger the Text options with its icon. The Accordion has Layout (stacked, or a grid), Open on Hover and Add Item; an item has Open on Load; **Copy Style to All** copies an item's, a trigger's or a content's styling to the others. The FAQ pattern uses the new blocks.
+- **Countdown Timer blocks** (PB-181): Countdown Timer > Timer Unit > Timer Number and Timer Label. The timer and the units have the Group options, the numbers and the labels the Text options; any block (a separator, an icon) can sit between the units. The timer has the type (countdown or stopwatch), date, time, message and Add Unit; **Copy Style to All** copies a unit's, a number's or a label's styling to the others.
+- **A Progress block** (PB-180): **Progress** draws a bar, circle or radial meter (value, theme or custom color, track color, thickness, label, fill on scroll). The `progress()` script reads the new `data-track` for the color of the empty part.
+- **Languages blocks** (PB-182): **Languages** is a language switcher: Languages > Language Button and Language List > Language Link. It links to the same page in the other languages, from Polylang, WPML, TranslatePress or your own list, as a dropdown or a list of links, with the name, the code or the flag. Developers can change the languages with the `pds_languages` filter.
+- **Google Maps blocks** (PB-183): **Google Maps** holds a Map View and Map Locations. The map takes an address, coordinates or a Google Maps link, with zoom, ratio and satellite view, and needs no API key; clicking a location shows it on the map. **Choose on Map** opens a popup in the editor to search for a place or click it on an OpenStreetMap map (the `pds_map_picker` filter changes the service), and **Add Branch** adds a location, the first time putting the map beside a list of branches. A location is a Group with any blocks inside, and its address can come from a custom field.
+
+### Changed
+- **The block editor keeps WordPress's own look** (PB-609): the plugin no longer changes the editor around its blocks. Removed: the fixed block toolbar and the 4rem space around the Site Editor canvas, the icon fill rule, the rule that hid WordPress warning notices, the restyled WordPress fields, labels and panels, and the canvas rules for core images, covers, paragraphs, placeholders and heading margins. Adding a Phenix block no longer clears the placeholders of core blocks. The styles of the Phenix controls apply to the Phenix controls only (checked in the build), and `phenix.css` no longer reaches the editor's interface through a theme style that depends on it. The post title, the block inserter and core blocks are centered at the theme's content width in the editor, as WordPress does, also in themes that turn off the core layout styles; Phenix blocks keep their full width there. The canvas keeps the theme's colors, fonts and heading sizes and the outlines of Phenix blocks. Front-end CSS and saved markup unchanged.
+
+### Fixed
+- **Color panel of half-width fields** (PB-610): in Hover & Active, Dynamic Menu and Border, the panel opens as wide as the row, over the fields below without moving them, and closes from the toggle (its text and icon too), a click outside or Escape. Long color names stay on one line.
+- **Dropdown**: a click outside closes the open dropdown (a dropdown alone on the page stayed open), and its button gets `aria-expanded`.
+
 ## [1.9.1] — 2026-12-23
 
 ### Changed

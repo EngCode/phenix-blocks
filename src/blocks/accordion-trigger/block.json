@@ -1,0 +1,76 @@
+{
+	"apiVersion": 3,
+	"name": "phenix/accordion-trigger",
+	"version": "2.0.0",
+	"title": "Accordion Trigger",
+	"category": "phenix-blocks",
+	"description": "The title of an Accordion Item that opens its content: a Text with the full text options and an icon.",
+	"parent": [
+		"phenix/accordion-item"
+	],
+	"supports": {
+		"html": false,
+		"renaming": true,
+		"reusable": false,
+		"__experimentalMetadata": true,
+		"interactivity": {
+			"clientNavigation": true
+		}
+	},
+	"attributes": {
+		"htmlAttributes": {
+			"type": "array"
+		},
+		"metadata": {
+			"type": "object",
+			"default": {}
+		},
+		"id": {
+			"type": "string",
+			"default": ""
+		},
+		"type": {
+			"type": "string",
+			"default": "headline"
+		},
+		"tagName": {
+			"type": "string",
+			"default": "h3"
+		},
+		"content": {
+			"type": "string",
+			"default": ""
+		},
+		"setting": {
+			"type": "object",
+			"default": {}
+		},
+		"typography": {
+			"type": "object",
+			"default": {}
+		},
+		"style": {
+			"type": "object",
+			"default": {
+				"hasIcon": true,
+				"icon": "fas fa-plus"
+			}
+		},
+		"responsive": {
+			"type": "object",
+			"default": {}
+		},
+		"open": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"usesContext": [
+		"postId",
+		"postType",
+		"phenix/userId",
+		"phenix/termId"
+	],
+	"textdomain": "pds-blocks",
+	"editorScript": "file:./index.js"
+}

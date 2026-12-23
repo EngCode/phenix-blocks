@@ -30,7 +30,7 @@ At the bottom, `index.ts` imports every module in order: features, components, i
 | Folder | Modules |
 |---|---|
 | `features/` | `get-info`, `viewport`, `counter`, `effects`, `animations`, `validation`, `collapse`, `notifications`, `smooth-scroll`, `sticky-elements`, `scroll-spy` |
-| `components/` | `menu`, `media` (`multimedia()`), `timer`, `dropdown`, `tabs`, `popup`, `filter` (`gridFilter()`), `progress`, `select`, `uploader`, `rating` |
+| `components/` | `menu`, `media` (`multimedia()`), `timer`, `dropdown`, `tabs`, `popup`, `filter` (`gridFilter()`), `progress`, `select`, `uploader`, `rating`, `google-map` (`googleMap()`; not `map()`, which is an Array method) |
 | `integration/` | `slider` (Splide), `utilities` (`utilities()`: forms, repeater, rating, remove buttons, counters, icon lists, SEO helpers, library loaders), `wordpress` (`init()` and page setup) |
 
 ## Page setup (`integration/wordpress.ts`)
@@ -39,7 +39,7 @@ On `DOMContentLoaded`:
 
 - **Front end** (no `wp-admin` class and not the editor):
   - marks active menu items;
-  - runs `Phenix(document).init()`, which starts lazy loading, smooth scroll, menus, media, uploaders, dropdowns, progress, accordions, animations, timers, scroll spy and `utilities()`;
+  - runs `Phenix(document).init()`, which starts lazy loading, smooth scroll, menus, Google maps, media, uploaders, dropdowns, progress, accordions, animations, timers, scroll spy and `utilities()`;
   - applies the Contact Form 7 and SEO fixes, the admin-bar offset and the logo link.
 - **Admin screens**: tabs, dropdowns and `utilities('form, other')`.
 - **Editor**: links in the canvas don't navigate. Blocks inside the canvas are started by `PhenixBlocks.viewScript()` and `componentsBuilder()` in `src/blocks/pds-helpers.js`, which run media, sliders (in edit mode, without autoplay), menus and `utilities('form')` in the canvas document.

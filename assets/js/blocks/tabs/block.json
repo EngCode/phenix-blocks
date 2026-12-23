@@ -1,0 +1,122 @@
+{
+  "apiVersion": 3,
+  "name": "phenix/tabs",
+  "version": "2.0.0",
+  "title": "Tabs",
+  "category": "phenix-blocks",
+  "description": "Panels shown one at a time from a row of buttons. Each part (navigation, buttons, panels) has its own options. Runs on the Phenix tabs script.",
+  "keywords": [
+    "tabs",
+    "panels",
+    "switcher",
+    "vertical tabs"
+  ],
+  "supports": {
+    "html": false,
+    "renaming": true,
+    "reusable": true,
+    "__experimentalMetadata": true,
+    "interactivity": {
+      "clientNavigation": true
+    }
+  },
+  "attributes": {
+    "htmlAttributes": {
+      "type": "array"
+    },
+    "visibility": {
+      "type": "string",
+      "default": ""
+    },
+    "metadata": {
+      "type": "object",
+      "default": {}
+    },
+    "id": {
+      "type": "string",
+      "default": ""
+    },
+    "tagName": {
+      "type": "string",
+      "default": "div"
+    },
+    "isFlexbox": {
+      "type": "boolean",
+      "default": false
+    },
+    "flexbox": {
+      "type": "object",
+      "default": {}
+    },
+    "typography": {
+      "type": "object",
+      "default": {}
+    },
+    "style": {
+      "type": "object",
+      "default": {}
+    },
+    "responsive": {
+      "type": "object",
+      "default": {}
+    },
+    "layout": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "textdomain": "pds-blocks",
+  "editorScript": "file:./index.js",
+  "example": {
+    "innerBlocks": [
+      {
+        "name": "phenix/tabs-navigation",
+        "attributes": {
+          "isFlexbox": true
+        },
+        "innerBlocks": [
+          {
+            "name": "phenix/tab-button",
+            "attributes": {
+              "label": "Design",
+              "url": "#tab-design"
+            }
+          },
+          {
+            "name": "phenix/tab-button",
+            "attributes": {
+              "label": "Build",
+              "url": "#tab-build"
+            }
+          }
+        ]
+      },
+      {
+        "name": "phenix/tabs-panels",
+        "innerBlocks": [
+          {
+            "name": "phenix/tab-panel",
+            "attributes": {
+              "id": "tab-design",
+              "isActive": true
+            },
+            "innerBlocks": [
+              {
+                "name": "phenix/text",
+                "attributes": {
+                  "content": "We start with the layout and the content."
+                }
+              }
+            ]
+          },
+          {
+            "name": "phenix/tab-panel",
+            "attributes": {
+              "id": "tab-build"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

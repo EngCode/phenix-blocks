@@ -162,11 +162,15 @@ All of these use the Phenix front-end script. Keep using it; don't add another l
 |---|---|
 | Popup | `phenix/popup` with an `id`; a Button with `data_modal` set to that id opens it; a Button with the class `modal-close` inside closes it. `examples/11-popup-form.json` |
 | Mobile menu | `phenix/navigation` with `menu_id` (a menu location) and `responsive: true`, and a Button with `data_id` set to the same `menu_id`. `examples/06-header.json` |
-| Accordion | a Group with the class `px-accordion`; in each item a Text with `accordion-btn` and a Group with `accordion-content hidden`. `examples/10-faq-accordion.json` |
+| Accordion | `phenix/accordion` (`hover: true` opens on hover; `layout: "grid"` with each item in a `phenix/column`) holding `phenix/accordion-item` blocks (Group styling; `open: true` on the one open on load), each with one `phenix/accordion-trigger` (`content`, `tagName`, Text styling; `style.hasIcon` and `style.icon: "fas fa-plus"`) and one `phenix/accordion-content` (Group styling, any blocks). Give the trigger and the content the same `open` as their item. See `examples/10-faq-accordion.json` |
 | Slider | a Row with `flexbox.slider: true`. `examples/09-testimonials-slider.json` |
 | Counter | `typography.animated-num: "px-counter"` on a Text whose content is a number; a suffix such as `+` or `%` is kept. `examples/08-stats-counters.json` |
 | Lightbox | a Button with `isLink`, `isLightBox: true`, `lightbox_type` (`image`, `video`, `embed`) and `url` |
-| Tabs | classes on Groups and Texts: `px-tabs` > `tabs-navigation` (items with `data-tab`, written with the block's `htmlAttributes` list: `[{"name": "data-tab", "value": "tab-1"}]`) and `tab-panel` elements with matching ids. See `docs/design-system/js-components/tabs-panels.md` |
+| Tabs | `phenix/tabs` (`layout: "side"` for vertical tabs; optional `htmlAttributes` `data-active`, `data-hash`) holding `phenix/tabs-navigation` (`isFlexbox: true`) of `phenix/tab-button` blocks (`label`, `url: "#panel-id"`, Button styling, `states.hover` / `states.active` colors) and `phenix/tabs-panels` of `phenix/tab-panel` blocks (`id: "panel-id"`, `isActive: true` on the first). The editor fixes ids and links, but write them matching |
+| Progress | `phenix/progress` with `setting.type` (`bar`, `circle`, `radial`) and `setting.value` |
+| Countdown | `phenix/timer` (`type`: `countdown` or `stopwatch`, `date` `YYYY-MM-DD`, `time`, `message`) holding `phenix/timer-unit` blocks (Group styling), each with a `phenix/timer-number` (`unit`: `days`, `hours`, `minutes` or `seconds`; Text styling) and a `phenix/timer-label` (`content`, Text styling). A stopwatch has only the units of its time format |
+| Language switcher | `phenix/languages` (`layout`: `dropdown` or empty for a list; `languages`: `{}` for Polylang, WPML or TranslatePress, or `{source: "custom", custom: [{name, code, url}]}`) holding a `phenix/language-button` (dropdown only) and a `phenix/language-list` with one `phenix/language-link`, repeated per language. Button and link: `show` (`name`, `code`, `none`), `flag`, Button styling |
+| Google map | `phenix/map` holding a `phenix/map-view` (`address`, `zoom`, `mapType: "satellite"`, `ratio`) and optional `phenix/map-location` blocks (`address`, Group styling, any blocks) that move the map when clicked. Rows and columns can sit between |
 
 ## 8. Mistakes to avoid
 

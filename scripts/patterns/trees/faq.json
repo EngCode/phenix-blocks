@@ -82,13 +82,11 @@
    ]
   },
   {
-   "name": "phenix/group",
-   "attributes": {
-    "className": "px-accordion"
-   },
+   "name": "phenix/accordion",
+   "attributes": {},
    "innerBlocks": [
     {
-     "name": "phenix/group",
+     "name": "phenix/accordion-item",
      "attributes": {
       "style": {
        "support": [
@@ -115,9 +113,8 @@
      },
      "innerBlocks": [
       {
-       "name": "phenix/text",
+       "name": "phenix/accordion-trigger",
        "attributes": {
-        "type": "headline",
         "tagName": "h3",
         "content": "How long does a project take?",
         "typography": {
@@ -137,15 +134,11 @@
          "pds": 20,
          "pde": 15,
          "mb": 0
-        },
-        "className": "display-flex flow-reverse align-center-y align-between icon-end accordion-btn mouse-pointer",
-        "metadata": {
-         "name": "Accordion Trigger"
         }
        }
       },
       {
-       "name": "phenix/group",
+       "name": "phenix/accordion-content",
        "attributes": {
         "style": {
          "support": [
@@ -160,10 +153,7 @@
          "size": "fs-15",
          "color": "color-gray"
         },
-        "className": "accordion-content hidden divider-t",
-        "metadata": {
-         "name": "Accordion Content"
-        }
+        "className": "divider-t"
        },
        "innerBlocks": [
         {
@@ -183,7 +173,7 @@
      ]
     },
     {
-     "name": "phenix/group",
+     "name": "phenix/accordion-item",
      "attributes": {
       "style": {
        "support": [
@@ -210,9 +200,8 @@
      },
      "innerBlocks": [
       {
-       "name": "phenix/text",
+       "name": "phenix/accordion-trigger",
        "attributes": {
-        "type": "headline",
         "tagName": "h3",
         "content": "Can my team edit the site?",
         "typography": {
@@ -232,15 +221,11 @@
          "pds": 20,
          "pde": 15,
          "mb": 0
-        },
-        "className": "display-flex flow-reverse align-center-y align-between icon-end accordion-btn mouse-pointer",
-        "metadata": {
-         "name": "Accordion Trigger"
         }
        }
       },
       {
-       "name": "phenix/group",
+       "name": "phenix/accordion-content",
        "attributes": {
         "style": {
          "support": [
@@ -255,10 +240,7 @@
          "size": "fs-15",
          "color": "color-gray"
         },
-        "className": "accordion-content hidden divider-t",
-        "metadata": {
-         "name": "Accordion Content"
-        }
+        "className": "divider-t"
        },
        "innerBlocks": [
         {
@@ -278,7 +260,7 @@
      ]
     },
     {
-     "name": "phenix/group",
+     "name": "phenix/accordion-item",
      "attributes": {
       "style": {
        "support": [
@@ -305,9 +287,8 @@
      },
      "innerBlocks": [
       {
-       "name": "phenix/text",
+       "name": "phenix/accordion-trigger",
        "attributes": {
-        "type": "headline",
         "tagName": "h3",
         "content": "Do you work with right-to-left languages?",
         "typography": {
@@ -327,15 +308,11 @@
          "pds": 20,
          "pde": 15,
          "mb": 0
-        },
-        "className": "display-flex flow-reverse align-center-y align-between icon-end accordion-btn mouse-pointer",
-        "metadata": {
-         "name": "Accordion Trigger"
         }
        }
       },
       {
-       "name": "phenix/group",
+       "name": "phenix/accordion-content",
        "attributes": {
         "style": {
          "support": [
@@ -350,10 +327,7 @@
          "size": "fs-15",
          "color": "color-gray"
         },
-        "className": "accordion-content hidden divider-t",
-        "metadata": {
-         "name": "Accordion Content"
-        }
+        "className": "divider-t"
        },
        "innerBlocks": [
         {
@@ -373,7 +347,7 @@
      ]
     },
     {
-     "name": "phenix/group",
+     "name": "phenix/accordion-item",
      "attributes": {
       "style": {
        "support": [
@@ -400,9 +374,8 @@
      },
      "innerBlocks": [
       {
-       "name": "phenix/text",
+       "name": "phenix/accordion-trigger",
        "attributes": {
-        "type": "headline",
         "tagName": "h3",
         "content": "What happens after launch?",
         "typography": {
@@ -422,15 +395,11 @@
          "pds": 20,
          "pde": 15,
          "mb": 0
-        },
-        "className": "display-flex flow-reverse align-center-y align-between icon-end accordion-btn mouse-pointer",
-        "metadata": {
-         "name": "Accordion Trigger"
         }
        }
       },
       {
-       "name": "phenix/group",
+       "name": "phenix/accordion-content",
        "attributes": {
         "style": {
          "support": [
@@ -445,10 +414,7 @@
          "size": "fs-15",
          "color": "color-gray"
         },
-        "className": "accordion-content hidden divider-t",
-        "metadata": {
-         "name": "Accordion Content"
-        }
+        "className": "divider-t"
        },
        "innerBlocks": [
         {

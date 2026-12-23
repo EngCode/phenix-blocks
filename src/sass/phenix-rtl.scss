@@ -62,6 +62,8 @@ $direction-end: left;
 @import 'components/tables';     //===> Tables & Datatables
 @import 'components/tabs';       //===> Panels & Tabs
 @import 'components/slider';     //===> Phenix Sliders
+@import 'components/languages';  //===> Language Switcher
+@import 'components/maps';       //===> Google Maps Locations
 
 /*==== Form Components ====*/
 @import 'form/uploader';

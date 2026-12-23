@@ -13,7 +13,7 @@ title: "Grid Column"
 | Category | `phenix-blocks` |
 | Rendering | static (saved markup) |
 | API version | 3 |
-| Parent | any |
+| Parent | [Accordion](./accordion.md) |
 | Inner blocks | any |
 | Source | `src/blocks/grid-column/` |
 

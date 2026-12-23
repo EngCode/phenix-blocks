@@ -8,22 +8,24 @@
 import {RichText, useBlockProps, InnerBlocks} from '@wordpress/block-editor';
 import {savedTag} from './utils';
 
-//===> Build a Save Function [getTag: the tag for non-list types; legacyLists: use the old RichText multiline output; renderer: an older OptionsRenderer, see ../pds-deprecations.js] <===//
-export const makeSave = (getTag, legacyLists = false, renderer = undefined) => ({ attributes }) => {
+//===> Build a Save Function [getTag: the tag for non-list types; legacyLists: use the old RichText multiline output; renderer: an older OptionsRenderer, see ../pds-deprecations.js;
+// part: a block built on the Text (the Accordion Trigger, see ./edit.js)] <===//
+export const makeSave = (getTag, legacyLists = false, renderer = undefined, part = undefined) => ({ attributes }) => {
     //===> Get Block Properties <===//
     const OptionsRenderer = window.PhenixBlocks.OptionsRenderer;
-    const renderProps = OptionsRenderer({attributes: attributes, blockProps: useBlockProps.save(), isSave: true, legacy: renderer});
+    const renderProps = OptionsRenderer({attributes: part?.own ? {...attributes, ...Object.fromEntries(part.own.map(key => [key, null]))} : attributes, blockProps: useBlockProps.save(), isSave: true, legacy: renderer});
     const blockProps = renderProps.blockProps;
     const TagName = getTag(attributes);
 
     //===> Layout Options <===//
     blockProps.className += `${renderProps.container.className}`;
     if (attributes.type === "list-custom") blockProps.className += " reset-list";
+    if (part?.classes) blockProps.className = `${blockProps.className} ${part.classes(attributes)}`.replace(/\s+/g, ' ').trim();
 
     //===> Render <===//
     const RenderElement = () => {
         //===> Wrapped in Link
-        if (attributes.style.isLink) {
+        if (attributes.style.isLink && !part) {
             //===> Link Properties <===//
             let linkProps = {};
 

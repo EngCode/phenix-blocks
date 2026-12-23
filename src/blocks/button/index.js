@@ -11,40 +11,11 @@ import metadata from './block.json';
 import '../px-controls/data-binding';
 import {legacyDeprecations, releaseDeprecations} from '../pds-deprecations';
 import {button as releasedSaves} from '../legacy-saves';
+import {save} from './save';
 
 //===> WordPress Modules <===//
 import {registerBlockType} from '@wordpress/blocks';
-import {useBlockProps} from '@wordpress/block-editor';
 
-
-//===> Block Output [legacy: the variant of a deprecation, see ../pds-deprecations.js] <===//
-const save = ({ attributes }, legacy = {}) => {
-    //====> Attributes Renderers <====//
-    const OptionsRenderer = window.PhenixBlocks.OptionsRenderer;
-
-    //===> Render Block Properties <===//
-    const renderProps = OptionsRenderer({
-        hasColors: true,
-        attributes: attributes,
-        blockProps: useBlockProps.save(),
-        isSave: true,
-        legacy: legacy.renderer
-    });
-
-    //===> Get Block Properties <===//
-    const blockProps = renderProps.blockProps;
-    const TagName = attributes.isLink ? "a" : "button";
-
-    //===> Add Layout Options <===//
-    blockProps.className += ` ${renderProps.container.className}`;        
-    //===> Add Button Title <===//
-    attributes.type.includes("square") ? blockProps.title = attributes.label : null;
-    //===> Add Links/Lightbox URL <===//
-    if (attributes.isLink || attributes.isLightBox) blockProps.href = attributes.url || "#none";
-
-    //===> Render <===//
-    return (<TagName { ...blockProps }>{!attributes.type.includes("square") ? attributes.label : ""}</TagName>);
-};
 
 //===> Register Block <===//
 registerBlockType(metadata, {

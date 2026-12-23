@@ -37,8 +37,8 @@ const openEditor = async path => {
 await openEditor('post-new.php');
 const canvas = page.frameLocator('iframe[name="editor-canvas"]');
 
-//===> Child-only blocks (a parent in block.json, such as User Template) are checked inside the parent that adds them <===//
-const names = only.length ? only : await page.evaluate(() => wp.blocks.getBlockTypes().filter(type => type.name.startsWith('phenix/') && !type.parent?.length).map(type => type.name).sort());
+//===> Child-only blocks (a parent or an ancestor in block.json, such as User Template or Accordion Item) are checked inside the parent that adds them <===//
+const names = only.length ? only : await page.evaluate(() => wp.blocks.getBlockTypes().filter(type => type.name.startsWith('phenix/') && !type.parent?.length && !type.ancestor?.length).map(type => type.name).sort());
 const inserted = [];
 
 //===> Blocks whose block.json has a style attribute (WordPress adds one to others for its own supports) <===//

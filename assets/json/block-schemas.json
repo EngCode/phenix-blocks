@@ -930,6 +930,74 @@
     }
   },
   "blocks": {
+    "phenix/accordion": {
+      "flexbox": {
+        "$ref": "#/definitions/flexbox"
+      },
+      "metadata": {
+        "type": "object"
+      },
+      "responsive": {
+        "$ref": "#/definitions/responsive"
+      },
+      "style": {
+        "$ref": "#/definitions/style"
+      },
+      "typography": {
+        "$ref": "#/definitions/typography"
+      }
+    },
+    "phenix/accordion-content": {
+      "flexbox": {
+        "$ref": "#/definitions/flexbox"
+      },
+      "metadata": {
+        "type": "object"
+      },
+      "responsive": {
+        "$ref": "#/definitions/responsive"
+      },
+      "style": {
+        "$ref": "#/definitions/style"
+      },
+      "typography": {
+        "$ref": "#/definitions/typography"
+      }
+    },
+    "phenix/accordion-item": {
+      "flexbox": {
+        "$ref": "#/definitions/flexbox"
+      },
+      "metadata": {
+        "type": "object"
+      },
+      "responsive": {
+        "$ref": "#/definitions/responsive"
+      },
+      "style": {
+        "$ref": "#/definitions/style"
+      },
+      "typography": {
+        "$ref": "#/definitions/typography"
+      }
+    },
+    "phenix/accordion-trigger": {
+      "metadata": {
+        "type": "object"
+      },
+      "responsive": {
+        "$ref": "#/definitions/responsive"
+      },
+      "setting": {
+        "$ref": "#/definitions/setting"
+      },
+      "style": {
+        "$ref": "#/definitions/style"
+      },
+      "typography": {
+        "$ref": "#/definitions/typography"
+      }
+    },
     "phenix/breadcrumb": {
       "metadata": {
         "type": "object"
@@ -953,6 +1021,9 @@
       },
       "responsive": {
         "$ref": "#/definitions/responsive"
+      },
+      "states": {
+        "type": "object"
       },
       "style": {
         "$ref": "#/definitions/style"
@@ -1059,6 +1130,77 @@
         "$ref": "#/definitions/typography"
       }
     },
+    "phenix/language-button": {
+      "metadata": {
+        "type": "object"
+      },
+      "responsive": {
+        "$ref": "#/definitions/responsive"
+      },
+      "states": {
+        "type": "object"
+      },
+      "style": {
+        "$ref": "#/definitions/style"
+      },
+      "typography": {
+        "$ref": "#/definitions/typography"
+      }
+    },
+    "phenix/language-link": {
+      "metadata": {
+        "type": "object"
+      },
+      "responsive": {
+        "$ref": "#/definitions/responsive"
+      },
+      "states": {
+        "type": "object"
+      },
+      "style": {
+        "$ref": "#/definitions/style"
+      },
+      "typography": {
+        "$ref": "#/definitions/typography"
+      }
+    },
+    "phenix/language-list": {
+      "flexbox": {
+        "$ref": "#/definitions/flexbox"
+      },
+      "metadata": {
+        "type": "object"
+      },
+      "responsive": {
+        "$ref": "#/definitions/responsive"
+      },
+      "style": {
+        "$ref": "#/definitions/style"
+      },
+      "typography": {
+        "$ref": "#/definitions/typography"
+      }
+    },
+    "phenix/languages": {
+      "flexbox": {
+        "$ref": "#/definitions/flexbox"
+      },
+      "languages": {
+        "type": "object"
+      },
+      "metadata": {
+        "type": "object"
+      },
+      "responsive": {
+        "$ref": "#/definitions/responsive"
+      },
+      "style": {
+        "$ref": "#/definitions/style"
+      },
+      "typography": {
+        "$ref": "#/definitions/typography"
+      }
+    },
     "phenix/logical-block": {
       "logic": {
         "type": "object"
@@ -1070,6 +1212,60 @@
     "phenix/logo": {
       "metadata": {
         "type": "object"
+      }
+    },
+    "phenix/map": {
+      "flexbox": {
+        "$ref": "#/definitions/flexbox"
+      },
+      "metadata": {
+        "type": "object"
+      },
+      "responsive": {
+        "$ref": "#/definitions/responsive"
+      },
+      "style": {
+        "$ref": "#/definitions/style"
+      },
+      "typography": {
+        "$ref": "#/definitions/typography"
+      }
+    },
+    "phenix/map-location": {
+      "flexbox": {
+        "$ref": "#/definitions/flexbox"
+      },
+      "metadata": {
+        "type": "object"
+      },
+      "responsive": {
+        "$ref": "#/definitions/responsive"
+      },
+      "states": {
+        "type": "object"
+      },
+      "style": {
+        "$ref": "#/definitions/style"
+      },
+      "typography": {
+        "$ref": "#/definitions/typography"
+      }
+    },
+    "phenix/map-view": {
+      "flexbox": {
+        "$ref": "#/definitions/flexbox"
+      },
+      "metadata": {
+        "type": "object"
+      },
+      "responsive": {
+        "$ref": "#/definitions/responsive"
+      },
+      "style": {
+        "$ref": "#/definitions/style"
+      },
+      "typography": {
+        "$ref": "#/definitions/typography"
       }
     },
     "phenix/media-element": {
@@ -1148,6 +1344,23 @@
         "$ref": "#/definitions/typography"
       }
     },
+    "phenix/progress": {
+      "metadata": {
+        "type": "object"
+      },
+      "responsive": {
+        "$ref": "#/definitions/responsive"
+      },
+      "setting": {
+        "$ref": "#/definitions/setting"
+      },
+      "style": {
+        "$ref": "#/definitions/style"
+      },
+      "typography": {
+        "$ref": "#/definitions/typography"
+      }
+    },
     "phenix/query": {
       "flexbox": {
         "$ref": "#/definitions/flexbox"
@@ -1166,6 +1379,91 @@
       },
       "slider": {
         "$ref": "#/definitions/slider"
+      },
+      "style": {
+        "$ref": "#/definitions/style"
+      },
+      "typography": {
+        "$ref": "#/definitions/typography"
+      }
+    },
+    "phenix/tab-button": {
+      "metadata": {
+        "type": "object"
+      },
+      "responsive": {
+        "$ref": "#/definitions/responsive"
+      },
+      "states": {
+        "type": "object"
+      },
+      "style": {
+        "$ref": "#/definitions/style"
+      },
+      "typography": {
+        "$ref": "#/definitions/typography"
+      }
+    },
+    "phenix/tab-panel": {
+      "flexbox": {
+        "$ref": "#/definitions/flexbox"
+      },
+      "metadata": {
+        "type": "object"
+      },
+      "responsive": {
+        "$ref": "#/definitions/responsive"
+      },
+      "style": {
+        "$ref": "#/definitions/style"
+      },
+      "typography": {
+        "$ref": "#/definitions/typography"
+      }
+    },
+    "phenix/tabs": {
+      "flexbox": {
+        "$ref": "#/definitions/flexbox"
+      },
+      "metadata": {
+        "type": "object"
+      },
+      "responsive": {
+        "$ref": "#/definitions/responsive"
+      },
+      "style": {
+        "$ref": "#/definitions/style"
+      },
+      "typography": {
+        "$ref": "#/definitions/typography"
+      }
+    },
+    "phenix/tabs-navigation": {
+      "flexbox": {
+        "$ref": "#/definitions/flexbox"
+      },
+      "metadata": {
+        "type": "object"
+      },
+      "responsive": {
+        "$ref": "#/definitions/responsive"
+      },
+      "style": {
+        "$ref": "#/definitions/style"
+      },
+      "typography": {
+        "$ref": "#/definitions/typography"
+      }
+    },
+    "phenix/tabs-panels": {
+      "flexbox": {
+        "$ref": "#/definitions/flexbox"
+      },
+      "metadata": {
+        "type": "object"
+      },
+      "responsive": {
+        "$ref": "#/definitions/responsive"
       },
       "style": {
         "$ref": "#/definitions/style"
@@ -1243,6 +1541,74 @@
       },
       "template_meta": {
         "type": "object"
+      }
+    },
+    "phenix/timer": {
+      "flexbox": {
+        "$ref": "#/definitions/flexbox"
+      },
+      "metadata": {
+        "type": "object"
+      },
+      "responsive": {
+        "$ref": "#/definitions/responsive"
+      },
+      "style": {
+        "$ref": "#/definitions/style"
+      },
+      "typography": {
+        "$ref": "#/definitions/typography"
+      }
+    },
+    "phenix/timer-label": {
+      "metadata": {
+        "type": "object"
+      },
+      "responsive": {
+        "$ref": "#/definitions/responsive"
+      },
+      "setting": {
+        "$ref": "#/definitions/setting"
+      },
+      "style": {
+        "$ref": "#/definitions/style"
+      },
+      "typography": {
+        "$ref": "#/definitions/typography"
+      }
+    },
+    "phenix/timer-number": {
+      "metadata": {
+        "type": "object"
+      },
+      "responsive": {
+        "$ref": "#/definitions/responsive"
+      },
+      "setting": {
+        "$ref": "#/definitions/setting"
+      },
+      "style": {
+        "$ref": "#/definitions/style"
+      },
+      "typography": {
+        "$ref": "#/definitions/typography"
+      }
+    },
+    "phenix/timer-unit": {
+      "flexbox": {
+        "$ref": "#/definitions/flexbox"
+      },
+      "metadata": {
+        "type": "object"
+      },
+      "responsive": {
+        "$ref": "#/definitions/responsive"
+      },
+      "style": {
+        "$ref": "#/definitions/style"
+      },
+      "typography": {
+        "$ref": "#/definitions/typography"
       }
     },
     "phenix/user-template": {

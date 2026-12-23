@@ -69,6 +69,18 @@ The shared option sets (Sizes, Style, Typography, Animation, Padding, Margin, Po
 
 **Visible to** (PB-523): Everyone (default), **Logged-in users** or **Visitors (logged out)**. On the front end the block and everything inside it print nothing for the others (`pds_blocks_visibility_render()`, a `render_block` filter). The choice is stored in the block comment only (`"visibility":"users-only"`), so the saved HTML is the same as without it. In the editor the block stays visible with a "Logged-in only" or "Visitors only" label. It replaces the [Logic Content](/blocks/logical-block) block. A page cache that serves the same HTML to everyone shows one version to all visitors: exclude such pages from the cache.
 
+## Tabs, Accordion and Countdown Timer
+
+Tabs, Accordion and Countdown Timer have their own blocks, built on the Group, Button and Text blocks so every part keeps its options: see [Tabs](./tabs), [Accordion](./accordion) and [Countdown Timer](./timer).
+
+The Group variations of 2.0.0-alpha (a Group with `px-tabs`, `px-accordion` or `px-timer`) are no longer in the inserter. Content built with them keeps working, and selecting the Group shows **Convert to Tabs Blocks**, **Convert to Accordion Blocks** or **Convert to Countdown Timer Blocks** in its toolbar. A Tabs Group also keeps its editor tools until then:
+
+- **Add Tab** (toolbar) copies the last button and the last panel (the panel's styling, with new placeholder text). **Show All Panels** shows every panel at once.
+- Selecting a button, or a block inside a panel, shows that panel in the canvas; the shown button gets an outline.
+- **Sidebar → Tabs:** **Shown First** (`data-active`) and **Hash URL** (`data-hash`, writes the panel's `#id` to the address), saved as Custom HTML Attributes.
+- Panels get a unique HTML ID (a copied panel gets a new one), the panels not shown first get the `hidden` class, and a button with no link is linked to the panel at its position.
+- Deleting a panel deletes its button, and deleting a button deletes its panel (one Undo brings both back).
+
 ## Output
 
 A static block rendered as the chosen tag, or as `<a href>` when Convert to Link is on.

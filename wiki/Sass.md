@@ -8,8 +8,8 @@ The CSS framework source is `src/sass/`. `npm run build:sass` compiles every ent
 |---|---|---|---|
 | `phenix.scss` | `phenix.css` | front end, editor canvas | Root variables, reset, grid, `_theme.scss`, WordPress and Splide integration, components (breadcrumb, buttons, dropdown, navbar, tables, tabs, slider), forms |
 | `phenix-utils.scss` | `phenix-utils.css` | front end, editor canvas | Utilities: main, position, typography, sizes, margin, padding, colours, borders, visibility, plugins, effects |
-| `pds-editor-canvas.scss` | `pds-editor-canvas.css` | editor canvas only | Block outlines, empty-area hints, preview fixes (`src/sass/admin/_canvas.scss`) |
-| `admin.scss` | `admin.css` | editor shell only | Sidebar, block list and Phenix block panel fixes (`src/sass/admin/_side-panel.scss`, `_blocks-list`, `_phenix-blocks`). It no longer restyles WordPress components (inputs, selects, toggles, button groups, labels) with `!important`: core panels keep the WordPress look, and the Phenix sidebar sizes are set in `_sidebar-layout` (PB-500) |
+| `pds-editor-canvas.scss` | `pds-editor-canvas.css` | editor canvas only | Block outlines, empty-area hints, preview fixes (`src/sass/admin/_canvas.scss`). It also centers the title, the inserter and non-Phenix blocks at the theme.json content size, because themes with `disable-layout-styles` turn off the editor's own rule, and gives the title a light background band |
+| `admin.scss` | `admin.css` | editor shell only | Phenix's own controls in the sidebar, toolbar and panels (`src/sass/admin/_phenix-controls.scss`), under `.pds-ui` and `.px-gb-*`. It has no rule for WordPress components, core blocks or the editor layout: core keeps its own look (PB-609) |
 | `pds-admin.scss` | `pds-admin.css` | editor shell, plugin admin pages, custom-field screens | WordPress admin tokens (`src/sass/admin/_tokens.scss`), helpers, the `.pxi-*` option icons, custom fields, admin page shell |
 | `pds-phenix-ui.scss` | `pds-phenix-ui.css` | the same | The Phenix partials nested under `.pds-ui`: grid, buttons, dropdown, tabs, form controls, uploader, utilities, and an element reset at zero specificity |
 
@@ -23,8 +23,11 @@ The CSS framework source is `src/sass/`. `npm run build:sass` compiles every ent
 - **Fonts and weights.** Gives `.pds-ui` the system font and the weight variables.
 - **Reset.** Wraps the element reset in `:where(.pds-ui)`, with `$px-reset-page: false` (no `html`, `body` or `:root` rules) and `$px-reset-classes: false`. WordPress's own classes, such as notices, nav tabs and components, still win.
 - **Partials.** Imports the partials nested inside `.pds-ui { … }`.
+- **No block rules.** Sets `$px-wp-blocks: false`, which leaves out the `.wp-block-*` rules of the shared partials.
 
-`npm run check:admin-css` (`scripts/check-admin-scope.mjs`) parses `pds-phenix-ui*.css` and `pds-admin*.css`. It fails on any selector that doesn't start with a plugin root (`.pds-ui`, `:where(.pds-ui)`, `.pxi`, `.pds-admin-page`, `.pds-fields`, `.pds-toast`, `body.wp-admin` and a few more). The only exception is rules that set only variables on `:root` / `:where(:root)`. If you add a new root class, add it to the script's `allowed` pattern.
+The colour picker needs the preset colours in the shell: `_phenix-controls.scss` includes the `wp_presets` mixin (`src/sass/integration/_wp-presets.scss`), the same one `phenix.css` uses, on `.pds-ui`.
+
+`npm run check:admin-css` (`scripts/check-admin-scope.mjs`) parses `admin*.css`, `pds-phenix-ui*.css` and `pds-admin*.css`. It fails on any selector that doesn't start with a plugin root (`.pds-ui`, `:where(.pds-ui)`, `.pxi`, `.pds-admin-page`, `.pds-fields`, `.pds-toast`, `.px-gb-component`, `.px-gb-tabs`, `body.wp-admin` and a few more). It also fails on a selector with `.wp-block` or `.editor-styles-wrapper`: WordPress copies a whole editor-shell stylesheet into the canvas when it finds one of them. The only exception is rules that set only variables on `:root` / `:where(:root)`. If you add a new root class, add it to the script's `allowed` pattern.
 
 ## RTL
 

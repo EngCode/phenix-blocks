@@ -1,0 +1,67 @@
+{
+  "apiVersion": 3,
+  "name": "phenix/accordion-item",
+  "version": "2.0.0",
+  "title": "Accordion Item",
+  "category": "phenix-blocks",
+  "description": "One item of an Accordion: a Group holding its Trigger and its Content.",
+  "ancestor": [
+    "phenix/accordion"
+  ],
+  "supports": {
+    "html": false,
+    "renaming": true,
+    "reusable": false,
+    "__experimentalMetadata": true,
+    "interactivity": {
+      "clientNavigation": true
+    }
+  },
+  "attributes": {
+    "htmlAttributes": {
+      "type": "array"
+    },
+    "visibility": {
+      "type": "string",
+      "default": ""
+    },
+    "metadata": {
+      "type": "object",
+      "default": {}
+    },
+    "id": {
+      "type": "string",
+      "default": ""
+    },
+    "tagName": {
+      "type": "string",
+      "default": "div"
+    },
+    "isFlexbox": {
+      "type": "boolean",
+      "default": false
+    },
+    "flexbox": {
+      "type": "object",
+      "default": {}
+    },
+    "typography": {
+      "type": "object",
+      "default": {}
+    },
+    "style": {
+      "type": "object",
+      "default": {}
+    },
+    "responsive": {
+      "type": "object",
+      "default": {}
+    },
+    "open": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "textdomain": "pds-blocks",
+  "editorScript": "file:./index.js"
+}

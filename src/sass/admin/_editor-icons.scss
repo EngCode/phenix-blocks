@@ -1,4 +1,4 @@
-/*==== Block Option Icons (moved from editor/_phenix-blocks.scss) ====*/
+/*==== Block Option Icons ====*/
 //===> Image icons used by the position buttons in the block inspector. <===//
 //===> Not scoped: the .pxi-* names are plugin-only and these rules need no Phenix CSS. <===//
 .pxi::before {content: '';}
@@ -34,7 +34,7 @@
 	.pxi-#{$name}::before {@extend %pxi-glyph;}
 }
 
-//===> Alignment buttons (.pxi boxes from admin.css): the same icons, 1em in the middle of the button <===//
+//===> Alignment buttons (.pxi boxes): the same icons, 1em in the middle of the button <===//
 $pxi-align: (
 	align-x-start: justify-#{$direction-start},
 	align-x-center: justify-center,

@@ -10,6 +10,7 @@ import { __ } from '@wordpress/i18n';
 import React, { useState, useMemo } from '@wordpress/element';
 
 //====> Phenix Modules <====//
+import useColorsPanel from './panel';
 import PhenixSelect from '../select';
 import MediaUploader from '../uploader';
 
@@ -136,31 +137,17 @@ const PhenixBackground = (props) => {
     };
 
     //===> Colors Panel <===//
-    const showPanel = clicked => {
-        let button  = clicked.target,
-            wrapper = Phenix(button).ancestor('.px-gb-component'),
-            panel   = wrapper.querySelector(".options-list");
-
-        //=== Show/Hide Panel ===//
-        if (panel) {
-            Phenix(button).toggleClass("px-active");
-            Phenix(panel).toggleClass("px-active").fadeToggle(300, 0, "flex");
-
-            if (isSmall) {
-                Phenix(wrapper).toggleClass("overlay-panel")
-            }
-        }
-    };
+    const { isOpen, wrapperProps, toggleProps } = useColorsPanel(isSmall);
 
     //===> Component Design <===//
     return (
-        <div className={`colors-selector px-gb-component ${isSmall ? "":" position-rv "}${label ? "mb-10" : ""}`}>
+        <div className={`colors-selector px-gb-component ${isSmall ? "is-floating" : "position-rv"} ${label ? "mb-10" : ""}`} {...wrapperProps}>
             {/*===> Toggle Button <===*/}
             {label ? <label className='mb-5 tx-UpperCase fs-12'>{label}</label> : null}
             {/*===> Group <===*/}
             <div className='form-control small flexbox border-alpha-25 mb-5 tx-align-start radius-md align-center-y pdx-0 flow-nowrap'>
                 {/*===> Panel Trigger */}
-                <button onClick={showPanel} className={`col fs-13 col h-min-100 reset-button options-toggle flexbox flow-nowrap align-between align-center-y pdx-10 divider-e`} type="button">
+                <button {...toggleProps} className={`${isOpen ? "px-active " : ""}col fs-13 col h-min-100 reset-button options-toggle flexbox flow-nowrap align-between align-center-y pdx-10 divider-e`} type="button">
                     {type !== "image" && type !== "video" ? <>
                         <span className={`me-5 radius-circle inline-block ${value?.length > 0 && !value.includes('var') ? value : value?.includes('var') ? '': "bg-inherit"}`} style={{"width": "17px", "height": "17px", backgroundColor: value.includes('--wp--preset--color') ? value : null, backgroundImage: value.includes('--wp--preset--gradient') ? value : null}}></span>
                         <span className='col tx-nowrap pde-5 tx-capitalize'>{value?.length > 0 && !placeholder ? value?.replace('var(--wp--preset--color--', '').replace('var(--wp--preset--gradient--', '').replace(')', '').replace('bg-', '').replaceAll('-', ' ') : placeholder ? placeholder : "Default"}</span>
@@ -187,7 +174,7 @@ const PhenixBackground = (props) => {
                 : null}
             </div>
             {/*===> Panel <===*/}
-            <div className={`flexbox flow-columns options-list ${type !== "image"  && type !== "video" && type !== "embed" ? 'pdy-15 pdx-10 bg-white border-1 border-solid border-alpha-20 radius-md radius-bottom' : 'pdt-5'} hidden fluid px-scrollbar overflow-y-auto`} style={{gap:"10px", maxHeight: "calc(100vh - 350px)"}}>
+            <div className={`flexbox flow-columns options-list ${type !== "image"  && type !== "video" && type !== "embed" ? 'pdy-15 pdx-10 bg-white border-1 border-solid border-alpha-20 radius-md radius-bottom' : 'pdt-5'} ${isOpen ? 'px-active' : 'hidden'} fluid px-scrollbar overflow-y-auto`} style={{gap:"10px", maxHeight: "calc(100vh - 350px)"}}>
                 {type === "image" || type === "video" || type === "3d-viewer" ? <>
                     <MediaUploader key="upload-file" size="small" label={`${type === "video" ? "Video File" : "Image File"}`} value={!value || type === "video" ? PhenixBlocks.palette.placeholder : value} setValue={setBackground}></MediaUploader>
 

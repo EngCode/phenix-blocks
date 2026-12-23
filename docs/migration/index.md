@@ -71,7 +71,7 @@ The design-system features that are gone are in the [table below](#removed-in-v2
 
 ## Behaviour changes
 
-- **Admin and editor styles.** Phenix CSS (`phenix.css`) loads only on the front end and inside the editor canvas. The plugin's own screens use `pds-phenix-ui.css` and `pds-admin.css`, scoped to `.pds-ui`. If your theme's admin code relied on Phenix classes on WordPress screens, it has to load its own styles. Admin pages built with `pds_add_admin_page()` under a `pds-*` slug get the plugin's styles automatically.
+- **Admin and editor styles.** Phenix CSS (`phenix.css`) loads only on the front end and inside the editor canvas. The plugin's own screens use `pds-phenix-ui.css` and `pds-admin.css`, scoped to `.pds-ui`. If your theme's admin code relied on Phenix classes on WordPress screens, it has to load its own styles. In the block editor's own interface the `phenix` handle is empty: a theme style that depends on it loads, without `phenix.css`. Admin pages built with `pds_add_admin_page()` under a `pds-*` slug get the plugin's styles automatically.
 - **Page loader.** It is CSS-first: it always fades out after 2.5 s, and never shows in the admin, the editor, feeds, embeds or REST requests.
 - **Smooth scrolling** uses the browser's `scroll-behavior`.
 - **WooCommerce.** The integration loads only when **Enable WooCommerce** is on and WooCommerce is active.

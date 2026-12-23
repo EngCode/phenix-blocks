@@ -74,19 +74,27 @@ if (!function_exists('phenix_core')) :
         $version = PDS_BLOCKS_VERSION;
         $assets_url = plugin_dir_url(__DIR__)."assets/";
 
+        //====> Editor shell: "phenix" is an empty handle there, so a theme style that depends on it doesn't bring phenix.css with it <====//
+        $is_shell = pds_is_editor_shell();
+        $phenix_css = $is_shell ? false : $assets_url.(is_rtl() ? 'css/phenix-rtl.css' : 'css/phenix.css');
+
+        //====> The shell and the canvas share their registered styles: register again when the file is not the one for this document <====//
+        $registered = wp_styles()->query('phenix', 'registered');
+        if ($registered && $registered->src !== $phenix_css) wp_deregister_style('phenix');
+
         //====> Phenix CSS <====//
         if (!is_rtl()) :
             //====> Phenix LTR <====//
-            wp_register_style('phenix', $assets_url. 'css/phenix.css', array(), $version);
+            wp_register_style('phenix', $phenix_css, array(), $version);
             wp_register_style('phenix-utils', $assets_url. 'css/phenix-utils.css', array('phenix'), $version);
         else :
             //====> Phenix RTL <====//
-            wp_register_style('phenix', $assets_url. 'css/phenix-rtl.css', array(), $version);
+            wp_register_style('phenix', $phenix_css, array(), $version);
             wp_register_style('phenix-utils', $assets_url. 'css/phenix-utils-rtl.css', array('phenix'), $version);
         endif;
 
         //====> Phenix CSS: front end and canvas iframe; never the editor shell or admin screens <====//
-        if (!pds_is_editor_shell()) {
+        if (!$is_shell) {
             wp_enqueue_style('phenix');
             wp_enqueue_style('phenix-utils');
         }
@@ -416,7 +424,7 @@ if (!function_exists('pds_admin_style') && is_admin()) :
         $rtl = is_rtl() ? '-rtl' : '';
         $is_editor = current_filter() === 'enqueue_block_editor_assets';
 
-        //===> Editor shell: sidebar/block-list styles (phenix.js comes from enqueue_block_assets there) <===//
+        //===> Editor shell: the Phenix controls' own styles (phenix.js comes from enqueue_block_assets there) <===//
         if ($is_editor) {
             wp_enqueue_style('pds-admin', $url.'assets/css/admin'.$rtl.'.css', array(), $version);
         }
@@ -476,6 +484,32 @@ if (!function_exists('pds_data_manager_editor_assets')) :
         wp_localize_script('pds-data-manager-editor', 'PdsDataManager', array('url' => esc_url_raw(admin_url('admin.php?page=pds-data-collection&pds-embed=1', 'relative'))));
     }
     add_action('enqueue_block_editor_assets', 'pds_data_manager_editor_assets');
+endif;
+
+//====> Choose on Map: the popup of the Google Maps block (PB-183) <====//
+if (!function_exists('pds_map_picker_data')) :
+    /**
+     * Pass the map images, search and library addresses of the Choose on Map popup to the editor as window.pdsMapPicker.
+     * Nothing is requested before the popup is opened. The pds_map_picker filter changes the services (OpenStreetMap by
+     * default), or turns the popup off with an empty tiles address.
+     * @since Phenix Blocks 2.0.0-alpha.2
+     * @return void
+    */
+    function pds_map_picker_data() {
+        $services = (array) apply_filters('pds_map_picker', array(
+            'tiles'       => 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+            'attribution' => '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>',
+            'search'      => 'https://nominatim.openstreetmap.org/search',
+        ));
+        $data = array(
+            'tiles'       => (string) ($services['tiles'] ?? ''),
+            'attribution' => wp_kses((string) ($services['attribution'] ?? ''), array('a' => array('href' => true, 'target' => true, 'rel' => true))),
+            'search'      => esc_url_raw((string) ($services['search'] ?? '')),
+            'library'     => esc_url_raw(plugin_dir_url(__DIR__) . 'assets/lib/leaflet/'),
+        );
+        wp_add_inline_script('pds-blocks-logic', 'window.pdsMapPicker = ' . wp_json_encode($data) . ';', 'before');
+    }
+    add_action('enqueue_block_editor_assets', 'pds_map_picker_data');
 endif;
 
 //====> Data Manager Embed View: the page without the admin menu, bar and footer, inside the Site Editor window <====//

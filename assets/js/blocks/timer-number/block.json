@@ -1,0 +1,73 @@
+{
+  "apiVersion": 3,
+  "name": "phenix/timer-number",
+  "version": "2.0.0",
+  "title": "Timer Number",
+  "category": "phenix-blocks",
+  "description": "The number of a Timer Unit, filled every second by the timer: a Text with the full text options.",
+  "ancestor": [
+    "phenix/timer"
+  ],
+  "supports": {
+    "html": false,
+    "renaming": true,
+    "reusable": false,
+    "__experimentalMetadata": true,
+    "interactivity": {
+      "clientNavigation": true
+    }
+  },
+  "attributes": {
+    "htmlAttributes": {
+      "type": "array"
+    },
+    "metadata": {
+      "type": "object",
+      "default": {}
+    },
+    "id": {
+      "type": "string",
+      "default": ""
+    },
+    "type": {
+      "type": "string",
+      "default": "paragraph"
+    },
+    "tagName": {
+      "type": "string",
+      "default": "p"
+    },
+    "content": {
+      "type": "string",
+      "default": "00"
+    },
+    "setting": {
+      "type": "object",
+      "default": {}
+    },
+    "typography": {
+      "type": "object",
+      "default": {}
+    },
+    "style": {
+      "type": "object",
+      "default": {}
+    },
+    "responsive": {
+      "type": "object",
+      "default": {}
+    },
+    "unit": {
+      "type": "string",
+      "default": "seconds"
+    }
+  },
+  "usesContext": [
+    "postId",
+    "postType",
+    "phenix/userId",
+    "phenix/termId"
+  ],
+  "textdomain": "pds-blocks",
+  "editorScript": "file:./index.js"
+}

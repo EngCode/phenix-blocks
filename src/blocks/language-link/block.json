@@ -1,0 +1,102 @@
+{
+	"apiVersion": 3,
+	"name": "phenix/language-link",
+	"version": "2.0.0",
+	"title": "Language Link",
+	"category": "phenix-blocks",
+	"description": "A link to the page in another language, repeated for every language: the Button options, with the name or code and the flag.",
+	"parent": [
+		"phenix/language-list"
+	],
+	"usesContext": [
+		"phenix/languages"
+	],
+	"supports": {
+		"html": false,
+		"renaming": true,
+		"reusable": false,
+		"__experimentalMetadata": true,
+		"interactivity": {
+			"clientNavigation": true
+		}
+	},
+	"attributes": {
+		"htmlAttributes": {
+			"type": "array"
+		},
+		"id": {
+			"type": "string",
+			"default": ""
+		},
+		"className": {
+			"type": "string",
+			"default": ""
+		},
+		"metadata": {
+			"type": "object",
+			"default": {}
+		},
+		"isLink": {
+			"type": "boolean",
+			"default": true
+		},
+		"iconLabel": {
+			"type": "boolean",
+			"default": false
+		},
+		"iconEnd": {
+			"type": "boolean",
+			"default": false
+		},
+		"label": {
+			"type": "string",
+			"default": "Language"
+		},
+		"url": {
+			"type": "string",
+			"default": "#none"
+		},
+		"type": {
+			"type": "string",
+			"default": "btn"
+		},
+		"icon": {
+			"type": "string",
+			"default": "fas fa-icons"
+		},
+		"size": {
+			"type": "string",
+			"default": "normal"
+		},
+		"outline": {
+			"type": "string",
+			"default": ""
+		},
+		"states": {
+			"type": "object",
+			"default": {}
+		},
+		"typography": {
+			"type": "object",
+			"default": {}
+		},
+		"style": {
+			"type": "object",
+			"default": {}
+		},
+		"responsive": {
+			"type": "object",
+			"default": {}
+		},
+		"show": {
+			"type": "string",
+			"default": "name"
+		},
+		"flag": {
+			"type": "boolean",
+			"default": true
+		}
+	},
+	"textdomain": "pds-blocks",
+	"editorScript": "file:./index.js"
+}

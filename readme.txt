@@ -4,7 +4,7 @@ Tags: blocks, design system, rtl, custom post types, utility classes
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.9.1
+Stable tag: 1.9.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -69,6 +69,20 @@ When you choose a Google font on the Design System screen (font settings, with *
 * Terms of service: https://developers.google.com/fonts/terms
 * Privacy policy: https://policies.google.com/privacy
 
+= Google Maps =
+
+When you add the Google Maps block, the pages with that block, and the block editor while you edit it, show Google's embedded map from www.google.com. The browser sends Google its IP address and user agent, the address or coordinates set in the block, and the page's language. Pages without the block load nothing from Google Maps.
+
+* Terms of service: https://maps.google.com/help/terms_maps/
+* Privacy policy: https://policies.google.com/privacy
+
+= OpenStreetMap =
+
+When you press **Choose on Map** in the Google Maps block, the block editor shows a map from tile.openstreetmap.org and searches for places with nominatim.openstreetmap.org. Your browser sends OpenStreetMap its IP address and user agent, your site's address, the part of the map you look at, and the text you search for; if the block already has a typed address, it is searched when the popup opens. Nothing is sent before you open the popup, and visitors of your site never connect to OpenStreetMap.
+
+* Terms of use: https://wiki.osmfoundation.org/wiki/Terms_of_Use
+* Privacy policy: https://wiki.osmfoundation.org/wiki/Privacy_Policy
+
 == Installation ==
 
 1. In WordPress, go to Plugins → Add New Plugin, search for "Phenix Design System" and install it. Or upload the plugin folder to `/wp-content/plugins/`.
@@ -88,7 +102,7 @@ Yes. RTL stylesheets load automatically on RTL sites.
 
 = Does the plugin send data anywhere? =
 
-Only when you choose a Google font (see External services). It has no tracking.
+Only when you choose a Google font or add the Google Maps block, and in the editor when you open its Choose on Map popup (see External services). It has no tracking.
 
 = What happens to my content if I deactivate the plugin? =
 
@@ -106,6 +120,12 @@ In the support forum here, or on GitHub: https://github.com/EngCode/phenix-block
 4. A page built with Phenix blocks on the front end, in English and Arabic.
 
 == Changelog ==
+
+= 1.9.2 =
+* New blocks: Tabs, Accordion, Countdown Timer, Progress, Languages and Google Maps.
+* Button: text, background and border colors on hover and on the current item.
+* The block editor keeps WordPress's own look around Phenix blocks.
+* Fixes for the color panel in narrow fields and for closing a dropdown with a click outside.
 
 = 1.9.1 =
 * Fixes from the WordPress.org review: every option, function and AJAX action starts with pds_, and saved settings carry over.
@@ -135,6 +155,9 @@ In the support forum here, or on GitHub: https://github.com/EngCode/phenix-block
 
 == Upgrade Notice ==
 
+= 1.9.2 =
+New blocks for tabs, accordions, countdowns, progress, languages and maps. Existing content and settings need no change.
+
 = 1.9.1 =
 Security and naming fixes. Saved settings carry over.
 
@@ -155,6 +178,7 @@ Font Awesome 5 is removed; sites that used it switch to Font Awesome 6 Free. Req
 Bundled libraries, each under its own GPL-compatible licence:
 
 * Splide 4.1.4, MIT, https://splidejs.com
+* Leaflet 1.9.4, BSD-2-Clause, https://leafletjs.com (source: https://github.com/Leaflet/Leaflet)
 * Masonry 4.2.2, MIT, https://masonry.desandro.com
 * noUiSlider 14.5.0, MIT, https://refreshless.com/nouislider/
 * marqueee 1.4.8, https://www.npmjs.com/package/marqueee

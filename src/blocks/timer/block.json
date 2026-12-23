@@ -1,0 +1,163 @@
+{
+	"apiVersion": 3,
+	"name": "phenix/timer",
+	"version": "2.0.0",
+	"title": "Countdown Timer",
+	"category": "phenix-blocks",
+	"description": "Counts down to a date and time, or up as a stopwatch: Timer Units, each with a number and a label, all with the Group and Text options.",
+	"keywords": [
+		"countdown",
+		"timer",
+		"stopwatch",
+		"clock",
+		"offer"
+	],
+	"supports": {
+		"html": false,
+		"renaming": true,
+		"align": [
+			"full"
+		],
+		"alignWide": true,
+		"__experimentalMetadata": true,
+		"interactivity": {
+			"clientNavigation": true
+		}
+	},
+	"attributes": {
+		"htmlAttributes": {
+			"type": "array"
+		},
+		"visibility": {
+			"type": "string",
+			"default": ""
+		},
+		"metadata": {
+			"type": "object",
+			"default": {}
+		},
+		"id": {
+			"type": "string",
+			"default": ""
+		},
+		"tagName": {
+			"type": "string",
+			"default": "div"
+		},
+		"isFlexbox": {
+			"type": "boolean",
+			"default": true
+		},
+		"flexbox": {
+			"type": "object",
+			"default": {
+				"align": "align-center-x"
+			}
+		},
+		"typography": {
+			"type": "object",
+			"default": {}
+		},
+		"style": {
+			"type": "object",
+			"default": {}
+		},
+		"responsive": {
+			"type": "object",
+			"default": {}
+		},
+		"type": {
+			"type": "string",
+			"default": "countdown"
+		},
+		"date": {
+			"type": "string",
+			"default": ""
+		},
+		"time": {
+			"type": "string",
+			"default": "00:00"
+		},
+		"message": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"example": {
+		"attributes": {
+			"date": "2030-01-01"
+		},
+		"innerBlocks": [
+			{
+				"name": "phenix/timer-unit",
+				"innerBlocks": [
+					{
+						"name": "phenix/timer-number",
+						"attributes": {
+							"unit": "days"
+						}
+					},
+					{
+						"name": "phenix/timer-label",
+						"attributes": {
+							"content": "Days"
+						}
+					}
+				]
+			},
+			{
+				"name": "phenix/timer-unit",
+				"innerBlocks": [
+					{
+						"name": "phenix/timer-number",
+						"attributes": {
+							"unit": "hours"
+						}
+					},
+					{
+						"name": "phenix/timer-label",
+						"attributes": {
+							"content": "Hours"
+						}
+					}
+				]
+			},
+			{
+				"name": "phenix/timer-unit",
+				"innerBlocks": [
+					{
+						"name": "phenix/timer-number",
+						"attributes": {
+							"unit": "minutes"
+						}
+					},
+					{
+						"name": "phenix/timer-label",
+						"attributes": {
+							"content": "Minutes"
+						}
+					}
+				]
+			},
+			{
+				"name": "phenix/timer-unit",
+				"innerBlocks": [
+					{
+						"name": "phenix/timer-number",
+						"attributes": {
+							"unit": "seconds"
+						}
+					},
+					{
+						"name": "phenix/timer-label",
+						"attributes": {
+							"content": "Seconds"
+						}
+					}
+				]
+			}
+		]
+	},
+	"textdomain": "pds-blocks",
+	"editorScript": "file:./index.js"
+}

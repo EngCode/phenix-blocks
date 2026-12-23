@@ -28,7 +28,7 @@ Every `.scss` file in `src/sass/` whose name doesn't start with `_` becomes a CS
 | `pds-editor-canvas.scss` (+ RTL) | `pds-editor-canvas.css` | block-editor rules, loaded only inside the editor canvas |
 | `pds-phenix-ui.scss` (+ RTL) | `pds-phenix-ui.css` | Phenix partials scoped under `.pds-ui` for the plugin's admin screens and editor sidebar |
 | `pds-admin.scss` (+ RTL) | `pds-admin.css` | the plugin's own admin UI |
-| `admin.scss` (+ RTL) | `admin.css` | editor-shell fixes |
+| `admin.scss` (+ RTL) | `admin.css` | the Phenix controls in the block editor |
 
 The RTL entry files differ only in the direction variables (and the default font). `npm run check:admin-css` fails if an admin sheet has a selector outside the plugin's scope.
 

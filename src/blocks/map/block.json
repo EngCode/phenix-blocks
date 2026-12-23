@@ -1,0 +1,80 @@
+{
+	"apiVersion": 3,
+	"name": "phenix/map",
+	"version": "2.0.0",
+	"title": "Google Maps",
+	"category": "phenix-blocks",
+	"description": "A Google map, with optional locations beside it that move the map when clicked. No API key needed.",
+	"keywords": [
+		"map",
+		"google",
+		"location",
+		"address",
+		"branches"
+	],
+	"supports": {
+		"html": false,
+		"renaming": true,
+		"align": [
+			"full"
+		],
+		"alignWide": true,
+		"__experimentalMetadata": true,
+		"interactivity": {
+			"clientNavigation": true
+		}
+	},
+	"attributes": {
+		"htmlAttributes": {
+			"type": "array"
+		},
+		"visibility": {
+			"type": "string",
+			"default": ""
+		},
+		"metadata": {
+			"type": "object",
+			"default": {}
+		},
+		"id": {
+			"type": "string",
+			"default": ""
+		},
+		"tagName": {
+			"type": "string",
+			"default": "div"
+		},
+		"isFlexbox": {
+			"type": "boolean",
+			"default": false
+		},
+		"flexbox": {
+			"type": "object",
+			"default": {}
+		},
+		"typography": {
+			"type": "object",
+			"default": {}
+		},
+		"style": {
+			"type": "object",
+			"default": {}
+		},
+		"responsive": {
+			"type": "object",
+			"default": {}
+		}
+	},
+	"example": {
+		"innerBlocks": [
+			{
+				"name": "phenix/map-view",
+				"attributes": {
+					"address": "Cairo, Egypt"
+				}
+			}
+		]
+	},
+	"textdomain": "pds-blocks",
+	"editorScript": "file:./index.js"
+}

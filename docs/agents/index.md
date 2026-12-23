@@ -24,7 +24,7 @@ Open a disposable site with Phenix Blocks in your browser:
 
 [Open in WordPress Playground](https://playground.wordpress.net/?blueprint-url=https://engcode.github.io/phenix-blocks/blueprint.json)
 
-The blueprint installs the latest Phenix Blocks release, logs you in and opens **Design System**. From Phenix Blocks 1.9.0 it also adds the demo pages (Home, About, Services, Contact, Blog).
+The blueprint installs the latest Phenix Blocks release, logs you in and opens **Design System**. It also adds the demo pages (Home, About, Services, Contact, Blog).
 
 ## Two rules for any agent
 

@@ -109,6 +109,11 @@
 			"default" : "image"
 		},
 
+		"states": {
+            "type": "object",
+            "default": {}
+        },
+
 		"typography": {
             "type": "object",
             "default": {}

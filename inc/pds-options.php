@@ -5,7 +5,7 @@
  *
  * @package WordPress
  * @subpackage pds-blocks
- * @since Phenix Blocks 1.9.1
+ * @since Phenix Blocks 2.0.0-alpha.2
 */
 
 if (!defined('ABSPATH')) : die('You are not allowed to call this page directly.'); endif;
@@ -14,7 +14,7 @@ if (!defined('ABSPATH')) : die('You are not allowed to call this page directly.'
 if (!function_exists('pds_option_renames')) :
     /**
      * Options saved without a prefix before 1.9.1, as old name => new name
-     * @since Phenix Blocks 1.9.1
+     * @since Phenix Blocks 2.0.0-alpha.2
      * @return array
     */
     function pds_option_renames() {
@@ -41,7 +41,7 @@ if (!function_exists('pds_options_migrate')) :
     /**
      * Copy the values saved under the old names to the pds_ names, once per site and only on sites that already ran Phenix
      * Blocks. The old rows stay (a rollback still finds them) but are no longer autoloaded.
-     * @since Phenix Blocks 1.9.1
+     * @since Phenix Blocks 2.0.0-alpha.2
      * @return void
     */
     function pds_options_migrate() {
@@ -75,7 +75,7 @@ endif;
 if (!function_exists('pds_clean_value')) :
     /**
      * Clean a value of any shape: text is stripped of tags, numbers and switches keep their type, lists are cleaned item by item
-     * @since Phenix Blocks 1.9.1
+     * @since Phenix Blocks 2.0.0-alpha.2
      * @return mixed
     */
     function pds_clean_value($value) {
@@ -95,7 +95,7 @@ endif;
 if (!function_exists('pds_sanitize_option_value')) :
     /**
      * Clean the value of a plugin option before it is saved: the settings forms (register_setting) and the /options endpoint use it
-     * @since Phenix Blocks 1.9.1
+     * @since Phenix Blocks 2.0.0-alpha.2
      * @return mixed
     */
     function pds_sanitize_option_value($option, $value) {
@@ -148,7 +148,7 @@ endif;
 if (!function_exists('pds_css_font_name')) :
     /**
      * A font name that is safe inside a style tag: letters, numbers, spaces, hyphens and underscores only
-     * @since Phenix Blocks 1.9.1
+     * @since Phenix Blocks 2.0.0-alpha.2
      * @return string
     */
     function pds_css_font_name($name) {

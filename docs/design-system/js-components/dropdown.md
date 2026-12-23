@@ -31,7 +31,7 @@ In WordPress the plugin already runs `Phenix('.px-dropdown').dropdown()` on ever
 - The wrapper gets `position-rv`; the target gets `position-ab`, `z-index-dropdown`, `hidden` and the position classes (see below).
 - A click on the toggle toggles the `px-active` class on the toggle and the target and shows or hides the target with the effect. Opening one dropdown closes the other open ones.
 - A click anywhere outside the toggle and the target closes it. Clicks inside the target keep it open, except on links whose `href` starts with `#`.
-- The toggle gets `role="button"` and `tabindex="0"`. A wrapper is set up once (it gets `px-mounted`); a wrapper without a toggle or a target is skipped.
+- The toggle gets `role="button"`, `tabindex="0"` and `aria-expanded`, which follows the list. A wrapper is set up once (it gets `px-mounted`); a wrapper without a toggle or a target is skipped.
 - `.px-dropdown-list` has a light default style: items get `8px 15px` padding (unless they have a `pd*` class) and a divider line between them, and links inherit the text colour.
 
 ## Position

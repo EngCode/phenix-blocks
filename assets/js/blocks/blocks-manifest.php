@@ -1,6 +1,378 @@
 <?php
 // This file is generated. Do not modify it manually.
 return array(
+	'accordion' => array(
+		'apiVersion' => 3,
+		'name' => 'phenix/accordion',
+		'version' => '2.0.0',
+		'title' => 'Accordion',
+		'category' => 'phenix-blocks',
+		'description' => 'Questions and answers, one item open at a time: Accordion Items, each with a Trigger and a Content, all with the Group and Text options.',
+		'keywords' => array(
+			'faq',
+			'collapse',
+			'toggle',
+			'questions'
+		),
+		'supports' => array(
+			'html' => false,
+			'renaming' => true,
+			'align' => array(
+				'full'
+			),
+			'alignWide' => true,
+			'__experimentalMetadata' => true,
+			'interactivity' => array(
+				'clientNavigation' => true
+			)
+		),
+		'attributes' => array(
+			'htmlAttributes' => array(
+				'type' => 'array'
+			),
+			'visibility' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'metadata' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'id' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'tagName' => array(
+				'type' => 'string',
+				'default' => 'div'
+			),
+			'isFlexbox' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'flexbox' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'typography' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'style' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'responsive' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'layout' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'hover' => array(
+				'type' => 'boolean',
+				'default' => false
+			)
+		),
+		'example' => array(
+			'innerBlocks' => array(
+				array(
+					'name' => 'phenix/accordion-item',
+					'attributes' => array(
+						'open' => true
+					),
+					'innerBlocks' => array(
+						array(
+							'name' => 'phenix/accordion-trigger',
+							'attributes' => array(
+								'content' => 'How long does a project take?',
+								'open' => true
+							)
+						),
+						array(
+							'name' => 'phenix/accordion-content',
+							'attributes' => array(
+								'open' => true
+							),
+							'innerBlocks' => array(
+								array(
+									'name' => 'phenix/text',
+									'attributes' => array(
+										'content' => 'Most projects take four to eight weeks.'
+									)
+								)
+							)
+						)
+					)
+				),
+				array(
+					'name' => 'phenix/accordion-item',
+					'innerBlocks' => array(
+						array(
+							'name' => 'phenix/accordion-trigger',
+							'attributes' => array(
+								'content' => 'Do you offer support?'
+							)
+						),
+						array(
+							'name' => 'phenix/accordion-content'
+						)
+					)
+				)
+			)
+		),
+		'textdomain' => 'pds-blocks',
+		'editorScript' => 'file:./index.js'
+	),
+	'accordion-content' => array(
+		'apiVersion' => 3,
+		'name' => 'phenix/accordion-content',
+		'version' => '2.0.0',
+		'title' => 'Accordion Content',
+		'category' => 'phenix-blocks',
+		'description' => 'The content of an Accordion Item, shown when its trigger is clicked: a Group with the full options and any blocks inside.',
+		'parent' => array(
+			'phenix/accordion-item'
+		),
+		'supports' => array(
+			'html' => false,
+			'renaming' => true,
+			'reusable' => false,
+			'__experimentalMetadata' => true,
+			'interactivity' => array(
+				'clientNavigation' => true
+			)
+		),
+		'attributes' => array(
+			'htmlAttributes' => array(
+				'type' => 'array'
+			),
+			'visibility' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'metadata' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'id' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'tagName' => array(
+				'type' => 'string',
+				'default' => 'div'
+			),
+			'isFlexbox' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'flexbox' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'typography' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'style' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'responsive' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'open' => array(
+				'type' => 'boolean',
+				'default' => false
+			)
+		),
+		'textdomain' => 'pds-blocks',
+		'editorScript' => 'file:./index.js'
+	),
+	'accordion-item' => array(
+		'apiVersion' => 3,
+		'name' => 'phenix/accordion-item',
+		'version' => '2.0.0',
+		'title' => 'Accordion Item',
+		'category' => 'phenix-blocks',
+		'description' => 'One item of an Accordion: a Group holding its Trigger and its Content.',
+		'ancestor' => array(
+			'phenix/accordion'
+		),
+		'supports' => array(
+			'html' => false,
+			'renaming' => true,
+			'reusable' => false,
+			'__experimentalMetadata' => true,
+			'interactivity' => array(
+				'clientNavigation' => true
+			)
+		),
+		'attributes' => array(
+			'htmlAttributes' => array(
+				'type' => 'array'
+			),
+			'visibility' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'metadata' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'id' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'tagName' => array(
+				'type' => 'string',
+				'default' => 'div'
+			),
+			'isFlexbox' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'flexbox' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'typography' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'style' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'responsive' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'open' => array(
+				'type' => 'boolean',
+				'default' => false
+			)
+		),
+		'textdomain' => 'pds-blocks',
+		'editorScript' => 'file:./index.js'
+	),
+	'accordion-trigger' => array(
+		'apiVersion' => 3,
+		'name' => 'phenix/accordion-trigger',
+		'version' => '2.0.0',
+		'title' => 'Accordion Trigger',
+		'category' => 'phenix-blocks',
+		'description' => 'The title of an Accordion Item that opens its content: a Text with the full text options and an icon.',
+		'parent' => array(
+			'phenix/accordion-item'
+		),
+		'supports' => array(
+			'html' => false,
+			'renaming' => true,
+			'reusable' => false,
+			'__experimentalMetadata' => true,
+			'interactivity' => array(
+				'clientNavigation' => true
+			)
+		),
+		'attributes' => array(
+			'htmlAttributes' => array(
+				'type' => 'array'
+			),
+			'metadata' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'id' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'type' => array(
+				'type' => 'string',
+				'default' => 'headline'
+			),
+			'tagName' => array(
+				'type' => 'string',
+				'default' => 'h3'
+			),
+			'content' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'setting' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'typography' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'style' => array(
+				'type' => 'object',
+				'default' => array(
+					'hasIcon' => true,
+					'icon' => 'fas fa-plus'
+				)
+			),
+			'responsive' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'open' => array(
+				'type' => 'boolean',
+				'default' => false
+			)
+		),
+		'usesContext' => array(
+			'postId',
+			'postType',
+			'phenix/userId',
+			'phenix/termId'
+		),
+		'textdomain' => 'pds-blocks',
+		'editorScript' => 'file:./index.js'
+	),
 	'breadcrumb' => array(
 		'apiVersion' => 3,
 		'name' => 'phenix/breadcrumb',
@@ -165,6 +537,12 @@ return array(
 			'lightbox_type' => array(
 				'type' => 'string',
 				'default' => 'image'
+			),
+			'states' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
 			),
 			'typography' => array(
 				'type' => 'object',
@@ -741,6 +1119,417 @@ return array(
 		'textdomain' => 'pds-blocks',
 		'editorScript' => 'file:./index.js'
 	),
+	'language-button' => array(
+		'apiVersion' => 3,
+		'name' => 'phenix/language-button',
+		'version' => '2.0.0',
+		'title' => 'Language Button',
+		'category' => 'phenix-blocks',
+		'description' => 'The button of a Languages dropdown: shows the current language and opens the list. The Button options, with the name or code and the flag.',
+		'parent' => array(
+			'phenix/languages'
+		),
+		'usesContext' => array(
+			'phenix/languages'
+		),
+		'supports' => array(
+			'html' => false,
+			'renaming' => true,
+			'reusable' => false,
+			'__experimentalMetadata' => true,
+			'interactivity' => array(
+				'clientNavigation' => true
+			)
+		),
+		'attributes' => array(
+			'htmlAttributes' => array(
+				'type' => 'array'
+			),
+			'id' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'className' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'metadata' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'isLink' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'iconLabel' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'iconEnd' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'label' => array(
+				'type' => 'string',
+				'default' => 'Language'
+			),
+			'url' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'type' => array(
+				'type' => 'string',
+				'default' => 'btn'
+			),
+			'icon' => array(
+				'type' => 'string',
+				'default' => 'fas fa-icons'
+			),
+			'size' => array(
+				'type' => 'string',
+				'default' => 'normal'
+			),
+			'outline' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'states' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'typography' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'style' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'responsive' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'show' => array(
+				'type' => 'string',
+				'default' => 'name'
+			),
+			'flag' => array(
+				'type' => 'boolean',
+				'default' => true
+			)
+		),
+		'textdomain' => 'pds-blocks',
+		'editorScript' => 'file:./index.js'
+	),
+	'language-link' => array(
+		'apiVersion' => 3,
+		'name' => 'phenix/language-link',
+		'version' => '2.0.0',
+		'title' => 'Language Link',
+		'category' => 'phenix-blocks',
+		'description' => 'A link to the page in another language, repeated for every language: the Button options, with the name or code and the flag.',
+		'parent' => array(
+			'phenix/language-list'
+		),
+		'usesContext' => array(
+			'phenix/languages'
+		),
+		'supports' => array(
+			'html' => false,
+			'renaming' => true,
+			'reusable' => false,
+			'__experimentalMetadata' => true,
+			'interactivity' => array(
+				'clientNavigation' => true
+			)
+		),
+		'attributes' => array(
+			'htmlAttributes' => array(
+				'type' => 'array'
+			),
+			'id' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'className' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'metadata' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'isLink' => array(
+				'type' => 'boolean',
+				'default' => true
+			),
+			'iconLabel' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'iconEnd' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'label' => array(
+				'type' => 'string',
+				'default' => 'Language'
+			),
+			'url' => array(
+				'type' => 'string',
+				'default' => '#none'
+			),
+			'type' => array(
+				'type' => 'string',
+				'default' => 'btn'
+			),
+			'icon' => array(
+				'type' => 'string',
+				'default' => 'fas fa-icons'
+			),
+			'size' => array(
+				'type' => 'string',
+				'default' => 'normal'
+			),
+			'outline' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'states' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'typography' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'style' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'responsive' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'show' => array(
+				'type' => 'string',
+				'default' => 'name'
+			),
+			'flag' => array(
+				'type' => 'boolean',
+				'default' => true
+			)
+		),
+		'textdomain' => 'pds-blocks',
+		'editorScript' => 'file:./index.js'
+	),
+	'language-list' => array(
+		'apiVersion' => 3,
+		'name' => 'phenix/language-list',
+		'version' => '2.0.0',
+		'title' => 'Language List',
+		'category' => 'phenix-blocks',
+		'description' => 'The list of a Languages block: a Group holding the Language Link, and any other blocks.',
+		'parent' => array(
+			'phenix/languages'
+		),
+		'supports' => array(
+			'html' => false,
+			'renaming' => true,
+			'reusable' => false,
+			'__experimentalMetadata' => true,
+			'interactivity' => array(
+				'clientNavigation' => true
+			)
+		),
+		'attributes' => array(
+			'htmlAttributes' => array(
+				'type' => 'array'
+			),
+			'visibility' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'metadata' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'id' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'tagName' => array(
+				'type' => 'string',
+				'default' => 'div'
+			),
+			'isFlexbox' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'flexbox' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'typography' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'style' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'responsive' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			)
+		),
+		'textdomain' => 'pds-blocks',
+		'editorScript' => 'file:./index.js'
+	),
+	'languages' => array(
+		'apiVersion' => 3,
+		'name' => 'phenix/languages',
+		'version' => '2.0.0',
+		'title' => 'Languages',
+		'category' => 'phenix-blocks',
+		'description' => 'A language switcher: a dropdown or a list of links to the same page in the other languages, from Polylang, WPML, TranslatePress or your own list.',
+		'keywords' => array(
+			'language',
+			'switcher',
+			'translation',
+			'polylang',
+			'wpml'
+		),
+		'providesContext' => array(
+			'phenix/languages' => 'languages'
+		),
+		'supports' => array(
+			'html' => false,
+			'renaming' => true,
+			'align' => array(
+				'full'
+			),
+			'alignWide' => true,
+			'__experimentalMetadata' => true,
+			'interactivity' => array(
+				'clientNavigation' => true
+			)
+		),
+		'attributes' => array(
+			'htmlAttributes' => array(
+				'type' => 'array'
+			),
+			'visibility' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'metadata' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'id' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'tagName' => array(
+				'type' => 'string',
+				'default' => 'div'
+			),
+			'isFlexbox' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'flexbox' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'typography' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'style' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'responsive' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'layout' => array(
+				'type' => 'string',
+				'default' => 'dropdown'
+			),
+			'languages' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			)
+		),
+		'example' => array(
+			'innerBlocks' => array(
+				array(
+					'name' => 'phenix/language-button',
+					'attributes' => array(
+						'size' => 'small'
+					)
+				),
+				array(
+					'name' => 'phenix/language-list',
+					'innerBlocks' => array(
+						array(
+							'name' => 'phenix/language-link',
+							'attributes' => array(
+								'size' => 'small'
+							)
+						)
+					)
+				)
+			)
+		),
+		'textdomain' => 'pds-blocks',
+		'editorScript' => 'file:./index.js'
+	),
 	'logical-block' => array(
 		'apiVersion' => 3,
 		'name' => 'phenix/logical-block',
@@ -863,6 +1652,278 @@ return array(
 		'example' => array(
 			'attributes' => array(
 				'preview' => true
+			)
+		),
+		'textdomain' => 'pds-blocks',
+		'editorScript' => 'file:./index.js'
+	),
+	'map' => array(
+		'apiVersion' => 3,
+		'name' => 'phenix/map',
+		'version' => '2.0.0',
+		'title' => 'Google Maps',
+		'category' => 'phenix-blocks',
+		'description' => 'A Google map, with optional locations beside it that move the map when clicked. No API key needed.',
+		'keywords' => array(
+			'map',
+			'google',
+			'location',
+			'address',
+			'branches'
+		),
+		'supports' => array(
+			'html' => false,
+			'renaming' => true,
+			'align' => array(
+				'full'
+			),
+			'alignWide' => true,
+			'__experimentalMetadata' => true,
+			'interactivity' => array(
+				'clientNavigation' => true
+			)
+		),
+		'attributes' => array(
+			'htmlAttributes' => array(
+				'type' => 'array'
+			),
+			'visibility' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'metadata' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'id' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'tagName' => array(
+				'type' => 'string',
+				'default' => 'div'
+			),
+			'isFlexbox' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'flexbox' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'typography' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'style' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'responsive' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			)
+		),
+		'example' => array(
+			'innerBlocks' => array(
+				array(
+					'name' => 'phenix/map-view',
+					'attributes' => array(
+						'address' => 'Cairo, Egypt'
+					)
+				)
+			)
+		),
+		'textdomain' => 'pds-blocks',
+		'editorScript' => 'file:./index.js'
+	),
+	'map-location' => array(
+		'apiVersion' => 3,
+		'name' => 'phenix/map-location',
+		'version' => '2.0.0',
+		'title' => 'Map Location',
+		'category' => 'phenix-blocks',
+		'description' => 'A location of a Google Maps block: a Group that shows its address on the map when clicked. The address can come from a custom field.',
+		'ancestor' => array(
+			'phenix/map'
+		),
+		'usesContext' => array(
+			'postId',
+			'postType',
+			'phenix/userId',
+			'phenix/termId'
+		),
+		'supports' => array(
+			'html' => false,
+			'renaming' => true,
+			'reusable' => false,
+			'__experimentalMetadata' => true,
+			'interactivity' => array(
+				'clientNavigation' => true
+			)
+		),
+		'attributes' => array(
+			'htmlAttributes' => array(
+				'type' => 'array'
+			),
+			'visibility' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'metadata' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'id' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'tagName' => array(
+				'type' => 'string',
+				'default' => 'div'
+			),
+			'isFlexbox' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'flexbox' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'typography' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'style' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'responsive' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'address' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'zoom' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'states' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			)
+		),
+		'textdomain' => 'pds-blocks',
+		'editorScript' => 'file:./index.js'
+	),
+	'map-view' => array(
+		'apiVersion' => 3,
+		'name' => 'phenix/map-view',
+		'version' => '2.0.0',
+		'title' => 'Map View',
+		'category' => 'phenix-blocks',
+		'description' => 'The map of a Google Maps block: address or coordinates, zoom, map or satellite, and ratio.',
+		'ancestor' => array(
+			'phenix/map'
+		),
+		'supports' => array(
+			'html' => false,
+			'renaming' => true,
+			'reusable' => false,
+			'__experimentalMetadata' => true,
+			'interactivity' => array(
+				'clientNavigation' => true
+			)
+		),
+		'attributes' => array(
+			'htmlAttributes' => array(
+				'type' => 'array'
+			),
+			'visibility' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'metadata' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'id' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'tagName' => array(
+				'type' => 'string',
+				'default' => 'div'
+			),
+			'isFlexbox' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'flexbox' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'typography' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'style' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'responsive' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'address' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'zoom' => array(
+				'type' => 'string',
+				'default' => '14'
+			),
+			'mapType' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'ratio' => array(
+				'type' => 'string',
+				'default' => '16x9'
 			)
 		),
 		'textdomain' => 'pds-blocks',
@@ -1289,6 +2350,73 @@ return array(
 		'textdomain' => 'pds-blocks',
 		'editorScript' => 'file:./index.js'
 	),
+	'progress' => array(
+		'apiVersion' => 3,
+		'name' => 'phenix/progress',
+		'version' => '1.0.0',
+		'title' => 'Progress',
+		'category' => 'phenix-blocks',
+		'description' => 'A progress bar, circle or radial meter that fills when it scrolls into view. Runs on the Phenix progress script.',
+		'keywords' => array(
+			'progress',
+			'bar',
+			'skill',
+			'meter',
+			'circle'
+		),
+		'supports' => array(
+			'html' => false,
+			'renaming' => true,
+			'__experimentalMetadata' => true,
+			'interactivity' => array(
+				'clientNavigation' => true
+			)
+		),
+		'attributes' => array(
+			'htmlAttributes' => array(
+				'type' => 'array'
+			),
+			'metadata' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'setting' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'typography' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'style' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'responsive' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			)
+		),
+		'example' => array(
+			'attributes' => array(
+				'setting' => array(
+					'value' => 70
+				)
+			)
+		),
+		'textdomain' => 'pds-blocks',
+		'editorScript' => 'file:./index.js'
+	),
 	'query' => array(
 		'apiVersion' => 3,
 		'name' => 'phenix/query',
@@ -1382,6 +2510,476 @@ return array(
 		'example' => array(
 			'attributes' => array(
 				'preview' => true
+			)
+		),
+		'textdomain' => 'pds-blocks',
+		'editorScript' => 'file:./index.js'
+	),
+	'tab-button' => array(
+		'apiVersion' => 3,
+		'name' => 'phenix/tab-button',
+		'version' => '2.0.0',
+		'title' => 'Tab Button',
+		'category' => 'phenix-blocks',
+		'description' => 'A button of a Tabs block: the Button options, with hover and active colors. It opens its panel.',
+		'parent' => array(
+			'phenix/tabs-navigation'
+		),
+		'usesContext' => array(
+			'postId',
+			'postType',
+			'phenix/userId',
+			'phenix/termId'
+		),
+		'supports' => array(
+			'html' => false,
+			'renaming' => true,
+			'reusable' => false,
+			'__experimentalMetadata' => true,
+			'interactivity' => array(
+				'clientNavigation' => true
+			)
+		),
+		'attributes' => array(
+			'htmlAttributes' => array(
+				'type' => 'array'
+			),
+			'id' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'className' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'metadata' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'isLink' => array(
+				'type' => 'boolean',
+				'default' => true
+			),
+			'iconLabel' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'iconEnd' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'label' => array(
+				'type' => 'string',
+				'default' => 'Tab'
+			),
+			'url' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'type' => array(
+				'type' => 'string',
+				'default' => 'btn'
+			),
+			'icon' => array(
+				'type' => 'string',
+				'default' => 'fas fa-icons'
+			),
+			'size' => array(
+				'type' => 'string',
+				'default' => 'normal'
+			),
+			'outline' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'states' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'typography' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'style' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'responsive' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			)
+		),
+		'textdomain' => 'pds-blocks',
+		'editorScript' => 'file:./index.js'
+	),
+	'tab-panel' => array(
+		'apiVersion' => 3,
+		'name' => 'phenix/tab-panel',
+		'version' => '2.0.0',
+		'title' => 'Tab Panel',
+		'category' => 'phenix-blocks',
+		'description' => 'One panel of a Tabs block: a Group with the full options, opened by its button.',
+		'parent' => array(
+			'phenix/tabs-panels'
+		),
+		'supports' => array(
+			'html' => false,
+			'renaming' => true,
+			'reusable' => false,
+			'__experimentalMetadata' => true,
+			'interactivity' => array(
+				'clientNavigation' => true
+			)
+		),
+		'attributes' => array(
+			'htmlAttributes' => array(
+				'type' => 'array'
+			),
+			'visibility' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'metadata' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'id' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'tagName' => array(
+				'type' => 'string',
+				'default' => 'div'
+			),
+			'isFlexbox' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'flexbox' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'typography' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'style' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'responsive' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'isActive' => array(
+				'type' => 'boolean',
+				'default' => false
+			)
+		),
+		'textdomain' => 'pds-blocks',
+		'editorScript' => 'file:./index.js'
+	),
+	'tabs' => array(
+		'apiVersion' => 3,
+		'name' => 'phenix/tabs',
+		'version' => '2.0.0',
+		'title' => 'Tabs',
+		'category' => 'phenix-blocks',
+		'description' => 'Panels shown one at a time from a row of buttons. Each part (navigation, buttons, panels) has its own options. Runs on the Phenix tabs script.',
+		'keywords' => array(
+			'tabs',
+			'panels',
+			'switcher',
+			'vertical tabs'
+		),
+		'supports' => array(
+			'html' => false,
+			'renaming' => true,
+			'reusable' => true,
+			'__experimentalMetadata' => true,
+			'interactivity' => array(
+				'clientNavigation' => true
+			)
+		),
+		'attributes' => array(
+			'htmlAttributes' => array(
+				'type' => 'array'
+			),
+			'visibility' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'metadata' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'id' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'tagName' => array(
+				'type' => 'string',
+				'default' => 'div'
+			),
+			'isFlexbox' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'flexbox' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'typography' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'style' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'responsive' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'layout' => array(
+				'type' => 'string',
+				'default' => ''
+			)
+		),
+		'textdomain' => 'pds-blocks',
+		'editorScript' => 'file:./index.js',
+		'example' => array(
+			'innerBlocks' => array(
+				array(
+					'name' => 'phenix/tabs-navigation',
+					'attributes' => array(
+						'isFlexbox' => true
+					),
+					'innerBlocks' => array(
+						array(
+							'name' => 'phenix/tab-button',
+							'attributes' => array(
+								'label' => 'Design',
+								'url' => '#tab-design'
+							)
+						),
+						array(
+							'name' => 'phenix/tab-button',
+							'attributes' => array(
+								'label' => 'Build',
+								'url' => '#tab-build'
+							)
+						)
+					)
+				),
+				array(
+					'name' => 'phenix/tabs-panels',
+					'innerBlocks' => array(
+						array(
+							'name' => 'phenix/tab-panel',
+							'attributes' => array(
+								'id' => 'tab-design',
+								'isActive' => true
+							),
+							'innerBlocks' => array(
+								array(
+									'name' => 'phenix/text',
+									'attributes' => array(
+										'content' => 'We start with the layout and the content.'
+									)
+								)
+							)
+						),
+						array(
+							'name' => 'phenix/tab-panel',
+							'attributes' => array(
+								'id' => 'tab-build'
+							)
+						)
+					)
+				)
+			)
+		)
+	),
+	'tabs-navigation' => array(
+		'apiVersion' => 3,
+		'name' => 'phenix/tabs-navigation',
+		'version' => '2.0.0',
+		'title' => 'Tabs Navigation',
+		'category' => 'phenix-blocks',
+		'description' => 'The wrapper of the tab buttons: a Group with the full layout and styling options, and a column size in a side layout.',
+		'parent' => array(
+			'phenix/tabs'
+		),
+		'supports' => array(
+			'html' => false,
+			'renaming' => true,
+			'reusable' => false,
+			'__experimentalMetadata' => true,
+			'interactivity' => array(
+				'clientNavigation' => true
+			)
+		),
+		'attributes' => array(
+			'htmlAttributes' => array(
+				'type' => 'array'
+			),
+			'visibility' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'metadata' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'id' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'tagName' => array(
+				'type' => 'string',
+				'default' => 'div'
+			),
+			'isFlexbox' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'flexbox' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'typography' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'style' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'responsive' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'size' => array(
+				'type' => 'string',
+				'default' => ''
+			)
+		),
+		'textdomain' => 'pds-blocks',
+		'editorScript' => 'file:./index.js'
+	),
+	'tabs-panels' => array(
+		'apiVersion' => 3,
+		'name' => 'phenix/tabs-panels',
+		'version' => '2.0.0',
+		'title' => 'Tabs Panels',
+		'category' => 'phenix-blocks',
+		'description' => 'The wrapper of the tab panels, with a column size to line up with the navigation in a side layout.',
+		'parent' => array(
+			'phenix/tabs'
+		),
+		'supports' => array(
+			'html' => false,
+			'renaming' => true,
+			'reusable' => false,
+			'__experimentalMetadata' => true,
+			'interactivity' => array(
+				'clientNavigation' => true
+			)
+		),
+		'attributes' => array(
+			'htmlAttributes' => array(
+				'type' => 'array'
+			),
+			'visibility' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'metadata' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'id' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'tagName' => array(
+				'type' => 'string',
+				'default' => 'div'
+			),
+			'isFlexbox' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'flexbox' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'typography' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'style' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'responsive' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'size' => array(
+				'type' => 'string',
+				'default' => ''
 			)
 		),
 		'textdomain' => 'pds-blocks',
@@ -1711,6 +3309,412 @@ return array(
 		'example' => array(
 			'attributes' => array(
 				'preview' => true
+			)
+		),
+		'textdomain' => 'pds-blocks',
+		'editorScript' => 'file:./index.js'
+	),
+	'timer' => array(
+		'apiVersion' => 3,
+		'name' => 'phenix/timer',
+		'version' => '2.0.0',
+		'title' => 'Countdown Timer',
+		'category' => 'phenix-blocks',
+		'description' => 'Counts down to a date and time, or up as a stopwatch: Timer Units, each with a number and a label, all with the Group and Text options.',
+		'keywords' => array(
+			'countdown',
+			'timer',
+			'stopwatch',
+			'clock',
+			'offer'
+		),
+		'supports' => array(
+			'html' => false,
+			'renaming' => true,
+			'align' => array(
+				'full'
+			),
+			'alignWide' => true,
+			'__experimentalMetadata' => true,
+			'interactivity' => array(
+				'clientNavigation' => true
+			)
+		),
+		'attributes' => array(
+			'htmlAttributes' => array(
+				'type' => 'array'
+			),
+			'visibility' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'metadata' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'id' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'tagName' => array(
+				'type' => 'string',
+				'default' => 'div'
+			),
+			'isFlexbox' => array(
+				'type' => 'boolean',
+				'default' => true
+			),
+			'flexbox' => array(
+				'type' => 'object',
+				'default' => array(
+					'align' => 'align-center-x'
+				)
+			),
+			'typography' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'style' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'responsive' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'type' => array(
+				'type' => 'string',
+				'default' => 'countdown'
+			),
+			'date' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'time' => array(
+				'type' => 'string',
+				'default' => '00:00'
+			),
+			'message' => array(
+				'type' => 'string',
+				'default' => ''
+			)
+		),
+		'example' => array(
+			'attributes' => array(
+				'date' => '2030-01-01'
+			),
+			'innerBlocks' => array(
+				array(
+					'name' => 'phenix/timer-unit',
+					'innerBlocks' => array(
+						array(
+							'name' => 'phenix/timer-number',
+							'attributes' => array(
+								'unit' => 'days'
+							)
+						),
+						array(
+							'name' => 'phenix/timer-label',
+							'attributes' => array(
+								'content' => 'Days'
+							)
+						)
+					)
+				),
+				array(
+					'name' => 'phenix/timer-unit',
+					'innerBlocks' => array(
+						array(
+							'name' => 'phenix/timer-number',
+							'attributes' => array(
+								'unit' => 'hours'
+							)
+						),
+						array(
+							'name' => 'phenix/timer-label',
+							'attributes' => array(
+								'content' => 'Hours'
+							)
+						)
+					)
+				),
+				array(
+					'name' => 'phenix/timer-unit',
+					'innerBlocks' => array(
+						array(
+							'name' => 'phenix/timer-number',
+							'attributes' => array(
+								'unit' => 'minutes'
+							)
+						),
+						array(
+							'name' => 'phenix/timer-label',
+							'attributes' => array(
+								'content' => 'Minutes'
+							)
+						)
+					)
+				),
+				array(
+					'name' => 'phenix/timer-unit',
+					'innerBlocks' => array(
+						array(
+							'name' => 'phenix/timer-number',
+							'attributes' => array(
+								'unit' => 'seconds'
+							)
+						),
+						array(
+							'name' => 'phenix/timer-label',
+							'attributes' => array(
+								'content' => 'Seconds'
+							)
+						)
+					)
+				)
+			)
+		),
+		'textdomain' => 'pds-blocks',
+		'editorScript' => 'file:./index.js'
+	),
+	'timer-label' => array(
+		'apiVersion' => 3,
+		'name' => 'phenix/timer-label',
+		'version' => '2.0.0',
+		'title' => 'Timer Label',
+		'category' => 'phenix-blocks',
+		'description' => 'The label of a Timer Unit (Days, Hours, …): a Text with the full text options.',
+		'ancestor' => array(
+			'phenix/timer'
+		),
+		'supports' => array(
+			'html' => false,
+			'renaming' => true,
+			'reusable' => false,
+			'__experimentalMetadata' => true,
+			'interactivity' => array(
+				'clientNavigation' => true
+			)
+		),
+		'attributes' => array(
+			'htmlAttributes' => array(
+				'type' => 'array'
+			),
+			'metadata' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'id' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'type' => array(
+				'type' => 'string',
+				'default' => 'paragraph'
+			),
+			'tagName' => array(
+				'type' => 'string',
+				'default' => 'p'
+			),
+			'content' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'setting' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'typography' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'style' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'responsive' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			)
+		),
+		'usesContext' => array(
+			'postId',
+			'postType',
+			'phenix/userId',
+			'phenix/termId'
+		),
+		'textdomain' => 'pds-blocks',
+		'editorScript' => 'file:./index.js'
+	),
+	'timer-number' => array(
+		'apiVersion' => 3,
+		'name' => 'phenix/timer-number',
+		'version' => '2.0.0',
+		'title' => 'Timer Number',
+		'category' => 'phenix-blocks',
+		'description' => 'The number of a Timer Unit, filled every second by the timer: a Text with the full text options.',
+		'ancestor' => array(
+			'phenix/timer'
+		),
+		'supports' => array(
+			'html' => false,
+			'renaming' => true,
+			'reusable' => false,
+			'__experimentalMetadata' => true,
+			'interactivity' => array(
+				'clientNavigation' => true
+			)
+		),
+		'attributes' => array(
+			'htmlAttributes' => array(
+				'type' => 'array'
+			),
+			'metadata' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'id' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'type' => array(
+				'type' => 'string',
+				'default' => 'paragraph'
+			),
+			'tagName' => array(
+				'type' => 'string',
+				'default' => 'p'
+			),
+			'content' => array(
+				'type' => 'string',
+				'default' => '00'
+			),
+			'setting' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'typography' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'style' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'responsive' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'unit' => array(
+				'type' => 'string',
+				'default' => 'seconds'
+			)
+		),
+		'usesContext' => array(
+			'postId',
+			'postType',
+			'phenix/userId',
+			'phenix/termId'
+		),
+		'textdomain' => 'pds-blocks',
+		'editorScript' => 'file:./index.js'
+	),
+	'timer-unit' => array(
+		'apiVersion' => 3,
+		'name' => 'phenix/timer-unit',
+		'version' => '2.0.0',
+		'title' => 'Timer Unit',
+		'category' => 'phenix-blocks',
+		'description' => 'One unit of a Countdown Timer (days, hours, minutes or seconds): a Group holding its number and its label.',
+		'ancestor' => array(
+			'phenix/timer'
+		),
+		'supports' => array(
+			'html' => false,
+			'renaming' => true,
+			'reusable' => false,
+			'__experimentalMetadata' => true,
+			'interactivity' => array(
+				'clientNavigation' => true
+			)
+		),
+		'attributes' => array(
+			'htmlAttributes' => array(
+				'type' => 'array'
+			),
+			'visibility' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'metadata' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'id' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'tagName' => array(
+				'type' => 'string',
+				'default' => 'div'
+			),
+			'isFlexbox' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'flexbox' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'typography' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'style' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'responsive' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
 			)
 		),
 		'textdomain' => 'pds-blocks',

@@ -1,6 +1,6 @@
 /**
  * Design System → Loading Screen: live preview (plain JS; PxWpUploader comes from admin/scripts.js)
- * @since Phenix Blocks 1.9.1
+ * @since Phenix Blocks 2.0.0-alpha.2
 */
 document.addEventListener('DOMContentLoaded', () => {
     const preview = document.querySelector('.loading-preview'),

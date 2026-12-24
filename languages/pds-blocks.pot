@@ -1,0 +1,6195 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Phenix Blocks\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: pds-blocks\n"
+
+#: admin/data-collection.php admin/modules/cpt-creator.php
+#, php-format
+msgid "Search %s"
+msgstr ""
+
+#: admin/data-collection.php admin/panels/import-export.php
+msgid "Import"
+msgstr ""
+
+#: admin/data-collection.php admin/panels/import-export.php
+msgid "Export"
+msgstr ""
+
+#: admin/data-collection.php
+msgid "Post types, taxonomies, custom fields and menu locations registered by Phenix Blocks."
+msgstr ""
+
+#: admin/data-collection.php
+msgid "Import/Export"
+msgstr ""
+
+#: admin/main.php
+msgid "Phenix Blocks Settings"
+msgstr ""
+
+#: admin/main.php
+msgid "here you can enable or disable phenix blocks plugin features and options."
+msgstr ""
+
+#: admin/main.php
+msgid "Design Fonts"
+msgstr ""
+
+#: admin/main.php admin/panels/loading.php
+msgid "Loading Screen"
+msgstr ""
+
+#: admin/modules/block-migration.php admin/panels/post-types.php
+msgid "Template"
+msgstr ""
+
+#: admin/modules/block-migration.php
+msgid "Block Migration"
+msgstr ""
+
+#: admin/modules/block-migration.php
+msgid "Posts Query and Taxonomies blocks saved before Phenix Blocks 1.7.0 / 2.0.0-alpha.2, and Breadcrumbs saved without their wrapper, are still drawn by the old PHP options renderer, which is removed in 2.0.0. Convert them here, or open and save each page in the editor. Each converted item keeps a revision."
+msgstr ""
+
+#: admin/modules/block-migration.php
+msgid "Nothing to convert: no old blocks were found."
+msgstr ""
+
+#: admin/modules/block-migration.php
+msgid "Old Blocks"
+msgstr ""
+
+#: admin/modules/block-migration.php
+msgid "Status"
+msgstr ""
+
+#: admin/modules/block-migration.php
+msgid "theme file"
+msgstr ""
+
+#: admin/modules/block-migration.php
+msgid "Not in the REST API: open it in the editor"
+msgstr ""
+
+#: admin/modules/block-migration.php
+msgid "Also convert templates that come from the theme's files (saves a customised copy, as the Site Editor does)"
+msgstr ""
+
+#: admin/modules/block-migration.php
+msgid "Convert All"
+msgstr ""
+
+#: admin/modules/cpt-creator.php
+#, php-format
+msgid "Add New %s"
+msgstr ""
+
+#: admin/modules/cpt-creator.php
+#, php-format
+msgid "Edit %s"
+msgstr ""
+
+#: admin/modules/cpt-creator.php
+#, php-format
+msgid "View %s"
+msgstr ""
+
+#: admin/modules/cpt-creator.php
+#, php-format
+msgid "All %s"
+msgstr ""
+
+#: admin/modules/cpt-creator.php
+#, php-format
+msgid "No %s found."
+msgstr ""
+
+#: admin/modules/cpt-creator.php
+msgid "Add New"
+msgstr ""
+
+#: admin/modules/cpt-creator.php
+#, php-format
+msgid "New %s"
+msgstr ""
+
+#: admin/modules/cpt-creator.php
+#, php-format
+msgid "No %s found in Trash."
+msgstr ""
+
+#: admin/modules/cpt-creator.php
+#, php-format
+msgid "Parent %s:"
+msgstr ""
+
+#: admin/modules/cpt-creator.php
+#, php-format
+msgid "%s published."
+msgstr ""
+
+#: admin/modules/cpt-creator.php
+#, php-format
+msgid "%s updated."
+msgstr ""
+
+#: admin/modules/cpt-creator.php
+#, php-format
+msgid "Update %s"
+msgstr ""
+
+#: admin/modules/cpt-creator.php
+#, php-format
+msgid "New %s Name"
+msgstr ""
+
+#: admin/modules/cpt-creator.php
+#, php-format
+msgid "Parent %s"
+msgstr ""
+
+#: admin/modules/cpt-creator.php
+#, php-format
+msgid "Popular %s"
+msgstr ""
+
+#: admin/modules/cpt-creator.php
+#, php-format
+msgid "Separate %s with commas"
+msgstr ""
+
+#: admin/modules/cpt-creator.php
+#, php-format
+msgid "Add or remove %s"
+msgstr ""
+
+#: admin/modules/cpt-creator.php
+#, php-format
+msgid "Choose from the most used %s"
+msgstr ""
+
+#: admin/modules/cpt-creator.php
+#, php-format
+msgid "&larr; Back to %s"
+msgstr ""
+
+#: admin/modules/metabox-creator.php
+msgid "No file"
+msgstr ""
+
+#: admin/modules/metabox-creator.php
+msgid "Yes"
+msgstr ""
+
+#: admin/modules/metabox-creator.php
+msgid "No"
+msgstr ""
+
+#: admin/modules/metabox-creator.php
+msgid "Remove row"
+msgstr ""
+
+#: admin/modules/metabox-creator.php
+msgid "Add Row"
+msgstr ""
+
+#: admin/modules/page-creator.php
+msgid "Save Changes"
+msgstr ""
+
+#: admin/optimization.php admin/pds-admin.php
+msgid "Optimization"
+msgstr ""
+
+#: admin/optimization.php
+msgid "front-end optimization, plugin assets, image sizes and updates."
+msgstr ""
+
+#: admin/optimization.php admin/panels/image-sizes.php
+msgid "Image Sizes"
+msgstr ""
+
+#: admin/panels/fonts-settings.php
+msgid "Theme"
+msgstr ""
+
+#: admin/panels/fonts-settings.php inc/pds-theme-json.php
+msgid "Primary Font"
+msgstr ""
+
+#: admin/panels/fonts-settings.php
+msgid "Select a Primary Font for all Headlines and Titles."
+msgstr ""
+
+#: admin/panels/fonts-settings.php inc/pds-theme-json.php
+msgid "Secondary Font"
+msgstr ""
+
+#: admin/panels/fonts-settings.php
+msgid "Select a Secondary Font for all other text on the website."
+msgstr ""
+
+#: admin/panels/fonts-settings.php inc/pds-theme-json.php
+msgid "Style Font"
+msgstr ""
+
+#: admin/panels/fonts-settings.php
+msgid "Select a Style Font for special cases."
+msgstr ""
+
+#: admin/panels/fonts-settings.php
+msgid "Icons Font"
+msgstr ""
+
+#: admin/panels/fonts-settings.php
+msgid "Enable Google Fonts"
+msgstr ""
+
+#: admin/panels/fonts-settings.php
+msgid "Custom Fonts"
+msgstr ""
+
+#: admin/panels/fonts-settings.php
+msgid "Add a font by its name and the URL of a CSS file with its @font-face rules (or a Google Fonts CSS link). The name must match the font-family in that file. Save, then pick it above. Clear a name to remove its font."
+msgstr ""
+
+#: admin/panels/fonts-settings.php
+msgid "Font Name, e.g. Tajawal"
+msgstr ""
+
+#: admin/panels/image-sizes.php
+msgid "Only the checked sizes are generated when an image is uploaded, so unused copies don't fill the disk. Images uploaded earlier keep the files they already have."
+msgstr ""
+
+#: admin/panels/image-sizes.php
+msgid "Generate all image sizes"
+msgstr ""
+
+#: admin/panels/image-sizes.php
+msgid "Keep large originals as uploaded (no \"-scaled\" copy)"
+msgstr ""
+
+#: admin/panels/import-export.php
+msgid "Import/Export Phenix Options"
+msgstr ""
+
+#: admin/panels/import-export.php
+msgid "import and export phenix blocks options and data collection."
+msgstr ""
+
+#: admin/panels/import-export.php
+msgid "Post Exporter"
+msgstr ""
+
+#: admin/panels/import-export.php
+msgid "export posts from any specific post-type or all of them as json file."
+msgstr ""
+
+#: admin/panels/import-export.php
+msgid "All Post Types"
+msgstr ""
+
+#: admin/panels/import-export.php
+msgid "Posts Import"
+msgstr ""
+
+#: admin/panels/import-export.php
+msgid "import new content from a json file."
+msgstr ""
+
+#: admin/panels/import-export.php
+msgid "Import Posts from Json File"
+msgstr ""
+
+#: admin/panels/import-export.php
+msgid "Posts Remover"
+msgstr ""
+
+#: admin/panels/import-export.php
+msgid "Move all posts of a post type to the trash (administrators only)."
+msgstr ""
+
+#: admin/panels/import-export.php
+msgid "Remove All Posts"
+msgstr ""
+
+#: admin/panels/import-export.php
+msgid "Delete permanently (skip the trash)"
+msgstr ""
+
+#: admin/panels/import-export.php
+msgid "Demo Content"
+msgstr ""
+
+#: admin/panels/import-export.php
+msgid "Adds a Services post type, six services, three posts with cover images, and Home, About, Services, Contact and Blog pages built from the Phenix patterns, and sets the front page. Remove takes all of it away again."
+msgstr ""
+
+#: admin/panels/import-export.php
+msgid "Remove Demo Content"
+msgstr ""
+
+#: admin/panels/import-export.php
+msgid "Install Demo Content"
+msgstr ""
+
+#: admin/panels/import-export.php
+msgid "The demo content is installed."
+msgstr ""
+
+#: admin/panels/import-export.php
+msgid "The demo content is removed (posts and pages are in the trash)."
+msgstr ""
+
+#: admin/panels/import-export.php
+msgid "The demo content is already installed."
+msgstr ""
+
+#: admin/panels/loading.php
+msgid "Enable Loading Screen"
+msgstr ""
+
+#: admin/panels/loading.php
+msgid "Shows a full-screen overlay until the page is ready. It always disappears after 2.5 seconds, and never shows in the editor."
+msgstr ""
+
+#: admin/panels/loading.php admin/pds-default.php
+msgid "Loading"
+msgstr ""
+
+#: admin/panels/loading.php
+msgid "Loading Screen Live Preview."
+msgstr ""
+
+#: admin/panels/loading.php
+msgid "Change Image"
+msgstr ""
+
+#: admin/panels/loading.php
+msgid "Show Loading Text"
+msgstr ""
+
+#: admin/panels/loading.php
+msgid "Custom Loading"
+msgstr ""
+
+#: admin/panels/loading.php
+msgid "Show Progress Bar"
+msgstr ""
+
+#: admin/panels/locations.php
+msgid "Add New Location"
+msgstr ""
+
+#: admin/panels/locations.php
+msgid "you can add new menu locations from below form."
+msgstr ""
+
+#: admin/panels/locations.php
+msgid "Location Title"
+msgstr ""
+
+#: admin/panels/locations.php
+msgid "location-name"
+msgstr ""
+
+#: admin/panels/locations.php
+msgid "Add Location"
+msgstr ""
+
+#: admin/panels/locations.php
+msgid "in here you can manage the menu locations created by phenix-blocks."
+msgstr ""
+
+#: admin/panels/locations.php
+msgid "No menu locations yet."
+msgstr ""
+
+#: admin/panels/metabox.php
+msgid "Groups of custom fields shown on posts and terms. Each group is a box with its own fields."
+msgstr ""
+
+#: admin/panels/metabox.php
+msgid "Add Field Group"
+msgstr ""
+
+#: admin/panels/metabox.php
+msgid "No field groups yet. Add one to get started."
+msgstr ""
+
+#: admin/panels/metabox.php
+msgid "Edit Field Group"
+msgstr ""
+
+#: admin/panels/metabox.php admin/panels/post-types.php admin/panels/taxonomies.php (+1)
+msgid "Close"
+msgstr ""
+
+#: admin/panels/metabox.php
+msgid "Fields"
+msgstr ""
+
+#: admin/panels/metabox.php
+msgid "Add Field"
+msgstr ""
+
+#: admin/panels/metabox.php
+msgid "No fields yet. Add the first one."
+msgstr ""
+
+#: admin/panels/metabox.php
+msgid "Group Key"
+msgstr ""
+
+#: admin/panels/metabox.php
+msgid "Lowercase letters, numbers, - and _. It cannot change after the group is saved."
+msgstr ""
+
+#: admin/panels/metabox.php
+msgid "Show On"
+msgstr ""
+
+#: admin/panels/metabox.php
+msgid "Screens"
+msgstr ""
+
+#: admin/panels/metabox.php
+msgid "Box Position"
+msgstr ""
+
+#: admin/panels/metabox.php
+msgid "Sidebar"
+msgstr ""
+
+#: admin/panels/metabox.php
+msgid "Under the content"
+msgstr ""
+
+#: admin/panels/metabox.php
+msgid "Under the content, after other boxes"
+msgstr ""
+
+#: admin/panels/metabox.php
+msgid "Where the box sits on post screens. Term screens list the fields under the term form."
+msgstr ""
+
+#: admin/panels/optimization.php
+msgid "Core Optimization"
+msgstr ""
+
+#: admin/panels/optimization.php
+msgid "Remove jQuery"
+msgstr ""
+
+#: admin/panels/optimization.php
+msgid "Header Optimizer"
+msgstr ""
+
+#: admin/panels/optimization.php
+msgid "GB Blocks Optimizer"
+msgstr ""
+
+#: admin/panels/optimization.php
+msgid "Remove Core Layout Styles"
+msgstr ""
+
+#: admin/panels/optimization.php
+msgid "Remove Admin Bar Top Spacing"
+msgstr ""
+
+#: admin/panels/optimization.php
+msgid "Remove Menu IDs"
+msgstr ""
+
+#: admin/panels/optimization.php
+msgid "Image Title, Alt and Caption from File Name"
+msgstr ""
+
+#: admin/panels/optimization.php
+msgid "Post Title as Missing Image Alt"
+msgstr ""
+
+#: admin/panels/optimization.php
+msgid "WooCommerce is active, so Remove jQuery has no effect: WooCommerce needs jQuery."
+msgstr ""
+
+#: admin/panels/optimization.php
+msgid "Plugins Optimization"
+msgstr ""
+
+#: admin/panels/optimization.php
+msgid "Contact Form 7"
+msgstr ""
+
+#: admin/panels/optimization.php
+msgid "Newsletter CSS"
+msgstr ""
+
+#: admin/panels/optimization.php
+msgid "Enable WooCommerce"
+msgstr ""
+
+#: admin/panels/optimization.php
+msgid "WooCommerce JS"
+msgstr ""
+
+#: admin/panels/optimization.php
+msgid "WooCommerce CSS"
+msgstr ""
+
+#: admin/panels/optimization.php
+msgid "WooCommerce isn't active, so the WooCommerce options have no effect."
+msgstr ""
+
+#: admin/panels/optimization.php
+msgid "Updates"
+msgstr ""
+
+#: admin/panels/optimization.php
+msgid "Include pre-releases (alpha, beta)"
+msgstr ""
+
+#: admin/panels/optimization.php
+msgid "Updates come from the plugin's GitHub releases."
+msgstr ""
+
+#: admin/panels/optimization.php
+msgid "Check for updates now"
+msgstr ""
+
+#: admin/panels/optimization.php
+msgid "Other Options"
+msgstr ""
+
+#: admin/panels/optimization.php
+msgid "Post Excerpt Length"
+msgstr ""
+
+#: admin/panels/post-types.php
+msgid "Post types registered by Phenix Blocks. Turn one off to stop registering it; its posts stay in the database."
+msgstr ""
+
+#: admin/panels/post-types.php
+msgid "Add Post Type"
+msgstr ""
+
+#: admin/panels/post-types.php
+msgid "No post types yet. Add one to get started."
+msgstr ""
+
+#: admin/panels/post-types.php
+msgid "Edit Post Type"
+msgstr ""
+
+#: admin/panels/post-types.php admin/panels/taxonomies.php
+msgid "Names"
+msgstr ""
+
+#: admin/panels/post-types.php
+msgid "Projects"
+msgstr ""
+
+#: admin/panels/post-types.php
+msgid "Project"
+msgstr ""
+
+#: admin/panels/post-types.php admin/panels/taxonomies.php
+msgid "Name (key)"
+msgstr ""
+
+#: admin/panels/post-types.php
+msgid "Lowercase letters, numbers, - and _ (20 at most). It cannot change after the post type is saved."
+msgstr ""
+
+#: admin/panels/post-types.php admin/panels/taxonomies.php
+msgid "Singular Name"
+msgstr ""
+
+#: admin/panels/post-types.php admin/panels/taxonomies.php
+msgid "Settings"
+msgstr ""
+
+#: admin/panels/post-types.php
+msgid "Tags"
+msgstr ""
+
+#: admin/panels/post-types.php
+msgid "None picked uses Tags."
+msgstr ""
+
+#: admin/panels/post-types.php
+msgid "The blocks a new post starts with."
+msgstr ""
+
+#: admin/panels/post-types.php
+msgid "Hierarchical (parent and child posts)"
+msgstr ""
+
+#: admin/panels/post-types.php
+msgid "Editor"
+msgstr ""
+
+#: admin/panels/post-types.php
+msgid "Supports, template lock, classic editor"
+msgstr ""
+
+#: admin/panels/post-types.php
+msgid "Supports"
+msgstr ""
+
+#: admin/panels/post-types.php
+msgid "Revisions"
+msgstr ""
+
+#: admin/panels/post-types.php admin/pds-admin.php
+msgid "Comments"
+msgstr ""
+
+#: admin/panels/post-types.php
+msgid "Page Attributes (order, parent)"
+msgstr ""
+
+#: admin/panels/post-types.php
+msgid "Trackbacks"
+msgstr ""
+
+#: admin/panels/post-types.php
+msgid "Post Formats"
+msgstr ""
+
+#: admin/panels/post-types.php
+msgid "Template Lock"
+msgstr ""
+
+#: admin/panels/post-types.php
+msgid "No adding or removing"
+msgstr ""
+
+#: admin/panels/post-types.php
+msgid "No changes to the layout"
+msgstr ""
+
+#: admin/panels/post-types.php
+msgid "Content only"
+msgstr ""
+
+#: admin/panels/post-types.php
+msgid "Classic editor"
+msgstr ""
+
+#: admin/panels/post-types.php admin/panels/taxonomies.php
+msgid "URLs"
+msgstr ""
+
+#: admin/panels/post-types.php
+msgid "Slugs, archive, feeds"
+msgstr ""
+
+#: admin/panels/post-types.php admin/panels/taxonomies.php
+msgid "URL Slug"
+msgstr ""
+
+#: admin/panels/post-types.php admin/panels/taxonomies.php
+msgid "Empty uses the name."
+msgstr ""
+
+#: admin/panels/post-types.php
+msgid "Archive Slug"
+msgstr ""
+
+#: admin/panels/post-types.php
+msgid "Empty uses the URL slug."
+msgstr ""
+
+#: admin/panels/post-types.php
+msgid "Archive page"
+msgstr ""
+
+#: admin/panels/post-types.php admin/panels/taxonomies.php
+msgid "Start with the permalink base"
+msgstr ""
+
+#: admin/panels/post-types.php
+msgid "RSS feeds"
+msgstr ""
+
+#: admin/panels/post-types.php
+msgid "Paged archives"
+msgstr ""
+
+#: admin/panels/post-types.php admin/panels/taxonomies.php
+msgid "Public, admin, menus, REST API"
+msgstr ""
+
+#: admin/panels/post-types.php admin/panels/taxonomies.php
+msgid "Public"
+msgstr ""
+
+#: admin/panels/post-types.php
+msgid "Front-end pages (single and archive)"
+msgstr ""
+
+#: admin/panels/post-types.php
+msgid "Hide from site search"
+msgstr ""
+
+#: admin/panels/post-types.php admin/panels/taxonomies.php
+msgid "Admin screens"
+msgstr ""
+
+#: admin/panels/post-types.php admin/panels/taxonomies.php
+msgid "In the admin menu"
+msgstr ""
+
+#: admin/panels/post-types.php admin/panels/taxonomies.php
+msgid "Available in menus"
+msgstr ""
+
+#: admin/panels/post-types.php
+msgid "In the admin bar \"New\" menu"
+msgstr ""
+
+#: admin/panels/post-types.php admin/panels/taxonomies.php
+msgid "REST API (needed for the block editor)"
+msgstr ""
+
+#: admin/panels/post-types.php
+msgid "Admin"
+msgstr ""
+
+#: admin/panels/post-types.php
+msgid "Menu position, permissions, REST base"
+msgstr ""
+
+#: admin/panels/post-types.php
+msgid "Menu Position"
+msgstr ""
+
+#: admin/panels/post-types.php
+msgid "5 is below Posts, 20 below Pages, 60 below Appearance."
+msgstr ""
+
+#: admin/panels/post-types.php
+msgid "Permissions Like"
+msgstr ""
+
+#: admin/panels/post-types.php
+msgid "Pages"
+msgstr ""
+
+#: admin/panels/post-types.php
+msgid "Who can edit it: the roles that can edit posts, or pages."
+msgstr ""
+
+#: admin/panels/post-types.php admin/panels/taxonomies.php
+msgid "REST Base"
+msgstr ""
+
+#: admin/panels/post-types.php
+msgid "Empty uses the name: /wp-json/wp/v2/(name)."
+msgstr ""
+
+#: admin/panels/post-types.php
+msgid "Included in Tools → Export"
+msgstr ""
+
+#: admin/panels/post-types.php
+msgid "Delete with its author"
+msgstr ""
+
+#: admin/panels/taxonomies.php
+msgid "Taxonomies registered by Phenix Blocks, and the post types they group."
+msgstr ""
+
+#: admin/panels/taxonomies.php
+msgid "Add Taxonomy"
+msgstr ""
+
+#: admin/panels/taxonomies.php
+msgid "No taxonomies yet. Add one to get started."
+msgstr ""
+
+#: admin/panels/taxonomies.php
+msgid "Edit Taxonomy"
+msgstr ""
+
+#: admin/panels/taxonomies.php
+msgid "Project Types"
+msgstr ""
+
+#: admin/panels/taxonomies.php
+msgid "Project Type"
+msgstr ""
+
+#: admin/panels/taxonomies.php
+msgid "Lowercase letters, numbers, - and _ (32 at most). It cannot change after the taxonomy is saved."
+msgstr ""
+
+#: admin/panels/taxonomies.php
+msgid "Hierarchical (like categories)"
+msgstr ""
+
+#: admin/panels/taxonomies.php
+msgid "Default term, order, REST base"
+msgstr ""
+
+#: admin/panels/taxonomies.php
+msgid "Default Term"
+msgstr ""
+
+#: admin/panels/taxonomies.php
+msgid "Uncategorized"
+msgstr ""
+
+#: admin/panels/taxonomies.php
+msgid "Given to posts saved without a term. Empty for none."
+msgstr ""
+
+#: admin/panels/taxonomies.php
+msgid "Keep the order terms are added in"
+msgstr ""
+
+#: admin/panels/taxonomies.php
+msgid "Front-end archive pages"
+msgstr ""
+
+#: admin/panels/taxonomies.php
+msgid "Column in the posts list"
+msgstr ""
+
+#: admin/panels/taxonomies.php
+msgid "In Quick Edit"
+msgstr ""
+
+#: admin/panels/taxonomies.php
+msgid "In the Tag Cloud widget"
+msgstr ""
+
+#: admin/panels/taxonomies.php
+msgid "Slug, permalink base"
+msgstr ""
+
+#: admin/panels/taxonomies.php
+msgid "Parent terms in child URLs"
+msgstr ""
+
+#: admin/panels/theme-parts.php
+#, php-format
+msgid "Options of the Theme Part and Card blocks. The theme declares its own in a JSON file next to the part in its %s folder; add more here, to any part, without a JSON file. Options added here complete the theme's and never replace them."
+msgstr ""
+
+#: admin/panels/theme-parts.php
+msgid "Search theme parts"
+msgstr ""
+
+#: admin/panels/theme-parts.php
+msgid "The active theme has no template parts."
+msgstr ""
+
+#: admin/panels/theme-parts.php
+msgid "Part Options"
+msgstr ""
+
+#: admin/pds-admin.php
+msgid "Phenix Settings"
+msgstr ""
+
+#: admin/pds-admin.php
+msgid "Design System"
+msgstr ""
+
+#: admin/pds-admin.php
+msgid "Phenix Data Manager"
+msgstr ""
+
+#: admin/pds-admin.php
+msgid "Phenix Optimization"
+msgstr ""
+
+#: admin/pds-admin.php
+msgid "Core Updates"
+msgstr ""
+
+#: inc/pds-abilities.php
+msgid "No Phenix block has this name."
+msgstr ""
+
+#: inc/pds-abilities.php
+msgid "No pattern has this name."
+msgstr ""
+
+#: inc/pds-abilities.php
+#, php-format
+msgid "%1$s is closed where %2$s is still open."
+msgstr ""
+
+#: inc/pds-abilities.php
+msgid "no block"
+msgstr ""
+
+#: inc/pds-abilities.php
+#, php-format
+msgid "%s: the attributes are not valid JSON."
+msgstr ""
+
+#: inc/pds-abilities.php
+#, php-format
+msgid "%s is not a registered block."
+msgstr ""
+
+#: inc/pds-abilities.php
+#, php-format
+msgid "%1$s has no attribute named %2$s."
+msgstr ""
+
+#: inc/pds-abilities.php
+#, php-format
+msgid "%s is never closed."
+msgstr ""
+
+#: inc/pds-abilities.php
+msgid "Block comments, attribute JSON, block names and the Phenix attribute schema. The HTML of static blocks is checked only in the editor or with the phenix-blocks skill (scripts/check.mjs)."
+msgstr ""
+
+#: inc/pds-abilities.php
+#, php-format
+msgid "No pattern has the name %s."
+msgstr ""
+
+#: inc/pds-abilities.php
+msgid "Give the patterns or the markup of the content."
+msgstr ""
+
+#: inc/pds-abilities.php
+msgid "The markup has errors; nothing was saved."
+msgstr ""
+
+#: inc/pds-abilities.php
+#, php-format
+msgid "The theme has no template %s for this post type (see list-templates)."
+msgstr ""
+
+#: inc/pds-abilities.php
+#, php-format
+msgid "%s is not a custom field of this post type (see list-data)."
+msgstr ""
+
+#: inc/pds-abilities.php
+#, php-format
+msgid "You are not allowed to edit the custom field %s of this post."
+msgstr ""
+
+#: inc/pds-abilities.php
+#, php-format
+msgid "The custom field %s was not saved: you are not allowed to edit it."
+msgstr ""
+
+#: inc/pds-abilities.php
+msgid "Default template"
+msgstr ""
+
+#: inc/pds-abilities.php
+msgid "No post with this id, or you cannot edit it."
+msgstr ""
+
+#: inc/pds-abilities.php
+msgid "No post type with this name is shown in REST."
+msgstr ""
+
+#: inc/pds-abilities.php
+msgid "The post could not be moved to the trash."
+msgstr ""
+
+#: inc/pds-abilities.php
+#, php-format
+msgid "The name %s is already in use."
+msgstr ""
+
+#: inc/pds-abilities.php
+msgid "Registered on the next request. Edit it in Phenix Blocks → Data Manager."
+msgstr ""
+
+#: inc/pds-abilities.php
+#, php-format
+msgid "The field name %s is empty, starts with _ or is used twice."
+msgstr ""
+
+#: inc/pds-abilities.php
+msgid "A field group needs at least one field."
+msgstr ""
+
+#: inc/pds-abilities.php
+#, php-format
+msgid "%s must be the id of a published page."
+msgstr ""
+
+#: inc/pds-abilities.php
+#, php-format
+msgid "%s must be the id of an image in the media library (see upload-media)."
+msgstr ""
+
+#: inc/pds-abilities.php
+#, php-format
+msgid "The theme has no menu location %s (see get-site)."
+msgstr ""
+
+#: inc/pds-abilities.php
+#, php-format
+msgid "Item %d: the page is not published."
+msgstr ""
+
+#: inc/pds-abilities.php
+#, php-format
+msgid "Item %d needs a page_id or a url."
+msgstr ""
+
+#: inc/pds-abilities.php
+#, php-format
+msgid "Item %d: parent must be the position of an earlier item."
+msgstr ""
+
+#: inc/pds-abilities.php
+msgid "The active theme is not a block theme; its templates are PHP files."
+msgstr ""
+
+#: inc/pds-abilities.php
+msgid "The theme has no template with this name."
+msgstr ""
+
+#: inc/pds-abilities.php
+msgid "The theme has no template with this name (see list-templates)."
+msgstr ""
+
+#: inc/pds-abilities.php
+msgid "data must be base64 image bytes."
+msgstr ""
+
+#: inc/pds-abilities.php
+msgid "The image is larger than the upload limit."
+msgstr ""
+
+#: inc/pds-abilities.php
+msgid "Give a public http or https URL of an image, or its base64 data."
+msgstr ""
+
+#: inc/pds-abilities.php
+msgid "The file is not a JPEG, PNG, GIF, WebP or AVIF image."
+msgstr ""
+
+#: inc/pds-abilities.php src/blocks/blocks.php
+msgid "Phenix Blocks"
+msgstr ""
+
+#: inc/pds-abilities.php
+msgid "Build pages with the Phenix blocks and design system, and add post types, taxonomies and custom fields."
+msgstr ""
+
+#: inc/pds-abilities.php
+msgid "The parent page id."
+msgstr ""
+
+#: inc/pds-abilities.php
+msgid "A template slug from list-templates (page_templates); empty for the default."
+msgstr ""
+
+#: inc/pds-abilities.php
+msgid "An image id from the media library (see upload-media)."
+msgstr ""
+
+#: inc/pds-abilities.php
+msgid "Custom field values by field name (see list-data)."
+msgstr ""
+
+#: inc/pds-abilities.php
+msgid "A block name such as phenix/container, for its attributes in full. Leave it out to list every Phenix block."
+msgstr ""
+
+#: inc/pds-abilities.php
+msgid "A pattern name such as pds-blocks/cta-band, for its markup. Leave it out to list the patterns."
+msgstr ""
+
+#: inc/pds-abilities.php
+msgid "Saved block markup (post content)."
+msgstr ""
+
+#: inc/pds-abilities.php
+msgid "page, post, a custom post type, or wp_block for a pattern."
+msgstr ""
+
+#: inc/pds-abilities.php
+msgid "Pattern names whose markup starts the content, in order (see list-patterns)."
+msgstr ""
+
+#: inc/pds-abilities.php
+msgid "Block markup added after the patterns."
+msgstr ""
+
+#: inc/pds-abilities.php
+msgid "For wp_block only: a synced pattern."
+msgstr ""
+
+#: inc/pds-abilities.php
+msgid "A post id, for its markup, template and custom field values."
+msgstr ""
+
+#: inc/pds-abilities.php
+msgid "Pattern names; with content, they replace the whole content."
+msgstr ""
+
+#: inc/pds-abilities.php
+msgid "Block markup that replaces the content (after the patterns). Leave patterns and content out to keep the content."
+msgstr ""
+
+#: inc/pds-abilities.php
+msgid "A published page id for the home page; 0 shows the latest posts."
+msgstr ""
+
+#: inc/pds-abilities.php
+msgid "A published page id for the blog."
+msgstr ""
+
+#: inc/pds-abilities.php
+msgid "An image id from the media library."
+msgstr ""
+
+#: inc/pds-abilities.php
+msgid "A square image id, at least 512 pixels."
+msgstr ""
+
+#: inc/pds-abilities.php
+msgid "The menu name; a menu with this name has its items replaced."
+msgstr ""
+
+#: inc/pds-abilities.php
+msgid "A menu location from get-site."
+msgstr ""
+
+#: inc/pds-abilities.php
+msgid "The position (from 0) of an earlier item, for a submenu."
+msgstr ""
+
+#: inc/pds-abilities.php
+msgid "A template or part name, for its markup."
+msgstr ""
+
+#: inc/pds-abilities.php
+msgid "The whole markup of the template or part."
+msgstr ""
+
+#: inc/pds-abilities.php
+msgid "A public URL of the image."
+msgstr ""
+
+#: inc/pds-abilities.php
+msgid "Or the image bytes in base64 (a data: URL works too), for an image made or stored by the agent."
+msgstr ""
+
+#: inc/pds-abilities.php
+msgid "Attach the image to this post."
+msgstr ""
+
+#: inc/pds-abilities.php
+msgid "A Dashicons name without the dashicons- prefix."
+msgstr ""
+
+#: inc/pds-abilities.php
+msgid "List Phenix blocks"
+msgstr ""
+
+#: inc/pds-abilities.php
+msgid "Lists the Phenix blocks (phenix/*) with their attribute names, or one block with its attributes, defaults and the Phenix attribute schema. Read it before writing block markup."
+msgstr ""
+
+#: inc/pds-abilities.php
+msgid "List Phenix patterns"
+msgstr ""
+
+#: inc/pds-abilities.php
+msgid "Lists the block patterns built from Phenix blocks, or returns one pattern's markup. Pattern markup is valid in the editor, so start pages from patterns."
+msgstr ""
+
+#: inc/pds-abilities.php
+msgid "Get design tokens"
+msgstr ""
+
+#: inc/pds-abilities.php
+msgid "Returns the site's colour presets, fonts, font sizes, the Phenix breakpoints and spacing scale, the icon font and the site direction (LTR or RTL)."
+msgstr ""
+
+#: inc/pds-abilities.php
+msgid "Check block markup"
+msgstr ""
+
+#: inc/pds-abilities.php
+msgid "Checks block markup before it is saved: block comments closed in order, attribute JSON, block names, and Phenix attributes against the attribute schema. Returns errors and warnings."
+msgstr ""
+
+#: inc/pds-abilities.php
+msgid "List Data Manager items"
+msgstr ""
+
+#: inc/pds-abilities.php
+msgid "Lists the post types, taxonomies and custom field groups added in the Phenix Data Manager."
+msgstr ""
+
+#: inc/pds-abilities.php
+msgid "Create a page or pattern"
+msgstr ""
+
+#: inc/pds-abilities.php
+msgid "Creates a page, post, custom post or pattern (post type wp_block) from pattern names and block markup. The markup is checked first; with errors nothing is saved. Saves a draft unless a status is given."
+msgstr ""
+
+#: inc/pds-abilities.php
+msgid "Create a post type"
+msgstr ""
+
+#: inc/pds-abilities.php
+msgid "Adds a post type to the Phenix Data Manager. It is registered on the next request."
+msgstr ""
+
+#: inc/pds-abilities.php
+msgid "Create a taxonomy"
+msgstr ""
+
+#: inc/pds-abilities.php
+msgid "Adds a taxonomy to the Phenix Data Manager for the given post types. It is registered on the next request."
+msgstr ""
+
+#: inc/pds-abilities.php
+msgid "Create a custom field group"
+msgstr ""
+
+#: inc/pds-abilities.php
+msgid "Adds a group of custom fields to the Phenix Data Manager, shown on the given post types and taxonomies. The values show in the REST API and in Dynamic Values."
+msgstr ""
+
+#: inc/pds-abilities.php
+msgid "List content"
+msgstr ""
+
+#: inc/pds-abilities.php
+msgid "Lists the posts of a post type you can edit (pages by default), or returns one post's markup, template and custom field values. Read a post before updating it."
+msgstr ""
+
+#: inc/pds-abilities.php
+msgid "Update content"
+msgstr ""
+
+#: inc/pds-abilities.php
+msgid "Updates a post: title, status, template, featured image, custom fields, or its content (replaced by the patterns and markup given, checked first). Only the fields given change."
+msgstr ""
+
+#: inc/pds-abilities.php
+msgid "Move content to the trash"
+msgstr ""
+
+#: inc/pds-abilities.php
+msgid "Moves a post to the trash. It can be restored from the Trash for 30 days; nothing is deleted for good."
+msgstr ""
+
+#: inc/pds-abilities.php
+msgid "Get site settings"
+msgstr ""
+
+#: inc/pds-abilities.php
+msgid "Returns the site title, front page, permalinks, logo, the theme, the menus and menu locations, and the Phenix Navigation blocks in the template parts with the menu each one shows. Read it before finishing a site."
+msgstr ""
+
+#: inc/pds-abilities.php
+msgid "Update site settings"
+msgstr ""
+
+#: inc/pds-abilities.php
+msgid "Sets the site title and tagline, the home page and posts page, the permalinks (post name for most sites), the logo and the site icon. Only the settings given change."
+msgstr ""
+
+#: inc/pds-abilities.php
+msgid "Set a menu"
+msgstr ""
+
+#: inc/pds-abilities.php
+msgid "Creates a menu from pages and links, or replaces the items of the menu with this name, and assigns it to a menu location. Phenix Navigation blocks show the menu of their location, or the menu whose name or slug is their menu_id."
+msgstr ""
+
+#: inc/pds-abilities.php
+msgid "List theme templates"
+msgstr ""
+
+#: inc/pds-abilities.php
+msgid "Lists the theme's templates and template parts, what each one prints (the parts it uses, a page title), and the templates a page can use; or returns one template's markup. Read it so pages do not repeat what the theme already prints."
+msgstr ""
+
+#: inc/pds-abilities.php
+msgid "Update a theme template"
+msgstr ""
+
+#: inc/pds-abilities.php
+msgid "Saves the site's own copy of a template or template part (header, footer) after the markup check, as the Site Editor does. The Site Editor can reset it to the theme's file."
+msgstr ""
+
+#: inc/pds-abilities.php
+msgid "Upload an image"
+msgstr ""
+
+#: inc/pds-abilities.php
+msgid "Adds an image (JPEG, PNG, GIF, WebP or AVIF) to the media library from a public URL or from base64 data, with a title and alt text. Use its id for the logo and featured images, and its url in block markup."
+msgstr ""
+
+#: inc/pds-demo.php
+msgid "Services"
+msgstr ""
+
+#: inc/pds-demo.php
+msgid "Service"
+msgstr ""
+
+#: inc/pds-demo.php
+msgid "Web Design"
+msgstr ""
+
+#: inc/pds-demo.php
+msgid "Page layouts, colour and type that match your brand and guide visitors to act."
+msgstr ""
+
+#: inc/pds-demo.php
+msgid "Development"
+msgstr ""
+
+#: inc/pds-demo.php
+msgid "Block themes and plugins built on WordPress standards, tested on every screen size."
+msgstr ""
+
+#: inc/pds-demo.php
+msgid "Search Basics"
+msgstr ""
+
+#: inc/pds-demo.php
+msgid "Clear page copy, structured headings and the basics search engines look for."
+msgstr ""
+
+#: inc/pds-demo.php
+msgid "Branding"
+msgstr ""
+
+#: inc/pds-demo.php
+msgid "A logo, colours and type that work on the site, in print and on social media."
+msgstr ""
+
+#: inc/pds-demo.php
+msgid "Support"
+msgstr ""
+
+#: inc/pds-demo.php
+msgid "Updates, backups and quick answers when your team needs a hand."
+msgstr ""
+
+#: inc/pds-demo.php
+msgid "Strategy"
+msgstr ""
+
+#: inc/pds-demo.php
+msgid "A plan for the next twelve months, with the numbers to check it against."
+msgstr ""
+
+#: inc/pds-demo.php
+msgid "How to plan a small business website"
+msgstr ""
+
+#: inc/pds-demo.php
+msgid "Start with the pages your visitors need, then write the message for each one before you think about design."
+msgstr ""
+
+#: inc/pds-demo.php
+msgid "Writing page copy that people read"
+msgstr ""
+
+#: inc/pds-demo.php
+msgid "Short sentences, one idea per section and a clear next step: the basics that make a page work."
+msgstr ""
+
+#: inc/pds-demo.php
+msgid "A launch checklist for your new site"
+msgstr ""
+
+#: inc/pds-demo.php
+msgid "Forms, redirects, titles and a last look on a phone: what to check before you tell anyone the site is live."
+msgstr ""
+
+#: inc/pds-demo.php
+msgid "About"
+msgstr ""
+
+#: inc/pds-demo.php
+msgid "Contact"
+msgstr ""
+
+#: inc/pds-demo.php
+msgid "Blog"
+msgstr ""
+
+#: inc/pds-demo.php
+msgid "This is demo content from Phenix Blocks. Edit it, or remove all the demo content from Data Manager → Import/Export."
+msgstr ""
+
+#: inc/pds-demo.php
+msgid "You are not allowed to do this."
+msgstr ""
+
+#: inc/pds-svg-sanitizer.php
+msgid "You are not allowed to upload SVG files."
+msgstr ""
+
+#: inc/pds-svg-sanitizer.php
+msgid "This SVG file could not be read safely and was not uploaded."
+msgstr ""
+
+#: inc/pds-theme-json.php
+msgid "Primary Hover"
+msgstr ""
+
+#: inc/pds-theme-json.php
+msgid "Primary Dark"
+msgstr ""
+
+#: inc/pds-theme-json.php
+msgid "Primary Text"
+msgstr ""
+
+#: inc/pds-theme-json.php
+msgid "Primary Offwhite"
+msgstr ""
+
+#: inc/pds-theme-json.php
+msgid "Secondary Hover"
+msgstr ""
+
+#: inc/pds-theme-json.php
+msgid "Secondary Dark"
+msgstr ""
+
+#: inc/pds-theme-json.php
+msgid "Secondary Text"
+msgstr ""
+
+#: inc/pds-theme-json.php
+msgid "Secondary Offwhite"
+msgstr ""
+
+#: inc/pds-theme-json.php
+msgid "Links"
+msgstr ""
+
+#: inc/pds-theme-json.php
+msgid "Info"
+msgstr ""
+
+#: inc/pds-theme-json.php
+msgid "Gray"
+msgstr ""
+
+#: inc/pds-theme-json.php
+msgid "Success"
+msgstr ""
+
+#: inc/pds-theme-json.php
+msgid "Danger"
+msgstr ""
+
+#: inc/pds-theme-json.php
+msgid "Warning"
+msgstr ""
+
+#: inc/pds-theme-json.php
+msgid "Disable"
+msgstr ""
+
+#: inc/pds-theme-json.php
+msgid "Info Light"
+msgstr ""
+
+#: inc/pds-theme-json.php
+msgid "Gray Light"
+msgstr ""
+
+#: inc/pds-theme-json.php
+msgid "Dark Light"
+msgstr ""
+
+#: inc/pds-theme-json.php
+msgid "Success Light"
+msgstr ""
+
+#: inc/pds-theme-json.php
+msgid "Danger Light"
+msgstr ""
+
+#: inc/pds-theme-json.php
+msgid "Warning Light"
+msgstr ""
+
+#: inc/pds-theme-json.php
+msgid "Component Background 1"
+msgstr ""
+
+#: inc/pds-theme-json.php
+msgid "Component Background 2"
+msgstr ""
+
+#: inc/pds-theme-json.php
+msgid "Component Background 3"
+msgstr ""
+
+#: inc/pds-theme-json.php
+msgid "Component Text 1"
+msgstr ""
+
+#: inc/pds-theme-json.php
+msgid "Component Text 2"
+msgstr ""
+
+#: inc/pds-theme-json.php
+msgid "Component Text 3"
+msgstr ""
+
+#: inc/pds-updater.php
+msgid "No release information is available right now."
+msgstr ""
+
+#: inc/pds-updater.php
+msgid "Release on GitHub"
+msgstr ""
+
+#: inc/pds-updater.php
+msgid "Phenix Blocks: could not rename the update folder."
+msgstr ""
+
+#: inc/pds-updater.php
+msgid "Check for updates"
+msgstr ""
+
+#: inc/pds-updater.php
+msgid "Sorry, you are not allowed to update plugins."
+msgstr ""
+
+#: patterns/about-split.php
+msgctxt "pattern text"
+msgid "About us"
+msgstr ""
+
+#: patterns/about-split.php
+msgctxt "pattern text"
+msgid "A clear process from first call to launch"
+msgstr ""
+
+#: patterns/about-split.php
+msgctxt "pattern text"
+msgid "We agree on goals and pages first, then design with your real content. You see progress every week and can edit the site yourself from day one."
+msgstr ""
+
+#: patterns/about-split.php
+msgctxt "pattern text"
+msgid "Plan the pages and the message"
+msgstr ""
+
+#: patterns/about-split.php
+msgctxt "pattern text"
+msgid "Design with your brand colours and fonts"
+msgstr ""
+
+#: patterns/about-split.php
+msgctxt "pattern text"
+msgid "Build on the WordPress block editor"
+msgstr ""
+
+#: patterns/about-split.php
+msgctxt "pattern text"
+msgid "Train your team to edit and publish"
+msgstr ""
+
+#: patterns/about-split.php
+msgctxt "pattern text"
+msgid "Learn more"
+msgstr ""
+
+#: patterns/contact-info.php
+msgctxt "pattern text"
+msgid "Contact"
+msgstr ""
+
+#: patterns/contact-info.php
+msgctxt "pattern text"
+msgid "Let us talk about your project"
+msgstr ""
+
+#: patterns/contact-info.php
+msgctxt "pattern text"
+msgid "Send a message, call or visit. We reply within one working day."
+msgstr ""
+
+#: patterns/contact-info.php
+msgctxt "pattern text"
+msgid "Email"
+msgstr ""
+
+#: patterns/contact-info.php
+msgctxt "pattern text"
+msgid "Phone"
+msgstr ""
+
+#: patterns/contact-info.php
+msgctxt "pattern text"
+msgid "Office"
+msgstr ""
+
+#: patterns/contact-info.php
+msgctxt "pattern text"
+msgid "12 Market Street, Springfield"
+msgstr ""
+
+#: patterns/cta-band.php
+msgctxt "pattern text"
+msgid "Ready to start your project?"
+msgstr ""
+
+#: patterns/cta-band.php
+msgctxt "pattern text"
+msgid "Tell us about the project and we reply within one working day."
+msgstr ""
+
+#: patterns/cta-band.php
+msgctxt "pattern text"
+msgid "Contact us"
+msgstr ""
+
+#: patterns/faq.php
+msgctxt "pattern text"
+msgid "FAQ"
+msgstr ""
+
+#: patterns/faq.php
+msgctxt "pattern text"
+msgid "Questions people ask"
+msgstr ""
+
+#: patterns/faq.php
+msgctxt "pattern text"
+msgid "How long does a project take?"
+msgstr ""
+
+#: patterns/faq.php
+msgctxt "pattern text"
+msgid "Most sites take four to eight weeks, from the first call to launch."
+msgstr ""
+
+#: patterns/faq.php
+msgctxt "pattern text"
+msgid "Can my team edit the site?"
+msgstr ""
+
+#: patterns/faq.php
+msgctxt "pattern text"
+msgid "Yes. Every page is built from blocks your team can change in the editor."
+msgstr ""
+
+#: patterns/faq.php
+msgctxt "pattern text"
+msgid "Do you work with right-to-left languages?"
+msgstr ""
+
+#: patterns/faq.php
+msgctxt "pattern text"
+msgid "Yes. Layouts mirror for Arabic and other right-to-left languages."
+msgstr ""
+
+#: patterns/faq.php
+msgctxt "pattern text"
+msgid "What happens after launch?"
+msgstr ""
+
+#: patterns/faq.php
+msgctxt "pattern text"
+msgid "We stay available for questions, updates and new pages."
+msgstr ""
+
+#: patterns/features-grid.php
+msgctxt "pattern text"
+msgid "Why choose us"
+msgstr ""
+
+#: patterns/features-grid.php
+msgctxt "pattern text"
+msgid "Everything a small business site needs"
+msgstr ""
+
+#: patterns/features-grid.php
+msgctxt "pattern text"
+msgid "Sections that fit together, so a new page takes minutes instead of days."
+msgstr ""
+
+#: patterns/features-grid.php
+msgctxt "pattern text"
+msgid "Ready-made pages"
+msgstr ""
+
+#: patterns/features-grid.php
+msgctxt "pattern text"
+msgid "Home, about, services and contact pages you can insert from the page list and edit in place."
+msgstr ""
+
+#: patterns/features-grid.php
+msgctxt "pattern text"
+msgid "One design system"
+msgstr ""
+
+#: patterns/features-grid.php
+msgctxt "pattern text"
+msgid "Colours, fonts and spacing live in one place. Change them once and every page follows."
+msgstr ""
+
+#: patterns/features-grid.php
+msgctxt "pattern text"
+msgid "Right-to-left ready"
+msgstr ""
+
+#: patterns/features-grid.php
+msgctxt "pattern text"
+msgid "Layouts mirror for Arabic and other right-to-left languages."
+msgstr ""
+
+#: patterns/features-grid.php
+msgctxt "pattern text"
+msgid "Light pages"
+msgstr ""
+
+#: patterns/features-grid.php
+msgctxt "pattern text"
+msgid "Pages load the styles they use and little else."
+msgstr ""
+
+#: patterns/features-grid.php
+msgctxt "pattern text"
+msgid "Accessible"
+msgstr ""
+
+#: patterns/features-grid.php
+msgctxt "pattern text"
+msgid "Readable contrast, visible keyboard focus and real headings on every pattern."
+msgstr ""
+
+#: patterns/features-grid.php
+msgctxt "pattern text"
+msgid "Blocks that fit together"
+msgstr ""
+
+#: patterns/features-grid.php
+msgctxt "pattern text"
+msgid "Sliders, menus, popups, query grids and more, all on the same spacing scale."
+msgstr ""
+
+#: patterns/hero-split.php
+msgctxt "pattern text"
+msgid "Phenix Blocks"
+msgstr ""
+
+#: patterns/hero-split.php
+msgctxt "pattern text"
+msgid "Build a site your visitors remember"
+msgstr ""
+
+#: patterns/hero-split.php
+msgctxt "pattern text"
+msgid "Ready-made pages and sections, clean typography and colours you set once. Launch a business site in an afternoon and keep improving it from the editor."
+msgstr ""
+
+#: patterns/hero-split.php
+msgctxt "pattern text"
+msgid "Get started"
+msgstr ""
+
+#: patterns/hero-split.php
+msgctxt "pattern text"
+msgid "Our services"
+msgstr ""
+
+#: patterns/latest-posts.php
+msgctxt "pattern text"
+msgid "Blog"
+msgstr ""
+
+#: patterns/latest-posts.php
+msgctxt "pattern text"
+msgid "Latest from the blog"
+msgstr ""
+
+#: patterns/latest-posts.php patterns/services-cards.php patterns/services-query.php
+msgctxt "pattern text"
+msgid "Read more"
+msgstr ""
+
+#: patterns/list.php
+msgid "Home Page"
+msgstr ""
+
+#: patterns/list.php
+msgid "A home page: hero, features, about, numbers, testimonials, latest posts and a call to action."
+msgstr ""
+
+#: patterns/list.php
+msgid "About Page"
+msgstr ""
+
+#: patterns/list.php
+msgid "An about page: page head, story, numbers, team, testimonials and a call to action."
+msgstr ""
+
+#: patterns/list.php
+msgid "Services Page (demo)"
+msgstr ""
+
+#: patterns/list.php
+msgid "The demo Services page: page head, the Services query, process, pricing, FAQ and a call to action."
+msgstr ""
+
+#: patterns/list.php
+msgid "Services Page"
+msgstr ""
+
+#: patterns/list.php
+msgid "A services page: page head, services, process, pricing, FAQ and a call to action."
+msgstr ""
+
+#: patterns/list.php
+msgid "Contact Page"
+msgstr ""
+
+#: patterns/list.php
+msgid "A contact page: page head, contact cards, FAQ and a call to action."
+msgstr ""
+
+#: patterns/list.php
+msgid "Hero: Text and Image"
+msgstr ""
+
+#: patterns/list.php
+msgid "A two-column hero with a heading, text, two buttons and an image."
+msgstr ""
+
+#: patterns/list.php
+msgid "Features: Six Cards"
+msgstr ""
+
+#: patterns/list.php
+msgid "A section head and six feature cards with icons."
+msgstr ""
+
+#: patterns/list.php
+msgid "About: Image and Checklist"
+msgstr ""
+
+#: patterns/list.php
+msgid "An image beside a heading, text, a checklist and a button."
+msgstr ""
+
+#: patterns/list.php
+msgid "Stats: Four Numbers"
+msgstr ""
+
+#: patterns/list.php
+msgid "Four counters on the primary colour."
+msgstr ""
+
+#: patterns/list.php
+msgid "Services: Three Cards"
+msgstr ""
+
+#: patterns/list.php
+msgid "Three service cards with an icon, a short text and a link."
+msgstr ""
+
+#: patterns/list.php
+msgid "Process: Four Steps"
+msgstr ""
+
+#: patterns/list.php
+msgid "Four numbered steps in a row."
+msgstr ""
+
+#: patterns/list.php
+msgid "Pricing: Three Plans"
+msgstr ""
+
+#: patterns/list.php
+msgid "Three pricing plans, the middle one highlighted."
+msgstr ""
+
+#: patterns/list.php
+msgid "Testimonials: Three Quotes"
+msgstr ""
+
+#: patterns/list.php
+msgid "Three client quotes with names and avatars."
+msgstr ""
+
+#: patterns/list.php
+msgid "Team: Four Members"
+msgstr ""
+
+#: patterns/list.php
+msgid "Four team members with a photo, name and role."
+msgstr ""
+
+#: patterns/list.php
+msgid "FAQ: Accordion"
+msgstr ""
+
+#: patterns/list.php
+msgid "Questions and answers that open on click."
+msgstr ""
+
+#: patterns/list.php
+msgid "Call to Action: Band"
+msgstr ""
+
+#: patterns/list.php
+msgid "A gradient band with a heading, text and a button."
+msgstr ""
+
+#: patterns/list.php
+msgid "Posts: Latest Three"
+msgstr ""
+
+#: patterns/list.php
+msgid "A section head and the three latest posts as cards."
+msgstr ""
+
+#: patterns/list.php
+msgid "Services: Query Grid"
+msgstr ""
+
+#: patterns/list.php
+msgid "The Services post type as cards (Phenix Blocks demo content)."
+msgstr ""
+
+#: patterns/list.php
+msgid "Contact: Three Cards"
+msgstr ""
+
+#: patterns/list.php
+msgid "Email, phone and address cards with a short intro."
+msgstr ""
+
+#: patterns/list.php
+msgid "Page Head: Title and Breadcrumb"
+msgstr ""
+
+#: patterns/list.php
+msgid "The title of the page being viewed and a breadcrumb."
+msgstr ""
+
+#: patterns/pricing.php
+msgctxt "pattern text"
+msgid "Pricing"
+msgstr ""
+
+#: patterns/pricing.php
+msgctxt "pattern text"
+msgid "Simple plans, no surprises"
+msgstr ""
+
+#: patterns/pricing.php
+msgctxt "pattern text"
+msgid "Fixed prices for common projects. Ask for a quote for anything else."
+msgstr ""
+
+#: patterns/pricing.php
+msgctxt "pattern text"
+msgid "Starter"
+msgstr ""
+
+#: patterns/pricing.php
+msgctxt "pattern text"
+msgid "One-page site for a launch or an event."
+msgstr ""
+
+#: patterns/pricing.php
+msgctxt "pattern text"
+msgid "One landing page"
+msgstr ""
+
+#: patterns/pricing.php
+msgctxt "pattern text"
+msgid "Mobile layout"
+msgstr ""
+
+#: patterns/pricing.php
+msgctxt "pattern text"
+msgid "Two review rounds"
+msgstr ""
+
+#: patterns/pricing.php
+msgctxt "pattern text"
+msgid "Choose plan"
+msgstr ""
+
+#: patterns/pricing.php
+msgctxt "pattern text"
+msgid "Business"
+msgstr ""
+
+#: patterns/pricing.php
+msgctxt "pattern text"
+msgid "A full site for a small business."
+msgstr ""
+
+#: patterns/pricing.php
+msgctxt "pattern text"
+msgid "Up to eight pages"
+msgstr ""
+
+#: patterns/pricing.php
+msgctxt "pattern text"
+msgid "Brand colours and fonts"
+msgstr ""
+
+#: patterns/pricing.php
+msgctxt "pattern text"
+msgid "Blog and contact page"
+msgstr ""
+
+#: patterns/pricing.php
+msgctxt "pattern text"
+msgid "Custom"
+msgstr ""
+
+#: patterns/pricing.php
+msgctxt "pattern text"
+msgid "Quote"
+msgstr ""
+
+#: patterns/pricing.php
+msgctxt "pattern text"
+msgid "Larger sites, shops and custom features."
+msgstr ""
+
+#: patterns/pricing.php
+msgctxt "pattern text"
+msgid "Any number of pages"
+msgstr ""
+
+#: patterns/pricing.php
+msgctxt "pattern text"
+msgid "Shop or booking"
+msgstr ""
+
+#: patterns/pricing.php
+msgctxt "pattern text"
+msgid "Custom blocks"
+msgstr ""
+
+#: patterns/process-steps.php
+msgctxt "pattern text"
+msgid "How we work"
+msgstr ""
+
+#: patterns/process-steps.php
+msgctxt "pattern text"
+msgid "Four steps to a new website"
+msgstr ""
+
+#: patterns/process-steps.php
+msgctxt "pattern text"
+msgid "A short, predictable path with a review at every step."
+msgstr ""
+
+#: patterns/process-steps.php
+msgctxt "pattern text"
+msgid "Discover"
+msgstr ""
+
+#: patterns/process-steps.php
+msgctxt "pattern text"
+msgid "We learn your goals, audience and the pages you need."
+msgstr ""
+
+#: patterns/process-steps.php
+msgctxt "pattern text"
+msgid "Design"
+msgstr ""
+
+#: patterns/process-steps.php
+msgctxt "pattern text"
+msgid "We design the key pages with your real content."
+msgstr ""
+
+#: patterns/process-steps.php
+msgctxt "pattern text"
+msgid "Build"
+msgstr ""
+
+#: patterns/process-steps.php
+msgctxt "pattern text"
+msgid "We build the site on blocks you can edit later."
+msgstr ""
+
+#: patterns/process-steps.php
+msgctxt "pattern text"
+msgid "Launch"
+msgstr ""
+
+#: patterns/process-steps.php
+msgctxt "pattern text"
+msgid "We test, launch and show your team how to edit."
+msgstr ""
+
+#: patterns/services-cards.php patterns/services-query.php
+msgctxt "pattern text"
+msgid "Services"
+msgstr ""
+
+#: patterns/services-cards.php
+msgctxt "pattern text"
+msgid "What we can do for you"
+msgstr ""
+
+#: patterns/services-cards.php
+msgctxt "pattern text"
+msgid "Pick one service or combine them into a full project."
+msgstr ""
+
+#: patterns/services-cards.php
+msgctxt "pattern text"
+msgid "Web design"
+msgstr ""
+
+#: patterns/services-cards.php
+msgctxt "pattern text"
+msgid "Page layouts, colour and type that match your brand and guide visitors to act."
+msgstr ""
+
+#: patterns/services-cards.php
+msgctxt "pattern text"
+msgid "Development"
+msgstr ""
+
+#: patterns/services-cards.php
+msgctxt "pattern text"
+msgid "Block themes and plugins built on WordPress standards, tested on every screen size."
+msgstr ""
+
+#: patterns/services-cards.php
+msgctxt "pattern text"
+msgid "Search basics"
+msgstr ""
+
+#: patterns/services-cards.php
+msgctxt "pattern text"
+msgid "Clear page copy, structured headings and the basics search engines look for."
+msgstr ""
+
+#: patterns/services-query.php
+msgctxt "pattern text"
+msgid "Everything we can do for you"
+msgstr ""
+
+#: patterns/stats.php
+msgctxt "pattern text"
+msgid "Projects delivered"
+msgstr ""
+
+#: patterns/stats.php
+msgctxt "pattern text"
+msgid "Years of experience"
+msgstr ""
+
+#: patterns/stats.php
+msgctxt "pattern text"
+msgid "Clients who return"
+msgstr ""
+
+#: patterns/stats.php
+msgctxt "pattern text"
+msgid "24h"
+msgstr ""
+
+#: patterns/stats.php
+msgctxt "pattern text"
+msgid "Average reply time"
+msgstr ""
+
+#: patterns/team-grid.php
+msgctxt "pattern text"
+msgid "Our team"
+msgstr ""
+
+#: patterns/team-grid.php
+msgctxt "pattern text"
+msgid "The people behind your project"
+msgstr ""
+
+#: patterns/team-grid.php patterns/testimonials.php
+msgctxt "pattern text"
+msgid "Sara Ahmed"
+msgstr ""
+
+#: patterns/team-grid.php
+msgctxt "pattern text"
+msgid "Founder"
+msgstr ""
+
+#: patterns/team-grid.php patterns/testimonials.php
+msgctxt "pattern text"
+msgid "Omar Khaled"
+msgstr ""
+
+#: patterns/team-grid.php
+msgctxt "pattern text"
+msgid "Designer"
+msgstr ""
+
+#: patterns/team-grid.php patterns/testimonials.php
+msgctxt "pattern text"
+msgid "Lina Haddad"
+msgstr ""
+
+#: patterns/team-grid.php
+msgctxt "pattern text"
+msgid "Developer"
+msgstr ""
+
+#: patterns/team-grid.php
+msgctxt "pattern text"
+msgid "Yousef Nasser"
+msgstr ""
+
+#: patterns/team-grid.php
+msgctxt "pattern text"
+msgid "Support"
+msgstr ""
+
+#: patterns/testimonials.php
+msgctxt "pattern text"
+msgid "Testimonials"
+msgstr ""
+
+#: patterns/testimonials.php
+msgctxt "pattern text"
+msgid "What our clients say"
+msgstr ""
+
+#: patterns/testimonials.php
+msgctxt "pattern text"
+msgid "Real projects, real results."
+msgstr ""
+
+#: patterns/testimonials.php
+msgctxt "pattern text"
+msgid "The new site took two weeks and our enquiries doubled in the first month."
+msgstr ""
+
+#: patterns/testimonials.php
+msgctxt "pattern text"
+msgid "Founder, Bloom Studio"
+msgstr ""
+
+#: patterns/testimonials.php
+msgctxt "pattern text"
+msgid "We edit every page ourselves now. No more waiting for a developer for a small change."
+msgstr ""
+
+#: patterns/testimonials.php
+msgctxt "pattern text"
+msgid "Marketing Lead, Northwind"
+msgstr ""
+
+#: patterns/testimonials.php
+msgctxt "pattern text"
+msgid "Clean, fast and easy to keep consistent. Exactly what our team needed."
+msgstr ""
+
+#: patterns/testimonials.php
+msgctxt "pattern text"
+msgid "Operations, Cedar Clinic"
+msgstr ""
+
+#: src/blocks/accordion-content/block.json
+msgctxt "block title"
+msgid "Accordion Content"
+msgstr ""
+
+#: src/blocks/accordion-content/block.json
+msgctxt "block description"
+msgid "The content of an Accordion Item, shown when its trigger is clicked: a Group with the full options and any blocks inside."
+msgstr ""
+
+#: src/blocks/accordion-item/block.json
+msgctxt "block title"
+msgid "Accordion Item"
+msgstr ""
+
+#: src/blocks/accordion-item/block.json
+msgctxt "block description"
+msgid "One item of an Accordion: a Group holding its Trigger and its Content."
+msgstr ""
+
+#: src/blocks/accordion-trigger/block.json
+msgctxt "block title"
+msgid "Accordion Trigger"
+msgstr ""
+
+#: src/blocks/accordion-trigger/block.json
+msgctxt "block description"
+msgid "The title of an Accordion Item that opens its content: a Text with the full text options and an icon."
+msgstr ""
+
+#: src/blocks/accordion/block.json
+msgctxt "block title"
+msgid "Accordion"
+msgstr ""
+
+#: src/blocks/accordion/block.json
+msgctxt "block description"
+msgid "Questions and answers, one item open at a time: Accordion Items, each with a Trigger and a Content, all with the Group and Text options."
+msgstr ""
+
+#: src/blocks/accordion/block.json
+msgctxt "block keyword"
+msgid "faq"
+msgstr ""
+
+#: src/blocks/accordion/block.json
+msgctxt "block keyword"
+msgid "collapse"
+msgstr ""
+
+#: src/blocks/accordion/block.json
+msgctxt "block keyword"
+msgid "toggle"
+msgstr ""
+
+#: src/blocks/accordion/block.json
+msgctxt "block keyword"
+msgid "questions"
+msgstr ""
+
+#: src/blocks/breadcrumb/block.json
+msgctxt "block title"
+msgid "Breadcrumb"
+msgstr ""
+
+#: src/blocks/breadcrumb/block.json
+msgctxt "block description"
+msgid "The links from the home page to the page being viewed. The items come from the site; the separator, the home link and the styling are set here."
+msgstr ""
+
+#: src/blocks/breadcrumb/block.json
+msgctxt "block keyword"
+msgid "breadcrumb"
+msgstr ""
+
+#: src/blocks/breadcrumb/block.json
+msgctxt "block keyword"
+msgid "page head"
+msgstr ""
+
+#: src/blocks/breadcrumb/block.json
+msgctxt "block keyword"
+msgid "navigation"
+msgstr ""
+
+#: src/blocks/breadcrumb/index.php
+msgid "الرئيسية"
+msgstr ""
+
+#: src/blocks/button/block.json
+msgctxt "block title"
+msgid "Button"
+msgstr ""
+
+#: src/blocks/card/block.json
+msgctxt "block title"
+msgid "Card"
+msgstr ""
+
+#: src/blocks/card/block.json
+msgctxt "block description"
+msgid "The card of a query block, repeated for each item (each user in Users Query, each post in Posts Query, each term in Taxonomies). Bind its blocks to Phenix Data to show the item's fields. Outside a query block it shows the current post."
+msgstr ""
+
+#: src/blocks/container/block.json
+msgctxt "block title"
+msgid "Container"
+msgstr ""
+
+#: src/blocks/container/block.json src/blocks/grid-column/block.json src/blocks/grid-row/block.json (+3)
+msgctxt "block keyword"
+msgid "pds"
+msgstr ""
+
+#: src/blocks/container/block.json src/blocks/grid-column/block.json src/blocks/grid-row/block.json (+3)
+msgctxt "block keyword"
+msgid "pds-blocks"
+msgstr ""
+
+#: src/blocks/container/block.json src/blocks/grid-row/block.json
+msgctxt "block keyword"
+msgid "section"
+msgstr ""
+
+#: src/blocks/container/block.json src/blocks/grid-column/block.json src/blocks/grid-row/block.json (+1)
+msgctxt "block keyword"
+msgid "group"
+msgstr ""
+
+#: src/blocks/container/block.json src/blocks/grid-column/block.json src/blocks/grid-row/block.json (+1)
+msgctxt "block keyword"
+msgid "wrapper"
+msgstr ""
+
+#: src/blocks/container/block.json src/blocks/group/block.json
+msgctxt "block keyword"
+msgid "container"
+msgstr ""
+
+#: src/blocks/custom-code/block.json
+msgctxt "block title"
+msgid "Custom Code"
+msgstr ""
+
+#: src/blocks/custom-code/block.json
+msgctxt "block description"
+msgid "Inject Custom HTML/CSS/JavaScript code into your page"
+msgstr ""
+
+#: src/blocks/grid-column/block.json
+msgctxt "block title"
+msgid "Grid Column"
+msgstr ""
+
+#: src/blocks/grid-column/block.json
+msgctxt "block keyword"
+msgid "column"
+msgstr ""
+
+#: src/blocks/grid-column/block.json src/blocks/grid-row/block.json
+msgctxt "block keyword"
+msgid "row"
+msgstr ""
+
+#: src/blocks/grid-column/block.json src/blocks/grid-row/block.json
+msgctxt "block keyword"
+msgid "flex"
+msgstr ""
+
+#: src/blocks/grid-column/block.json src/blocks/grid-row/block.json
+msgctxt "block keyword"
+msgid "layout"
+msgstr ""
+
+#: src/blocks/grid-column/block.json src/blocks/grid-row/block.json
+msgctxt "block keyword"
+msgid "grid"
+msgstr ""
+
+#: src/blocks/grid-row/block.json
+msgctxt "block title"
+msgid "Grid Row"
+msgstr ""
+
+#: src/blocks/group/block.json
+msgctxt "block title"
+msgid "Group"
+msgstr ""
+
+#: src/blocks/group/block.json
+msgctxt "block description"
+msgid "Flexbox Container to Group the Elements Together from Phenix Blocks."
+msgstr ""
+
+#: src/blocks/icon-element/block.json
+msgctxt "block title"
+msgid "Icon Element"
+msgstr ""
+
+#: src/blocks/language-button/block.json
+msgctxt "block title"
+msgid "Language Button"
+msgstr ""
+
+#: src/blocks/language-button/block.json
+msgctxt "block description"
+msgid "The button of a Languages dropdown: shows the current language and opens the list. The Button options, with the name or code and the flag."
+msgstr ""
+
+#: src/blocks/language-link/block.json
+msgctxt "block title"
+msgid "Language Link"
+msgstr ""
+
+#: src/blocks/language-link/block.json
+msgctxt "block description"
+msgid "A link to the page in another language, repeated for every language: the Button options, with the name or code and the flag."
+msgstr ""
+
+#: src/blocks/language-list/block.json
+msgctxt "block title"
+msgid "Language List"
+msgstr ""
+
+#: src/blocks/language-list/block.json
+msgctxt "block description"
+msgid "The list of a Languages block: a Group holding the Language Link, and any other blocks."
+msgstr ""
+
+#: src/blocks/languages/block.json
+msgctxt "block title"
+msgid "Languages"
+msgstr ""
+
+#: src/blocks/languages/block.json
+msgctxt "block description"
+msgid "A language switcher: a dropdown or a list of links to the same page in the other languages, from Polylang, WPML, TranslatePress or your own list."
+msgstr ""
+
+#: src/blocks/languages/block.json
+msgctxt "block keyword"
+msgid "language"
+msgstr ""
+
+#: src/blocks/languages/block.json src/blocks/tabs/block.json
+msgctxt "block keyword"
+msgid "switcher"
+msgstr ""
+
+#: src/blocks/languages/block.json
+msgctxt "block keyword"
+msgid "translation"
+msgstr ""
+
+#: src/blocks/languages/block.json
+msgctxt "block keyword"
+msgid "polylang"
+msgstr ""
+
+#: src/blocks/languages/block.json
+msgctxt "block keyword"
+msgid "wpml"
+msgstr ""
+
+#: src/blocks/logical-block/block.json
+msgctxt "block title"
+msgid "Logic Content"
+msgstr ""
+
+#: src/blocks/logical-block/block.json
+msgctxt "block description"
+msgid "Show and Hide Blocks with Logical Conditions"
+msgstr ""
+
+#: src/blocks/logo/block.json
+msgctxt "block title"
+msgid "Phenix Logo"
+msgstr ""
+
+#: src/blocks/logo/block.json
+msgctxt "block description"
+msgid "Main Logo Block for Phenix Header."
+msgstr ""
+
+#: src/blocks/map-location/block.json
+msgctxt "block title"
+msgid "Map Location"
+msgstr ""
+
+#: src/blocks/map-location/block.json
+msgctxt "block description"
+msgid "A location of a Google Maps block: a Group that shows its address on the map when clicked. The address can come from a custom field."
+msgstr ""
+
+#: src/blocks/map-view/block.json
+msgctxt "block title"
+msgid "Map View"
+msgstr ""
+
+#: src/blocks/map-view/block.json
+msgctxt "block description"
+msgid "The map of a Google Maps block: address or coordinates, zoom, map or satellite, and ratio."
+msgstr ""
+
+#: src/blocks/map/block.json
+msgctxt "block title"
+msgid "Google Maps"
+msgstr ""
+
+#: src/blocks/map/block.json
+msgctxt "block description"
+msgid "A Google map, with optional locations beside it that move the map when clicked. No API key needed."
+msgstr ""
+
+#: src/blocks/map/block.json
+msgctxt "block keyword"
+msgid "map"
+msgstr ""
+
+#: src/blocks/map/block.json
+msgctxt "block keyword"
+msgid "google"
+msgstr ""
+
+#: src/blocks/map/block.json
+msgctxt "block keyword"
+msgid "location"
+msgstr ""
+
+#: src/blocks/map/block.json
+msgctxt "block keyword"
+msgid "address"
+msgstr ""
+
+#: src/blocks/map/block.json
+msgctxt "block keyword"
+msgid "branches"
+msgstr ""
+
+#: src/blocks/media-element/block.json
+msgctxt "block title"
+msgid "Multimedia"
+msgstr ""
+
+#: src/blocks/menu-item/block.json
+msgctxt "block title"
+msgid "Menu Item"
+msgstr ""
+
+#: src/blocks/menu-item/block.json
+msgctxt "block description"
+msgid "A link in a Dynamic Menu set to Custom Items. Menu Items inside it make a dropdown."
+msgstr ""
+
+#: src/blocks/navigation/block.json
+msgctxt "block title"
+msgid "Dynamic Menu"
+msgstr ""
+
+#: src/blocks/page-head/block.json
+msgctxt "block title"
+msgid "Page Head"
+msgstr ""
+
+#: src/blocks/page-head/block.json
+msgctxt "block description"
+msgid "Page Title and Breadcrumb."
+msgstr ""
+
+#: src/blocks/popup/block.json
+msgctxt "block title"
+msgid "Popup/Modal"
+msgstr ""
+
+#: src/blocks/progress/block.json
+msgctxt "block title"
+msgid "Progress"
+msgstr ""
+
+#: src/blocks/progress/block.json
+msgctxt "block description"
+msgid "A progress bar, circle or radial meter that fills when it scrolls into view. Runs on the Phenix progress script."
+msgstr ""
+
+#: src/blocks/progress/block.json
+msgctxt "block keyword"
+msgid "progress"
+msgstr ""
+
+#: src/blocks/progress/block.json
+msgctxt "block keyword"
+msgid "bar"
+msgstr ""
+
+#: src/blocks/progress/block.json
+msgctxt "block keyword"
+msgid "skill"
+msgstr ""
+
+#: src/blocks/progress/block.json
+msgctxt "block keyword"
+msgid "meter"
+msgstr ""
+
+#: src/blocks/progress/block.json
+msgctxt "block keyword"
+msgid "circle"
+msgstr ""
+
+#: src/blocks/query/block.json
+msgctxt "block title"
+msgid "Posts Query"
+msgstr ""
+
+#: src/blocks/query/block.json
+msgctxt "block description"
+msgid "Lists posts with a Grid Row and a Card inside it, repeated for each post, or a theme card template."
+msgstr ""
+
+#: src/blocks/query/index.php
+msgid "Filter"
+msgstr ""
+
+#: src/blocks/tab-button/block.json
+msgctxt "block title"
+msgid "Tab Button"
+msgstr ""
+
+#: src/blocks/tab-button/block.json
+msgctxt "block description"
+msgid "A button of a Tabs block: the Button options, with hover and active colors. It opens its panel."
+msgstr ""
+
+#: src/blocks/tab-panel/block.json
+msgctxt "block title"
+msgid "Tab Panel"
+msgstr ""
+
+#: src/blocks/tab-panel/block.json
+msgctxt "block description"
+msgid "One panel of a Tabs block: a Group with the full options, opened by its button."
+msgstr ""
+
+#: src/blocks/tabs-navigation/block.json
+msgctxt "block title"
+msgid "Tabs Navigation"
+msgstr ""
+
+#: src/blocks/tabs-navigation/block.json
+msgctxt "block description"
+msgid "The wrapper of the tab buttons: a Group with the full layout and styling options, and a column size in a side layout."
+msgstr ""
+
+#: src/blocks/tabs-panels/block.json
+msgctxt "block title"
+msgid "Tabs Panels"
+msgstr ""
+
+#: src/blocks/tabs-panels/block.json
+msgctxt "block description"
+msgid "The wrapper of the tab panels, with a column size to line up with the navigation in a side layout."
+msgstr ""
+
+#: src/blocks/tabs/block.json
+msgctxt "block title"
+msgid "Tabs"
+msgstr ""
+
+#: src/blocks/tabs/block.json
+msgctxt "block description"
+msgid "Panels shown one at a time from a row of buttons. Each part (navigation, buttons, panels) has its own options. Runs on the Phenix tabs script."
+msgstr ""
+
+#: src/blocks/tabs/block.json
+msgctxt "block keyword"
+msgid "tabs"
+msgstr ""
+
+#: src/blocks/tabs/block.json
+msgctxt "block keyword"
+msgid "panels"
+msgstr ""
+
+#: src/blocks/tabs/block.json
+msgctxt "block keyword"
+msgid "vertical tabs"
+msgstr ""
+
+#: src/blocks/taxonomies/block.json
+msgctxt "block title"
+msgid "Taxonomies"
+msgstr ""
+
+#: src/blocks/taxonomies/block.json
+msgctxt "block description"
+msgid "Lists the terms of a taxonomy with a Grid Row and a Card inside it, repeated for each term, or a theme card template."
+msgstr ""
+
+#: src/blocks/text-list-item/block.json
+msgctxt "block title"
+msgid "List Item"
+msgstr ""
+
+#: src/blocks/text-list-item/block.json
+msgctxt "block description"
+msgid "Text <li> element for Lists."
+msgstr ""
+
+#: src/blocks/text-list-item/block.json src/blocks/text/block.json
+msgctxt "block keyword"
+msgid "inline"
+msgstr ""
+
+#: src/blocks/text-list-item/block.json
+msgctxt "block keyword"
+msgid "li"
+msgstr ""
+
+#: src/blocks/text/block.json
+msgctxt "block title"
+msgid "Text Element"
+msgstr ""
+
+#: src/blocks/text/block.json
+msgctxt "block description"
+msgid "Text elements for Headlines/Titles and Paragraphs or Lists."
+msgstr ""
+
+#: src/blocks/text/block.json
+msgctxt "block keyword"
+msgid "headline"
+msgstr ""
+
+#: src/blocks/text/block.json
+msgctxt "block keyword"
+msgid "paragraph"
+msgstr ""
+
+#: src/blocks/text/block.json
+msgctxt "block keyword"
+msgid "title"
+msgstr ""
+
+#: src/blocks/text/block.json
+msgctxt "block keyword"
+msgid "text"
+msgstr ""
+
+#: src/blocks/theme-part/block.json
+msgctxt "block title"
+msgid "Theme Part"
+msgstr ""
+
+#: src/blocks/theme-part/block.json
+msgctxt "block description"
+msgid "Pull a Dynamic Template Part From Current Theme."
+msgstr ""
+
+#: src/blocks/timer-label/block.json
+msgctxt "block title"
+msgid "Timer Label"
+msgstr ""
+
+#: src/blocks/timer-label/block.json
+msgctxt "block description"
+msgid "The label of a Timer Unit (Days, Hours, …): a Text with the full text options."
+msgstr ""
+
+#: src/blocks/timer-number/block.json
+msgctxt "block title"
+msgid "Timer Number"
+msgstr ""
+
+#: src/blocks/timer-number/block.json
+msgctxt "block description"
+msgid "The number of a Timer Unit, filled every second by the timer: a Text with the full text options."
+msgstr ""
+
+#: src/blocks/timer-unit/block.json
+msgctxt "block title"
+msgid "Timer Unit"
+msgstr ""
+
+#: src/blocks/timer-unit/block.json
+msgctxt "block description"
+msgid "One unit of a Countdown Timer (days, hours, minutes or seconds): a Group holding its number and its label."
+msgstr ""
+
+#: src/blocks/timer/block.json
+msgctxt "block title"
+msgid "Countdown Timer"
+msgstr ""
+
+#: src/blocks/timer/block.json
+msgctxt "block description"
+msgid "Counts down to a date and time, or up as a stopwatch: Timer Units, each with a number and a label, all with the Group and Text options."
+msgstr ""
+
+#: src/blocks/timer/block.json
+msgctxt "block keyword"
+msgid "countdown"
+msgstr ""
+
+#: src/blocks/timer/block.json
+msgctxt "block keyword"
+msgid "timer"
+msgstr ""
+
+#: src/blocks/timer/block.json
+msgctxt "block keyword"
+msgid "stopwatch"
+msgstr ""
+
+#: src/blocks/timer/block.json
+msgctxt "block keyword"
+msgid "clock"
+msgstr ""
+
+#: src/blocks/timer/block.json
+msgctxt "block keyword"
+msgid "offer"
+msgstr ""
+
+#: src/blocks/user-template/block.json
+msgctxt "block title"
+msgid "User Template"
+msgstr ""
+
+#: src/blocks/user-template/block.json
+msgctxt "block description"
+msgid "The card of Users Query blocks saved before the Card block. Change it to a Card from the block toolbar."
+msgstr ""
+
+#: src/blocks/users-query/block.json
+msgctxt "block title"
+msgid "Users Query"
+msgstr ""
+
+#: src/blocks/users-query/block.json
+msgctxt "block description"
+msgid "Lists site users with a Grid Row and a Card inside it, repeated for each user, or a theme card template."
+msgstr ""
+
+#: admin/data-collection.js
+msgid "No taxonomies"
+msgstr ""
+
+#: admin/data-collection.js
+msgid "Hierarchical"
+msgstr ""
+
+#: admin/data-collection.js
+msgid "No post types"
+msgstr ""
+
+#: admin/data-collection.js
+msgid "fields"
+msgstr ""
+
+#: admin/data-collection.js
+msgid "No location"
+msgstr ""
+
+#: admin/data-collection.js
+msgid "Quick Edit"
+msgstr ""
+
+#: admin/data-collection.js
+msgid "Advanced"
+msgstr ""
+
+#: admin/data-collection.js admin/field-builder.js
+msgid "Delete"
+msgstr ""
+
+#: admin/data-collection.js
+msgid "Choose an icon"
+msgstr ""
+
+#: admin/data-collection.js
+msgid "Search icons"
+msgstr ""
+
+#: admin/data-collection.js
+msgid "Dashicons"
+msgstr ""
+
+#: admin/data-collection.js
+msgid "Nothing matches the search."
+msgstr ""
+
+#: admin/data-collection.js
+msgid "The data was not saved."
+msgstr ""
+
+#: admin/data-collection.js
+msgid "The name (key) is required."
+msgstr ""
+
+#: admin/data-collection.js admin/parts-options.js
+msgid "Saved."
+msgstr ""
+
+#: admin/data-collection.js
+msgid "Its posts, terms and saved values stay in the database."
+msgstr ""
+
+#: admin/data-collection.js
+msgid "Deleted."
+msgstr ""
+
+#: admin/data-collection.js
+msgid "Enabled."
+msgstr ""
+
+#: admin/data-collection.js
+msgid "Disabled."
+msgstr ""
+
+#: admin/data-collection.js
+msgid "The data has been reset."
+msgstr ""
+
+#: admin/data-collection.php admin/panels/theme-parts.php assets/js/blocks/map-location/index.js (+2)
+msgid "Search"
+msgstr ""
+
+#: admin/data-collection.php assets/js/blocks/accordion-trigger/index.js assets/js/blocks/button/index.js (+11)
+msgid "Previous"
+msgstr ""
+
+#: admin/data-collection.php assets/js/blocks/accordion-trigger/index.js assets/js/blocks/button/index.js (+11)
+msgid "Next"
+msgstr ""
+
+#: admin/data-collection.php admin/pds-admin.php assets/js/editor/data-manager.js
+msgid "Data Manager"
+msgstr ""
+
+#: admin/data-collection.php admin/panels/metabox.php admin/panels/post-types.php (+2)
+msgid "Post Types"
+msgstr ""
+
+#: admin/data-collection.php admin/modules/block-migration.php admin/panels/metabox.php (+5)
+msgid "Taxonomies"
+msgstr ""
+
+#: admin/data-collection.php admin/panels/metabox.php admin/panels/post-types.php (+1)
+msgid "Custom Fields"
+msgstr ""
+
+#: admin/data-collection.php assets/js/editor/data-manager.js
+msgid "Theme Parts"
+msgstr ""
+
+#: admin/data-collection.php admin/panels/locations.php assets/js/editor/data-manager.js
+msgid "Menu Locations"
+msgstr ""
+
+#: admin/field-builder.js
+msgid "Textarea"
+msgstr ""
+
+#: admin/field-builder.js admin/parts-options.js assets/js/blocks/timer-number/index.js
+msgid "Number"
+msgstr ""
+
+#: admin/field-builder.js src/blocks/pds-data-list.js
+msgid "Email"
+msgstr ""
+
+#: admin/field-builder.js src/blocks/pds-data-list.js
+msgid "URL"
+msgstr ""
+
+#: admin/field-builder.js assets/js/blocks/timer/index.js
+msgid "Time"
+msgstr ""
+
+#: admin/field-builder.js assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js (+32)
+msgid "Color"
+msgstr ""
+
+#: admin/field-builder.js
+msgid "Choice"
+msgstr ""
+
+#: admin/field-builder.js admin/parts-options.js
+msgid "Select"
+msgstr ""
+
+#: admin/field-builder.js
+msgid "Multi-Select"
+msgstr ""
+
+#: admin/field-builder.js
+msgid "Radio Buttons"
+msgstr ""
+
+#: admin/field-builder.js
+msgid "Checkboxes"
+msgstr ""
+
+#: admin/field-builder.js admin/parts-options.js
+msgid "Switch"
+msgstr ""
+
+#: admin/field-builder.js
+msgid "Media and Layout"
+msgstr ""
+
+#: admin/field-builder.js
+msgid "Media File"
+msgstr ""
+
+#: admin/field-builder.js
+msgid "Repeater"
+msgstr ""
+
+#: admin/field-builder.js
+msgid "Drag to reorder"
+msgstr ""
+
+#: admin/field-builder.js
+msgid "(no label)"
+msgstr ""
+
+#: admin/field-builder.js
+msgid "Required"
+msgstr ""
+
+#: admin/field-builder.js
+msgid "Move up"
+msgstr ""
+
+#: admin/field-builder.js
+msgid "Move down"
+msgstr ""
+
+#: admin/field-builder.js
+msgid "Duplicate"
+msgstr ""
+
+#: admin/field-builder.js admin/parts-options.js
+msgid "Key"
+msgstr ""
+
+#: admin/field-builder.js
+msgid "Width"
+msgstr ""
+
+#: admin/field-builder.js
+msgid "Auto"
+msgstr ""
+
+#: admin/field-builder.js src/blocks/pds-data-list.js
+msgid "Full"
+msgstr ""
+
+#: admin/field-builder.js
+msgid "Half"
+msgstr ""
+
+#: admin/field-builder.js
+msgid "One third"
+msgstr ""
+
+#: admin/field-builder.js
+msgid "Help Text"
+msgstr ""
+
+#: admin/field-builder.js
+msgid "Placeholder"
+msgstr ""
+
+#: admin/field-builder.js
+msgid "Default Value"
+msgstr ""
+
+#: admin/field-builder.js
+msgid "An option value"
+msgstr ""
+
+#: admin/field-builder.js admin/parts-options.js
+msgid "On by default"
+msgstr ""
+
+#: admin/field-builder.js
+msgid "Sub-Fields"
+msgstr ""
+
+#: admin/field-builder.js
+msgid "No sub-fields yet. Each row of the repeater has these fields."
+msgstr ""
+
+#: admin/field-builder.js
+msgid "Add Sub-Field"
+msgstr ""
+
+#: admin/field-builder.js admin/parts-options.js
+msgid "Options"
+msgstr ""
+
+#: admin/field-builder.js
+msgid "A list I write"
+msgstr ""
+
+#: admin/field-builder.js
+msgid "Published posts of these post types"
+msgstr ""
+
+#: admin/field-builder.js src/blocks/pds-helpers.js
+msgid "Value"
+msgstr ""
+
+#: admin/field-builder.js
+msgid "Remove option"
+msgstr ""
+
+#: admin/field-builder.js admin/parts-options.js
+msgid "Add Option"
+msgstr ""
+
+#: admin/field-builder.js
+msgid "The value is saved; the label is what editors see. An empty label uses the value."
+msgstr ""
+
+#: admin/field-builder.js
+msgid "Two fields in the same list have the same key."
+msgstr ""
+
+#: admin/field-builder.js
+msgid "Each field needs a label and a key (lowercase letters, numbers, - and _)."
+msgstr ""
+
+#: admin/field-builder.js
+msgid "(copy)"
+msgstr ""
+
+#: admin/field-builder.js
+msgid "Delete the field"
+msgstr ""
+
+#: admin/field-builder.js
+msgid "Its saved values stay in the database."
+msgstr ""
+
+#: admin/modules/block-migration.php assets/js/blocks/theme-part/index.js
+msgid "Template Part"
+msgstr ""
+
+#: admin/modules/block-migration.php assets/js/blocks/query/index.js
+msgid "Posts Query"
+msgstr ""
+
+#: admin/modules/block-migration.php src/blocks/breadcrumb/index.php assets/js/blocks/breadcrumb/index.js (+1)
+msgid "Breadcrumb"
+msgstr ""
+
+#: admin/modules/block-migration.php admin/panels/post-types.php inc/pds-block-bindings.php (+7)
+msgid "Title"
+msgstr ""
+
+#: admin/modules/block-migration.php admin/panels/loading.php admin/field-builder.js (+8)
+msgid "Type"
+msgstr ""
+
+#: admin/modules/metabox-creator.php assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js (+33)
+msgid "Replace"
+msgstr ""
+
+#: admin/modules/metabox-creator.php admin/data-collection.js
+msgid "Choose"
+msgstr ""
+
+#: admin/panels/fonts-settings.php assets/js/blocks/navigation/index.js assets/js/blocks/progress/index.js (+1)
+msgid "Custom"
+msgstr ""
+
+#: admin/panels/import-export.php assets/js/blocks/navigation/index.js
+msgid "Post Type"
+msgstr ""
+
+#: admin/panels/loading.php inc/pds-theme-json.php admin/field-builder.js (+14)
+msgid "Text"
+msgstr ""
+
+#: admin/panels/loading.php assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js (+31)
+msgid "Size"
+msgstr ""
+
+#: admin/panels/loading.php inc/pds-theme-json.php assets/js/blocks/accordion-content/index.js (+32)
+msgid "Background"
+msgstr ""
+
+#: admin/panels/loading.php assets/js/blocks/custom-code/index.js
+msgid "Custom HTML"
+msgstr ""
+
+#: admin/panels/metabox.php assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js (+13)
+msgid "Group"
+msgstr ""
+
+#: admin/panels/metabox.php admin/data-collection.js
+msgid "Group Title"
+msgstr ""
+
+#: admin/panels/metabox.php admin/panels/post-types.php admin/panels/taxonomies.php (+1)
+msgid "Enabled"
+msgstr ""
+
+#: admin/panels/metabox.php admin/panels/post-types.php assets/js/blocks/navigation/index.js
+msgid "Posts"
+msgstr ""
+
+#: admin/panels/metabox.php admin/panels/taxonomies.php inc/pds-block-bindings.php (+7)
+msgid "Terms"
+msgstr ""
+
+#: admin/panels/metabox.php admin/panels/post-types.php admin/panels/taxonomies.php (+6)
+msgid "Cancel"
+msgstr ""
+
+#: admin/panels/metabox.php admin/panels/post-types.php admin/panels/taxonomies.php (+2)
+msgid "Save"
+msgstr ""
+
+#: admin/panels/post-types.php admin/panels/taxonomies.php admin/data-collection.js (+10)
+msgid "Label"
+msgstr ""
+
+#: admin/panels/post-types.php admin/panels/taxonomies.php admin/data-collection.js
+msgid "Singular Label"
+msgstr ""
+
+#: admin/panels/post-types.php admin/data-collection.js
+msgid "Menu Icon"
+msgstr ""
+
+#: admin/panels/post-types.php admin/parts-options.js assets/js/blocks/accordion-content/index.js (+38)
+msgid "Default"
+msgstr ""
+
+#: admin/panels/post-types.php admin/panels/taxonomies.php assets/js/blocks/accordion-content/index.js (+34)
+msgid "None"
+msgstr ""
+
+#: admin/panels/post-types.php assets/js/blocks/accordion-content/index.js
+msgid "Content"
+msgstr ""
+
+#: admin/panels/post-types.php assets/js/blocks/button/index.js assets/js/blocks/card/index.js (+4)
+msgid "Featured Image"
+msgstr ""
+
+#: admin/panels/post-types.php inc/pds-block-bindings.php assets/js/blocks/button/index.js (+5)
+msgid "Excerpt"
+msgstr ""
+
+#: admin/panels/post-types.php inc/pds-block-bindings.php assets/js/blocks/button/index.js (+6)
+msgid "Author"
+msgstr ""
+
+#: admin/panels/post-types.php admin/panels/taxonomies.php assets/js/blocks/logical-block/index.js
+msgid "Visibility"
+msgstr ""
+
+#: admin/panels/post-types.php admin/panels/taxonomies.php inc/pds-block-bindings.php (+6)
+msgid "Description"
+msgstr ""
+
+#: admin/panels/theme-parts.php assets/js/blocks/theme-part/index.js
+msgid "Theme Part Options"
+msgstr ""
+
+#: admin/parts-options.js
+msgid "from the theme"
+msgstr ""
+
+#: admin/parts-options.js
+msgid "added here"
+msgstr ""
+
+#: admin/parts-options.js
+msgid "No options"
+msgstr ""
+
+#: admin/parts-options.js
+msgid "No parts match."
+msgstr ""
+
+#: admin/parts-options.js
+msgid "Remove"
+msgstr ""
+
+#: admin/parts-options.js
+msgid "Choices"
+msgstr ""
+
+#: admin/parts-options.js
+msgid "One per line: value, or value : label."
+msgstr ""
+
+#: admin/parts-options.js
+msgid "From the Theme"
+msgstr ""
+
+#: admin/parts-options.js
+msgid "Option"
+msgstr ""
+
+#: admin/parts-options.js
+msgid "Edit these in the part's JSON file in the theme."
+msgstr ""
+
+#: admin/parts-options.js
+msgid "The theme declares no options for this part."
+msgstr ""
+
+#: admin/parts-options.js
+msgid "Added Here"
+msgstr ""
+
+#: admin/parts-options.js
+msgid "No options added yet. The part reads them from its $args['part_options']."
+msgstr ""
+
+#: admin/parts-options.js
+msgid "Each option needs a key (lowercase letters, numbers, - and _)."
+msgstr ""
+
+#: admin/parts-options.js
+msgid "The theme already has an option with this key."
+msgstr ""
+
+#: admin/parts-options.js
+msgid "Two options have the same key."
+msgstr ""
+
+#: admin/parts-options.js
+msgid "Not saved."
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+30)
+msgid "Mobile Screens"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+30)
+msgid "Mobile Medium"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+30)
+msgid "Tablet Screens"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+30)
+msgid "Desktop Screens"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+30)
+msgid "xLarge Screens"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion/index.js (+14)
+msgid "Visible to"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion/index.js (+14)
+msgid "Everyone"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion/index.js (+14)
+msgid "Logged-in users"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion/index.js (+14)
+msgid "Visitors (logged out)"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+30)
+msgid "Mobile"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+30)
+msgid "Base"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+30)
+msgid "Mobile (base, every screen)"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+30)
+msgid "Tablet"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+30)
+msgid "Tablet (md and up)"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+30)
+msgid "Desktop"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+30)
+msgid "Desktop (lg and up)"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+31)
+msgid "XL"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+30)
+msgid "XL screens (xl and up)"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+30)
+msgid "Follows the screen tabs"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+30)
+msgid "Screen size"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+30)
+#, php-format
+msgid "Editing: %s"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+30)
+msgid "Width Sizes"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+30)
+msgid "Min Width"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+30)
+msgid "Max Width"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+30)
+msgid "Height Sizes"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+30)
+msgid "Min Height"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+30)
+msgid "Max Height"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+31)
+msgid "Main Colors"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+31)
+msgid "Components Colors"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+31)
+msgid "Custom Colors"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+31)
+msgid "Status Colors"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+31)
+msgid "Brand Colors"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+32)
+msgid "Select File"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+31)
+msgid "Gradient"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+33)
+msgid "Image"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+32)
+msgid "Video"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+31)
+msgid "3D Viewer"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+31)
+msgid "Video File"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+31)
+msgid "Image File"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+31)
+msgid "Cover File"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+31)
+msgid "Dark Alpha"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+31)
+msgid "Light Alpha"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+31)
+msgid "Offwhite Colors"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+31)
+msgid "Phenix Gradients"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+31)
+msgid "Custom Gradients"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+31)
+msgid "45 Degree"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+31)
+msgid "-45 Degree"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+31)
+msgid "90 Degree"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+31)
+msgid "-90 Degree"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+31)
+msgid "120 Degree"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+31)
+msgid "-120 Degree"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+31)
+msgid "180 Degree"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+31)
+msgid "-180 Degree"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+31)
+msgid "Text Color"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+30)
+msgid "Overlay"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+30)
+msgid "Overlay Opacity"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+30)
+msgid "Overlay Background"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+31)
+msgid "Position"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+30)
+msgid "Repeat"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+30)
+msgid "Animation"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+30)
+msgid "Parallax BG"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+30)
+msgid "add.."
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+30)
+msgid "Style Properties"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+30)
+msgid "Radius Size"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+30)
+msgid "Radius Direction"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+30)
+msgid "Responsive Display"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+30)
+msgid "Marquee Direction"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+30)
+msgid "Marquee Left"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+30)
+msgid "Marquee Right"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+30)
+msgid "Speed"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion/index.js (+17)
+msgid "Start"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion/index.js (+16)
+msgid "Center"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion/index.js (+17)
+msgid "End"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion/index.js (+16)
+msgid "Space between"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion/index.js (+16)
+msgid "Space around"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion/index.js (+17)
+msgid "Top"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion/index.js (+16)
+msgid "Middle"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion/index.js (+17)
+msgid "Bottom"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion/index.js (+17)
+msgid "Horizontal"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion/index.js (+17)
+msgid "Vertical"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion/index.js (+16)
+msgid "Flexbox Alignment"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion/index.js (+16)
+msgid "Self Align"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+31)
+msgid "Gap-Y Space"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion/index.js (+16)
+msgid "Gap-X Space"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion/index.js (+16)
+msgid "Flow options"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion/index.js (+16)
+msgid "Reverse"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion/index.js (+16)
+msgid "Stacked"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+31)
+msgid "Nowrap"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion/index.js (+16)
+msgid "Equal columns"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion/index.js (+16)
+msgid "Masonry"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion/index.js (+16)
+msgid "Gap Y fix"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+31)
+msgid "Font Size"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+31)
+msgid "Font Family"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+31)
+msgid "Font Weight"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+31)
+msgid "Line Height"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+31)
+msgid "Text Shadow"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+31)
+msgid "Text Alignment"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+31)
+msgid "Text Style"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+31)
+msgid "Capitalize"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+31)
+msgid "Uppercase"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+31)
+msgid "Underline"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+31)
+msgid "Strikethrough"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+31)
+msgid "LTR"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+31)
+msgid "RTL"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+31)
+msgid "Clip Text"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+31)
+msgid "Animated Number"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+30)
+msgid "Entrances Animation"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+30)
+msgid "Exit Animation"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+30)
+msgid "Stagger"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+30)
+msgid "Delay"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+30)
+msgid "Offset"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+30)
+msgid "Inset"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+30)
+msgid "Revers Flow"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+30)
+msgid "Scroll Driven"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+30)
+msgid "Driven Progress"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+30)
+msgid "Use as Group"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+30)
+msgid "Has Exit"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+30)
+msgid "Bound Start/End"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+30)
+msgid "Bound Top/Bottom"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+30)
+msgid "Position Type"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+30)
+msgid "Index Order"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+30)
+msgid "Preset Position"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+30)
+msgid "Hover Effects"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+30)
+msgid "Always Animated"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+30)
+msgid "Box Shadow"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+30)
+msgid "Other Effects"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+31)
+msgid "Style"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+30)
+msgid "Optional panels"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+30)
+msgid "Show or hide panels"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+30)
+msgid "Panels"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+30)
+msgid "Show panels"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+30)
+msgid "Sizes"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+31)
+msgid "Typography"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+31)
+msgid "Colors & Background"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+31)
+msgid "Padding"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+31)
+msgid "Margin"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+31)
+msgid "Border"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+31)
+msgid "Effects"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+31)
+msgid "Animations"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+31)
+msgid "Styling"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+6)
+msgid "Copy Style to All"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion/index.js (+13)
+msgid "Days"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion/index.js (+13)
+msgid "Hours"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion/index.js (+13)
+msgid "Minutes"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion/index.js (+13)
+msgid "Seconds"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion/index.js (+12)
+msgid "Add Tab"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion/index.js (+12)
+#, php-format
+msgid "Tab %d"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion/index.js (+12)
+msgid "Panel title"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion/index.js (+12)
+msgid "Panel content goes here. Replace this text with your own, or add any blocks."
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion/index.js (+12)
+msgid "Show All Panels"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion/index.js (+12)
+msgid "Convert to Tabs Blocks"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion/index.js (+12)
+msgid "Tabs"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion/index.js (+12)
+msgid "These tabs are built from Groups. Convert them to the Tabs blocks (toolbar) for the navigation, button and panel options."
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion/index.js (+12)
+msgid "Shown First"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion/index.js (+12)
+msgid "Hash URL"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion/index.js (+12)
+msgid "Convert to Accordion Blocks"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion/index.js (+12)
+msgid "Accordion"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion/index.js (+12)
+msgid "This accordion is built from Groups. Convert it to the Accordion blocks (toolbar) for the item, trigger and content options."
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion/index.js (+12)
+msgid "Convert to Countdown Timer Blocks"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion/index.js (+12)
+msgid "Countdown Timer"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion/index.js (+12)
+msgid "This timer is built from Groups. Convert it to the Countdown Timer blocks (toolbar) for the unit, number and label options. It keeps counting until then."
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+22)
+msgid "Quick Settings"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+22)
+msgid "URL Options"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+23)
+msgid "URL or Page Name"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+23)
+msgid "Open in New Tab"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+22)
+msgid "Disable URL Link"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+22)
+msgid "Convert to Link"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion/index.js (+12)
+msgid "Group Options"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+18)
+msgid "HTML Tag"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion/index.js (+15)
+msgid "div"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+24)
+msgid "HTML ID"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion/index.js (+15)
+msgid "Flexbox Layout"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+24)
+msgid "Link"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion-trigger/index.js (+30)
+msgid "Styling · Per Screen"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion/index.js (+16)
+msgid "Layout"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion/index.js (+13)
+msgid "Column Size"
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js assets/js/blocks/accordion-item/index.js assets/js/blocks/accordion/index.js
+msgid "The answer goes here. Replace this text with your own, or add any blocks."
+msgstr ""
+
+#: assets/js/blocks/accordion-content/index.js
+msgid "Content Options"
+msgstr ""
+
+#: assets/js/blocks/accordion-item/index.js
+msgid "Accordion Item"
+msgstr ""
+
+#: assets/js/blocks/accordion-item/index.js
+msgid "Open on Load"
+msgstr ""
+
+#: assets/js/blocks/accordion-item/index.js
+msgid "Question"
+msgstr ""
+
+#: assets/js/blocks/accordion-item/index.js
+msgid "Item Options"
+msgstr ""
+
+#: assets/js/blocks/accordion-item/index.js
+msgid "Item"
+msgstr ""
+
+#: assets/js/blocks/accordion-trigger/index.js assets/js/blocks/button/index.js assets/js/blocks/icon-element/index.js (+10)
+msgid "Brands"
+msgstr ""
+
+#: assets/js/blocks/accordion-trigger/index.js assets/js/blocks/button/index.js assets/js/blocks/icon-element/index.js (+10)
+msgid "Regular"
+msgstr ""
+
+#: assets/js/blocks/accordion-trigger/index.js assets/js/blocks/button/index.js assets/js/blocks/icon-element/index.js (+11)
+msgid "Solid"
+msgstr ""
+
+#: assets/js/blocks/accordion-trigger/index.js assets/js/blocks/button/index.js assets/js/blocks/icon-element/index.js (+10)
+msgid "Regular Straight"
+msgstr ""
+
+#: assets/js/blocks/accordion-trigger/index.js assets/js/blocks/button/index.js assets/js/blocks/icon-element/index.js (+10)
+msgid "Bold Straight"
+msgstr ""
+
+#: assets/js/blocks/accordion-trigger/index.js assets/js/blocks/button/index.js assets/js/blocks/icon-element/index.js (+10)
+msgid "Solid Straight"
+msgstr ""
+
+#: assets/js/blocks/accordion-trigger/index.js assets/js/blocks/button/index.js assets/js/blocks/icon-element/index.js (+10)
+msgid "Regular Rounded"
+msgstr ""
+
+#: assets/js/blocks/accordion-trigger/index.js assets/js/blocks/button/index.js assets/js/blocks/icon-element/index.js (+10)
+msgid "Bold Rounded"
+msgstr ""
+
+#: assets/js/blocks/accordion-trigger/index.js assets/js/blocks/button/index.js assets/js/blocks/icon-element/index.js (+10)
+msgid "Solid Rounded"
+msgstr ""
+
+#: assets/js/blocks/accordion-trigger/index.js assets/js/blocks/button/index.js assets/js/blocks/icon-element/index.js (+10)
+msgid "Search in icons"
+msgstr ""
+
+#: assets/js/blocks/accordion-trigger/index.js assets/js/blocks/button/index.js assets/js/blocks/icon-element/index.js (+10)
+msgid "No icons found."
+msgstr ""
+
+#: assets/js/blocks/accordion-trigger/index.js assets/js/blocks/text/index.js assets/js/blocks/timer-label/index.js (+1)
+msgid "Text Options"
+msgstr ""
+
+#: assets/js/blocks/accordion-trigger/index.js assets/js/blocks/text/index.js assets/js/blocks/timer-label/index.js (+1)
+msgid "Text Type"
+msgstr ""
+
+#: assets/js/blocks/accordion-trigger/index.js assets/js/blocks/text/index.js assets/js/blocks/timer-label/index.js (+2)
+msgid "Paragraph"
+msgstr ""
+
+#: assets/js/blocks/accordion-trigger/index.js assets/js/blocks/text/index.js assets/js/blocks/timer-label/index.js (+1)
+msgid "H2"
+msgstr ""
+
+#: assets/js/blocks/accordion-trigger/index.js assets/js/blocks/button/index.js assets/js/blocks/card/index.js (+11)
+msgid "Icon"
+msgstr ""
+
+#: assets/js/blocks/accordion-trigger/index.js assets/js/blocks/button/index.js assets/js/blocks/icon-element/index.js (+8)
+msgid "Large icon"
+msgstr ""
+
+#: assets/js/blocks/accordion-trigger/index.js assets/js/blocks/text-list-item/index.js assets/js/blocks/text/index.js (+2)
+msgid "Enter Content"
+msgstr ""
+
+#: assets/js/blocks/accordion-trigger/index.js
+msgid "Trigger Options"
+msgstr ""
+
+#: assets/js/blocks/accordion-trigger/index.js assets/js/blocks/button/index.js assets/js/blocks/language-button/index.js (+2)
+msgid "Trigger"
+msgstr ""
+
+#: assets/js/blocks/accordion/index.js
+msgid "Add Item"
+msgstr ""
+
+#: assets/js/blocks/accordion/index.js
+msgid "New question"
+msgstr ""
+
+#: assets/js/blocks/accordion/index.js
+msgid "Grid (items in columns)"
+msgstr ""
+
+#: assets/js/blocks/accordion/index.js assets/js/blocks/navigation/index.js
+msgid "Open on Hover"
+msgstr ""
+
+#: assets/js/blocks/accordion/index.js
+msgid "First question"
+msgstr ""
+
+#: assets/js/blocks/accordion/index.js
+msgid "Second question"
+msgstr ""
+
+#: assets/js/blocks/breadcrumb/index.js
+msgid "Breadcrumb Options"
+msgstr ""
+
+#: assets/js/blocks/breadcrumb/index.js
+msgid "Separator"
+msgstr ""
+
+#: assets/js/blocks/breadcrumb/index.js
+msgid "Theme default"
+msgstr ""
+
+#: assets/js/blocks/breadcrumb/index.js
+msgid "Or Custom"
+msgstr ""
+
+#: assets/js/blocks/breadcrumb/index.js
+msgid "Home Icon (classes)"
+msgstr ""
+
+#: assets/js/blocks/breadcrumb/index.js
+msgid "Hide Home"
+msgstr ""
+
+#: assets/js/blocks/breadcrumb/index.js
+msgid "Hide Current Page"
+msgstr ""
+
+#: assets/js/blocks/breadcrumb/index.js
+msgid "No Home Icon"
+msgstr ""
+
+#: assets/js/blocks/button/index.js assets/js/blocks/language-button/index.js assets/js/blocks/language-link/index.js (+2)
+msgid "Hover & Active"
+msgstr ""
+
+#: assets/js/blocks/button/index.js assets/js/blocks/language-button/index.js assets/js/blocks/language-link/index.js (+3)
+msgid "Hover"
+msgstr ""
+
+#: assets/js/blocks/button/index.js assets/js/blocks/language-button/index.js assets/js/blocks/language-link/index.js (+2)
+msgid "Active"
+msgstr ""
+
+#: assets/js/blocks/button/index.js assets/js/blocks/language-button/index.js assets/js/blocks/language-link/index.js (+2)
+msgid "Used on hover, and on the current tab or menu item unless Active is set."
+msgstr ""
+
+#: assets/js/blocks/button/index.js assets/js/blocks/language-button/index.js assets/js/blocks/language-link/index.js (+2)
+msgid "Used only on the current tab or item (the active class); empty colors use Hover."
+msgstr ""
+
+#: assets/js/blocks/button/index.js assets/js/blocks/card/index.js assets/js/blocks/icon-element/index.js (+4)
+msgid "Avatar URL"
+msgstr ""
+
+#: assets/js/blocks/button/index.js assets/js/blocks/card/index.js assets/js/blocks/icon-element/index.js (+4)
+msgid "Posts Page URL"
+msgstr ""
+
+#: assets/js/blocks/button/index.js assets/js/blocks/card/index.js assets/js/blocks/icon-element/index.js (+4)
+msgid "Website"
+msgstr ""
+
+#: assets/js/blocks/button/index.js assets/js/blocks/card/index.js assets/js/blocks/icon-element/index.js (+3)
+msgid "Dynamic Values"
+msgstr ""
+
+#: assets/js/blocks/button/index.js assets/js/blocks/card/index.js assets/js/blocks/icon-element/index.js (+3)
+msgid "Author Link"
+msgstr ""
+
+#: assets/js/blocks/button/index.js assets/js/blocks/card/index.js assets/js/blocks/icon-element/index.js (+3)
+msgid "Share Link"
+msgstr ""
+
+#: assets/js/blocks/button/index.js assets/js/blocks/card/index.js assets/js/blocks/icon-element/index.js (+3)
+msgid "Alt text"
+msgstr ""
+
+#: assets/js/blocks/button/index.js assets/js/blocks/card/index.js assets/js/blocks/icon-element/index.js (+4)
+msgid "Address"
+msgstr ""
+
+#: assets/js/blocks/button/index.js assets/js/blocks/card/index.js assets/js/blocks/icon-element/index.js (+3)
+msgid "Choose a field"
+msgstr ""
+
+#: assets/js/blocks/button/index.js assets/js/blocks/card/index.js assets/js/blocks/icon-element/index.js (+3)
+msgid "Other key…"
+msgstr ""
+
+#: assets/js/blocks/button/index.js assets/js/blocks/card/index.js assets/js/blocks/icon-element/index.js (+3)
+msgid "Dynamic Value Options"
+msgstr ""
+
+#: assets/js/blocks/button/index.js assets/js/blocks/card/index.js assets/js/blocks/icon-element/index.js (+3)
+msgid "Meta field"
+msgstr ""
+
+#: assets/js/blocks/button/index.js assets/js/blocks/card/index.js assets/js/blocks/icon-element/index.js (+3)
+msgid "Network"
+msgstr ""
+
+#: assets/js/blocks/button/index.js assets/js/blocks/card/index.js assets/js/blocks/icon-element/index.js (+4)
+msgid "Taxonomy"
+msgstr ""
+
+#: assets/js/blocks/button/index.js assets/js/blocks/card/index.js assets/js/blocks/icon-element/index.js (+3)
+msgid "Categories"
+msgstr ""
+
+#: assets/js/blocks/button/index.js assets/js/blocks/card/index.js assets/js/blocks/icon-element/index.js (+3)
+msgid "Meta key"
+msgstr ""
+
+#: assets/js/blocks/button/index.js assets/js/blocks/language-button/index.js assets/js/blocks/language-link/index.js (+1)
+msgid "Button Options"
+msgstr ""
+
+#: assets/js/blocks/button/index.js assets/js/blocks/language-button/index.js assets/js/blocks/language-link/index.js (+2)
+msgid "Button"
+msgstr ""
+
+#: assets/js/blocks/button/index.js assets/js/blocks/language-button/index.js assets/js/blocks/language-link/index.js (+1)
+msgid "Button Label"
+msgstr ""
+
+#: assets/js/blocks/button/index.js assets/js/blocks/language-button/index.js assets/js/blocks/language-link/index.js (+1)
+msgid "Outline"
+msgstr ""
+
+#: assets/js/blocks/button/index.js assets/js/blocks/language-button/index.js assets/js/blocks/language-link/index.js (+1)
+msgid "Hover Style"
+msgstr ""
+
+#: assets/js/blocks/button/index.js assets/js/blocks/language-button/index.js assets/js/blocks/language-link/index.js (+2)
+msgid "Lightbox"
+msgstr ""
+
+#: assets/js/blocks/button/index.js assets/js/blocks/language-button/index.js assets/js/blocks/language-link/index.js (+1)
+msgid "Menu (ID)"
+msgstr ""
+
+#: assets/js/blocks/button/index.js assets/js/blocks/language-button/index.js assets/js/blocks/language-link/index.js (+1)
+msgid "Modal (ID)"
+msgstr ""
+
+#: assets/js/blocks/button/index.js assets/js/blocks/language-button/index.js assets/js/blocks/language-link/index.js (+2)
+msgid "Source Type"
+msgstr ""
+
+#: assets/js/blocks/button/index.js assets/js/blocks/language-button/index.js assets/js/blocks/language-link/index.js (+2)
+msgid "Upload Source"
+msgstr ""
+
+#: assets/js/blocks/button/index.js assets/js/blocks/language-button/index.js assets/js/blocks/language-link/index.js (+2)
+msgid "Source URL"
+msgstr ""
+
+#: assets/js/blocks/button/index.js assets/js/blocks/language-button/index.js assets/js/blocks/language-link/index.js (+1)
+msgid "Labeled"
+msgstr ""
+
+#: assets/js/blocks/button/index.js assets/js/blocks/language-button/index.js assets/js/blocks/language-link/index.js (+2)
+msgid "Responsive"
+msgstr ""
+
+#: assets/js/blocks/button/index.js assets/js/blocks/language-button/index.js assets/js/blocks/language-link/index.js (+1)
+msgid "Reverse Position"
+msgstr ""
+
+#: assets/js/blocks/button/index.js assets/js/blocks/language-button/index.js assets/js/blocks/language-link/index.js (+1)
+msgid "Button Size"
+msgstr ""
+
+#: assets/js/blocks/card/index.js
+msgid "Read More"
+msgstr ""
+
+#: assets/js/blocks/card/index.js
+msgid "View All"
+msgstr ""
+
+#: assets/js/blocks/card/index.js
+msgid "The Card Template printed nothing here: no item matches the query, or the theme has no such template part."
+msgstr ""
+
+#: assets/js/blocks/card/index.js
+msgid "No terms match this query. The card shows field names until a term matches."
+msgstr ""
+
+#: assets/js/blocks/card/index.js
+msgid "No posts match this query. The card shows field names until a post matches."
+msgstr ""
+
+#: assets/js/blocks/card/index.js assets/js/blocks/user-template/index.js
+msgid "No users match this query. The card shows field names until a user matches."
+msgstr ""
+
+#: assets/js/blocks/container/index.js
+msgid "Container Options"
+msgstr ""
+
+#: assets/js/blocks/container/index.js
+msgid "Container"
+msgstr ""
+
+#: assets/js/blocks/container/index.js
+msgid "Container Size"
+msgstr ""
+
+#: assets/js/blocks/container/index.js
+msgid "Container Wrapper"
+msgstr ""
+
+#: assets/js/blocks/custom-code/index.js
+msgid "Shortcode"
+msgstr ""
+
+#: assets/js/blocks/custom-code/index.js
+msgid "Custom Code Options"
+msgstr ""
+
+#: assets/js/blocks/custom-code/index.js
+msgid "Custom Code"
+msgstr ""
+
+#: assets/js/blocks/custom-code/index.js
+msgid "Code Type"
+msgstr ""
+
+#: assets/js/blocks/custom-code/index.js
+msgid "HTML"
+msgstr ""
+
+#: assets/js/blocks/custom-code/index.js
+msgid "CSS"
+msgstr ""
+
+#: assets/js/blocks/custom-code/index.js
+msgid "JS"
+msgstr ""
+
+#: assets/js/blocks/custom-code/index.js
+msgid "Print In"
+msgstr ""
+
+#: assets/js/blocks/custom-code/index.js
+msgid "Here (where the block is)"
+msgstr ""
+
+#: assets/js/blocks/custom-code/index.js
+msgid "Here"
+msgstr ""
+
+#: assets/js/blocks/custom-code/index.js assets/js/blocks/page-head/index.js
+msgid "Page Head"
+msgstr ""
+
+#: assets/js/blocks/custom-code/index.js
+msgid "Body Open"
+msgstr ""
+
+#: assets/js/blocks/custom-code/index.js
+msgid "Page Footer"
+msgstr ""
+
+#: assets/js/blocks/custom-code/index.js
+msgid "Preview"
+msgstr ""
+
+#: assets/js/blocks/custom-code/index.js
+msgid "Developer Mode"
+msgstr ""
+
+#: assets/js/blocks/custom-code/index.js
+msgid "The core Shortcode block does the same."
+msgstr ""
+
+#: assets/js/blocks/custom-code/index.js
+msgid "The core Custom HTML block does the same. Scripts (for example a Google tag) are kept only for users who may post unfiltered HTML, such as administrators."
+msgstr ""
+
+#: assets/js/blocks/custom-code/index.js
+msgid "Switch to "
+msgstr ""
+
+#: assets/js/blocks/grid-column/index.js
+msgid "Grid Column Options"
+msgstr ""
+
+#: assets/js/blocks/grid-column/index.js
+msgid "Grid Column"
+msgstr ""
+
+#: assets/js/blocks/grid-row/index.js
+msgid "Advanced…"
+msgstr ""
+
+#: assets/js/blocks/grid-row/index.js
+msgid "Apply"
+msgstr ""
+
+#: assets/js/blocks/grid-row/index.js assets/js/blocks/media-element/index.js
+msgid "Loop"
+msgstr ""
+
+#: assets/js/blocks/grid-row/index.js assets/js/blocks/navigation/index.js
+msgid "Fading"
+msgstr ""
+
+#: assets/js/blocks/grid-row/index.js assets/js/blocks/navigation/index.js
+msgid "Sliding"
+msgstr ""
+
+#: assets/js/blocks/grid-row/index.js
+msgid "Effect Type"
+msgstr ""
+
+#: assets/js/blocks/grid-row/index.js assets/js/blocks/navigation/index.js
+msgid "Direction"
+msgstr ""
+
+#: assets/js/blocks/grid-row/index.js
+msgid "Steps"
+msgstr ""
+
+#: assets/js/blocks/grid-row/index.js assets/js/blocks/popup/index.js
+msgid "Duration"
+msgstr ""
+
+#: assets/js/blocks/grid-row/index.js assets/js/blocks/media-element/index.js
+msgid "Autoplay"
+msgstr ""
+
+#: assets/js/blocks/grid-row/index.js
+msgid "Arrows"
+msgstr ""
+
+#: assets/js/blocks/grid-row/index.js assets/js/blocks/query/index.js
+msgid "Pagination"
+msgstr ""
+
+#: assets/js/blocks/grid-row/index.js assets/js/blocks/navigation/index.js assets/js/blocks/tabs-navigation/index.js
+msgid "Navigation"
+msgstr ""
+
+#: assets/js/blocks/grid-row/index.js
+msgid "Center Mode"
+msgstr ""
+
+#: assets/js/blocks/grid-row/index.js assets/js/blocks/icon-element/index.js
+msgid "Free Width"
+msgstr ""
+
+#: assets/js/blocks/grid-row/index.js
+msgid "Free Height"
+msgstr ""
+
+#: assets/js/blocks/grid-row/index.js
+msgid "Sync with"
+msgstr ""
+
+#: assets/js/blocks/grid-row/index.js
+msgid "Pagination Buttons Classes"
+msgstr ""
+
+#: assets/js/blocks/grid-row/index.js
+msgid "Pagination Wrapper Classes"
+msgstr ""
+
+#: assets/js/blocks/grid-row/index.js
+msgid "Arrows Buttons Classes"
+msgstr ""
+
+#: assets/js/blocks/grid-row/index.js
+msgid "Arrows Wrapper Classes"
+msgstr ""
+
+#: assets/js/blocks/grid-row/index.js
+msgid "Grid Row Options"
+msgstr ""
+
+#: assets/js/blocks/grid-row/index.js
+msgid "Grid Row"
+msgstr ""
+
+#: assets/js/blocks/grid-row/index.js
+msgid "Slider"
+msgstr ""
+
+#: assets/js/blocks/grid-row/index.js
+msgid "Enable Style"
+msgstr ""
+
+#: assets/js/blocks/grid-row/index.js
+msgid "Equal Columns"
+msgstr ""
+
+#: assets/js/blocks/grid-row/index.js
+msgid "Grid Row · Advanced slider settings"
+msgstr ""
+
+#: assets/js/blocks/grid-row/index.js
+msgid "Class fields for the arrows and the pagination show when they are on."
+msgstr ""
+
+#: assets/js/blocks/grid-row/index.js
+msgid "Slides per view"
+msgstr ""
+
+#: assets/js/blocks/grid-row/index.js
+msgid "Columns"
+msgstr ""
+
+#: assets/js/blocks/icon-element/index.js
+msgid "Icon Options"
+msgstr ""
+
+#: assets/js/blocks/icon-element/index.js
+msgid "Icon Type"
+msgstr ""
+
+#: assets/js/blocks/icon-element/index.js
+msgid "FontAwesome"
+msgstr ""
+
+#: assets/js/blocks/icon-element/index.js
+msgid "Box Size"
+msgstr ""
+
+#: assets/js/blocks/icon-element/index.js
+msgid "Upload Icon"
+msgstr ""
+
+#: assets/js/blocks/language-button/index.js assets/js/blocks/language-link/index.js
+msgid "Language Link"
+msgstr ""
+
+#: assets/js/blocks/language-button/index.js assets/js/blocks/language-link/index.js
+msgid "Language Button"
+msgstr ""
+
+#: assets/js/blocks/language-button/index.js assets/js/blocks/language-link/index.js
+msgid "Show"
+msgstr ""
+
+#: assets/js/blocks/language-button/index.js assets/js/blocks/language-link/index.js
+msgid "Name (English)"
+msgstr ""
+
+#: assets/js/blocks/language-button/index.js assets/js/blocks/language-link/index.js
+msgid "Code (EN)"
+msgstr ""
+
+#: assets/js/blocks/language-button/index.js assets/js/blocks/language-link/index.js
+msgid "Flag only"
+msgstr ""
+
+#: assets/js/blocks/language-button/index.js assets/js/blocks/language-link/index.js
+msgid "Flag"
+msgstr ""
+
+#: assets/js/blocks/language-list/index.js
+msgid "List Options"
+msgstr ""
+
+#: assets/js/blocks/language-list/index.js
+msgid "List"
+msgstr ""
+
+#: assets/js/blocks/languages/index.js assets/js/blocks/navigation/index.js
+msgid "Dropdown"
+msgstr ""
+
+#: assets/js/blocks/languages/index.js
+msgid "List of links"
+msgstr ""
+
+#: assets/js/blocks/languages/index.js
+msgid "Languages From"
+msgstr ""
+
+#: assets/js/blocks/languages/index.js
+msgid "Translation plugin"
+msgstr ""
+
+#: assets/js/blocks/languages/index.js
+msgid "My own list"
+msgstr ""
+
+#: assets/js/blocks/languages/index.js
+msgid "Hide Current Language"
+msgstr ""
+
+#: assets/js/blocks/languages/index.js
+msgid "Hide Untranslated"
+msgstr ""
+
+#: assets/js/blocks/languages/index.js
+msgid "No translation plugin found (Polylang, WPML or TranslatePress): these are sample languages, and visitors see nothing. Activate one, or use your own list."
+msgstr ""
+
+#: assets/js/blocks/languages/index.js
+msgid "My Languages"
+msgstr ""
+
+#: assets/js/blocks/languages/index.js
+msgid "Language Code"
+msgstr ""
+
+#: assets/js/blocks/languages/index.js
+#, php-format
+msgid "Remove %s"
+msgstr ""
+
+#: assets/js/blocks/languages/index.js
+msgid "Add Language"
+msgstr ""
+
+#: assets/js/blocks/languages/index.js
+msgid "The language whose code matches the site's language is the current one."
+msgstr ""
+
+#: assets/js/blocks/languages/index.js
+msgid "Languages Options"
+msgstr ""
+
+#: assets/js/blocks/languages/index.js assets/js/blocks/map-location/index.js assets/js/blocks/map-view/index.js (+1)
+msgid "Wrapper"
+msgstr ""
+
+#: assets/js/blocks/logical-block/index.js
+msgid "Users Only"
+msgstr ""
+
+#: assets/js/blocks/logical-block/index.js
+msgid "Visitors Only"
+msgstr ""
+
+#: assets/js/blocks/logical-block/index.js
+msgid "Logical Block Options"
+msgstr ""
+
+#: assets/js/blocks/logical-block/index.js
+msgid "Show Only For"
+msgstr ""
+
+#: assets/js/blocks/logical-block/index.js
+msgid "Group, Container and Grid Column now have this option (Visible to). Logic Content keeps working; convert it to a Group to use the new option. A Group adds a wrapper element around the content."
+msgstr ""
+
+#: assets/js/blocks/logical-block/index.js
+msgid "Convert to Group"
+msgstr ""
+
+#: assets/js/blocks/logo/index.js
+msgid "Logo Options"
+msgstr ""
+
+#: assets/js/blocks/logo/index.js
+msgid "Logo"
+msgstr ""
+
+#: assets/js/blocks/logo/index.js
+msgid "Height"
+msgstr ""
+
+#: assets/js/blocks/logo/index.js
+msgid "Width (optional)"
+msgstr ""
+
+#: assets/js/blocks/logo/index.js
+msgid "Favicon"
+msgstr ""
+
+#: assets/js/blocks/logo/index.js
+msgid "Mobile Logo"
+msgstr ""
+
+#: assets/js/blocks/logo/index.js
+msgid "Use as Site Logo and Icon"
+msgstr ""
+
+#: assets/js/blocks/logo/index.js
+msgid "Use the Favicon"
+msgstr ""
+
+#: assets/js/blocks/map-location/index.js assets/js/blocks/map-view/index.js assets/js/blocks/map/index.js
+msgid "No place found. Try a shorter name, or click the map."
+msgstr ""
+
+#: assets/js/blocks/map-location/index.js assets/js/blocks/map-view/index.js assets/js/blocks/map/index.js
+msgid "The search is not available now. Click the map to choose the place."
+msgstr ""
+
+#: assets/js/blocks/map-location/index.js assets/js/blocks/map-view/index.js assets/js/blocks/map/index.js
+msgid "Choose on Map"
+msgstr ""
+
+#: assets/js/blocks/map-location/index.js assets/js/blocks/map-view/index.js assets/js/blocks/map/index.js
+msgid "Search for a place"
+msgstr ""
+
+#: assets/js/blocks/map-location/index.js assets/js/blocks/map-view/index.js assets/js/blocks/map/index.js
+msgid "Place and city, then press Enter"
+msgstr ""
+
+#: assets/js/blocks/map-location/index.js assets/js/blocks/map-view/index.js assets/js/blocks/map/index.js
+msgid "Places found"
+msgstr ""
+
+#: assets/js/blocks/map-location/index.js assets/js/blocks/map-view/index.js assets/js/blocks/map/index.js
+msgid "The map could not be loaded."
+msgstr ""
+
+#: assets/js/blocks/map-location/index.js assets/js/blocks/map-view/index.js assets/js/blocks/map/index.js
+msgid "Click the map to place the pin."
+msgstr ""
+
+#: assets/js/blocks/map-location/index.js assets/js/blocks/map-view/index.js assets/js/blocks/map/index.js
+msgid "Use This Location"
+msgstr ""
+
+#: assets/js/blocks/map-location/index.js assets/js/blocks/map-view/index.js
+msgid "Address, Coordinates or Google Maps Link"
+msgstr ""
+
+#: assets/js/blocks/map-location/index.js assets/js/blocks/map-view/index.js
+msgid "This link holds no location. Open it in the browser and copy the full address from there, or type the address."
+msgstr ""
+
+#: assets/js/blocks/map-location/index.js
+msgid "Location"
+msgstr ""
+
+#: assets/js/blocks/map-location/index.js
+msgid "Zoom (0 uses the map's)"
+msgstr ""
+
+#: assets/js/blocks/map-location/index.js
+msgid "In a query, connect the address to a custom field under Dynamic Values."
+msgstr ""
+
+#: assets/js/blocks/map-location/index.js
+msgid "Location Options"
+msgstr ""
+
+#: assets/js/blocks/map-view/index.js
+msgid "Map"
+msgstr ""
+
+#: assets/js/blocks/map-view/index.js
+msgid "Leave it empty to start with the first location."
+msgstr ""
+
+#: assets/js/blocks/map-view/index.js
+msgid "Map Type"
+msgstr ""
+
+#: assets/js/blocks/map-view/index.js
+msgid "Satellite"
+msgstr ""
+
+#: assets/js/blocks/map-view/index.js assets/js/blocks/media-element/index.js
+msgid "Ratio Size"
+msgstr ""
+
+#: assets/js/blocks/map-view/index.js
+msgid "Zoom"
+msgstr ""
+
+#: assets/js/blocks/map-view/index.js
+msgid "Press Choose on Map in the toolbar to set the place."
+msgstr ""
+
+#: assets/js/blocks/map-view/index.js
+msgid "Map View Options"
+msgstr ""
+
+#: assets/js/blocks/map/index.js
+msgid "New Branch"
+msgstr ""
+
+#: assets/js/blocks/map/index.js
+msgid "Main Branch"
+msgstr ""
+
+#: assets/js/blocks/map/index.js
+msgid "Add Branch"
+msgstr ""
+
+#: assets/js/blocks/map/index.js
+msgid "Map Options"
+msgstr ""
+
+#: assets/js/blocks/media-element/index.js
+msgid "Media Options"
+msgstr ""
+
+#: assets/js/blocks/media-element/index.js
+msgid "Media"
+msgstr ""
+
+#: assets/js/blocks/media-element/index.js
+msgid "Embed Source"
+msgstr ""
+
+#: assets/js/blocks/media-element/index.js
+msgid "Upload File"
+msgstr ""
+
+#: assets/js/blocks/media-element/index.js
+msgid "Lazy Loading"
+msgstr ""
+
+#: assets/js/blocks/media-element/index.js
+msgid "Inner Content"
+msgstr ""
+
+#: assets/js/blocks/media-element/index.js
+msgid "Controls"
+msgstr ""
+
+#: assets/js/blocks/media-element/index.js
+msgid "Muted"
+msgstr ""
+
+#: assets/js/blocks/menu-item/index.js
+msgid "Menu Item Options"
+msgstr ""
+
+#: assets/js/blocks/menu-item/index.js
+msgid "Menu Item"
+msgstr ""
+
+#: assets/js/blocks/menu-item/index.js
+msgid "Remove Icon"
+msgstr ""
+
+#: assets/js/blocks/menu-item/index.js
+msgid "Sub Item"
+msgstr ""
+
+#: assets/js/blocks/menu-item/index.js
+msgid "Add Dropdown Item"
+msgstr ""
+
+#: assets/js/blocks/menu-item/index.js
+msgid "Add a Dropdown"
+msgstr ""
+
+#: assets/js/blocks/navigation/index.js
+msgid "Nothing was found for this source."
+msgstr ""
+
+#: assets/js/blocks/navigation/index.js src/blocks/pds-data-list.js
+msgid "Normal"
+msgstr ""
+
+#: assets/js/blocks/navigation/index.js
+msgid "Background Color"
+msgstr ""
+
+#: assets/js/blocks/navigation/index.js
+msgid "Line Height (px)"
+msgstr ""
+
+#: assets/js/blocks/navigation/index.js
+msgid "Padding (px)"
+msgstr ""
+
+#: assets/js/blocks/navigation/index.js assets/js/blocks/tabs-navigation/index.js
+msgid "Navigation Options"
+msgstr ""
+
+#: assets/js/blocks/navigation/index.js
+msgid "HTML Wrapper"
+msgstr ""
+
+#: assets/js/blocks/navigation/index.js
+msgid "Menu Type"
+msgstr ""
+
+#: assets/js/blocks/navigation/index.js
+msgid "Classic"
+msgstr ""
+
+#: assets/js/blocks/navigation/index.js
+msgid "Posts List"
+msgstr ""
+
+#: assets/js/blocks/navigation/index.js
+msgid "Custom Items"
+msgstr ""
+
+#: assets/js/blocks/navigation/index.js assets/js/blocks/taxonomies/index.js assets/js/blocks/users-query/index.js
+msgid "Max Items"
+msgstr ""
+
+#: assets/js/blocks/navigation/index.js
+msgid "Edit the Items Here"
+msgstr ""
+
+#: assets/js/blocks/navigation/index.js
+msgid "Saves the items in this block as Custom Items, so the links are in the page. Count badges are not copied."
+msgstr ""
+
+#: assets/js/blocks/navigation/index.js
+msgid "Add and edit the items in the block. Select an item for its link, icon and dropdown."
+msgstr ""
+
+#: assets/js/blocks/navigation/index.js
+msgid "Refresh from "
+msgstr ""
+
+#: assets/js/blocks/navigation/index.js
+msgid "Reads the items again from their source and replaces the items in this block, with any changes made here."
+msgstr ""
+
+#: assets/js/blocks/navigation/index.js
+msgid "Menu Location"
+msgstr ""
+
+#: assets/js/blocks/navigation/index.js
+msgid "Copies the menu into Custom Items in this block, so the links are in the page. The menu itself is not changed."
+msgstr ""
+
+#: assets/js/blocks/navigation/index.js
+msgid "Item Icons"
+msgstr ""
+
+#: assets/js/blocks/navigation/index.js
+msgid "Count Items"
+msgstr ""
+
+#: assets/js/blocks/navigation/index.js
+msgid "With Terms"
+msgstr ""
+
+#: assets/js/blocks/navigation/index.js
+msgid "Icons"
+msgstr ""
+
+#: assets/js/blocks/navigation/index.js
+msgid "Dropdown Icon"
+msgstr ""
+
+#: assets/js/blocks/navigation/index.js
+msgid "Items Icon"
+msgstr ""
+
+#: assets/js/blocks/navigation/index.js
+msgid "Mode"
+msgstr ""
+
+#: assets/js/blocks/navigation/index.js
+msgid "Offcanvas"
+msgstr ""
+
+#: assets/js/blocks/navigation/index.js
+msgid "Effect"
+msgstr ""
+
+#: assets/js/blocks/navigation/index.js
+msgid "Collapse Below"
+msgstr ""
+
+#: assets/js/blocks/navigation/index.js
+msgid "Tablet (md)"
+msgstr ""
+
+#: assets/js/blocks/navigation/index.js
+msgid "Desktop (lg)"
+msgstr ""
+
+#: assets/js/blocks/navigation/index.js
+msgid "Toggle Button"
+msgstr ""
+
+#: assets/js/blocks/navigation/index.js
+msgid "Button Text"
+msgstr ""
+
+#: assets/js/blocks/navigation/index.js assets/js/blocks/query/index.js
+msgid "Button Classes"
+msgstr ""
+
+#: assets/js/blocks/navigation/index.js
+msgid "Button Icon"
+msgstr ""
+
+#: assets/js/blocks/navigation/index.js
+msgid "The button shows only where the menu is collapsed, and opens it."
+msgstr ""
+
+#: assets/js/blocks/navigation/index.js
+msgid "Dropdowns"
+msgstr ""
+
+#: assets/js/blocks/navigation/index.js
+msgid "Item Hover"
+msgstr ""
+
+#: assets/js/blocks/navigation/index.js
+msgid "Min Width (px)"
+msgstr ""
+
+#: assets/js/blocks/navigation/index.js
+msgid "Item Height (px)"
+msgstr ""
+
+#: assets/js/blocks/navigation/index.js
+msgid "Item Padding (px)"
+msgstr ""
+
+#: assets/js/blocks/navigation/index.js
+msgid "Radius (px)"
+msgstr ""
+
+#: assets/js/blocks/navigation/index.js
+msgid "Border (px)"
+msgstr ""
+
+#: assets/js/blocks/navigation/index.js
+msgid "Shadow"
+msgstr ""
+
+#: assets/js/blocks/navigation/index.js src/blocks/pds-data-list.js
+msgid "Small"
+msgstr ""
+
+#: assets/js/blocks/navigation/index.js src/blocks/pds-data-list.js
+msgid "Medium"
+msgstr ""
+
+#: assets/js/blocks/navigation/index.js src/blocks/pds-data-list.js
+msgid "Large"
+msgstr ""
+
+#: assets/js/blocks/navigation/index.js
+msgid "Border Color"
+msgstr ""
+
+#: assets/js/blocks/page-head/index.js
+msgid "Page Head Options"
+msgstr ""
+
+#: assets/js/blocks/page-head/index.js
+msgid "Shows"
+msgstr ""
+
+#: assets/js/blocks/page-head/index.js
+msgid "Title and Breadcrumb"
+msgstr ""
+
+#: assets/js/blocks/page-head/index.js
+msgid "Title Only"
+msgstr ""
+
+#: assets/js/blocks/page-head/index.js
+msgid "Edit the title and the breadcrumb as their own blocks: a Group with a Text bound to the Page Title and a Breadcrumb block. The page looks the same."
+msgstr ""
+
+#: assets/js/blocks/page-head/index.js
+msgid "Convert to Blocks"
+msgstr ""
+
+#: assets/js/blocks/popup/index.js
+msgid "Popup Options"
+msgstr ""
+
+#: assets/js/blocks/popup/index.js
+msgid "Popup"
+msgstr ""
+
+#: assets/js/blocks/popup/index.js
+msgid "Modal ID"
+msgstr ""
+
+#: assets/js/blocks/popup/index.js
+msgid "Trigger ID"
+msgstr ""
+
+#: assets/js/blocks/popup/index.js
+msgid "Hash URL Opens"
+msgstr ""
+
+#: assets/js/blocks/popup/index.js
+msgid "Opens on Load"
+msgstr ""
+
+#: assets/js/blocks/progress/index.js
+msgid "Bar"
+msgstr ""
+
+#: assets/js/blocks/progress/index.js src/blocks/pds-data-list.js
+msgid "Circle"
+msgstr ""
+
+#: assets/js/blocks/progress/index.js
+msgid "Radial"
+msgstr ""
+
+#: assets/js/blocks/progress/index.js
+msgid "Value (%)"
+msgstr ""
+
+#: assets/js/blocks/progress/index.js
+msgid "Progress Options"
+msgstr ""
+
+#: assets/js/blocks/progress/index.js
+msgid "Progress"
+msgstr ""
+
+#: assets/js/blocks/progress/index.js
+msgid "Thickness (px)"
+msgstr ""
+
+#: assets/js/blocks/progress/index.js
+msgid "Custom Color"
+msgstr ""
+
+#: assets/js/blocks/progress/index.js
+msgid "Track Color"
+msgstr ""
+
+#: assets/js/blocks/progress/index.js
+msgid "Label Text"
+msgstr ""
+
+#: assets/js/blocks/progress/index.js
+msgid "Fill on Scroll"
+msgstr ""
+
+#: assets/js/blocks/progress/index.js
+msgid "Default Track"
+msgstr ""
+
+#: assets/js/blocks/query/index.js
+msgid "Posts Query Options"
+msgstr ""
+
+#: assets/js/blocks/query/index.js assets/js/blocks/taxonomies/index.js
+msgid "Post-Type"
+msgstr ""
+
+#: assets/js/blocks/query/index.js assets/js/blocks/taxonomies/index.js assets/js/blocks/users-query/index.js
+msgid "Order"
+msgstr ""
+
+#: assets/js/blocks/query/index.js assets/js/blocks/taxonomies/index.js assets/js/blocks/users-query/index.js
+msgid "Oldest"
+msgstr ""
+
+#: assets/js/blocks/query/index.js assets/js/blocks/taxonomies/index.js assets/js/blocks/users-query/index.js
+msgid "Newest"
+msgstr ""
+
+#: assets/js/blocks/query/index.js assets/js/blocks/taxonomies/index.js assets/js/blocks/users-query/index.js
+msgid "OrderBy"
+msgstr ""
+
+#: assets/js/blocks/query/index.js
+msgid "Meta Key"
+msgstr ""
+
+#: assets/js/blocks/query/index.js
+msgid "Posts without this field are left out. Meta Value Num sorts the values as numbers."
+msgstr ""
+
+#: assets/js/blocks/query/index.js
+msgid "Per Page"
+msgstr ""
+
+#: assets/js/blocks/query/index.js assets/js/blocks/taxonomies/index.js assets/js/blocks/users-query/index.js
+msgid "Card Template"
+msgstr ""
+
+#: assets/js/blocks/query/index.js
+msgid "Each post is shown with this theme template part. Clear it to design the card with the Card block."
+msgstr ""
+
+#: assets/js/blocks/query/index.js assets/js/blocks/taxonomies/index.js assets/js/blocks/users-query/index.js
+msgid "Design the card in the Card block, or pick a theme template part."
+msgstr ""
+
+#: assets/js/blocks/query/index.js
+msgid "Search Results"
+msgstr ""
+
+#: assets/js/blocks/query/index.js
+msgid "List Classes"
+msgstr ""
+
+#: assets/js/blocks/query/index.js
+msgid "Page Button"
+msgstr ""
+
+#: assets/js/blocks/query/index.js
+msgid "Previous Icon"
+msgstr ""
+
+#: assets/js/blocks/query/index.js
+msgid "Next Icon"
+msgstr ""
+
+#: assets/js/blocks/query/index.js
+msgid "Filter Bar"
+msgstr ""
+
+#: assets/js/blocks/query/index.js
+msgid "Filter by"
+msgstr ""
+
+#: assets/js/blocks/query/index.js
+msgid "Shows the terms of the posts on the page as buttons; a click shows only that term's posts, without reloading. Not shown in slider mode."
+msgstr ""
+
+#: assets/js/blocks/query/index.js
+msgid "All Button Text"
+msgstr ""
+
+#: assets/js/blocks/query/index.js
+msgid "Bar Classes"
+msgstr ""
+
+#: assets/js/blocks/query/index.js
+msgid "Active Button"
+msgstr ""
+
+#: assets/js/blocks/query/index.js
+msgid "Query by Taxonomies"
+msgstr ""
+
+#: assets/js/blocks/query/index.js
+msgid "Taxonomies Types"
+msgstr ""
+
+#: assets/js/blocks/tab-panel/index.js
+msgid "Panel Options"
+msgstr ""
+
+#: assets/js/blocks/tab-panel/index.js
+msgid "Panel"
+msgstr ""
+
+#: assets/js/blocks/tabs-panels/index.js
+msgid "Panels Options"
+msgstr ""
+
+#: assets/js/blocks/tabs/index.js
+msgid "Side (Vertical Tabs)"
+msgstr ""
+
+#: assets/js/blocks/tabs/index.js
+msgid "Tab 1"
+msgstr ""
+
+#: assets/js/blocks/tabs/index.js
+msgid "Tab 2"
+msgstr ""
+
+#: assets/js/blocks/taxonomies/index.js
+msgid "Taxonomies Options"
+msgstr ""
+
+#: assets/js/blocks/taxonomies/index.js
+msgid "Taxonomies Query"
+msgstr ""
+
+#: assets/js/blocks/taxonomies/index.js
+msgid "Each term is shown with this theme template part. Clear it to design the card with the Card block."
+msgstr ""
+
+#: assets/js/blocks/taxonomies/index.js
+msgid "Hide Empty"
+msgstr ""
+
+#: assets/js/blocks/taxonomies/index.js
+msgid "Sub Terms"
+msgstr ""
+
+#: assets/js/blocks/taxonomies/index.js
+msgid "Current Post"
+msgstr ""
+
+#: assets/js/blocks/text-list-item/index.js
+msgid "List Item Options"
+msgstr ""
+
+#: assets/js/blocks/text-list-item/index.js
+msgid "List Item"
+msgstr ""
+
+#: assets/js/blocks/theme-part/index.js
+msgid "Post Info"
+msgstr ""
+
+#: assets/js/blocks/theme-part/index.js
+msgid "The post date and author, and share buttons, as Phenix blocks."
+msgstr ""
+
+#: assets/js/blocks/theme-part/index.js
+msgid "Share"
+msgstr ""
+
+#: assets/js/blocks/theme-part/index.js
+msgid "Post Tags"
+msgstr ""
+
+#: assets/js/blocks/theme-part/index.js
+msgid "The tags of the current post as buttons: a Taxonomies block limited to the current post."
+msgstr ""
+
+#: assets/js/blocks/theme-part/index.js
+msgid "Tags Keywords"
+msgstr ""
+
+#: assets/js/blocks/theme-part/index.js
+msgid "Post Thumbnail"
+msgstr ""
+
+#: assets/js/blocks/theme-part/index.js
+msgid "The featured image of the current post, 4:3, as a Media Element."
+msgstr ""
+
+#: assets/js/blocks/theme-part/index.js
+msgid "Theme Part"
+msgstr ""
+
+#: assets/js/blocks/theme-part/index.js
+msgid "Edit as Blocks"
+msgstr ""
+
+#: assets/js/blocks/theme-part/index.js
+msgid "This part is also available as Phenix blocks bound to the post's fields, which you can style in the editor. The theme's file is not changed."
+msgstr ""
+
+#: assets/js/blocks/theme-part/index.js
+msgid "Replace with "
+msgstr ""
+
+#: assets/js/blocks/timer-label/index.js
+msgid "Label Options"
+msgstr ""
+
+#: assets/js/blocks/timer-number/index.js
+msgid "Timer Number"
+msgstr ""
+
+#: assets/js/blocks/timer-number/index.js assets/js/blocks/timer-unit/index.js
+msgid "Unit"
+msgstr ""
+
+#: assets/js/blocks/timer-number/index.js
+msgid "Number Options"
+msgstr ""
+
+#: assets/js/blocks/timer-unit/index.js
+msgid "Unit Options"
+msgstr ""
+
+#: assets/js/blocks/timer/index.js
+msgid "Add Unit"
+msgstr ""
+
+#: assets/js/blocks/timer/index.js
+msgid "Countdown"
+msgstr ""
+
+#: assets/js/blocks/timer/index.js
+msgid "Stopwatch"
+msgstr ""
+
+#: assets/js/blocks/timer/index.js
+msgid "Stop At (hh:mm:ss)"
+msgstr ""
+
+#: assets/js/blocks/timer/index.js
+msgid "Time Up Message"
+msgstr ""
+
+#: assets/js/blocks/timer/index.js
+msgid "Time is up."
+msgstr ""
+
+#: assets/js/blocks/timer/index.js
+msgid "A stopwatch shows the units of its time: hh:mm:ss hours, minutes and seconds; mm:ss minutes and seconds. Delete the units it does not use."
+msgstr ""
+
+#: assets/js/blocks/timer/index.js
+msgid "A deleted unit comes back from Add Unit in the toolbar."
+msgstr ""
+
+#: assets/js/blocks/users-query/index.js
+msgid "Users Query Options"
+msgstr ""
+
+#: assets/js/blocks/users-query/index.js
+msgid "Users Query"
+msgstr ""
+
+#: assets/js/blocks/users-query/index.js
+msgid "User Roles"
+msgstr ""
+
+#: assets/js/blocks/users-query/index.js
+msgid "Each user is shown with this theme template part. Clear it to design the card with the Card block."
+msgstr ""
+
+#: assets/js/blocks/users-query/index.js
+msgid "Has Posts"
+msgstr ""
+
+#: assets/js/editor/data-manager.js
+msgid "Create and edit post types."
+msgstr ""
+
+#: assets/js/editor/data-manager.js
+msgid "Create and edit taxonomies."
+msgstr ""
+
+#: assets/js/editor/data-manager.js
+msgid "Field groups for posts and terms."
+msgstr ""
+
+#: assets/js/editor/data-manager.js
+msgid "Options of Theme Part and Card blocks."
+msgstr ""
+
+#: assets/js/editor/data-manager.js
+msgid "Navigation menu locations."
+msgstr ""
+
+#: assets/js/editor/data-manager.js
+msgid "The same Data Manager as Design System → Data Manager. Changes are saved for the whole site."
+msgstr ""
+
+#: assets/js/editor/data-manager.js
+msgid "Data Manager saved. Reload the editor to use new post types, taxonomies and fields here."
+msgstr ""
+
+#: assets/js/editor/data-manager.js
+msgid "Reload"
+msgstr ""
+
+#: inc/pds-block-bindings.php admin/field-builder.js assets/js/blocks/button/index.js (+7)
+msgid "Date"
+msgstr ""
+
+#: inc/pds-block-bindings.php assets/js/blocks/button/index.js assets/js/blocks/card/index.js (+4)
+msgid "Featured Image Alt"
+msgstr ""
+
+#: inc/pds-block-bindings.php assets/js/blocks/button/index.js assets/js/blocks/card/index.js (+4)
+msgid "Meta Field"
+msgstr ""
+
+#: inc/pds-block-bindings.php assets/js/blocks/button/index.js assets/js/blocks/card/index.js (+6)
+msgid "Display Name"
+msgstr ""
+
+#: inc/pds-block-bindings.php assets/js/blocks/button/index.js assets/js/blocks/card/index.js (+7)
+msgid "Name"
+msgstr ""
+
+#: inc/pds-block-bindings.php assets/js/blocks/button/index.js assets/js/blocks/card/index.js (+5)
+msgid "First Name"
+msgstr ""
+
+#: inc/pds-block-bindings.php assets/js/blocks/button/index.js assets/js/blocks/card/index.js (+5)
+msgid "Last Name"
+msgstr ""
+
+#: inc/pds-block-bindings.php assets/js/blocks/button/index.js assets/js/blocks/card/index.js (+5)
+msgid "Biography"
+msgstr ""
+
+#: inc/pds-block-bindings.php assets/js/blocks/button/index.js assets/js/blocks/card/index.js (+5)
+msgid "Posts Count"
+msgstr ""
+
+#: inc/pds-block-bindings.php assets/js/blocks/button/index.js assets/js/blocks/card/index.js (+5)
+msgid "Count"
+msgstr ""
+
+#: inc/pds-block-bindings.php assets/js/blocks/button/index.js assets/js/blocks/card/index.js (+5)
+msgid "Page Title"
+msgstr ""
+
+#: inc/pds-block-bindings.php assets/js/blocks/button/index.js assets/js/blocks/card/index.js (+4)
+msgid "Phenix Data"
+msgstr ""
+
+#: inc/pds-demo.php src/blocks/breadcrumb/index.php assets/js/blocks/navigation/index.js
+msgid "Home"
+msgstr ""
+
+#: inc/pds-theme-json.php src/blocks/pds-data-list.js
+msgid "Primary"
+msgstr ""
+
+#: inc/pds-theme-json.php src/blocks/pds-data-list.js
+msgid "Secondary"
+msgstr ""
+
+#: inc/pds-theme-json.php src/blocks/pds-data-list.js
+msgid "Dark"
+msgstr ""
+
+#: src/blocks/breadcrumb/index.php src/blocks/pds-data-list.js
+msgid "Section"
+msgstr ""
+
+#: src/blocks/breadcrumb/index.php assets/js/blocks/query/index.js
+msgid "Current Page"
+msgstr ""
+
+#: src/blocks/languages/index.php assets/js/blocks/languages/index.js
+msgid "Languages"
+msgstr ""
+
+#: src/blocks/navigation/index.php assets/js/blocks/navigation/index.js
+msgid "Menu"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Text/Icon"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Icon Only"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "XS"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "SM"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "MD"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "LG"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Embed"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Headline L1"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Headline L2"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Headline L3"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "List Wrapper"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Others"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "R-None"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Other"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "ID"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Modified"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Random"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Comment Count"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Menu Order"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Meta Value"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Meta Value Num"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Post__In"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Slug"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Term Group"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Term Order"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Login"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Registered"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Headline"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "List Bullets"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "List Numbers"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "List Custom"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Gradient-Rotate"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Floating"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Ringing"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Gradient Rotation"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Zooming"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Animate-X"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Animate-Y"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Tiny"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Standard"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Huge"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "ShrinkOn"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "ShrinkOff"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "GrowOn"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "GrowOff"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Marquee Slider"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Marquee Reverse"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Snap Scroll Y"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Snap Scroll X"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Snap Item"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Snap Disable"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "xLarge"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Lvl.Header"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Lvl.Popups"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Lvl.Dropdowns"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Fixed"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Static"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Sticky"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Absolute"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Relative"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Sticky(S)"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Fill Area"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Centered"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Centered Y"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Centered X"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "After Area Y "
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Before Area Y"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "After Area X"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Before Area X"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Rounded"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Section@X2"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Section@X5"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Top/Start"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Bottom/Start"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Top/End"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Bottom/End"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Flex"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Grid"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Block"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Flexbox"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Inline-Block"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Flex MD"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Grid MD"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Block MD"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Inline-Block MD"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Flex LG"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Grid LG"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Block LG"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Inline-Block LG"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Flex XL"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Grid XL"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Block XL"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Inline-Block XG"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Radius"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Display"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Marquee"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Animated X"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Animated Y"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "BG Zooming"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "BG Rotation"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Light"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Dashed"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Dotted"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Thin"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Extra Light"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Semi-Bold"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Bold"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Heavy"
+msgstr ""
+
+#: src/blocks/pds-data-list.js
+msgid "Black"
+msgstr ""
+
+#: src/blocks/pds-helpers.js
+msgid "HTML attributes"
+msgstr ""
+
+#: src/blocks/pds-helpers.js
+msgid "Added to the block element when the post is saved. Event handlers (on…), class, style and id are not allowed. Users without the unfiltered_html capability can only save attributes WordPress allows, such as data-* and aria-*."
+msgstr ""
+
+#: src/blocks/pds-helpers.js
+msgid "This attribute is not allowed and is not saved."
+msgstr ""
+
+#: src/blocks/pds-helpers.js
+msgid "value"
+msgstr ""
+
+#: src/blocks/pds-helpers.js
+msgid "Remove attribute"
+msgstr ""
+
+#: src/blocks/pds-helpers.js
+msgid "Add attribute"
+msgstr ""
+
+#: src/blocks/query/index.php assets/js/blocks/logical-block/index.js assets/js/blocks/query/index.js
+msgid "All"
+msgstr ""
+
+#: src/blocks/user-template/index.php assets/js/blocks/button/index.js assets/js/blocks/card/index.js (+5)
+msgid "User Data"
+msgstr ""

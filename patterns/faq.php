@@ -9,12 +9,16 @@
 defined('ABSPATH') || exit;
 
 $pds_strings = array(
-	'FAQ' => __('FAQ', 'pds-blocks'),
-	'Questions people ask' => __('Questions people ask', 'pds-blocks'),
-	'Most sites take four to eight weeks, from the first call to launch.' => __('Most sites take four to eight weeks, from the first call to launch.', 'pds-blocks'),
-	'Yes. Every page is built from blocks your team can change in the editor.' => __('Yes. Every page is built from blocks your team can change in the editor.', 'pds-blocks'),
-	'Yes. Layouts mirror for Arabic and other right-to-left languages.' => __('Yes. Layouts mirror for Arabic and other right-to-left languages.', 'pds-blocks'),
-	'We stay available for questions, updates and new pages.' => __('We stay available for questions, updates and new pages.', 'pds-blocks'),
+	'FAQ' => _x('FAQ', 'pattern text', 'pds-blocks'),
+	'Questions people ask' => _x('Questions people ask', 'pattern text', 'pds-blocks'),
+	'How long does a project take?' => _x('How long does a project take?', 'pattern text', 'pds-blocks'),
+	'Most sites take four to eight weeks, from the first call to launch.' => _x('Most sites take four to eight weeks, from the first call to launch.', 'pattern text', 'pds-blocks'),
+	'Can my team edit the site?' => _x('Can my team edit the site?', 'pattern text', 'pds-blocks'),
+	'Yes. Every page is built from blocks your team can change in the editor.' => _x('Yes. Every page is built from blocks your team can change in the editor.', 'pattern text', 'pds-blocks'),
+	'Do you work with right-to-left languages?' => _x('Do you work with right-to-left languages?', 'pattern text', 'pds-blocks'),
+	'Yes. Layouts mirror for Arabic and other right-to-left languages.' => _x('Yes. Layouts mirror for Arabic and other right-to-left languages.', 'pattern text', 'pds-blocks'),
+	'What happens after launch?' => _x('What happens after launch?', 'pattern text', 'pds-blocks'),
+	'We stay available for questions, updates and new pages.' => _x('We stay available for questions, updates and new pages.', 'pattern text', 'pds-blocks'),
 );
 
 // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- block markup written by the blocks' save(); pds_blocks_pattern_markup() escapes each translation

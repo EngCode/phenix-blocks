@@ -7,6 +7,7 @@
 //===> WordPress Modules <===//
 import { MediaUpload } from '@wordpress/block-editor';
 import { useCallback } from '@wordpress/element';
+import { __ } from '@wordpress/i18n';
 
 //===> Media Uploader <===//
 const MediaUploader = ({ label, value, size, type, setValue, className }) => {
@@ -32,7 +33,7 @@ const MediaUploader = ({ label, value, size, type, setValue, className }) => {
                             :
                             <div className='flexbox align-center-y align-between'>
                                 {!type || type === 'image' ? largeImage(value || largePlaceholder) : largeImage(largePlaceholder)}
-                                <span key="change-media" className="btn fluid primary small radius-sm radius-bottom fs-13 pxi-capture-photo btn-icon">Select File</span>
+                                <span key="change-media" className="btn fluid primary small radius-sm radius-bottom fs-13 pxi-capture-photo btn-icon">{__("Select File", "pds-blocks")}</span>
                             </div>
                         }
                     </div>

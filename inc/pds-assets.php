@@ -464,6 +464,27 @@ if (!function_exists('pds_admin_style') && is_admin()) :
     }
 endif;
 
+//====> Translations of the Editor and Admin Scripts <====//
+if (!function_exists('pds_script_translations')) :
+    /**
+     * Give wp.i18n the plugin's own JavaScript translations (languages/pds-blocks-<locale>.json) once, for all its scripts.
+     * A language pack from WordPress.org is printed with each script after it and wins; without the file nothing is added.
+     * @since Phenix Blocks 1.9.3
+     * @return void
+    */
+    function pds_script_translations() {
+        $file = PDS_BLOCKS_PATH . 'languages/pds-blocks-' . sanitize_file_name(determine_locale()) . '.json';
+        $texts = file_exists($file) ? wp_json_file_decode($file, array('associative' => true)) : null;
+        if (!is_array($texts)) return;
+        wp_add_inline_script('wp-i18n', 'wp.i18n.setLocaleData(' . wp_json_encode($texts, JSON_HEX_TAG | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . ',"pds-blocks");', 'after');
+    }
+    add_action('enqueue_block_editor_assets', 'pds_script_translations');
+    // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- reads the admin page slug to load texts; no action is taken
+    if (is_admin() && isset($_GET['page']) && strpos(sanitize_key(wp_unslash($_GET['page'])), 'pds-') === 0) {
+        add_action('admin_enqueue_scripts', 'pds_script_translations');
+    }
+endif;
+
 //====> Data Manager in the Site Editor (PB-547) <====//
 if (!function_exists('pds_data_manager_editor_assets')) :
     /**

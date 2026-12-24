@@ -9,18 +9,18 @@
 defined('ABSPATH') || exit;
 
 $pds_strings = array(
-	'Testimonials' => __('Testimonials', 'pds-blocks'),
-	'What our clients say' => __('What our clients say', 'pds-blocks'),
-	'Real projects, real results.' => __('Real projects, real results.', 'pds-blocks'),
-	'The new site took two weeks and our enquiries doubled in the first month.' => __('The new site took two weeks and our enquiries doubled in the first month.', 'pds-blocks'),
-	'Sara Ahmed' => __('Sara Ahmed', 'pds-blocks'),
-	'Founder, Bloom Studio' => __('Founder, Bloom Studio', 'pds-blocks'),
-	'We edit every page ourselves now. No more waiting for a developer for a small change.' => __('We edit every page ourselves now. No more waiting for a developer for a small change.', 'pds-blocks'),
-	'Omar Khaled' => __('Omar Khaled', 'pds-blocks'),
-	'Marketing Lead, Northwind' => __('Marketing Lead, Northwind', 'pds-blocks'),
-	'Clean, fast and easy to keep consistent. Exactly what our team needed.' => __('Clean, fast and easy to keep consistent. Exactly what our team needed.', 'pds-blocks'),
-	'Lina Haddad' => __('Lina Haddad', 'pds-blocks'),
-	'Operations, Cedar Clinic' => __('Operations, Cedar Clinic', 'pds-blocks'),
+	'Testimonials' => _x('Testimonials', 'pattern text', 'pds-blocks'),
+	'What our clients say' => _x('What our clients say', 'pattern text', 'pds-blocks'),
+	'Real projects, real results.' => _x('Real projects, real results.', 'pattern text', 'pds-blocks'),
+	'The new site took two weeks and our enquiries doubled in the first month.' => _x('The new site took two weeks and our enquiries doubled in the first month.', 'pattern text', 'pds-blocks'),
+	'Sara Ahmed' => _x('Sara Ahmed', 'pattern text', 'pds-blocks'),
+	'Founder, Bloom Studio' => _x('Founder, Bloom Studio', 'pattern text', 'pds-blocks'),
+	'We edit every page ourselves now. No more waiting for a developer for a small change.' => _x('We edit every page ourselves now. No more waiting for a developer for a small change.', 'pattern text', 'pds-blocks'),
+	'Omar Khaled' => _x('Omar Khaled', 'pattern text', 'pds-blocks'),
+	'Marketing Lead, Northwind' => _x('Marketing Lead, Northwind', 'pattern text', 'pds-blocks'),
+	'Clean, fast and easy to keep consistent. Exactly what our team needed.' => _x('Clean, fast and easy to keep consistent. Exactly what our team needed.', 'pattern text', 'pds-blocks'),
+	'Lina Haddad' => _x('Lina Haddad', 'pattern text', 'pds-blocks'),
+	'Operations, Cedar Clinic' => _x('Operations, Cedar Clinic', 'pattern text', 'pds-blocks'),
 );
 
 // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- block markup written by the blocks' save(); pds_blocks_pattern_markup() escapes each translation

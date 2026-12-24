@@ -9,17 +9,17 @@
 defined('ABSPATH') || exit;
 
 $pds_strings = array(
-	'How we work' => __('How we work', 'pds-blocks'),
-	'Four steps to a new website' => __('Four steps to a new website', 'pds-blocks'),
-	'A short, predictable path with a review at every step.' => __('A short, predictable path with a review at every step.', 'pds-blocks'),
-	'Discover' => __('Discover', 'pds-blocks'),
-	'We learn your goals, audience and the pages you need.' => __('We learn your goals, audience and the pages you need.', 'pds-blocks'),
-	'Design' => __('Design', 'pds-blocks'),
-	'We design the key pages with your real content.' => __('We design the key pages with your real content.', 'pds-blocks'),
-	'Build' => __('Build', 'pds-blocks'),
-	'We build the site on blocks you can edit later.' => __('We build the site on blocks you can edit later.', 'pds-blocks'),
-	'Launch' => __('Launch', 'pds-blocks'),
-	'We test, launch and show your team how to edit.' => __('We test, launch and show your team how to edit.', 'pds-blocks'),
+	'How we work' => _x('How we work', 'pattern text', 'pds-blocks'),
+	'Four steps to a new website' => _x('Four steps to a new website', 'pattern text', 'pds-blocks'),
+	'A short, predictable path with a review at every step.' => _x('A short, predictable path with a review at every step.', 'pattern text', 'pds-blocks'),
+	'Discover' => _x('Discover', 'pattern text', 'pds-blocks'),
+	'We learn your goals, audience and the pages you need.' => _x('We learn your goals, audience and the pages you need.', 'pattern text', 'pds-blocks'),
+	'Design' => _x('Design', 'pattern text', 'pds-blocks'),
+	'We design the key pages with your real content.' => _x('We design the key pages with your real content.', 'pattern text', 'pds-blocks'),
+	'Build' => _x('Build', 'pattern text', 'pds-blocks'),
+	'We build the site on blocks you can edit later.' => _x('We build the site on blocks you can edit later.', 'pattern text', 'pds-blocks'),
+	'Launch' => _x('Launch', 'pattern text', 'pds-blocks'),
+	'We test, launch and show your team how to edit.' => _x('We test, launch and show your team how to edit.', 'pattern text', 'pds-blocks'),
 );
 
 // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- block markup written by the blocks' save(); pds_blocks_pattern_markup() escapes each translation

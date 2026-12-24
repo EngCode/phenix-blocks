@@ -36,23 +36,23 @@
         // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- pds_add_admin_page() returns the admin page markup, escaped where it prints values
         echo pds_add_admin_page(
             //==> Page Title <==//
-            'Phenix Blocks Settings',
+            __('Phenix Blocks Settings', 'pds-blocks'),
             //==> Page Description <==//
-            'here you can enable or disable phenix blocks plugin features and options.',
+            __('here you can enable or disable phenix blocks plugin features and options.', 'pds-blocks'),
             //==> Options Form Slug <==//
             'pds-admin',
             //==> Tabs List <==//
             array(
                 //==> Tabs Panel <==//
                 array(
-                    "title" => "Design Fonts",
+                    "title" => __('Design Fonts', 'pds-blocks'),
                     "slug"  => "pds-settings",
                     "icon"  => "pxi-typography",
                     "content" => 'pds_fonts_panel',
                 ),
                 //==> Tabs Panel <==//
                 array(
-                    "title" => "Loading Screen",
+                    "title" => __('Loading Screen', 'pds-blocks'),
                     "slug"  => "pds-loading",
                     "icon"  => "pxi-reset",
                     "content" => 'pds_loading_panel',

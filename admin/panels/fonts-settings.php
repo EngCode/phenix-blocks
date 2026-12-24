@@ -195,7 +195,7 @@
             pds_toggle_controls(array(
                 array(
                     "name"  => 'pds_gfonts',
-                    "title" => 'Enable Google Fonts',
+                    "title" => __('Enable Google Fonts', 'pds-blocks'),
                 )
             ));
         ?>

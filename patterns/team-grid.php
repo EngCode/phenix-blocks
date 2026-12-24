@@ -9,16 +9,16 @@
 defined('ABSPATH') || exit;
 
 $pds_strings = array(
-	'Our team' => __('Our team', 'pds-blocks'),
-	'The people behind your project' => __('The people behind your project', 'pds-blocks'),
-	'Sara Ahmed' => __('Sara Ahmed', 'pds-blocks'),
-	'Founder' => __('Founder', 'pds-blocks'),
-	'Omar Khaled' => __('Omar Khaled', 'pds-blocks'),
-	'Designer' => __('Designer', 'pds-blocks'),
-	'Lina Haddad' => __('Lina Haddad', 'pds-blocks'),
-	'Developer' => __('Developer', 'pds-blocks'),
-	'Yousef Nasser' => __('Yousef Nasser', 'pds-blocks'),
-	'Support' => __('Support', 'pds-blocks'),
+	'Our team' => _x('Our team', 'pattern text', 'pds-blocks'),
+	'The people behind your project' => _x('The people behind your project', 'pattern text', 'pds-blocks'),
+	'Sara Ahmed' => _x('Sara Ahmed', 'pattern text', 'pds-blocks'),
+	'Founder' => _x('Founder', 'pattern text', 'pds-blocks'),
+	'Omar Khaled' => _x('Omar Khaled', 'pattern text', 'pds-blocks'),
+	'Designer' => _x('Designer', 'pattern text', 'pds-blocks'),
+	'Lina Haddad' => _x('Lina Haddad', 'pattern text', 'pds-blocks'),
+	'Developer' => _x('Developer', 'pattern text', 'pds-blocks'),
+	'Yousef Nasser' => _x('Yousef Nasser', 'pattern text', 'pds-blocks'),
+	'Support' => _x('Support', 'pattern text', 'pds-blocks'),
 );
 
 // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- block markup written by the blocks' save(); pds_blocks_pattern_markup() escapes each translation

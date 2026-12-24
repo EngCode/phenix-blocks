@@ -9,14 +9,14 @@
 defined('ABSPATH') || exit;
 
 $pds_strings = array(
-	'About us' => __('About us', 'pds-blocks'),
-	'A clear process from first call to launch' => __('A clear process from first call to launch', 'pds-blocks'),
-	'We agree on goals and pages first, then design with your real content. You see progress every week and can edit the site yourself from day one.' => __('We agree on goals and pages first, then design with your real content. You see progress every week and can edit the site yourself from day one.', 'pds-blocks'),
-	'Plan the pages and the message' => __('Plan the pages and the message', 'pds-blocks'),
-	'Design with your brand colours and fonts' => __('Design with your brand colours and fonts', 'pds-blocks'),
-	'Build on the WordPress block editor' => __('Build on the WordPress block editor', 'pds-blocks'),
-	'Train your team to edit and publish' => __('Train your team to edit and publish', 'pds-blocks'),
-	'Learn more' => __('Learn more', 'pds-blocks'),
+	'About us' => _x('About us', 'pattern text', 'pds-blocks'),
+	'A clear process from first call to launch' => _x('A clear process from first call to launch', 'pattern text', 'pds-blocks'),
+	'We agree on goals and pages first, then design with your real content. You see progress every week and can edit the site yourself from day one.' => _x('We agree on goals and pages first, then design with your real content. You see progress every week and can edit the site yourself from day one.', 'pattern text', 'pds-blocks'),
+	'Plan the pages and the message' => _x('Plan the pages and the message', 'pattern text', 'pds-blocks'),
+	'Design with your brand colours and fonts' => _x('Design with your brand colours and fonts', 'pattern text', 'pds-blocks'),
+	'Build on the WordPress block editor' => _x('Build on the WordPress block editor', 'pattern text', 'pds-blocks'),
+	'Train your team to edit and publish' => _x('Train your team to edit and publish', 'pattern text', 'pds-blocks'),
+	'Learn more' => _x('Learn more', 'pattern text', 'pds-blocks'),
 );
 
 // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- block markup written by the blocks' save(); pds_blocks_pattern_markup() escapes each translation

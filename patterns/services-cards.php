@@ -9,16 +9,16 @@
 defined('ABSPATH') || exit;
 
 $pds_strings = array(
-	'Services' => __('Services', 'pds-blocks'),
-	'What we can do for you' => __('What we can do for you', 'pds-blocks'),
-	'Pick one service or combine them into a full project.' => __('Pick one service or combine them into a full project.', 'pds-blocks'),
-	'Web design' => __('Web design', 'pds-blocks'),
-	'Page layouts, colour and type that match your brand and guide visitors to act.' => __('Page layouts, colour and type that match your brand and guide visitors to act.', 'pds-blocks'),
-	'Read more' => __('Read more', 'pds-blocks'),
-	'Development' => __('Development', 'pds-blocks'),
-	'Block themes and plugins built on WordPress standards, tested on every screen size.' => __('Block themes and plugins built on WordPress standards, tested on every screen size.', 'pds-blocks'),
-	'Search basics' => __('Search basics', 'pds-blocks'),
-	'Clear page copy, structured headings and the basics search engines look for.' => __('Clear page copy, structured headings and the basics search engines look for.', 'pds-blocks'),
+	'Services' => _x('Services', 'pattern text', 'pds-blocks'),
+	'What we can do for you' => _x('What we can do for you', 'pattern text', 'pds-blocks'),
+	'Pick one service or combine them into a full project.' => _x('Pick one service or combine them into a full project.', 'pattern text', 'pds-blocks'),
+	'Web design' => _x('Web design', 'pattern text', 'pds-blocks'),
+	'Page layouts, colour and type that match your brand and guide visitors to act.' => _x('Page layouts, colour and type that match your brand and guide visitors to act.', 'pattern text', 'pds-blocks'),
+	'Read more' => _x('Read more', 'pattern text', 'pds-blocks'),
+	'Development' => _x('Development', 'pattern text', 'pds-blocks'),
+	'Block themes and plugins built on WordPress standards, tested on every screen size.' => _x('Block themes and plugins built on WordPress standards, tested on every screen size.', 'pattern text', 'pds-blocks'),
+	'Search basics' => _x('Search basics', 'pattern text', 'pds-blocks'),
+	'Clear page copy, structured headings and the basics search engines look for.' => _x('Clear page copy, structured headings and the basics search engines look for.', 'pattern text', 'pds-blocks'),
 );
 
 // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- block markup written by the blocks' save(); pds_blocks_pattern_markup() escapes each translation

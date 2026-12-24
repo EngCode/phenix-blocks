@@ -9,9 +9,9 @@
 defined('ABSPATH') || exit;
 
 $pds_strings = array(
-	'Ready to start your project?' => __('Ready to start your project?', 'pds-blocks'),
-	'Tell us about the project and we reply within one working day.' => __('Tell us about the project and we reply within one working day.', 'pds-blocks'),
-	'Contact us' => __('Contact us', 'pds-blocks'),
+	'Ready to start your project?' => _x('Ready to start your project?', 'pattern text', 'pds-blocks'),
+	'Tell us about the project and we reply within one working day.' => _x('Tell us about the project and we reply within one working day.', 'pattern text', 'pds-blocks'),
+	'Contact us' => _x('Contact us', 'pattern text', 'pds-blocks'),
 );
 
 // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- block markup written by the blocks' save(); pds_blocks_pattern_markup() escapes each translation

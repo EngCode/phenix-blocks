@@ -64,39 +64,39 @@ window.PhenixBlocks.dataLists = {
         { "label": "Article", "value": "article"},
         { "label": "Section", "value": "section"},
         { "label": "Span", "value": "span"},
-        { "label": "Headline L1", "value": "h1"},
-        { "label": "Headline L2", "value": "h2"},
-        { "label": "Headline L3", "value": "h3"},
-        { "label": "List Wrapper", "value": "ul"},
+        { "label": __trans("Headline L1", "pds-blocks"), "value": "h1"},
+        { "label": __trans("Headline L2", "pds-blocks"), "value": "h2"},
+        { "label": __trans("Headline L3", "pds-blocks"), "value": "h3"},
+        { "label": __trans("List Wrapper", "pds-blocks"), "value": "ul"},
     ],
 
     container_sizes : [
-        { label: 'None',  value: '' },
+        { label: __trans("None", "pds-blocks"),  value: '' },
         { label: 'SM',  value: 'container-sm' },
         { label: 'MD', value: 'container-md' },
         { label: 'LG', value: 'container' },
         { label: 'XL',  value: 'container-xl' },
-        { label: 'Full',  value: 'container-fluid' },
+        { label: __trans("Full", "pds-blocks"),  value: 'container-fluid' },
     ],
 
     media_options: {
         types : [
-            { "label": "Image", "value": "image"},
-            { "label": "Video", "value": "embed"},
+            { "label": __trans("Image", "pds-blocks"), "value": "image"},
+            { "label": __trans("Video", "pds-blocks"), "value": "embed"},
             { "label": "iFrame", "value": "iframe"},
             { "label": "3D Viewer", "value": "3d-viewer"},
         ],
     
         embeds : [
-            { "label": "Video", "value": "video"},
+            { "label": __trans("Video", "pds-blocks"), "value": "video"},
             { "label": "YouTube", "value": "youtube"},
             { "label": "Vimeo", "value": "vimeo"},
-            { "label": "Others", "value": "other"},
+            { "label": __trans("Others", "pds-blocks"), "value": "other"},
         ],
     
         size : [
-            { "label": "Default", "value": ""},
-            { "label": "R-None", "value": "none"},
+            { "label": __trans("Default", "pds-blocks"), "value": ""},
+            { "label": __trans("R-None", "pds-blocks"), "value": "none"},
             { "label": "R-1x1", "value": "1x1"},
             { "label": "R-3x1", "value": "3x1"},
             { "label": "R-1x3", "value": "1x3"},
@@ -113,7 +113,7 @@ window.PhenixBlocks.dataLists = {
             { "label": "R-21x9", "value": "21x9"},
             { "label": "R-21x8", "value": "21x8"},
             { "label": "R-9x21", "value": "9x21"},
-            { "label": "Other", "value": "custom"},
+            { "label": __trans("Other", "pds-blocks"), "value": "custom"},
         ],
     },
 
@@ -157,12 +157,12 @@ window.PhenixBlocks.dataLists = {
 
     textElements: {
         types: [
-            { "label": "Headline", "value": "headline"},
-            { "label": "Paragraph", "value": "paragraph"},
+            { "label": __trans("Headline", "pds-blocks"), "value": "headline"},
+            { "label": __trans("Paragraph", "pds-blocks"), "value": "paragraph"},
             { "label": "Span", "value": "span"},
-            { "label": "List Bullets", "value": "list"},
-            { "label": "List Numbers", "value": "list-numbers"},
-            { "label": "List Custom", "value": "list-custom"},
+            { "label": __trans("List Bullets", "pds-blocks"), "value": "list"},
+            { "label": __trans("List Numbers", "pds-blocks"), "value": "list-numbers"},
+            { "label": __trans("List Custom", "pds-blocks"), "value": "list-custom"},
         ],
 
         headlines: [
@@ -435,7 +435,7 @@ window.PhenixBlocks.dataLists = {
     animations: {
         entrance: {
             "Fading Entrances" : [
-                { "label": "None", "value": ""},
+                { "label": __trans("None", "pds-blocks"), "value": ""},
                 { "label": "fadeIn", "value": "fadeIn"},
                 { "label": "fadeInBlur", "value": "fadeInBlur"},
                 { "label": "fadeInUp", "value": "fadeInUp"},
@@ -601,12 +601,12 @@ window.PhenixBlocks.dataLists = {
 
     effects: {
         hover : {
-            "Default": [{ "label": "None", "value": ""}],
+            "Default": [{ "label": __trans("None", "pds-blocks"), "value": ""}],
 
             "Background" : [
                 { "label": "Gradient-Left", "value": "pds-hvr-gradient-move"},
                 { "label": "Gradient-Right", "value": "pds-hvr-gradient-move-revert"},
-                { "label": "Gradient-Rotate", "value": "bg-hvr-gradient-rotation"},
+                { "label": __trans("Gradient-Rotate", "pds-blocks"), "value": "bg-hvr-gradient-rotation"},
             ],
 
             "Scale Up" : [
@@ -638,23 +638,23 @@ window.PhenixBlocks.dataLists = {
         },
 
         animations : {
-            "Default": [{ "label": "None", "value": ""}],
+            "Default": [{ "label": __trans("None", "pds-blocks"), "value": ""}],
 
             "Moving" : [
-                { "label": "Floating", "value": "pds-animate-floating"},
-                { "label": "Ringing", "value": "pds-animate-ringing"},
+                { "label": __trans("Floating", "pds-blocks"), "value": "pds-animate-floating"},
+                { "label": __trans("Ringing", "pds-blocks"), "value": "pds-animate-ringing"},
             ],
 
             "Background" : [
-                { "label": "Gradient Rotation", "value": "bg-animated-gradient-rotation"},
-                { "label": "Zooming", "value": "bg-animated-zoom"},
-                { "label": "Animate-X", "value": "bg-animated-x"},
-                { "label": "Animate-Y", "value": "bg-animated-y"},
+                { "label": __trans("Gradient Rotation", "pds-blocks"), "value": "bg-animated-gradient-rotation"},
+                { "label": __trans("Zooming", "pds-blocks"), "value": "bg-animated-zoom"},
+                { "label": __trans("Animate-X", "pds-blocks"), "value": "bg-animated-x"},
+                { "label": __trans("Animate-Y", "pds-blocks"), "value": "bg-animated-y"},
             ],
         },
 
         shadows : {
-            "Default": [{ "label": "None", "value": ""}],
+            "Default": [{ "label": __trans("None", "pds-blocks"), "value": ""}],
             
             "Standard" : [
                 { "label": "DP-1", "value": "bx-shadow-dp-1"},
@@ -667,38 +667,38 @@ window.PhenixBlocks.dataLists = {
             ],
 
             "Glass Effects" : [
-                { "label": "Tiny", "value": "bx-shadow-gls-dp-1"},
-                { "label": "Small", "value": "bx-shadow-gls-dp-2"},
-                { "label": "Medium", "value": "bx-shadow-gls-dp-3"},
+                { "label": __trans("Tiny", "pds-blocks"), "value": "bx-shadow-gls-dp-1"},
+                { "label": __trans("Small", "pds-blocks"), "value": "bx-shadow-gls-dp-2"},
+                { "label": __trans("Medium", "pds-blocks"), "value": "bx-shadow-gls-dp-3"},
             ],
 
             "TailWind" : [
-                { "label": "Standard", "value": "bx-shadow-tw"},
-                { "label": "Small", "value": "bx-shadow-tw-sm"},
-                { "label": "Medium", "value": "bx-shadow-tw-md"},
-                { "label": "Large", "value": "bx-shadow-tw-lg"},
+                { "label": __trans("Standard", "pds-blocks"), "value": "bx-shadow-tw"},
+                { "label": __trans("Small", "pds-blocks"), "value": "bx-shadow-tw-sm"},
+                { "label": __trans("Medium", "pds-blocks"), "value": "bx-shadow-tw-md"},
+                { "label": __trans("Large", "pds-blocks"), "value": "bx-shadow-tw-lg"},
                 { "label": "xLarge", "value": "bx-shadow-tw-xl"},
-                { "label": "Huge", "value": "bx-shadow-tw-xxl"},
+                { "label": __trans("Huge", "pds-blocks"), "value": "bx-shadow-tw-xxl"},
             ],
         },
 
         other_effects : {
-            "Default": [{ "label": "None", "value": ""}],
+            "Default": [{ "label": __trans("None", "pds-blocks"), "value": ""}],
             
             "Flexbox Effects" : [
-                { "label": "ShrinkOn", "value": "flex-shrink-on"},
-                { "label": "ShrinkOff", "value": "flex-shrink-off "},
-                { "label": "GrowOn", "value": "flex-grow-on"},
-                { "label": "GrowOff", "value": "flex-grow-off"},
+                { "label": __trans("ShrinkOn", "pds-blocks"), "value": "flex-shrink-on"},
+                { "label": __trans("ShrinkOff", "pds-blocks"), "value": "flex-shrink-off "},
+                { "label": __trans("GrowOn", "pds-blocks"), "value": "flex-grow-on"},
+                { "label": __trans("GrowOff", "pds-blocks"), "value": "flex-grow-off"},
             ],
             
             "Scroll Effects" : [
-                { "label": "Marquee Slider", "value": "px-marquee"},
-                { "label": "Marquee Reverse", "value": "px-marquee-reverse"},
-                { "label": "Snap Scroll Y", "value": "px-section-snap"},
-                { "label": "Snap Scroll X", "value": "px-section-snap-x"},
-                { "label": "Snap Item", "value": "px-section-snap-item"},
-                { "label": "Snap Disable", "value": "no-snap"},
+                { "label": __trans("Marquee Slider", "pds-blocks"), "value": "px-marquee"},
+                { "label": __trans("Marquee Reverse", "pds-blocks"), "value": "px-marquee-reverse"},
+                { "label": __trans("Snap Scroll Y", "pds-blocks"), "value": "px-section-snap"},
+                { "label": __trans("Snap Scroll X", "pds-blocks"), "value": "px-section-snap-x"},
+                { "label": __trans("Snap Item", "pds-blocks"), "value": "px-section-snap-item"},
+                { "label": __trans("Snap Disable", "pds-blocks"), "value": "no-snap"},
             ],
         },
     },
@@ -725,7 +725,7 @@ window.PhenixBlocks.dataLists = {
 
     styles: {
         zindex_options : [
-            { "label": "Default", "value": ""},
+            { "label": __trans("Default", "pds-blocks"), "value": ""},
             { "label": "Level.1", "value": "z-index-1"},
             { "label": "Level.2", "value": "z-index-2"},
             { "label": "Level.3", "value": "z-index-3"},
@@ -736,31 +736,31 @@ window.PhenixBlocks.dataLists = {
             { "label": "Level.8", "value": "z-index-8"},
             { "label": "Level.9", "value": "z-index-9"},
             { "label": "Level.10", "value": "z-index-10"},
-            { "label": "Lvl.Header", "value": "z-index-header"},
-            { "label": "Lvl.Popups", "value": "z-index-modal"},
-            { "label": "Lvl.Dropdowns", "value": "z-index-dropdown"},
+            { "label": __trans("Lvl.Header", "pds-blocks"), "value": "z-index-header"},
+            { "label": __trans("Lvl.Popups", "pds-blocks"), "value": "z-index-modal"},
+            { "label": __trans("Lvl.Dropdowns", "pds-blocks"), "value": "z-index-dropdown"},
         ],
 
         position_options: [
-            { "label": "Default", "value": ""},
-            { "label": "Fixed", "value": "position-fx"},
-            { "label": "Static", "value": "position-none"},
-            { "label": "Sticky", "value": "position-st"},
-            { "label": "Absolute", "value": "position-ab"},
-            { "label": "Relative", "value": "position-rv"},
-            { "label": "Sticky(S)", "value": "sticky-absolute"},
+            { "label": __trans("Default", "pds-blocks"), "value": ""},
+            { "label": __trans("Fixed", "pds-blocks"), "value": "position-fx"},
+            { "label": __trans("Static", "pds-blocks"), "value": "position-none"},
+            { "label": __trans("Sticky", "pds-blocks"), "value": "position-st"},
+            { "label": __trans("Absolute", "pds-blocks"), "value": "position-ab"},
+            { "label": __trans("Relative", "pds-blocks"), "value": "position-rv"},
+            { "label": __trans("Sticky(S)", "pds-blocks"), "value": "sticky-absolute"},
         ],
 
         preset_positions: [
-            { "label": "Default", "value": ""},
-            { "label": "Fill Area", "value": "position-full"},
-            { "label": "Centered", "value": "pos-center"},
-            { "label": "Centered Y", "value": "pos-center-y"},
-            { "label": "Centered X", "value": "pos-center-x"},
-            { "label": "After Area Y ", "value": "pos-after-y"},
-            { "label": "Before Area Y", "value": "pos-before-y"},
-            { "label": "After Area X", "value": "pos-after-x"},
-            { "label": "Before Area X", "value": "pos-before-x"},
+            { "label": __trans("Default", "pds-blocks"), "value": ""},
+            { "label": __trans("Fill Area", "pds-blocks"), "value": "position-full"},
+            { "label": __trans("Centered", "pds-blocks"), "value": "pos-center"},
+            { "label": __trans("Centered Y", "pds-blocks"), "value": "pos-center-y"},
+            { "label": __trans("Centered X", "pds-blocks"), "value": "pos-center-x"},
+            { "label": __trans("After Area Y ", "pds-blocks"), "value": "pos-after-y"},
+            { "label": __trans("Before Area Y", "pds-blocks"), "value": "pos-before-y"},
+            { "label": __trans("After Area X", "pds-blocks"), "value": "pos-after-x"},
+            { "label": __trans("Before Area X", "pds-blocks"), "value": "pos-before-x"},
         ],
 
         radius_sizes: [
@@ -791,37 +791,37 @@ window.PhenixBlocks.dataLists = {
 
         display_options: {
             "Mobile Screens" : [
-                { "label": "Flex", "value": "display-flex"},
-                { "label": "Grid", "value": "display-grid"},
-                { "label": "Block", "value": "display-block"},
-                { "label": "Flexbox", "value": "flexbox"},
-                { "label": "Inline-Block", "value": "inline-block"},
+                { "label": __trans("Flex", "pds-blocks"), "value": "display-flex"},
+                { "label": __trans("Grid", "pds-blocks"), "value": "display-grid"},
+                { "label": __trans("Block", "pds-blocks"), "value": "display-block"},
+                { "label": __trans("Flexbox", "pds-blocks"), "value": "flexbox"},
+                { "label": __trans("Inline-Block", "pds-blocks"), "value": "inline-block"},
                 { "label": "Hidden SM <i class='pxi-arrow-up'><i>", "value": "hidden"},
                 { "label": "Hidden SM <i class='pxi-arrow-down'><i>", "value": "hidden-sm-down"},
             ],
             "Tablet Screens" : [
-                { "label": "Flex MD", "value": "display-md-flex"},
-                { "label": "Grid MD", "value": "display-md-grid"},
-                { "label": "Block MD", "value": "display-md-block"},
+                { "label": __trans("Flex MD", "pds-blocks"), "value": "display-md-flex"},
+                { "label": __trans("Grid MD", "pds-blocks"), "value": "display-md-grid"},
+                { "label": __trans("Block MD", "pds-blocks"), "value": "display-md-block"},
                 { "label": "Hidden MD <i class='pxi-arrow-up'><i>", "value": "hidden-md-up"},
                 { "label": "Hidden MD <i class='pxi-arrow-down'><i>", "value": "hidden-md-down"},
-                { "label": "Inline-Block MD", "value": "inline-block-md"},
+                { "label": __trans("Inline-Block MD", "pds-blocks"), "value": "inline-block-md"},
             ],
             "Laptop Screens" : [
-                { "label": "Flex LG", "value": "display-lg-flex"},
-                { "label": "Grid LG", "value": "display-lg-grid"},
-                { "label": "Block LG", "value": "display-lg-block"},
+                { "label": __trans("Flex LG", "pds-blocks"), "value": "display-lg-flex"},
+                { "label": __trans("Grid LG", "pds-blocks"), "value": "display-lg-grid"},
+                { "label": __trans("Block LG", "pds-blocks"), "value": "display-lg-block"},
                 { "label": "Hidden LG <i class='pxi-arrow-up'><i>", "value": "hidden-lg-up"},
                 { "label": "Hidden LG <i class='pxi-arrow-down'><i>", "value": "hidden-lg-down"},
-                { "label": "Inline-Block LG", "value": "inline-block-lg"},
+                { "label": __trans("Inline-Block LG", "pds-blocks"), "value": "inline-block-lg"},
             ],
             "Desktop Screens" : [
-                { "label": "Flex XL", "value": "display-xl-flex"},
-                { "label": "Grid XL", "value": "display-xl-grid"},
-                { "label": "Block XL", "value": "display-xl-block"},
+                { "label": __trans("Flex XL", "pds-blocks"), "value": "display-xl-flex"},
+                { "label": __trans("Grid XL", "pds-blocks"), "value": "display-xl-grid"},
+                { "label": __trans("Block XL", "pds-blocks"), "value": "display-xl-block"},
                 { "label": "Hidden XL <i class='pxi-arrow-up'><i>", "value": "hidden-xl-up"},
                 { "label": "Hidden XL <i class='pxi-arrow-down'><i>", "value": "hidden-xl-down"},
-                { "label": "Inline-Block XG", "value": "inline-block-xl"},
+                { "label": __trans("Inline-Block XG", "pds-blocks"), "value": "inline-block-xl"},
             ],
         },
 
@@ -839,7 +839,7 @@ window.PhenixBlocks.dataLists = {
 
         background_options: {
             sizes : [
-                { label:"Default", value:"" },
+                { label:__trans("Default", "pds-blocks"), value:"" },
                 { label:"all-100", value:"bgs-100" },
                 { label:"all-auto", value:"bgs-auto"},
                 { label:"width-25", value:"bgw-25"},
@@ -855,7 +855,7 @@ window.PhenixBlocks.dataLists = {
             ],
         
             repeat : [
-                { label:"Default", value:"" },
+                { label:__trans("Default", "pds-blocks"), value:"" },
                 { label:"repeat", value: "bgr"},
                 { label:"repeat-x", value: "bgr-x"},
                 { label:"repeat-y", value: "bgr-y"},
@@ -863,7 +863,7 @@ window.PhenixBlocks.dataLists = {
             ],
         
             positions : [
-                { label:"Default", value:"" },
+                { label:__trans("Default", "pds-blocks"), value:"" },
                 { label:"top-start", value: "bgp-ts"},
                 { label:"top-center", value: "bgp-tc"},
                 { label:"top-end", value: "bgp-te"},
@@ -876,47 +876,47 @@ window.PhenixBlocks.dataLists = {
             ],
     
             animations : [
-                { label:"None", value:"" },
-                { label:"Animated X", value: "bg-animated-x"},
-                { label:"Animated Y", value: "bg-animated-y"},
-                { label:"BG Zooming", value: "bg-animated-zoom"},
-                { label:"BG Rotation", value: "bg-animated-gradient-rotation"},
+                { label:__trans("None", "pds-blocks"), value:"" },
+                { label:__trans("Animated X", "pds-blocks"), value: "bg-animated-x"},
+                { label:__trans("Animated Y", "pds-blocks"), value: "bg-animated-y"},
+                { label:__trans("BG Zooming", "pds-blocks"), value: "bg-animated-zoom"},
+                { label:__trans("BG Rotation", "pds-blocks"), value: "bg-animated-gradient-rotation"},
             ],
 
             overlay : [
-                { label:"None", value: ""},
-                { label:"Dark", value: "overlay-dark"},
-                { label:"Light", value: "overlay-light"},
-                { label:"Custom", value: "overlay-custom"},
+                { label:__trans("None", "pds-blocks"), value: ""},
+                { label:__trans("Dark", "pds-blocks"), value: "overlay-dark"},
+                { label:__trans("Light", "pds-blocks"), value: "overlay-light"},
+                { label:__trans("Custom", "pds-blocks"), value: "overlay-custom"},
             ],
         },
 
         border_styles: [
-            {"label": "Default",  "value": ""},
-            {"label": "Solid", "value": "border-solid"},
-            {"label": "Dashed", "value": "border-dashed"},
-            {"label": "Dotted", "value": "border-dotted "}
+            {"label": __trans("Default", "pds-blocks"),  "value": ""},
+            {"label": __trans("Solid", "pds-blocks"), "value": "border-solid"},
+            {"label": __trans("Dashed", "pds-blocks"), "value": "border-dashed"},
+            {"label": __trans("Dotted", "pds-blocks"), "value": "border-dotted "}
         ]
     },
 
     typography: {
         //===> Weights List <===//
         weights: [
-            { "label": "Default",  "value": ""},
-            { "label": "Thin",  "value": "weight-thin"},
-            { "label": "Light",  "value": "weight-light"},
-            { "label": "Extra Light",  "value": "weight-xlight"},
-            { "label": "Normal",  "value": "weight-normal"},
-            { "label": "Medium",  "value": "weight-medium"},
-            { "label": "Semi-Bold",  "value": "weight-bold"},
-            { "label": "Bold",  "value": "weight-strong"},
-            { "label": "Heavy",  "value": "weight-xbold"},
-            { "label": "Black",  "value": "weight-black"}
+            { "label": __trans("Default", "pds-blocks"),  "value": ""},
+            { "label": __trans("Thin", "pds-blocks"),  "value": "weight-thin"},
+            { "label": __trans("Light", "pds-blocks"),  "value": "weight-light"},
+            { "label": __trans("Extra Light", "pds-blocks"),  "value": "weight-xlight"},
+            { "label": __trans("Normal", "pds-blocks"),  "value": "weight-normal"},
+            { "label": __trans("Medium", "pds-blocks"),  "value": "weight-medium"},
+            { "label": __trans("Semi-Bold", "pds-blocks"),  "value": "weight-bold"},
+            { "label": __trans("Bold", "pds-blocks"),  "value": "weight-strong"},
+            { "label": __trans("Heavy", "pds-blocks"),  "value": "weight-xbold"},
+            { "label": __trans("Black", "pds-blocks"),  "value": "weight-black"}
         ],
 
         //===> Lineheight List <===//
         lineheight: [
-            { "label": "Default",  "value": ""},
+            { "label": __trans("Default", "pds-blocks"),  "value": ""},
             { "label": "100%",  "value": "lineheight-100"},
             { "label": "120%",  "value": "lineheight-120"},
             { "label": "130%",  "value": "lineheight-130"},
@@ -924,12 +924,12 @@ window.PhenixBlocks.dataLists = {
             { "label": "160%",  "value": "lineheight-160"},
             { "label": "170%",  "value": "lineheight-170"},
             { "label": "180%",  "value": "lineheight-180"},
-            { "label": "inherit",  "value": "lineheight-inherit"},
+            { "label": "inherit", "value": "lineheight-inherit"},
         ],
 
         shadows: {
             "Standard" : [
-                { "label": "None",  "value": ""},
+                { "label": __trans("None", "pds-blocks"),  "value": ""},
                 { "label": "DP-1", "value": "tx-shadow-dp-1"},
                 { "label": "DP-2", "value": "tx-shadow-dp-2"},
                 { "label": "DP-3", "value": "tx-shadow-dp-3"},
@@ -939,20 +939,20 @@ window.PhenixBlocks.dataLists = {
             ],
 
             "TailWind" : [
-                { "label": "Standard", "value": "tx-shadow-tw"},
-                { "label": "Small", "value": "tx-shadow-tw-sm"},
-                { "label": "Medium", "value": "tx-shadow-tw-md"},
-                { "label": "Large", "value": "tx-shadow-tw-lg"},
+                { "label": __trans("Standard", "pds-blocks"), "value": "tx-shadow-tw"},
+                { "label": __trans("Small", "pds-blocks"), "value": "tx-shadow-tw-sm"},
+                { "label": __trans("Medium", "pds-blocks"), "value": "tx-shadow-tw-md"},
+                { "label": __trans("Large", "pds-blocks"), "value": "tx-shadow-tw-lg"},
                 { "label": "xLarge", "value": "tx-shadow-tw-xl"},
                 { "label": "TW-2XL", "value": "tx-shadow-tw-2xl"},
             ],
         },
 
         families: [
-            { "label": "Default",  "value": ""},
-            { "label": "Primary",  "value": "primary-font"},
-            { "label": "Secondary",  "value": "secondary-font"},
-            { "label": "Style",  "value": "style-font"},
+            { "label": __trans("Default", "pds-blocks"),  "value": ""},
+            { "label": __trans("Primary", "pds-blocks"),  "value": "primary-font"},
+            { "label": __trans("Secondary", "pds-blocks"),  "value": "secondary-font"},
+            { "label": __trans("Style", "pds-blocks"),  "value": "style-font"},
         ],
     },
 };

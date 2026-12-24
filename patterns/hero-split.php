@@ -9,11 +9,11 @@
 defined('ABSPATH') || exit;
 
 $pds_strings = array(
-	'Phenix Blocks' => __('Phenix Blocks', 'pds-blocks'),
-	'Build a site your visitors remember' => __('Build a site your visitors remember', 'pds-blocks'),
-	'Ready-made pages and sections, clean typography and colours you set once. Launch a business site in an afternoon and keep improving it from the editor.' => __('Ready-made pages and sections, clean typography and colours you set once. Launch a business site in an afternoon and keep improving it from the editor.', 'pds-blocks'),
-	'Get started' => __('Get started', 'pds-blocks'),
-	'Our services' => __('Our services', 'pds-blocks'),
+	'Phenix Blocks' => _x('Phenix Blocks', 'pattern text', 'pds-blocks'),
+	'Build a site your visitors remember' => _x('Build a site your visitors remember', 'pattern text', 'pds-blocks'),
+	'Ready-made pages and sections, clean typography and colours you set once. Launch a business site in an afternoon and keep improving it from the editor.' => _x('Ready-made pages and sections, clean typography and colours you set once. Launch a business site in an afternoon and keep improving it from the editor.', 'pattern text', 'pds-blocks'),
+	'Get started' => _x('Get started', 'pattern text', 'pds-blocks'),
+	'Our services' => _x('Our services', 'pattern text', 'pds-blocks'),
 );
 
 // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- block markup written by the blocks' save(); pds_blocks_pattern_markup() escapes each translation

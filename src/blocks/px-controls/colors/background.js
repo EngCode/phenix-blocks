@@ -160,26 +160,26 @@ const PhenixBackground = (props) => {
                 {/*===> Type Select <===*/}
                 {!colorsOnly && !onlyCG ? 
                     <PhenixSelect key="bg-type" className="col-5" name="bg-type" value={type || ""} onChange={(target) => set_type(target.value)} options={[
-                        { label: 'color',   value: 'color' },
-                        { label: 'image',   value: 'image' },
-                        { label: 'gradient',   value: 'gradient' },
-                        { label: 'video',   value: 'video' },
-                        { label: '3D Viewer',   value: '3d-viewer' },
+                        { label: __("Color", "pds-blocks"),   value: 'color' },
+                        { label: __("Image", "pds-blocks"),   value: 'image' },
+                        { label: __("Gradient", "pds-blocks"),   value: 'gradient' },
+                        { label: __("Video", "pds-blocks"),   value: 'video' },
+                        { label: __("3D Viewer", "pds-blocks"),   value: '3d-viewer' },
                     ]}/>
                 : onlyCG ? 
                     <PhenixSelect key="bg-type" className="col-5" name="bg-type" value={type || ""} onChange={(target) => set_type(target.value)} options={[
-                        { label: 'color',   value: 'color' },
-                        { label: 'gradient',   value: 'gradient' },
+                        { label: __("Color", "pds-blocks"),   value: 'color' },
+                        { label: __("Gradient", "pds-blocks"),   value: 'gradient' },
                     ]}/>
                 : null}
             </div>
             {/*===> Panel <===*/}
             <div className={`flexbox flow-columns options-list ${type !== "image"  && type !== "video" && type !== "embed" ? 'pdy-15 pdx-10 bg-white border-1 border-solid border-alpha-20 radius-md radius-bottom' : 'pdt-5'} ${isOpen ? 'px-active' : 'hidden'} fluid px-scrollbar overflow-y-auto`} style={{gap:"10px", maxHeight: "calc(100vh - 350px)"}}>
                 {type === "image" || type === "video" || type === "3d-viewer" ? <>
-                    <MediaUploader key="upload-file" size="small" label={`${type === "video" ? "Video File" : "Image File"}`} value={!value || type === "video" ? PhenixBlocks.palette.placeholder : value} setValue={setBackground}></MediaUploader>
+                    <MediaUploader key="upload-file" size="small" label={type === "video" ? __("Video File", "pds-blocks") : __("Image File", "pds-blocks")} value={!value || type === "video" ? PhenixBlocks.palette.placeholder : value} setValue={setBackground}></MediaUploader>
 
                     {/* ===> Cover File <=== */}
-                    {type === "video" ? <MediaUploader label="Cover File" key="upload-cover-file" size="small" value={!cover ? PhenixBlocks.palette.placeholder : cover} setValue={setCover}></MediaUploader> : null}
+                    {type === "video" ? <MediaUploader label={__("Cover File", "pds-blocks")} key="upload-cover-file" size="small" value={!cover ? PhenixBlocks.palette.placeholder : cover} setValue={setCover}></MediaUploader> : null}
                 </> : null}
                 {/*===> Colors Set <====*/}
                 <div className='flexbox' style={{"gap": "0.75rem"}}>

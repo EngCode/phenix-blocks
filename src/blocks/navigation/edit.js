@@ -203,10 +203,10 @@ export default function Edit(props) {
                 <div className='pds-field-pair'>
                     <div><PhenixSelect key={`tag-${attributes.tagName}`} name="tagName" label={__("HTML Wrapper", "pds-blocks")} placeholder={__("div", "pds-blocks")} value={attributes.tagName} onChange={set_value} options={PhenixBlocks.dataLists.nav_tags} /></div>
                     <div><PhenixSelect key={`type-${attributes.menu_type}`} name="menu_type" label={__("Menu Type", "pds-blocks")} placeholder={__("Menu Type", "pds-blocks")} value={attributes.menu_type} onChange={set_value} options={[
-                        { label: 'Classic',  value: 'classic' },
-                        { label: 'Taxonomies',  value: 'taxonomies' },
-                        { label: 'Posts List',  value: 'posts' },
-                        { label: 'Custom Items',  value: 'custom' },
+                        { label: __("Classic", "pds-blocks"),  value: 'classic' },
+                        { label: __("Taxonomies", "pds-blocks"),  value: 'taxonomies' },
+                        { label: __("Posts List", "pds-blocks"),  value: 'posts' },
+                        { label: __("Custom Items", "pds-blocks"),  value: 'custom' },
                     ]} /></div>
                 </div>
                 {/*===> Menu Source: a menu location, or a taxonomy / post type <===*/}
@@ -229,8 +229,8 @@ export default function Edit(props) {
                 </div>}
                 {/*===> Direction <===*/}
                 <PhenixSelect name="direction" key={`direction-${attributes.direction}`} label={__("Direction", "pds-blocks")} value={attributes.direction} onChange={set_value} options={[
-                    { label: 'Vertical',  value: 'px-vertical' },
-                    { label: 'Horizontal',  value: 'flexbox' },
+                    { label: __("Vertical", "pds-blocks"),  value: 'px-vertical' },
+                    { label: __("Horizontal", "pds-blocks"),  value: 'flexbox' },
                 ]} />
                 <OptionChips items={[
                     {name: "hover", value: "boolean", label: __("Open on Hover", "pds-blocks"), checked: attributes.hover || false, onChange: set_value},
@@ -249,15 +249,15 @@ export default function Edit(props) {
             {attributes.responsive ? <PanelBody className="pds-ui" title={__("Responsive", "pds-blocks")} initialOpen={true}>
                 <div className='pds-field-pair'>
                     <div><PhenixSelect name="mobile_mode" key={`mode-${attributes.mobile_mode}`} label={__("Mode", "pds-blocks")} value={attributes.mobile_mode} onChange={set_value} options={[
-                        { label: 'Default', value: '' },
-                        { label: 'Dropdown', value: 'dropdown' },
-                        { label: 'Offcanvas', value: 'custom' },
+                        { label: __("Default", "pds-blocks"), value: '' },
+                        { label: __("Dropdown", "pds-blocks"), value: 'dropdown' },
+                        { label: __("Offcanvas", "pds-blocks"), value: 'custom' },
                     ]}/></div>
                     <div><PhenixSelect name="effect" key={`effect-${attributes.effect}`} label={__("Effect", "pds-blocks")} value={attributes.effect} onChange={set_value} options={[
-                        { label: 'Default', value: '' },
-                        { label: 'Sliding', value: 'slide' },
-                        { label: 'Fading', value: 'fade' },
-                        { label: 'Custom', value: 'custom' },
+                        { label: __("Default", "pds-blocks"), value: '' },
+                        { label: __("Sliding", "pds-blocks"), value: 'slide' },
+                        { label: __("Fading", "pds-blocks"), value: 'fade' },
+                        { label: __("Custom", "pds-blocks"), value: 'custom' },
                     ]}/></div>
                 </div>
                 <PhenixSelect name="collapse" key={`collapse-${attributes.collapse}`} label={__("Collapse Below", "pds-blocks")} value={attributes.collapse || "md"} onChange={set_value} options={[

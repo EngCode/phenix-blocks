@@ -9,21 +9,21 @@
 defined('ABSPATH') || exit;
 
 $pds_strings = array(
-	'Why choose us' => __('Why choose us', 'pds-blocks'),
-	'Everything a small business site needs' => __('Everything a small business site needs', 'pds-blocks'),
-	'Sections that fit together, so a new page takes minutes instead of days.' => __('Sections that fit together, so a new page takes minutes instead of days.', 'pds-blocks'),
-	'Ready-made pages' => __('Ready-made pages', 'pds-blocks'),
-	'Home, about, services and contact pages you can insert from the page list and edit in place.' => __('Home, about, services and contact pages you can insert from the page list and edit in place.', 'pds-blocks'),
-	'One design system' => __('One design system', 'pds-blocks'),
-	'Colours, fonts and spacing live in one place. Change them once and every page follows.' => __('Colours, fonts and spacing live in one place. Change them once and every page follows.', 'pds-blocks'),
-	'Right-to-left ready' => __('Right-to-left ready', 'pds-blocks'),
-	'Layouts mirror for Arabic and other right-to-left languages.' => __('Layouts mirror for Arabic and other right-to-left languages.', 'pds-blocks'),
-	'Light pages' => __('Light pages', 'pds-blocks'),
-	'Pages load the styles they use and little else.' => __('Pages load the styles they use and little else.', 'pds-blocks'),
-	'Accessible' => __('Accessible', 'pds-blocks'),
-	'Readable contrast, visible keyboard focus and real headings on every pattern.' => __('Readable contrast, visible keyboard focus and real headings on every pattern.', 'pds-blocks'),
-	'Blocks that fit together' => __('Blocks that fit together', 'pds-blocks'),
-	'Sliders, menus, popups, query grids and more, all on the same spacing scale.' => __('Sliders, menus, popups, query grids and more, all on the same spacing scale.', 'pds-blocks'),
+	'Why choose us' => _x('Why choose us', 'pattern text', 'pds-blocks'),
+	'Everything a small business site needs' => _x('Everything a small business site needs', 'pattern text', 'pds-blocks'),
+	'Sections that fit together, so a new page takes minutes instead of days.' => _x('Sections that fit together, so a new page takes minutes instead of days.', 'pattern text', 'pds-blocks'),
+	'Ready-made pages' => _x('Ready-made pages', 'pattern text', 'pds-blocks'),
+	'Home, about, services and contact pages you can insert from the page list and edit in place.' => _x('Home, about, services and contact pages you can insert from the page list and edit in place.', 'pattern text', 'pds-blocks'),
+	'One design system' => _x('One design system', 'pattern text', 'pds-blocks'),
+	'Colours, fonts and spacing live in one place. Change them once and every page follows.' => _x('Colours, fonts and spacing live in one place. Change them once and every page follows.', 'pattern text', 'pds-blocks'),
+	'Right-to-left ready' => _x('Right-to-left ready', 'pattern text', 'pds-blocks'),
+	'Layouts mirror for Arabic and other right-to-left languages.' => _x('Layouts mirror for Arabic and other right-to-left languages.', 'pattern text', 'pds-blocks'),
+	'Light pages' => _x('Light pages', 'pattern text', 'pds-blocks'),
+	'Pages load the styles they use and little else.' => _x('Pages load the styles they use and little else.', 'pattern text', 'pds-blocks'),
+	'Accessible' => _x('Accessible', 'pattern text', 'pds-blocks'),
+	'Readable contrast, visible keyboard focus and real headings on every pattern.' => _x('Readable contrast, visible keyboard focus and real headings on every pattern.', 'pattern text', 'pds-blocks'),
+	'Blocks that fit together' => _x('Blocks that fit together', 'pattern text', 'pds-blocks'),
+	'Sliders, menus, popups, query grids and more, all on the same spacing scale.' => _x('Sliders, menus, popups, query grids and more, all on the same spacing scale.', 'pattern text', 'pds-blocks'),
 );
 
 // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- block markup written by the blocks' save(); pds_blocks_pattern_markup() escapes each translation

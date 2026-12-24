@@ -9,8 +9,9 @@
 defined('ABSPATH') || exit;
 
 $pds_strings = array(
-	'Services' => __('Services', 'pds-blocks'),
-	'Everything we can do for you' => __('Everything we can do for you', 'pds-blocks'),
+	'Services' => _x('Services', 'pattern text', 'pds-blocks'),
+	'Everything we can do for you' => _x('Everything we can do for you', 'pattern text', 'pds-blocks'),
+	'Read more' => _x('Read more', 'pattern text', 'pds-blocks'),
 );
 
 // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- block markup written by the blocks' save(); pds_blocks_pattern_markup() escapes each translation

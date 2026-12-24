@@ -17,19 +17,19 @@ import { faVersion, iconFamily, iconsFile, defaultIconType } from './icons-files
 const PhenixIcons = (props) => {
     //===> Icon Sets Config <===//
     const faTypes = [
-        { value: 'fab', label: 'Brands' },
-        { value: 'far', label: 'Regular' },
-        { value: 'fas', label: 'Solid' },
+        { value: 'fab', label: __("Brands", "pds-blocks") },
+        { value: 'far', label: __("Regular", "pds-blocks") },
+        { value: 'fas', label: __("Solid", "pds-blocks") },
     ];
 
     // UI Icons: combined style + weight classes
     const uiTypes = [
-        { value: 'fi-straight fi-regular', label: 'Regular Straight' },
-        { value: 'fi-straight fi-bold', label: 'Bold Straight' },
-        { value: 'fi-straight fi-solid', label: 'Solid Straight' },
-        { value: 'fi-rounded fi-regular', label: 'Regular Rounded' },
-        { value: 'fi-rounded fi-bold', label: 'Bold Rounded' },
-        { value: 'fi-rounded fi-solid', label: 'Solid Rounded' },
+        { value: 'fi-straight fi-regular', label: __("Regular Straight", "pds-blocks") },
+        { value: 'fi-straight fi-bold', label: __("Bold Straight", "pds-blocks") },
+        { value: 'fi-straight fi-solid', label: __("Solid Straight", "pds-blocks") },
+        { value: 'fi-rounded fi-regular', label: __("Regular Rounded", "pds-blocks") },
+        { value: 'fi-rounded fi-bold', label: __("Bold Rounded", "pds-blocks") },
+        { value: 'fi-rounded fi-solid', label: __("Solid Rounded", "pds-blocks") },
     ];
 
     //===> Value Parser <===//
@@ -269,7 +269,7 @@ const PhenixIcons = (props) => {
                 {/*===> Buttons List <===*/}
                 <div className="bg-alpha-05 fluid pdx-15 pdy-10 icons-listing align-center flexbox px-scrollbar overflow-y-auto mb-10 divider-y" style={{gap:"10px", maxHeight: "220px"}}>
                     {state.iconsList.length > 0 ? 
-                        makeButtons(state.iconsPages[state.iconsPage], state.iconType) : "No Icons Found."
+                        makeButtons(state.iconsPages[state.iconsPage], state.iconType) : __("No icons found.", "pds-blocks")
                     }
                 </div>
                 {/*===> Pagination <===*/}

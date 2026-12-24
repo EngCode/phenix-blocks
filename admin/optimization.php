@@ -36,23 +36,23 @@
         // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- pds_add_admin_page() returns the admin page markup, escaped where it prints values
         echo pds_add_admin_page(
             //==> Page Title <==//
-            'Optimization',
+            __('Optimization', 'pds-blocks'),
             //==> Page Description <==//
-            'front-end optimization, plugin assets, image sizes and updates.',
+            __('front-end optimization, plugin assets, image sizes and updates.', 'pds-blocks'),
             //==> Options Form Slug <==//
             'pds-optimization',
             //==> Tabs List <==//
             array(
                 //==> Tabs Panel <==//
                 array(
-                    "title" => "Optimization",
+                    "title" => __('Optimization', 'pds-blocks'),
                     "slug"  => "pds-optimization-options",
                     "icon"  => "pxi-trending-up",
                     "content" => 'pds_optimization_panel',
                 ),
                 //==> Tabs Panel <==//
                 array(
-                    "title" => "Image Sizes",
+                    "title" => __('Image Sizes', 'pds-blocks'),
                     "slug"  => "pds-image-sizes",
                     "icon"  => "pxi-image",
                     "content" => 'pds_image_sizes_panel',

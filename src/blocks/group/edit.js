@@ -152,9 +152,9 @@ export default function Edit({ attributes, setAttributes, clientId, part }) {
                     </div> : null}
                     {/*===> Self Align <===*/}
                     <PhenixSelect name={`align-self${screenPoint}`} size="normal" placeholder={__("None", "pds-blocks")} className="stacked-options" label={__("Self Align", "pds-blocks")} value={PhenixBlocks.alignSelfValue(attributes.flexbox, screenPoint)} onChange={set_flexbox} options={[
-                        {label: "Start", value: `align-self${screenPoint}-start`},
-                        {label: "Center", value: `align-self${screenPoint}-center`},
-                        {label: "End", value: `align-self${screenPoint}-end`}
+                        {label: __("Start", "pds-blocks"), value: `align-self${screenPoint}-start`},
+                        {label: __("Center", "pds-blocks"), value: `align-self${screenPoint}-center`},
+                        {label: __("End", "pds-blocks"), value: `align-self${screenPoint}-end`}
                     ]} />
                     {/*===> Flexbox Layout <===*/}
                     {attributes.isFlexbox ? <div className='mt-20'>

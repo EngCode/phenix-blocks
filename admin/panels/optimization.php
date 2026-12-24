@@ -10,19 +10,19 @@
             pds_toggle_controls(array(
                 array(
                     "name"  => 'pds_jquery_remove',
-                    "title" => 'Remove jQuery',
+                    "title" => __('Remove jQuery', 'pds-blocks'),
                 ),
                 array(
                     "name"  => 'pds_head_cleaner',
-                    "title" => 'Header Optimizer',
+                    "title" => __('Header Optimizer', 'pds-blocks'),
                 ),
                 array(
                     "name"  => 'pds_blocks_optimizer',
-                    "title" => 'GB Blocks Optimizer',
+                    "title" => __('GB Blocks Optimizer', 'pds-blocks'),
                 ),
                 array(
                     "name"  => 'pds_remove_layout_support',
-                    "title" => 'Remove Core Layout Styles',
+                    "title" => __('Remove Core Layout Styles', 'pds-blocks'),
                     "value" => PDS_Optimizer::is_on('pds_remove_layout_support'),
                 ),
                 array(
@@ -59,23 +59,23 @@
             pds_toggle_controls(array(
                 array(
                     "name"  => 'pds_wpc7_cleaner',
-                    "title" => 'Contact Form 7',
+                    "title" => __('Contact Form 7', 'pds-blocks'),
                 ),
                 array(
                     "name"  => 'pds_newsletter_css',
-                    "title" => 'Newsletter CSS',
+                    "title" => __('Newsletter CSS', 'pds-blocks'),
                 ),
                 array(
                     "name"  => 'pds_woo_status',
-                    "title" => 'Enable WooCommerce',
+                    "title" => __('Enable WooCommerce', 'pds-blocks'),
                 ),
                 array(
                     "name"  => 'pds_woo_js',
-                    "title" => 'WooCommerce JS',
+                    "title" => __('WooCommerce JS', 'pds-blocks'),
                 ),
                 array(
                     "name"  => 'pds_woo_css',
-                    "title" => 'WooCommerce CSS',
+                    "title" => __('WooCommerce CSS', 'pds-blocks'),
                 ),
             ));
 

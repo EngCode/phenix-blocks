@@ -4,7 +4,7 @@
  *   npm run patterns        (needs the test site of `npm run test:server`, as the Phenix skill check does)
  *
  * - Each tree is serialized with the blocks' own save() and checked by skills/phenix-blocks/scripts/check.mjs.
- * - Every Text content and Button label is made translatable: the pattern file lists it with __(), and
+ * - Every Text and Accordion Trigger content and Button label is made translatable: the pattern file lists it with _x(), and
  *   pds_blocks_pattern_markup() (inc/pds-patterns.php) writes the translation into the block comment and the HTML.
  * - Page patterns (scripts/patterns/patterns.json "pages") are lists of section pattern references.
  * - Links to https://pds-pattern-home.invalid/ become the site's home URL, and images on
@@ -32,10 +32,10 @@ try {
 //===> PHP single-quoted string <===//
 const php = text => `'${String(text).replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`;
 
-//===> Text that is translated: Text contents and Button labels with letters, not emails or phone numbers <===//
+//===> Text that is translated: Text and Accordion Trigger contents and Button labels with letters, not emails or phone numbers <===//
 const strings = (block, list = new Set()) => {
-    const value = block.name === 'phenix/text' ? block.attributes?.content : block.name === 'phenix/button' ? block.attributes?.label : null;
-    if (value && /\p{L}/u.test(value) && !/[@<>&"]/.test(value) && !value.includes('--') && !block.attributes?.metadata?.bindings) list.add(value);
+    const value = ['phenix/text', 'phenix/accordion-trigger'].includes(block.name) ? block.attributes?.content : block.name === 'phenix/button' ? block.attributes?.label : null;
+    if (value && /\p{L}/u.test(value) && !/[@<>&"]/.test(value) && !value.includes('--') && !block.attributes?.metadata?.bindings?.[block.name === 'phenix/button' ? 'label' : 'content']) list.add(value);
     (block.innerBlocks || []).forEach(inner => strings(inner, list));
     return list;
 };
@@ -57,7 +57,7 @@ for (const name of trees) {
         if (!markup.includes(`"${text}"`) || !markup.includes(`>${text}<`)) { console.error(`patterns: "${text}" in ${slug} is not plain text in the saved markup`); process.exit(1); }
     }
 
-    const table = list.map(text => `\t${php(text)} => __(${php(text)}, 'pds-blocks'),`).join('\n');
+    const table = list.map(text => `\t${php(text)} => _x(${php(text)}, 'pattern text', 'pds-blocks'),`).join('\n');
     writeFileSync(join('patterns', `${slug}.php`), header(info.title, 'section') +
         `$pds_strings = array(\n${table}\n);\n\n` +
         `// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- block markup written by the blocks' save(); pds_blocks_pattern_markup() escapes each translation\n` +

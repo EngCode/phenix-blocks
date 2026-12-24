@@ -9,11 +9,11 @@
 defined('ABSPATH') || exit;
 
 $pds_strings = array(
-	'Projects delivered' => __('Projects delivered', 'pds-blocks'),
-	'Years of experience' => __('Years of experience', 'pds-blocks'),
-	'Clients who return' => __('Clients who return', 'pds-blocks'),
-	'24h' => __('24h', 'pds-blocks'),
-	'Average reply time' => __('Average reply time', 'pds-blocks'),
+	'Projects delivered' => _x('Projects delivered', 'pattern text', 'pds-blocks'),
+	'Years of experience' => _x('Years of experience', 'pattern text', 'pds-blocks'),
+	'Clients who return' => _x('Clients who return', 'pattern text', 'pds-blocks'),
+	'24h' => _x('24h', 'pattern text', 'pds-blocks'),
+	'Average reply time' => _x('Average reply time', 'pattern text', 'pds-blocks'),
 );
 
 // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- block markup written by the blocks' save(); pds_blocks_pattern_markup() escapes each translation

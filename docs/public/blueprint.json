@@ -11,7 +11,7 @@
     { "step": "login" },
     {
       "step": "installPlugin",
-      "pluginData": { "resource": "url", "url": "https://github.com/EngCode/phenix-blocks/releases/download/v1.9.1/pds-blocks-1.9.1.zip" },
+      "pluginData": { "resource": "url", "url": "https://github.com/EngCode/phenix-blocks/releases/download/v1.9.2/pds-blocks-1.9.2.zip" },
       "options": { "activate": true }
     },
     { "step": "setSiteOptions", "options": { "blogname": "Phenix Site", "permalink_structure": "/%postname%/" } },

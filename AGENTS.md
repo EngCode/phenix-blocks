@@ -4,12 +4,12 @@
 > How the code works is in the internals pages in `wiki/` (published as the GitHub wiki). Read the page
 > for the part you are about to change. The detailed style guide is `info-private/SKILL.md` (private).
 
-- **Last updated:** 2026-12-22
+- **Last updated:** 2026-12-23
 - **Axiom project:** Phenix Blocks (`PB`)
 - **Branches:**
   - `v2.0.0-alpha` is the v2 line (current version 2.0.0-alpha.2).
   - `main` is kept equal to it until 2.0.0 ships.
-  - `v1.x` carries every 1.x release. Since 1.7.0 each release is the v2.0.0-alpha code merged into v1.x (one merge commit, version files and changelog kept on v1.x), with Requires at least 6.8 / PHP 8.0, so 1.x sites get v2 work through the updater. Latest: 1.9.1 (2026-12-23: WordPress.org review fixes, popup fix). From here releases are slower: 1.9.x up to 1.9.15 if needed, then 2.0.0 (owner, 2026-12-20).
+  - `v1.x` carries every 1.x release. Since 1.7.0 each release is the v2.0.0-alpha code merged into v1.x (one merge commit, version files and changelog kept on v1.x), with Requires at least 6.8 / PHP 8.0, so 1.x sites get v2 work through the updater. Latest: 1.9.2 (2026-12-23: tabs, accordion, timer, progress, languages and maps blocks, settings fix). From here releases are slower: 1.9.x up to 1.9.15 if needed, then 2.0.0 (owner, 2026-12-20).
 - **Maintainer:** Abdullah Ramadan — https://phenixthemes.com
 
 ---

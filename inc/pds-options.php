@@ -36,6 +36,21 @@ if (!function_exists('pds_option_renames')) :
     }
 endif;
 
+//====> New or Existing Site <====//
+if (!function_exists('pds_site_ran_before')) :
+    /**
+     * Whether this site already ran Phenix Blocks (any version stored some of these options)
+     * @since Phenix Blocks 2.0.0-alpha.2
+     * @return bool
+    */
+    function pds_site_ran_before() {
+        foreach (array('pds_defaults_version', 'pds_types', 'pds_fonts', 'pds_icon_font') as $option) {
+            if (get_option($option, null) !== null) return true;
+        }
+        return false;
+    }
+endif;
+
 //====> Copy the Old Options Once <====//
 if (!function_exists('pds_options_migrate')) :
     /**
@@ -48,12 +63,7 @@ if (!function_exists('pds_options_migrate')) :
         if (get_option('pds_options_prefixed')) return;
 
         //===> The old names are generic: on a site that never ran Phenix Blocks they belong to other code <===//
-        $ran_before = false;
-        foreach (array('pds_defaults_version', 'pds_types', 'pds_fonts', 'pds_icon_font') as $option) {
-            if (get_option($option, null) !== null) { $ran_before = true; break; }
-        }
-
-        if ($ran_before) {
+        if (pds_site_ran_before()) {
             $moved = array();
             foreach (pds_option_renames() as $old => $new) {
                 $value = get_option($old, null);
@@ -63,12 +73,49 @@ if (!function_exists('pds_options_migrate')) :
                 $moved[$old] = false;
             }
             if ($moved && function_exists('wp_set_option_autoload_values')) wp_set_option_autoload_values($moved);
+
+            //===> Requests can arrive together: when another one saved a new name first, add_option() writes nothing and this
+            //     request still remembers the option as missing. Forget that, so it reads the saved value, and the default
+            //     options (pds_blocks_default_values) do not overwrite it. <===//
+            wp_cache_delete('notoptions', 'options');
+            wp_cache_delete('alloptions', 'options');
         }
 
         update_option('pds_options_prefixed', '1', true);
     }
 
     pds_options_migrate();
+endif;
+
+//====> Defaults Only Existing Sites Keep <====//
+if (!function_exists('pds_options_keep_defaults')) :
+    /**
+     * New sites start without the old sample data (pds-defaults.json). A site that already ran Phenix Blocks and
+     * never stored one of these options was using its old default: store that value (pds-defaults-existing.json) for it, on the
+     * first load of a new version. A stored value is never changed.
+     * In pds-defaults.json these options come before the ones pds_site_ran_before() reads, so a new site being set up by
+     * another request at the same moment is never taken for an existing one.
+     * @since Phenix Blocks 2.0.0-alpha.2
+     * @return void
+    */
+    function pds_options_keep_defaults() {
+        if (get_option('pds_defaults_version') === PDS_BLOCKS_VERSION || !pds_site_ran_before()) return;
+
+        //===> Requests can arrive together: look in the database again before adding and after <===//
+        wp_cache_delete('notoptions', 'options');
+        wp_cache_delete('alloptions', 'options');
+        $added = false;
+        foreach ((array) json_decode((string) file_get_contents(PDS_BLOCKS_PATH . 'assets/json/pds-defaults-existing.json')) as $option => $value) {
+            if (get_option($option, null) !== null) continue;
+            add_option($option, $value, '', $option === 'pds_block_patterns' ? false : null);
+            $added = true;
+        }
+        if (!$added) return;
+        wp_cache_delete('notoptions', 'options');
+        wp_cache_delete('alloptions', 'options');
+    }
+
+    pds_options_keep_defaults();
 endif;
 
 //====> Clean a Saved Value <====//

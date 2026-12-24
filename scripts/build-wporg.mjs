@@ -59,10 +59,14 @@ const changes = {
         delete schemas.blocks['phenix/custom-code'];
         return JSON.stringify(schemas, null, 2) + '\n';
     },
+    'assets/json/pds-defaults-existing.json': text => {
+        const existing = JSON.parse(text);
+        existing.pds_block_patterns = [];
+        for (const type of existing.pds_types) delete type.template;
+        return JSON.stringify(existing);
+    },
     'assets/json/pds-defaults.json': text => {
         const defaults = JSON.parse(text);
-        defaults.pds_block_patterns = [];
-        for (const type of defaults.pds_types) delete type.template;
         //===> No request to Google before the site owner chooses a Google font <===//
         defaults.pds_gfonts = '';
         Object.assign(defaults.pds_fonts, { style: 'somar-sans', style_rtl: 'somar-sans' });

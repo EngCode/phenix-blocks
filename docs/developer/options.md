@@ -11,16 +11,16 @@ title: "Options"
 
 | Option | Screen | REST | Bundled default |
 |---|---|---|---|
-| `pds_types` | Data Manager | yes | list, 1 items |
+| `pds_types` | Data Manager | yes | `[]` |
 | `pds_metabox` | Data Manager | yes | `[]` |
 | `pds_taxonomies` | Data Manager | yes | `[]` |
 | `pds_menu_locations` | Data Manager | yes | list, 3 items |
-| `pds_block_patterns` | Data Manager | yes | list, 15 items |
-| `pds_users_roles` | Data Manager | yes | object, 5 keys |
-| `pds_theme_parts` | Data Manager | yes | object, 9 keys |
+| `pds_block_patterns` | Data Manager | yes | `[]` |
+| `pds_users_roles` | Data Manager | yes | `[]` |
+| `pds_theme_parts` | Data Manager | yes | `[]` |
 | `pds_countries_list` | Data Manager | yes | — |
 | `pds_theme_templates` | Data Manager | yes | `""` |
-| `pds_templates_meta` | Data Manager | yes | object, 1 keys |
+| `pds_templates_meta` | Data Manager | yes | `[]` |
 | `pds_parts_meta` | Data Manager | yes | — |
 | `pds_custom_pallete` | Data Manager | yes | `""` |
 | `pds_gfonts` | Design System | yes | `"on"` |

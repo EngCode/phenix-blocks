@@ -52,6 +52,9 @@
         function pds_blocks_default_values($force = false) {
             if (!$force && get_option('pds_defaults_version') === PDS_BLOCKS_VERSION) return;
 
+            //===> add_option() overwrites an option this request remembers as missing: look in the database again <===//
+            wp_cache_delete('notoptions', 'options');
+
             //===> Add Options if not Exist (the read fallback is off meanwhile, so add_option sees what is really stored) <===//
             $GLOBALS["pds_defaults_writing"] = true;
             foreach (pds_get_default_options() as $key => $value) { add_option($key, $value); }

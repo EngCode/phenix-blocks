@@ -121,6 +121,8 @@ Phase 3: separate the editor and admin from the Phenix front-end design system.
 - **`pds_blocks_options_render()`** (PB-111): deprecated, removed in 2.0.0. It stays only as the fallback for Posts Query, Taxonomies and Breadcrumbs saved before 2.0.0-alpha.2; convert them in Design System → Block Migration. Other callers get a `_deprecated_function` notice.
 
 ### Fixed
+- **New sites start clean**: a new install no longer gets the "Blog Posts" post type, which replaced the WordPress Posts, opened every new post with a long Arabic sample article, added a blog archive at `/post/` and put posts under `/post/` whatever the Permalinks setting said. The 15 old demo patterns (images from a local site, old download links) and the file list of an old theme are gone too; the plugin's own patterns stay. Existing sites keep all of these, saved or not.
+- **Settings after updating from 1.9.0 or older**: when several visitors arrived at once on the first load after the update, some saved settings (menu locations, block patterns, excerpt length and the optimizer switches) could go back to their defaults. The saved values are now always kept.
 - **Color panel of half-width fields** (PB-610): in Hover & Active, Dynamic Menu and Border, the panel opens as wide as the row, over the fields below without moving them, and closes from the toggle (its text and icon too), a click outside or Escape. Long color names stay on one line.
 - **Dropdown**: a click outside closes the open dropdown (a dropdown alone on the page stayed open), and its button gets `aria-expanded`.
 - **Settings are cleaned before they are saved**, from the settings pages and the options endpoint; font names are cleaned again when printed in CSS.

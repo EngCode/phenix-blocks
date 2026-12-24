@@ -14,7 +14,7 @@ Two ways to make a page with Phenix Blocks: start from a ready-made one, or buil
 3. Click any text to change it. To change a picture, select it and set its **Source**.
 4. Click **Publish**.
 
-![The Choose a pattern window](/images/first-page/choose-pattern.webp)
+![The four Phenix pages in the Choose a pattern window, under General Pages](/images/getting-started/choose-pattern.webp)
 
 The other pages in that window come from your theme. If the window doesn't open, use the **+** button at the top left, then **Patterns → General Pages**. Single sections (hero, features, pricing, FAQ) are there too: see [Patterns](/editor/patterns).
 
@@ -45,7 +45,7 @@ You will make two columns that stand side by side on a computer and stack on a p
 7. **The second column.** Click **Grid Column** in the path at the bottom of the editor. In the block's toolbar, open **⋮** and choose **Duplicate**. Change the text of the copy.
 8. Click **Publish** and open the page. Make the window narrow to see the columns stack.
 
-![Two columns in the editor, with the path at the bottom and the column's options in the sidebar](/images/first-page/two-columns.webp)
+![Two columns in the editor, with the path at the bottom and the column's options in the sidebar](/images/getting-started/two-columns.webp)
 
 ::: tip A block landed under the section, not inside it?
 The **+** button at the top left adds a block *after* the selected one. To add a block inside another, click the empty line inside it, or the **+** in its corner. You can also drag blocks into place in the **Document Overview** list (top left).

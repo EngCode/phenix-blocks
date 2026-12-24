@@ -1,6 +1,6 @@
 ---
 title: "Installation"
-verified: 2026-12-01
+verified: 2026-12-24
 source: https://phenix-projects.test/blog/blocks-docs/installation/
 source_modified: 2025-03-31
 ---
@@ -22,11 +22,11 @@ Phenix Blocks is the WordPress plugin of the Phenix Design System: a block libra
 4. Only if you downloaded a theme: **Appearance → Themes → Add New → Upload Theme**, choose the theme ZIP and activate it.
 5. Follow the theme's setup wizard, if it has one.
 
-![Permalinks](/images/2024/01/01-permalinks-png.avif)
+![Post name chosen on the Permalinks screen](/images/getting-started/permalinks.webp)
 
-![Upload the plugin](/images/2024/01/03-plugin.PNG-png.avif)
+![The Upload Plugin form](/images/getting-started/upload-plugin.webp)
 
-![Upload the theme](/images/2024/01/02-theme-png.avif)
+![The Upload Theme form](/images/getting-started/upload-theme.webp)
 
 A **Design System** menu appears in the dashboard. Choose your fonts and icons there ([General Settings](./general-settings)), then [build your first page](./first-page).
 
@@ -49,7 +49,5 @@ Themes from Phenix Themes come with their demo content as an All-in-One WP Migra
 1. **All-in-One WP Migration → Import**.
 2. **Import From → File**, and choose the theme's `.wpress` file.
 3. When it's done, save **Settings → Permalinks** once again.
-
-![All-in-One WP Migration](/images/2024/01/aiowp-png.avif)
 
 For single content types, Data Manager → Import/Export moves posts between sites as JSON.

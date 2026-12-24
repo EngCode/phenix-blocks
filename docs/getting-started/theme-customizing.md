@@ -1,6 +1,6 @@
 ---
 title: "Theme Customizing"
-verified: 2026-12-01
+verified: 2026-12-24
 source: https://phenix-projects.test/blog/blocks-docs/theme-customizing/
 source_modified: 2025-01-10
 ---
@@ -17,17 +17,17 @@ A Phenix theme is a block theme: its pages, templates and parts are made of bloc
 - **Template parts**: shared pieces such as the header and footer. Change one and it changes on every page that uses it.
 - **Patterns**: ready-made groups of blocks you insert and then edit. A synced pattern changes everywhere it is used, like a template part.
 
-![Site Editor](/images/2025/01/site-editor-png.avif)
+![The Site Editor](/images/theme/site-editor.webp)
 
-![Templates](/images/2025/01/site-template-png.avif)
+![The templates of a theme](/images/theme/templates.webp)
 
-![Patterns and template parts](/images/2025/01/patterns-temp-parts-png.avif)
+![The headers and footers under Patterns](/images/theme/patterns.webp)
 
 ## Colours
 
 **Appearance → Editor → Styles** changes the theme's colours. Phenix blocks use them through the palette in their colour pickers, and the theme maps them to the Phenix colour variables.
 
-![Style colours](/images/2025/01/04-style-colors-png.avif)
+![The palette under Styles](/images/theme/colors.webp)
 
 ## Fonts and icons
 

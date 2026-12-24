@@ -1,6 +1,6 @@
 ---
 title: "Custom Menu Locations"
-verified: 2026-12-01
+verified: 2026-12-24
 source: https://phenix-projects.test/blog/blocks-docs/custom-menu-locations/
 source_modified: 2025-01-10
 ---
@@ -11,4 +11,4 @@ source_modified: 2025-01-10
 
 Each location has a **Location Name** (the key, such as `footer-links`) and a **Location Title** (shown under Appearance → Menus). Assign a menu to it there, then pick the location in the Navigation block.
 
-![Menu locations](/images/2025/01/mensx-png.avif)
+![The Menu Locations tab of the Data Manager](/images/data-manager/menu-locations.webp)

@@ -1,6 +1,6 @@
 ---
 title: "General Settings"
-verified: 2026-12-01
+verified: 2026-12-24
 source: https://phenix-projects.test/blog/blocks-docs/general-settings/
 source_modified: 2025-01-10
 ---
@@ -8,8 +8,6 @@ source_modified: 2025-01-10
 # General Settings
 
 The plugin's settings are under **Design System** in the dashboard menu, in two tabs: **Design Fonts** and **Loading Screen**. The optimization switches, image sizes and updates have their own page, **Design System → Optimization**; each page is saved on its own. The content tools (post types, taxonomies, custom fields, theme parts, menu locations, import/export) are under **Design System → Data Manager**, described in [Data Manager](/editor/data-manager/).
-
-![Design System](/images/2025/01/01-png.avif)
 
 ## Design Fonts
 
@@ -22,11 +20,13 @@ The plugin's settings are under **Design System** in the dashboard menu, in two 
 
 The choices set the `--primary-font`, `--secondary-font`, `--style-font` and `--icons-font` variables (see [CSS Customize](/design-system/getting-started/css-customize)).
 
-![Design Fonts](/images/2025/01/design-fonts-png.avif)
+![The Design Fonts tab](/images/settings/design-fonts.webp)
 
 ## Loading Screen
 
 **Enable Loading Screen**, then an image or your own code, text, size, background and a progress bar, with a live preview. See [Page Loader](/design-system/helpers/page-loader).
+
+![The Loading Screen tab with its live preview](/images/settings/loading-screen.webp)
 
 ## Optimization
 
@@ -40,7 +40,9 @@ The **Design System → Optimization** page has two tabs. **Optimization**:
 
 What each switch does, its default and when to turn it off: [Optimization Settings](/editor/optimization).
 
-![Optimization](/images/2025/01/optimization-png.avif)
+![The Optimization tab](/images/settings/optimization.webp)
+
+![The Image Sizes tab](/images/settings/image-sizes.webp)
 
 The v1 "Phenix Blocks" tab (turning blocks on or off) and the "Admin UI Style" option are gone in v2: hide blocks in the editor with **Preferences → Blocks**.
 
@@ -53,4 +55,4 @@ Themes made with Phenix come with menus for their menu locations. Edit them unde
 3. Drag the items to sort or nest them; click an item to edit it.
 4. Choose the menu's location (each location is described by the theme). More locations can be added in [Data Manager → Menu Locations](/editor/data-manager/custom-menu-locations).
 
-![Menus](/images/2025/01/05-menus-png.avif)
+![A menu with two nested items under Appearance, Menus](/images/settings/menus.webp)

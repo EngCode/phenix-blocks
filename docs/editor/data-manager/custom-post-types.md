@@ -1,6 +1,6 @@
 ---
 title: "Custom Post-Types"
-verified: 2026-12-18
+verified: 2026-12-24
 source: https://phenix-projects.test/blog/blocks-docs/custom-post-types/
 source_modified: 2025-01-10
 ---
@@ -9,7 +9,7 @@ source_modified: 2025-01-10
 
 **Data Manager → Post Types** creates content types (Services, Products, Projects …) without code. Each one is registered on every request with `register_post_type()`. A type saved before 1.8.0 keeps what it had: public, with an archive, in the REST API (so it uses the block editor), and with title, editor, featured image, excerpt, revisions, comments and page attributes. Its labels (Add New, Edit, All, Search, Not found …) are made from the Label and Singular Label.
 
-![Post Types](/images/2025/01/cpt.avif)
+![Three post types in the list](/images/data-manager/post-types.webp)
 
 The full form (**Advanced**) shows **Names** and **Settings**; **Editor**, **URLs**, **Visibility** and **Admin** are collapsed, since most types keep their defaults there:
 
@@ -37,7 +37,7 @@ A change to the post types or taxonomies flushes the rewrite rules once on the n
 
 After creating a type, design its archive and single templates in the Site Editor with the dynamic blocks (for example [Query](/blocks/query)). To give new posts a starting layout, build it in a post, save it as a pattern in the editor (see [Block Patterns](./block-patterns-templates)), then pick it as the type's **Template**.
 
-![Add a post type](/images/2025/01/add-cpt-png.avif)
+![The full form of a post type](/images/data-manager/post-type-form.webp)
 
 Click **Add Post Type** to create one.
 

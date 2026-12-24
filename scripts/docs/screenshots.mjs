@@ -15,7 +15,7 @@ import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
 import { examples } from './examples-list.mjs';
 import { blockShots, screens } from './screenshots-list.mjs';
-import { addTestContent, drawnAvatars } from './test-content.mjs';
+import { addAdminContent, addTestContent, drawnAvatars } from './test-content.mjs';
 
 /*====> Settings <====*/
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..'), out = path.join(root, 'docs', 'public', 'images');
@@ -96,9 +96,11 @@ const take = async ([name, shot, prepare], again = true) => {
     await drawnAvatars(context, patternsDir);
     const page = await context.newPage();
     try {
+        //===> The Test Site Signs a New Visitor in on Their First Page <===//
+        await page.goto(`${url}/wp-admin/`, { waitUntil: 'domcontentloaded', timeout: 60000 });
         const clip = await prepare(page);
         if (!shot.modal && await page.locator('.components-modal__frame').count()) throw new Error('a window covers the page');
-        await page.mouse.move(0, 0);
+        await page.mouse.move(720, 2);
         await save(page, name, { clip: clip || undefined });
         console.log(`ok   ${name}`);
     } catch (error) {
@@ -112,6 +114,7 @@ const take = async ([name, shot, prepare], again = true) => {
 const first = await browser.newPage();
 await openEditor(first);
 await addTestContent(first, patternsDir);
+if (jobs.some(([name]) => !name.startsWith('blocks/'))) await addAdminContent(first, url);
 await first.close();
 const queue = [...jobs];
 await Promise.all([0, 1, 2].map(async () => { while (queue.length) await take(queue.shift()); }));

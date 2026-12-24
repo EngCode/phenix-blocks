@@ -2,6 +2,7 @@
  * ===> 01 - What the Test Site Holds
  * ===> 02 - Add It Once
  * ===> 03 - Pictures of People
+ * ===> 04 - What the Admin Screens Show
 */
 import fs from 'node:fs';
 
@@ -53,5 +54,49 @@ export const drawnAvatars = async (context, patternsDir) => {
         const hash = new URL(route.request().url()).pathname;
         if (!seen.has(hash)) seen.set(hash, seen.size % 4 + 1);
         return route.fulfill({ contentType: 'image/svg+xml', body: fs.readFileSync(new URL(`avatar-${seen.get(hash)}.svg`, patternsDir)) });
+    });
+};
+
+/*====> What the Admin Screens Show: a Studio's Content Types, Fields and Menu, and a Theme with a Header and Footer <====*/
+export const addAdminContent = async (page, url) => {
+    await page.goto(`${url}/wp-admin/themes.php`, { waitUntil: 'domcontentloaded' });
+    const activate = page.locator('.theme[data-slug="twentytwentyfive"] a.activate');
+    if (await activate.count()) await page.goto(new URL(await activate.first().getAttribute('href'), page.url()).href, { waitUntil: 'domcontentloaded' });
+    await page.goto(`${url}/wp-admin/post-new.php`, { waitUntil: 'domcontentloaded' });
+    await page.waitForFunction(() => window.wp?.apiFetch && window.PDS_WP_KEY);
+    await page.evaluate(async () => {
+        const send = (path, data) => wp.apiFetch({ path, method: 'POST', data });
+        const supports = ['title', 'editor', 'thumbnail', 'excerpt', 'page-attributes'];
+        await send('/pds-blocks/v2/options', {
+            pds_types: [
+                { enable: true, name: 'services', singular: 'service', label: 'Services', 'label-singular': 'Service', menu_icon: 'admin-tools', taxonomies: ['service-type'], supports, has_archive: true },
+                { enable: true, name: 'projects', singular: 'project', label: 'Projects', 'label-singular': 'Project', menu_icon: 'portfolio', taxonomies: ['industry'], supports, has_archive: true },
+                { enable: true, name: 'team', singular: 'member', label: 'Team', 'label-singular': 'Member', menu_icon: 'groups', taxonomies: [], supports, has_archive: false },
+            ],
+            pds_taxonomies: [
+                { enable: true, name: 'service-type', singular: 'service-type', label: 'Service Types', 'label-singular': 'Service Type', post_types: ['services'], hierarchical: true },
+                { enable: true, name: 'industry', singular: 'industry', label: 'Industries', 'label-singular': 'Industry', post_types: ['projects'], hierarchical: true },
+            ],
+            pds_metabox: [
+                { enable: true, name: 'project-details', label: 'Project Details', datatype: ['posts'], post_types: ['projects'], position: 'normal', fields: [
+                    { name: 'client', label: 'Client', type: 'text', width: 'half', help: 'The name shown on the project page.', placeholder: 'Blue Door Studio' },
+                    { name: 'finished', label: 'Finished on', type: 'date', width: 'half' },
+                    { name: 'website', label: 'Website', type: 'url' },
+                    { name: 'featured', label: 'Show on the home page', type: 'option-switch' },
+                ] },
+                { enable: true, name: 'member-links', label: 'Member Links', datatype: ['posts'], post_types: ['team'], position: 'side', fields: [{ name: 'email', label: 'Email', type: 'email' }] },
+            ],
+        });
+        for (const old of await wp.apiFetch({ path: '/wp/v2/pages?per_page=100&status=publish,draft' })) if (/^(Example|Sample|Privacy)/.test(old.title.rendered)) await wp.apiFetch({ path: `/wp/v2/pages/${old.id}?force=true`, method: 'DELETE' });
+        if (!(await wp.apiFetch({ path: '/wp/v2/pages?slug=about' })).length) for (const title of ['Contact', 'Services', 'About', 'Home']) await send('/wp/v2/pages', { title, status: 'publish' });
+        if ((await wp.apiFetch({ path: '/wp/v2/menus' })).length) return;
+        const menu = await send('/wp/v2/menus', { name: 'Main Menu', locations: ['main-menu'] });
+        const item = (title, menu_order, parent = 0) => send('/wp/v2/menu-items', { title, url: `/${title.toLowerCase().replaceAll(' ', '-')}/`, status: 'publish', menus: menu.id, menu_order, parent });
+        await item('Home', 1);
+        const services = await item('Services', 2);
+        await item('Web Design', 3, services.id);
+        await item('Branding', 4, services.id);
+        await item('Projects', 5);
+        await item('Contact', 6);
     });
 };

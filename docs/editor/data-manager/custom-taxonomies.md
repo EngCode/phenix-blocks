@@ -1,6 +1,6 @@
 ---
 title: "Custom Taxonomies"
-verified: 2026-12-18
+verified: 2026-12-24
 source: https://phenix-projects.test/blog/blocks-docs/custom-taxonomies/
 source_modified: 2025-01-10
 ---
@@ -9,7 +9,7 @@ source_modified: 2025-01-10
 
 **Data Manager → Taxonomies** creates ways to group content: categories for a post type, countries, business sectors, service types …
 
-![Taxonomies](/images/2025/01/taxonomies.avif)
+![Two taxonomies in the list](/images/data-manager/taxonomies.webp)
 
 The full form (**Advanced**) shows **Names** and **Settings**; **Terms**, **Visibility** and **URLs** are collapsed, since most taxonomies keep their defaults there. A taxonomy saved before keeps what it had; its labels are made from the Label and Singular Label.
 
@@ -29,7 +29,7 @@ The full form (**Advanced**) shows **Names** and **Settings**; **Terms**, **Visi
 
 Also tick the new taxonomy under **Taxonomies** in the post type, so the editor shows it for that type.
 
-![Add a taxonomy](/images/2025/01/taxonomies-add-png.avif)
+![The full form of a taxonomy](/images/data-manager/taxonomy-form.webp)
 
 Click **Add Taxonomy** to create one.
 

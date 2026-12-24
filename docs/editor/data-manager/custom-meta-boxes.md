@@ -1,6 +1,6 @@
 ---
 title: "Custom Meta-Fields"
-verified: 2026-12-18
+verified: 2026-12-24
 source: https://phenix-projects.test/blog/blocks-docs/custom-meta-boxes/
 source_modified: 2025-01-10
 ---
@@ -9,7 +9,7 @@ source_modified: 2025-01-10
 
 **Data Manager → Custom Fields** (called Meta Boxes before 2.0.0-alpha.2) adds custom fields to posts or taxonomy terms: an icon for each category, features for a service, a price, a date …
 
-![Meta fields](/images/2025/01/metafields-png.avif)
+![Two field groups in the Custom Fields list](/images/data-manager/custom-fields.webp)
 
 A meta box is a group of fields. **Add Field Group** and **Advanced** open the full-screen builder:
 
@@ -31,7 +31,7 @@ Each field has:
 | **Options** | Select, Multi-Select, Radio Buttons and Checkboxes: **A list I write** (rows of value and label; an empty label uses the value) or **Published posts of these post types** |
 | **Sub-Fields** | Repeater: the fields of each row, set up like any field (every type, Media File and Select included). A sub-field can be a repeater too, three levels deep at most. In a row, fields set to **Auto** width share the line |
 
-![Add a meta box](/images/2025/01/metafields-add-png.avif)
+![The full-screen builder of a field group](/images/data-manager/field-builder.webp)
 
 The list works like the Post Types list: **Quick Edit** changes the group title in the row, **Advanced** opens the full form, **Delete** asks first, and **Search** filters by title or key. Saved values stay in the database when a group is deleted.
 

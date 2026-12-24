@@ -24,11 +24,12 @@ function pds_query_render($block_attributes, $content, $block = null) {
 
     //===> Filter Bar Before the Posts (PB-124) <===//
     $query = (array) ($block_attributes['query'] ?? array());
-    $content = pds_posts_query_filter_bar($query, $content);
+    $template_part = pds_blocks_template_slug($block_attributes['template_part'] ?? '');
+    $content = pds_posts_query_filter_bar($query, $content, $template_part);
 
     //===> Pagination After the Posts <===//
     if (!isset($query['pagination']) || $query['pagination'] !== true) return $content;
-    $run = pds_posts_query_run($query);
+    $run = pds_posts_query_run($query, $template_part);
     if (!$run['query'] || !$run['query']->have_posts()) return $content;
     ob_start();
     pds_pagination($run['query'], $run['pagination']);
@@ -55,11 +56,11 @@ function pds_posts_query_filter_taxonomy($query) {
  * @since Phenix Blocks 1.8.1
  * @return string
 */
-function pds_posts_query_filter_bar($query, $content) {
+function pds_posts_query_filter_bar($query, $content, $template_part = '') {
     //===> Only with a Taxonomy, Posts and no Slider <===//
     $taxonomy = pds_posts_query_filter_taxonomy($query);
     if ($taxonomy === '' || strpos($content, 'px-slider') !== false) return $content;
-    $run = pds_posts_query_run($query);
+    $run = pds_posts_query_run($query, $template_part);
     if (!$run['query'] || !$run['query']->have_posts()) return $content;
 
     //===> Terms of the Posts on the Page <===//
@@ -89,6 +90,16 @@ function pds_posts_query_filter_bar($query, $content) {
         . $content . '</div>';
 }
 
+//==== Product Card ====//
+/**
+ * True when a Card Template is the theme's WooCommerce product card: a file named product, or product- and a suffix.
+ * @since Phenix Blocks 2.0.0-alpha.2
+ * @return bool
+*/
+function pds_query_is_product_card($template_part) {
+    return class_exists('WooCommerce') && preg_match('#(^|/)product(-[^/]*)?$#', (string) $template_part) === 1;
+}
+
 //==== Query Arguments ====//
 /**
  * The WP_Query arguments of a Posts Query and its pds_pagination() options, built as pds_query_render_legacy() builds them:
@@ -96,7 +107,7 @@ function pds_posts_query_filter_bar($query, $content) {
  * @since Phenix Blocks 2.0.0-alpha.2
  * @return array{0: array, 1: array}
 */
-function pds_posts_query_args($query) {
+function pds_posts_query_args($query, $template_part = '') {
     $query = (array) $query;
 
     //===> Pagination Options (PB-193): the pds_pagination() parameters, kept out of the WP_Query arguments <===//
@@ -179,6 +190,9 @@ function pds_posts_query_args($query) {
                 $query['post_type'] = "post";
             };
 
+            //===> A WooCommerce Product Card shows products only: other posts have no product and stop the page <===//
+            if (pds_query_is_product_card($template_part)) $query['post_type'] = "product";
+
             //===> Generate Taxonomies from the URL <===//
             if (!isset($query['tax_query'])) {
                 $query['tax_query'] = array('relation' => 'AND');
@@ -220,9 +234,9 @@ function pds_posts_query_args($query) {
  * @since Phenix Blocks 2.0.0-alpha.2
  * @return array{query: WP_Query|null, pagination: array}
 */
-function pds_posts_query_run($query_attribute) {
+function pds_posts_query_run($query_attribute, $template_part = '') {
     static $runs = array();
-    list($query, $pagination_options) = pds_posts_query_args($query_attribute);
+    list($query, $pagination_options) = pds_posts_query_args($query_attribute, $template_part);
     $key = md5((string) wp_json_encode($query));
     if (isset($runs[$key])) return $runs[$key];
 
@@ -252,10 +266,10 @@ function pds_posts_query_run($query_attribute) {
  * @return string
 */
 function pds_posts_query_cards($block) {
-    $run = pds_posts_query_run($block->context['phenix/postsQuery'] ?? array());
+    $template_part = pds_blocks_template_slug($block->context['phenix/postsTemplatePart'] ?? '');
+    $run = pds_posts_query_run($block->context['phenix/postsQuery'] ?? array(), $template_part);
     $the_query = $run['query'];
     if (!$the_query || !$the_query->have_posts()) return '';
-    $template_part = pds_blocks_template_slug($block->context['phenix/postsTemplatePart'] ?? '');
     $filter_taxonomy = pds_posts_query_filter_taxonomy($block->context['phenix/postsQuery'] ?? array());
 
     $markup = '';
@@ -337,6 +351,7 @@ function pds_query_render_legacy($block_attributes) {
     }
 
     $template_part = pds_blocks_template_slug($block_attributes['template_part'] ?? '');
+    $is_product_card = pds_query_is_product_card($template_part);
 
     //===> Generate Taxonomies Query <===//
     if (isset($query['taxonomies-types']) && count($query['taxonomies-types']) > 0) {
@@ -408,6 +423,9 @@ function pds_query_render_legacy($block_attributes) {
                 $query['post_type'] = "post";
             };
 
+            //===> A WooCommerce Product Card shows products only: other posts have no product and stop the page <===//
+            if ($is_product_card) $query['post_type'] = "product";
+
             //===> Generate Taxonomies from the URL <===//
             if (!isset($query['tax_query'])) {
                 $query['tax_query'] = array('relation' => 'AND');
@@ -475,8 +493,11 @@ function pds_query_render_legacy($block_attributes) {
         else {
             //===> Start Loop <===//
             while (have_posts()):
+                the_post();
+                //=== No product was found: don't put the page's own posts in the Product Card ===//
+                if ($is_product_card && in_array('product', (array) ($query['post_type'] ?? array()), true) && get_post_type() !== 'product') continue;
                 //=== Template Part ===//
-                get_template_part("template-parts/".$template_part, null, the_post());
+                get_template_part("template-parts/".$template_part, null, null);
             endwhile;
         };
 

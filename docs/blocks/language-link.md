@@ -14,7 +14,12 @@ Earlier versions don't have this block.
 
 One link of a [Language List](./language-list). Style it once: the server repeats it for every language of the [Languages](./languages) block.
 
+```html live example=language-link title="Codes as buttons"
+```
+
 ## Editor options
+
+![Language Link selected in the editor, with its options open](/images/blocks/language-link.webp)
 
 - **Sidebar → Language Link:** **Show** (the name, the code, or nothing) and **Flag**. A link with only a flag or a code keeps the language name for screen readers.
 - All the [Button](./button) options. The **Active** colors apply to the current language (`is-active`).

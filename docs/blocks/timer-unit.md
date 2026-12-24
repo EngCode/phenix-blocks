@@ -14,6 +14,11 @@ Earlier versions don't have this block.
 
 One unit of a [Countdown Timer](./timer): a [Group](./group) with all its options (box, background, spacing, …) holding its [Timer Number](./timer-number) and [Timer Label](./timer-label), and any other block you add.
 
+```html live example=timer-unit title="Round units"
+```
+
+![Timer Unit selected in the editor, with its options open](/images/blocks/timer-unit.webp)
+
 - **Copy Style to All** (toolbar) copies its styling to the other units.
 
 ## Output

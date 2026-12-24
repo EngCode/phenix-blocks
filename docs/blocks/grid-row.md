@@ -10,7 +10,17 @@ title: "Grid Row"
 
 The wrapper of the Phenix 12-column grid. Put **Grid Column** blocks inside it. The row can also turn into a slider (carousel).
 
+```html live example=grid-row title="Three equal columns"
+```
+
+With **Slider** on, the columns become slides, with arrows and dots.
+
+```html live example=grid-row-slider title="The same row as a slider"
+```
+
 ## Editor options
+
+![Grid Row selected in the editor, with its options open](/images/blocks/grid-row.webp)
 
 The sidebar follows the same order on every redesigned block: the block's own options first, then one set of screen tabs, then the styling panels for the chosen screen (Sizes, Typography, Colors & Background), then the **Optional panels**. On/off options are small check chips, two per row. There is no panel with a single field: the HTML ID is the last field of the block's own panel, and a block's per-screen size (Media ratio, Button size) opens the **Sizes** panel.
 

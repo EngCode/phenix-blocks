@@ -13,8 +13,8 @@ Phenix builds on the browser's own validation (`required`, `type="email"`, `patt
 
 `.error`, `.success` and `.warning` colour a `.form-control` (and a `.control-icon` wrapper); write the message yourself:
 
-```html
-<input type="text" class="form-control error" name="name">
+```html live
+<input type="text" class="form-control error" name="name" placeholder="Your name">
 <p class="fs-12 color-danger mt-5">Please enter your name.</p>
 ```
 
@@ -53,12 +53,14 @@ The checks run in this order, with these built-in messages (in Arabic on RTL pag
 
 The `defaults` option replaces the default messages for a whole form: `validation({defaults: {valueMissing: '…', typeMismatch: '…', tooLong: '…', tooShort: '…'}})`. `data-message` on a field still wins.
 
-```html
-<form id="contact" class="px-form-validation">
-    <input type="email" name="email" class="form-control" required data-message="We need your email to reply.">
-    <button class="btn primary">Send</button>
+```html live title="Press Send with an empty field"
+<form id="contact" class="px-form-validation" novalidate>
+    <input type="email" name="email" placeholder="Your email" class="form-control" required data-message="We need your email to reply.">
+    <button type="submit" class="btn primary">Send</button>
 </form>
 ```
+
+`novalidate` keeps the browser from showing its own message first, and the button needs `type="submit"`: without it, Phenix makes it a plain button and nothing is sent.
 
 ### Patterns
 

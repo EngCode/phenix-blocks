@@ -9,7 +9,7 @@ source_modified: 2025-01-08
 
 Table styles are opt-in, so tables in third-party widgets (calendars, date pickers) are not affected: add `.table` to a `<table>`. Core Table blocks (`.wp-block-table table`) get the same style.
 
-```html
+```html live
 <table class="table">
     <thead>
         <tr><th>#</th><th>Name</th><th>Role</th></tr>
@@ -31,8 +31,17 @@ A `.table` is full width with collapsed borders and a line under every row. Head
 | `.bordered` | borders around the table and every cell, no row lines |
 | `.borderless` | no row lines |
 
-```html
-<table class="table striped bordered">…</table>
+```html live
+<table class="table striped bordered">
+    <thead>
+        <tr><th>#</th><th>Name</th><th>Role</th></tr>
+    </thead>
+    <tbody>
+        <tr><td>1</td><td>First person</td><td>Designer</td></tr>
+        <tr><td>2</td><td>Second person</td><td>Developer</td></tr>
+        <tr><td>3</td><td>Third person</td><td>Writer</td></tr>
+    </tbody>
+</table>
 ```
 
 ## Responsive tables
@@ -47,9 +56,18 @@ Wrap a wide table in `.table-responsive`: the table gets a fixed width and the w
 | `.table-responsive-md` | 1024px | below 1200px |
 | `.table-responsive-sm` | 768px | below 768px |
 
-```html
+```html live view=phone
 <div class="table-responsive-md">
-    <table class="table">…</table>
+    <table class="table">
+        <thead>
+            <tr><th>#</th><th>Name</th><th>Role</th><th>City</th><th>Phone</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>1</td><td>First person</td><td>Designer</td><td>Cairo</td><td>+20 100 000 0001</td></tr>
+            <tr><td>2</td><td>Second person</td><td>Developer</td><td>Alexandria</td><td>+20 100 000 0002</td></tr>
+            <tr><td>3</td><td>Third person</td><td>Writer</td><td>Giza</td><td>+20 100 000 0003</td></tr>
+        </tbody>
+    </table>
 </div>
 ```
 

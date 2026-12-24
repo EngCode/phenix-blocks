@@ -19,8 +19,7 @@ in the next example we will use `.px-group` to make the group of buttons stacked
 
     
 
-```html
-<!-- Buttons Group -->
+```html live
 <div class="px-group radius-md">
     <button class="btn fs-14 primary">Primary</button>
     <button class="btn fs-14 secondary">Secondary</button>
@@ -28,7 +27,6 @@ in the next example we will use `.px-group` to make the group of buttons stacked
     <button class="btn fs-14 info">Informative</button>
     <button class="btn fs-14 success">Success button</button>
 </div>
-<!-- // Buttons Group -->
 ```
 
 ## Vertical Stack
@@ -39,8 +37,7 @@ in the next example we will use `.px-group-v` to make the group layout a columns
 
    
 
-```html
-<!-- Buttons Group -->
+```html live
 <div class="px-group px-group-v radius-md mb-30 w-max-120">
     <button class="btn large fs-14 primary">Primary</button>
     <button class="btn large fs-14 secondary">Secondary</button>
@@ -48,7 +45,6 @@ in the next example we will use `.px-group-v` to make the group layout a columns
     <button class="btn large fs-14 info">Informative</button>
     <button class="btn large fs-14 success">Success button</button>
 </div>
-<!-- // Buttons Group -->
 ```
 
 ## Form Controls
@@ -57,21 +53,15 @@ in the next example we will use `.px-group` and `.px-group-v` to make the group 
 
    
 
-```html
-<!-- Controllers Group -->
+```html live
 <div class="px-group radius-md mb-30">
-    <!-- input -->
-    <input type="text" placeholder="input controller example" class="form-control col-4">
-    <!-- input -->
+    <input type="text" placeholder="Your name" class="form-control col-4">
     <select class="form-control col-4">
-        <option value="">-- Select Example --></option>
+        <option value="">Choose one</option>
     </select>
-    <!-- input -->
     <input type="number" placeholder="Numbers" class="form-control col-2">
-    <!-- input -->
-    <button class="btn info col-2">BooM</button>
+    <button class="btn info col-2">Send</button>
 </div>
-<!-- // Controllers Group -->
 ```
 
 

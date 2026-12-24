@@ -27,7 +27,7 @@ source_modified: 2025-01-10
 - Brand colours (`facebook`, `twitter`, `youtube` …) are fixed values.
 - `inherit` and `transparent` reset the colour.
 
-```html
+```html live
 <p class="color-primary">Primary text</p>
 <div class="bg-offwhite-primary color-dark pd-20">Light primary box</div>
 ```

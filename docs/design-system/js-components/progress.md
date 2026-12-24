@@ -9,7 +9,7 @@ source_modified: 2025-01-10
 
 `.progress()` draws a progress indicator in a `.px-progress` element: a bar, a circle or a radial meter (an open arc).
 
-```html
+```html live
 <div class="px-progress fs-12 radius-sm" data-value="50" data-label="value"></div>
 ```
 
@@ -23,7 +23,7 @@ In WordPress the plugin already runs `Phenix('.px-progress').progress({lazyloadi
 
 The default type. The element gets a 10% black background and a `.px-progress-bar` inside it, `data-value`% wide, in the progress colour. `data-size` is the height in px (default 16).
 
-```html
+```html live
 <div class="px-progress fs-12 mb-30" data-value="20"></div>
 <div class="px-progress fs-12 radius-sm mb-30" data-value="50" data-label="value"></div>
 <div class="px-progress fs-12 radius-rounded mb-30" data-value="75" data-size="25" data-label="Loading"></div>
@@ -34,7 +34,7 @@ The default type. The element gets a 10% black background and a `.px-progress-ba
 
 ## Circle
 
-```html
+```html live
 <div class="px-progress w-125 fs-14 weight-bold" data-type="circle" data-value="70" data-size="15" data-color="var(--success-color)"></div>
 ```
 
@@ -42,7 +42,7 @@ An SVG ring fills to the value while the percentage in the middle counts up. `da
 
 ## Radial
 
-```html
+```html live
 <div class="px-progress w-125 fs-14 weight-bold" data-type="radial" data-value="60" data-size="13" data-label="Complete"></div>
 ```
 
@@ -52,7 +52,7 @@ An open arc (a gauge) fills to the value. `data-size` is the stroke width (defau
 
 `data-color` (or the `color` option) takes any CSS colour or variable. The default is `var(--primary-color)`. `data-track` (or `track`) colours the empty part: the bar background, the circle's base ring or the arc behind the radial meter.
 
-```html
+```html live
 <div class="px-progress mb-30" data-value="40" data-color="var(--danger-color)"></div>
 ```
 

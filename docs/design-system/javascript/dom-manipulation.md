@@ -23,7 +23,16 @@ Phenix(document).ready(() => {
 
 Each takes one class or several separated by spaces.
 
-```js
+```html live title="Three calls, one after another"
+<ul class="menu">
+    <li>Home</li>
+    <li>Work</li>
+    <li>Contact</li>
+</ul>
+<style>.menu .item { font-weight: bold; } .menu .is-open { color: var(--primary-color); }</style>
+```
+
+```js live
 Phenix('.menu li').addClass('item is-visible');
 Phenix('.menu li').removeClass('is-visible');
 Phenix('.menu li').toggleClass('is-open');
@@ -60,7 +69,12 @@ Phenix('.external').setAttributes({'target': '_blank', 'rel': 'noopener'});
 
 Inserts HTML (a string) or a node relative to each element: `before`, `after`, `prepend` (first child) or `append` (last child). It returns the inserted element (or an array when several were inserted), not the selection.
 
-```js
+```html live title="A badge added by the script"
+<h3 class="card-title fs-20">Starter plan </h3>
+<style>.badge { font-size: 12px; padding: 3px 8px; border-radius: 6px; background: #dff5e8; }</style>
+```
+
+```js live
 const badge = Phenix('.card-title').insert('append', '<span class="badge">New</span>');
 ```
 

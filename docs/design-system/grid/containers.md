@@ -43,9 +43,9 @@ The classes:
 
 `.container` has a `max-width` of 1200px, `margin-inline: auto`, `position: relative` and the container padding. On screens narrower than 1200px it simply fills the width.
 
-```html
+```html live view=desktop show=container
 <div class="container">
-    <!-- Content here -->
+    Your content
 </div>
 ```
 
@@ -53,7 +53,7 @@ The classes:
 
 The smaller containers keep content narrow, for forms, articles or cards. `.container-xs` is at most 360px, and 480px from the small breakpoint (500px). `.container-sm` is at most 567px, and 640px from the medium breakpoint (768px). `.container-md` is at most 768px, and 1024px from the large breakpoint (1200px).
 
-```html
+```html live view=desktop show=container
 <!-- Extra Small Container -->
 <div class="container-xs">360px, 480px from 500px wide</div>
 
@@ -71,8 +71,8 @@ The smaller containers keep content narrow, for forms, articles or cards. `.cont
 
 Use .container-fluid for a full-width container, spanning the entire width of the viewport.
 
-```html
+```html live view=desktop show=container
 <div class="container-fluid">
-    <!-- Content here -->
+    Your content
 </div>
 ```

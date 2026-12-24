@@ -10,11 +10,12 @@ title: "Group"
 
 Groups blocks together without a grid: a flexbox wrapper for rows of buttons, icon + text pairs, cards and similar layouts.
 
-![Group block](/images/2025/01/group-block.avif)
-
-*Screenshot from the original docs (v1 editor); the v2 toolbar has the same options.*
+```html live example=group title="Text and buttons in one row"
+```
 
 ## Editor options
+
+![Group selected in the editor, with its options open](/images/blocks/group.webp)
 
 - **Sidebar** (same order as every redesigned block, see [Grid Row](/blocks/grid-row#editor-options)):
   - **Group Options:** **Group** (HTML tag and HTML ID side by side, **Visible to**, **Flexbox Layout**, **Link**), and **Link** when it is on (the address, and "Open in New Tab"; the group becomes an `<a>`).

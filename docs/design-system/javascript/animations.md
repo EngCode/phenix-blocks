@@ -9,8 +9,8 @@ source_modified: 2025-01-07
 
 `.animations()` plays a CSS animation on an element when it scrolls into view. The animations are the animate.css set, shipped in `assets/css/animations/` and loaded on demand.
 
-```html
-<div data-animation="fadeInUp" data-duration="800" data-delay="200">…</div>
+```html live animate
+<div data-animation="fadeInUp" data-duration="800" data-delay="200" class="pd-20 radius-md bg-offwhite-primary">I move in when you reach me.</div>
 ```
 
 ```js
@@ -55,11 +55,11 @@ Phenix('.hero [data-animation]').animations({animateCSS: ['fading', 'zooming']})
 
 `data-lazy-group="1"` on a wrapper delays its animated children one after another as they come into view: each gets `--animation-delay` of its order × `data-stagger` (default 100ms).
 
-```html
+```html live animate
 <div class="row" data-lazy-group="1" data-stagger="150">
-    <div class="col-4" data-animation="fadeInUp">…</div>
-    <div class="col-4" data-animation="fadeInUp">…</div>
-    <div class="col-4" data-animation="fadeInUp">…</div>
+    <div class="col-4" data-animation="fadeInUp"><div class="pd-20 radius-md bg-offwhite-primary">One</div></div>
+    <div class="col-4" data-animation="fadeInUp"><div class="pd-20 radius-md bg-offwhite-primary">Two</div></div>
+    <div class="col-4" data-animation="fadeInUp"><div class="pd-20 radius-md bg-offwhite-primary">Three</div></div>
 </div>
 ```
 

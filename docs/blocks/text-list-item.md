@@ -10,7 +10,12 @@ title: "List Item"
 
 One item of a list made with the [Text Element](./text) block (types List Bullets, List Numbers and List Custom). It is added inside those lists only.
 
+```html live example=text-list-item title="A list with icons"
+```
+
 ## Editor options
+
+![List Item selected in the editor, with its options open](/images/blocks/text-list-item.webp)
 
 - **Toolbar:** shortcuts to **Sizes**, **Typography** and **Colors & Background** (each with its own screen tabs, the same options as the sidebar panels). Every other option is in the sidebar.
 - **Sidebar**:

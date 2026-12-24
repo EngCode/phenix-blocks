@@ -14,6 +14,11 @@ Earlier versions don't have this block.
 
 The list of a [Languages](./languages) block: a [Group](./group) with all its options. In the Dropdown layout it is the box under the button; in the list layout it is a flexbox row.
 
+```html live example=language-list title="A soft, rounded list" height=250
+```
+
+![Language List selected in the editor, with its options open](/images/blocks/language-list.webp)
+
 It holds one [Language Link](./language-link), repeated for every language. Other blocks, such as a title, can sit beside it.
 
 In the editor the dropdown list is always open, so it can be styled.

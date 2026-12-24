@@ -15,12 +15,14 @@ import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
 import { examples } from './examples-list.mjs';
 import { blockShots, screens } from './screenshots-list.mjs';
+import { addTestContent, drawnAvatars } from './test-content.mjs';
 
 /*====> Settings <====*/
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..'), out = path.join(root, 'docs', 'public', 'images');
 const args = process.argv.slice(2), urlAt = args.indexOf('--url');
 const url = (urlAt < 0 ? 'http://127.0.0.1:9400' : args[urlAt + 1]).replace(/\/$/, '');
 const wanted = args.filter((arg, index) => !arg.startsWith('--') && index !== urlAt + 1);
+const patternsDir = new URL('../../assets/img/patterns/', import.meta.url);
 const size = { width: 1440, height: 860 }, scale = 1.5;
 const publicImages = `${url}/wp-content/plugins/pds-blocks/assets/img/patterns/`;
 
@@ -62,11 +64,11 @@ const openEditor = async (page, address = '/wp-admin/post-new.php?post_type=page
 /*====> Block Screenshots: the Block's Example in the Editor, with the Block Selected and Its Options Open <====*/
 const blockShot = async (page, { example, block, title = 'Our services', wait = 1500, open = [] }) => {
     await openEditor(page);
-    const tree = JSON.parse(JSON.stringify(example).replaceAll('%img%/', publicImages));
+    const tree = JSON.parse(JSON.stringify(example).replaceAll('%img%/', publicImages).replaceAll('%logo%', publicImages.replace('patterns/', 'px-logo/phenix-design-x.svg')));
     await page.evaluate(async ({ tree, block, title }) => {
         const make = ([name, attributes = {}, inner = []]) => wp.blocks.createBlock(name.includes('/') ? name : `phenix/${name}`, attributes, inner.map(make));
         wp.data.dispatch('core/editor').editPost({ title });
-        const inside = tree[0][0] === 'container' ? tree.map(make) : [wp.blocks.createBlock('phenix/container', { size: 'container-lg', style: { support: ['enable-padding'], pdt: 60, pdb: 60, background: { type: 'color', value: 'bg-white' } } }, tree.map(make))];
+        const inside = tree[0][0] === 'container' ? tree.map(make) : [wp.blocks.createBlock('phenix/container', { size: 'container', style: { support: ['enable-padding'], pdt: 60, pdb: 60, background: { type: 'color', value: 'bg-white' } } }, tree.map(make))];
         wp.data.dispatch('core/block-editor').resetBlocks(inside);
         await new Promise(resolve => setTimeout(resolve, 900));
         const find = list => { for (const item of list) { if (item.name === `phenix/${block}`) return item; const found = find(item.innerBlocks); if (found) return found; } };
@@ -91,6 +93,7 @@ let failed = 0;
 const take = async ([name, shot, prepare], again = true) => {
     //===> A Map Is Another Site's Page in a Frame: Chrome Draws It Too Small at 1.5, so Its Picture Is Taken at 1 <===//
     const context = await browser.newContext({ viewport: shot.viewport || size, deviceScaleFactor: shot.scale || scale });
+    await drawnAvatars(context, patternsDir);
     const page = await context.newPage();
     try {
         const clip = await prepare(page);
@@ -106,6 +109,10 @@ const take = async ([name, shot, prepare], again = true) => {
     }
     await context.close();
 };
+const first = await browser.newPage();
+await openEditor(first);
+await addTestContent(first, patternsDir);
+await first.close();
 const queue = [...jobs];
 await Promise.all([0, 1, 2].map(async () => { while (queue.length) await take(queue.shift()); }));
 await browser.close();

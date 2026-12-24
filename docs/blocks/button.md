@@ -10,11 +10,12 @@ title: "Button"
 
 Buttons and links: a normal button, an icon button or a square icon-only button. A button can also open a popup, a responsive menu, or an image/video in a lightbox.
 
-![Button block](/images/2025/01/button.avif)
-
-*Screenshot from the original docs (v1 editor); the v2 toolbar has the same options.*
+```html live example=button title="Solid, outline, with an icon, and icon only"
+```
 
 ## Editor options
+
+![Button selected in the editor, with its options open](/images/blocks/button.webp)
 
 - **Sidebar** (same order as every redesigned block, see [Grid Row](/blocks/grid-row#editor-options)):
   - **Button Options:** **Button** (**Type** and **HTML ID** side by side; **Button Label** for Icon Only buttons; **Outline**, **Hover Style** (custom hover style), **Link** (the button becomes an `<a>`) and **Lightbox** (opens an image, video or embed source)), **Hover & Active** (see below), **Trigger** (closed unless set: **Menu (ID)** makes the button toggle a responsive menu, `menu-toggle` + `data-id`; **Modal (ID)** makes it open the [Popup](./popup) with that ID, `data-modal`), **Link** when it is on (the address and "Open in New Tab"), **Lightbox** when it is on (**Source Type**, the source address or an upload, and **Upload Source**), **Icon** for the Text/Icon and Icon Only types (the icon, "Large icon", "Labeled", "Responsive" and "Reverse Position").
@@ -31,6 +32,9 @@ Text, background and border colors for two states, from the palette:
 
 - **Hover:** on hover, and on the current item (`active`, `px-active` or `is-active`: the current tab, a current menu item) unless Active is set.
 - **Active:** the current item only; an empty color falls back to Hover.
+
+```html live example=button-states title="Hover colors"
+```
 
 They are saved as CSS variables on the button (`--color-hvr`, `--background-hvr`, `--border-hvr`, `--color-active`, `--background-active`, `--border-active`); the Phenix button CSS applies them over the button's own colors. A button without them saves the same markup as before.
 

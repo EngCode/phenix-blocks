@@ -10,11 +10,12 @@ title: "Phenix Logo"
 
 The site logo for headers: a link to the home page with the logo image, an optional separate mobile logo, and a button that saves the logo and favicon as the site's own (Site Logo and Site Icon).
 
-![Logo block](/images/2025/01/logo-block-png.avif)
-
-*Screenshot from the original docs (v1 editor); the v2 toolbar has the same options.*
+```html live example=logo title="A logo"
+```
 
 ## Editor options
+
+![Phenix Logo selected in the editor, with its options open](/images/blocks/logo.webp)
 
 - **Sidebar**:
   - **Logo:** **Height** (maximum logo height, required) and **Width (optional)** side by side; **Logo** and **Favicon** uploads; chip **Mobile Logo** (a second logo on small screens); **Use as Site Logo and Icon** writes the logo and favicon into the site settings (Site Logo and Site Icon).

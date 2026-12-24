@@ -14,7 +14,12 @@ Earlier versions don't have this block.
 
 A location of a [Google Maps](./map) block: a [Group](./group) with any blocks inside. Clicking it, or pressing Enter or Space on it, shows its address on the map. Links and buttons inside it work as usual.
 
+```html live example=map-location title="Locations beside the map"
+```
+
 ## Editor options
+
+![Map Location selected in the editor, with its options open](/images/blocks/map-location.webp)
 
 - **Choose on Map** (toolbar and sidebar) opens a popup with an OpenStreetMap map: search for a place, or click the map, drag the pin, then press **Use This Location**. The block saves the coordinates; visitors still see the Google map.
 - **Address, Coordinates or Google Maps Link:** as in [Map View](./map-view).

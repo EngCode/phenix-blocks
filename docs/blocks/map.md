@@ -21,7 +21,14 @@ A Google map, alone or beside a list of branches: clicking a branch shows it on 
 
 It starts as a map alone. **Add Branch** turns it into a list of branches beside the map.
 
+Click a branch to move the map.
+
+```html live example=map title="Three branches"
+```
+
 ## Editor options
+
+![Google Maps selected in the editor, with its options open](/images/blocks/map.webp)
 
 - **Toolbar → Choose on Map** (a map with no locations): opens a popup with an OpenStreetMap map: search for a place, or click the map, drag the pin, then press **Use This Location**. The block saves the coordinates; visitors still see the Google map.
 - **Toolbar → Add Branch** adds a location, named New Branch, with no address yet. Set its place with its own **Choose on Map**.

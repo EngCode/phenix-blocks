@@ -9,9 +9,9 @@ source_modified: 2025-01-10
 
 Phenix has CSS-only tooltips: a small dark label that fades in above or below an element on hover. There is no JavaScript and no popover component (the original post had no content).
 
-```html
-<button class="btn primary tooltip" data-title="Saves your changes">Save</button>
-<a href="#" class="tooltip-bottom" data-title="Opens in a new tab">Link</a>
+```html live height=140
+<button type="button" class="btn primary tooltip mt-40" data-title="Saves your changes">Save</button>
+<a href="#" class="tooltip-bottom ms-20" data-title="Opens in a new tab">Link</a>
 ```
 
 - `.tooltip` or `.tooltip-top` shows the label above the element; `.tooltip-bottom` below it. Both are centred and at most 300px wide.

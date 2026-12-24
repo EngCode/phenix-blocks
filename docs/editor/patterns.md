@@ -12,26 +12,111 @@ Phenix Blocks adds ready-made sections and pages built from Phenix blocks. They 
 - **Pages:** when you add a new page, the **Choose a pattern** window lists Home Page, About Page, Services Page and Contact Page. They are also in the inserter under **Patterns → General Pages**.
 - **Sections:** in the inserter under **Patterns → Sections** and **Patterns → Phenix**.
 
-| Section | What it has |
-|---|---|
-| Hero: Text and Image | heading, text, two buttons and an image |
-| Features: Six Cards | section head and six icon cards |
-| About: Image and Checklist | image, heading, text, a checklist and a button |
-| Stats: Four Numbers | four counters that count up when they scroll into view |
-| Services: Three Cards | three service cards with an icon and a button |
-| Process: Four Steps | four numbered steps |
-| Pricing: Three Plans | three plans, the middle one highlighted |
-| Testimonials: Three Quotes | three quotes with names and avatars |
-| Team: Four Members | four people with a photo, name and role |
-| FAQ: Accordion | questions that open on click |
-| Call to Action: Band | a gradient band with a heading, text and a button |
-| Posts: Latest Three | the three latest posts (a Posts Query with a Card) |
-| Contact: Three Cards | email, phone and address |
-| Page Head: Title and Breadcrumb | the title of the page being viewed and a breadcrumb |
-
 The page patterns are lists of these sections, so each section of a page can be moved, changed or removed on its own.
 
 **Demo content:** Data Manager → Import/Export → **Install Demo Content** builds a demo site from these pages, with a Services post type and sample posts; see [Data Manager](./data-manager/#import-export).
+
+## Sections
+
+Each one below is the real pattern. Try it at the three screen sizes, or copy its blocks and paste them into the editor.
+
+### Hero: Text and Image
+
+A heading, text, two buttons and an image.
+
+```html live example=pattern-hero-split title="Hero: Text and Image" view=desktop
+```
+
+### Features: Six Cards
+
+A section head and six icon cards.
+
+```html live example=pattern-features-grid title="Features: Six Cards" view=desktop
+```
+
+### About: Image and Checklist
+
+An image beside a heading, text, a checklist and a button.
+
+```html live example=pattern-about-split title="About: Image and Checklist" view=desktop
+```
+
+### Stats: Four Numbers
+
+Four counters that count up when they scroll into view.
+
+```html live example=pattern-stats title="Stats: Four Numbers" view=desktop animate
+```
+
+### Services: Three Cards
+
+Three service cards with an icon and a button.
+
+```html live example=pattern-services-cards title="Services: Three Cards" view=desktop
+```
+
+### Process: Four Steps
+
+Four numbered steps.
+
+```html live example=pattern-process-steps title="Process: Four Steps" view=desktop
+```
+
+### Pricing: Three Plans
+
+Three plans, the middle one highlighted.
+
+```html live example=pattern-pricing title="Pricing: Three Plans" view=desktop
+```
+
+### Testimonials: Three Quotes
+
+Three quotes with names and avatars.
+
+```html live example=pattern-testimonials title="Testimonials: Three Quotes" view=desktop
+```
+
+### Team: Four Members
+
+Four people with a photo, name and role.
+
+```html live example=pattern-team-grid title="Team: Four Members" view=desktop
+```
+
+### FAQ: Accordion
+
+Questions that open on click.
+
+```html live example=pattern-faq title="FAQ: Accordion" view=desktop
+```
+
+### Call to Action: Band
+
+A gradient band with a heading, text and a button.
+
+```html live example=pattern-cta-band title="Call to Action: Band" view=desktop
+```
+
+### Posts: Latest Three
+
+The three latest posts: a Posts Query with a Card.
+
+```html live example=pattern-latest-posts title="Posts: Latest Three" view=desktop
+```
+
+### Contact: Three Cards
+
+Email, phone and address.
+
+```html live example=pattern-contact-info title="Contact: Three Cards" view=desktop
+```
+
+### Page Head: Title and Breadcrumb
+
+The title of the page being viewed and a breadcrumb.
+
+```html live example=pattern-page-head title="Page Head: Title and Breadcrumb" view=desktop
+```
 
 ## Notes
 

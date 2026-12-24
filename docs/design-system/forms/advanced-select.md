@@ -9,7 +9,7 @@ source_modified: 2025-01-10
 
 `.select()` replaces a native `<select>` with a styled dropdown that can search its options, show images or icons, and pick several values as tags. The original select stays in the form (hidden) and keeps the value, so forms submit as usual.
 
-```html
+```html live height=260
 <select name="country" class="form-control px-select" data-search="1" data-placeholder="Choose a country">
     <option value="">Choose a country</option>
     <option value="eg">Egypt</option>
@@ -41,10 +41,10 @@ In WordPress the plugin already runs `select()` on every `select.px-select` (an 
 - `data-image` on an `<option>` shows a small image before its text (for example a flag); `data-image` on the `<select>` shows one before the placeholder.
 - Classes on an `<option>` are copied to its list item and to the toggle when it is chosen, so an icon class (`fas fa-star`) shows the icon. `data-holder-classes` on the select gives the placeholder its own classes.
 
-```html
+```html live height=230
 <select class="form-control px-select" data-placeholder="Language">
-    <option value="en" data-image="flags/gb.svg">English</option>
-    <option value="ar" data-image="flags/eg.svg">العربية</option>
+    <option value="en" data-image="https://design.phenixthemes.com/phenix/img/patterns/avatar-1.svg">English</option>
+    <option value="ar" data-image="https://design.phenixthemes.com/phenix/img/patterns/avatar-2.svg">العربية</option>
 </select>
 ```
 
@@ -52,8 +52,13 @@ In WordPress the plugin already runs `select()` on every `select.px-select` (an 
 
 With the `multiple` attribute (or `multiple: true`), chosen options are shown as tags inside the control, each with a remove button, and the toggle is replaced by a search field. `data-max` (or `max`) limits how many can be chosen. The wrapper's `data-value` holds the values separated by commas.
 
-```html
-<select class="form-control px-select" name="tags[]" multiple data-max="4">…</select>
+```html live height=280
+<select class="form-control px-select" name="tags[]" multiple data-max="4" data-placeholder="Choose up to four">
+    <option value="design">Design</option>
+    <option value="code">Code</option>
+    <option value="writing">Writing</option>
+    <option value="photos">Photos</option>
+</select>
 ```
 
 ## Events

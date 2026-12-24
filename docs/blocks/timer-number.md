@@ -14,6 +14,11 @@ Earlier versions don't have this block.
 
 The number of a [Timer Unit](./timer-unit), filled every second by the timer. It is the [Text](./text) block with its typography, colors and spacing options (no text type, link or list options).
 
+```html live example=timer-number title="Large numbers in the primary color"
+```
+
+![Timer Number selected in the editor, with its options open](/images/blocks/timer-number.webp)
+
 - **Sidebar → Timer Number → Unit:** Days, Hours, Minutes or Seconds: the class `timer()` fills.
 - **Copy Style to All** (toolbar) copies its styling to the other numbers of the timer.
 

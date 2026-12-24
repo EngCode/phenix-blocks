@@ -13,7 +13,7 @@ Phenix has no alert component class. An alert is a box built from utilities: spa
 
 Use the light `bg-offwhite-*` backgrounds with the document's text colour.
 
-```html
+```html live
 <div class="alert-box pdy-15 pdx-20 radius-sm bg-offwhite-gray mb-15">
     <strong>Note:</strong> gray background.
 </div>
@@ -35,7 +35,7 @@ Use the light `bg-offwhite-*` backgrounds with the document's text colour.
 
 Use the solid theme backgrounds with a text colour that contrasts with them.
 
-```html
+```html live
 <div class="alert-box pdy-15 pdx-20 radius-sm bg-dark color-white mb-15">Dark</div>
 <div class="alert-box pdy-15 pdx-20 radius-sm bg-warning color-dark mb-15">Warning</div>
 <div class="alert-box pdy-15 pdx-20 radius-sm bg-success color-white mb-15">Success</div>
@@ -56,7 +56,7 @@ An element with the `.remove-item` class removes its target when clicked. The ta
 
 A `<button>` with `data-target` is the clearest markup.
 
-```html
+```html live
 <div class="alert-box pdy-15 pdx-20 radius-sm bg-offwhite-warning mb-15 flexbox align-between align-center-y">
     <p class="mb-0"><strong>Warning:</strong> this alert can be closed.</p>
     <button type="button" class="remove-item fas fa-times color-inherit bg-transparent border-reset" data-target=".alert-box" aria-label="Close"></button>
@@ -69,7 +69,7 @@ The click handler is set up by `Phenix(document).utilities()` (the "other" group
 
 Add a font icon before the text; `.tx-icon` or a margin utility keeps a gap between them.
 
-```html
+```html live
 <div class="alert-box pdy-10 pdx-15 radius-sm bg-danger color-white mb-15 flexbox align-between align-center-y">
     <p class="mb-0"><i class="fas fa-exclamation-circle fs-20 me-10"></i> Something went wrong.</p>
     <button type="button" class="remove-item fas fa-times color-inherit bg-transparent border-reset" data-target=".alert-box" aria-label="Close"></button>

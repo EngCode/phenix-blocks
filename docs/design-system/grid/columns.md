@@ -62,38 +62,20 @@ Use flexbox flow sorting to reverse and define how the flow of the grid will go 
 | **Order prefix** | `order-*` | `order-sm-*` | `order-md-*` | `order-lg-*` | `order-xl-*` |
 | **Order Limit** | 24 columns | —— | —— | —— | —— |
 
-```html
-<!-- Flow Reverse -->
+```html live show=grid
 <div class="row flow-reverse">
-    <!-- Column -->
     <div class="col-4">col n1</div>
-    <!-- Column -->
     <div class="col-4">col n2</div>
-    <!-- Column -->
     <div class="col-4">col n3</div>
-    <!-- // Column -->
 </div>
-<!-- // Flow Reverse -->
-
-<!-- Stacked Flow -->
 <div class="row flow-columns">
-    <!-- Column -->
     <div class="col-4">col n1</div>
-    <!-- Column -->
     <div class="col-4">col n2</div>
-    <!-- // Column -->
 </div>
-<!-- // Stacked Flow -->
-
-<!-- Stacked Flow Reverse -->
 <div class="row flow-columns-reverse">
-    <!-- Column -->
     <div class="col-4">col n1</div>
-    <!-- Column -->
     <div class="col-4">col n2</div>
-    <!-- // Column -->
 </div>
-<!-- // Stacked Flow Reverse -->
 ```
 
 ## Alignment
@@ -115,128 +97,68 @@ flexbox has 5 different values for alignment the classes are named with each of 
 
 Use flexbox alignment utilities to vertically and horizontally align columns.
 
-```html
-<!-- Flex-Start -->
+```html live show=grid
 <div class="row align-start">
-    <!-- Column -->
     <div class="col-4">align-start</div>
-    <!-- // Column -->
 </div>
-<!-- // Flex-Start -->
-
-<!-- Flex-Center -->
 <div class="row align-center">
-    <!-- Column -->
     <div class="col-4">align-center</div>
-    <!-- // Column -->
 </div>
-<!-- // Flex-Center -->
-
-<!-- Flex-End -->
 <div class="row align-end">
-    <!-- Column -->
     <div class="col-4">align-end</div>
-    <!-- // Column -->
 </div>
-<!-- // Flex-End  -->
 ```
 
 ## Horizontal alignment
 
 Use flexbox alignment utilities to horizontally align columns.
 
-```html
-<!-- Horizontal Start -->
+```html live show=grid
 <div class="row align-start-x">
-    <!-- Column -->
     <div class="col-6">align-start-x</div>
-    <!-- // Column -->
 </div>
-<!-- // Horizontal Start  -->
-
-<!-- Horizontal Center -->
 <div class="row align-center-x">
-    <!-- Column -->
     <div class="col-6">align-center-x</div>
-    <!-- // Column -->
 </div>
-<!-- // Horizontal Center  -->
-
-<!-- Horizontal End -->
 <div class="row align-end-x">
-    <!-- Column -->
     <div class="col-6">align-end-x</div>
-    <!-- // Column -->
 </div>
-<!-- // Horizontal End  -->
-
-<!-- Space Around -->
 <div class="row align-around">
-    <!-- Column -->
     <div class="col-4">align-around</div>
-    <!-- Column -->
     <div class="col-6">align-around</div>
-    <!-- // Column -->
 </div>
-<!-- // Space Around  -->
-
-<!-- Space Between -->
 <div class="row align-between">
-    <!-- Column -->
     <div class="col-4">align-between</div>
-    <!-- Column -->
     <div class="col-6">align-between</div>
-    <!-- // Column -->
 </div>
-<!-- // Space Between  -->
 ```
 
 ## Vertical alignment
 
 Use flexbox alignment utilities to vertically align columns.
 
-```html
-<!-- Vertical Start -->
+```html live show=tall
 <div class="row align-start-y">
-    <!-- Column -->
     <div class="col-6">align-start-y</div>
-    <!-- // Column -->
 </div>
-<!-- // Vertical Start  -->
-
-<!-- Vertical Center -->
 <div class="row align-center-y">
-    <!-- Column -->
     <div class="col-6">align-center-y</div>
-    <!-- // Column -->
 </div>
-<!-- // Vertical Center  -->
-
-<!-- Vertical End -->
 <div class="row align-end-y">
-    <!-- Column -->
     <div class="col-6">align-end-y</div>
-    <!-- // Column -->
 </div>
-<!-- // Vertical End  -->
 ```
 
 ## Self Alignments
 
 Use flexbox self-alignment utilities to vertically align each column individually.
 
-```html
-<!-- Self-Alignment -->
+```html live show=tall
 <div class="row">
-    <!-- Col Vertical Start -->
     <div class="col-6 align-self-start">align-self-start</div>
-    <!-- Col Vertical Center -->
     <div class="col-6 align-self-center">align-self-center</div>
-    <!-- Col Vertical End -->
     <div class="col-6 align-self-end">align-self-end</div>
-    <!-- // Column -->
 </div>
-<!-- // Self-Alignment  -->
 ```
 
 ## Classes Cheat-sheet

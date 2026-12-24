@@ -17,7 +17,7 @@ A breadcrumb shows where the current page sits in the site's hierarchy. Put the 
 
 ## Standard separator
 
-```html
+```html live
 <ul class="px-breadcrumb reset-list flexbox pdx-20 pdy-10 bg-white radius-sm mb-15 bx-shadow-dp-1 color-gray">
     <li><a href="#">Home</a></li>
     <li><a href="#">Services</a></li>
@@ -29,7 +29,7 @@ A breadcrumb shows where the current page sits in the site's hierarchy. Put the 
 
 Set `--divider-icon` on your own class. `custom-angle` and `custom-arrows` here are example names, not Phenix classes.
 
-```html
+```html live
 <ul class="px-breadcrumb custom-angle reset-list flexbox pdx-20 pdy-10 bg-white radius-sm mb-15">
     <li><a href="#">Home</a></li>
     <li><a href="#">Services</a></li>
@@ -44,7 +44,7 @@ Set `--divider-icon` on your own class. `custom-angle` and `custom-arrows` here 
 
 ## Font icon separator
 
-```html
+```html live
 <ul class="px-breadcrumb custom-icon reset-list flexbox pdx-20 pdy-10 bg-white radius-sm mb-15" data-type="font-icon">
     <li><a href="#" class="tx-icon fas fa-home">Home</a></li>
     <li><a href="#">Services</a></li>

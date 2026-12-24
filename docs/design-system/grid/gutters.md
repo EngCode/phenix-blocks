@@ -44,24 +44,17 @@ the gutters [utilities](/design-system/) also support [responsive](/design-syste
 
 .gpx-\* classes can be used to control the horizontal gutter widths. The .container or .container-fluid a parent may need to be adjusted if larger gutters are used too to avoid unwanted overflow, using a matching padding utility. For example, in the following example, we’ve increased the padding with: .pdx-\*: with the same value of the .gpx-\*.
 
-```html
-<!-- Container -->
+```html live show=grid
 <div class="container">
-    <!-- Row -->
     <div class="row">
-        <!-- Column -->
         <div class="col-6">
             <div class="content-box">Default Gutter</div>
         </div>
-        <!-- Column -->
         <div class="col-6">
             <div class="content-box">Default Gutter</div>
         </div>
-        <!-- // Column -->
     </div>
-    <!-- // Row -->
 </div>
-<!-- // Container -->
 ```
 
 ## Vertical gutters
@@ -70,48 +63,34 @@ the gutters [utilities](/design-system/) also support [responsive](/design-syste
 
 and it can cause some overflow below the .row at the end of a page, If this occurs, you can add a class name .gpy-fix to the .row with a wrapper around .row with the .overflow-hidden class name.
 
-```html
-<!-- Container -->
+```html live show=grid
 <div class="container overflow-hidden">
-    <!-- Row -->
     <div class="row gpy-30 gpy-fix">
-        <!-- Column -->
         <div class="col-6">
             <div class="content-box">.gpy-30</div>
         </div>
-        <!-- Column -->
         <div class="col-6">
             <div class="content-box">.gpy-30</div>
         </div>
-        <!-- // Column -->
     </div>
-    <!-- // Row -->
 </div>
-<!-- // Container -->
 ```
 
 ## Horizontal & Vertical
 
 .gp-\* classes can be used to control the horizontal gutter widths, for the following example we use a smaller gutter width, so there won’t be a need to add the .overflow-hidden wrapper class.
 
-```html
-<!-- Container -->
+```html live show=grid
 <div class="container">
-    <!-- Row -->
     <div class="row gp-10">
-        <!-- Column -->
         <div class="col-6">
             <div class="content-box">.gp-10</div>
         </div>
-        <!-- Column -->
         <div class="col-6">
             <div class="content-box">.gp-10</div>
         </div>
-        <!-- // Column -->
     </div>
-    <!-- // Row -->
 </div>
-<!-- // Container -->
 ```
 
 ## No gutters
@@ -122,19 +101,14 @@ The gutters between columns in our predefined grid classes can be removed with .
 
 In practice, here’s how it looks. Note you can continue to use this with all other predefined grid classes (including column widths, responsive tiers, reorders, and more).
 
-```html
-<!-- Row -->
+```html live show=grid
 <div class="row gpx-0">
-    <!-- Column -->
     <div class="col-6">
         <div class="content-box">.gpx-0</div>
     </div>
-    <!-- Column -->
     <div class="col-6">
         <div class="content-box">.gpx-0</div>
     </div>
-    <!-- // Column -->
 </div>
-<!-- // Row -->
 ```
 

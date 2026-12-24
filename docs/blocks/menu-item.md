@@ -10,7 +10,12 @@ title: "Menu Item"
 
 One link of a [Dynamic Menu](./navigation) set to **Custom Items**. Menu Items inside a Menu Item make its dropdown. It can only be added inside a Dynamic Menu or another Menu Item.
 
+```html live example=menu-item title="Items with icons and a dropdown" view=tablet height=220
+```
+
 ## Editor options
+
+![Menu Item selected in the editor, with its options open](/images/blocks/menu-item.webp)
 
 - The label is typed in the block.
 - **Sidebar:** **Link** (address or page search), **Open in New Tab**, **Icon** (and **Remove Icon**), and **Add a Dropdown** / **Add Dropdown Item**.

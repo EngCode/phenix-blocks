@@ -34,7 +34,7 @@ const listPages = (folder, entries, inside = []) => entries.flatMap(entry => {
 });
 
 //===> Live Examples: the Code of the Example Goes into Its Fence <===//
-const fillExamples = (body) => body.replace(/^```html live(.*)\n([\s\S]*?)^```$/gm, (fence, options, code) => {
+const fillExamples = (body) => body.replace(/^```js live$/gm, '```js').replace(/^```html live(.*)\n([\s\S]*?)^```$/gm, (fence, options, code) => {
     let name = options.match(/\bexample=([\w-]+)/)?.[1];
     return `\`\`\`html\n${name ? fs.readFileSync(path.join(examples, `${name}.html`), 'utf8').trim() + '\n' : code}\`\`\``;
 });

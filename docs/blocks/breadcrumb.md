@@ -10,7 +10,12 @@ title: "Breadcrumb"
 
 The links from the home page to the page being viewed, as its own block. Use it in a page header next to a Text bound to the **Page Title** field ([Dynamic Values](/editor/block-options/dynamic-values)), or anywhere else. It replaces the breadcrumb part of [Page Head](/blocks/page-head), which can be converted to these blocks.
 
+```html live example=breadcrumb title="A custom separator"
+```
+
 ## Editor options
+
+![Breadcrumb selected in the editor, with its options open](/images/blocks/breadcrumb.webp)
 
 - **Toolbar:** shortcuts to **Typography** and **Colors & Background**.
 - **Sidebar:**

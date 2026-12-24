@@ -11,7 +11,12 @@ source_modified: 2025-01-07
 
 Adds an event listener to every selected element and returns the selection.
 
-```js
+```html live title="Click the button"
+<button type="button" class="btn primary toggle">Open</button>
+<style>.toggle.is-open { background: var(--success-color); }</style>
+```
+
+```js live
 Phenix('.toggle').on('click', event => {
     event.currentTarget.classList.toggle('is-open');
 });

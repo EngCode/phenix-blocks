@@ -10,11 +10,12 @@ title: "Custom Code"
 
 Adds custom HTML, CSS, JavaScript or a shortcode to a page.
 
-![Custom Code block](/images/2025/01/custom-code.PNG-png.avif)
-
-*Screenshot from the original docs (v1 editor); the v2 toolbar has the same options.*
+```html live example=custom-code title="HTML and CSS from two blocks"
+```
 
 ## Editor options
+
+![Custom Code selected in the editor, with its options open](/images/blocks/custom-code.webp)
 
 - **Sidebar**: **Code Type** (HTML, CSS, JS, Shortcode); chips **Preview** (render the code in the editor) and **Developer Mode**. **Print In** (HTML, CSS and JS): **Here** (default, where the block is), **Page Head**, **Body Open** (right after `<body>`) or **Page Footer**. For HTML and Shortcode, a note and a **Switch to Custom HTML** / **Switch to Shortcode** button.
 - No toolbar options.

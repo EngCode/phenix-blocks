@@ -14,9 +14,17 @@ Earlier versions don't have this block.
 
 A progress bar, a circle or a radial meter, for skills, stats and goals. It saves an empty `.px-progress` with the options as `data-*` attributes; the Phenix progress script draws it and fills it when it scrolls into view.
 
-![The Progress block and its options](/images/new-blocks/progress.webp)
+```html live example=progress title="Bars"
+```
+
+**Type: Circle** and **Radial** draw the same value as a ring.
+
+```html live example=progress-circle title="Circle and radial meter"
+```
 
 ## Editor options
+
+![Progress selected in the editor, with its options open](/images/blocks/progress.webp)
 
 - **Sidebar → Progress Options:**
   - **Type** (Bar, Circle, Radial) and **Value (%)**.

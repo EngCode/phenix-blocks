@@ -21,10 +21,9 @@ The plugin bundles six icon fonts in `assets/webfonts/`. Choose the site's font 
 - **How the fonts apply.** Every font sets its family, weight and glyph on `::before`, so text inside an icon element keeps the normal text font.
 - **UI Icons.** The style class (`fi-rounded` / `fi-straight`) and the weight class (`fi-regular`, `fi-bold`, `fi-solid`) go on the same element as the icon name.
 
-```html
-<i class="fas fa-phone"></i>
-<span class="fi fi-rounded fi-bold fi-envelope"></span>
-<a class="btn primary fas fa-arrow-right" href="#">Next</a>
+```html live
+<i class="fas fa-phone fs-24 me-15"></i>
+<a class="btn primary btn-icon-end fas fa-arrow-right" href="#">Next</a>
 ```
 
 ## In the editor

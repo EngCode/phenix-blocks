@@ -42,9 +42,9 @@ Margin and padding classes are built as `{property}{side}-{size}`, with an optio
 - **Breakpoint:** `md`, `lg` or `xl`: the value applies from that screen width up. Spacing has no `sm` classes.
 - **Auto margins:** `ms-auto`, `me-auto` and `mgx-auto` (centre horizontally), also per breakpoint.
 
-```html
-<div class="pd-15 pd-md-30 mb-20 mb-lg-50">…</div>
-<div class="mgx-auto w-max-640">centred, at most 640px wide</div>
+```html live
+<div class="pd-15 pd-md-30 mb-20 mb-lg-50 bg-offwhite-primary">15px of padding, 30px from tablets up</div>
+<div class="mgx-auto w-max-320 bg-offwhite-secondary pd-10">centred, at most 320px wide</div>
 ```
 
 ## Values outside the scale

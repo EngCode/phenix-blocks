@@ -9,12 +9,13 @@ source_modified: 2025-01-10
 
 `.slider()` turns a `.px-slider` element into a carousel built on [Splide](https://splidejs.com/). Splide (`assets/lib/splide.min.js`) is loaded the first time `slider()` runs on a page; pages without a slider don't load it. Most options are set with `data-*` attributes on the wrapper.
 
-```html
+```html live
 <div class="px-slider" data-items="1" data-md="2" data-lg="3" data-controls="1" data-pagination="1">
-    <div class="px-item">Slide 1</div>
-    <div class="px-item">Slide 2</div>
-    <div class="px-item">Slide 3</div>
-    <div class="px-item">Slide 4</div>
+    <div class="px-item"><div class="pd-30 radius-md bg-offwhite-primary tx-align-center">Slide 1</div></div>
+    <div class="px-item"><div class="pd-30 radius-md bg-offwhite-primary tx-align-center">Slide 2</div></div>
+    <div class="px-item"><div class="pd-30 radius-md bg-offwhite-primary tx-align-center">Slide 3</div></div>
+    <div class="px-item"><div class="pd-30 radius-md bg-offwhite-primary tx-align-center">Slide 4</div></div>
+    <div class="px-item"><div class="pd-30 radius-md bg-offwhite-primary tx-align-center">Slide 5</div></div>
 </div>
 ```
 
@@ -61,8 +62,12 @@ Autoplay is **on** by default. `data-autoplay="false"`, `"0"` or an empty value 
 
 ## Arrows and pagination
 
-```html
-<div class="px-slider" data-controls="1" data-pagination="1">…</div>
+```html live
+<div class="px-slider" data-items="1" data-controls="1" data-pagination="1">
+    <div class="px-item"><div class="pd-30 radius-md bg-offwhite-primary tx-align-center">Slide 1</div></div>
+    <div class="px-item"><div class="pd-30 radius-md bg-offwhite-primary tx-align-center">Slide 2</div></div>
+    <div class="px-item"><div class="pd-30 radius-md bg-offwhite-primary tx-align-center">Slide 3</div></div>
+</div>
 ```
 
 - `data-controls="1"` adds previous/next arrows: a `.px-slider-controls` row across the middle of the slider with two `.px-slider-button` buttons (`.px-prev`, `.px-next`).
@@ -74,17 +79,17 @@ Autoplay is **on** by default. `data-autoplay="false"`, `"0"` or an empty value 
 
 `data-sync` names another element that becomes a second slider synced with the first: moving one moves the other, and a click on a thumbnail shows its slide. Don't run `slider()` on the thumbnails: give them `data-is-navigation="1"`, which the WordPress init skips.
 
-```html
+```html live view=phone
 <div class="px-slider" data-sync="#gallery-thumbs" data-type="fade" data-controls="1">
-    <img src="photo-1.jpg" alt="">
-    <img src="photo-2.jpg" alt="">
-    <img src="photo-3.jpg" alt="">
+    <img src="https://design.phenixthemes.com/phenix/img/patterns/service-design.svg" alt="Design">
+    <img src="https://design.phenixthemes.com/phenix/img/patterns/service-seo.svg" alt="Search">
+    <img src="https://design.phenixthemes.com/phenix/img/patterns/service-strategy.svg" alt="Strategy">
 </div>
 
-<div id="gallery-thumbs" class="row gpx-10" data-type="slide" data-items="3" data-md="5" data-is-navigation="1" data-center="1">
-    <img src="thumb-1.jpg" alt="">
-    <img src="thumb-2.jpg" alt="">
-    <img src="thumb-3.jpg" alt="">
+<div id="gallery-thumbs" class="row gpx-10" data-type="slide" data-items="3" data-is-navigation="1" data-center="1">
+    <img src="https://design.phenixthemes.com/phenix/img/patterns/service-design.svg" alt="Design">
+    <img src="https://design.phenixthemes.com/phenix/img/patterns/service-seo.svg" alt="Search">
+    <img src="https://design.phenixthemes.com/phenix/img/patterns/service-strategy.svg" alt="Strategy">
 </div>
 ```
 

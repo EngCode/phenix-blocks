@@ -9,8 +9,8 @@ source_modified: 2025-01-10
 
 `.px-media` elements show an image, background, gradient, video, embed or iframe inside a box with a fixed aspect ratio. The media fills the box (`object-fit: cover` / `background-size: cover`), so it never stretches when the layout changes. The Media Element block outputs this markup.
 
-```html
-<div class="px-media ratio-16x9" data-type="background" data-src="image.jpg"></div>
+```html live
+<div class="px-media ratio-16x9" data-type="background" data-src="https://design.phenixthemes.com/phenix/img/patterns/hero.svg"></div>
 ```
 
 ```js
@@ -59,15 +59,13 @@ An element with neither `data-src` nor `data-gradient` shows the plugin's placeh
 
 Any other value is treated as `background`.
 
-```html
-<div class="px-media ratio-1x1" data-type="image" data-src="photo.jpg" data-alt="A photo"></div>
-
-<div class="px-media ratio-16x9" data-type="gradient" data-gradient="90deg, #000, #1c1c1c" data-mode="linear"></div>
-
-<div class="px-media ratio-21x9" data-type="mixed-bg" data-src="photo.jpg"
-     data-gradient="rgba(0,196,255,0.5), rgba(26,105,244,0.5)"></div>
-
-<div class="px-media ratio-4x3" data-type="iframe" data-src="https://example.com/map"></div>
+```html live title="An image, a gradient, and both"
+<div class="row gpy-20">
+    <div class="col-6 col-md-3"><div class="px-media ratio-1x1" data-type="image" data-src="https://design.phenixthemes.com/phenix/img/patterns/service-seo.svg" data-alt="Search results"></div></div>
+    <div class="col-6 col-md-4"><div class="px-media ratio-16x9" data-type="gradient" data-gradient="90deg, #0496ff, #0b1b3f" data-mode="linear"></div></div>
+    <div class="col-12 col-md-5"><div class="px-media ratio-21x9" data-type="mixed-bg" data-src="https://design.phenixthemes.com/phenix/img/patterns/hero.svg"
+         data-gradient="rgba(0,196,255,0.5), rgba(26,105,244,0.5)"></div></div>
+</div>
 ```
 
 ### Gradients

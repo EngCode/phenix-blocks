@@ -10,11 +10,12 @@ title: "Multimedia"
 
 Images, videos, embeds (YouTube, Vimeo, others), iframes and 3D models in a responsive box with a fixed aspect ratio.
 
-![Multimedia block](/images/2025/01/element-media-2-png.avif)
-
-*Screenshot from the original docs (v1 editor); the v2 toolbar has the same options.*
+```html live example=media-element title="Three ratios: 16:9, 4:3 and 1:1"
+```
 
 ## Editor options
+
+![Multimedia selected in the editor, with its options open](/images/blocks/media-element.webp)
 
 - **Sidebar** (same order as every redesigned block, see [Grid Row](/blocks/grid-row#editor-options)):
   - **Media Options:** **Media** (**Type**: Image, Video, iFrame, 3D Viewer; **Embed Source** for video, next to it; the source: **Upload File** for images, video files and 3D models, with a **Cover File** for video files, or **Source URL** for embeds; **Lazy Loading**; **Inner Content** (blocks over the media); **Controls**, **Autoplay**, **Loop** and **Muted** for videos; **Link**; **Lightbox**; **Icon**), **Link** when it is on (the address and "Open in New Tab"), **Lightbox** when it is on (**Source Type**, the source address or an upload, and **Upload Source**), and **Icon** when it is on (the icon and "Large icon").

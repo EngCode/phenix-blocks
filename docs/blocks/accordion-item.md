@@ -14,6 +14,11 @@ Earlier versions don't have this block.
 
 One item of an [Accordion](./accordion): a [Group](./group) with all its options (borders, background, spacing, …) holding its [Trigger](./accordion-trigger) and its [Content](./accordion-content). No other block can be added to it.
 
+```html live example=accordion-item title="Items with a soft background"
+```
+
+![Accordion Item selected in the editor, with its options open](/images/blocks/accordion-item.webp)
+
 - **Sidebar → Accordion Item → Open on Load:** the item starts open (`px-collapse-active` on its trigger and content; the others start `hidden`). It is copied to the trigger and the content.
 - In the Grid layout it sits in a [Grid Column](./grid-column) of the Accordion.
 - **Copy Style to All** (toolbar) copies its styling to the other items.

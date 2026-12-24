@@ -35,9 +35,9 @@ A theme's own `template-parts/loading.php` should use the same classes (`px-page
 
 `.px-loading`, `.px-loader` and `.px-loading-inline` cover an element with a light blurred layer and a spinner, until you remove the class. The element becomes `position: relative`; the layer keeps its border radius.
 
-```html
-<button class="btn primary px-loading" disabled>Sending…</button>
-<div class="px-loader radius-md h-min-25vh">…</div>
+```html live
+<button class="btn primary px-loading mb-20" disabled>Sending…</button>
+<div class="px-loader radius-md h-min-25vh">The content that is loading.</div>
 ```
 
 `.px-loader` also gets a light gray background, for image placeholders. Phenix uses `px-loading` on images and iframes while they lazy-load, and `px-is-loading` on media, timers and progress bars waiting to come into view.

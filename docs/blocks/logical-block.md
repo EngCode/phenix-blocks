@@ -14,11 +14,12 @@ Group, Container and Grid Column have a **Visible to** option with the same rule
 
 Shows its inner blocks only to logged-in users or only to visitors (not logged in): for example a login form for visitors and an account link for members.
 
-![Logic Content block](/images/2025/01/logical-block.PNG-png.avif)
-
-*Screenshot from the original docs (v1 editor); the v2 toolbar has the same options.*
+```html live example=logical-block title="The replacement: a Group with Visible to: Logged-in users"
+```
 
 ## Editor options
+
+![Logic Content selected in the editor, with its options open](/images/blocks/logical-block.webp)
 
 - **Sidebar**: **Visibility** panel with **Show Only For**: All, Users Only, Visitors Only.
 

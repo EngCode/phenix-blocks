@@ -10,7 +10,12 @@ title: "Taxonomies"
 
 Lists the terms of a taxonomy (categories, tags or custom taxonomies). Since 1.7.0 the layout is a **Grid Row** inside the block (a grid or a slider) and the card is a **Card** block inside that, repeated for each term. The card is designed with Phenix blocks bound to the term's fields (name, description, count, link, term meta; see [Dynamic Values](/editor/block-options/dynamic-values)), or it is a card template from the theme (`template-parts/…`). A new block starts with the term's name, description and a **View All** button linking to the term.
 
+```html live example=taxonomies title="Categories as cards" view=desktop
+```
+
 ## Editor options
+
+![Taxonomies selected in the editor, with its options open](/images/blocks/taxonomies.webp)
 
 - **Sidebar** (the query only; layout and styling are on the Grid Row and the Card):
   - **Taxonomies Query:** taxonomy, post type, order, order by, max items, **Card Template** (empty to design the card in the Card block), and the **Hide Empty**, **Sub Terms** and **Current Post** chips. **Current Post** lists only the terms of the current post (the post in context in a loop, else the page's post), for a "tags of this post" list.

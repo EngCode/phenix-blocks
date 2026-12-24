@@ -7,7 +7,7 @@ verified: 2026-12-18
 
 `.gridFilter()` shows only the items of a grid that match the clicked control, without reloading the page. It is Phenix's own code: no library is loaded.
 
-```html
+```html live
 <div class="px-filter" data-normal="light" data-active="primary">
     <div class="flexbox flow-wrap mb-20" role="group" aria-label="Filter">
         <button type="button" class="btn small me-10 primary" data-filter="all">All</button>
@@ -15,9 +15,9 @@ verified: 2026-12-18
         <button type="button" class="btn small me-10 light" data-filter=".code">Code</button>
     </div>
     <div class="row row-cols-1 row-cols-md-3 gpy-30">
-        <div class="col px-filter-item design">…</div>
-        <div class="col px-filter-item code">…</div>
-        <div class="col px-filter-item design code">…</div>
+        <div class="col px-filter-item design"><div class="pd-20 radius-md bg-offwhite-primary">Logo</div></div>
+        <div class="col px-filter-item code"><div class="pd-20 radius-md bg-offwhite-secondary">Theme</div></div>
+        <div class="col px-filter-item design code"><div class="pd-20 radius-md bg-offwhite-success">Website</div></div>
     </div>
 </div>
 ```

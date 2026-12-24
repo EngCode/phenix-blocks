@@ -9,13 +9,13 @@ source_modified: 2025-01-10
 
 `.popup()` turns a `.px-modal` element into a modal window that opens from a button, a link, the page URL, on page load or when a section scrolls into view. The Popup block outputs this markup.
 
-```html
+```html live height=380
 <button class="btn primary" data-modal="newsletter">Subscribe</button>
 
 <div class="px-modal hidden align-center" id="newsletter">
     <div class="modal-content bg-white radius-sm w-max-480 col-11">
         <h4 class="fs-15 pdx-20 pdy-10 mb-0 divider-b">Newsletter</h4>
-        <div class="pd-20">…</div>
+        <div class="pd-20">One letter a month, and nothing else.</div>
         <div class="pdx-20 pdy-10 divider-t flexbox align-end-x">
             <button class="modal-close btn light tiny">Close</button>
         </div>
@@ -60,15 +60,18 @@ In WordPress the plugin already runs `Phenix('.px-modal').popup()` on every page
 
 The lightbox shows a full-size image, video or embed from a thumbnail, or a group of them in a slider. In WordPress the lightbox modal (`#px-lightbox`) is already printed in the footer; elsewhere, add a `.px-modal` with `id="px-lightbox"`, `data-type="lightbox"` and an empty `.modal-content`.
 
-```html
+```html live height=380
 <!-- Single image: the link's href is the full-size URL -->
-<a class="px-lightbox" href="large.jpg"><img src="thumb.jpg" alt=""></a>
+<a class="px-lightbox" href="https://design.phenixthemes.com/phenix/img/patterns/hero.svg"><img src="https://design.phenixthemes.com/phenix/img/patterns/hero.svg" alt="A page" width="160"></a>
 
 <!-- Group: shown in a slider, starting with the clicked one -->
-<img class="px-lightbox" src="thumb-1.jpg" data-src="large-1.jpg" data-group="gallery" alt="">
-<img class="px-lightbox" src="thumb-2.jpg" data-src="large-2.jpg" data-group="gallery" alt="">
+<img class="px-lightbox" src="https://design.phenixthemes.com/phenix/img/patterns/blog-1.svg" data-src="https://design.phenixthemes.com/phenix/img/patterns/blog-1.svg" data-group="gallery" alt="First" width="120">
+<img class="px-lightbox" src="https://design.phenixthemes.com/phenix/img/patterns/blog-2.svg" data-src="https://design.phenixthemes.com/phenix/img/patterns/blog-2.svg" data-group="gallery" alt="Second" width="120">
+```
 
-<!-- Video file and YouTube/Vimeo embed -->
+A video file or a YouTube or Vimeo link opens the same way:
+
+```html
 <a class="px-lightbox" href="clip.mp4" data-media="video">Watch</a>
 <a class="px-lightbox" href="https://www.youtube.com/watch?v=VIDEO_ID" data-media="embed">Watch on YouTube</a>
 ```

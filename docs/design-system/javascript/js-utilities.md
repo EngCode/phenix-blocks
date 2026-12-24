@@ -30,12 +30,12 @@ Phenix(document).utilities('form, other');         // the same, as a string
 
 ### Form repeater
 
-```html
+```html live
 <div class="px-form-repeater" data-fields-key="links">
     <div class="px-repeater-items">
         <div class="px-form-repeater-fields flexbox" data-item-key="0">
-            <input name="label" class="form-control col">
-            <input name="url" class="form-control col">
+            <input name="label" placeholder="Label" class="form-control col">
+            <input name="url" placeholder="Address" class="form-control col">
         </div>
     </div>
     <button type="button" class="px-repeater-add btn square primary fas fa-plus"></button>

@@ -14,7 +14,12 @@ Earlier versions don't have this block.
 
 The map of a [Google Maps](./map) block.
 
+```html live example=map-view title="Satellite view, 21:9"
+```
+
 ## Editor options
+
+![Map View selected in the editor, with its options open](/images/blocks/map-view.webp)
 
 - **Choose on Map** (toolbar and sidebar) opens a popup with an OpenStreetMap map: search for a place, or click the map, drag the pin, then press **Use This Location**. The block saves the coordinates; visitors still see the Google map.
 - **Address, Coordinates or Google Maps Link:** an address, `30.0444, 31.2357`, or the full address of a Google Maps page or embed code, which is turned into its place. Short links (`maps.app.goo.gl`) hold no place: open them and copy the full address. Left empty, the map starts at the first [Map Location](./map-location).

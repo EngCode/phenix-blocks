@@ -10,7 +10,7 @@ source: https://phenix-projects.test/blog/design-docs/files-upload/
 
 ## Standard
 
-```html
+```html live
 <label class="px-uploader" data-placeholder="No file chosen" data-btn="Browse">
     <input type="file" name="cv" />
 </label>
@@ -23,7 +23,7 @@ source: https://phenix-projects.test/blog/design-docs/files-upload/
 
 ## Advanced
 
-```html
+```html live
 <div class="px-uploader" data-uploader="advanced" data-placeholder="Drag and drop your file to upload">
     <input type="file" name="photo" />
 </div>

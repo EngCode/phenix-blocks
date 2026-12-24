@@ -40,22 +40,14 @@ Be aware of the limitations and [bugs around flexbox](https://github.com/philipw
 
 here is an example of a grid layout for auto equal columns using container as wrapper and row to contain, pad, layouts auto adaptive three columns across all breakpoints,
 
-```html
-<!-- Container -->
+```html live show=grid
 <div class="container">
-    <!-- Row -->
     <div class="row">
-        <!-- Column -->
         <div class="col">Column</div>
-        <!-- Column -->
         <div class="col">Column</div>
-        <!-- Column -->
         <div class="col">Column</div>
-        <!-- // Column -->
     </div>
-    <!-- // Row -->
 </div>
-<!-- // Container -->
 ```
 
 ## Grid options
@@ -79,76 +71,46 @@ Note : ( —— ) refer to the same value as the column before.
 
 Utilize breakpoints-specific column classes for easy column sizing without an explicit numbered class like .col-sm-6 For example, here are two grid layouts that apply to every device and viewport, from xs to xl. Add any number of unit-less classes for each breakpoint you need and every column will be the same width.
 
-```html
-<!-- Container -->
+```html live show=grid
 <div class="container">
-    <!-- Row -->
     <div class="row mb-5">
-        <!-- Column -->
         <div class="col">1 of 2</div>
-        <!-- Column -->
         <div class="col">2 of 2</div>
-        <!-- // Column -->
     </div>
-    <!-- // Row -->
-
-    <!-- Row -->
     <div class="row">
-        <!-- Column -->
         <div class="col">1 of 3</div>
-        <!-- Column -->
         <div class="col">2 of 3</div>
-        <!-- Column -->
         <div class="col">3 of 3</div>
-        <!-- // Column -->
     </div>
-    <!-- // Row -->
 </div>
-<!-- // Container -->
 ```
 
 ## One column width
 
 Auto-layout for flexbox grid columns also means you can set the width of one column and have the sibling columns automatically resize around it. You may use predefined grid classes (as shown below), grid mixins, or inline widths. Note that the other columns will resize no matter the width of the center column.
 
-```html
-<!-- Container -->
+```html live show=grid
 <div class="container">
-    <!-- Row -->
     <div class="row">
-        <!-- Column -->
         <div class="col">1 of 3</div>
-        <!-- Column -->
         <div class="col-6">Wider Column</div>
-        <!-- Column -->
         <div class="col">3 of 3</div>
-        <!-- // Column -->
     </div>
-    <!-- // Row -->
 </div>
-<!-- // Container -->
 ```
 
 ## Adaptive Columns
 
 Use col-{breakpoint}-auto classes to size columns based on the natural width of their content.
 
-```html
-<!-- Container -->
+```html live show=grid
 <div class="container">
-    <!-- Row -->
     <div class="row">
-        <!-- Column -->
         <div class="col-3">1 of 3</div>
-        <!-- Column -->
         <div class="col-md-auto">Adaptive Column</div>
-        <!-- Column -->
         <div class="col-4 tx-align-center">3 of 3</div>
-        <!-- // Column -->
     </div>
-    <!-- // Row -->
 </div>
-<!-- // Container -->
 ```
 
 ## Responsive classes
@@ -159,102 +121,57 @@ grid includes five breakpoints of predefined classes for building complex respon
 
 For grids that are the same from the smallest of devices to the largest, use the .col and .col-\* classes. Specify a numbered class when you need a particularly sized column; otherwise, feel free to stick to .col.
 
-```html
-<!-- Container -->
+```html live show=grid
 <div class="container">
-    <!-- Row -->
     <div class="row">
-        <!-- Column -->
         <div class="col">Col</div>
-        <!-- Column -->
         <div class="col">Col</div>
-        <!-- Column -->
         <div class="col">Col</div>
-        <!-- Column -->
         <div class="col">Col</div>
-        <!-- Column -->
         <div class="col">Col</div>
-        <!-- // Column -->
     </div>
-    <!-- // Row -->
-
-    <!-- Row -->
     <div class="row">
-        <!-- Column -->
         <div class="col-8">Col-8</div>
-        <!-- Column -->
         <div class="col-4">Col-4</div>
-        <!-- // Column -->
     </div>
-    <!-- // Row -->
 </div>
-<!-- // Container -->
 ```
 
 ## Stacked to horizontal
 
 Using a single set of .col-sm-\* classes, you can create a basic grid system that starts stacked and becomes horizontal at the small breakpoint (sm).
 
-```html
-<!-- Container -->
+```html live show=grid
 <div class="container">
-    <!-- Row -->
     <div class="row">
-        <!-- Column -->
         <div class="col-sm-8">col-sm-8</div>
-        <!-- Column -->
         <div class="col-sm-4">col-sm-4</div>
-        <!-- // Column -->
     </div>
-    <!-- // Row -->
-
-    <!-- Row -->
     <div class="row">
-        <!-- Column -->
         <div class="col-sm">col-sm</div>
-        <!-- Column -->
         <div class="col-sm">col-sm</div>
-        <!-- Column -->
         <div class="col-sm">col-sm</div>
-        <!-- Column -->
         <div class="col-sm">col-sm</div>
-        <!-- // Column -->
     </div>
-    <!-- // Row -->
 </div>
-<!-- // Container -->
 ```
 
 ## Mix and match
 
 Don’t want your columns to simply stack in some grid breakpoints? Use a combination of different classes for each breakpoint as needed. See the example below for a better idea of how it all works.
 
-```html
-<!-- Container -->
+```html live show=grid
 <div class="container">
-    <!-- Row -->
     <div class="row">
-        <!-- Column -->
         <div class="col-md-8">.col-md-8</div>
-        <!-- Column -->
         <div class="col-6 col-md-4">.col-6 .col-md-4</div>
-        <!-- // Column -->
     </div>
-    <!-- // Row -->
-
-    <!-- Row -->
     <div class="row">
-        <!-- Column -->
         <div class="col-6 col-md-4">.col-6 .col-md-4</div>
-        <!-- Column -->
         <div class="col-6 col-md-4">.col-6 .col-md-4</div>
-        <!-- Column -->
         <div class="col-6 col-md-4">.col-6 .col-md-4</div>
-        <!-- // Column -->
     </div>
-    <!-- // Row -->
 </div>
-<!-- // Container -->
 ```
 
 ## Row columns
@@ -270,72 +187,41 @@ Use these row columns classes to quickly create basic grid layouts or to control
 | **gutters** | Supported | —– | —– | —– | —– |
 | **Nested grid** | Supported | —– | —– | —– | —– |
 
-```html
-<!-- Row -->
+```html live show=grid
 <div class="row row-cols-5">
-    <!-- Column -->
     <div class="col">.row-cols-5</div>
-    <!-- Column -->
     <div class="col">.row-cols-5</div>
-    <!-- Column -->
     <div class="col">.row-cols-5</div>
-    <!-- Column -->
     <div class="col">.row-cols-5</div>
-    <!-- Column -->
     <div class="col">.row-cols-5</div>
-    <!-- // Column -->
 </div>
-<!-- // Row -->
-
-<!-- Row -->
 <div class="row row-cols-7">
-    <!-- Column -->
     <div class="col">.row-cols-7</div>
-    <!-- Column -->
     <div class="col">.row-cols-7</div>
-    <!-- Column -->
     <div class="col">.row-cols-7</div>
-    <!-- Column -->
     <div class="col">.row-cols-7</div>
-    <!-- Column -->
     <div class="col">.row-cols-7</div>
-    <!-- Column -->
     <div class="col">.row-cols-7</div>
-    <!-- // Column -->
 </div>
-<!-- // Row -->
 ```
 
 ## Nested Grid
 
 Don’t want your columns to simply stack in some grid breakpoints? Use a combination of different classes for each breakpoint as needed. See the example below for a better idea of how it all works.
 
-```html
-<!-- Container -->
+```html live show=grid
 <div class="container">
-    <!-- Row -->
     <div class="row">
-        <!-- Lvl 1 Column -->
         <div class="col-sm-3">Level 1: .col-sm-3</div>
-
-        <!-- Lvl 1 Column -->
         <div class="col-sm-9">
             Level 1: .col-sm-9
-            <!-- Lvl 2 Row -->
             <div class="row">
-                <!-- Lvl 2 Column -->
                 <div class="col-8 col-sm-6">Level 2: .col-8 .col-sm-6</div>
-                <!-- Lvl 2 Column -->
                 <div class="col-4 col-sm-6">Level 2: .col-4 .col-sm-6</div>
-                <!-- // Lvl 2 Column -->
             </div>
-            <!-- // Lvl 2 Row -->
         </div>
-        <!-- // Lvl 1 Column -->
     </div>
-    <!-- // Row -->
 </div>
-<!-- // Container -->
 ```
 
 ## Masonry Grid
@@ -344,10 +230,15 @@ Phenix JavaScript has a utility to activate the masonry mode on the flexbox grid
 
 [HTML](#tab-1) [Javascript](#tab-2)
 
-```html
-<!-- Row -->
-<div class="row px-masonry">...</div>
-<!-- // Row -->
+```html live show=grid
+<div class="row row-cols-3 px-masonry">
+    <div class="col"><div style="height:60px">One</div></div>
+    <div class="col"><div style="height:120px">Two</div></div>
+    <div class="col"><div style="height:80px">Three</div></div>
+    <div class="col"><div style="height:110px">Four</div></div>
+    <div class="col"><div style="height:50px">Five</div></div>
+    <div class="col"><div style="height:70px">Six</div></div>
+</div>
 ```
 
 ```js

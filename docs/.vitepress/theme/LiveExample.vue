@@ -3,7 +3,7 @@
 import { computed, onMounted, ref } from 'vue';
 import PhenixFrame from './PhenixFrame.vue';
 
-const props = withDefaults(defineProps<{ code: string; blocks?: boolean; calm?: boolean; view?: string; height?: number; title?: string }>(), { view: 'full', height: 0, title: 'Live example' });
+const props = withDefaults(defineProps<{ code: string; script?: string; blocks?: boolean; calm?: boolean; view?: string; height?: number; title?: string }>(), { view: 'full', height: 0, title: 'Live example' });
 
 const widths: Record<string, number> = { full: 0, phone: 390, tablet: 800, desktop: 1240 };
 const views = [['full', 'Fit'], ['phone', 'Phone'], ['tablet', 'Tablet'], ['desktop', 'Desktop']];
@@ -13,7 +13,8 @@ const view = ref(props.view), rtl = ref(false);
 onMounted(() => { if (window.innerWidth < 640) view.value = 'full'; });
 
 //===> The Code Comes as UTF-8 in Base64, so No Character of It Meets the Page's Own Markup <===//
-const html = computed(() => new TextDecoder().decode(Uint8Array.from(atob(props.code), letter => letter.charCodeAt(0))));
+const read = (coded = '') => new TextDecoder().decode(Uint8Array.from(atob(coded), letter => letter.charCodeAt(0)));
+const html = computed(() => read(props.code)), run = computed(() => read(props.script));
 </script>
 
 <template>
@@ -26,7 +27,7 @@ const html = computed(() => new TextDecoder().decode(Uint8Array.from(atob(props.
             <button type="button" :aria-pressed="rtl" title="Show it right to left" @click="rtl = !rtl">RTL</button>
         </div>
         <div class="px-live-body">
-            <PhenixFrame :html="html" :title="title" :calm="calm" :rtl="rtl" :width="widths[view]" :min-height="height" />
+            <PhenixFrame :html="html" :script="run" :title="title" :calm="calm" :rtl="rtl" :width="widths[view]" :min-height="height" />
             <div class="px-live-code">
                 <p v-if="blocks">Copy this and paste it into a page in the WordPress editor. It becomes these blocks.</p>
                 <slot />

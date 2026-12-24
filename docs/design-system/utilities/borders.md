@@ -86,6 +86,6 @@ source_modified: 2025-01-10
 
 Combine with `.radius-top`, `-bottom`, `-start`, `-end` (or `-top-start` …) to round only some corners, and `.radius-none` to remove it.
 
-```html
-<div class="border-1 border-solid border-alpha-15 radius-md pd-20">…</div>
+```html live
+<div class="border-1 border-solid border-alpha-15 radius-md pd-20">A thin border and rounded corners</div>
 ```

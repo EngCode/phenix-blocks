@@ -9,7 +9,7 @@ source_modified: 2025-01-10
 
 `.dropdown()` shows and hides a list or panel when its toggle button is clicked. The wrapper holds the toggle and the target; the target must be a sibling of the toggle.
 
-```html
+```html live height=190
 <div class="px-dropdown">
     <button class="px-toggle btn small primary btn-icon-end fas fa-angle-down">Menu</button>
     <ul class="px-dropdown-list reset-list bg-white fs-14 w-min-200 bx-shadow-dp-1">
@@ -41,8 +41,14 @@ In WordPress the plugin already runs `Phenix('.px-dropdown').dropdown()` on ever
 - **Y:** `bottom` (below the toggle, default) or `top` (above it). When the list is open, Phenix moves it above or below by itself, depending on the space left in the viewport, and checks again while the page scrolls (only while it is open).
 - **X:** `start` (default), `center` or `end`: the list is aligned with the toggle's start, centre or end.
 
-```html
-<div class="px-dropdown" data-position="bottom, end">…</div>
+```html live height=170
+<div class="px-dropdown" data-position="bottom, end" style="width:max-content;margin-inline-start:120px">
+    <button class="px-toggle btn small primary btn-icon-end fas fa-angle-down">Opens to the end</button>
+    <ul class="px-dropdown-list reset-list bg-white fs-14 w-min-200 bx-shadow-dp-1">
+        <li><a href="#">Item one</a></li>
+        <li><a href="#">Item two</a></li>
+    </ul>
+</div>
 ```
 
 ## Effects
@@ -59,8 +65,14 @@ Any other value (for example `custom`) turns the animation off: only the `px-act
 
 Add `data-hover` to the wrapper: the CSS then shows the list while the mouse is over the wrapper. Clicking still works as usual.
 
-```html
-<div class="px-dropdown" data-hover>…</div>
+```html live height=170
+<div class="px-dropdown" data-hover>
+    <button class="px-toggle btn small primary btn-icon-end fas fa-angle-down">Point at me</button>
+    <ul class="px-dropdown-list reset-list bg-white fs-14 w-min-200 bx-shadow-dp-1">
+        <li><a href="#">Item one</a></li>
+        <li><a href="#">Item two</a></li>
+    </ul>
+</div>
 ```
 
 ## Options

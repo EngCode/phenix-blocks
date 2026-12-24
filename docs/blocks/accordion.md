@@ -19,9 +19,17 @@ Questions and answers, one item open at a time. Every part is its own block with
     - [Accordion Trigger](./accordion-trigger): the title that opens the item, with the [Text](./text) options and its icon.
     - [Accordion Content](./accordion-content): the content (Group options), with any blocks inside.
 
-![The Accordion block with two questions in the editor](/images/new-blocks/accordion.webp)
+```html live example=accordion title="Questions and answers"
+```
+
+With **Layout: Grid**, each item sits in a column: one on phones, two from tablets up.
+
+```html live example=accordion-grid title="Grid layout"
+```
 
 ## Editor options
+
+![Accordion selected in the editor, with its options open](/images/blocks/accordion.webp)
 
 - **Sidebar → Accordion:** **Layout** (Stacked, or **Grid**: the Accordion becomes a row and each item sits in a [Grid Column](./grid-column), 12, then 6 from tablets up; change the sizes on the columns) and **Open on Hover** (`px-accordion-hover`).
 - **Toolbar:** **Add Item** (a copy of the last item, and of its column, closed, with new text).

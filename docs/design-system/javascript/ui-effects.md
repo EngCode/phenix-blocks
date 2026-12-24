@@ -22,6 +22,17 @@ source_modified: 2025-01-07
 - "Hidden" means the computed `display` is `none`: start elements with the `.hidden` class. Showing an element that is already visible, or hiding one already hidden, does nothing.
 - The effects run with `requestAnimationFrame` and leave only `display` as an inline style.
 
+```html live title="Press the button"
+<button type="button" class="btn primary ask mb-15">Do you ship abroad?</button>
+<p class="faq-answer hidden">Yes, to every country the post office reaches.</p>
+```
+
+```js live
+Phenix('.ask').on('click', () => Phenix('.faq-answer').slideToggle());
+```
+
+The other calls:
+
 ```js
 Phenix('.faq-answer').slideToggle();
 Phenix('.toast').fadeIn(500, 0, 'flex');
@@ -75,12 +86,12 @@ The `duration` option of the old docs is kept for compatibility but has no effec
 
 `counter()` counts a number up from 0 to its value.
 
-```html
+```html live
 <span class="px-counter">1500+</span>
 <span class="counter fs-30" data-value="98" data-symbol="%" data-duration="1500">0</span>
 ```
 
-```js
+```js live
 Phenix('.counter').counter({lazyloading: true});
 ```
 

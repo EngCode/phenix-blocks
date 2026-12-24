@@ -10,7 +10,14 @@ title: "Grid Column"
 
 One column inside a **Grid Row**. Its width is a number of the 12 grid columns, set per screen size.
 
+Press **Phone** and **Tablet** to see the sizes change.
+
+```html live example=grid-column title="Column sizes per screen" view=tablet
+```
+
 ## Editor options
+
+![Grid Column selected in the editor, with its options open](/images/blocks/grid-column.webp)
 
 - **Sidebar** (same order as every redesigned block, see [Grid Row](/blocks/grid-row#editor-options)):
   - **Grid Column Options:** **Grid Column** (HTML tag and HTML ID side by side, **Visible to** (see Visibility below), **Flexbox Layout**).

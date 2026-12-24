@@ -9,8 +9,13 @@ source_modified: 2025-01-10
 
 `.timer()` counts down to a date and time, for offers and events, or counts up as a [stopwatch](#stopwatch). It writes the days, hours, minutes and seconds into the element every second and shows a message when the time is up. The timer has no CSS of its own: style it with utilities.
 
-```html
-<div class="px-timer" data-date="2027-10-15" data-time="18:00" data-message="The event has started."></div>
+```html live
+<div class="px-timer flexbox" data-date="2030-01-01" data-time="18:00" data-message="The event has started.">
+    <span class="days pd-10 fs-24 weight-bold" data-label="days">00</span>
+    <span class="hours pd-10 fs-24 weight-bold" data-label="hours">00</span>
+    <span class="minutes pd-10 fs-24 weight-bold" data-label="minutes">00</span>
+    <span class="seconds pd-10 fs-24 weight-bold" data-label="seconds">00</span>
+</div>
 ```
 
 ```js
@@ -23,8 +28,8 @@ In WordPress the plugin already runs `Phenix('.px-timer').timer()` on every page
 
 The timer looks for elements with the classes `.days`, `.hours`, `.minutes` and `.seconds` inside it, and adds the missing ones (`<span data-label="…" class="…">00</span>`, appended in the order seconds, minutes, hours, days). Write them yourself to control the order and the labels:
 
-```html
-<div class="px-timer flexbox align-center-x" data-date="2027-10-15" data-time="18:00">
+```html live
+<div class="px-timer flexbox align-center-x" data-date="2030-01-01" data-time="18:00">
     <span class="days pd-10 tx-align-center" data-label="days">00</span>
     <span class="hours pd-10 tx-align-center" data-label="hours">00</span>
     <span class="minutes pd-10 tx-align-center" data-label="minutes">00</span>
@@ -43,8 +48,11 @@ When the time is up, the element's content is replaced with `<p class="timer-mes
 
 With `data-type="stopwatch"` the timer counts **up** from zero, once a second, until it reaches `data-time`, then shows the message like a countdown does. No date is needed.
 
-```html
-<div class="px-timer" data-type="stopwatch" data-time="01:30" data-message="Time is up."></div>
+```html live
+<div class="px-timer flexbox" data-type="stopwatch" data-time="01:30" data-message="Time is up.">
+    <span class="minutes pd-10 fs-24 weight-bold" data-label="minutes">00</span>
+    <span class="seconds pd-10 fs-24 weight-bold" data-label="seconds">00</span>
+</div>
 ```
 
 - The format of `data-time` picks the units shown: `hh:mm:ss` shows hours, minutes and seconds; `mm:ss` minutes and seconds; `ss` seconds only. The largest unit shown keeps counting past 59 (`ss` with 90 shows 90).

@@ -10,11 +10,12 @@ title: "Icon Element"
 
 A single icon, from the site's icon font or an uploaded image, always centred in a square box.
 
-![Icon Element block](/images/2025/01/icon-block.PNG-png.avif)
-
-*Screenshot from the original docs (v1 editor); the v2 toolbar has the same options.*
+```html live example=icon-element title="Three styles"
+```
 
 ## Editor options
+
+![Icon Element selected in the editor, with its options open](/images/blocks/icon-element.webp)
 
 - **Sidebar** (same order as every redesigned block, see [Grid Row](/blocks/grid-row#editor-options)):
   - **Icon Options:** **Icon** (**Icon Type** and **Box Size**, the width and height in pixels, side by side; the icon picker, or **Upload Icon** for images; "Large icon", or "Free Width" for images; **Link**), and **Link** when it is on (the address and "Open in New Tab").

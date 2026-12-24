@@ -13,7 +13,7 @@ Lists are styled with the reset defaults and utilities; the only list component 
 
 `ul` and `ol` have no top margin and 25px padding at the start (see [Default Reset](/design-system/content/default-reset)).
 
-```html
+```html live
 <ul>
     <li>First item</li>
     <li>Second item
@@ -28,17 +28,21 @@ Lists are styled with the reset defaults and utilities; the only list component 
 
 `.icons-list` removes the bullets and leaves room at the start of each item for an icon. Put an icon class on each `li`, or set one for all items with `data-icon` on the list (Phenix copies it to every `li` on page load; `utilities()` "icons" group).
 
-```html
-<ul class="icons-list" data-icon="fas fa-check color-success">
+```html live
+<ul class="icons-list mb-20" data-icon="fas fa-check color-success">
     <li>Free updates</li>
     <li>Unlimited sites</li>
+</ul>
+
+<ul class="icons-list">
+    <li class="fas fa-check color-success">Email support</li>
     <li class="fas fa-times color-danger">No phone support</li>
 </ul>
 ```
 
 With `.reset-list` instead, add the icon and `.tx-icon` (a gap after the icon) to each item yourself:
 
-```html
+```html live
 <ul class="reset-list">
     <li class="far fa-user tx-icon">Profile</li>
     <li class="fas fa-cog tx-icon">Settings</li>
@@ -47,7 +51,7 @@ With `.reset-list` instead, add the icon and `.tx-icon` (a gap after the icon) t
 
 ## List card
 
-```html
+```html live
 <ul class="reset-list fs-14 radius-md bg-white border-1 border-solid border-alpha-10 w-max-320">
     <li class="pdy-10 pdx-20 divider-b bg-primary color-white">Active item</li>
     <li class="pdy-10 pdx-20 divider-b">Second item</li>
@@ -58,13 +62,13 @@ With `.reset-list` instead, add the icon and `.tx-icon` (a gap after the icon) t
 
 ## List with images
 
-```html
+```html live
 <ul class="reset-list fs-14 radius-md bg-white border-1 border-solid border-alpha-10 w-max-260">
     <li class="pdy-10 pdx-15 divider-b flexbox align-center-y">
-        <img src="https://placehold.co/32x32" alt="" class="radius-circle me-10"> First person
+        <img src="https://design.phenixthemes.com/phenix/img/patterns/avatar-1.svg" alt="" width="32" class="radius-circle me-10"> First person
     </li>
     <li class="pdy-10 pdx-15 flexbox align-center-y">
-        <img src="https://placehold.co/32x32" alt="" class="radius-circle me-10"> Second person
+        <img src="https://design.phenixthemes.com/phenix/img/patterns/avatar-2.svg" alt="" width="32" class="radius-circle me-10"> Second person
     </li>
 </ul>
 ```

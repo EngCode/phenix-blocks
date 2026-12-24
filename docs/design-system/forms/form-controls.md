@@ -9,7 +9,7 @@ source_modified: 2025-01-10
 
 Add `.form-control` to an `input`, `select` or `textarea` to give it the Phenix look: full width, 42px high, 1px light border, and the component background and text colours. Sizes, status colours and icons are added with classes; the look comes from CSS variables.
 
-```html
+```html live
 <div class="row gpx-15">
     <div class="col-12 col-md-6 mb-15"><input type="text" placeholder="Text" class="form-control"></div>
     <div class="col-12 col-md-6 mb-15">
@@ -37,7 +37,7 @@ Add `.form-control` to an `input`, `select` or `textarea` to give it the Phenix 
 
 Each size has breakpoint versions with the breakpoint at the end: `.small-md`, `.large-lg`, `.xlarge-xl` (and `-sm`).
 
-```html
+```html live
 <input type="text" class="form-control small large-lg" placeholder="Small, large from 1200px">
 ```
 
@@ -45,7 +45,7 @@ Each size has breakpoint versions with the breakpoint at the end: `.small-md`, `
 
 `.success`, `.error` and `.warning` colour the text and the border; `.disable`, `.disabled` or the `disabled` attribute give the gray disabled look. Inside a `.was-validated` wrapper, controls are coloured by the browser's `:valid` / `:invalid` state.
 
-```html
+```html live
 <input type="email" class="form-control error" placeholder="Error">
 <p class="fs-12 color-danger mt-5">Please enter a valid email.</p>
 ```
@@ -54,7 +54,7 @@ Each size has breakpoint versions with the breakpoint at the end: `.small-md`, `
 
 `.inline` keeps the control's own width, so it can sit inside a line of text.
 
-```html
+```html live
 <p>Show <input type="number" class="form-control tiny inline w-80 mx-5" value="10"> items per page.</p>
 ```
 
@@ -62,7 +62,7 @@ Each size has breakpoint versions with the breakpoint at the end: `.small-md`, `
 
 Wrap the control in `.control-icon` with an icon class; the icon sits inside the control at the start, and the control gets the extra padding. `.icon-end` puts the icon at the end. The wrapper takes the same size and status classes as the control.
 
-```html
+```html live
 <div class="control-icon fas fa-user">
     <input type="text" class="form-control" placeholder="Name">
 </div>
@@ -87,7 +87,7 @@ It also works around an [advanced select](/design-system/forms/advanced-select).
 
 The icon or switch is gray; when the input is checked it takes `--color-active` (the success colour by default).
 
-```html
+```html live
 <label class="option-control" data-type="checkbox">
     <input type="checkbox" name="terms">
     <span class="fas fa-check">I agree</span>
@@ -123,7 +123,7 @@ Classes on a wrapper that change all the controls inside:
 
 `.px-rating` is a star rating built around a hidden input by `Phenix('.px-rating').rating()` (WordPress runs it on every page). It adds one icon per point (the input's `max`, default 5) using `data-icon` (default `fas fa-star`). Hovering highlights the stars up to the pointer; a click writes the number to the input and fires its `change` event. Inactive icons are gray and active ones take the warning colour.
 
-```html
+```html live
 <div class="px-rating" data-icon="fas fa-star">
     <input type="number" name="rating" max="5" value="0">
 </div>
@@ -154,11 +154,14 @@ A starting `value` lights that many stars (`value="3"` lights three).
 
 When you can't add classes to each control (for example in forms printed by another plugin), put `.px-form` (or `.form-ui`) on a wrapper. `utilities()` (run on every page) adds `.form-control` to every `input`, `select` and `textarea` inside it, except submit, button, radio, checkbox and hidden inputs and controls that already have `.btn` or `.form-control`. `data-size` on the wrapper adds that size class to each of them.
 
-```html
+```html live
 <form class="px-form" data-size="small">
-    <input type="text" name="name">
-    <select name="topic">…</select>
-    <button class="btn primary small">Send</button>
+    <input type="text" name="name" placeholder="Name">
+    <select name="topic">
+        <option value="">Choose a topic</option>
+        <option value="prices">Prices</option>
+    </select>
+    <button type="submit" class="btn primary small">Send</button>
 </form>
 ```
 

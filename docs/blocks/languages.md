@@ -19,9 +19,17 @@ A language switcher for the header, the footer or a menu area. It links to **the
   - [Language List](./language-list): the list, a Group.
     - [Language Link](./language-link): one link, repeated for every language.
 
-![The Languages block with sample languages](/images/new-blocks/languages.webp)
+```html live example=languages title="Dropdown" height=230
+```
+
+With **Layout: List of links** there is no button.
+
+```html live example=languages-list title="List of links"
+```
 
 ## Editor options
+
+![Languages selected in the editor, with its options open](/images/blocks/languages.webp)
 
 - **Layout:** **Dropdown** (a button that opens the list) or **List of links**. Changing it adds or removes the button and restyles the list. Deleting the button gives the list layout.
 - **Languages From:** **Translation plugin** reads Polylang, WPML or TranslatePress, the first one active. **My own list** opens **My Languages**: a name, a language code and a link for each. The one whose code matches the site's language is the current one.

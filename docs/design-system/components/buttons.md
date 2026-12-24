@@ -11,7 +11,7 @@ Add `.btn` to a `<button>`, `<a>` or any other element, then add a colour, a siz
 
 ## Colours
 
-```html
+```html live
 <button class="btn">Default</button>
 <button class="btn primary">Primary</button>
 <button class="btn secondary">Secondary</button>
@@ -42,7 +42,7 @@ Add `.btn` to a `<button>`, `<a>` or any other element, then add a colour, a siz
 
 Every size also has breakpoint versions with the breakpoint at the end: `.small-sm`, `.large-md`, `.xlarge-lg`, `.tiny-xl`.
 
-```html
+```html live
 <button class="btn primary tiny">Tiny</button>
 <button class="btn primary small">Small</button>
 <button class="btn primary">Normal</button>
@@ -55,17 +55,17 @@ Breakpoint sizes apply from their width up, and a wider breakpoint wins over a n
 
 `.outline` gives a 2px border in the button's colour and a transparent background; on hover the background fills with the colour.
 
-```html
+```html live
 <button class="btn outline">Default</button>
 <button class="btn outline primary">Primary</button>
-<button class="btn outline light">Light (for dark backgrounds)</button>
+<span class="inline-block bg-dark pd-10"><button class="btn outline light">Light (for dark backgrounds)</button></span>
 ```
 
 ## Square
 
 `.square` makes the width equal to the height, for icon-only buttons.
 
-```html
+```html live
 <button class="btn square primary fas fa-cog" aria-label="Settings"></button>
 ```
 
@@ -77,7 +77,7 @@ The icon class goes on the button itself; the icon is drawn in `::before`.
 - `.btn-icon-end` reverses the order, so the icon comes after the text.
 - `.labeled` draws the icon in a square box (darker by 10% black) at the edge of the button.
 
-```html
+```html live
 <button class="btn light btn-icon far fa-star">Favourite</button>
 <button class="btn primary btn-icon-end fas fa-arrow-right">Next</button>
 <button class="btn primary btn-icon labeled fas fa-user">Account</button>
@@ -90,7 +90,7 @@ An `<img>` or an element with the `.icon` class inside the button works the same
 
 `.btn-responsive` (or `.responsive-btn`) hides the text below 768px: the button becomes a square showing only its icon.
 
-```html
+```html live view=phone
 <a href="#" class="btn primary btn-icon fas fa-phone btn-responsive">Call us</a>
 ```
 

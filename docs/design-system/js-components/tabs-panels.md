@@ -9,7 +9,7 @@ source_modified: 2025-01-10
 
 `.tabs()` shows one panel at a time and switches panels from a list of tab buttons.
 
-```html
+```html live
 <div class="px-tabs">
     <ul class="tabs-navigation reset-list flexbox">
         <li data-tab="tab-1" class="pdy-10 pdx-15 fs-14 bg-offwhite-gray color-gray">Tab 1</li>

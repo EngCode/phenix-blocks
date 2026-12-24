@@ -7,7 +7,8 @@
 //====> Live examples: a fence written as ```html live shows its code running on Phenix, above the code itself.
 //   ```html live                      the fence's own HTML
 //   ```html live example=tabs         docs/examples/tabs.html (block code to copy) shown as docs/examples/tabs.out.html
-//   options: view=phone|tablet|desktop|full (starting width), height=400 (lowest height), title="…", animate (keep the entrance animations of a block example)
+//   ```js live                        right after it: a script the example runs, once Phenix is ready
+//   options: show=grid|tall|container (tint the columns or the container, so an empty grid can be seen), view=phone|tablet|desktop|full (starting width), height=400 (lowest height), title="…", animate (keep the entrance animations of a block example)
 // Each example is an iframe with only Phenix inside, so the styles of the docs and of Phenix never meet <====//
 import fs from 'node:fs';
 import path from 'node:path';
@@ -24,21 +25,43 @@ const readExample = (name: string): { code: string; output: string } => {
     return { code: text, output: fs.existsSync(output) ? fs.readFileSync(output, 'utf8').trim() : text };
 };
 
+//===> Tints for Examples of Empty Columns and Containers: in the Preview Only, Not in the Code <===//
+const tints: Record<string, string> = {
+    grid: '.row{margin-bottom:12px}.row>[class*=col]{padding-top:10px;padding-bottom:10px;font-size:14px}.row>[class*=col]:not(:has(div)){background:#e3edff;outline:1px solid #a9c4fb}.row>[class*=col]>div:not([class*=row]){padding:12px;background:#e3edff;outline:1px solid #a9c4fb}',
+    container: '[class^=container]{margin-bottom:10px;padding-top:14px;padding-bottom:14px;background:#e3edff;outline:1px solid #a9c4fb;font-size:14px}',
+};
+tints.tall = `${tints.grid}.row{height:130px;border:1px dashed #a9c4fb}`;
+
 export const liveExamples = (md: MarkdownRenderer): void => {
     /*====> Live Code Fences <====*/
+    //===> Each One Knows Its Heading (Its Title) and the Script That Follows It <===//
+    md.core.ruler.push('live-examples', state => {
+        let heading = '', example: (typeof state.tokens)[number] | undefined;
+        state.tokens.forEach((token, index) => {
+            if (token.type === 'heading_open') { heading = state.tokens[index + 1].children?.filter(child => ['text', 'code_inline'].includes(child.type)).map(child => child.content).join('').replace(/[\s:]+$/, '') || ''; example = undefined; }
+            if (token.type !== 'fence') return;
+            const [lang, ...rest] = token.info.trim().split(/\s+/);
+            if (!rest.includes('live')) return;
+            if (lang === 'js') { if (!example) throw new Error(`docs: a "js live" fence needs an "html live" one before it (${state.env.relativePath})`); example.meta.script += token.content; token.info = 'js'; }
+            else { example = token; token.meta = { heading, script: '' }; }
+        });
+    });
+
     const fence = md.renderer.rules.fence!;
     md.renderer.rules.fence = (tokens, index, options, env, self) => {
         const token = tokens[index], [lang, ...rest] = token.info.trim().split(/\s+/);
         if (!rest.includes('live')) return fence(tokens, index, options, env, self);
 
         const option = (name: string): string => token.info.match(new RegExp(`\\b${name}=(?:"([^"]*)"|(\\S+))`))?.slice(1).find(Boolean) || '';
-        const example = option('example') ? readExample(option('example')) : { code: token.content.trim(), output: token.content };
+        const example = option('example') ? readExample(option('example')) : { code: token.content.trim(), output: `${option('show') ? `<style>${tints[option('show')]}</style>` : ''}${token.content.replaceAll('https://design.phenixthemes.com/phenix/', '%phenix%/')}` };
         token.content = `${example.code}\n`;
 
         const props = [`code="${Buffer.from(example.output).toString('base64')}"`, `:blocks="${example.code.includes('<!-- wp:')}"`, `:calm="${Boolean(option('example')) && !rest.includes('animate')}"`];
         if (option('view')) props.push(`view="${option('view')}"`);
         if (option('height')) props.push(`:height="${Number(option('height'))}"`);
-        if (option('title')) props.push(`title="${md.utils.escapeHtml(option('title'))}"`);
+        if (token.meta?.script) props.push(`script="${Buffer.from(token.meta.script).toString('base64')}"`);
+        const title = option('title') || token.meta?.heading;
+        if (title) props.push(`title="${md.utils.escapeHtml(title)}"`);
         token.info = lang;
         return `<LiveExample ${props.join(' ')}>${fence(tokens, index, options, env, self)}</LiveExample>`;
     };
@@ -55,7 +78,7 @@ export const liveExamples = (md: MarkdownRenderer): void => {
 };
 
 /*====> The Phenix CSS, Scripts, Fonts and Pictures the Examples Load, from assets/, Served as /phenix/ <====*/
-const served = [/^css\/phenix(-utils)?(-rtl)?\.css$/, /^css\/animations\//, /^js\/phenix\.js$/, /^lib\//, /^webfonts\/(fontawesome-6-free\.css|font-awesome-6-free\/|somar-sans)/, /^img\/(patterns\/|placeholder)/];
+const served = [/^css\/phenix(-utils)?(-rtl)?\.css$/, /^css\/animations\//, /^js\/phenix\.js$/, /^lib\//, /^webfonts\/(fontawesome-6-free\.css|font-awesome-6-free\/|somar-sans)/, /^img\/(patterns\/|px-logo\/|placeholder)/];
 const mime: Record<string, string> = { '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.woff': 'font/woff', '.ttf': 'font/ttf', '.png': 'image/png' };
 
 //===> The Colors a Site Gets when Its Theme Sets None: pds_theme_json_palette() <===//

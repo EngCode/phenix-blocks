@@ -11,12 +11,12 @@ source_modified: 2025-01-10
 
 ## Collapse
 
-```html
+```html live
 <button class="btn collapse-btn" data-target="#more">Show more</button>
 <div id="more" class="hidden">Hidden content.</div>
 ```
 
-```js
+```js live
 Phenix('.collapse-btn').collapse();
 ```
 
@@ -51,16 +51,16 @@ Phenix('.px-accordion .accordion-btn').collapse({
 });
 ```
 
-```html
+```html live
 <div class="px-accordion">
     <div class="accordion-item mb-15 bg-white border-1 border-solid border-alpha-10 radius-sm">
-        <h4 class="accordion-btn fs-15 pdx-20 pdy-10 mb-0 flexbox align-between align-center-y mouse-pointer fas fa-plus">
+        <h4 class="accordion-btn fs-15 pdx-20 pdy-10 mb-0 flexbox flow-reverse align-between align-center-y mouse-pointer fas fa-plus">
             First item
         </h4>
         <div class="accordion-content hidden pd-20 divider-t fs-14">First panel.</div>
     </div>
     <div class="accordion-item mb-15 bg-white border-1 border-solid border-alpha-10 radius-sm">
-        <h4 class="accordion-btn fs-15 pdx-20 pdy-10 mb-0 flexbox align-between align-center-y mouse-pointer fas fa-plus">
+        <h4 class="accordion-btn fs-15 pdx-20 pdy-10 mb-0 flexbox flow-reverse align-between align-center-y mouse-pointer fas fa-plus">
             Second item
         </h4>
         <div class="accordion-content hidden pd-20 divider-t fs-14">Second panel.</div>
@@ -81,9 +81,17 @@ Here the button and its panel are siblings inside `.accordion-item`, which is wh
 
 Give the button and its panel `px-collapse-active` and leave `.hidden` off the panel. The icon is switched when the accordion is set up.
 
-```html
-<h4 class="accordion-btn px-collapse-active … fas fa-plus">First item</h4>
-<div class="accordion-content px-collapse-active pd-20">First panel, open on load.</div>
+```html live
+<div class="px-accordion">
+    <div class="accordion-item">
+        <h4 class="accordion-btn px-collapse-active flexbox flow-reverse align-between mouse-pointer fs-17 fas fa-plus">First item</h4>
+        <div class="accordion-content px-collapse-active pdb-20">First panel, open on load.</div>
+    </div>
+    <div class="accordion-item">
+        <h4 class="accordion-btn flexbox flow-reverse align-between mouse-pointer fs-17 fas fa-plus">Second item</h4>
+        <div class="accordion-content hidden pdb-20">Second panel.</div>
+    </div>
+</div>
 ```
 
 ### Open on hover

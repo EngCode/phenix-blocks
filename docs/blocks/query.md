@@ -10,7 +10,22 @@ title: "Posts Query"
 
 Lists posts of any post type, with optional pagination. Since 1.7.0 the layout is a **Grid Row** inside the block (a grid or a slider) and the card is a **Card** block inside that, repeated for each post. The card is designed with Phenix blocks bound to the post's fields ([Dynamic Values](/editor/block-options/dynamic-values)), or it is a card template from the theme (`template-parts/…`).
 
+```html live example=query title="The three latest posts" view=desktop
+```
+
+With **Filter by: Categories**, buttons above the posts show one category at a time.
+
+```html live example=query-filter title="With a Filter Bar" view=desktop
+```
+
+The Grid Row inside the query can be a slider.
+
+```html live example=query-slider title="As a slider" view=desktop
+```
+
 ## Editor options
+
+![Posts Query selected in the editor, with its options open](/images/blocks/query.webp)
 
 - **Sidebar** (the query only; layout and styling are on the Grid Row and the Card):
   - **Posts Query:** post type, order, order by, **Meta Key** (when Order By is Meta Value or Meta Value Num: the custom field to sort by; posts without it are left out, and Meta Value Num compares numbers), posts per page, **Card Template** (a file from the theme's `template-parts`; empty to design the card in the Card block), and the **Pagination** and **Search Results** chips (Search Results uses the search keywords and taxonomy filters from the URL on search pages).

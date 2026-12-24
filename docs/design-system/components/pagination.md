@@ -11,7 +11,7 @@ Pagination is a list of [buttons](/design-system/components/buttons) laid out wi
 
 ## Basic pagination
 
-```html
+```html live
 <ul class="reset-list pagination flexbox">
     <li class="me-10"><a href="#" class="btn">Previous</a></li>
     <li class="me-10"><a href="#" class="btn square primary">1</a></li>
@@ -25,7 +25,7 @@ Pagination is a list of [buttons](/design-system/components/buttons) laid out wi
 
 Use icon-only `.square` buttons for previous and next, and the flexbox alignment classes to place the list: `align-center-x` centres it, `align-end-x` moves it to the end.
 
-```html
+```html live
 <ul class="reset-list pagination flexbox align-center-x">
     <li class="me-10"><a href="#" class="btn square fas fa-angle-left" aria-label="Previous"></a></li>
     <li class="me-10"><a href="#" class="btn square primary">1</a></li>

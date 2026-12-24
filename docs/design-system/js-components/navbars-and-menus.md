@@ -9,7 +9,7 @@ source_modified: 2025-01-10
 
 `.menu()` turns nested lists into a multi-level dropdown menu. With the `.px-navigation` class the menu gets Phenix's default look, which you can change through CSS variables. The Navigation block outputs this markup.
 
-```html
+```html live view=desktop height=240
 <nav class="px-navigation hidden-md-down" data-id="main-menu" data-hover="true" data-arrow="fas fa-angle-down">
     <ul class="flexbox reset-list">
         <li><a href="#">Home</a></li>
@@ -52,18 +52,33 @@ In WordPress the plugin already runs `Phenix('.px-navigation').menu()` on every 
 
 **Closing.** <kbd>Escape</kbd> closes, in this order: the open submenu that has the focus (the focus moves to its link), then an open mobile menu (the focus moves back to its toggle button), then every open submenu. On touch screens, a sideways swipe on an open `data-mobile="custom"` panel closes it; the panel follows the finger and snaps back on a short swipe. Toggle buttons get `aria-expanded`.
 
-```html
-<nav class="px-navigation hidden-md-down" data-id="main-menu" data-mobile="custom" data-effect="fade" data-hover="true">…</nav>
-<button class="btn primary menu-toggle hidden-lg-up fas fa-bars" data-id="main-menu" aria-label="Menu"></button>
+```html live view=phone height=360
+<nav class="px-navigation hidden-md-down" data-id="phone-menu" data-mobile="custom" data-effect="fade" data-hover="true">
+    <ul class="flexbox reset-list">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Services</a></li>
+        <li><a href="#">Contact</a></li>
+    </ul>
+</nav>
+<button class="btn primary menu-toggle hidden-lg-up fas fa-bars" data-id="phone-menu" aria-label="Menu"></button>
 ```
 
 ## Vertical menu
 
 Add `.px-vertical` and drop the `flexbox` from the list. In hover mode, submenus open to the side instead of below; in click mode they open in place, which suits sidebars.
 
-```html
+```html live height=230
 <nav class="px-navigation px-vertical bg-white border-1 border-solid border-alpha-10" data-arrow="fas fa-angle-down">
-    <ul class="reset-list">…</ul>
+    <ul class="reset-list">
+        <li><a href="#">Account</a></li>
+        <li><a href="#">Orders</a>
+            <ul>
+                <li><a href="#">Open orders</a></li>
+                <li><a href="#">Returns</a></li>
+            </ul>
+        </li>
+        <li><a href="#">Log out</a></li>
+    </ul>
 </nav>
 ```
 
@@ -71,14 +86,14 @@ Add `.px-vertical` and drop the `flexbox` from the list. In hover mode, submenus
 
 Put a `<div class="megamenu">` inside an `li` instead of a `ul`. Its `li` becomes `position: static`, so in hover mode the panel spans the full width of the navigation (give the `nav` `position-rv`). Lists inside get the `megalist` class. Lay out the content with the grid.
 
-```html
+```html live view=tablet height=260
 <nav class="px-navigation position-rv" data-hover="true">
     <ul class="flexbox reset-list">
         <li><a href="#">Products</a>
-            <div class="megamenu pd-20">
+            <div class="megamenu pd-20" style="min-width:320px">
                 <div class="row">
-                    <div class="col-4"><ul class="reset-list">…</ul></div>
-                    <div class="col-4"><ul class="reset-list">…</ul></div>
+                    <div class="col-6"><ul class="reset-list"><li><a href="#">Shirts</a></li><li><a href="#">Shoes</a></li><li><a href="#">Bags</a></li></ul></div>
+                    <div class="col-6"><ul class="reset-list"><li><a href="#">New in</a></li><li><a href="#">Offers</a></li><li><a href="#">Gift cards</a></li></ul></div>
                 </div>
             </div>
         </li>

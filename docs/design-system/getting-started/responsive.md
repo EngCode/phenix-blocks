@@ -29,9 +29,12 @@ Breakpoints, from `src/sass/assets/mixin/_breakpoints.scss`. Responsive classes 
 - **Not every group has every breakpoint.** For example spacing and typography have no `sm` classes. The tables list the breakpoints each group has.
 - **Hiding by size** uses both directions: `.hidden-md-up` hides from 768px up, `.hidden-md-down` hides below 1200px (the end of the medium range). See [Display & Visibility](/design-system/utilities/display-visibility).
 
-```html
+```html live view=tablet show=grid
 <div class="row">
-    <div class="col-12 col-md-6 col-xl-3 mb-20 mb-lg-30">…</div>
+    <div class="col-12 col-md-6 col-xl-3 mb-20 mb-lg-30">One</div>
+    <div class="col-12 col-md-6 col-xl-3 mb-20 mb-lg-30">Two</div>
+    <div class="col-12 col-md-6 col-xl-3 mb-20 mb-lg-30">Three</div>
+    <div class="col-12 col-md-6 col-xl-3 mb-20 mb-lg-30">Four</div>
 </div>
 ```
 

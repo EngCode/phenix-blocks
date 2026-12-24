@@ -9,7 +9,11 @@ source_modified: 2025-01-10
 
 `Phenix(document).notifications()` shows a short message (a "toast") that disappears after a few seconds or when clicked.
 
-```js
+```html live title="Press Save" height=200
+<button type="button" class="btn primary save-button">Save</button>
+```
+
+```js live
 Phenix('.save-button').on('click', () => {
     Phenix(document).notifications({
         type: 'success',

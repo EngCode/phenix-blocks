@@ -14,6 +14,11 @@ Earlier versions don't have this block.
 
 The content of an [Accordion Item](./accordion-item), shown when its trigger is clicked: a [Group](./group) with all its options and any blocks inside; a new one starts with a paragraph. It is saved `hidden` unless its item opens on load.
 
+```html live example=accordion-content title="A picture and a button inside an item"
+```
+
+![Accordion Content selected in the editor, with its options open](/images/blocks/accordion-content.webp)
+
 - **Copy Style to All** (toolbar) copies its styling to the other contents of the Accordion.
 
 ## Output

@@ -47,7 +47,7 @@ source_modified: 2025-01-10
 
 The breakpoint widths are on the [Responsive](/design-system/getting-started/responsive) page.
 
-```html
+```html live view=desktop title="Press Phone and Desktop"
 <nav class="hidden-md-down">desktop menu</nav>
 <button class="hidden-lg-up">menu button</button>
 ```

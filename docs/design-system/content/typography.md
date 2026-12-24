@@ -85,7 +85,7 @@ All sizes are pixels converted to `rem`, so they follow the [responsive rem](/de
 - The `.h1`–`.h6` classes also give an element the heading look (primary font, strong weight, bottom margin); the `fs-*` and `*-text` classes only change the size.
 - Breakpoint versions apply from that width up: `.fs-md-20`, `.display-lg-h1`, `.h3-md`, `.large-text-xl`. The breakpoint sits in a different place for each group, as the table shows. There are no `sm` versions.
 
-```html
+```html live
 <h1 class="h3 h1-lg">Smaller on phones, h1 size from 1200px</h1>
 <p class="fs-15 fs-md-17 lineheight-170">Body text</p>
 <h2 class="display-md-h3 display-xl-h1">Hero title</h2>
@@ -105,8 +105,8 @@ All sizes are pixels converted to `rem`, so they follow the [responsive rem](/de
 - **Line height:** `.lineheight-100` … `.lineheight-180` (1 to 1.8) and `.lineheight-inherit`.
 - **Shadows:** `.tx-shadow-dp-1` … `-5`, and `.tx-shadow-tw` with sizes `-sm`, `-md`, `-lg`, `-xl`.
 
-```html
-<p class="tx-line-clamp" style="--max-lines: 2">A long excerpt…</p>
+```html live view=phone
+<p class="tx-line-clamp" style="--max-lines: 2">We make websites for shops, clinics and schools. Every page is drawn for the people who read it, on a phone first, and every section can be changed by the team that owns it.</p>
 ```
 
 Lists, links and the other element defaults are on [Default Reset](/design-system/content/default-reset).

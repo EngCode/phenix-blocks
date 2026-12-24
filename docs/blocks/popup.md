@@ -10,11 +10,12 @@ title: "Popup/Modal"
 
 A modal window. Put any blocks inside it and open it from a [Button](./button) with **Modal (ID)**, from a link to `#id`, or automatically.
 
-![Popup block](/images/2025/01/popup-modal.PNG-png.avif)
-
-*Screenshot from the original docs (v1 editor); the v2 toolbar has the same options.*
+```html live example=popup title="A button that opens a popup" height=380
+```
 
 ## Editor options
+
+![Popup/Modal selected in the editor, with its options open](/images/blocks/popup.webp)
 
 - **Toolbar:** shortcuts to **Sizes**, **Typography** and **Colors & Background** (each with its own screen tabs, the same options as the sidebar panels). Every other option is in the sidebar.
 - **Sidebar**:

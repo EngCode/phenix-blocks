@@ -62,9 +62,9 @@ source_modified: 2025-01-10
 - `.bg-clip-text` clips the background to the text.
 - `.bg-animated-x`, `-y`, `-zoom` and `.bg-animated-gradient-rotation` animate the background.
 
-```html
-<section class="bg-grade-primary bg-grade-90 pd-50">…</section>
-<div class="bgp-cc bgr-n bgw-100" style="background-image:url(…)">…</div>
+```html live
+<section class="bg-grade-primary bg-grade-90 pd-50 color-white mb-20">A gradient background</section>
+<div class="bgp-cc bgr-n bgw-100 pd-50" style="background-image:url(https://design.phenixthemes.com/phenix/img/patterns/hero.svg)">A picture background</div>
 ```
 
 For a dark or light layer over a background image, see the overlay classes on [Other Utilities](/design-system/utilities/other-utilities).

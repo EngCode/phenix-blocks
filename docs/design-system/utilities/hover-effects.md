@@ -25,9 +25,9 @@ Every `pds-hvr-*` class gets `transition: all 0.3s`.
 
 The attention animations (`tada` … `rubberBand`) use keyframes from the animations stylesheet (`assets/css/animations/`). The plugin loads it on every front-end page.
 
-```html
-<a href="#" class="btn primary pds-hvr-scale-05">Grows a little</a>
-<div class="card bg-white bx-shadow-dp-2 pds-hvr-floating">…</div>
+```html live title="Point at each one"
+<a href="#" class="btn primary pds-hvr-scale-05 mb-20">Grows a little</a>
+<div class="card bg-white bx-shadow-dp-2 pds-hvr-floating pd-20 w-max-320 radius-md">Floats up</div>
 ```
 
 

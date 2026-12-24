@@ -10,11 +10,17 @@ title: "Dynamic Menu"
 
 A menu built on the server: a WordPress menu location, a list of taxonomy terms, or a list of posts. It has a responsive mobile mode.
 
-![Dynamic Menu block](/images/2025/01/navigation.avif)
+```html live example=navigation title="A menu with a dropdown" view=tablet height=260
+```
 
-*Screenshot from the original docs (v1 editor); the v2 toolbar has the same options.*
+With **Responsive** and **Toggle Button** on, the menu becomes a button on phones. Press **Phone** to see it.
+
+```html live example=navigation-header title="In a header, with a button on phones" view=desktop height=360
+```
 
 ## Editor options
+
+![Dynamic Menu selected in the editor, with its options open](/images/blocks/navigation.webp)
 
 - **Toolbar:** shortcuts to **Typography** (with the item line height and padding) and **Colors & Background** (text and background, normal and hover). Every other option is in the sidebar.
 - **Sidebar** (not per screen, the menu has one set of styles):

@@ -30,9 +30,9 @@ source_modified: 2025-01-10
 - **Percentage widths:** use the grid column classes (`.col-6` = 50%), see [Columns](/design-system/grid/flexbox-grid).
 - **Breakpoints:** every class has `sm`, `md`, `lg` and `xl` versions with the breakpoint after the first part, as the table shows (`.w-md-320`, `.w-md-max-640`, `.h-lg-100vh`).
 
-```html
-<img class="fluid w-max-480" src="…" alt="">
-<section class="h-min-100vh h-md-min-75vh">…</section>
+```html live
+<img class="fluid w-max-480" src="https://design.phenixthemes.com/phenix/img/patterns/hero.svg" alt="A page">
+<section class="h-min-25vh w-fluid bg-offwhite-primary mt-20 pd-20">At least a quarter of the screen high</section>
 ```
 
 Font sizes are on the [Typography](/design-system/content/typography) page.

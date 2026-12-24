@@ -13,7 +13,12 @@ The card of a query block: the blocks inside it are repeated for each item the q
 
 Outside a query block, a Card shows its blocks once, for the current post (for example in a single post template).
 
+```html live example=card title="One line per post" view=tablet
+```
+
 ## Editor options
+
+![Card selected in the editor, with its options open](/images/blocks/card.webp)
 
 - Design the card with any blocks. Keep one block at the top, so each item is one item of the grid or slider.
 - A new Card starts from the card of its query type, a Grid Column (the grid item) with a Group (the card content wrapper) inside it, holding Phenix blocks bound to [Phenix Data](/editor/block-options/dynamic-values):

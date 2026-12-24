@@ -10,7 +10,12 @@ title: "Text Element"
 
 Headlines, paragraphs, inline text and lists, with the full typography and colour options.
 
+```html live example=text title="A label, a headline, a paragraph and an icon line"
+```
+
 ## Editor options
+
+![Text Element selected in the editor, with its options open](/images/blocks/text.webp)
 
 - **Sidebar** (same order as every redesigned block, see [Grid Row](/blocks/grid-row#editor-options)):
   - **Text Options:** **Text** (**Text Type**: Headline, Paragraph, Span, List Bullets, List Numbers, List Custom; **HTML Tag** for headlines, H1–H6, next to it; **Link**; **Icon**; **HTML ID**), **Link** when it is on (the address and "Open in New Tab"), and **Icon** when it is on (the icon before the text, and "Large icon").

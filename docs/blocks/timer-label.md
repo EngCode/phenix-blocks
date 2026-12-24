@@ -14,6 +14,11 @@ Earlier versions don't have this block.
 
 The label of a [Timer Unit](./timer-unit) (Days, Hours, …): the [Text](./text) block with its typography, colors and spacing options. Delete it for a timer without labels.
 
+```html live example=timer-label title="Small uppercase labels"
+```
+
+![Timer Label selected in the editor, with its options open](/images/blocks/timer-label.webp)
+
 - **Copy Style to All** (toolbar) copies its styling to the other labels of the timer.
 
 ## Output

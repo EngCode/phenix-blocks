@@ -10,7 +10,12 @@ title: "Page Head"
 
 The page title and/or breadcrumb for templates and page headers.
 
+```html live example=page-head title="Title and breadcrumb"
+```
+
 ## Editor options
+
+![Page Head selected in the editor, with its options open](/images/blocks/page-head.webp)
 
 - **Toolbar:** shortcuts to **Typography** and **Colors & Background**. Every other option is in the sidebar.
 - **Sidebar**:

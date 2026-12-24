@@ -10,7 +10,12 @@ title: "Users Query"
 
 Lists site users (for example a team page). As in [Posts Query](./query.md) and [Taxonomies](./taxonomies.md), the layout is a **Grid Row** inside the block (a grid or a slider) and each user is shown with the **[Card](./card.md)** inside that, or with a card template from the theme.
 
+```html live example=users-query title="A team page" view=desktop
+```
+
 ## Editor options
+
+![Users Query selected in the editor, with its options open](/images/blocks/users-query.webp)
 
 - **Sidebar** (the query only; layout and styling are on the Grid Row and the Card):
   - **Users Query:** user roles (a user with any of the roles is listed), order and order by, max items (empty lists every matching user), **Card Template**, and the **Has Posts** chip (only users with published posts).

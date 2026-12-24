@@ -14,6 +14,11 @@ Earlier versions don't have this block.
 
 The title of an [Accordion Item](./accordion-item) that opens its content. It is the [Text](./text) block as a heading, with its typography, colors, spacing and **Icon** options (a plus icon by default, at the end); **HTML Tag** sets the heading level. It has no text type, link or list options.
 
+```html live example=accordion-trigger title="Two icons"
+```
+
+![Accordion Trigger selected in the editor, with its options open](/images/blocks/accordion-trigger.webp)
+
 - `collapse()` swaps a plus icon for minus, and down for up, while the item is open.
 - **Copy Style to All** (toolbar) copies its tag, typography, style (icon too) and per-screen values to the other triggers of the Accordion.
 

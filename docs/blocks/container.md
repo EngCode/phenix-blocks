@@ -10,11 +10,12 @@ title: "Container"
 
 The outer wrapper of a page section. It centres its content inside a maximum width that follows the Phenix container sizes (`container-sm`, `container-md`, `container`, `container-xl`, `container-fluid`). Put rows, groups or any other blocks inside it.
 
-![Container block](/images/2025/01/container.avif)
-
-*Screenshot from the original docs (v1 editor); the v2 toolbar has the same options.*
+```html live example=container title="A section with a background"
+```
 
 ## Editor options
+
+![Container selected in the editor, with its options open](/images/blocks/container.webp)
 
 - **Toolbar:** shortcuts to **Sizes**, **Typography** and **Colors & Background** (each with its own screen tabs, the same options as the sidebar panels). Every other option is in the sidebar.
 - **Sidebar**:

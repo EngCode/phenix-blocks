@@ -14,7 +14,12 @@ Earlier versions don't have this block.
 
 The button of a [Languages](./languages) block in the Dropdown layout: it shows the current language and opens the list.
 
+```html live example=language-button title="Icon and language code" height=230
+```
+
 ## Editor options
+
+![Language Button selected in the editor, with its options open](/images/blocks/language-button.webp)
 
 - **Sidebar → Language Button:** **Show** (the name, the code, or nothing) and **Flag** (the flag of the translation plugin). With neither, the name is shown.
 - All the [Button](./button) options: type, icon, size, colors, radius, and the Hover & Active colors.

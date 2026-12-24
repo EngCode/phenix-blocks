@@ -8,7 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Fixed
-- **Posts Query search with a Product Card**: on a WooCommerce store, a search page whose Card Template is the theme's product card (`cards/product`) shows products again. In the versions after 1.3.0 a search without a post type in its address looked through blog posts only, so no product was found, and a theme card that expects a product stopped the page with a fatal error.
+- **Posts Query search without a post type**: the block's Search Results, with no Post-Type in the block or the address, show what WordPress's own search finds (products, pages and posts), as up to 1.3.0. The versions after it looked through blog posts only, so a store's search found no product. Set the block's Post-Type to limit it.
+- **Posts Query cards that stop with an error**: a theme card that fails on one post (a product card that gets a page, for example) is left out and the error is logged, instead of stopping the whole page.
 
 ## [1.9.2] — 2026-12-23
 

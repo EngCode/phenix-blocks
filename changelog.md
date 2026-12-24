@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.9.3] — 2026-12-24
+
+Search that shows products again, and an Arabic translation. Existing content and settings need no change.
+
+### Added
+- **Arabic translation**: the ready sections, demo content, block descriptions, help texts, messages and plain buttons show in Arabic on Arabic sites. Block names, option labels and design and development terms stay in English. Translations now load in the editor too, and `npm run i18n` builds the language files from `languages/pds-blocks-ar.po`.
+
+### Changed
+- **WordPress.org package**: `npm run dist:wporg` builds it as `phenix-blocks`, named "Phenix Blocks: Design System", and it stays off while the GitHub version is active on the same site. The GitHub version keeps its folder, name and updates.
+- **Plugin description and README**: the real minimum, WordPress 6.8, and all 44 blocks. Development of version 2 continues in [phenix-blocks-v2](https://github.com/EngCode/phenix-blocks-v2).
+
 ### Fixed
 - **Posts Query search without a post type**: the block's Search Results, with no Post-Type in the block or the address, show what WordPress's own search finds (products, pages and posts), as up to 1.3.0. The versions after it looked through blog posts only, so a store's search found no product. Set the block's Post-Type to limit it.
 - **Posts Query cards that stop with an error**: a theme card that fails on one post (a product card that gets a page, for example) is left out and the error is logged, instead of stopping the whole page.

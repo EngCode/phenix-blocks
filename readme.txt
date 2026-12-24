@@ -4,7 +4,7 @@ Tags: blocks, design system, rtl, custom post types, utility classes
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.9.2
+Stable tag: 1.9.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -130,6 +130,11 @@ In the support forum here, or on GitHub: https://github.com/EngCode/phenix-block
 
 == Changelog ==
 
+= 1.9.3 =
+* Search with the Posts Query block shows products, pages and posts, as WordPress's own search does. Set the block's Post-Type to limit it.
+* A theme card that fails on one post is left out, and the rest of the page shows.
+* Arabic: ready sections, demo content, help texts, messages and plain buttons. Block names, option labels and design terms stay in English.
+
 = 1.9.2 =
 * New blocks: Tabs, Accordion, Countdown Timer, Progress, Languages and Google Maps.
 * Button: text, background and border colors on hover and on the current item.
@@ -165,6 +170,9 @@ In the support forum here, or on GitHub: https://github.com/EngCode/phenix-block
 * Full changelog: https://github.com/EngCode/phenix-blocks/blob/v1.x/changelog.md
 
 == Upgrade Notice ==
+
+= 1.9.3 =
+Search with the Posts Query block shows every searchable type again, products included. Arabic translation.
 
 = 1.9.2 =
 New blocks for tabs, accordions, countdowns, progress, languages and maps. Existing content and settings need no change.

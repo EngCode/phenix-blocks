@@ -159,7 +159,7 @@ Every change follows the security rules: escape all output, check a nonce on eve
 
 ## Versions
 
-- **1.x** (branch `v1.x`) is the released line, 1.9.x on WordPress 6.8 and later. It gets security fixes and fixes for problems on running sites.
+- **1.x** is the released line, 1.9.x on WordPress 6.8 and later. It gets security fixes and fixes for problems on running sites.
 - **2.0** is developed in [phenix-blocks-v2](https://github.com/EngCode/phenix-blocks-v2) and targets WordPress 7.0.
 - Sites on 1.3 to 1.5.8 have no updater and need one manual install of 1.7.0 or later.
 

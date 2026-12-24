@@ -167,7 +167,7 @@ In the support forum here, or on GitHub: https://github.com/EngCode/phenix-block
 * WordPress.org package: GPL licence, readme in the WordPress.org format, external services listed.
 * Escaping fixes in the WooCommerce variation select, Page Head, the settings switches and the menu lists.
 * Font Awesome 5 removed: sites that used it get Font Awesome 6 Free, which keeps the 5.x icon names.
-* Full changelog: https://github.com/EngCode/phenix-blocks/blob/v1.x/changelog.md
+* Full changelog: https://github.com/EngCode/phenix-blocks/blob/v1.9.3/changelog.md
 
 == Upgrade Notice ==
 

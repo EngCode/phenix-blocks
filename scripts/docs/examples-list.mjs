@@ -89,7 +89,7 @@ const menu = (label, url, inner = [], more = {}) => ['menu-item', { label, url, 
 const menuItems = [menu('Home', '/'), menu('Services', '/services/', [menu('Web design', '/web-design/'), menu('Web shops', '/web-shops/'), menu('Care plans', '/care-plans/')]), menu('Work', '/work/'), menu('Contact', '/contact/')];
 
 /*====> Titles of the Example Pages: Where a Block Prints the Page's Own Title <====*/
-export const titles = { 'page-head': 'About us', 'breadcrumb': 'About us' };
+export const titles = { 'pattern-page-head': 'About us', 'page-head': 'About us', 'breadcrumb': 'About us' };
 
 export const examples = {
     ...patterns,

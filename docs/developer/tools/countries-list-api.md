@@ -1,13 +1,13 @@
 ---
 title: "Countries API"
-verified: 2026-12-01
+verified: 2026-12-24
 source: https://phenix-projects.test/blog/blocks-docs/countries-list-api/
 source_modified: 2025-01-10
 ---
 
 # Countries List
 
-The plugin keeps a list of countries, with their dial codes, capitals and flag images, in the `countries_list` option, for themes and forms.
+The plugin keeps a list of countries, with their dial codes, capitals and flag images, in the `pds_countries_list` option, for themes and forms.
 
 - `pds_countries_register()` builds the list from the bundled `assets/json/countries.json` and `countries-phones.json`. It runs when the plugin is activated, and only if the option is empty.
 - Flag images are not bundled: their URLs point to the `pdb-assets` repository on jsDelivr.
@@ -15,14 +15,16 @@ The plugin keeps a list of countries, with their dial codes, capitals and flag i
 
 ```php
 //===> Build the list if it's missing (for example on a site where the plugin was activated before) <===//
-if (!get_option('countries_list') && function_exists('pds_countries_register')) {
+if (!get_option('pds_countries_list') && function_exists('pds_countries_register')) {
     pds_countries_register();
 }
 
-$countries = get_option('countries_list');
+$countries = get_option('pds_countries_list');
 echo esc_html($countries['eg']['name']);      // Egypt
 echo esc_html($countries['eg']['dial_code']); // +20
 ```
+
+Up to version 1.9.0 the option was named `countries_list`. A theme that has to work with both can read `get_option('pds_countries_list', get_option('countries_list'))`.
 
 Each entry is keyed by the lower-case country code:
 

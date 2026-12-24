@@ -1,6 +1,6 @@
 ---
 title: "Optimization Settings"
-verified: 2026-12-01
+verified: 2026-12-24
 source: https://phenix-projects.test/blog/design-docs/performance-optimize/
 ---
 
@@ -11,12 +11,12 @@ These settings are on the **Design System → Optimization** page (the loading s
 ## Core optimization
 
 ### Remove jQuery
-`jquery_remove`, on by default. Removes jQuery and jQuery Migrate from front-end pages; Phenix does not need jQuery. While WooCommerce is active, jQuery is kept (WooCommerce needs it) and the screen says so.
+`pds_jquery_remove`, on by default. Removes jQuery and jQuery Migrate from front-end pages; Phenix does not need jQuery. While WooCommerce is active, jQuery is kept (WooCommerce needs it) and the screen says so.
 
 Turn it off if a plugin or the theme needs jQuery on the front end, for example a slider or a form plugin. Its scripts would fail with `jQuery is not defined`.
 
 ### Header Optimizer
-`head_cleaner`, on by default. Removes from the page `<head>`:
+`pds_head_cleaner`, on by default. Removes from the page `<head>`:
 - the RSD and Windows Live Writer links
 - the comments feed link
 - the emoji script, and emoji conversion in feeds and e-mails
@@ -26,7 +26,7 @@ Turn it off if a plugin or the theme needs jQuery on the front end, for example 
 Turn it off if you use emoji images, or need other sites to embed your posts.
 
 ### GB Blocks Optimizer
-`blocks_optimizer`, on by default. Dequeues WordPress's core block styles on the front end:
+`pds_blocks_optimizer`, on by default. Dequeues WordPress's core block styles on the front end:
 - `wp-block-library` and `wp-block-library-theme`
 - the list, image, heading, paragraph and template-part block styles
 
@@ -54,7 +54,7 @@ Keep it on when you build with Phenix blocks. Turn it off only if you rely on co
 ## Plugins optimization
 
 ### Contact Form 7
-`wpc7_cleaner`, on by default. When Contact Form 7 is active, on the front end:
+`pds_wpc7_cleaner`, on by default. When Contact Form 7 is active, on the front end:
 - removes Contact Form 7's own script and stylesheet
 - removes the `<span class="wpcf7-form-control-wrap">` around each field
 - stops CF7 adding `<p>` and `<br>` tags
@@ -65,7 +65,7 @@ Forms are then styled by Phenix [form controls](/design-system/forms/form-contro
 Without CF7's script, forms submit with a normal page load instead of AJAX. Turn the switch off if you need CF7's AJAX messages, or an add-on that depends on its script.
 
 ### Newsletter CSS
-`newsletter_css`. Removes the stylesheet of the Newsletter plugin.
+`pds_newsletter_css`. Removes the stylesheet of the Newsletter plugin.
 
 ### Enable WooCommerce, WooCommerce JS, WooCommerce CSS
 `pds_woo_status` turns on the plugin's WooCommerce integration. It only works while WooCommerce is active, and the screen says so when it isn't. The integration adds:
@@ -101,7 +101,7 @@ See [Page Loader](/design-system/helpers/page-loader).
 
 ## Other options
 
-**Post Excerpt Length** (`excerpt_length`, default 175) is the number of words in automatic excerpts. Excerpts end with `...` and are not wrapped in `<p>`.
+**Post Excerpt Length** (`pds_excerpt_length`, default 175) is the number of words in automatic excerpts. Excerpts end with `...` and are not wrapped in `<p>`.
 
 ## Image sizes
 

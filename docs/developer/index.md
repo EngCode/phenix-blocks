@@ -29,8 +29,8 @@ For theme and plugin developers who build on Phenix Blocks.
 | [Switch Controls](./tools/toggle-controls) | `pds_toggle_controls()` |
 | [API End-Point](./tools/api-end-point-creator) | `pds_add_api()` and the plugin's `/options` endpoint |
 | [Custom Functions](./tools/custom-functions) | `pds_pagination()`, `pds_get_post_views()`, patterns and theme parts, Contact Form 7 dynamic selects |
-| [Countries API](./tools/countries-list-api) | the `countries_list` option |
-| [Get Users Roles](./tools/get-users-roles-list) | the `users_roles` option |
+| [Countries API](./tools/countries-list-api) | the `pds_countries_list` option |
+| [Get Users Roles](./tools/get-users-roles-list) | the `pds_users_roles` option |
 | [Theme Scripts and Overrides](./tools/theme-scripts) | `window.Phenix` from a theme, `PDS_WP_KEY`, replacing functions, template parts |
 
 ## How the plugin works

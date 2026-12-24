@@ -67,7 +67,10 @@ export const addAdminContent = async (page, url) => {
     await page.evaluate(async () => {
         const send = (path, data) => wp.apiFetch({ path, method: 'POST', data });
         const supports = ['title', 'editor', 'thumbnail', 'excerpt', 'page-attributes'];
+        await send('/wp/v2/settings', { title: 'My WordPress Website' });
         await send('/pds-blocks/v2/options', {
+            //===> Off, as on a Site with a Stable Version <===//
+            pds_update_prerelease: '',
             pds_types: [
                 { enable: true, name: 'services', singular: 'service', label: 'Services', 'label-singular': 'Service', menu_icon: 'admin-tools', taxonomies: ['service-type'], supports, has_archive: true },
                 { enable: true, name: 'projects', singular: 'project', label: 'Projects', 'label-singular': 'Project', menu_icon: 'portfolio', taxonomies: ['industry'], supports, has_archive: true },

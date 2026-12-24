@@ -44,4 +44,4 @@ The plugin registers these pattern categories on `init` (`pds_patterns_cats()`):
 
 A pattern slug can also be a post type's `template` (see [Post Types](./post-types)), so new posts of that type start with the pattern.
 
-The old `block_patterns` option is kept, unchanged, until the copies are checked; see [Block Patterns](/editor/data-manager/block-patterns-templates). `pds_get_patterns()` (see [Custom Functions](./custom-functions)) returns every registered pattern; `pds_get_template_choices()` returns what a post type can start with.
+The old `pds_block_patterns` option is kept, unchanged, until the copies are checked; see [Block Patterns](/editor/data-manager/block-patterns-templates). `pds_get_patterns()` (see [Custom Functions](./custom-functions)) returns every registered pattern; `pds_get_template_choices()` returns what a post type can start with.

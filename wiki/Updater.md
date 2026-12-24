@@ -31,6 +31,14 @@
 | `checkNow()` | `admin_post_pds_check_updates` | Clears the caches and `update_plugins` (nonce `pds_check_updates`), then redirects back |
 | `clearCache()` | — | Deletes both release transients |
 
+## The WordPress.org package and old sites
+
+Versions before 1.5.9 have no `Update URI` header, so WordPress asks wordpress.org about them. wordpress.org matches an installed plugin when its folder is the slug, or when its Plugin Name is the same as the published plugin's `Plugin Name` header, whatever the folder is (tested against the live update check on 2026-12-24). Case and punctuation in the name don't matter, a longer or shorter name doesn't match, and the author only counts when several published plugins share the name. A match offers our WordPress.org package as an update, and installs it where auto-updates are on, without the Custom Code block and `inc/pds-legacy.php`.
+
+So `scripts/build-wporg.mjs` gives that package its own names: folder and slug `phenix-blocks`, main file `phenix-blocks.php`, text domain `phenix-blocks`, Plugin Name "Phenix Blocks: Design System", Author "Abdullah Ramadan". Never publish it with the `pds-blocks` folder or a name an old release had: "Phenix Blocks" (0.5.3 to 1.1.1), "Phenix Blocks Free" (0.7.6, 0.7.7) or "Phenix Design System - Blocks" (from 1.2.0). Blocks, options, REST routes, patterns, abilities and script handles keep their names, so content works in both.
+
+**Both copies on one site.** The WordPress.org copy loads nothing while a plugin with the main file `pds-blocks.php` is active, and says so on the Plugins screen. Activating the GitHub copy while the WordPress.org copy runs is refused by WordPress with an error message (the site stays up): deactivate the WordPress.org copy first.
+
 ## v1.x
 
 `v1.x` has the same class from 1.5.9 on. Sites on 1.3–1.5.8 have no updater: they need one manual ZIP install of a current 1.5.x, and after that updates show in wp-admin.

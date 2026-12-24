@@ -23,12 +23,12 @@ if (!wpLoad || !pluginCheck) {
 execFileSync(process.execPath, ['scripts/build-wporg.mjs'], { stdio: 'inherit' });
 const version = fs.readFileSync('pds-blocks.php', 'utf8').match(/^\s*\*?\s*Version:\s*(\S+)/m)[1];
 const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'pds-plugin-check-'));
-new AdmZip(path.join('dist', `pds-blocks-${version}-wporg.zip`)).extractAllTo(folder, true);
+new AdmZip(path.join('dist', `phenix-blocks-${version}-wporg.zip`)).extractAllTo(folder, true);
 
 //===> Run Plugin Check, then remove the temp folder <===//
 let code = 0;
 try {
-    execFileSync(process.env.PDS_PHP || 'php', ['-d', 'memory_limit=2G', 'scripts/plugin-check.php', wpLoad, pluginCheck, path.join(folder, 'pds-blocks')], { stdio: 'inherit' });
+    execFileSync(process.env.PDS_PHP || 'php', ['-d', 'memory_limit=2G', 'scripts/plugin-check.php', wpLoad, pluginCheck, path.join(folder, 'phenix-blocks')], { stdio: 'inherit' });
 } catch (error) {
     code = error.status || 1;
 } finally {

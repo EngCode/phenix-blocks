@@ -19,10 +19,10 @@ The plugin is the engine and the theme is the paint: the plugin holds the blocks
 = Blocks =
 
 * **Layout:** Container, Grid Row, Grid Column, Group.
-* **Content:** Text Element, Button, Icon Element, Multimedia (images, video, sliders), Phenix Logo, List Item, Card.
-* **Navigation:** Dynamic Menu, Menu Item, Breadcrumb, Page Head.
+* **Content:** Text Element, Button, Icon Element, Multimedia (images, video, sliders), Phenix Logo, List Item, Card, Progress (bar, circle or radial meter), Google Maps (a map with optional locations beside it, no API key needed).
+* **Navigation:** Dynamic Menu, Menu Item, Breadcrumb, Page Head, Languages (a language switcher for Polylang, WPML, TranslatePress or your own list).
 * **Dynamic content:** Posts Query, Users Query, Taxonomies, User Template, Theme Part, Logic Content.
-* **Interactive:** Popup/Modal.
+* **Interactive:** Popup/Modal, Tabs, Accordion, Countdown Timer (to a date and time, or a stopwatch).
 
 Every block has the same options: spacing, sizes, colours, typography, borders, flexbox, grid, position, effects, animations, sliders, and values per screen size with visibility toggles.
 
@@ -83,9 +83,18 @@ When you press **Choose on Map** in the Google Maps block, the block editor show
 * Terms of use: https://wiki.osmfoundation.org/wiki/Terms_of_Use
 * Privacy policy: https://wiki.osmfoundation.org/wiki/Privacy_Policy
 
+= YouTube and Vimeo =
+
+When you set a Multimedia block or a media popup to a YouTube or Vimeo video, the page shows that service's embedded player from www.youtube.com or player.vimeo.com, in a popup only after it is opened. The browser sends the service its IP address and user agent, the video's address and your site's address, and the service may set cookies. The iFrame and Others types show the address you enter in the same way. Pages without such a video load nothing from these services.
+
+* YouTube terms of service: https://www.youtube.com/t/terms
+* YouTube privacy policy: https://policies.google.com/privacy
+* Vimeo terms of service: https://vimeo.com/terms
+* Vimeo privacy policy: https://vimeo.com/privacy
+
 == Installation ==
 
-1. In WordPress, go to Plugins → Add New Plugin, search for "Phenix Design System" and install it. Or upload the plugin folder to `/wp-content/plugins/`.
+1. In WordPress, go to Plugins → Add New Plugin, search for "Phenix Blocks: Design System" and install it. Or upload the plugin folder to `/wp-content/plugins/`.
 2. Activate the plugin.
 3. Open **Design System** in the admin menu to choose fonts, icons and the features you need.
 4. Add Phenix blocks from the block inserter. They are grouped under "Phenix".
@@ -102,7 +111,7 @@ Yes. RTL stylesheets load automatically on RTL sites.
 
 = Does the plugin send data anywhere? =
 
-Only when you choose a Google font or add the Google Maps block, and in the editor when you open its Choose on Map popup (see External services). It has no tracking.
+Only when you choose a Google font, add the Google Maps block or show a YouTube, Vimeo or other embedded address, and in the editor when you open the Choose on Map popup (see External services). It has no tracking.
 
 = What happens to my content if I deactivate the plugin? =
 

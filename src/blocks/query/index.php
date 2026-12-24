@@ -24,12 +24,11 @@ function pds_query_render($block_attributes, $content, $block = null) {
 
     //===> Filter Bar Before the Posts (PB-124) <===//
     $query = (array) ($block_attributes['query'] ?? array());
-    $template_part = pds_blocks_template_slug($block_attributes['template_part'] ?? '');
-    $content = pds_posts_query_filter_bar($query, $content, $template_part);
+    $content = pds_posts_query_filter_bar($query, $content);
 
     //===> Pagination After the Posts <===//
     if (!isset($query['pagination']) || $query['pagination'] !== true) return $content;
-    $run = pds_posts_query_run($query, $template_part);
+    $run = pds_posts_query_run($query);
     if (!$run['query'] || !$run['query']->have_posts()) return $content;
     ob_start();
     pds_pagination($run['query'], $run['pagination']);
@@ -56,11 +55,11 @@ function pds_posts_query_filter_taxonomy($query) {
  * @since Phenix Blocks 1.8.1
  * @return string
 */
-function pds_posts_query_filter_bar($query, $content, $template_part = '') {
+function pds_posts_query_filter_bar($query, $content) {
     //===> Only with a Taxonomy, Posts and no Slider <===//
     $taxonomy = pds_posts_query_filter_taxonomy($query);
     if ($taxonomy === '' || strpos($content, 'px-slider') !== false) return $content;
-    $run = pds_posts_query_run($query, $template_part);
+    $run = pds_posts_query_run($query);
     if (!$run['query'] || !$run['query']->have_posts()) return $content;
 
     //===> Terms of the Posts on the Page <===//
@@ -90,14 +89,55 @@ function pds_posts_query_filter_bar($query, $content, $template_part = '') {
         . $content . '</div>';
 }
 
-//==== Product Card ====//
+//==== Search Post Type ====//
 /**
- * True when a Card Template is the theme's WooCommerce product card: a file named product, or product- and a suffix.
+ * The post type of a search without one in the block or the URL: the types of the page's own search ("any" unless a
+ * plugin or the theme limits it), and blog posts on a page that is not a search.
  * @since Phenix Blocks 2.0.0-alpha.2
- * @return bool
+ * @return string|array
 */
-function pds_query_is_product_card($template_part) {
-    return class_exists('WooCommerce') && preg_match('#(^|/)product(-[^/]*)?$#', (string) $template_part) === 1;
+function pds_query_search_type() {
+    global $wp_query;
+    if (!$wp_query || !$wp_query->is_search()) return 'post';
+    $post_type = $wp_query->get('post_type');
+    return empty($post_type) ? 'any' : $post_type;
+}
+
+//==== Search Results per Page ====//
+/**
+ * The results per page of a search without a post type of its own. WordPress answers 404 for a page its own search doesn't
+ * have, so when the block would need more pages than that search has, the page's own number is used.
+ * @since Phenix Blocks 2.0.0-alpha.2
+ * @return int
+*/
+function pds_query_search_per_page($per_page) {
+    global $wp_query;
+    if ($per_page < 1 || !$wp_query || !$wp_query->is_search()) return $per_page;
+    $page_own = (int) $wp_query->get('posts_per_page');
+    return ceil($wp_query->found_posts / $per_page) > max(1, $wp_query->max_num_pages) && $page_own !== 0 ? $page_own : $per_page;
+}
+
+//==== Card Template of the Current Post ====//
+/**
+ * The markup of the theme's Card Template for the current post. A card that stops with an error is left out and the
+ * error is logged, so one post (a page in a product card, for example) doesn't stop the whole page.
+ * @since Phenix Blocks 2.0.0-alpha.2
+ * @return string
+*/
+function pds_query_card($template_part, $the_query) {
+    $level = ob_get_level();
+    $post_id = get_the_ID();
+    ob_start();
+    try {
+        get_template_part('template-parts/' . $template_part);
+        return ob_get_clean();
+    } catch (\Throwable $error) {
+        //===> Drop What the Card Printed, and Go Back to the Posts of the Query <===//
+        while (ob_get_level() > $level) ob_end_clean();
+        $the_query->reset_postdata();
+        error_log(sprintf('Phenix Blocks: the card "%s" was left out for post %d: %s in %s:%d', $template_part, $post_id, $error->getMessage(), $error->getFile(), $error->getLine())); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- the error stopped the page before, and was logged by PHP
+        return '';
+    }
 }
 
 //==== Query Arguments ====//
@@ -107,7 +147,7 @@ function pds_query_is_product_card($template_part) {
  * @since Phenix Blocks 2.0.0-alpha.2
  * @return array{0: array, 1: array}
 */
-function pds_posts_query_args($query, $template_part = '') {
+function pds_posts_query_args($query) {
     $query = (array) $query;
 
     //===> Pagination Options (PB-193): the pds_pagination() parameters, kept out of the WP_Query arguments <===//
@@ -187,11 +227,9 @@ function pds_posts_query_args($query, $template_part = '') {
 
             //===> Set Default Type <===//
             else if (!isset($query['post_type']) || empty($query['post_type'])) {
-                $query['post_type'] = "post";
+                $query['post_type'] = pds_query_search_type();
+                $query['posts_per_page'] = pds_query_search_per_page($posts_per_page);
             };
-
-            //===> A WooCommerce Product Card shows products only: other posts have no product and stop the page <===//
-            if (pds_query_is_product_card($template_part)) $query['post_type'] = "product";
 
             //===> Generate Taxonomies from the URL <===//
             if (!isset($query['tax_query'])) {
@@ -199,7 +237,7 @@ function pds_posts_query_args($query, $template_part = '') {
             }
 
             //===> for Each Taxonomy of the Post Type <===//
-            foreach (get_object_taxonomies($query['post_type']) as $taxonomy) {
+            foreach (get_object_taxonomies($query['post_type'] === 'any' ? array_values(get_post_types(array('exclude_from_search' => false))) : $query['post_type']) as $taxonomy) {
                 //===> Skip Taxonomies Not Present in the URL <===//
                 if (!isset($_GET[$taxonomy]) || $_GET[$taxonomy] === '') continue; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 
@@ -234,9 +272,9 @@ function pds_posts_query_args($query, $template_part = '') {
  * @since Phenix Blocks 2.0.0-alpha.2
  * @return array{query: WP_Query|null, pagination: array}
 */
-function pds_posts_query_run($query_attribute, $template_part = '') {
+function pds_posts_query_run($query_attribute) {
     static $runs = array();
-    list($query, $pagination_options) = pds_posts_query_args($query_attribute, $template_part);
+    list($query, $pagination_options) = pds_posts_query_args($query_attribute);
     $key = md5((string) wp_json_encode($query));
     if (isset($runs[$key])) return $runs[$key];
 
@@ -266,19 +304,17 @@ function pds_posts_query_run($query_attribute, $template_part = '') {
  * @return string
 */
 function pds_posts_query_cards($block) {
-    $template_part = pds_blocks_template_slug($block->context['phenix/postsTemplatePart'] ?? '');
-    $run = pds_posts_query_run($block->context['phenix/postsQuery'] ?? array(), $template_part);
+    $run = pds_posts_query_run($block->context['phenix/postsQuery'] ?? array());
     $the_query = $run['query'];
     if (!$the_query || !$the_query->have_posts()) return '';
+    $template_part = pds_blocks_template_slug($block->context['phenix/postsTemplatePart'] ?? '');
     $filter_taxonomy = pds_posts_query_filter_taxonomy($block->context['phenix/postsQuery'] ?? array());
 
     $markup = '';
     while ($the_query->have_posts()) {
         $the_query->the_post();
         if ($template_part !== '') {
-            ob_start();
-            get_template_part('template-parts/' . $template_part);
-            $markup .= pds_posts_query_filter_item(ob_get_clean(), $filter_taxonomy);
+            $markup .= pds_posts_query_filter_item(pds_query_card($template_part, $the_query), $filter_taxonomy);
             continue;
         }
         $block_instance = $block->parsed_block;
@@ -351,7 +387,6 @@ function pds_query_render_legacy($block_attributes) {
     }
 
     $template_part = pds_blocks_template_slug($block_attributes['template_part'] ?? '');
-    $is_product_card = pds_query_is_product_card($template_part);
 
     //===> Generate Taxonomies Query <===//
     if (isset($query['taxonomies-types']) && count($query['taxonomies-types']) > 0) {
@@ -420,11 +455,9 @@ function pds_query_render_legacy($block_attributes) {
 
             //===> Set Default Type <===//
             else if (!isset($query['post_type']) || empty($query['post_type'])) {
-                $query['post_type'] = "post";
+                $query['post_type'] = pds_query_search_type();
+                $query['posts_per_page'] = pds_query_search_per_page($posts_per_page);
             };
-
-            //===> A WooCommerce Product Card shows products only: other posts have no product and stop the page <===//
-            if ($is_product_card) $query['post_type'] = "product";
 
             //===> Generate Taxonomies from the URL <===//
             if (!isset($query['tax_query'])) {
@@ -432,7 +465,7 @@ function pds_query_render_legacy($block_attributes) {
             }
 
             //===> for Each Taxonomy of the Post Type <===//
-            foreach (get_object_taxonomies($query['post_type']) as $taxonomy) {
+            foreach (get_object_taxonomies($query['post_type'] === 'any' ? array_values(get_post_types(array('exclude_from_search' => false))) : $query['post_type']) as $taxonomy) {
                 //===> Skip Taxonomies Not Present in the URL <===//
                 if (!isset($_GET[$taxonomy]) || $_GET[$taxonomy] === '') continue; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 
@@ -476,7 +509,9 @@ function pds_query_render_legacy($block_attributes) {
     }
 
     //==== Start Query =====//
-    if (isset($the_query) && $the_query->have_posts() || have_posts()) {
+    //===> A search of the block's own post type stays empty without results: the page's own search may have other types <===//
+    $own_search = isset($the_query, $query['s']) && $wp_query->is_search() && !isset($_GET['post_type']); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+    if (isset($the_query) && $the_query->have_posts() || !$own_search && have_posts()) {
         //===> Grid Wrapper <===//
         if (!empty($block_attributes['isFlexbox']) || isset($block_attributes['flexbox']['slider']) && $block_attributes['flexbox']['slider']) {
             echo '<div class="'.esc_attr($grid_classes).'" '.$slider_attrs. '>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $slider_attrs is built with esc_attr()
@@ -486,18 +521,17 @@ function pds_query_render_legacy($block_attributes) {
         if (isset($query['post_type']) && !empty($query['post_type']) && $the_query->have_posts()) {
             while ($the_query->have_posts()):
                 //=== Template Part ===//
-                get_template_part("template-parts/".$template_part, null, $the_query->the_post());
+                $the_query->the_post();
+                echo pds_query_card($template_part, $the_query); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the markup of the theme's own template part
             endwhile;
         } 
         //===> Native Loop <===//
         else {
             //===> Start Loop <===//
             while (have_posts()):
-                the_post();
-                //=== No product was found: don't put the page's own posts in the Product Card ===//
-                if ($is_product_card && in_array('product', (array) ($query['post_type'] ?? array()), true) && get_post_type() !== 'product') continue;
                 //=== Template Part ===//
-                get_template_part("template-parts/".$template_part, null, null);
+                the_post();
+                echo pds_query_card($template_part, $wp_query); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the markup of the theme's own template part
             endwhile;
         };
 

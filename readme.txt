@@ -22,7 +22,7 @@ The plugin is the engine and the theme is the paint: the plugin holds the blocks
 * **Content:** Text Element, Button, Icon Element, Multimedia (images, video, sliders), Phenix Logo, List Item, Card.
 * **Navigation:** Dynamic Menu, Menu Item, Breadcrumb, Page Head.
 * **Dynamic content:** Posts Query, Users Query, Taxonomies, User Template, Theme Part, Logic Content.
-* **Interactive:** Popup/Modal.
+* **Interactive:** Tabs, Accordion, Popup/Modal, Progress, Countdown Timer, Languages (a language switcher), Google Maps.
 
 Every block has the same options: spacing, sizes, colours, typography, borders, flexbox, grid, position, effects, animations, sliders, and values per screen size with visibility toggles.
 

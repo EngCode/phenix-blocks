@@ -112,7 +112,7 @@ const agentLinks = [
             <div class="px-wrap">
                 <header class="px-head">
                     <h2>Right to left is built in, not added later</h2>
-                    <p>Spacing, icons, menus and sliders turn around by themselves on Arabic sites. The Somar font covers both scripts, and the plugin itself is translated into Arabic.</p>
+                    <p>Spacing, alignment, menus and sliders turn around by themselves on right-to-left sites, and the Somar font covers both Arabic and Latin text.</p>
                 </header>
                 <div class="px-pair">
                     <div class="px-sheet"><PhenixFrame :html="english" title="A section in English" :width="620" :fluid-below="560" :padding="30" /></div>

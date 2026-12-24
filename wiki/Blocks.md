@@ -1,6 +1,6 @@
 # Blocks
 
-All 29 blocks are in `src/blocks/<folder>/` and use the `phenix/` namespace. The folder name and the block name don't always match: `grid-row` is `phenix/row`, `grid-column` is `phenix/column`. The full list, with each block's attributes, is on the docs site's block pages (generated from `block.json`).
+All 44 blocks are in `src/blocks/<folder>/` and use the `phenix/` namespace. The folder name and the block name don't always match: `grid-row` is `phenix/row`, `grid-column` is `phenix/column`. The full list, with each block's attributes, is on the docs site's block pages (generated from `block.json`).
 
 ## Anatomy
 

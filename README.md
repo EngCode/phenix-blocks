@@ -1,8 +1,8 @@
 # Phenix Blocks
 
-**The WordPress design system that people and AI agents build sites with: one class vocabulary for the CSS, the blocks and the front-end scripts, with RTL and Arabic built in.**
+**The WordPress design system that people and AI agents build sites with: one class vocabulary for the CSS, the blocks and the front-end scripts, with right-to-left layout built in.**
 
-Phenix Blocks is the WordPress plugin of the Phenix Design System. It adds 23 layout and content blocks to the block editor. Every block speaks the same utility classes (`pd-15`, `col-md-6`, `flexbox`), so a layout reads the same in the editor, on the front end and in the saved markup. It also ships a front-end runtime for menus, popups, sliders and animations, and a Data Manager for post types, taxonomies and custom fields, so a site needs fewer single-purpose plugins.
+Phenix Blocks is the WordPress plugin of the Phenix Design System. It adds 44 blocks to the block editor, counting inner parts such as a tab's button. Every block speaks the same utility classes (`pd-15`, `col-md-6`, `flexbox`), so a layout reads the same in the editor, on the front end and in the saved markup. It also ships a front-end runtime for menus, popups, sliders and animations, and a Data Manager for post types, taxonomies and custom fields, so a site needs fewer single-purpose plugins.
 
 The plugin is the engine, the theme is the paint. Logic, CSS and scripts live in the plugin; a theme supplies `theme.json`, template parts and colours. Switch the theme and the blocks keep working.
 
@@ -13,7 +13,7 @@ The plugin is the engine, the theme is the paint. Logic, CSS and scripts live in
 ## Why Phenix
 
 - **Learn it once.** The same classes drive the CSS framework, every block's options and the runtime. Block attributes map one to one to classes: `size-md: 6` becomes `col-md-6`, `mb: 5` becomes `mb-5`.
-- **Right to left from the start.** Every stylesheet has an RTL build that loads on RTL sites, the Somar Arabic fonts are bundled, and the plugin is translated into Arabic.
+- **Right to left from the start.** Every stylesheet has an RTL build that loads on RTL sites, and the bundled Somar fonts cover Arabic and Latin text.
 - **Made for agents.** Pages are plain block markup with predictable classes. The repository has a public agent skill and a validator, so an agent can write a page, check that the editor accepts it, and only then save it.
 - **Built on real sites.** Phenix has run the maintainer's client and network sites for years; the agent skill's examples come from about 900 of their pages and template parts.
 
@@ -21,16 +21,16 @@ The plugin is the engine, the theme is the paint. Logic, CSS and scripts live in
 
 | Part | What it does |
 | --- | --- |
-| **Blocks** | 23 blocks. Layout: Container, Grid Row, Grid Column, Group. Content: Text Element, Button, Icon Element, Multimedia, Phenix Logo, List Item, Card. Navigation: Dynamic Menu, Menu Item, Breadcrumb, Page Head. Dynamic: Posts Query, Users Query, Taxonomies, User Template, Theme Part, Logic Content, Custom Code. Interactive: Popup/Modal. |
+| **Blocks** | 44 blocks, counting inner parts. Layout: Container, Grid Row, Grid Column, Group. Content: Text Element, Button, Icon Element, Multimedia, Phenix Logo, List Item, Card. Navigation: Dynamic Menu, Menu Item, Breadcrumb, Page Head. Dynamic: Posts Query, Users Query, Taxonomies, User Template, Theme Part, Logic Content, Custom Code. Interactive: Tabs, Accordion, Popup/Modal, Progress, Countdown Timer, Languages, Google Maps. |
 | **Block options** | One set of controls on every block: spacing, sizes, colours, typography, borders, flexbox, grid, position, effects, animations, sliders, and values and visibility per screen size. |
 | **Dynamic values** | Bind block text, links and images to post fields, custom fields and site data. |
-| **Patterns** | Ready-made sections (hero, features, services, pricing, team, testimonials, FAQ, stats, contact) and full pages (home, about, services, contact), translated on the fly. |
+| **Patterns** | Ready-made sections (hero, features, services, pricing, team, testimonials, FAQ, stats, contact) and full pages (home, about, services, contact). |
 | **CSS framework** | Utility classes on a 0 to 100 spacing scale, a 12-column grid, `sm` / `md` / `lg` / `xl` breakpoints, components and helpers, with RTL stylesheets. |
 | **Front-end runtime** | `window.Phenix`, written in TypeScript: menus, dropdowns, popups, tabs, collapse, sliders, sticky elements, counters, scroll animations, form validation and more. Extra libraries load only on pages that use them. |
 | **Data Manager** | Post types, taxonomies, custom fields, theme parts and menu locations from one admin screen, JSON import and export between sites, and one-click demo content you can remove again. |
 | **Optimization** | Optional clean-up of head tags, scripts, styles, images and core features, a page loader, and a spacing collector that turns custom spacing values into one small stylesheet. |
 | **WooCommerce** | Theme support, product query and cart helpers, and a separate WooCommerce script, loaded only when WooCommerce is active. |
-| **Languages** | English and Arabic; translation-ready (`pds-blocks` text domain). |
+| **Languages** | The interface is in English and translation-ready (`pds-blocks` text domain). Layouts work in right-to-left languages. |
 
 ## Install
 
@@ -45,7 +45,7 @@ Next: [Getting started](https://design.phenixthemes.com/getting-started/) · [Th
 
 ### Requirements
 
-| | Releases (1.8.x) | `v2.0.0-alpha` branch |
+| | Releases (1.9.x) | `v2.0.0-alpha` branch |
 | --- | --- | --- |
 | WordPress | 6.8 or later | 7.0 or later |
 | PHP | 8.0 or later | 8.0 or later |
@@ -157,7 +157,7 @@ Every change follows the security rules: escape all output, check a nonce on eve
 
 ## Versions
 
-- **1.x** (branch `v1.x`) is the released line: every fix and feature ships there as 1.8.x and 1.9.x, on WordPress 6.8 and later.
+- **1.x** (branch `v1.x`) is the released line: every fix and feature ships there as 1.9.x, on WordPress 6.8 and later.
 - **2.0.0-alpha** (branch `v2.0.0-alpha`, kept equal to `main`) is where the work happens first; it targets WordPress 7.0.
 - Sites on 1.3 to 1.5.8 have no updater and need one manual install of 1.7.0 or later.
 

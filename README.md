@@ -6,6 +6,8 @@ Phenix Blocks is the WordPress plugin of the Phenix Design System. It adds 23 la
 
 The plugin is the engine, the theme is the paint. Logic, CSS and scripts live in the plugin; a theme supplies `theme.json`, template parts and colours. Switch the theme and the blocks keep working.
 
+> This repository holds Phenix Blocks 1.x, which gets maintenance updates. Development of version 2 continues in [phenix-blocks-v2](https://github.com/EngCode/phenix-blocks-v2).
+
 [Documentation](https://engcode.github.io/phenix-blocks/) · [Block library](https://engcode.github.io/phenix-blocks/blocks/) · [Agent skill](skills/phenix-blocks/SKILL.md) · [Changelog](changelog.md) · [Releases](https://github.com/EngCode/phenix-blocks/releases)
 
 ---
